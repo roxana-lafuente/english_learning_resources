@@ -1,8 +1,59 @@
 # CLAUDE.md
 
-Guidelines for working in this repository. Follow these rules for all code changes.
+## Project: Lingua-e
 
-## General
+Lingua-e is a Duolingo-style English learning app targeted at software developers who speak **Spanish or Italian**. Key differentiator: **topic-based learning paths** (not just a linear tree like Duolingo) — users can explore paths organized by topic (e.g. "Code Reviews", "Stand-ups", "Technical Writing").
+
+### Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js (App Router) + React |
+| UI | Tailwind CSS + shadcn/ui |
+| Backend | FastAPI (Python) |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy (Python side) |
+| Auth | NextAuth — OAuth only: Google + Microsoft |
+
+### Monorepo structure
+
+```
+linguae-v2/
+├── frontend/        # Next.js app
+│   ├── app/         # App Router pages and layouts
+│   ├── components/  # Shared React components
+│   ├── lib/         # Utilities, API client, auth config
+│   └── e2e/         # Playwright tests
+├── backend/         # FastAPI app
+│   ├── app/
+│   │   ├── api/     # Route handlers
+│   │   ├── models/  # SQLAlchemy models
+│   │   ├── schemas/ # Pydantic schemas
+│   │   └── services/
+│   └── tests/
+├── .env.example
+└── CLAUDE.md
+```
+
+### API communication
+
+- The Next.js frontend calls the FastAPI backend via a base URL configured in `NEXT_PUBLIC_API_URL`.
+- All backend routes are prefixed with `/api/v1/`.
+- Use server components or Next.js route handlers to proxy sensitive requests; avoid exposing the backend directly to the browser where possible.
+
+### Environment variables
+
+- Never commit `.env` files. Use `.env.example` as the template.
+- Frontend env vars exposed to the browser must be prefixed `NEXT_PUBLIC_`.
+
+### Development approach
+
+- Build skeleton first, then add features one by one.
+- Each feature = one focused PR with tests.
+
+---
+
+## General guidelines for all code changes
 
 - Write tests for every new feature or bug fix — no exceptions.
 - Keep changes focused; don't refactor or clean up code outside the scope of the task.
