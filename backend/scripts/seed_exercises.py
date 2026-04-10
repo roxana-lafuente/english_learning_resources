@@ -46,7 +46,8 @@ def seed_exercises():
                 Exercise(
                     lesson_id=lesson.id,
                     type=ExerciseType.REORDER_WORDS,
-                    question="Reorder the words to form a correct sentence:",
+                    question="Form a correct sentence using these words:",
+                    options={"words": ["finish", "I", "EOD", "review", "by", "will", "the"]},
                     correct_answer="I will finish the review by EOD",
                     explanation="Subject + will + verb + object + time indicator.",
                     difficulty_level=3
@@ -71,7 +72,7 @@ def seed_exercises():
                     lesson_id=lesson.id,
                     type=ExerciseType.LISTEN_AND_TYPE,
                     question="Type exactly what you hear:",
-                    content="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", # Placeholder audio
+                    content="The pull request was approved yesterday",
                     correct_answer="The pull request was approved yesterday",
                     explanation="Pay attention to the passive voice 'was approved'.",
                     difficulty_level=5

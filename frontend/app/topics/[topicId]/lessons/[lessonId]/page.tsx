@@ -47,8 +47,37 @@ export default function LessonPage() {
   const [error, setError] = useState<string | null>(null);
   const [userAnswer, setUserAnswer] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [reorderAvailable, setReorderAvailable] = useState<string[]>([]);
+  const [reorderSelected, setReorderSelected] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
+  const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
+
+  useEffect(() => {
+    const load = () => {
+      const all = speechSynthesis.getVoices();
+      const english = all.filter((v) => v.lang.startsWith("en"));
+      if (english.length > 0) setTtsVoices(english);
+    };
+    load();
+    speechSynthesis.onvoiceschanged = load;
+    return () => { speechSynthesis.onvoiceschanged = null; };
+  }, []);
+
+  const pickVoice = (index: number): SpeechSynthesisVoice | null => {
+    if (ttsVoices.length === 0) return null;
+    const preferred = ttsVoices.filter((v) =>
+      v.name.includes("Enhanced") || v.name.includes("Premium") || v.name.includes("Google")
+    );
+    const pool = preferred.length > 0 ? preferred : ttsVoices;
+    const femaleHints = ["female", "samantha", "victoria", "karen", "moira", "fiona", "ava", "allison", "susan", "zoe"];
+    const maleHints = ["male", "alex", "daniel", "fred", "tom", "oliver", "rishi", "aaron", "gordon", "arthur"];
+    const female = pool.filter((v) => femaleHints.some((k) => v.name.toLowerCase().includes(k)));
+    const male = pool.filter((v) => maleHints.some((k) => v.name.toLowerCase().includes(k)));
+    if (index % 2 === 0 && female.length > 0) return female[0];
+    if (index % 2 === 1 && male.length > 0) return male[0];
+    return pool[index % pool.length];
+  };
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -71,6 +100,34 @@ export default function LessonPage() {
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
   }, [status, session, router, lessonId]);
+
+  useEffect(() => {
+    if (!exercises[currentIndex]) return;
+    const ex = exercises[currentIndex];
+    if (ex.type === "reorder_words") {
+      const words = (ex.options as { words: string[] } | undefined)?.words ?? [];
+      setReorderAvailable(words);
+      setReorderSelected([]);
+      setUserAnswer("");
+    }
+  }, [currentIndex, exercises]);
+
+  const handleReorderPick = (word: string, idx: number) => {
+    if (feedback) return;
+    const newAvailable = reorderAvailable.filter((_, i) => i !== idx);
+    const newSelected = [...reorderSelected, word];
+    setReorderAvailable(newAvailable);
+    setReorderSelected(newSelected);
+    setUserAnswer(newSelected.join(" "));
+  };
+
+  const handleReorderRemove = (word: string, idx: number) => {
+    if (feedback) return;
+    const newSelected = reorderSelected.filter((_, i) => i !== idx);
+    setReorderAvailable([...reorderAvailable, word]);
+    setReorderSelected(newSelected);
+    setUserAnswer(newSelected.join(" "));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -103,6 +160,8 @@ export default function LessonPage() {
   const handleNext = () => {
     setFeedback(null);
     setUserAnswer("");
+    setReorderAvailable([]);
+    setReorderSelected([]);
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
@@ -181,10 +240,16 @@ export default function LessonPage() {
           <div className="bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm">
             <div className="mb-8">
               <span className="inline-block px-3 py-1 rounded-full bg-[rgb(255,239,234)] text-[rgb(255,55,1)] text-xs font-bold uppercase tracking-wider mb-4">
-                {currentExercise.type.replace("_", " ")}
+                {currentExercise.type === "listen_and_type" ? "LISTENING COMPREHENSION" : currentExercise.type.replaceAll("_", " ")}
               </span>
               <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
-                {currentExercise.question}
+                {currentExercise.type === "fill_gap"
+                  ? currentExercise.question.split(/(_+)/).map((part, i) =>
+                      /^_+$/.test(part)
+                        ? <span key={i} className="inline-block border-b-2 border-neutral-700 min-w-[80px] mx-1 align-bottom" />
+                        : part
+                    )
+                  : currentExercise.question}
               </h2>
             </div>
 
@@ -192,7 +257,16 @@ export default function LessonPage() {
               <div className="mb-8 p-4 bg-neutral-50 rounded-xl flex items-center gap-4">
                 <button 
                   type="button"
-                  onClick={() => currentExercise.content && new Audio(currentExercise.content).play()}
+                  onClick={() => {
+                    if (!currentExercise.content) return;
+                    const utterance = new SpeechSynthesisUtterance(currentExercise.content);
+                    utterance.lang = "en-US";
+                    utterance.rate = 0.9;
+                    const voice = pickVoice(currentIndex);
+                    if (voice) utterance.voice = voice;
+                    speechSynthesis.cancel();
+                    speechSynthesis.speak(utterance);
+                  }}
                   className="w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
                 >
                    <svg viewBox="0 0 24 24" fill="currentColor" width={24} height={24}>
@@ -207,27 +281,63 @@ export default function LessonPage() {
               <div className="mb-8">
                 {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" ? (
                   <div className="grid gap-3">
-                    {currentExercise.options?.options.map((opt) => (
-                      <button
-                        key={opt.key}
-                        type="button"
-                        onClick={() => !feedback && setUserAnswer(opt.key)}
-                        className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
-                          userAnswer === opt.key
-                            ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)]"
-                            : "border-neutral-100 hover:border-[#f8d7cc]"
-                        } ${feedback ? "opacity-60 cursor-default" : ""}`}
-                      >
-                        <div className="flex items-center gap-4">
-                          <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold ${
-                            userAnswer === opt.key ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"
-                          }`}>
-                            {opt.key.toUpperCase()}
-                          </span>
-                          <span className="text-[17px] font-medium text-neutral-800">{opt.text}</span>
-                        </div>
-                      </button>
-                    ))}
+                    {currentExercise.options?.options.map((opt) => {
+                      const submitValue = currentExercise.type === "odd_one_out" ? opt.text : opt.key;
+                      return (
+                        <button
+                          key={opt.key}
+                          type="button"
+                          onClick={() => !feedback && setUserAnswer(submitValue)}
+                          className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
+                            userAnswer === submitValue
+                              ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)]"
+                              : "border-neutral-100 hover:border-[#f8d7cc]"
+                          } ${feedback ? "opacity-60 cursor-default" : ""}`}
+                        >
+                          <div className="flex items-center gap-4">
+                            <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold ${
+                              userAnswer === submitValue ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"
+                            }`}>
+                              {opt.key.toUpperCase()}
+                            </span>
+                            <span className="text-[17px] font-medium text-neutral-800">{opt.text}</span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : currentExercise.type === "reorder_words" ? (
+                  <div className="space-y-4">
+                    {/* Available word tiles */}
+                    <div className="flex flex-wrap gap-3">
+                      {reorderAvailable.map((word, idx) => (
+                        <button
+                          key={`avail-${idx}`}
+                          type="button"
+                          onClick={() => handleReorderPick(word, idx)}
+                          className={`px-4 py-2 rounded-xl border-2 border-neutral-200 bg-white text-neutral-800 font-semibold text-lg transition-all hover:border-[rgb(255,55,1)] hover:scale-105 active:scale-95 ${feedback ? "cursor-default pointer-events-none opacity-50" : ""}`}
+                        >
+                          {word}
+                        </button>
+                      ))}
+                    </div>
+                    {/* Answer area */}
+                    <div className="min-h-[72px] p-3 rounded-xl border-2 border-neutral-100 bg-neutral-50 flex flex-wrap gap-2 items-center">
+                      {reorderSelected.length === 0 ? (
+                        <span className="text-neutral-400 text-sm">Tap words below to build the sentence…</span>
+                      ) : (
+                        reorderSelected.map((word, idx) => (
+                          <button
+                            key={`sel-${idx}`}
+                            type="button"
+                            onClick={() => handleReorderRemove(word, idx)}
+                            className={`px-4 py-2 rounded-xl border-2 border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)] font-semibold text-lg transition-all hover:scale-105 active:scale-95 ${feedback ? "cursor-default pointer-events-none" : ""}`}
+                          >
+                            {word}
+                          </button>
+                        ))
+                      )}
+                    </div>
                   </div>
                 ) : (
                   <input
