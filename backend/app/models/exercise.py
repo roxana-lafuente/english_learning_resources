@@ -15,12 +15,12 @@ if TYPE_CHECKING:
 
 
 class ExerciseType(str, enum.Enum):
+    FILL_GAP = "fill_gap"
     MULTIPLE_CHOICE = "multiple_choice"
-    FILL_BLANK = "fill_blank"
-    TRANSLATION = "translation"
-    LISTENING = "listening"
-    SPEAKING = "speaking"
-    REORDER = "reorder"
+    READING = "reading"
+    LISTEN_AND_TYPE = "listen_and_type"
+    REORDER_WORDS = "reorder_words"
+    ODD_ONE_OUT = "odd_one_out"
 
 
 class Exercise(Base, TimestampMixin):

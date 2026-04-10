@@ -1,0 +1,206 @@
+"""
+Shared test fixtures.
+
+Uses a dedicated `linguae_test` PostgreSQL database so tests never touch
+production data. All tables are created once per session and each test gets
+a transaction that is rolled back on teardown, keeping tests isolated without
+the cost of recreating the schema for every test.
+"""
+
+import uuid
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session, sessionmaker
+
+from app.database import get_db
+from app.main import app
+from app.models.base import Base
+from app.models.exercise import Exercise, ExerciseType
+from app.models.lesson import Lesson
+from app.models.topic import Topic
+from app.models.user import SubscriptionStatus, User
+
+# Matches the hardcoded placeholder in the submit endpoint
+PLACEHOLDER_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
+
+TEST_DATABASE_URL = "postgresql://rlafuente@localhost:5432/linguae_test"
+
+engine = create_engine(TEST_DATABASE_URL)
+TestingSessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
+
+
+# ---------------------------------------------------------------------------
+# Schema lifecycle — create once per test session, drop at the end
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="session", autouse=True)
+def setup_database():
+    Base.metadata.create_all(bind=engine)
+    yield
+    Base.metadata.drop_all(bind=engine)
+
+
+# ---------------------------------------------------------------------------
+# Per-test DB session — wraps every test in a rolled-back transaction
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def db() -> Session:
+    connection = engine.connect()
+    transaction = connection.begin()
+    session = Session(bind=connection)
+
+    yield session
+
+    session.close()
+    transaction.rollback()
+    connection.close()
+
+
+# ---------------------------------------------------------------------------
+# Placeholder user required by the submit endpoint (until auth is wired up)
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def placeholder_user(db: Session) -> User:
+    user = User(
+        id=PLACEHOLDER_USER_ID,
+        email="test@linguae.app",
+        subscription_status=SubscriptionStatus.FREE,
+    )
+    db.add(user)
+    db.flush()
+    return user
+
+
+# ---------------------------------------------------------------------------
+# FastAPI test client wired to the per-test session
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def client(db: Session, placeholder_user: User) -> TestClient:
+    def override_get_db():
+        yield db
+
+    app.dependency_overrides[get_db] = override_get_db
+    with TestClient(app) as c:
+        yield c
+    app.dependency_overrides.clear()
+
+
+# ---------------------------------------------------------------------------
+# Reusable data fixtures
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def topic(db: Session) -> Topic:
+    t = Topic(title="Daily Standup", order_index=1)
+    db.add(t)
+    db.flush()
+    return t
+
+
+@pytest.fixture
+def lesson(db: Session, topic: Topic) -> Lesson:
+    l = Lesson(topic_id=topic.id, title="Intro", difficulty_level=1)
+    db.add(l)
+    db.flush()
+    return l
+
+
+def _make_exercise(db: Session, lesson: Lesson, **kwargs) -> Exercise:
+    defaults = dict(
+        lesson_id=lesson.id,
+        question="Default question?",
+        correct_answer="answer",
+        difficulty_level=1,
+    )
+    defaults.update(kwargs)
+    ex = Exercise(**defaults)
+    db.add(ex)
+    db.flush()
+    return ex
+
+
+@pytest.fixture
+def fill_gap_exercise(db: Session, lesson: Lesson) -> Exercise:
+    return _make_exercise(
+        db,
+        lesson,
+        type=ExerciseType.FILL_GAP,
+        question="She is ___ to the office.",
+        correct_answer="going",
+        hint="Think present continuous.",
+        explanation="We use present continuous for ongoing actions.",
+    )
+
+
+@pytest.fixture
+def multiple_choice_exercise(db: Session, lesson: Lesson) -> Exercise:
+    return _make_exercise(
+        db,
+        lesson,
+        type=ExerciseType.MULTIPLE_CHOICE,
+        question="Which word means 'to fix a bug'?",
+        correct_answer="b",
+        options=[
+            {"key": "a", "text": "deploy"},
+            {"key": "b", "text": "patch"},
+            {"key": "c", "text": "merge"},
+        ],
+        explanation="'Patch' is the correct term for fixing a bug.",
+    )
+
+
+@pytest.fixture
+def reading_exercise(db: Session, lesson: Lesson) -> Exercise:
+    return _make_exercise(
+        db,
+        lesson,
+        type=ExerciseType.READING,
+        question="What does the team discuss in a daily standup?",
+        content="In a daily standup, the team discusses progress, plans, and blockers.",
+        correct_answer="progress, plans, and blockers",
+        explanation="These are the three pillars of a standup.",
+    )
+
+
+@pytest.fixture
+def listen_and_type_exercise(db: Session, lesson: Lesson) -> Exercise:
+    return _make_exercise(
+        db,
+        lesson,
+        type=ExerciseType.LISTEN_AND_TYPE,
+        question="Type what you hear.",
+        content="https://cdn.linguae.app/audio/sample.mp3",
+        correct_answer="The pull request is ready for review",
+        explanation="Listen carefully for technical terms.",
+    )
+
+
+@pytest.fixture
+def reorder_words_exercise(db: Session, lesson: Lesson) -> Exercise:
+    return _make_exercise(
+        db,
+        lesson,
+        type=ExerciseType.REORDER_WORDS,
+        question="Reorder the words to form a correct sentence.",
+        options=["review", "is", "The", "ready", "request", "pull", "for"],
+        correct_answer="The pull request is ready for review",
+        explanation="Subject + verb + complement is the standard order.",
+    )
+
+
+@pytest.fixture
+def odd_one_out_exercise(db: Session, lesson: Lesson) -> Exercise:
+    return _make_exercise(
+        db,
+        lesson,
+        type=ExerciseType.ODD_ONE_OUT,
+        question="Which word does NOT belong?",
+        options=["commit", "branch", "standup", "merge"],
+        correct_answer="standup",
+        explanation="'Standup' is a meeting, not a Git concept.",
+    )

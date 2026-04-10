@@ -1,0 +1,90 @@
+"""
+Validation logic for each exercise type.
+
+Each validator receives the user's raw answer string and the Exercise ORM object,
+and returns True if the answer is correct.
+
+Normalisation rules applied to all types unless noted:
+  - strip leading/trailing whitespace
+  - case-insensitive comparison
+"""
+
+from app.models.exercise import Exercise, ExerciseType
+
+
+def _normalise(text: str) -> str:
+    return text.strip().lower()
+
+
+def _validate_fill_gap(user_answer: str, exercise: Exercise) -> bool:
+    """Single blank: exact match after normalisation."""
+    return _normalise(user_answer) == _normalise(exercise.correct_answer)
+
+
+def _validate_multiple_choice(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User submits the option key (e.g. "b").
+    correct_answer stores the key of the right option.
+    """
+    return _normalise(user_answer) == _normalise(exercise.correct_answer)
+
+
+def _validate_reading(user_answer: str, exercise: Exercise) -> bool:
+    """
+    Comprehension question with a short written answer.
+    Normalised exact match; extend with fuzzy matching if needed later.
+    """
+    return _normalise(user_answer) == _normalise(exercise.correct_answer)
+
+
+def _validate_listen_and_type(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User transcribes audio. Punctuation-insensitive, case-insensitive comparison.
+    """
+    import re
+
+    def strip_punctuation(s: str) -> str:
+        return re.sub(r"[^\w\s]", "", s)
+
+    return strip_punctuation(_normalise(user_answer)) == strip_punctuation(
+        _normalise(exercise.correct_answer)
+    )
+
+
+def _validate_reorder_words(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User submits the sentence with words in the correct order as a plain string.
+    Collapse multiple spaces before comparing.
+    """
+    import re
+
+    def normalise_spaces(s: str) -> str:
+        return re.sub(r"\s+", " ", _normalise(s))
+
+    return normalise_spaces(user_answer) == normalise_spaces(exercise.correct_answer)
+
+
+def _validate_odd_one_out(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User submits the word/phrase they believe is the odd one out.
+    correct_answer stores that word/phrase.
+    """
+    return _normalise(user_answer) == _normalise(exercise.correct_answer)
+
+
+_VALIDATORS = {
+    ExerciseType.FILL_GAP: _validate_fill_gap,
+    ExerciseType.MULTIPLE_CHOICE: _validate_multiple_choice,
+    ExerciseType.READING: _validate_reading,
+    ExerciseType.LISTEN_AND_TYPE: _validate_listen_and_type,
+    ExerciseType.REORDER_WORDS: _validate_reorder_words,
+    ExerciseType.ODD_ONE_OUT: _validate_odd_one_out,
+}
+
+
+def validate_answer(user_answer: str, exercise: Exercise) -> bool:
+    """Dispatch to the correct validator for the exercise type."""
+    validator = _VALIDATORS.get(exercise.type)
+    if validator is None:
+        raise NotImplementedError(f"No validator for exercise type: {exercise.type}")
+    return validator(user_answer, exercise)

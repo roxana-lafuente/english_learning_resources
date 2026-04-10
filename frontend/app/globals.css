@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand palette */
+  --color-brand-red: #ff3701;
+  --color-brand-orange: #ff7101;
+  --color-brand-peach: rgb(255, 239, 234);
+  --color-brand-peach-mid: #f8d7cc;
+
+  /* Semantic aliases */
+  --color-background: #ffffff;
+  --color-foreground: #1a1a1a;
+
+  /* Font */
+  --font-sans: var(--font-poppins);
+}
+
+html {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}

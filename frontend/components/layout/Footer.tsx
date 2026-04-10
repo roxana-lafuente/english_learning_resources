@@ -1,0 +1,49 @@
+import Image from "next/image";
+import Link from "next/link";
+
+export default function Footer() {
+  return (
+    <footer className="bg-[#1a1a1a] text-white">
+      <div className="mx-auto max-w-6xl px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div>
+          <div className="mb-4">
+            <Image
+              src="/logo.svg"
+              alt="Lingua-e"
+              width={0}
+              height={0}
+              sizes="100vw"
+              style={{ width: "auto", height: "34px" }}
+              className="brightness-0 invert"
+            />
+          </div>
+          <p className="text-[16px] text-neutral-400 leading-relaxed">
+            English for software developers who are ready to be heard.
+          </p>
+        </div>
+
+        <div>
+          <h4 className="text-[17px] font-semibold mb-4">Product</h4>
+          <ul className="space-y-3 text-[16px] text-neutral-400">
+            <li><Link href="#how-it-works" className="hover:text-white transition-colors">How it works</Link></li>
+            <li><Link href="#topics" className="hover:text-white transition-colors">Topics</Link></li>
+            <li><Link href="#pricing" className="hover:text-white transition-colors">Pricing</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-[17px] font-semibold mb-4">Company</h4>
+          <ul className="space-y-3 text-[16px] text-neutral-400">
+            <li><Link href="/about" className="hover:text-white transition-colors">About</Link></li>
+            <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link></li>
+            <li><Link href="/terms" className="hover:text-white transition-colors">Terms</Link></li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-neutral-800 py-6 text-center text-[15px] text-neutral-500">
+        © {new Date().getFullYear()} Lingua-e. All rights reserved.
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,49 @@
+import Image from "next/image";
+import Link from "next/link";
+
+export default function Header() {
+  return (
+    <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
+      <div className="mx-auto max-w-6xl px-6 flex h-20 items-center justify-between">
+        <Link href="/" className="flex items-center shrink-0">
+          <Image
+            src="/logo.svg"
+            alt="Lingua-e"
+            width={0}
+            height={0}
+            sizes="100vw"
+            style={{ width: "auto", height: "52px" }}
+            priority
+          />
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700">
+          <Link href="#how-it-works" className="hover:text-[#ff3701] transition-colors">
+            How it works
+          </Link>
+          <Link href="#topics" className="hover:text-[#ff3701] transition-colors">
+            Topics
+          </Link>
+          <Link href="#pricing" className="hover:text-[#ff3701] transition-colors">
+            Pricing
+          </Link>
+        </nav>
+
+        <div className="flex items-center gap-4">
+          <Link
+            href="/login"
+            className="text-[17px] font-semibold text-[#ff3701] hover:underline"
+          >
+            Log in
+          </Link>
+          <Link
+            href="/signup"
+            className="rounded-xl bg-[#ff7101] px-6 py-3 text-[17px] font-semibold text-white shadow-sm hover:bg-[#e56500] transition-colors"
+          >
+            Sign up free
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
