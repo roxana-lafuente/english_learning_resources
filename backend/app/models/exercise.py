@@ -51,7 +51,7 @@ class Exercise(Base, TimestampMixin):
     explanation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     hint: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
-    # 1 (easiest) – 10 (hardest)
+    # CEFR band as integer 1–6 (A1…C2); API exposes `cefr_level` string only.
     difficulty_level: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
 
     # Relationships

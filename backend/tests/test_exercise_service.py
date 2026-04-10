@@ -86,25 +86,34 @@ class TestMultipleChoice:
 class TestReading:
     TYPE = ExerciseType.READING
 
-    def test_exact_match(self):
-        ex = _exercise(self.TYPE, "progress, plans, and blockers")
-        assert validate_answer("progress, plans, and blockers", ex) is True
+    def test_single_correct_key(self):
+        ex = _exercise(self.TYPE, "a")
+        assert validate_answer("a", ex) is True
+
+    def test_multiple_correct_keys(self):
+        ex = _exercise(self.TYPE, "a,c")
+        assert validate_answer("a,c", ex) is True
+        assert validate_answer("c,a", ex) is True
 
     def test_case_insensitive(self):
-        ex = _exercise(self.TYPE, "progress, plans, and blockers")
-        assert validate_answer("Progress, Plans, and Blockers", ex) is True
+        ex = _exercise(self.TYPE, "a,c")
+        assert validate_answer("A,C", ex) is True
 
     def test_strips_whitespace(self):
-        ex = _exercise(self.TYPE, "progress, plans, and blockers")
-        assert validate_answer("  progress, plans, and blockers  ", ex) is True
+        ex = _exercise(self.TYPE, "a, c")
+        assert validate_answer("  a , c  ", ex) is True
 
-    def test_wrong_answer(self):
-        ex = _exercise(self.TYPE, "progress, plans, and blockers")
-        assert validate_answer("blockers only", ex) is False
+    def test_wrong_keys(self):
+        ex = _exercise(self.TYPE, "a,c")
+        assert validate_answer("a,b", ex) is False
 
-    def test_incomplete_answer_fails(self):
-        ex = _exercise(self.TYPE, "progress, plans, and blockers")
-        assert validate_answer("progress", ex) is False
+    def test_missing_key_fails(self):
+        ex = _exercise(self.TYPE, "a,c")
+        assert validate_answer("a", ex) is False
+
+    def test_extra_key_fails(self):
+        ex = _exercise(self.TYPE, "a,c")
+        assert validate_answer("a,c,b", ex) is False
 
 
 # ---------------------------------------------------------------------------

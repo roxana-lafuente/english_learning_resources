@@ -21,7 +21,7 @@ interface Exercise {
     options: { key: string; text: string }[];
   };
   hint?: string;
-  difficulty_level: number;
+  cefr_level: string;
 }
 
 interface Feedback {
@@ -130,6 +130,15 @@ export default function LessonPage() {
     setUserAnswer(newSelected.join(" "));
   };
 
+  const toggleReadingOption = (key: string) => {
+    if (feedback) return;
+    const currentKeys = userAnswer ? userAnswer.split(",").map(k => k.trim()).filter(Boolean) : [];
+    const newKeys = currentKeys.includes(key)
+      ? currentKeys.filter(k => k !== key)
+      : [...currentKeys, key];
+    setUserAnswer(newKeys.join(","));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userAnswer || submitting) return;
@@ -192,9 +201,43 @@ export default function LessonPage() {
     );
   }
 
+  if (exercises.length === 0) {
+    return (
+      <>
+        <Header />
+        <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
+          <div className="max-w-md w-full bg-white rounded-3xl p-10 border-2 border-[#f8d7cc] text-center">
+            <h1 className="text-xl font-bold text-neutral-900 mb-3">
+              No exercises for your level
+            </h1>
+            <p className="text-neutral-600 mb-6 text-[15px] leading-relaxed">
+              This lesson has no content for your CEFR band yet (for example, C2 may still be
+              empty). You can change your level in onboarding or continue with another lesson.
+            </p>
+            <div className="flex flex-col gap-3">
+              <Link
+                href="/onboarding"
+                className="block w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-3 text-[15px] font-bold text-white shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              >
+                Update my level
+              </Link>
+              <Link
+                href={`/topics/${topicId}`}
+                className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-3 text-[15px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
+              >
+                Back to topic
+              </Link>
+            </div>
+          </div>
+        </main>
+      </>
+    );
+  }
+
   if (isFinished) {
     const total = exercises.length;
-    const passed = correctCount >= Math.max(3, Math.round(total * 0.6));
+    const passThreshold = Math.max(1, Math.ceil(total * 0.6));
+    const passed = correctCount >= passThreshold;
     return (
       <>
         <Header />
@@ -237,7 +280,7 @@ export default function LessonPage() {
             <p className="text-neutral-500 mb-8">
               {passed
                 ? `You got ${correctCount} out of ${total} correct. Great job!`
-                : `You got ${correctCount} out of ${total} correct. You need at least ${Math.max(3, Math.round(total * 0.6))} to pass — give it another try!`}
+                : `You got ${correctCount} out of ${total} correct. You need at least ${passThreshold} to pass — give it another try!`}
             </p>
             {passed ? (
               <Link
@@ -288,12 +331,14 @@ export default function LessonPage() {
           <div className="mb-10">
             <div className="flex justify-between items-center mb-2 text-sm font-semibold text-neutral-400">
               <span>Exercise {currentIndex + 1} of {exercises.length}</span>
-              <span>{Math.round(((currentIndex) / exercises.length) * 100)}%</span>
+              <span>
+                {Math.round((currentIndex / exercises.length) * 100)}%
+              </span>
             </div>
             <div className="w-full h-3 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
               <div
                 className="h-full bg-[rgb(255,55,1)] transition-all duration-500"
-                style={{ width: `${((currentIndex) / exercises.length) * 100}%` }}
+                style={{ width: `${(currentIndex / exercises.length) * 100}%` }}
               />
             </div>
           </div>
@@ -301,7 +346,7 @@ export default function LessonPage() {
           <div className="bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm">
             <div className="mb-8">
               <span className="inline-block px-3 py-1 rounded-full bg-[rgb(255,239,234)] text-[rgb(255,55,1)] text-xs font-bold uppercase tracking-wider mb-4">
-                {currentExercise.type === "listen_and_type" ? "LISTENING COMPREHENSION" : currentExercise.type.replaceAll("_", " ")}
+                {currentExercise.type === "listen_and_type" ? "LISTENING COMPREHENSION" : currentExercise.type === "fill_gap" ? "FILL THE GAP" : currentExercise.type === "reading" ? "READING COMPREHENSION" : currentExercise.type.replaceAll("_", " ")}
               </span>
               <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
                 {currentExercise.type === "fill_gap"
@@ -312,6 +357,9 @@ export default function LessonPage() {
                     )
                   : currentExercise.question}
               </h2>
+              {currentExercise.type === "reading" && (
+                <p className="text-sm font-medium text-neutral-500 mt-2 italic">Select all that apply</p>
+              )}
             </div>
 
             {currentExercise.type === "listen_and_type" && (
@@ -338,29 +386,58 @@ export default function LessonPage() {
               </div>
             )}
 
+            {currentExercise.type === "reading" && currentExercise.content && (
+              <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 text-[17px] text-neutral-800 leading-relaxed">
+                {currentExercise.content}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit}>
               <div className="mb-8">
-                {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" ? (
+                {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" || currentExercise.type === "reading" ? (
                   <div className="grid gap-3">
                     {currentExercise.options?.options.map((opt) => {
+                      const isReading = currentExercise.type === "reading";
                       const submitValue = currentExercise.type === "odd_one_out" ? opt.text : opt.key;
+                      
+                      const isSelected = isReading 
+                        ? (userAnswer ? userAnswer.split(",").includes(opt.key) : false)
+                        : userAnswer === submitValue;
+
                       return (
                         <button
                           key={opt.key}
                           type="button"
-                          onClick={() => !feedback && setUserAnswer(submitValue)}
+                          onClick={() => {
+                            if (feedback) return;
+                            if (isReading) {
+                              toggleReadingOption(opt.key);
+                            } else {
+                              setUserAnswer(submitValue);
+                            }
+                          }}
                           className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
-                            userAnswer === submitValue
+                            isSelected
                               ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)]"
                               : "border-neutral-100 hover:border-[#f8d7cc]"
                           } ${feedback ? "opacity-60 cursor-default" : ""}`}
                         >
                           <div className="flex items-center gap-4">
-                            <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold ${
-                              userAnswer === submitValue ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"
+                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold ${
+                              isSelected ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"
                             }`}>
-                              {opt.key.toUpperCase()}
-                            </span>
+                              {isReading ? (
+                                isSelected ? (
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" className="w-5 h-5">
+                                    <polyline points="20 6 9 17 4 12" />
+                                  </svg>
+                                ) : (
+                                  <span className="w-4 h-4 rounded border-2 border-neutral-300" />
+                                )
+                              ) : (
+                                opt.key.toUpperCase()
+                              )}
+                            </div>
                             <span className="text-[17px] font-medium text-neutral-800">{opt.text}</span>
                           </div>
                         </button>

@@ -60,7 +60,7 @@ function makeExercise(overrides: object) {
   return {
     id: "ex-1",
     lesson_id: LESSON_ID,
-    difficulty_level: 1,
+    cefr_level: "A1",
     hint: "A hint",
     ...overrides,
   };
@@ -88,6 +88,25 @@ function mockFetch(exercise: object, submitResponse?: object) {
 async function waitForExercise() {
   await waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
 }
+
+// ---------------------------------------------------------------------------
+// Empty lesson (e.g. CEFR band has no exercises yet)
+// ---------------------------------------------------------------------------
+
+describe("empty exercise list", () => {
+  it("shows a message and links when the API returns no exercises", async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ exercises: [], total: 0 }),
+    } as Response);
+    render(<LessonPage />);
+    expect(
+      await screen.findByRole("heading", { name: /no exercises for your level/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /update my level/i })).toHaveAttribute("href", "/onboarding");
+    expect(screen.getByRole("link", { name: /back to topic/i })).toHaveAttribute("href", "/topics/topic-1");
+  });
+});
 
 // ---------------------------------------------------------------------------
 // fill_gap
@@ -241,6 +260,14 @@ describe("reading exercise", () => {
     type: "reading",
     question: "What does the team discuss in a daily standup?",
     content: "In a daily standup, the team discusses progress, plans, and blockers.",
+    options: {
+      options: [
+        { key: "a", text: "progress" },
+        { key: "b", text: "plans" },
+        { key: "c", text: "blockers" },
+        { key: "d", text: "lunch" },
+      ],
+    },
   });
 
   it("renders the question text", async () => {
@@ -249,28 +276,45 @@ describe("reading exercise", () => {
     expect(await screen.findByText(/what does the team discuss/i)).toBeInTheDocument();
   });
 
-  it("renders a text input for the answer", async () => {
+  it("renders all option buttons", async () => {
     mockFetch(exercise);
     render(<LessonPage />);
-    expect(await screen.findByPlaceholderText(/type your answer/i)).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /progress/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /plans/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /blockers/i })).toBeInTheDocument();
   });
 
-  it("shows Correct! on a correct answer", async () => {
-    mockFetch(exercise, { is_correct: true, correct_answer: "progress, plans, and blockers", explanation: null, hint: null });
+  it("renders 'Select all that apply' hint", async () => {
+    mockFetch(exercise);
     render(<LessonPage />);
-    const input = await screen.findByPlaceholderText(/type your answer/i);
-    await userEvent.type(input, "progress, plans, and blockers");
+    expect(await screen.findByText(/select all that apply/i)).toBeInTheDocument();
+  });
+
+  it("shows Correct! on selecting multiple correct options", async () => {
+    mockFetch(exercise, { is_correct: true, correct_answer: "a,b,c", explanation: null, hint: null });
+    render(<LessonPage />);
+    await userEvent.click(await screen.findByRole("button", { name: /progress/i }));
+    await userEvent.click(screen.getByRole("button", { name: /plans/i }));
+    await userEvent.click(screen.getByRole("button", { name: /blockers/i }));
     await userEvent.click(screen.getByRole("button", { name: /check answer/i }));
     expect(await screen.findByText(/correct!/i)).toBeInTheDocument();
+    
+    const submitCall = fetchMock.mock.calls[1];
+    const body = JSON.parse(submitCall[1]?.body as string);
+    const keys = body.user_answer.split(",");
+    expect(keys).toContain("a");
+    expect(keys).toContain("b");
+    expect(keys).toContain("c");
+    expect(keys).toHaveLength(3);
   });
 
-  it("shows Not quite right on a wrong answer", async () => {
-    mockFetch(exercise, { is_correct: false, correct_answer: "progress, plans, and blockers", explanation: null, hint: "Three things." });
+  it("allows toggling options", async () => {
+    mockFetch(exercise);
     render(<LessonPage />);
-    const input = await screen.findByPlaceholderText(/type your answer/i);
-    await userEvent.type(input, "blockers only");
-    await userEvent.click(screen.getByRole("button", { name: /check answer/i }));
-    expect(await screen.findByText(/not quite right/i)).toBeInTheDocument();
+    const progressBtn = await screen.findByRole("button", { name: /progress/i });
+    await userEvent.click(progressBtn);
+    await userEvent.click(progressBtn); // Toggle off
+    expect(screen.getByRole("button", { name: /check answer/i })).toBeDisabled();
   });
 });
 
@@ -479,7 +523,7 @@ describe("finish screen", () => {
       lesson_id: LESSON_ID,
       type: "fill_gap",
       question: `Question ${i + 1}: ___`,
-      difficulty_level: 1,
+      cefr_level: "A1",
       hint: null,
     }));
   }

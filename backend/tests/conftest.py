@@ -20,13 +20,13 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.database import get_db
-from app.dependencies.auth import get_current_user
+from app.dependencies.auth import get_current_user, get_optional_user
 from app.main import app
 from app.models.base import Base
 from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.topic import Topic
-from app.models.user import SubscriptionStatus, User
+from app.models.user import CEFRLevel, SubscriptionStatus, User
 
 # Matches the hardcoded placeholder in the submit endpoint
 PLACEHOLDER_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
@@ -93,8 +93,46 @@ def client(db: Session, placeholder_user: User) -> TestClient:
     def override_get_current_user():
         return placeholder_user
 
+    def override_get_optional_user():
+        return None
+
     app.dependency_overrides[get_db] = override_get_db
     app.dependency_overrides[get_current_user] = override_get_current_user
+    app.dependency_overrides[get_optional_user] = override_get_optional_user
+    with TestClient(app) as c:
+        yield c
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def user_a2(db: Session) -> User:
+    u = User(
+        id=uuid.UUID("00000000-0000-0000-0000-000000000002"),
+        email="a2@linguae.app",
+        subscription_status=SubscriptionStatus.FREE,
+        level=CEFRLevel.A2,
+    )
+    db.add(u)
+    db.flush()
+    return u
+
+
+@pytest.fixture
+def client_level_a2(db: Session, user_a2: User) -> TestClient:
+    """Auth + optional user both resolve to user_a2 (CEFR A2 → difficulty 2)."""
+
+    def override_get_db():
+        yield db
+
+    def override_get_current_user():
+        return user_a2
+
+    def override_get_optional_user():
+        return user_a2
+
+    app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = override_get_current_user
+    app.dependency_overrides[get_optional_user] = override_get_optional_user
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
@@ -114,10 +152,10 @@ def topic(db: Session) -> Topic:
 
 @pytest.fixture
 def lesson(db: Session, topic: Topic) -> Lesson:
-    l = Lesson(topic_id=topic.id, title="Intro", difficulty_level=1)
-    db.add(l)
+    lesson_row = Lesson(topic_id=topic.id, title="Intro", difficulty_level=1)
+    db.add(lesson_row)
     db.flush()
-    return l
+    return lesson_row
 
 
 # ---------------------------------------------------------------------------

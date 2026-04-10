@@ -31,10 +31,13 @@ def _validate_multiple_choice(user_answer: str, exercise: Exercise) -> bool:
 
 def _validate_reading(user_answer: str, exercise: Exercise) -> bool:
     """
-    Comprehension question with a short written answer.
-    Normalised exact match; extend with fuzzy matching if needed later.
+    Comprehension question with multiple choice options where one or more can be correct.
+    User submits comma-separated keys (e.g. "a,c").
+    correct_answer stores comma-separated keys of all right options.
     """
-    return _normalise(user_answer) == _normalise(exercise.correct_answer)
+    user_keys = {k.strip().lower() for k in user_answer.split(",") if k.strip()}
+    correct_keys = {k.strip().lower() for k in exercise.correct_answer.split(",") if k.strip()}
+    return user_keys == correct_keys
 
 
 def _validate_listen_and_type(user_answer: str, exercise: Exercise) -> bool:

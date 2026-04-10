@@ -11,7 +11,6 @@ One correct + one incorrect submission is tested for every exercise type.
 
 import uuid
 
-import pytest
 from fastapi.testclient import TestClient
 
 from app.models.exercise import Exercise
@@ -52,11 +51,29 @@ class TestListExercises:
 
         _make_exercise(db, lesson, type=ExerciseType.FILL_GAP, difficulty_level=5)
         _make_exercise(db, lesson, type=ExerciseType.FILL_GAP, difficulty_level=2)
-        _make_exercise(db, lesson, type=ExerciseType.FILL_GAP, difficulty_level=8)
+        _make_exercise(db, lesson, type=ExerciseType.FILL_GAP, difficulty_level=6)
 
         resp = client.get(f"/api/v1/lessons/{lesson.id}/exercises")
-        levels = [e["difficulty_level"] for e in resp.json()["exercises"]]
-        assert levels == sorted(levels)
+        bands = [e["cefr_level"] for e in resp.json()["exercises"]]
+        assert bands == sorted(bands)
+
+    def test_filters_by_user_cefr_level(
+        self, client_level_a2: TestClient, db, lesson: Lesson
+    ):
+        from app.models.exercise import ExerciseType
+        from tests.conftest import _make_exercise
+
+        _make_exercise(db, lesson, type=ExerciseType.FILL_GAP, difficulty_level=1)
+        ex2 = _make_exercise(
+            db, lesson, type=ExerciseType.FILL_GAP, difficulty_level=2
+        )
+
+        resp = client_level_a2.get(f"/api/v1/lessons/{lesson.id}/exercises")
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["total"] == 1
+        assert data["exercises"][0]["id"] == str(ex2.id)
+        assert data["exercises"][0]["cefr_level"] == "A2"
 
 
 # ---------------------------------------------------------------------------
@@ -80,6 +97,13 @@ class TestGetExercise:
     def test_returns_404_for_unknown_id(self, client: TestClient):
         resp = client.get(f"/api/v1/exercises/{uuid.uuid4()}")
         assert resp.status_code == 404
+
+    def test_403_when_level_mismatch(
+        self, client_level_a2: TestClient, fill_gap_exercise: Exercise
+    ):
+        assert fill_gap_exercise.difficulty_level == 1
+        resp = client_level_a2.get(f"/api/v1/exercises/{fill_gap_exercise.id}")
+        assert resp.status_code == 403
 
 
 # ---------------------------------------------------------------------------
@@ -233,3 +257,9 @@ class TestSubmitAnswer:
     ):
         resp = self._submit(client, odd_one_out_exercise, "commit")
         assert resp.json()["is_correct"] is False
+
+    def test_submit_403_when_level_mismatch(
+        self, client_level_a2: TestClient, fill_gap_exercise: Exercise
+    ):
+        resp = self._submit(client_level_a2, fill_gap_exercise, "going")
+        assert resp.status_code == 403
