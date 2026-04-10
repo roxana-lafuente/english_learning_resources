@@ -5,8 +5,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.dependencies.auth import get_current_user
 from app.models.attempt import Attempt
 from app.models.exercise import Exercise
+from app.models.user import User
 from app.schemas.exercise import ExerciseListOut, ExerciseOut, SubmitAnswerIn, SubmitAnswerOut
 from app.services.exercise import validate_answer
 
@@ -52,9 +54,8 @@ def get_exercise(exercise_id: uuid.UUID, db: Session = Depends(get_db)) -> Exerc
 def submit_answer(
     exercise_id: uuid.UUID,
     body: SubmitAnswerIn,
-    # TODO: replace with real auth dependency once auth is implemented
-    user_id: uuid.UUID = uuid.UUID("00000000-0000-0000-0000-000000000001"),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ) -> SubmitAnswerOut:
     exercise = db.get(Exercise, exercise_id)
     if not exercise:
@@ -63,7 +64,7 @@ def submit_answer(
     is_correct = validate_answer(body.user_answer, exercise)
 
     attempt = Attempt(
-        user_id=user_id,
+        user_id=current_user.id,
         exercise_id=exercise_id,
         user_answer=body.user_answer,
         is_correct=is_correct,
