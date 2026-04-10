@@ -1,0 +1,75 @@
+import enum
+import uuid
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
+
+from sqlalchemy import ForeignKey, Index, Integer, String, Text
+from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from .base import Base, TimestampMixin, new_uuid
+
+if TYPE_CHECKING:
+    from .attempt import Attempt
+    from .lesson import Lesson
+    from .translation import Translation
+
+
+class ExerciseType(str, enum.Enum):
+    MULTIPLE_CHOICE = "multiple_choice"
+    FILL_BLANK = "fill_blank"
+    TRANSLATION = "translation"
+    LISTENING = "listening"
+    SPEAKING = "speaking"
+    REORDER = "reorder"
+
+
+class Exercise(Base, TimestampMixin):
+    __tablename__ = "exercises"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=new_uuid
+    )
+    lesson_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("lessons.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    type: Mapped[ExerciseType] = mapped_column(
+        String(50), nullable=False
+    )
+
+    # All text fields default to English
+    question: Mapped[str] = mapped_column(Text, nullable=False)
+    # Additional media reference (e.g. audio URL, image URL)
+    content: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    correct_answer: Mapped[str] = mapped_column(Text, nullable=False)
+
+    # For multiple-choice: [{"key": "a", "text": "..."}]
+    # For reorder: [{"index": 0, "text": "..."}]
+    options: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSONB, nullable=True)
+
+    explanation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    hint: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+
+    # 1 (easiest) – 10 (hardest)
+    difficulty_level: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+
+    # Relationships
+    lesson: Mapped["Lesson"] = relationship(back_populates="exercises")
+    translations: Mapped[List["Translation"]] = relationship(
+        back_populates="exercise",
+        cascade="all, delete-orphan",
+        foreign_keys="Translation.exercise_id",
+    )
+    attempts: Mapped[List["Attempt"]] = relationship(
+        back_populates="exercise", cascade="all, delete-orphan"
+    )
+
+    __table_args__ = (
+        Index("ix_exercises_lesson_id", "lesson_id"),
+        Index("ix_exercises_type", "type"),
+        Index("ix_exercises_difficulty_level", "difficulty_level"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<Exercise id={self.id} type={self.type} lesson_id={self.lesson_id}>"

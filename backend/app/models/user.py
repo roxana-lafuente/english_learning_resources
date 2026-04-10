@@ -1,0 +1,107 @@
+import enum
+import uuid
+from datetime import datetime
+from typing import TYPE_CHECKING, List, Optional
+
+from sqlalchemy import DateTime, Enum, Index, Integer, String, Text
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from .base import Base, TimestampMixin, new_uuid
+
+if TYPE_CHECKING:
+    from .attempt import Attempt
+    from .payment import Payment
+    from .progress import UserProgress
+    from .subscription import Subscription
+
+
+class CEFRLevel(str, enum.Enum):
+    A1 = "A1"
+    A2 = "A2"
+    B1 = "B1"
+    B2 = "B2"
+    C1 = "C1"
+    C2 = "C2"
+
+
+class NativeLanguage(str, enum.Enum):
+    ES = "es"
+    IT = "it"
+    EN = "en"
+
+
+class SubscriptionStatus(str, enum.Enum):
+    FREE = "free"
+    PAID = "paid"
+
+
+class OAuthProvider(str, enum.Enum):
+    GOOGLE = "google"
+    MICROSOFT = "microsoft"
+
+
+class User(Base, TimestampMixin):
+    __tablename__ = "users"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=new_uuid
+    )
+    email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
+    password_hash: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+
+    level: Mapped[Optional[CEFRLevel]] = mapped_column(
+        Enum(CEFRLevel, name="cefr_level"), nullable=True
+    )
+    streak_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+
+    last_login_date: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    last_practice_date: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+    native_language: Mapped[Optional[NativeLanguage]] = mapped_column(
+        Enum(NativeLanguage, name="native_language"), nullable=True
+    )
+    main_goal: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+
+    subscription_status: Mapped[SubscriptionStatus] = mapped_column(
+        Enum(SubscriptionStatus, name="subscription_status"),
+        default=SubscriptionStatus.FREE,
+        nullable=False,
+    )
+
+    # OAuth fields — both null for password-based accounts
+    provider: Mapped[Optional[OAuthProvider]] = mapped_column(
+        Enum(OAuthProvider, name="oauth_provider"), nullable=True
+    )
+    provider_account_id: Mapped[Optional[str]] = mapped_column(
+        String(255), nullable=True
+    )
+
+    # Relationships
+    subscriptions: Mapped[List["Subscription"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    payments: Mapped[List["Payment"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    progress: Mapped[List["UserProgress"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    attempts: Mapped[List["Attempt"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+
+    __table_args__ = (
+        # Fast OAuth lookups
+        Index("ix_users_provider_account", "provider", "provider_account_id"),
+        # Leaderboard / streak queries
+        Index("ix_users_streak_count", "streak_count"),
+        Index("ix_users_last_practice_date", "last_practice_date"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<User id={self.id} email={self.email}>"

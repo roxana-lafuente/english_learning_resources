@@ -1,0 +1,31 @@
+import uuid
+from typing import TYPE_CHECKING, List, Optional
+
+from sqlalchemy import Integer, String, Text
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from .base import Base, TimestampMixin, new_uuid
+
+if TYPE_CHECKING:
+    from .lesson import Lesson
+
+
+class Topic(Base, TimestampMixin):
+    __tablename__ = "topics"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=new_uuid
+    )
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    # Controls display order in the topic browser
+    order_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+    # Relationships
+    lessons: Mapped[List["Lesson"]] = relationship(
+        back_populates="topic", cascade="all, delete-orphan", order_by="Lesson.difficulty_level"
+    )
+
+    def __repr__(self) -> str:
+        return f"<Topic id={self.id} title={self.title!r}>"
