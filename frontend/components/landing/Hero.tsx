@@ -47,7 +47,7 @@ export default function Hero() {
         <div className="mx-auto max-w-3xl grid grid-cols-3 gap-8 text-center">
           {[
             { stat: "10,000+", label: "interactive exercises" },
-            { stat: "6 topics", label: "covering real work scenarios" },
+            { stat: "13+ topics", label: "covering real work scenarios" },
             { stat: "5 min/day", label: "is all it takes" },
           ].map(({ stat, label }) => (
             <div key={stat}>

@@ -1,7 +1,12 @@
+"use client";
+
+import { signOut, useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Header() {
+  const { data: session, status } = useSession();
+
   return (
     <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
       <div className="mx-auto max-w-6xl px-6 flex h-20 items-center justify-between">
@@ -18,30 +23,57 @@ export default function Header() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700">
-          <Link href="#how-it-works" className="hover:text-[#ff3701] transition-colors">
-            How it works
-          </Link>
-          <Link href="#topics" className="hover:text-[#ff3701] transition-colors">
-            Topics
-          </Link>
-          <Link href="#pricing" className="hover:text-[#ff3701] transition-colors">
-            Pricing
-          </Link>
+          {status === "authenticated" ? (
+            <>
+              <Link href="/topics" className="hover:text-[#ff3701] transition-colors">
+                Topics
+              </Link>
+              <Link href="/leaderboard" className="hover:text-[#ff3701] transition-colors">
+                Leaderboard
+              </Link>
+              <Link href="/account" className="hover:text-[#ff3701] transition-colors">
+                Account
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link href="/#how-it-works" className="hover:text-[#ff3701] transition-colors">
+                How it works
+              </Link>
+              <Link href="/#topics" className="hover:text-[#ff3701] transition-colors">
+                Topics
+              </Link>
+              <Link href="/#pricing" className="hover:text-[#ff3701] transition-colors">
+                Pricing
+              </Link>
+            </>
+          )}
         </nav>
 
         <div className="flex items-center gap-4">
-          <Link
-            href="/login"
-            className="text-[17px] font-semibold text-[#ff3701] hover:underline"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/signup"
-            className="rounded-xl bg-[#ff7101] px-6 py-3 text-[17px] font-semibold text-white shadow-sm hover:bg-[#e56500] transition-colors"
-          >
-            Sign up free
-          </Link>
+          {status === "authenticated" ? (
+            <button
+              onClick={() => signOut({ callbackUrl: "/" })}
+              className="text-[17px] font-semibold text-[#ff3701] hover:underline"
+            >
+              Log out
+            </button>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="text-[17px] font-semibold text-[#ff3701] hover:underline"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/signup"
+                className="rounded-xl bg-[#ff7101] px-6 py-3 text-[17px] font-semibold text-white shadow-sm hover:bg-[#e56500] transition-colors"
+              >
+                Sign up free
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>

@@ -1,5 +1,6 @@
 "use client";
 
+import Header from "@/components/layout/Header";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -86,101 +87,110 @@ export default function TopicDetailPage() {
 
   if (status === "loading" || loading) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
-        <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
-      </main>
+      <>
+        <Header />
+        <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
+          <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
+        </main>
+      </>
     );
   }
 
   if (error) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
-        <div className="text-center">
-          <p className="text-neutral-500 mb-4">{error}</p>
-          <Link href="/topics" className="text-[#ff3701] font-semibold hover:underline">
-            ← Back to topics
-          </Link>
-        </div>
-      </main>
+      <>
+        <Header />
+        <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
+          <div className="text-center">
+            <p className="text-neutral-500 mb-4">{error}</p>
+            <Link href="/topics" className="text-[#ff3701] font-semibold hover:underline">
+              ← Back to topics
+            </Link>
+          </div>
+        </main>
+      </>
     );
   }
 
   if (!detail) return null;
 
   return (
-    <main className="min-h-screen bg-[#f8f5f0] px-6 py-14">
-      <div className="mx-auto max-w-2xl">
-        {/* Back */}
-        <Link
-          href="/topics"
-          className="inline-flex items-center gap-1 text-sm font-medium text-neutral-500 hover:text-neutral-800 transition-colors mb-10"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
-            <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z" />
-          </svg>
-          All topics
-        </Link>
+    <>
+      <Header />
+      <main className="min-h-screen bg-[#f8f5f0] px-6 py-14">
+        <div className="mx-auto max-w-2xl">
+          {/* Back */}
+          <Link
+            href="/topics"
+            className="inline-flex items-center gap-1 text-sm font-medium text-neutral-500 hover:text-neutral-800 transition-colors mb-10"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+              <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z" />
+            </svg>
+            All topics
+          </Link>
 
-        {/* Header */}
-        <div className="mb-10">
-          <h1 className="text-[36px] font-extrabold text-neutral-900 mb-3">
-            {detail.topic_title}
-          </h1>
-          {detail.topic_description && (
-            <p className="text-[18px] text-neutral-500 leading-relaxed">
-              {detail.topic_description}
+          {/* Header */}
+          <div className="mb-10">
+            <h1 className="text-[36px] font-extrabold text-neutral-900 mb-3">
+              {detail.topic_title}
+            </h1>
+            {detail.topic_description && (
+              <p className="text-[18px] text-neutral-500 leading-relaxed">
+                {detail.topic_description}
+              </p>
+            )}
+          </div>
+
+          {/* Lessons */}
+          {detail.lessons.length === 0 ? (
+            <p className="text-neutral-400 text-[16px]">
+              No lessons yet — check back soon.
             </p>
-          )}
-        </div>
+          ) : (
+            <div className="flex flex-col gap-4">
+              {detail.lessons.map((lesson, i) => (
+                <div
+                  key={lesson.id}
+                  className="flex items-center justify-between rounded-2xl border-2 border-[#f8d7cc] bg-white px-7 py-5 hover:border-[#ff7101] hover:shadow-sm transition-all"
+                >
+                  <div className="flex items-center gap-5">
+                    {/* Step number */}
+                    <span className="w-9 h-9 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center text-[#ff3701] font-bold text-[15px] shrink-0">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <p className="text-[17px] font-semibold text-neutral-900">
+                        {lesson.title ?? `Lesson ${i + 1}`}
+                      </p>
+                      <p className="text-[14px] text-neutral-400 mt-0.5">
+                        {lesson.exercise_count} exercise{lesson.exercise_count !== 1 ? "s" : ""}
+                      </p>
+                    </div>
+                  </div>
 
-        {/* Lessons */}
-        {detail.lessons.length === 0 ? (
-          <p className="text-neutral-400 text-[16px]">
-            No lessons yet — check back soon.
-          </p>
-        ) : (
-          <div className="flex flex-col gap-4">
-            {detail.lessons.map((lesson, i) => (
-              <div
-                key={lesson.id}
-                className="flex items-center justify-between rounded-2xl border-2 border-[#f8d7cc] bg-white px-7 py-5 hover:border-[#ff7101] hover:shadow-sm transition-all"
-              >
-                <div className="flex items-center gap-5">
-                  {/* Step number */}
-                  <span className="w-9 h-9 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center text-[#ff3701] font-bold text-[15px] shrink-0">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <p className="text-[17px] font-semibold text-neutral-900">
-                      {lesson.title ?? `Lesson ${i + 1}`}
-                    </p>
-                    <p className="text-[14px] text-neutral-400 mt-0.5">
-                      {lesson.exercise_count} exercise{lesson.exercise_count !== 1 ? "s" : ""}
-                    </p>
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`rounded-full px-3 py-1 text-[13px] font-medium ${difficultyColor(lesson.difficulty_level)}`}
+                    >
+                      {difficultyLabel(lesson.difficulty_level)}
+                    </span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      width={20}
+                      height={20}
+                      className="text-neutral-300"
+                    >
+                      <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+                    </svg>
                   </div>
                 </div>
-
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`rounded-full px-3 py-1 text-[13px] font-medium ${difficultyColor(lesson.difficulty_level)}`}
-                  >
-                    {difficultyLabel(lesson.difficulty_level)}
-                  </span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    width={20}
-                    height={20}
-                    className="text-neutral-300"
-                  >
-                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
-                  </svg>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </main>
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+    </>
   );
 }

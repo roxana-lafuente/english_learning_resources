@@ -1,5 +1,6 @@
 "use client";
 
+import Header from "@/components/layout/Header";
 import IconBadge from "@/components/IconBadge";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
@@ -119,61 +120,67 @@ export default function TopicsPage() {
 
   if (status === "loading" || loading) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
-        <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
-      </main>
+      <>
+        <Header />
+        <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
+          <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
+        </main>
+      </>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f5f0] px-6 py-14">
-      <div className="mx-auto max-w-6xl">
-        {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-[40px] font-extrabold text-neutral-900 mb-3">
-            Learning paths
-          </h1>
-          <p className="text-[18px] text-neutral-500">
-            Choose a topic and start practising the English you use every day at work.
-          </p>
+    <>
+      <Header />
+      <main className="min-h-screen bg-[#f8f5f0] px-6 py-14">
+        <div className="mx-auto max-w-6xl">
+          {/* Header */}
+          <div className="mb-12">
+            <h1 className="text-[40px] font-extrabold text-neutral-900 mb-3">
+              Learning paths
+            </h1>
+            <p className="text-[18px] text-neutral-500">
+              Choose a topic and start practising the English you use every day at work.
+            </p>
+          </div>
+
+          {error && (
+            <p className="mb-8 text-red-500 text-sm">{error}</p>
+          )}
+
+          {/* Topic grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {topics.map((topic) => (
+              <Link
+                key={topic.id}
+                href={`/topics/${topic.id}`}
+                className="group flex flex-col rounded-2xl border-2 border-[#f8d7cc] bg-white p-8 hover:border-[#ff7101] hover:shadow-md transition-all"
+              >
+                <IconBadge>
+                  {TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}
+                </IconBadge>
+
+                <h2 className="text-[22px] font-bold text-[#1a1a1a] mb-2">
+                  {topic.title}
+                </h2>
+                <p className="text-[16px] text-neutral-600 leading-relaxed mb-6 flex-1">
+                  {topic.description}
+                </p>
+
+                <div className="flex items-center justify-between text-[15px] text-neutral-500">
+                  <span>{topic.lesson_count} lesson{topic.lesson_count !== 1 ? "s" : ""}</span>
+                  <span className="flex items-center gap-1 text-[#ff3701] font-semibold group-hover:gap-2 transition-all">
+                    Start
+                    <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                      <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
-
-        {error && (
-          <p className="mb-8 text-red-500 text-sm">{error}</p>
-        )}
-
-        {/* Topic grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {topics.map((topic) => (
-            <Link
-              key={topic.id}
-              href={`/topics/${topic.id}`}
-              className="group flex flex-col rounded-2xl border-2 border-[#f8d7cc] bg-white p-8 hover:border-[#ff7101] hover:shadow-md transition-all"
-            >
-              <IconBadge>
-                {TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}
-              </IconBadge>
-
-              <h2 className="text-[22px] font-bold text-[#1a1a1a] mb-2">
-                {topic.title}
-              </h2>
-              <p className="text-[16px] text-neutral-600 leading-relaxed mb-6 flex-1">
-                {topic.description}
-              </p>
-
-              <div className="flex items-center justify-between text-[15px] text-neutral-500">
-                <span>{topic.lesson_count} lesson{topic.lesson_count !== 1 ? "s" : ""}</span>
-                <span className="flex items-center gap-1 text-[#ff3701] font-semibold group-hover:gap-2 transition-all">
-                  Start
-                  <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
-                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
-                  </svg>
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
