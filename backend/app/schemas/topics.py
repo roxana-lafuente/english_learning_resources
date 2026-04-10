@@ -1,0 +1,34 @@
+import uuid
+from typing import List, Optional
+
+from pydantic import BaseModel, ConfigDict
+
+
+class LessonOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    title: Optional[str]
+    difficulty_level: int
+    exercise_count: int
+
+
+class TopicOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    title: str
+    description: Optional[str]
+    order_index: int
+    lesson_count: int
+
+
+class TopicListOut(BaseModel):
+    topics: List[TopicOut]
+
+
+class LessonListOut(BaseModel):
+    topic_id: uuid.UUID
+    topic_title: str
+    topic_description: Optional[str]
+    lessons: List[LessonOut]
