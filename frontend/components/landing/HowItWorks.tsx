@@ -44,7 +44,7 @@ export default function HowItWorks() {
               key={step.number}
               className="flex gap-6 rounded-2xl bg-white p-8 shadow-sm"
             >
-              <div className="text-[52px] font-extrabold text-[#ff3701]/20 leading-none shrink-0 select-none">
+              <div className="text-[52px] font-extrabold text-[#ff3701] leading-none shrink-0 select-none">
                 {step.number}
               </div>
               <div>

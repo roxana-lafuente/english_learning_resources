@@ -13,8 +13,7 @@ export default function Footer() {
               width={0}
               height={0}
               sizes="100vw"
-              style={{ width: "auto", height: "34px" }}
-              className="brightness-0 invert"
+              style={{ width: "auto", height: "52px" }}
             />
           </div>
           <p className="text-[16px] text-neutral-400 leading-relaxed">
@@ -41,8 +40,17 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-neutral-800 py-6 text-center text-[15px] text-neutral-500">
-        © {new Date().getFullYear()} Lingua-e. All rights reserved.
+      <div className="border-t border-neutral-800 py-6 text-center text-[15px] text-neutral-500 space-y-2">
+        <p>© {new Date().getFullYear()} Lingua-e. All rights reserved.</p>
+        <p>
+          Made with ❤️ by{" "}
+          <a
+            href="https://www.roxanalafuente.com/?utm_source=linguae"
+            className="text-neutral-400 hover:text-white transition-colors underline underline-offset-2"
+          >
+            Roxana Lafuente
+          </a>
+        </p>
       </div>
     </footer>
   );
