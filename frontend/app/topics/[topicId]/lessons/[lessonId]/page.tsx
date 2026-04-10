@@ -251,44 +251,46 @@ export default function LessonPage() {
                   {submitting ? "Checking..." : "Check answer"}
                 </button>
               ) : (
-                <div className={`p-6 rounded-2xl mb-8 ${feedback.is_correct ? "bg-emerald-50 border-2 border-emerald-100" : "bg-red-50 border-2 border-red-100"}`}>
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${feedback.is_correct ? "bg-emerald-100 text-emerald-600" : "bg-red-100 text-red-600"}`}>
-                      {feedback.is_correct ? (
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                      ) : (
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
-                          <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-                        </svg>
-                      )}
+                <>
+                  <div className={`p-6 rounded-2xl mb-6 ${feedback.is_correct ? "bg-emerald-50 border-2 border-emerald-100" : "bg-red-50 border-2 border-red-100"}`}>
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${feedback.is_correct ? "bg-emerald-100 text-emerald-600" : "bg-red-100 text-red-600"}`}>
+                        {feedback.is_correct ? (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
+                            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                          </svg>
+                        )}
+                      </div>
+                      <div>
+                        <h3 className={`text-lg font-bold ${feedback.is_correct ? "text-emerald-800" : "text-red-800"}`}>
+                          {feedback.is_correct ? "Correct!" : "Not quite right"}
+                        </h3>
+                        {!feedback.is_correct && (
+                          <p className="text-red-700 font-medium mt-1">
+                            Correct answer: <span className="font-bold">{feedback.correct_answer}</span>
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <div>
-                      <h3 className={`text-lg font-bold ${feedback.is_correct ? "text-emerald-800" : "text-red-800"}`}>
-                        {feedback.is_correct ? "Correct!" : "Not quite right"}
-                      </h3>
-                      {!feedback.is_correct && (
-                        <p className="text-red-700 font-medium mt-1">
-                          Correct answer: <span className="font-bold">{feedback.correct_answer}</span>
-                        </p>
-                      )}
-                    </div>
+                    {feedback.explanation && (
+                      <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700">
+                        <span className="font-bold block mb-1">Explanation:</span>
+                        {feedback.explanation}
+                      </div>
+                    )}
                   </div>
-                  {feedback.explanation && (
-                    <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700">
-                      <span className="font-bold block mb-1">Explanation:</span>
-                      {feedback.explanation}
-                    </div>
-                  )}
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="w-full mt-6 rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
+                    className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
                   >
                     {currentIndex < exercises.length - 1 ? "Next exercise" : "Finish lesson"}
                   </button>
-                </div>
+                </>
               )}
             </form>
           </div>
