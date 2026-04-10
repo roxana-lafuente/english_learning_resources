@@ -150,8 +150,9 @@ export default function TopicDetailPage() {
           ) : (
             <div className="flex flex-col gap-4">
               {detail.lessons.map((lesson, i) => (
-                <div
+                <Link
                   key={lesson.id}
+                  href={`/topics/${topicId}/lessons/${lesson.id}`}
                   className="flex items-center justify-between rounded-2xl border-2 border-[#f8d7cc] bg-white px-7 py-5 hover:border-[#ff7101] hover:shadow-sm transition-all"
                 >
                   <div className="flex items-center gap-5">
@@ -185,8 +186,9 @@ export default function TopicDetailPage() {
                       <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
                     </svg>
                   </div>
-                </div>
+                </Link>
               ))}
+
             </div>
           )}
         </div>

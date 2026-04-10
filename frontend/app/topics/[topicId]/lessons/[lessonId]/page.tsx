@@ -1,0 +1,299 @@
+"use client";
+
+import Header from "@/components/layout/Header";
+import { useSession } from "next-auth/react";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+
+type ExerciseType = "fill_gap" | "multiple_choice" | "reading" | "listen_and_type" | "reorder_words" | "odd_one_out";
+
+interface Exercise {
+  id: string;
+  type: ExerciseType;
+  question: string;
+  content?: string;
+  options?: {
+    options: { key: string; text: string }[];
+  };
+  hint?: string;
+  difficulty_level: number;
+}
+
+interface Feedback {
+  is_correct: boolean;
+  correct_answer: string;
+  explanation?: string;
+  hint?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Page
+// ---------------------------------------------------------------------------
+
+export default function LessonPage() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+  const params = useParams();
+  const { topicId, lessonId } = params as { topicId: string; lessonId: string };
+
+  const [exercises, setExercises] = useState<Exercise[]>([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [userAnswer, setUserAnswer] = useState("");
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [isFinished, setIsFinished] = useState(false);
+
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.replace("/login");
+      return;
+    }
+    if (status !== "authenticated") return;
+
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    fetch(`${apiUrl}/api/v1/lessons/${lessonId}/exercises`, {
+      headers: { Authorization: `Bearer ${session.accessToken}` },
+    })
+      .then((r) => {
+        if (!r.ok) throw new Error("Failed to load exercises");
+        return r.json();
+      })
+      .then((data) => {
+        setExercises(data.exercises);
+      })
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false));
+  }, [status, session, router, lessonId]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!userAnswer || submitting) return;
+
+    setSubmitting(true);
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    const currentExercise = exercises[currentIndex];
+
+    try {
+      const res = await fetch(`${apiUrl}/api/v1/exercises/${currentExercise.id}/submit`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.accessToken}`,
+        },
+        body: JSON.stringify({ user_answer: userAnswer }),
+      });
+
+      if (!res.ok) throw new Error("Failed to submit answer");
+      const data: Feedback = await res.json();
+      setFeedback(data);
+    } catch (e: any) {
+      alert(e.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleNext = () => {
+    setFeedback(null);
+    setUserAnswer("");
+    if (currentIndex < exercises.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+    } else {
+      setIsFinished(true);
+    }
+  };
+
+  if (status === "loading" || loading) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
+        <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
+        <div className="text-center">
+          <p className="text-red-500 mb-4">{error}</p>
+          <Link href={`/topics/${topicId}`} className="text-[#ff3701] font-semibold hover:underline">
+            ← Back to topic
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  if (isFinished) {
+    return (
+      <>
+        <Header />
+        <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
+          <div className="max-w-md w-full bg-white rounded-3xl p-10 border-2 border-[#f8d7cc] text-center">
+            <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-10 h-10 text-emerald-600">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <h1 className="text-3xl font-extrabold text-neutral-900 mb-2">Lesson complete!</h1>
+            <p className="text-neutral-500 mb-8">You've finished all the exercises in this lesson. Great job!</p>
+            <Link
+              href={`/topics/${topicId}`}
+              className="block w-full rounded-xl bg-[#ff7101] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:bg-[#e56500] transition-colors"
+            >
+              Continue learning
+            </Link>
+          </div>
+        </main>
+      </>
+    );
+  }
+
+  const currentExercise = exercises[currentIndex];
+  if (!currentExercise) return null;
+
+  return (
+    <>
+      <Header />
+      <main className="min-h-screen bg-[#f8f5f0] py-14 px-6">
+        <div className="mx-auto max-w-2xl">
+          {/* Progress bar */}
+          <div className="mb-10">
+            <div className="flex justify-between items-center mb-2 text-sm font-semibold text-neutral-400">
+              <span>Exercise {currentIndex + 1} of {exercises.length}</span>
+              <span>{Math.round(((currentIndex) / exercises.length) * 100)}%</span>
+            </div>
+            <div className="w-full h-3 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
+              <div
+                className="h-full bg-[#ff7101] transition-all duration-500"
+                style={{ width: `${((currentIndex) / exercises.length) * 100}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm">
+            <div className="mb-8">
+              <span className="inline-block px-3 py-1 rounded-full bg-[rgb(255,239,234)] text-[#ff3701] text-xs font-bold uppercase tracking-wider mb-4">
+                {currentExercise.type.replace("_", " ")}
+              </span>
+              <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
+                {currentExercise.question}
+              </h2>
+            </div>
+
+            {currentExercise.type === "listen_and_type" && (
+              <div className="mb-8 p-4 bg-neutral-50 rounded-xl flex items-center gap-4">
+                <button 
+                  type="button"
+                  onClick={() => currentExercise.content && new Audio(currentExercise.content).play()}
+                  className="w-12 h-12 bg-[#ff7101] rounded-full flex items-center justify-center text-white hover:bg-[#e56500] transition-colors"
+                >
+                   <svg viewBox="0 0 24 24" fill="currentColor" width={24} height={24}>
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <span className="text-sm font-medium text-neutral-500">Click to listen to the phrase</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit}>
+              <div className="mb-8">
+                {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" ? (
+                  <div className="grid gap-3">
+                    {currentExercise.options?.options.map((opt) => (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => !feedback && setUserAnswer(opt.key)}
+                        className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
+                          userAnswer === opt.key
+                            ? "border-[#ff7101] bg-[rgb(255,239,234)]"
+                            : "border-neutral-100 hover:border-[#f8d7cc]"
+                        } ${feedback ? "opacity-60 cursor-default" : ""}`}
+                      >
+                        <div className="flex items-center gap-4">
+                          <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold ${
+                            userAnswer === opt.key ? "bg-[#ff7101] text-white" : "bg-neutral-100 text-neutral-500"
+                          }`}>
+                            {opt.key.toUpperCase()}
+                          </span>
+                          <span className="text-[17px] font-medium text-neutral-800">{opt.text}</span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <input
+                    type="text"
+                    value={userAnswer}
+                    onChange={(e) => setUserAnswer(e.target.value)}
+                    disabled={!!feedback}
+                    placeholder="Type your answer here..."
+                    className="w-full p-4 rounded-xl border-2 border-neutral-100 focus:border-[#ff7101] focus:ring-0 outline-none text-[17px] transition-all"
+                    autoFocus
+                  />
+                )}
+              </div>
+
+              {!feedback ? (
+                <button
+                  type="submit"
+                  disabled={!userAnswer || submitting}
+                  className="w-full rounded-xl bg-[#ff7101] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:bg-[#e56500] transition-colors disabled:opacity-50"
+                >
+                  {submitting ? "Checking..." : "Check answer"}
+                </button>
+              ) : (
+                <div className={`p-6 rounded-2xl mb-8 ${feedback.is_correct ? "bg-emerald-50 border-2 border-emerald-100" : "bg-red-50 border-2 border-red-100"}`}>
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${feedback.is_correct ? "bg-emerald-100 text-emerald-600" : "bg-red-100 text-red-600"}`}>
+                      {feedback.is_correct ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
+                          <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                      )}
+                    </div>
+                    <div>
+                      <h3 className={`text-lg font-bold ${feedback.is_correct ? "text-emerald-800" : "text-red-800"}`}>
+                        {feedback.is_correct ? "Correct!" : "Not quite right"}
+                      </h3>
+                      {!feedback.is_correct && (
+                        <p className="text-red-700 font-medium mt-1">
+                          Correct answer: <span className="font-bold">{feedback.correct_answer}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  {feedback.explanation && (
+                    <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700">
+                      <span className="font-bold block mb-1">Explanation:</span>
+                      {feedback.explanation}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="w-full mt-6 rounded-xl bg-neutral-900 px-6 py-4 text-[17px] font-bold text-white hover:bg-neutral-800 transition-colors"
+                  >
+                    {currentIndex < exercises.length - 1 ? "Next exercise" : "Finish lesson"}
+                  </button>
+                </div>
+              )}
+            </form>
+          </div>
+        </div>
+      </main>
+    </>
+  );
+}
