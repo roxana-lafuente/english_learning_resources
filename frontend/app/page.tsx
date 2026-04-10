@@ -1,13 +1,17 @@
-import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import Hero from "@/components/landing/Hero";
-import Features from "@/components/landing/Features";
-import HowItWorks from "@/components/landing/HowItWorks";
-import Topics from "@/components/landing/Topics";
-import Testimonials from "@/components/landing/Testimonials";
+import Header from "@/components/layout/Header";
 import CTA from "@/components/landing/CTA";
+import Features from "@/components/landing/Features";
+import Hero from "@/components/landing/Hero";
+import HowItWorks from "@/components/landing/HowItWorks";
+import Testimonials from "@/components/landing/Testimonials";
+import Topics from "@/components/landing/Topics";
+import { auth } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const session = await auth();
+  if (session) redirect("/topics");
   return (
     <>
       <Header />

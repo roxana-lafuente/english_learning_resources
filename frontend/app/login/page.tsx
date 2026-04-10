@@ -28,7 +28,7 @@ export default function LoginPage() {
     if (result?.error) {
       setError("Invalid email or password. Please try again.");
     } else {
-      router.push("/dashboard");
+      router.push("/onboarding");
     }
   }
 
@@ -46,7 +46,7 @@ export default function LoginPage() {
         <div className="flex flex-col gap-3 mb-6">
           <button
             type="button"
-            onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+            onClick={() => signIn("google", { callbackUrl: "/onboarding" })}
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 transition-colors"
           >
             <GoogleIcon />
@@ -55,7 +55,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() =>
-              signIn("microsoft-entra-id", { callbackUrl: "/dashboard" })
+              signIn("microsoft-entra-id", { callbackUrl: "/onboarding" })
             }
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 transition-colors"
           >

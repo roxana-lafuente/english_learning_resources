@@ -24,6 +24,7 @@ class UserOut(BaseModel):
     email: str
     provider: str | None = None
     subscription_status: str
+    level: str | None = None
 
     model_config = {"from_attributes": True}
 

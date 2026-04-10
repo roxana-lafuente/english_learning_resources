@@ -3,13 +3,13 @@
 import IconBadge from "@/components/IconBadge";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
 
-type Screen = "choose" | "pick_level";
+type Screen = "loading" | "choose" | "pick_level";
 
 type Level = {
   code: string;
@@ -30,33 +30,42 @@ const LEVELS: Level[] = [
 // Component
 // ---------------------------------------------------------------------------
 
-export default function DashboardPage() {
+export default function OnboardingPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
-  const [screen, setScreen] = useState<Screen>("choose");
+  const [screen, setScreen] = useState<Screen>("loading");
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (status === "loading") {
-    return (
-      <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
-        <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
-      </main>
-    );
-  }
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-  if (status === "unauthenticated") {
-    router.replace("/login");
-    return null;
-  }
+  // Check if user already has a level — skip onboarding if so
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.replace("/login");
+      return;
+    }
+    if (status !== "authenticated") return;
+
+    fetch(`${apiUrl}/api/v1/auth/me`, {
+      headers: { Authorization: `Bearer ${session.accessToken}` },
+    })
+      .then((r) => r.json())
+      .then((user) => {
+        if (user.level) {
+          router.replace("/topics");
+        } else {
+          setScreen("choose");
+        }
+      })
+      .catch(() => setScreen("choose")); // on error, show onboarding anyway
+  }, [status, session, router, apiUrl]);
 
   async function setLevel(level: string) {
     setSaving(true);
     setError(null);
     try {
-      const apiUrl =
-        process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
       const res = await fetch(`${apiUrl}/api/v1/users/me`, {
         method: "PATCH",
         headers: {
@@ -65,7 +74,7 @@ export default function DashboardPage() {
         },
         body: JSON.stringify({ level }),
       });
-      if (!res.ok) throw new Error("Failed to save level");
+      if (!res.ok) throw new Error();
       router.push("/topics");
     } catch {
       setError("Something went wrong. Please try again.");
@@ -73,7 +82,22 @@ export default function DashboardPage() {
     }
   }
 
-  const firstName = session?.user?.name?.split(" ")[0] ?? session?.user?.email?.split("@")[0] ?? "there";
+  const firstName =
+    session?.user?.name?.split(" ")[0] ??
+    session?.user?.email?.split("@")[0] ??
+    "there";
+
+  // -------------------------------------------------------------------------
+  // Loading / redirecting
+  // -------------------------------------------------------------------------
+
+  if (screen === "loading") {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
+        <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
+      </main>
+    );
+  }
 
   // -------------------------------------------------------------------------
   // Choose screen
@@ -93,14 +117,12 @@ export default function DashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {/* Start from scratch */}
             <button
               onClick={() => setLevel("A1")}
               disabled={saving}
               className="group flex flex-col items-start gap-3 rounded-2xl bg-white border-2 border-transparent hover:border-[#ff7101] p-7 text-left shadow-sm transition-all hover:shadow-md disabled:opacity-60"
             >
               <IconBadge>
-                {/* Seedling / sprout */}
                 <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
                   <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-8 2 2-3 7-3 7-3C19 1 10 1 8 8c0 0-1.29 3.54-1 6.17C7.79 11.4 10.23 8.5 17 8z"/>
                 </svg>
@@ -115,14 +137,12 @@ export default function DashboardPage() {
               </div>
             </button>
 
-            {/* Place me */}
             <button
               onClick={() => setScreen("pick_level")}
               disabled={saving}
               className="group flex flex-col items-start gap-3 rounded-2xl bg-white border-2 border-transparent hover:border-[#ff7101] p-7 text-left shadow-sm transition-all hover:shadow-md disabled:opacity-60"
             >
               <IconBadge>
-                {/* Target / bullseye */}
                 <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
                 </svg>
@@ -182,9 +202,7 @@ export default function DashboardPage() {
             >
               <span
                 className={`text-lg font-bold ${
-                  selectedLevel === lvl.code
-                    ? "text-[#ff7101]"
-                    : "text-neutral-900"
+                  selectedLevel === lvl.code ? "text-[#ff7101]" : "text-neutral-900"
                 }`}
               >
                 {lvl.label}

@@ -106,7 +106,7 @@ describe("LoginPage", () => {
       await user.click(screen.getByRole("button", { name: /log in/i }));
 
       await waitFor(() => {
-        expect(mockPush).toHaveBeenCalledWith("/dashboard");
+        expect(mockPush).toHaveBeenCalledWith("/onboarding");
       });
     });
 
@@ -173,7 +173,7 @@ describe("LoginPage", () => {
       );
 
       expect(mockSignIn).toHaveBeenCalledWith("google", {
-        callbackUrl: "/dashboard",
+        callbackUrl: "/onboarding",
       });
     });
 
@@ -185,7 +185,7 @@ describe("LoginPage", () => {
       );
 
       expect(mockSignIn).toHaveBeenCalledWith("microsoft-entra-id", {
-        callbackUrl: "/dashboard",
+        callbackUrl: "/onboarding",
       });
     });
   });
