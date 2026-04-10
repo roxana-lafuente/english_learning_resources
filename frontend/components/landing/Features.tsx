@@ -5,7 +5,7 @@ const features = [
     icon: (
       // Briefcase — "built around your job"
       <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-        <path d="M10 2h4a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2zm0 4h4V4h-4v2z" />
+        <path d="M10 2h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2zm0 4h4V4h-4v2z" />
       </svg>
     ),
     title: "Built around your actual job",
@@ -74,7 +74,7 @@ export default function Features() {
     <section className="bg-white py-28 px-6">
       <div className="mx-auto max-w-6xl">
         <div className="text-center mb-18">
-          <h2 className="text-[44px] font-extrabold text-[#ff3701] mb-5">
+          <h2 className="text-[44px] font-extrabold text-[rgb(255,55,1)] mb-5">
             Everything you need. Nothing you don&apos;t.
           </h2>
           <p className="text-[20px] text-neutral-600 max-w-2xl mx-auto">
@@ -87,7 +87,7 @@ export default function Features() {
           {features.map((f) => (
             <div
               key={f.title}
-              className="rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[#ff7101] hover:shadow-md transition-all"
+              className="rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
               <IconBadge>{f.icon}</IconBadge>
               <h3 className="text-[22px] font-bold text-[#1a1a1a] mb-3">

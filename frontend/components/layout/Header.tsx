@@ -25,25 +25,25 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700">
           {status === "authenticated" ? (
             <>
-              <Link href="/topics" className="hover:text-[#ff3701] transition-colors">
+              <Link href="/topics" className="hover:text-[rgb(255,55,1)] transition-colors">
                 Topics
               </Link>
-              <Link href="/leaderboard" className="hover:text-[#ff3701] transition-colors">
+              <Link href="/leaderboard" className="hover:text-[rgb(255,55,1)] transition-colors">
                 Leaderboard
               </Link>
-              <Link href="/account" className="hover:text-[#ff3701] transition-colors">
+              <Link href="/account" className="hover:text-[rgb(255,55,1)] transition-colors">
                 Account
               </Link>
             </>
           ) : (
             <>
-              <Link href="/#how-it-works" className="hover:text-[#ff3701] transition-colors">
+              <Link href="/#how-it-works" className="hover:text-[rgb(255,55,1)] transition-colors">
                 How it works
               </Link>
-              <Link href="/#topics" className="hover:text-[#ff3701] transition-colors">
+              <Link href="/#topics" className="hover:text-[rgb(255,55,1)] transition-colors">
                 Topics
               </Link>
-              <Link href="/#pricing" className="hover:text-[#ff3701] transition-colors">
+              <Link href="/#pricing" className="hover:text-[rgb(255,55,1)] transition-colors">
                 Pricing
               </Link>
             </>
@@ -54,7 +54,7 @@ export default function Header() {
           {status === "authenticated" ? (
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="text-[17px] font-semibold text-[#ff3701] hover:underline"
+              className="text-[17px] font-semibold text-[rgb(255,55,1)] hover:underline"
             >
               Log out
             </button>
@@ -62,13 +62,13 @@ export default function Header() {
             <>
               <Link
                 href="/login"
-                className="text-[17px] font-semibold text-[#ff3701] hover:underline"
+                className="text-[17px] font-semibold text-[rgb(255,55,1)] hover:underline"
               >
                 Log in
               </Link>
               <Link
                 href="/signup"
-                className="rounded-xl bg-[#ff7101] px-6 py-3 text-[17px] font-semibold text-white shadow-sm hover:bg-[#e56500] transition-colors"
+                className="rounded-xl bg-[rgb(255,55,1)] px-6 py-3 text-[17px] font-bold text-white shadow-sm hover:scale-105 active:scale-95 transition-all duration-200"
               >
                 Sign up free
               </Link>

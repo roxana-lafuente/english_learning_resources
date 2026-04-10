@@ -123,7 +123,7 @@ export default function TopicsPage() {
       <>
         <Header />
         <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
-          <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
+          <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
         </main>
       </>
     );
@@ -154,7 +154,7 @@ export default function TopicsPage() {
               <Link
                 key={topic.id}
                 href={`/topics/${topic.id}`}
-                className="group flex flex-col rounded-2xl border-2 border-[#f8d7cc] bg-white p-8 hover:border-[#ff7101] hover:shadow-md transition-all"
+                className="group flex flex-col rounded-2xl border-2 border-[#f8d7cc] bg-white p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
               >
                 <IconBadge>
                   {TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}
@@ -169,7 +169,7 @@ export default function TopicsPage() {
 
                 <div className="flex items-center justify-between text-[15px] text-neutral-500">
                   <span>{topic.lesson_count} lesson{topic.lesson_count !== 1 ? "s" : ""}</span>
-                  <span className="flex items-center gap-1 text-[#ff3701] font-semibold group-hover:gap-2 transition-all">
+                  <span className="flex items-center gap-1 text-[rgb(255,55,1)] font-semibold group-hover:gap-2 transition-all">
                     Start
                     <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
                       <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />

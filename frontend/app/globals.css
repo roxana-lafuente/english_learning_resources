@@ -1,25 +1,18 @@
 @import "tailwindcss";
 
-@theme inline {
-  /* Brand palette */
-  --color-brand-red: #ff3701;
-  --color-brand-orange: #ff7101;
-  --color-brand-peach: rgb(255, 239, 234);
-  --color-brand-peach-mid: #f8d7cc;
-
-  /* Semantic aliases */
-  --color-background: #ffffff;
-  --color-foreground: #1a1a1a;
-
-  /* Font */
+@theme {
   --font-sans: var(--font-poppins);
+  --color-brand-primary: rgb(255, 55, 1);
 }
 
-html {
-  font-family: var(--font-poppins), system-ui, sans-serif;
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  color: rgb(var(--foreground-rgb));
+  background: white;
+  font-family: var(--font-poppins), sans-serif;
 }

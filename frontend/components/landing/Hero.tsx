@@ -5,11 +5,11 @@ export default function Hero() {
     <>
       <section className="bg-[rgb(255,239,234)] pt-16 pb-20 px-6 sm:pt-20 sm:pb-24 md:pt-28 md:pb-32 lg:pt-36 lg:pb-40">
         <div className="mx-auto max-w-4xl text-center">
-          <span className="inline-block rounded-full bg-[#f8d7cc] border border-[#ff3701]/20 px-5 py-2 text-[16px] font-semibold text-[#ff3701] mb-8">
+          <span className="inline-block rounded-full bg-[#f8d7cc] border border-[rgb(255,55,1)]/20 px-5 py-2 text-[16px] font-semibold text-[rgb(255,55,1)] mb-8">
             English for Software Developers
           </span>
 
-          <h1 className="text-[56px] leading-[1.1] font-extrabold text-[#ff3701] mb-8 tracking-tight">
+          <h1 className="text-[56px] leading-[1.1] font-extrabold text-[rgb(255,55,1)] mb-8 tracking-tight">
             Stop translating in your head.
             <br />
             <span className="text-[#1a1a1a]">Start leading in English.</span>
@@ -25,13 +25,13 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/signup"
-              className="rounded-xl bg-[#ff7101] px-10 py-5 text-[20px] font-bold text-white shadow-md hover:bg-[#e56500] transition-colors"
+              className="rounded-xl bg-[rgb(255,55,1)] px-10 py-5 text-[20px] font-bold text-white shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
             >
               Start for free
             </Link>
             <Link
               href="#how-it-works"
-              className="rounded-xl border-2 border-[#ff3701] px-10 py-5 text-[20px] font-bold text-[#ff3701] hover:bg-[#f8d7cc] transition-colors"
+              className="rounded-xl border-2 border-[rgb(255,55,1)] px-10 py-5 text-[20px] font-bold text-[rgb(255,55,1)] hover:scale-105 active:scale-95 transition-all duration-200"
             >
               See how it works
             </Link>
@@ -43,7 +43,7 @@ export default function Hero() {
         </div>
       </section>
 
-      <section className="bg-[#ff3701] py-16 px-6">
+      <section className="bg-[rgb(255,55,1)] py-16 px-6">
         <div className="mx-auto max-w-3xl grid grid-cols-3 gap-8 text-center">
           {[
             { stat: "10,000+", label: "interactive exercises" },

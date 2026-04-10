@@ -30,7 +30,7 @@ export default function HowItWorks() {
     <section id="how-it-works" className="bg-[rgb(255,239,234)] py-28 px-6">
       <div className="mx-auto max-w-6xl">
         <div className="text-center mb-18">
-          <h2 className="text-[44px] font-extrabold text-[#ff3701] mb-5">
+          <h2 className="text-[44px] font-extrabold text-[rgb(255,55,1)] mb-5">
             How it works
           </h2>
           <p className="text-[20px] text-neutral-600 max-w-xl mx-auto">
@@ -42,9 +42,9 @@ export default function HowItWorks() {
           {steps.map((step) => (
             <div
               key={step.number}
-              className="flex gap-6 rounded-2xl bg-white p-8 shadow-sm"
+              className="flex gap-6 rounded-2xl bg-white p-8 shadow-sm hover:scale-[1.02] transition-all duration-200"
             >
-              <div className="text-[52px] font-extrabold text-[#ff3701] leading-none shrink-0 select-none">
+              <div className="text-[52px] font-extrabold text-[rgb(255,55,1)] leading-none shrink-0 select-none">
                 {step.number}
               </div>
               <div>

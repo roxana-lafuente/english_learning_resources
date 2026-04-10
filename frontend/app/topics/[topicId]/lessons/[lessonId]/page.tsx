@@ -113,7 +113,7 @@ export default function LessonPage() {
   if (status === "loading" || loading) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
-        <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
+        <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
       </main>
     );
   }
@@ -123,7 +123,7 @@ export default function LessonPage() {
       <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
         <div className="text-center">
           <p className="text-red-500 mb-4">{error}</p>
-          <Link href={`/topics/${topicId}`} className="text-[#ff3701] font-semibold hover:underline">
+          <Link href={`/topics/${topicId}`} className="text-[rgb(255,55,1)] font-semibold hover:underline">
             ← Back to topic
           </Link>
         </div>
@@ -146,7 +146,7 @@ export default function LessonPage() {
             <p className="text-neutral-500 mb-8">You've finished all the exercises in this lesson. Great job!</p>
             <Link
               href={`/topics/${topicId}`}
-              className="block w-full rounded-xl bg-[#ff3701] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:bg-[#e56500] transition-colors"
+              className="block w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
             >
               Continue learning
             </Link>
@@ -172,7 +172,7 @@ export default function LessonPage() {
             </div>
             <div className="w-full h-3 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
               <div
-                className="h-full bg-[#ff7101] transition-all duration-500"
+                className="h-full bg-[rgb(255,55,1)] transition-all duration-500"
                 style={{ width: `${((currentIndex) / exercises.length) * 100}%` }}
               />
             </div>
@@ -180,7 +180,7 @@ export default function LessonPage() {
 
           <div className="bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm">
             <div className="mb-8">
-              <span className="inline-block px-3 py-1 rounded-full bg-[rgb(255,239,234)] text-[#ff3701] text-xs font-bold uppercase tracking-wider mb-4">
+              <span className="inline-block px-3 py-1 rounded-full bg-[rgb(255,239,234)] text-[rgb(255,55,1)] text-xs font-bold uppercase tracking-wider mb-4">
                 {currentExercise.type.replace("_", " ")}
               </span>
               <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
@@ -193,7 +193,7 @@ export default function LessonPage() {
                 <button 
                   type="button"
                   onClick={() => currentExercise.content && new Audio(currentExercise.content).play()}
-                  className="w-12 h-12 bg-[#ff3701] rounded-full flex items-center justify-center text-white hover:bg-[#e56500] transition-colors"
+                  className="w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
                 >
                    <svg viewBox="0 0 24 24" fill="currentColor" width={24} height={24}>
                     <path d="M8 5v14l11-7z" />
@@ -214,13 +214,13 @@ export default function LessonPage() {
                         onClick={() => !feedback && setUserAnswer(opt.key)}
                         className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
                           userAnswer === opt.key
-                            ? "border-[#ff3701] bg-[rgb(255,239,234)]"
+                            ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)]"
                             : "border-neutral-100 hover:border-[#f8d7cc]"
                         } ${feedback ? "opacity-60 cursor-default" : ""}`}
                       >
                         <div className="flex items-center gap-4">
                           <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold ${
-                            userAnswer === opt.key ? "bg-[#ff3701] text-white" : "bg-neutral-100 text-neutral-500"
+                            userAnswer === opt.key ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"
                           }`}>
                             {opt.key.toUpperCase()}
                           </span>
@@ -236,7 +236,7 @@ export default function LessonPage() {
                     onChange={(e) => setUserAnswer(e.target.value)}
                     disabled={!!feedback}
                     placeholder="Type your answer here..."
-                    className="w-full p-4 rounded-xl border-2 border-neutral-100 focus:border-[#ff3701] focus:ring-0 outline-none text-[17px] transition-all"
+                    className="w-full p-4 rounded-xl border-2 border-neutral-100 focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
                     autoFocus
                   />
                 )}
@@ -246,7 +246,7 @@ export default function LessonPage() {
                 <button
                   type="submit"
                   disabled={!userAnswer || submitting}
-                  className="w-full rounded-xl bg-[#ff3701] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:bg-[#e56500] transition-colors disabled:opacity-50"
+                  className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50 disabled:hover:scale-100"
                 >
                   {submitting ? "Checking..." : "Check answer"}
                 </button>
@@ -284,7 +284,7 @@ export default function LessonPage() {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="w-full mt-6 rounded-xl bg-[#ff3701] px-6 py-4 text-[17px] font-bold text-white hover:bg-neutral-800 transition-colors"
+                    className="w-full mt-6 rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
                   >
                     {currentIndex < exercises.length - 1 ? "Next exercise" : "Finish lesson"}
                   </button>

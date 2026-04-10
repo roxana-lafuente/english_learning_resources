@@ -94,7 +94,7 @@ export default function OnboardingPage() {
   if (screen === "loading") {
     return (
       <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
-        <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
+        <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
       </main>
     );
   }
@@ -120,7 +120,7 @@ export default function OnboardingPage() {
             <button
               onClick={() => setLevel("A1")}
               disabled={saving}
-              className="group flex flex-col items-start gap-3 rounded-2xl bg-white border-2 border-transparent hover:border-[#ff7101] p-7 text-left shadow-sm transition-all hover:shadow-md disabled:opacity-60"
+              className="group flex flex-col items-start gap-3 rounded-2xl bg-white border-2 border-transparent hover:border-[rgb(255,55,1)] p-7 text-left shadow-sm transition-all hover:shadow-md hover:scale-[1.02] active:scale-[0.98] duration-200 disabled:opacity-60"
             >
               <IconBadge>
                 <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
@@ -140,7 +140,7 @@ export default function OnboardingPage() {
             <button
               onClick={() => setScreen("pick_level")}
               disabled={saving}
-              className="group flex flex-col items-start gap-3 rounded-2xl bg-white border-2 border-transparent hover:border-[#ff7101] p-7 text-left shadow-sm transition-all hover:shadow-md disabled:opacity-60"
+              className="group flex flex-col items-start gap-3 rounded-2xl bg-white border-2 border-transparent hover:border-[rgb(255,55,1)] p-7 text-left shadow-sm transition-all hover:shadow-md hover:scale-[1.02] active:scale-[0.98] duration-200 disabled:opacity-60"
             >
               <IconBadge>
                 <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
@@ -196,13 +196,13 @@ export default function OnboardingPage() {
               onClick={() => setSelectedLevel(lvl.code)}
               className={`flex flex-col items-start gap-1 rounded-2xl border-2 p-5 text-left transition-all ${
                 selectedLevel === lvl.code
-                  ? "border-[#ff7101] bg-orange-50"
-                  : "border-neutral-200 bg-white hover:border-[#ff7101]"
+                  ? "border-[rgb(255,55,1)] bg-orange-50"
+                  : "border-neutral-200 bg-white hover:border-[rgb(255,55,1)]"
               }`}
             >
               <span
                 className={`text-lg font-bold ${
-                  selectedLevel === lvl.code ? "text-[#ff7101]" : "text-neutral-900"
+                  selectedLevel === lvl.code ? "text-[rgb(255,55,1)]" : "text-neutral-900"
                 }`}
               >
                 {lvl.label}
@@ -219,7 +219,7 @@ export default function OnboardingPage() {
         <button
           onClick={() => selectedLevel && setLevel(selectedLevel)}
           disabled={!selectedLevel || saving}
-          className="w-full rounded-xl bg-[#ff7101] px-5 py-4 text-[16px] font-semibold text-white hover:bg-[#e56500] transition-colors disabled:opacity-40"
+          className="w-full rounded-xl bg-[rgb(255,55,1)] px-5 py-4 text-[16px] font-semibold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-40"
         >
           {saving ? "Saving…" : "Confirm my level"}
         </button>

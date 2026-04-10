@@ -88,7 +88,7 @@ export default function Topics() {
     <section id="topics" className="bg-white py-28 px-6">
       <div className="mx-auto max-w-6xl">
         <div className="text-center mb-18">
-          <h2 className="text-[44px] font-extrabold text-[#ff3701] mb-5">
+          <h2 className="text-[44px] font-extrabold text-[rgb(255,55,1)] mb-5">
             Learning paths built for your work
           </h2>
           <p className="text-[20px] text-neutral-600 max-w-2xl mx-auto">
@@ -101,7 +101,7 @@ export default function Topics() {
           {topics.map((topic) => (
             <div
               key={topic.title}
-              className="rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[#ff7101] hover:shadow-md transition-all"
+              className="rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
               <IconBadge>{topic.icon}</IconBadge>
               <h3 className="text-[22px] font-bold text-[#1a1a1a] mb-2">
@@ -112,7 +112,7 @@ export default function Topics() {
               </p>
               <div className="flex items-center justify-between text-[15px] text-neutral-500">
                 <span>{topic.exercises} exercises</span>
-                <span className="rounded-full bg-[rgb(255,239,234)] px-3 py-1 text-[#ff3701] font-medium">
+                <span className="rounded-full bg-[rgb(255,239,234)] px-3 py-1 text-[rgb(255,55,1)] font-medium">
                   {topic.level}
                 </span>
               </div>

@@ -1,24 +1,21 @@
 const testimonials = [
   {
     quote:
-      "I used to dread code reviews in English. I'd write three sentences, delete them, and just approve silently. Now I leave proper comments and my team actually thanks me for them.",
-    name: "Martina R.",
-    role: "Backend Developer · Italy",
-    avatar: "M",
+      "I was terrified of standups. After three weeks of Lingua-e, I'm the one leading the report. The technical phrases are exactly what we use on Jira.",
+    author: "Elena R.",
+    role: "Senior Fullstack Engineer",
   },
   {
     quote:
-      "My standup updates were one sentence. 'I worked on the API.' That was it. After two months on Lingua-e I can actually explain what I did and why. My manager noticed.",
-    name: "Carlos V.",
-    role: "Full-stack Developer · Spain",
-    avatar: "C",
+      "The feedback in Spanish is the killer feature. Understanding *why* a preposition is wrong makes it stick forever. Best career investment this year.",
+    author: "Marco T.",
+    role: "DevOps Specialist",
   },
   {
     quote:
-      "The job interview track got me the offer at a company I thought was completely out of reach. The technical vocabulary section alone was worth it.",
-    name: "Giulia M.",
-    role: "Frontend Developer · Italy",
-    avatar: "G",
+      "My PR comments used to sound aggressive by accident. This taught me how to give professional, kind feedback that actually gets my points across.",
+    author: "David G.",
+    role: "Frontend Developer",
   },
 ];
 
@@ -26,33 +23,28 @@ export default function Testimonials() {
   return (
     <section className="bg-[#f8d7cc] py-28 px-6">
       <div className="mx-auto max-w-6xl">
-        <div className="text-center mb-18">
-          <h2 className="text-[44px] font-extrabold text-[#ff3701] mb-5">
-            Developers who took the leap
-          </h2>
-          <p className="text-[20px] text-neutral-700 max-w-xl mx-auto">
-            Real engineers. Real progress. Real results at work.
-          </p>
-        </div>
+        <h2 className="text-[44px] font-extrabold text-[#1a1a1a] text-center mb-18 leading-tight">
+          What developers are saying
+        </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((t) => (
+          {testimonials.map((t, i) => (
             <div
-              key={t.name}
-              className="rounded-2xl bg-white p-8 shadow-sm flex flex-col"
+              key={i}
+              className="bg-white p-10 rounded-3xl shadow-sm flex flex-col"
             >
-              <p className="text-[18px] text-neutral-700 leading-relaxed flex-1 mb-8 italic">
+              <p className="text-[18px] text-neutral-700 leading-relaxed italic mb-8 flex-1">
                 &ldquo;{t.quote}&rdquo;
               </p>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-[#ff3701] text-white text-[20px] font-bold flex items-center justify-center shrink-0">
-                  {t.avatar}
+                <div className="w-12 h-12 rounded-full bg-[rgb(255,55,1)] text-white text-[20px] font-bold flex items-center justify-center shrink-0">
+                  {t.author[0]}
                 </div>
                 <div>
-                  <div className="text-[17px] font-semibold text-[#1a1a1a]">
-                    {t.name}
+                  <div className="font-bold text-[#1a1a1a] text-[17px]">
+                    {t.author}
                   </div>
-                  <div className="text-[15px] text-neutral-500">{t.role}</div>
+                  <div className="text-neutral-500 text-[14px]">{t.role}</div>
                 </div>
               </div>
             </div>

@@ -39,8 +39,8 @@ function difficultyLabel(level: number): string {
 function difficultyColor(level: number): string {
   if (level <= 2) return "bg-emerald-50 text-emerald-700";
   if (level <= 4) return "bg-blue-50 text-blue-700";
-  if (level <= 6) return "bg-orange-50 text-[#ff7101]";
-  if (level <= 8) return "bg-red-50 text-[#ff3701]";
+  if (level <= 6) return "bg-orange-50 text-[rgb(255,55,1)]";
+  if (level <= 8) return "bg-red-50 text-[rgb(255,55,1)]";
   return "bg-purple-50 text-purple-700";
 }
 
@@ -90,7 +90,7 @@ export default function TopicDetailPage() {
       <>
         <Header />
         <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
-          <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
+          <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
         </main>
       </>
     );
@@ -103,7 +103,7 @@ export default function TopicDetailPage() {
         <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
           <div className="text-center">
             <p className="text-neutral-500 mb-4">{error}</p>
-            <Link href="/topics" className="text-[#ff3701] font-semibold hover:underline">
+            <Link href="/topics" className="text-[rgb(255,55,1)] font-semibold hover:underline">
               ← Back to topics
             </Link>
           </div>
@@ -153,11 +153,11 @@ export default function TopicDetailPage() {
                 <Link
                   key={lesson.id}
                   href={`/topics/${topicId}/lessons/${lesson.id}`}
-                  className="flex items-center justify-between rounded-2xl border-2 border-[#f8d7cc] bg-white px-7 py-5 hover:border-[#ff7101] hover:shadow-sm transition-all"
+                  className="flex items-center justify-between rounded-2xl border-2 border-[#f8d7cc] bg-white px-7 py-5 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
                 >
                   <div className="flex items-center gap-5">
                     {/* Step number */}
-                    <span className="w-9 h-9 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center text-[#ff3701] font-bold text-[15px] shrink-0">
+                    <span className="w-9 h-9 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center text-[rgb(255,55,1)] font-bold text-[15px] shrink-0">
                       {i + 1}
                     </span>
                     <div>
@@ -188,7 +188,6 @@ export default function TopicDetailPage() {
                   </div>
                 </Link>
               ))}
-
             </div>
           )}
         </div>
