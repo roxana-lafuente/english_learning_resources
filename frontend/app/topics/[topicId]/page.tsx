@@ -164,7 +164,7 @@ export default function TopicDetailPage() {
                     {/* Step number / check */}
                     <span className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-[15px] shrink-0 ${
                       lesson.completed
-                        ? "bg-emerald-500 text-white"
+                        ? "bg-emerald-700 text-white"
                         : "bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
                     }`}>
                       {lesson.completed ? (
