@@ -20,6 +20,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.database import get_db
+from app.dependencies.auth import get_current_user
 from app.main import app
 from app.models.base import Base
 from app.models.exercise import Exercise, ExerciseType
@@ -89,7 +90,11 @@ def client(db: Session, placeholder_user: User) -> TestClient:
     def override_get_db():
         yield db
 
+    def override_get_current_user():
+        return placeholder_user
+
     app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = override_get_current_user
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
