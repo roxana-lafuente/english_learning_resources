@@ -1,0 +1,280 @@
+"""Auth endpoint tests.
+
+Uses `auth_db` / `auth_client` fixtures from conftest so that db.commit()
+inside endpoints uses SAVEPOINTs instead of a real commit — the outer
+transaction is rolled back after every test.
+"""
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from app.models.user import OAuthProvider, SubscriptionStatus, User
+from app.services.auth import create_access_token, hash_password
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+
+def _create_user(
+    db: Session,
+    email: str,
+    password: str | None = None,
+    provider: OAuthProvider | None = None,
+    provider_account_id: str | None = None,
+) -> User:
+    user = User(
+        email=email,
+        password_hash=hash_password(password) if password else None,
+        provider=provider,
+        provider_account_id=provider_account_id,
+        subscription_status=SubscriptionStatus.FREE,
+    )
+    db.add(user)
+    db.flush()
+    return user
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/auth/register
+# ---------------------------------------------------------------------------
+
+
+class TestRegister:
+    def test_register_success(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={"email": "new@example.com", "password": "secret123"},
+        )
+        assert response.status_code == 201
+        data = response.json()
+        assert data["access_token"]
+        assert data["token_type"] == "bearer"
+        assert data["user"]["email"] == "new@example.com"
+        assert data["user"]["provider"] is None
+
+    def test_register_returns_jwt_for_new_user(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={"email": "jwt@example.com", "password": "pass1234"},
+        )
+        assert response.status_code == 201
+        # Token must be non-empty
+        assert len(response.json()["access_token"]) > 20
+
+    def test_register_duplicate_email(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        _create_user(auth_db, "taken@example.com", password="pass")
+
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={"email": "taken@example.com", "password": "other"},
+        )
+        assert response.status_code == 409
+
+    def test_register_invalid_email(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={"email": "not-an-email", "password": "secret123"},
+        )
+        assert response.status_code == 422
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/auth/login
+# ---------------------------------------------------------------------------
+
+
+class TestLogin:
+    def test_login_success(self, auth_client: TestClient, auth_db: Session) -> None:
+        _create_user(auth_db, "login@example.com", password="mypassword")
+
+        response = auth_client.post(
+            "/api/v1/auth/login",
+            json={"email": "login@example.com", "password": "mypassword"},
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert data["access_token"]
+        assert data["user"]["email"] == "login@example.com"
+
+    def test_login_wrong_password(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        _create_user(auth_db, "wp@example.com", password="correct")
+
+        response = auth_client.post(
+            "/api/v1/auth/login",
+            json={"email": "wp@example.com", "password": "wrong"},
+        )
+        assert response.status_code == 401
+
+    def test_login_nonexistent_user(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/login",
+            json={"email": "ghost@example.com", "password": "pass"},
+        )
+        assert response.status_code == 401
+
+    def test_login_oauth_only_user_rejected(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        _create_user(
+            auth_db,
+            "oauth@example.com",
+            provider=OAuthProvider.GOOGLE,
+            provider_account_id="g-123",
+        )
+
+        response = auth_client.post(
+            "/api/v1/auth/login",
+            json={"email": "oauth@example.com", "password": "any"},
+        )
+        assert response.status_code == 401
+
+    def test_login_updates_last_login_date(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        user = _create_user(auth_db, "dates@example.com", password="pass")
+        assert user.last_login_date is None
+
+        auth_client.post(
+            "/api/v1/auth/login",
+            json={"email": "dates@example.com", "password": "pass"},
+        )
+        auth_db.refresh(user)
+        assert user.last_login_date is not None
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/auth/oauth-signin
+# ---------------------------------------------------------------------------
+
+
+class TestOAuthSignIn:
+    def test_creates_new_google_user(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-new",
+                "email": "guser@example.com",
+            },
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert data["access_token"]
+        assert data["user"]["email"] == "guser@example.com"
+        assert data["user"]["provider"] == "google"
+
+    def test_creates_new_microsoft_user(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "microsoft",
+                "provider_account_id": "ms-new",
+                "email": "msuser@example.com",
+            },
+        )
+        assert response.status_code == 200
+        assert response.json()["user"]["provider"] == "microsoft"
+
+    def test_returns_existing_oauth_user(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        _create_user(
+            auth_db,
+            "returning@example.com",
+            provider=OAuthProvider.GOOGLE,
+            provider_account_id="g-exist",
+        )
+
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-exist",
+                "email": "returning@example.com",
+            },
+        )
+        assert response.status_code == 200
+        assert response.json()["user"]["email"] == "returning@example.com"
+
+    def test_links_oauth_to_existing_email_account(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        user = _create_user(auth_db, "link@example.com", password="pass")
+        assert user.provider is None
+
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "microsoft",
+                "provider_account_id": "ms-link",
+                "email": "link@example.com",
+            },
+        )
+        assert response.status_code == 200
+        assert response.json()["user"]["provider"] == "microsoft"
+
+    def test_invalid_provider_returns_400(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "github",
+                "provider_account_id": "gh-1",
+                "email": "gh@example.com",
+            },
+        )
+        assert response.status_code == 400
+
+
+# ---------------------------------------------------------------------------
+# GET /api/v1/auth/me
+# ---------------------------------------------------------------------------
+
+
+class TestMe:
+    def test_me_returns_current_user(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        user = _create_user(auth_db, "me@example.com", password="pass")
+        token = create_access_token({"sub": str(user.id)})
+
+        response = auth_client.get(
+            "/api/v1/auth/me",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert response.status_code == 200
+        assert response.json()["email"] == "me@example.com"
+
+    def test_me_no_token_returns_401(self, auth_client: TestClient) -> None:
+        response = auth_client.get("/api/v1/auth/me")
+        assert response.status_code == 401
+
+    def test_me_invalid_token_returns_401(self, auth_client: TestClient) -> None:
+        response = auth_client.get(
+            "/api/v1/auth/me",
+            headers={"Authorization": "Bearer this.is.invalid"},
+        )
+        assert response.status_code == 401
+
+    def test_me_expired_token_returns_401(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        from datetime import timedelta
+
+        user = _create_user(auth_db, "expired@example.com", password="pass")
+        # Create a token that expired 1 hour ago
+        token = create_access_token(
+            {"sub": str(user.id)}, expires_delta=timedelta(hours=-1)
+        )
+
+        response = auth_client.get(
+            "/api/v1/auth/me",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert response.status_code == 401

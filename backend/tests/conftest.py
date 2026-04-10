@@ -5,6 +5,11 @@ Uses a dedicated `linguae_test` PostgreSQL database so tests never touch
 production data. All tables are created once per session and each test gets
 a transaction that is rolled back on teardown, keeping tests isolated without
 the cost of recreating the schema for every test.
+
+Auth endpoints call db.commit(), which would break the simple rollback trick.
+The `auth_db` / `auth_client` fixtures use join_transaction_mode="create_savepoint"
+so session.commit() only releases a savepoint — the outer transaction is always
+rolled back at teardown.
 """
 
 import uuid
@@ -108,6 +113,42 @@ def lesson(db: Session, topic: Topic) -> Lesson:
     db.add(l)
     db.flush()
     return l
+
+
+# ---------------------------------------------------------------------------
+# Auth-safe fixtures — use savepoints so db.commit() doesn't break rollback
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def auth_db() -> Session:  # type: ignore[return]
+    """Session where commit() issues a SAVEPOINT, keeping the outer transaction
+    open so everything is rolled back on teardown."""
+    connection = engine.connect()
+    outer_transaction = connection.begin()
+    session = Session(bind=connection, join_transaction_mode="create_savepoint")
+
+    yield session
+
+    session.close()
+    outer_transaction.rollback()
+    connection.close()
+
+
+@pytest.fixture
+def auth_client(auth_db: Session) -> TestClient:  # type: ignore[return]
+    def override_get_db() -> Session:  # type: ignore[return]
+        yield auth_db
+
+    app.dependency_overrides[get_db] = override_get_db
+    with TestClient(app) as c:
+        yield c
+    app.dependency_overrides.clear()
+
+
+# ---------------------------------------------------------------------------
+# Reusable data fixtures
+# ---------------------------------------------------------------------------
 
 
 def _make_exercise(db: Session, lesson: Lesson, **kwargs) -> Exercise:

@@ -1,0 +1,211 @@
+"use client";
+
+import IconBadge from "@/components/IconBadge";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+
+type Screen = "choose" | "pick_level";
+
+type Level = {
+  code: string;
+  label: string;
+  description: string;
+};
+
+const LEVELS: Level[] = [
+  { code: "A1", label: "A1 — Beginner", description: "Basic greetings and simple phrases" },
+  { code: "A2", label: "A2 — Elementary", description: "Everyday expressions, familiar topics" },
+  { code: "B1", label: "B1 — Intermediate", description: "Most work situations, clear standard speech" },
+  { code: "B2", label: "B2 — Upper-intermediate", description: "Complex topics, fluent interaction" },
+  { code: "C1", label: "C1 — Advanced", description: "Demanding professional & technical texts" },
+  { code: "C2", label: "C2 — Proficient", description: "Virtually everything with ease" },
+];
+
+// ---------------------------------------------------------------------------
+// Component
+// ---------------------------------------------------------------------------
+
+export default function DashboardPage() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+  const [screen, setScreen] = useState<Screen>("choose");
+  const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (status === "loading") {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
+        <div className="w-8 h-8 rounded-full border-4 border-[#ff7101] border-t-transparent animate-spin" />
+      </main>
+    );
+  }
+
+  if (status === "unauthenticated") {
+    router.replace("/login");
+    return null;
+  }
+
+  async function setLevel(level: string) {
+    setSaving(true);
+    setError(null);
+    try {
+      const apiUrl =
+        process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+      const res = await fetch(`${apiUrl}/api/v1/users/me`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.accessToken}`,
+        },
+        body: JSON.stringify({ level }),
+      });
+      if (!res.ok) throw new Error("Failed to save level");
+      router.push("/topics");
+    } catch {
+      setError("Something went wrong. Please try again.");
+      setSaving(false);
+    }
+  }
+
+  const firstName = session?.user?.name?.split(" ")[0] ?? session?.user?.email?.split("@")[0] ?? "there";
+
+  // -------------------------------------------------------------------------
+  // Choose screen
+  // -------------------------------------------------------------------------
+
+  if (screen === "choose") {
+    return (
+      <main className="min-h-screen bg-[#f8f5f0] flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-2xl">
+          <div className="text-center mb-10">
+            <h1 className="text-4xl font-bold text-neutral-900 mb-3">
+              Welcome, {firstName}!
+            </h1>
+            <p className="text-[17px] text-neutral-500">
+              Let&apos;s set you up. What best describes you?
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {/* Start from scratch */}
+            <button
+              onClick={() => setLevel("A1")}
+              disabled={saving}
+              className="group flex flex-col items-start gap-3 rounded-2xl bg-white border-2 border-transparent hover:border-[#ff7101] p-7 text-left shadow-sm transition-all hover:shadow-md disabled:opacity-60"
+            >
+              <IconBadge>
+                {/* Seedling / sprout */}
+                <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+                  <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-8 2 2-3 7-3 7-3C19 1 10 1 8 8c0 0-1.29 3.54-1 6.17C7.79 11.4 10.23 8.5 17 8z"/>
+                </svg>
+              </IconBadge>
+              <div>
+                <p className="text-xl font-bold text-neutral-900 mb-1">
+                  Start from scratch
+                </p>
+                <p className="text-[15px] text-neutral-500 leading-relaxed">
+                  I&apos;m a beginner — set me up at A1 and let&apos;s go!
+                </p>
+              </div>
+            </button>
+
+            {/* Place me */}
+            <button
+              onClick={() => setScreen("pick_level")}
+              disabled={saving}
+              className="group flex flex-col items-start gap-3 rounded-2xl bg-white border-2 border-transparent hover:border-[#ff7101] p-7 text-left shadow-sm transition-all hover:shadow-md disabled:opacity-60"
+            >
+              <IconBadge>
+                {/* Target / bullseye */}
+                <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                </svg>
+              </IconBadge>
+              <div>
+                <p className="text-xl font-bold text-neutral-900 mb-1">
+                  I already know some English
+                </p>
+                <p className="text-[15px] text-neutral-500 leading-relaxed">
+                  Choose your level and jump in from where you are.
+                </p>
+              </div>
+            </button>
+          </div>
+
+          {error && (
+            <p className="mt-6 text-center text-sm text-red-500">{error}</p>
+          )}
+        </div>
+      </main>
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // Pick level screen
+  // -------------------------------------------------------------------------
+
+  return (
+    <main className="min-h-screen bg-[#f8f5f0] flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-2xl">
+        <button
+          onClick={() => setScreen("choose")}
+          className="mb-8 flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-neutral-800 transition-colors"
+        >
+          ← Back
+        </button>
+
+        <div className="text-center mb-10">
+          <h1 className="text-4xl font-bold text-neutral-900 mb-3">
+            What&apos;s your level?
+          </h1>
+          <p className="text-[17px] text-neutral-500">
+            Pick the one that best describes your English right now.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          {LEVELS.map((lvl) => (
+            <button
+              key={lvl.code}
+              onClick={() => setSelectedLevel(lvl.code)}
+              className={`flex flex-col items-start gap-1 rounded-2xl border-2 p-5 text-left transition-all ${
+                selectedLevel === lvl.code
+                  ? "border-[#ff7101] bg-orange-50"
+                  : "border-neutral-200 bg-white hover:border-[#ff7101]"
+              }`}
+            >
+              <span
+                className={`text-lg font-bold ${
+                  selectedLevel === lvl.code
+                    ? "text-[#ff7101]"
+                    : "text-neutral-900"
+                }`}
+              >
+                {lvl.label}
+              </span>
+              <span className="text-sm text-neutral-500">{lvl.description}</span>
+            </button>
+          ))}
+        </div>
+
+        {error && (
+          <p className="mb-4 text-center text-sm text-red-500">{error}</p>
+        )}
+
+        <button
+          onClick={() => selectedLevel && setLevel(selectedLevel)}
+          disabled={!selectedLevel || saving}
+          className="w-full rounded-xl bg-[#ff7101] px-5 py-4 text-[16px] font-semibold text-white hover:bg-[#e56500] transition-colors disabled:opacity-40"
+        >
+          {saving ? "Saving…" : "Confirm my level"}
+        </button>
+      </div>
+    </main>
+  );
+}
