@@ -146,7 +146,7 @@ export default function LessonPage() {
             <p className="text-neutral-500 mb-8">You've finished all the exercises in this lesson. Great job!</p>
             <Link
               href={`/topics/${topicId}`}
-              className="block w-full rounded-xl bg-[#ff7101] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:bg-[#e56500] transition-colors"
+              className="block w-full rounded-xl bg-[#ff3701] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:bg-[#e56500] transition-colors"
             >
               Continue learning
             </Link>
@@ -193,7 +193,7 @@ export default function LessonPage() {
                 <button 
                   type="button"
                   onClick={() => currentExercise.content && new Audio(currentExercise.content).play()}
-                  className="w-12 h-12 bg-[#ff7101] rounded-full flex items-center justify-center text-white hover:bg-[#e56500] transition-colors"
+                  className="w-12 h-12 bg-[#ff3701] rounded-full flex items-center justify-center text-white hover:bg-[#e56500] transition-colors"
                 >
                    <svg viewBox="0 0 24 24" fill="currentColor" width={24} height={24}>
                     <path d="M8 5v14l11-7z" />
@@ -214,13 +214,13 @@ export default function LessonPage() {
                         onClick={() => !feedback && setUserAnswer(opt.key)}
                         className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
                           userAnswer === opt.key
-                            ? "border-[#ff7101] bg-[rgb(255,239,234)]"
+                            ? "border-[#ff3701] bg-[rgb(255,239,234)]"
                             : "border-neutral-100 hover:border-[#f8d7cc]"
                         } ${feedback ? "opacity-60 cursor-default" : ""}`}
                       >
                         <div className="flex items-center gap-4">
                           <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold ${
-                            userAnswer === opt.key ? "bg-[#ff7101] text-white" : "bg-neutral-100 text-neutral-500"
+                            userAnswer === opt.key ? "bg-[#ff3701] text-white" : "bg-neutral-100 text-neutral-500"
                           }`}>
                             {opt.key.toUpperCase()}
                           </span>
@@ -236,7 +236,7 @@ export default function LessonPage() {
                     onChange={(e) => setUserAnswer(e.target.value)}
                     disabled={!!feedback}
                     placeholder="Type your answer here..."
-                    className="w-full p-4 rounded-xl border-2 border-neutral-100 focus:border-[#ff7101] focus:ring-0 outline-none text-[17px] transition-all"
+                    className="w-full p-4 rounded-xl border-2 border-neutral-100 focus:border-[#ff3701] focus:ring-0 outline-none text-[17px] transition-all"
                     autoFocus
                   />
                 )}
@@ -246,7 +246,7 @@ export default function LessonPage() {
                 <button
                   type="submit"
                   disabled={!userAnswer || submitting}
-                  className="w-full rounded-xl bg-[#ff7101] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:bg-[#e56500] transition-colors disabled:opacity-50"
+                  className="w-full rounded-xl bg-[#ff3701] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:bg-[#e56500] transition-colors disabled:opacity-50"
                 >
                   {submitting ? "Checking..." : "Check answer"}
                 </button>
@@ -284,7 +284,7 @@ export default function LessonPage() {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="w-full mt-6 rounded-xl bg-neutral-900 px-6 py-4 text-[17px] font-bold text-white hover:bg-neutral-800 transition-colors"
+                    className="w-full mt-6 rounded-xl bg-[#ff3701] px-6 py-4 text-[17px] font-bold text-white hover:bg-neutral-800 transition-colors"
                   >
                     {currentIndex < exercises.length - 1 ? "Next exercise" : "Finish lesson"}
                   </button>
