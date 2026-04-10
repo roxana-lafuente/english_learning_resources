@@ -11,6 +11,7 @@ class LessonOut(BaseModel):
     title: Optional[str]
     difficulty_level: int
     exercise_count: int
+    completed: bool = False
 
 
 class TopicOut(BaseModel):

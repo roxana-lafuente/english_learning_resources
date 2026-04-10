@@ -51,6 +51,7 @@ export default function LessonPage() {
   const [reorderSelected, setReorderSelected] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
+  const [correctCount, setCorrectCount] = useState(0);
   const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
 
   useEffect(() => {
@@ -158,6 +159,7 @@ export default function LessonPage() {
   };
 
   const handleNext = () => {
+    if (feedback?.is_correct) setCorrectCount((n) => n + 1);
     setFeedback(null);
     setUserAnswer("");
     setReorderAvailable([]);
@@ -191,24 +193,83 @@ export default function LessonPage() {
   }
 
   if (isFinished) {
+    const total = exercises.length;
+    const passed = correctCount >= Math.max(3, Math.round(total * 0.6));
     return (
       <>
         <Header />
         <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
           <div className="max-w-md w-full bg-white rounded-3xl p-10 border-2 border-[#f8d7cc] text-center">
-            <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-10 h-10 text-emerald-600">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+            <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${passed ? "bg-emerald-100" : "bg-red-100"}`}>
+              {passed ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-10 h-10 text-emerald-600">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-10 h-10 text-red-500">
+                  <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              )}
             </div>
-            <h1 className="text-3xl font-extrabold text-neutral-900 mb-2">Lesson complete!</h1>
-            <p className="text-neutral-500 mb-8">You've finished all the exercises in this lesson. Great job!</p>
-            <Link
-              href={`/topics/${topicId}`}
-              className="block w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
-            >
-              Continue learning
-            </Link>
+            <h1 className="text-3xl font-extrabold text-neutral-900 mb-2">
+              {passed ? "Lesson complete!" : "Not quite there yet"}
+            </h1>
+            <div className="flex items-center justify-center gap-2 mb-3">
+              {Array.from({ length: total }).map((_, i) => (
+                <div
+                  key={i}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
+                    i < correctCount ? "bg-emerald-500 text-white" : "bg-neutral-100 text-neutral-400"
+                  }`}
+                >
+                  {i < correctCount ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-4 h-4">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-4 h-4">
+                      <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="text-neutral-500 mb-8">
+              {passed
+                ? `You got ${correctCount} out of ${total} correct. Great job!`
+                : `You got ${correctCount} out of ${total} correct. You need at least ${Math.max(3, Math.round(total * 0.6))} to pass — give it another try!`}
+            </p>
+            {passed ? (
+              <Link
+                href={`/topics/${topicId}`}
+                className="block w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
+              >
+                Continue learning
+              </Link>
+            ) : (
+              <div className="flex flex-col gap-3">
+                <button
+                  onClick={() => {
+                    setIsFinished(false);
+                    setCurrentIndex(0);
+                    setCorrectCount(0);
+                    setFeedback(null);
+                    setUserAnswer("");
+                    setReorderAvailable([]);
+                    setReorderSelected([]);
+                  }}
+                  className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
+                >
+                  Try again
+                </button>
+                <Link
+                  href={`/topics/${topicId}`}
+                  className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
+                >
+                  Back to lessons
+                </Link>
+              </div>
+            )}
           </div>
         </main>
       </>

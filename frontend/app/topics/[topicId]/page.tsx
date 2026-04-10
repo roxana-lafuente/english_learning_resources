@@ -15,6 +15,7 @@ type Lesson = {
   title: string | null;
   difficulty_level: number;
   exercise_count: number;
+  completed: boolean;
 };
 
 type TopicDetail = {
@@ -153,12 +154,26 @@ export default function TopicDetailPage() {
                 <Link
                   key={lesson.id}
                   href={`/topics/${topicId}/lessons/${lesson.id}`}
-                  className="flex items-center justify-between rounded-2xl border-2 border-[#f8d7cc] bg-white px-7 py-5 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+                  className={`flex items-center justify-between rounded-2xl border-2 px-7 py-5 hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 ${
+                    lesson.completed
+                      ? "border-emerald-300 bg-emerald-50 hover:border-emerald-400"
+                      : "border-[#f8d7cc] bg-white hover:border-[rgb(255,55,1)]"
+                  }`}
                 >
                   <div className="flex items-center gap-5">
-                    {/* Step number */}
-                    <span className="w-9 h-9 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center text-[rgb(255,55,1)] font-bold text-[15px] shrink-0">
-                      {i + 1}
+                    {/* Step number / check */}
+                    <span className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-[15px] shrink-0 ${
+                      lesson.completed
+                        ? "bg-emerald-500 text-white"
+                        : "bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+                    }`}>
+                      {lesson.completed ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" width={18} height={18}>
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      ) : (
+                        i + 1
+                      )}
                     </span>
                     <div>
                       <p className="text-[17px] font-semibold text-neutral-900">
