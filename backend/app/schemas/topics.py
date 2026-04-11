@@ -19,6 +19,7 @@ class TopicOut(BaseModel):
 
     id: uuid.UUID
     title: str
+    slug: str
     description: Optional[str]
     order_index: int
     lesson_count: int
@@ -32,6 +33,7 @@ class TopicListOut(BaseModel):
 
 class LessonListOut(BaseModel):
     topic_id: uuid.UUID
+    topic_slug: str
     topic_title: str
     topic_description: Optional[str]
     lessons: List[LessonOut]

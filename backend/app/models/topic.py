@@ -19,6 +19,7 @@ class Topic(Base, TimestampMixin):
         UUID(as_uuid=True), primary_key=True, default=new_uuid
     )
     title: Mapped[str] = mapped_column(String(255), nullable=False)
+    slug: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     # Controls display order in the topic browser
     order_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0)

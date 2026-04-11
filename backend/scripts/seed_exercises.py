@@ -547,6 +547,220 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
             ],
         },
         'Talking about your work': {
+            'Developer work': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'code',
+                    'options': {
+                        'word_type': 'noun / verb',
+                        'meaning': 'The instructions written in a programming language.',
+                        'example': 'I write code to build web applications.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'código / programar', 'meaning': 'Las instrucciones escritas en un lenguaje de programación.', 'example': 'Escribo código para crear aplicaciones web.'}},
+                        'it': {'options': {'word': 'codice / programmare', 'meaning': 'Le istruzioni scritte in un linguaggio di programmazione.', 'example': 'Scrivo codice per creare applicazioni web.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'write',
+                    'options': {
+                        'word_type': 'verb',
+                        'meaning': 'To create text or code.',
+                        'example': 'We write documentation for our users.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'escribir', 'meaning': 'Crear texto o código.', 'example': 'Escribimos documentación para nuestros usuarios.'}},
+                        'it': {'options': {'word': 'scrivere', 'meaning': 'Creare testo o codice.', 'example': 'Scriviamo documentazione per i nostri utenti.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'Which sentence is correct for a software developer?',
+                    'options': {'options': [{'key': 'a', 'text': 'I am a software developer.'}, {'key': 'b', 'text': 'I is a software developer.'}, {'key': 'c', 'text': 'I be a software developer.'}]},
+                    'correct_answer': 'a',
+                    'explanation': 'Use "am" with the first person pronoun "I".',
+                    'translations': {
+                        'es': {'question': '¿Qué frase es correcta para un desarrollador de software?'},
+                        'it': {'question': 'Quale frase è corretta per uno sviluppatore software?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'How do you say you code?',
+                    'options': {'options': [{'key': 'a', 'text': 'I writes code.'}, {'key': 'b', 'text': 'I write code.'}, {'key': 'c', 'text': 'I writing code.'}]},
+                    'correct_answer': 'b',
+                    'explanation': 'The present simple for "I" is "write".',
+                    'translations': {
+                        'es': {'question': '¿Cómo dices que programas?'},
+                        'it': {'question': 'Come dici che programmi?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ['She', 'is', 'a', 'software', 'developer']},
+                    'correct_answer': 'She is a software developer',
+                    'explanation': 'Subject + Verb + Article + Noun phrase.',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ['We', 'work', 'at', 'a', 'software', 'company']},
+                    'correct_answer': 'We work at a software company',
+                    'explanation': 'Subject + Verb + Preposition + Noun phrase.',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+            ],
+            'The office': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'office',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A room or building where people work.',
+                        'example': 'Our office is in the city center.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'oficina', 'meaning': 'Una habitación o edificio donde la gente trabaja.', 'example': 'Nuestra oficina está en el centro de la ciudad.'}},
+                        'it': {'options': {'word': 'ufficio', 'meaning': 'Una stanza o un edificio dove le persone lavorano.', 'example': 'Il nostro ufficio è nel centro della città.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'desk',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A piece of furniture that you sit at to work.',
+                        'example': 'My desk is always clean.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'escritorio', 'meaning': 'Un mueble en el que te sientas para trabajar.', 'example': 'Mi escritorio siempre está limpio.'}},
+                        'it': {'options': {'word': 'scrivania', 'meaning': 'Un mobile su cui ti siedi per lavorare.', 'example': 'La mia scrivania è sempre pulita.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'computer',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'An electronic machine used for working and coding.',
+                        'example': 'I use my computer to write software.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'computadora', 'meaning': 'Una máquina electrónica utilizada para trabajar y programar.', 'example': 'Uso mi computadora para escribir software.'}},
+                        'it': {'options': {'word': 'computer', 'meaning': 'Una macchina elettronica utilizzata per lavorare e programmare.', 'example': 'Uso il mio computer per scrivere software.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'Articles: A, An, The',
+                    'content': 'Articles are words that come before nouns to show if they are specific or general.',
+                    'options': {
+                        'table': [
+                            ['A', 'Use before words starting with a consonant (e.g., a desk).'],
+                            ['An', 'Use before words starting with a vowel (e.g., an office).'],
+                            ['The', 'Use for specific things known to everyone (e.g., the computer).'],
+                        ],
+                        'examples': [
+                            {'sentence': 'I work at a desk.'},
+                            {'sentence': 'She has an office.'},
+                            {'sentence': 'The computer is fast.'},
+                        ]
+                    },
+                    'correct_answer': 'understood',
+                    'explanation': 'Use "a" or "an" for general things and "the" for specific ones.',
+                    'translations': {
+                        'es': {
+                            'question': 'Artículos: A, An, The',
+                            'content': 'Los artículos son palabras que van antes de los sustantivos para mostrar si son específicos o generales.',
+                            'options': {
+                                'table': [
+                                    ['A', 'Usa antes de palabras que comienzan con consonante.'],
+                                    ['An', 'Usa antes de palabras que comienzan con vocal.'],
+                                    ['The', 'Usa para cosas específicas conocidas por todos.'],
+                                ],
+                                'examples': [
+                                    {'sentence': 'Trabajo en un escritorio.'},
+                                    {'sentence': 'Ella tiene una oficina.'},
+                                    {'sentence': 'La computadora es rápida.'},
+                                ]
+                            },
+                        },
+                        'it': {
+                            'question': 'Articoli: A, An, The',
+                            'content': 'Gli articoli sono parole che precedono i sostantivi per indicare se sono specifici o generici.',
+                            'options': {
+                                'table': [
+                                    ['A', 'Usa prima delle parole che iniziano con una consonante.'],
+                                    ['An', 'Usa prima delle parole che iniziano con una vocale.'],
+                                    ['The', 'Usa per cose specifiche note a tutti.'],
+                                ],
+                                'examples': [
+                                    {'sentence': 'Lavoro a una scrivania.'},
+                                    {'sentence': 'Lei ha un ufficio.'},
+                                    {'sentence': 'Il computer è veloce.'},
+                                ]
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'I write code in the _____________',
+                    'options': {'options': [{'key': 'a', 'text': 'developer'}, {'key': 'b', 'text': 'code'}, {'key': 'c', 'text': 'computer'}]},
+                    'correct_answer': 'c',
+                    'explanation': 'You use a computer to write code.',
+                    'translations': {
+                        'es': {'question': 'Escribo código en la _____________'},
+                        'it': {'question': 'Scrivo codice nel _____________'},
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ['I', 'at', 'my', 'work', 'desk']},
+                    'correct_answer': 'I work at my desk',
+                    'explanation': 'In English, we usually say "at my desk".',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+                {
+                    'type': ExerciseType.ODD_ONE_OUT,
+                    'question': 'Which one is NOT something you find in an office?',
+                    'options': {'options': [{'key': 'a', 'text': 'desk'}, {'key': 'b', 'text': 'computer'}, {'key': 'c', 'text': 'dog'}]},
+                    'correct_answer': 'dog',
+                    'explanation': 'A dog is an animal, not a typical piece of office equipment.',
+                    'translations': {
+                        'es': {'question': '¿Cuál NO es algo que encuentras en una oficina?'},
+                        'it': {'question': 'Quale NON è qualcosa che trovi in un ufficio?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.FILL_GAP,
+                    'question': 'I _____________ a software developer.',
+                    'correct_answer': 'am',
+                    'explanation': 'Use "am" with the pronoun "I".',
+                    'translations': {
+                        'es': {'question': 'Yo _____________ un desarrollador de software.'},
+                        'it': {'question': 'Io _____________ uno sviluppatore software.'},
+                    },
+                },
+            ],
         },
         'Asking basic information': {
         },
@@ -554,7 +768,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
             "Yesterday's progress": [
                 {
                     'type': ExerciseType.FILL_GAP,
-                    'question': 'Yesterday I _______ the login endpoint and pushed a pull request.',
+                    'question': 'Yesterday I __________ the login endpoint and pushed a pull request.',
                     'correct_answer': 'finished',
                     'explanation': 'Use simple past to report completed work.',
                 },
@@ -562,7 +776,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
             "Today's plan": [
                 {
                     'type': ExerciseType.FILL_GAP,
-                    'question': 'Today I _______ to finish the unit tests for the payment service.',
+                    'question': 'Today I __________ to finish the unit tests for the payment service.',
                     'correct_answer': 'plan',
                     'explanation': "'I plan to' is a natural way to state today's goal.",
                 },
@@ -570,7 +784,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
             'Flagging blockers': [
                 {
                     'type': ExerciseType.FILL_GAP,
-                    'question': "I'm _______ on getting access to the production logs — could someone help?",
+                    'question': "I'm __________ on getting access to the production logs — could someone help?",
                     'correct_answer': 'blocked',
                     'explanation': "'I'm blocked on' is the standard phrase to flag an impediment.",
                 },
@@ -578,7 +792,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
             'The complete standup': [
                 {
                     'type': ExerciseType.FILL_GAP,
-                    'question': 'Yesterday I fixed the login bug. Today I _______ write tests for it. No blockers.',
+                    'question': 'Yesterday I fixed the login bug. Today I __________ write tests for it. No blockers.',
                     'correct_answer': 'will',
                     'explanation': "'Will' expresses a planned future action in a standup.",
                 },
@@ -1008,8 +1222,11 @@ def seed_exercises() -> None:
                     if base_desc
                     else None
                 )
+                slug = topic_title.lower().replace(" ", "-").replace(":", "").replace("'", "")
+                slug = f"{slug}-{band}"
                 topic = Topic(
                     title=topic_title,
+                    slug=slug,
                     description=description,
                     level=LEVEL_TO_CEFR[band],
                     order_index=order_index,

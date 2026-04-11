@@ -14,6 +14,7 @@ import { useEffect, useState } from "react";
 type Topic = {
   id: string;
   title: string;
+  slug: string;
   description: string | null;
   order_index: number;
   lesson_count: number;
@@ -200,7 +201,7 @@ export default function TopicsPage() {
 
 function TopicCard({ topic }: { topic: Topic }) {
   return (
-    <Link href={`/topics/${topic.id}`}>
+    <Link href={`/topics/${topic.slug}`}>
       <div className="flex flex-col rounded-2xl border-2 border-[#f8d7cc] bg-white p-8 transition-all duration-200 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] group cursor-pointer">
         <div className="flex items-start justify-between mb-1">
           <IconBadge>

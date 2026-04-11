@@ -35,6 +35,7 @@ def _topics_for_level(
         TopicOut(
             id=topic.id,
             title=topic.title,
+            slug=topic.slug,
             description=topic.description,
             order_index=topic.order_index,
             lesson_count=lesson_count,
@@ -58,13 +59,13 @@ def list_topics(
     return TopicListOut(topics=topics, upcoming_topics=upcoming)
 
 
-@router.get("/{topic_id}/lessons", response_model=LessonListOut)
+@router.get("/{topic_slug}/lessons", response_model=LessonListOut)
 def list_lessons(
-    topic_id: uuid.UUID,
+    topic_slug: str,
     db: Session = Depends(get_db),
     current_user: Optional[User] = Depends(get_optional_user),
 ) -> LessonListOut:
-    topic = db.query(Topic).filter(Topic.id == topic_id).first()
+    topic = db.query(Topic).filter(Topic.slug == topic_slug).first()
     if topic is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
@@ -73,7 +74,7 @@ def list_lessons(
     rows = (
         db.query(Lesson, func.count(Exercise.id).label("exercise_count"))
         .outerjoin(Exercise, Lesson.id == Exercise.lesson_id)
-        .filter(Lesson.topic_id == topic_id)
+        .filter(Lesson.topic_id == topic.id)
         .group_by(Lesson.id)
         .order_by(Lesson.difficulty_level)
         .all()
@@ -115,6 +116,7 @@ def list_lessons(
     ]
     return LessonListOut(
         topic_id=topic.id,
+        topic_slug=topic.slug,
         topic_title=topic.title,
         topic_description=topic.description,
         lessons=lessons,
