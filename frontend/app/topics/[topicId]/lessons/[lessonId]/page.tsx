@@ -17,9 +17,9 @@ interface Exercise {
   type: ExerciseType;
   question: string;
   content?: string;
-  options?: Record<string, unknown>;
+  options?: any;
   hint?: string;
-  translation?: Record<string, string>;
+  translation?: Record<string, any>;
 }
 
 interface Feedback {
@@ -408,12 +408,12 @@ export default function LessonPage() {
               <>
                 {currentExercise.type === "theory" ? (
                   <div className="space-y-5">
-                    {currentExercise.content && (
+                    {(currentExercise.translation?.content || currentExercise.content) && (
                       <p className="text-[17px] text-neutral-700 leading-relaxed">
-                        {currentExercise.content}
+                        {String(currentExercise.translation?.content || currentExercise.content)}
                       </p>
                     )}
-                    {(currentExercise.options as { examples?: { sentence: string; note: string }[] } | null)?.examples?.map((ex, i) => (
+                    {(currentExercise.translation?.examples || currentExercise.options?.examples)?.map((ex: { sentence: string; note: string }, i: number) => (
                       <div key={i} className="rounded-xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-5 py-4">
                         <p className="text-[16px] font-semibold text-neutral-900 mb-1">
                           &ldquo;{ex.sentence}&rdquo;
@@ -502,9 +502,9 @@ export default function LessonPage() {
               </div>
             )}
 
-            {currentExercise.type === "reading" && currentExercise.content && (
+            {currentExercise.type === "reading" && (currentExercise.translation?.content || currentExercise.content) && (
               <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 text-[17px] text-neutral-800 leading-relaxed">
-                {currentExercise.content}
+                {String(currentExercise.translation?.content || currentExercise.content)}
               </div>
             )}
 

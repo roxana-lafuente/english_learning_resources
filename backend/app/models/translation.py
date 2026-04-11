@@ -22,6 +22,7 @@ class TranslationField(str, enum.Enum):
     HINT = "hint"
     EXPLANATION = "explanation"
     OPTIONS = "options"
+    CONTENT = "content"
 
 
 class Translation(Base, TimestampMixin):

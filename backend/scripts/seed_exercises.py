@@ -429,6 +429,113 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'explanation': 'An accountant works in finance, not in software development teams.',
                 },
             ],
+            'Introductions': [
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'The verb "to be"',
+                    'content': 'To introduce yourself and others, we use the verb **to be**.',
+                    'options': {
+                        'examples': [
+                            {'sentence': 'I am (I\'m) a developer.', 'note': 'First person singular'},
+                            {'sentence': 'You are (You\'re) on my team.', 'note': 'Second person singular/plural'},
+                            {'sentence': 'He is (He\'s) our manager.', 'note': 'Third person masculine'},
+                            {'sentence': 'She is (She\'s) a designer.', 'note': 'Third person feminine'},
+                            {'sentence': 'It is (It\'s) a good app.', 'note': 'Third person neutral'},
+                            {'sentence': 'We are (We\'re) pair programming.', 'note': 'First person plural'},
+                            {'sentence': 'They are (They\'re) in a meeting.', 'note': 'Third person plural'},
+                        ]
+                    },
+                    'correct_answer': 'understood',
+                    'explanation': 'Use "am" with "I", "is" with "he/she/it", and "are" with "you/we/they".',
+                    'translations': {
+                        'es': {
+                            'question': 'El verbo "ser/estar"',
+                            'content': 'Para presentarte y presentar a otros, usamos el verbo **to be**.',
+                            'options': {
+                                'examples': [
+                                    {'sentence': 'I am (Yo soy/estoy) un desarrollador.', 'note': 'Primera persona singular'},
+                                    {'sentence': 'You are (Tú eres/estás) en mi equipo.', 'note': 'Segunda persona singular/plural'},
+                                    {'sentence': 'He is (Él es/está) nuestro gerente.', 'note': 'Tercera persona masculina'},
+                                    {'sentence': 'She is (Ella es/está) una diseñadora.', 'note': 'Tercera persona femenina'},
+                                    {'sentence': 'It is (Eso es/está) una buena aplicación.', 'note': 'Tercera persona neutra'},
+                                    {'sentence': 'We are (Nosotros somos/estamos) programando en pareja.', 'note': 'Primera persona plural'},
+                                    {'sentence': 'They are (Ellos son/están) en una reunión.', 'note': 'Tercera persona plural'},
+                                ]
+                            },
+                        },
+                        'it': {
+                            'question': 'Il verbo "essere"',
+                            'content': 'Per presentare te stesso e gli altri, usiamo il verbo **to be**.',
+                            'options': {
+                                'examples': [
+                                    {'sentence': 'I am (Io sono) uno sviluppatore.', 'note': 'Prima persona singolare'},
+                                    {'sentence': 'You are (Tu sei) nel mio team.', 'note': 'Seconda persona singolare/plurale'},
+                                    {'sentence': 'He is (Lui è) il nostro manager.', 'note': 'Terza persona maschile'},
+                                    {'sentence': 'She is (Lei è) una designer.', 'note': 'Terza persona femminile'},
+                                    {'sentence': 'It is (Esso è) una buona app.', 'note': 'Terza persona neutra'},
+                                    {'sentence': 'We are (Noi siamo) programmando in coppia.', 'note': 'Prima persona plurale'},
+                                    {'sentence': 'They are (Loro sono) in una riunione.', 'note': 'Terza persona plurale'},
+                                ]
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'How do you introduce yourself?',
+                    'options': {'options': [{'key': 'a', 'text': 'I am a software developer.'}, {'key': 'b', 'text': 'I are a software developer.'}, {'key': 'c', 'text': 'I is a software developer.'}]},
+                    'correct_answer': 'a',
+                    'explanation': 'Always use "am" with the pronoun "I".',
+                    'translations': {
+                        'es': {'question': '¿Cómo te presentas a ti mismo?'},
+                        'it': {'question': 'Come presenti te stesso?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'How do you introduce a female coworker?',
+                    'options': {'options': [{'key': 'a', 'text': 'He is our UX designer.'}, {'key': 'b', 'text': 'She is our UX designer.'}, {'key': 'c', 'text': 'They are our UX designer.'}]},
+                    'correct_answer': 'b',
+                    'explanation': 'Use "she" for a female person and "is" for the singular third person.',
+                    'translations': {
+                        'es': {'question': '¿Cómo presentas a una compañera de trabajo?'},
+                        'it': {'question': 'Come presenti una collega?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'How do you introduce a male coworker?',
+                    'options': {'options': [{'key': 'a', 'text': 'He is the engineering manager.'}, {'key': 'b', 'text': 'She is the engineering manager.'}, {'key': 'c', 'text': 'It is the engineering manager.'}]},
+                    'correct_answer': 'a',
+                    'explanation': 'Use "he" for a male person and "is" for the singular third person.',
+                    'translations': {
+                        'es': {'question': '¿Cómo presentas a un compañero de trabajo?'},
+                        'it': {'question': 'Come presenti un collega?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'How do you introduce other colleagues?',
+                    'options': {'options': [{'key': 'a', 'text': 'They is on the backend team.'}, {'key': 'b', 'text': 'They are on the backend team.'}, {'key': 'c', 'text': 'They am on the backend team.'}]},
+                    'correct_answer': 'b',
+                    'explanation': 'Use "are" with the plural pronoun "they".',
+                    'translations': {
+                        'es': {'question': '¿Cómo presentas a otros colegas?'},
+                        'it': {'question': 'Come presenti gli altri colleghi?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'How do you introduce your group?',
+                    'options': {'options': [{'key': 'a', 'text': 'We am pair programming today.'}, {'key': 'b', 'text': 'We is pair programming today.'}, {'key': 'c', 'text': 'We are pair programming today.'}]},
+                    'correct_answer': 'c',
+                    'explanation': 'Use "are" with the plural pronoun "we".',
+                    'translations': {
+                        'es': {'question': '¿Cómo presentas a tu grupo?'},
+                        'it': {'question': 'Come presenti il tuo gruppo?'},
+                    },
+                },
+            ],
         },
         'Talking about your work': {
         },
