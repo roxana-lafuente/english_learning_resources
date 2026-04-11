@@ -207,6 +207,22 @@ export default function LessonPage() {
     }
   };
 
+  const renderFormattedText = (text: string) => {
+    if (!text) return null;
+    // Simple parser for ***bold-italic***, **bold**, and *italic*
+    const parts = text.split(/(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*.*?\*)/g);
+    return parts.map((part, i) => {
+      if (part.startsWith("***") && part.endsWith("***")) {
+        return <strong key={i}><em>{part.slice(3, -3)}</em></strong>;
+      } else if (part.startsWith("**") && part.endsWith("**")) {
+        return <strong key={i}>{part.slice(2, -2)}</strong>;
+      } else if (part.startsWith("*") && part.endsWith("*")) {
+        return <em key={i}>{part.slice(1, -1)}</em>;
+      }
+      return part;
+    });
+  };
+
   if (status === "loading" || loading) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
@@ -407,20 +423,41 @@ export default function LessonPage() {
             {(currentExercise.type === "theory" || currentExercise.type === "vocabulary") ? (
               <>
                 {currentExercise.type === "theory" ? (
-                  <div className="space-y-5">
+                  <div className="space-y-6">
                     {(currentExercise.translation?.content || currentExercise.content) && (
                       <p className="text-[17px] text-neutral-700 leading-relaxed">
-                        {String(currentExercise.translation?.content || currentExercise.content)}
+                        {renderFormattedText(String(currentExercise.translation?.content || currentExercise.content))}
                       </p>
                     )}
-                    {(currentExercise.translation?.examples || currentExercise.options?.examples)?.map((ex: { sentence: string; note: string }, i: number) => (
-                      <div key={i} className="rounded-xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-5 py-4">
-                        <p className="text-[16px] font-semibold text-neutral-900 mb-1">
-                          &ldquo;{ex.sentence}&rdquo;
-                        </p>
-                        <p className="text-[13px] text-[rgb(255,55,1)] font-medium">{ex.note}</p>
+
+                    {(currentExercise.translation?.table || currentExercise.options?.table) && (
+                      <div className="overflow-hidden rounded-xl border border-[#f8d7cc] bg-white">
+                        <table className="w-full text-left border-collapse">
+                          <tbody className="divide-y divide-[#f8d7cc]">
+                            {(currentExercise.translation?.table || currentExercise.options?.table).map((row: string[], i: number) => (
+                              <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-[rgb(255,248,246)]"}>
+                                <td className="px-5 py-3 font-bold text-neutral-900 border-r border-[#f8d7cc] w-1/2">{row[0]}</td>
+                                <td className="px-5 py-3 text-[rgb(255,55,1)] font-bold">{row[1]}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
                       </div>
-                    ))}
+                    )}
+
+                    {(currentExercise.translation?.examples || currentExercise.options?.examples) && (
+                      <div className="space-y-3">
+                        <p className="text-sm font-bold text-neutral-500 uppercase tracking-wider">Examples</p>
+                        {(currentExercise.translation?.examples || currentExercise.options?.examples).map((ex: { sentence: string; note?: string }, i: number) => (
+                          <div key={i} className="rounded-xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-5 py-4">
+                            <p className="text-[16px] font-semibold text-neutral-900">
+                              &ldquo;{ex.sentence}&rdquo;
+                            </p>
+                            {ex.note && <p className="text-[13px] text-[rgb(255,55,1)] font-medium mt-1">{ex.note}</p>}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -504,7 +541,7 @@ export default function LessonPage() {
 
             {currentExercise.type === "reading" && (currentExercise.translation?.content || currentExercise.content) && (
               <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 text-[17px] text-neutral-800 leading-relaxed">
-                {String(currentExercise.translation?.content || currentExercise.content)}
+                {renderFormattedText(String(currentExercise.translation?.content || currentExercise.content))}
               </div>
             )}
 

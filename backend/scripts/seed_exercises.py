@@ -433,16 +433,19 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 {
                     'type': ExerciseType.THEORY,
                     'question': 'The verb "to be"',
-                    'content': 'To introduce yourself and others, we use the verb **to be**.',
+                    'content': 'To introduce yourself and others, we use the verb ***to be***.',
                     'options': {
+                        'table': [
+                            ['I', 'am (\'m)'],
+                            ['You', 'are (\'re)'],
+                            ['He / She / It', 'is (\'s)'],
+                            ['We', 'are (\'re)'],
+                            ['They', 'are (\'re)'],
+                        ],
                         'examples': [
-                            {'sentence': 'I am (I\'m) a developer.', 'note': 'First person singular'},
-                            {'sentence': 'You are (You\'re) on my team.', 'note': 'Second person singular/plural'},
-                            {'sentence': 'He is (He\'s) our manager.', 'note': 'Third person masculine'},
-                            {'sentence': 'She is (She\'s) a designer.', 'note': 'Third person feminine'},
-                            {'sentence': 'It is (It\'s) a good app.', 'note': 'Third person neutral'},
-                            {'sentence': 'We are (We\'re) pair programming.', 'note': 'First person plural'},
-                            {'sentence': 'They are (They\'re) in a meeting.', 'note': 'Third person plural'},
+                            {'sentence': 'I am a software developer.'},
+                            {'sentence': 'She is our new UX designer.'},
+                            {'sentence': 'We are pair programming today.'},
                         ]
                     },
                     'correct_answer': 'understood',
@@ -450,31 +453,37 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'translations': {
                         'es': {
                             'question': 'El verbo "ser/estar"',
-                            'content': 'Para presentarte y presentar a otros, usamos el verbo **to be**.',
+                            'content': 'Para presentarte y presentar a otros, usamos el verbo ***to be*** que significa ser o estar.',
                             'options': {
+                                'table': [
+                                    ['I', 'am (\'m)'],
+                                    ['You', 'are (\'re)'],
+                                    ['He / She / It', 'is (\'s)'],
+                                    ['We', 'are (\'re)'],
+                                    ['They', 'are (\'re)'],
+                                ],
                                 'examples': [
-                                    {'sentence': 'I am (Yo soy/estoy) un desarrollador.', 'note': 'Primera persona singular'},
-                                    {'sentence': 'You are (Tú eres/estás) en mi equipo.', 'note': 'Segunda persona singular/plural'},
-                                    {'sentence': 'He is (Él es/está) nuestro gerente.', 'note': 'Tercera persona masculina'},
-                                    {'sentence': 'She is (Ella es/está) una diseñadora.', 'note': 'Tercera persona femenina'},
-                                    {'sentence': 'It is (Eso es/está) una buena aplicación.', 'note': 'Tercera persona neutra'},
-                                    {'sentence': 'We are (Nosotros somos/estamos) programando en pareja.', 'note': 'Primera persona plural'},
-                                    {'sentence': 'They are (Ellos son/están) en una reunión.', 'note': 'Tercera persona plural'},
+                                    {'sentence': 'I am a software developer.'},
+                                    {'sentence': 'She is our new UX designer.'},
+                                    {'sentence': 'We are pair programming today.'},
                                 ]
                             },
                         },
                         'it': {
                             'question': 'Il verbo "essere"',
-                            'content': 'Per presentare te stesso e gli altri, usiamo il verbo **to be**.',
+                            'content': 'Per presentare te stesso e gli altri, usiamo il verbo ***to be***.',
                             'options': {
+                                'table': [
+                                    ['I', 'am (\'m)'],
+                                    ['You', 'are (\'re)'],
+                                    ['He / She / It', 'is (\'s)'],
+                                    ['We', 'are (\'re)'],
+                                    ['They', 'are (\'re)'],
+                                ],
                                 'examples': [
-                                    {'sentence': 'I am (Io sono) uno sviluppatore.', 'note': 'Prima persona singolare'},
-                                    {'sentence': 'You are (Tu sei) nel mio team.', 'note': 'Seconda persona singolare/plurale'},
-                                    {'sentence': 'He is (Lui è) il nostro manager.', 'note': 'Terza persona maschile'},
-                                    {'sentence': 'She is (Lei è) una designer.', 'note': 'Terza persona femminile'},
-                                    {'sentence': 'It is (Esso è) una buona app.', 'note': 'Terza persona neutra'},
-                                    {'sentence': 'We are (Noi siamo) programmando in coppia.', 'note': 'Prima persona plurale'},
-                                    {'sentence': 'They are (Loro sono) in una riunione.', 'note': 'Terza persona plurale'},
+                                    {'sentence': 'I am a software developer.'},
+                                    {'sentence': 'She is our new UX designer.'},
+                                    {'sentence': 'We are pair programming today.'},
                                 ]
                             },
                         },
