@@ -1,31 +1,22 @@
-"""CEFR level ↔ exercise difficulty (see seed: a1…c2 stored as integers 1–6)."""
+"""CEFR level helpers."""
 
 from typing import Optional
 
-from app.models.user import CEFRLevel, User
+from app.models.user import CEFRLevel
 
-CEFR_TO_EXERCISE_DIFFICULTY: dict[CEFRLevel, int] = {
-    CEFRLevel.A1: 1,
-    CEFRLevel.A2: 2,
-    CEFRLevel.B1: 3,
-    CEFRLevel.B2: 4,
-    CEFRLevel.C1: 5,
-    CEFRLevel.C2: 6,
-}
-
-# Inverse: DB column `exercises.difficulty_level` (1–6) ↔ CEFR band
-EXERCISE_DIFFICULTY_TO_CEFR: dict[int, CEFRLevel] = {
-    v: k for k, v in CEFR_TO_EXERCISE_DIFFICULTY.items()
-}
+CEFR_ORDER: list[CEFRLevel] = [
+    CEFRLevel.A1,
+    CEFRLevel.A2,
+    CEFRLevel.B1,
+    CEFRLevel.B2,
+    CEFRLevel.C1,
+    CEFRLevel.C2,
+]
 
 
-def difficulty_to_cefr_str(difficulty: int) -> str:
-    """Map stored exercise difficulty (1–6) to API string 'A1'…'C2'."""
-    return EXERCISE_DIFFICULTY_TO_CEFR[difficulty].value
-
-
-def target_exercise_difficulty(user: Optional[User]) -> Optional[int]:
-    """When set, exercises are restricted to this stored difficulty (1–6)."""
-    if user is None or user.level is None:
-        return None
-    return CEFR_TO_EXERCISE_DIFFICULTY[user.level]
+def next_cefr_level(level: CEFRLevel) -> Optional[CEFRLevel]:
+    """Return the CEFR level that follows *level*, or None if already at C2."""
+    idx = CEFR_ORDER.index(level)
+    if idx + 1 < len(CEFR_ORDER):
+        return CEFR_ORDER[idx + 1]
+    return None

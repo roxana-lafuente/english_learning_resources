@@ -33,7 +33,6 @@ class Lesson(Base, TimestampMixin):
     exercises: Mapped[List["Exercise"]] = relationship(
         back_populates="lesson",
         cascade="all, delete-orphan",
-        order_by="Exercise.difficulty_level",
     )
     user_progress: Mapped[List["UserProgress"]] = relationship(
         back_populates="lesson", cascade="all, delete-orphan"

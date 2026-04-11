@@ -10,7 +10,6 @@ from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, ConfigDict
 
-from app.constants.cefr import difficulty_to_cefr_str
 from app.models.exercise import Exercise, ExerciseType
 
 
@@ -31,11 +30,10 @@ class ExerciseOut(BaseModel):
     content: Optional[str] = None
     options: Optional[Dict[str, Any]] = None
     hint: Optional[str] = None
-    cefr_level: str
 
 
 def exercise_to_out(exercise: Exercise) -> ExerciseOut:
-    """Build API shape; CEFR string is derived from stored difficulty (1–6)."""
+    """Build API shape from an Exercise ORM object."""
     return ExerciseOut(
         id=exercise.id,
         lesson_id=exercise.lesson_id,
@@ -44,7 +42,6 @@ def exercise_to_out(exercise: Exercise) -> ExerciseOut:
         content=exercise.content,
         options=exercise.options,
         hint=exercise.hint,
-        cefr_level=difficulty_to_cefr_str(exercise.difficulty_level),
     )
 
 

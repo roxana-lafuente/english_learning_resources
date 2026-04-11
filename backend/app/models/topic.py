@@ -1,11 +1,12 @@
 import uuid
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import Integer, String, Text
+from sqlalchemy import Enum as SAEnum, Index, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base, TimestampMixin, new_uuid
+from .user import CEFRLevel
 
 if TYPE_CHECKING:
     from .lesson import Lesson
@@ -21,11 +22,17 @@ class Topic(Base, TimestampMixin):
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     # Controls display order in the topic browser
     order_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    # CEFR level this topic is designed for
+    level: Mapped[Optional[CEFRLevel]] = mapped_column(
+        SAEnum(CEFRLevel, name="cefr_level", create_type=False), nullable=True
+    )
 
     # Relationships
     lessons: Mapped[List["Lesson"]] = relationship(
         back_populates="topic", cascade="all, delete-orphan", order_by="Lesson.difficulty_level"
     )
 
+    __table_args__ = (Index("ix_topics_level", "level"),)
+
     def __repr__(self) -> str:
-        return f"<Topic id={self.id} title={self.title!r}>"
+        return f"<Topic id={self.id} title={self.title!r} level={self.level}>"

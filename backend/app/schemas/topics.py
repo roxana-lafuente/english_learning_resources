@@ -22,10 +22,12 @@ class TopicOut(BaseModel):
     description: Optional[str]
     order_index: int
     lesson_count: int
+    level: Optional[str] = None
 
 
 class TopicListOut(BaseModel):
     topics: List[TopicOut]
+    upcoming_topics: List[TopicOut] = []
 
 
 class LessonListOut(BaseModel):

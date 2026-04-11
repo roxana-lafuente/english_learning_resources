@@ -15,6 +15,7 @@ type Level = {
   code: string;
   label: string;
   description: string;
+  comingSoon?: boolean;
 };
 
 const LEVELS: Level[] = [
@@ -22,8 +23,8 @@ const LEVELS: Level[] = [
   { code: "A2", label: "A2 — Elementary", description: "Everyday expressions, familiar topics" },
   { code: "B1", label: "B1 — Intermediate", description: "Most work situations, clear standard speech" },
   { code: "B2", label: "B2 — Upper-intermediate", description: "Complex topics, fluent interaction" },
-  { code: "C1", label: "C1 — Advanced", description: "Demanding professional & technical texts" },
-  { code: "C2", label: "C2 — Proficient", description: "Virtually everything with ease" },
+  { code: "C1", label: "C1 — Advanced", description: "Demanding professional & technical texts", comingSoon: true },
+  { code: "C2", label: "C2 — Proficient", description: "Virtually everything with ease", comingSoon: true },
 ];
 
 // ---------------------------------------------------------------------------
@@ -35,6 +36,7 @@ export default function OnboardingPage() {
   const router = useRouter();
   const [screen, setScreen] = useState<Screen>("loading");
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
+  const [comingSoonShown, setComingSoonShown] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -193,24 +195,51 @@ export default function OnboardingPage() {
           {LEVELS.map((lvl) => (
             <button
               key={lvl.code}
-              onClick={() => setSelectedLevel(lvl.code)}
+              onClick={() => {
+                if (lvl.comingSoon) {
+                  setComingSoonShown(true);
+                  setSelectedLevel(null);
+                } else {
+                  setComingSoonShown(false);
+                  setSelectedLevel(lvl.code);
+                }
+              }}
               className={`flex flex-col items-start gap-1 rounded-2xl border-2 p-5 text-left transition-all ${
-                selectedLevel === lvl.code
+                lvl.comingSoon
+                  ? "border-neutral-200 bg-neutral-50 opacity-60 cursor-default"
+                  : selectedLevel === lvl.code
                   ? "border-[rgb(255,55,1)] bg-orange-50"
                   : "border-neutral-200 bg-white hover:border-[rgb(255,55,1)]"
               }`}
             >
-              <span
-                className={`text-lg font-bold ${
-                  selectedLevel === lvl.code ? "text-[rgb(255,55,1)]" : "text-neutral-900"
-                }`}
-              >
-                {lvl.label}
-              </span>
+              <div className="flex items-center gap-2">
+                <span
+                  className={`text-lg font-bold ${
+                    lvl.comingSoon
+                      ? "text-neutral-400"
+                      : selectedLevel === lvl.code
+                      ? "text-[rgb(255,55,1)]"
+                      : "text-neutral-900"
+                  }`}
+                >
+                  {lvl.label}
+                </span>
+                {lvl.comingSoon && (
+                  <span className="rounded-full bg-neutral-200 px-2 py-0.5 text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">
+                    Coming soon
+                  </span>
+                )}
+              </div>
               <span className="text-sm text-neutral-500">{lvl.description}</span>
             </button>
           ))}
         </div>
+
+        {comingSoonShown && (
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-800">
+            C1 and C2 levels are not available yet. We&apos;ll email you as soon as they launch!
+          </div>
+        )}
 
         {error && (
           <p className="mb-4 text-center text-sm text-red-500">{error}</p>

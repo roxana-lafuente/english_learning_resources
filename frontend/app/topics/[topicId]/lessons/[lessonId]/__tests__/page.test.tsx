@@ -60,7 +60,6 @@ function makeExercise(overrides: object) {
   return {
     id: "ex-1",
     lesson_id: LESSON_ID,
-    cefr_level: "A1",
     hint: "A hint",
     ...overrides,
   };
@@ -523,7 +522,6 @@ describe("finish screen", () => {
       lesson_id: LESSON_ID,
       type: "fill_gap",
       question: `Question ${i + 1}: ___`,
-      cefr_level: "A1",
       hint: null,
     }));
   }

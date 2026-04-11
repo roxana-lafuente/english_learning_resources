@@ -3,42 +3,59 @@ import uuid
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import and_, func
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from app.constants.cefr import target_exercise_difficulty
+from app.constants.cefr import next_cefr_level
 from app.database import get_db
 from app.dependencies.auth import get_optional_user
 from app.models.attempt import Attempt
 from app.models.exercise import Exercise
 from app.models.lesson import Lesson
 from app.models.topic import Topic
-from app.models.user import User
+from app.models.user import CEFRLevel, User
 from app.schemas.topics import LessonListOut, LessonOut, TopicListOut, TopicOut
 
 router = APIRouter(prefix="/api/v1/topics", tags=["topics"])
 
 
-@router.get("", response_model=TopicListOut)
-def list_topics(db: Session = Depends(get_db)) -> TopicListOut:
-    rows = (
+def _topics_for_level(
+    db: Session, level: Optional[CEFRLevel]
+) -> list[TopicOut]:
+    q = (
         db.query(Topic, func.count(Lesson.id).label("lesson_count"))
         .outerjoin(Lesson, Lesson.topic_id == Topic.id)
         .group_by(Topic.id)
         .order_by(Topic.order_index)
-        .all()
     )
-    topics = [
+    if level is not None:
+        q = q.filter(Topic.level == level)
+    rows = q.all()
+    return [
         TopicOut(
             id=topic.id,
             title=topic.title,
             description=topic.description,
             order_index=topic.order_index,
             lesson_count=lesson_count,
+            level=topic.level.value if topic.level else None,
         )
         for topic, lesson_count in rows
     ]
-    return TopicListOut(topics=topics)
+
+
+@router.get("", response_model=TopicListOut)
+def list_topics(
+    db: Session = Depends(get_db),
+    current_user: Optional[User] = Depends(get_optional_user),
+) -> TopicListOut:
+    current_level = current_user.level if current_user else None
+    upcoming_level = next_cefr_level(current_level) if current_level else None
+
+    topics = _topics_for_level(db, current_level)
+    upcoming = _topics_for_level(db, upcoming_level)
+
+    return TopicListOut(topics=topics, upcoming_topics=upcoming)
 
 
 @router.get("/{topic_id}/lessons", response_model=LessonListOut)
@@ -53,41 +70,28 @@ def list_lessons(
             status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
         )
 
-    exercise_join = Lesson.id == Exercise.lesson_id
-    target = target_exercise_difficulty(current_user)
-    if target is not None:
-        exercise_join = and_(
-            Lesson.id == Exercise.lesson_id,
-            Exercise.difficulty_level == target,
-        )
-
     rows = (
         db.query(Lesson, func.count(Exercise.id).label("exercise_count"))
-        .outerjoin(Exercise, exercise_join)
+        .outerjoin(Exercise, Lesson.id == Exercise.lesson_id)
         .filter(Lesson.topic_id == topic_id)
         .group_by(Lesson.id)
         .order_by(Lesson.difficulty_level)
         .all()
     )
 
-    # Count distinct exercises the user answered correctly at least once.
-    # Pass when correct_count >= ceil(60% of exercises at the user's level).
     if current_user and rows:
         lesson_ids = [lesson.id for lesson, _ in rows]
-        attempt_filter = [
-            Attempt.user_id == current_user.id,
-            Attempt.is_correct.is_(True),
-            Exercise.lesson_id.in_(lesson_ids),
-        ]
-        if target is not None:
-            attempt_filter.append(Exercise.difficulty_level == target)
         correct_rows = (
             db.query(
                 Exercise.lesson_id,
                 func.count(func.distinct(Attempt.exercise_id)).label("correct"),
             )
             .join(Attempt, Attempt.exercise_id == Exercise.id)
-            .filter(*attempt_filter)
+            .filter(
+                Attempt.user_id == current_user.id,
+                Attempt.is_correct.is_(True),
+                Exercise.lesson_id.in_(lesson_ids),
+            )
             .group_by(Exercise.lesson_id)
             .all()
         )

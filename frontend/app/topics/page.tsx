@@ -17,6 +17,7 @@ type Topic = {
   description: string | null;
   order_index: number;
   lesson_count: number;
+  level: string | null;
 };
 
 // ---------------------------------------------------------------------------
@@ -95,6 +96,7 @@ export default function TopicsPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const [topics, setTopics] = useState<Topic[]>([]);
+  const [upcomingTopics, setUpcomingTopics] = useState<Topic[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -113,7 +115,10 @@ export default function TopicsPage() {
         if (!r.ok) throw new Error("Failed to load topics");
         return r.json();
       })
-      .then((data) => setTopics(data.topics))
+      .then((data) => {
+        setTopics(data.topics);
+        setUpcomingTopics(data.upcoming_topics ?? []);
+      })
       .catch(() => setError("Could not load topics. Please try again."))
       .finally(() => setLoading(false));
   }, [status, session, router]);
@@ -151,36 +156,85 @@ export default function TopicsPage() {
           {/* Topic grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {topics.map((topic) => (
-              <Link
-                key={topic.id}
-                href={`/topics/${topic.id}`}
-                className="group flex flex-col rounded-2xl border-2 border-[#f8d7cc] bg-white p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
-              >
-                <IconBadge>
-                  {TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}
-                </IconBadge>
-
-                <h2 className="text-[22px] font-bold text-[#1a1a1a] mb-2">
-                  {topic.title}
-                </h2>
-                <p className="text-[16px] text-neutral-600 leading-relaxed mb-6 flex-1">
-                  {topic.description}
-                </p>
-
-                <div className="flex items-center justify-between text-[15px] text-neutral-500">
-                  <span>{topic.lesson_count} lesson{topic.lesson_count !== 1 ? "s" : ""}</span>
-                  <span className="flex items-center gap-1 text-[rgb(255,55,1)] font-semibold group-hover:gap-2 transition-all">
-                    Start
-                    <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
-                      <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
-                    </svg>
-                  </span>
-                </div>
-              </Link>
+              <TopicCard key={topic.id} topic={topic} />
             ))}
           </div>
+
+          {/* Upcoming level section */}
+          {upcomingTopics.length > 0 && (
+            <div className="mt-16">
+              <div className="mb-8">
+                <h2 className="text-[28px] font-extrabold text-neutral-900 mb-2">
+                  Coming up: {upcomingTopics[0].level}
+                </h2>
+                <p className="text-[16px] text-neutral-500">
+                  Keep practising to unlock these topics at the next level.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {upcomingTopics.map((topic) => (
+                  <TopicCard key={topic.id} topic={topic} locked />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </main>
     </>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Topic card
+// ---------------------------------------------------------------------------
+
+function TopicCard({ topic, locked = false }: { topic: Topic; locked?: boolean }) {
+  const card = (
+    <div
+      className={`flex flex-col rounded-2xl border-2 p-8 transition-all duration-200 ${
+        locked
+          ? "border-neutral-200 bg-neutral-50 opacity-70"
+          : "border-[#f8d7cc] bg-white hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] group cursor-pointer"
+      }`}
+    >
+      <div className="flex items-start justify-between mb-1">
+        <IconBadge>
+          {TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}
+        </IconBadge>
+        {topic.level && (
+          <span className="text-[13px] font-bold px-2.5 py-1 rounded-full bg-[#fff3ef] text-[rgb(255,55,1)]">
+            {topic.level}
+          </span>
+        )}
+      </div>
+
+      <h2 className="text-[22px] font-bold text-[#1a1a1a] mb-2">
+        {topic.title}
+      </h2>
+      <p className="text-[16px] text-neutral-600 leading-relaxed mb-6 flex-1">
+        {topic.description}
+      </p>
+
+      <div className="flex items-center justify-between text-[15px] text-neutral-500">
+        <span>{topic.lesson_count} lesson{topic.lesson_count !== 1 ? "s" : ""}</span>
+        {locked ? (
+          <span className="text-neutral-400 font-semibold">Locked</span>
+        ) : (
+          <span className="flex items-center gap-1 text-[rgb(255,55,1)] font-semibold group-hover:gap-2 transition-all">
+            Start
+            <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+            </svg>
+          </span>
+        )}
+      </div>
+    </div>
+  );
+
+  if (locked) return card;
+  return (
+    <Link href={`/topics/${topic.id}`}>
+      {card}
+    </Link>
   );
 }

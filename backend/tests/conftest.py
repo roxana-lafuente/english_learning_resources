@@ -144,7 +144,7 @@ def client_level_a2(db: Session, user_a2: User) -> TestClient:
 
 @pytest.fixture
 def topic(db: Session) -> Topic:
-    t = Topic(title="Daily Standup", order_index=1)
+    t = Topic(title="Daily Standup", order_index=1, level=CEFRLevel.A1)
     db.add(t)
     db.flush()
     return t
@@ -199,7 +199,6 @@ def _make_exercise(db: Session, lesson: Lesson, **kwargs) -> Exercise:
         lesson_id=lesson.id,
         question="Default question?",
         correct_answer="answer",
-        difficulty_level=1,
     )
     defaults.update(kwargs)
     ex = Exercise(**defaults)

@@ -2,7 +2,7 @@ import enum
 import uuid
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
-from sqlalchemy import ForeignKey, Index, Integer, String, Text
+from sqlalchemy import ForeignKey, Index, String, Text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -51,9 +51,6 @@ class Exercise(Base, TimestampMixin):
     explanation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     hint: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
-    # CEFR band as integer 1–6 (A1…C2); API exposes `cefr_level` string only.
-    difficulty_level: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
-
     # Relationships
     lesson: Mapped["Lesson"] = relationship(back_populates="exercises")
     translations: Mapped[List["Translation"]] = relationship(
@@ -68,7 +65,6 @@ class Exercise(Base, TimestampMixin):
     __table_args__ = (
         Index("ix_exercises_lesson_id", "lesson_id"),
         Index("ix_exercises_type", "type"),
-        Index("ix_exercises_difficulty_level", "difficulty_level"),
     )
 
     def __repr__(self) -> str:

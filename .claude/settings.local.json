@@ -21,7 +21,11 @@
       "Bash(git push:*)",
       "Bash(git rm:*)",
       "Bash(python -m pytest tests/test_exercises.py -x -q)",
-      "Bash(pytest tests/test_exercises.py -x -q)"
+      "Bash(pytest tests/test_exercises.py -x -q)",
+      "Bash(grep:*)",
+      "Bash(python -c \"import uuid; print\\(uuid.uuid4\\(\\).hex[:12]\\)\")",
+      "Bash(python3:*)",
+      "Bash(python -m pytest tests/test_cefr_constants.py tests/test_topics.py -v)"
     ]
   }
 }

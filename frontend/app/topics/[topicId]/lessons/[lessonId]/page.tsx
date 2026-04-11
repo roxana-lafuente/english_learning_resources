@@ -21,7 +21,6 @@ interface Exercise {
     options: { key: string; text: string }[];
   };
   hint?: string;
-  cefr_level: string;
 }
 
 interface Feedback {
@@ -211,8 +210,7 @@ export default function LessonPage() {
               No exercises for your level
             </h1>
             <p className="text-neutral-600 mb-6 text-[15px] leading-relaxed">
-              This lesson has no content for your CEFR band yet (for example, C2 may still be
-              empty). You can change your level in onboarding or continue with another lesson.
+              This lesson has no exercises yet. Continue with another lesson or go back to the topic.
             </p>
             <div className="flex flex-col gap-3">
               <Link

@@ -1,31 +1,22 @@
-"""Unit tests for CEFR ↔ exercise difficulty mapping."""
+"""Unit tests for CEFR level helpers."""
 
-from types import SimpleNamespace
-
-from app.constants.cefr import (
-    CEFR_TO_EXERCISE_DIFFICULTY,
-    difficulty_to_cefr_str,
-    target_exercise_difficulty,
-)
+from app.constants.cefr import CEFR_ORDER, next_cefr_level
 from app.models.user import CEFRLevel
 
 
-def test_maps_all_six_levels():
-    assert CEFR_TO_EXERCISE_DIFFICULTY[CEFRLevel.A1] == 1
-    assert CEFR_TO_EXERCISE_DIFFICULTY[CEFRLevel.C2] == 6
-    assert len(CEFR_TO_EXERCISE_DIFFICULTY) == 6
+def test_cefr_order_contains_all_six_levels():
+    assert len(CEFR_ORDER) == 6
+    assert CEFR_ORDER[0] == CEFRLevel.A1
+    assert CEFR_ORDER[-1] == CEFRLevel.C2
 
 
-def test_target_difficulty_none_without_user_or_level():
-    assert target_exercise_difficulty(None) is None
-    assert target_exercise_difficulty(SimpleNamespace(level=None)) is None  # type: ignore[arg-type]
+def test_next_level_progression():
+    assert next_cefr_level(CEFRLevel.A1) == CEFRLevel.A2
+    assert next_cefr_level(CEFRLevel.A2) == CEFRLevel.B1
+    assert next_cefr_level(CEFRLevel.B1) == CEFRLevel.B2
+    assert next_cefr_level(CEFRLevel.B2) == CEFRLevel.C1
+    assert next_cefr_level(CEFRLevel.C1) == CEFRLevel.C2
 
 
-def test_target_difficulty_for_level():
-    u = SimpleNamespace(level=CEFRLevel.B1)
-    assert target_exercise_difficulty(u) == 3  # type: ignore[arg-type]
-
-
-def test_difficulty_to_cefr_str():
-    assert difficulty_to_cefr_str(1) == "A1"
-    assert difficulty_to_cefr_str(6) == "C2"
+def test_next_level_returns_none_at_c2():
+    assert next_cefr_level(CEFRLevel.C2) is None
