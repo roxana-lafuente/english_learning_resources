@@ -129,6 +129,12 @@ npm run type-check  # tsc --noEmit
 
 ---
 
+## Exercise content rules
+
+- Theory exercise examples (`options.examples[].sentence`) must always be in English — never translate them into the native language. Only `question`, `content`, and table annotation columns may be translated.
+
+---
+
 ## Commit hygiene
 
 - Write commits in the imperative mood: "Add feature X", not "Added feature X".

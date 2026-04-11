@@ -17,6 +17,7 @@ import sys
 sys.path.append(os.path.join(os.getcwd()))
 
 from app.database import SessionLocal
+from app.models.attempt import Attempt
 from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.topic import Topic
@@ -544,6 +545,71 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                         'it': {'question': 'Come presenti il tuo gruppo?'},
                     },
                 },
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'Saying where you are from',
+                    'content': 'Use ***I am from*** + country to say where you are from.',
+                    'options': {
+                        'table': [
+                            ['I am from Italy.', 'Saying your own country'],
+                            ['She is from Spain.', 'Saying someone else\'s country'],
+                            ['He is from Brazil.', 'Saying someone else\'s country'],
+                        ],
+                        'examples': [
+                            {'sentence': 'Hi, I am Marco. I am from Italy.'},
+                            {'sentence': 'This is Ana. She is from Spain.'},
+                        ]
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {
+                            'question': 'Decir de dónde eres',
+                            'content': 'Usa ***I am from*** + país para decir de dónde eres.',
+                            'options': {
+                                'table': [
+                                    ['I am from Italy.', 'Decir tu propio país'],
+                                    ['She is from Spain.', 'Decir el país de otra persona'],
+                                    ['He is from Brazil.', 'Decir el país de otra persona'],
+                                ],
+                                'examples': [
+                                    {'sentence': 'Hi, I am Marco. I am from Italy.'},
+                                    {'sentence': 'This is Ana. She is from Spain.'},
+                                ]
+                            },
+                        },
+                        'it': {
+                            'question': 'Dire da dove vieni',
+                            'content': 'Usa ***I am from*** + paese per dire da dove vieni.',
+                            'options': {
+                                'table': [
+                                    ['I am from Italy.', 'Dire il proprio paese'],
+                                    ['She is from Spain.', 'Dire il paese di qualcun altro'],
+                                    ['He is from Brazil.', 'Dire il paese di qualcun altro'],
+                                ],
+                                'examples': [
+                                    {'sentence': 'Hi, I am Marco. I am from Italy.'},
+                                    {'sentence': 'This is Ana. She is from Spain.'},
+                                ]
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'Where is Marco from?',
+                    'content': 'Hi, my name is Marco. I am from Italy. I am an engineer.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Marco is an engineer'},
+                        {'key': 'b', 'text': 'Marco is from Italy'},
+                        {'key': 'c', 'text': 'Marco is a man'},
+                    ]},
+                    'correct_answer': 'b',
+                    'explanation': 'Marco says "I am from Italy" — that tells us where he is from.',
+                    'translations': {
+                        'es': {'question': '¿De dónde es Marco?'},
+                        'it': {'question': 'Da dove viene Marco?'},
+                    },
+                },
             ],
         },
         'Talking about your work': {
@@ -618,6 +684,73 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'translations': {
                         'es': {'question': 'Pon las palabras en orden:'},
                         'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+            ],
+            'Talking to colleagues': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'colleague',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A person you work with.',
+                        'example': 'Sarah is my colleague — we are on the same team.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'colega', 'meaning': 'Una persona con la que trabajas.', 'example': 'Sarah es mi colega, estamos en el mismo equipo.'}},
+                        'it': {'options': {'word': 'collega', 'meaning': 'Una persona con cui lavori.', 'example': 'Sarah è la mia collega, siamo nello stesso team.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'workmate',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'An informal word for a person you work with.',
+                        'example': 'Tom is my workmate — we share the same desk area.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'compañero de trabajo', 'meaning': 'Una palabra informal para una persona con la que trabajas.', 'example': 'Tom es mi compañero de trabajo, compartimos la misma área de trabajo.'}},
+                        'it': {'options': {'word': 'collega di lavoro', 'meaning': 'Un termine informale per una persona con cui lavori.', 'example': 'Tom è il mio collega di lavoro, condividiamo la stessa area.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.FILL_GAP,
+                    'question': 'I am a software engineer. Sarah is a UX designer, ____ is my colleague.',
+                    'correct_answer': 'she',
+                    'explanation': 'Use "she" to refer to a woman (Sarah) as the subject of a sentence.',
+                    'translations': {
+                        'es': {'question': 'Soy un ingeniero de software. Sarah es diseñadora UX, ____ es mi colega.'},
+                        'it': {'question': 'Sono un ingegnere software. Sarah è una UX designer, ____ è la mia collega.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ['Sarah', 'is', 'She', 'my', 'workmate']},
+                    'correct_answer': 'She is my workmate Sarah',
+                    'explanation': 'Subject + Verb + Possessive + Noun + Name.',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': "What is Laura's job?",
+                    'content': 'Hello, I am Laura. I am a developer. I work in a small team. My manager is Tom.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'She is a UX designer'},
+                        {'key': 'b', 'text': 'She is a manager'},
+                        {'key': 'c', 'text': 'She is a developer'},
+                    ]},
+                    'correct_answer': 'c',
+                    'explanation': 'Laura says "I am a developer" — that is her job.',
+                    'translations': {
+                        'es': {'question': '¿Cuál es el trabajo de Laura?'},
+                        'it': {'question': 'Qual è il lavoro di Laura?'},
                     },
                 },
             ],
@@ -1202,69 +1335,104 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
 # ---------------------------------------------------------------------------
 
 
+def _make_slug(text: str) -> str:
+    return text.lower().replace(" ", "-").replace(":", "").replace("'", "")
+
+
 def seed_exercises() -> None:
     db = SessionLocal()
     try:
-        # Remove all existing data (topics cascade to lessons and exercises)
-        db.query(Topic).delete()
-        db.flush()
-
         order_index = 0
-        topic_count = 0
-        lesson_count = 0
-        exercise_count = 0
+        new_topics = new_lessons = new_exercises = 0
 
         for band, by_topic in EXERCISES_BY_LEVEL.items():
             for topic_title, by_lesson in by_topic.items():
+                # --- Upsert topic by slug ---
                 base_desc = TOPIC_BASE_DESCRIPTIONS.get(topic_title, "")
                 description = (
                     f"{base_desc} ({LEVEL_LABEL[band]} level)"
                     if base_desc
                     else None
                 )
-                slug = topic_title.lower().replace(" ", "-").replace(":", "").replace("'", "")
-                slug = f"{slug}-{band}"
-                topic = Topic(
-                    title=topic_title,
-                    slug=slug,
-                    description=description,
-                    level=LEVEL_TO_CEFR[band],
-                    order_index=order_index,
-                )
-                db.add(topic)
+                topic_slug = f"{_make_slug(topic_title)}-{band}"
+                topic = db.query(Topic).filter(Topic.slug == topic_slug).first()
+                if topic is None:
+                    topic = Topic(
+                        title=topic_title,
+                        slug=topic_slug,
+                        description=description,
+                        level=LEVEL_TO_CEFR[band],
+                        order_index=order_index,
+                    )
+                    db.add(topic)
+                    new_topics += 1
+                else:
+                    topic.title = topic_title
+                    topic.description = description
+                    topic.order_index = order_index
+                    topic.level = LEVEL_TO_CEFR[band]
                 db.flush()
                 order_index += 1
-                topic_count += 1
 
                 for lesson_order, (lesson_title, exercises) in enumerate(
                     by_lesson.items(), start=1
                 ):
-                    lesson_slug_base = lesson_title.lower().replace(" ", "-").replace(":", "").replace("'", "")
-                    lesson = Lesson(
-                        topic_id=topic.id,
-                        title=lesson_title,
-                        slug=f"{topic.slug}-{lesson_slug_base}",
-                        difficulty_level=lesson_order,
-                    )
-                    db.add(lesson)
-                    db.flush()
-                    lesson_count += 1
-
-                    for ex_data in exercises:
-                        ex = Exercise(
-                            lesson_id=lesson.id,
-                            type=ex_data["type"],
-                            question=ex_data["question"],
-                            correct_answer=ex_data["correct_answer"],
-                            explanation=ex_data.get("explanation"),
-                            hint=ex_data.get("hint"),
-                            content=ex_data.get("content"),
-                            options=ex_data.get("options"),
+                    # --- Upsert lesson by slug ---
+                    lesson_slug = f"{topic_slug}-{_make_slug(lesson_title)}"
+                    lesson = db.query(Lesson).filter(Lesson.slug == lesson_slug).first()
+                    if lesson is None:
+                        lesson = Lesson(
+                            topic_id=topic.id,
+                            title=lesson_title,
+                            slug=lesson_slug,
+                            difficulty_level=lesson_order,
                         )
-                        db.add(ex)
-                        db.flush()
-                        exercise_count += 1
+                        db.add(lesson)
+                        new_lessons += 1
+                    else:
+                        lesson.title = lesson_title
+                        lesson.difficulty_level = lesson_order
+                        lesson.topic_id = topic.id
+                    db.flush()
 
+                    seen_ids: list = []
+                    for ex_data in exercises:
+                        # --- Upsert exercise by (lesson_id, type, question) ---
+                        ex = (
+                            db.query(Exercise)
+                            .filter(
+                                Exercise.lesson_id == lesson.id,
+                                Exercise.type == ex_data["type"],
+                                Exercise.question == ex_data["question"],
+                            )
+                            .first()
+                        )
+                        if ex is None:
+                            ex = Exercise(
+                                lesson_id=lesson.id,
+                                type=ex_data["type"],
+                                question=ex_data["question"],
+                                correct_answer=ex_data["correct_answer"],
+                                explanation=ex_data.get("explanation"),
+                                hint=ex_data.get("hint"),
+                                content=ex_data.get("content"),
+                                options=ex_data.get("options"),
+                            )
+                            db.add(ex)
+                            new_exercises += 1
+                        else:
+                            ex.correct_answer = ex_data["correct_answer"]
+                            ex.explanation = ex_data.get("explanation")
+                            ex.hint = ex_data.get("hint")
+                            ex.content = ex_data.get("content")
+                            ex.options = ex_data.get("options")
+                        db.flush()
+                        seen_ids.append(ex.id)
+
+                        # Re-sync translations (no user data here, safe to replace)
+                        db.query(Translation).filter(
+                            Translation.exercise_id == ex.id
+                        ).delete()
                         for lang_code, fields in (ex_data.get("translations") or {}).items():
                             lang = TranslationLanguage(lang_code)
                             for field_name, text in fields.items():
@@ -1278,10 +1446,29 @@ def seed_exercises() -> None:
                                     translated_text=text,
                                 ))
 
+                    # Remove exercises dropped from the seed, but only if they
+                    # have no attempts (don't destroy recorded user progress).
+                    stale = (
+                        db.query(Exercise)
+                        .filter(
+                            Exercise.lesson_id == lesson.id,
+                            Exercise.id.notin_(seen_ids),
+                        )
+                        .all()
+                    )
+                    for ex in stale:
+                        has_attempts = (
+                            db.query(Attempt)
+                            .filter(Attempt.exercise_id == ex.id)
+                            .first()
+                        ) is not None
+                        if not has_attempts:
+                            db.delete(ex)
+
         db.commit()
         print(
-            f"Seeded {topic_count} topics, {lesson_count} lessons, "
-            f"{exercise_count} exercises."
+            f"Seeded: {new_topics} new topics, {new_lessons} new lessons, "
+            f"{new_exercises} new exercises (existing rows updated in place)."
         )
 
     except Exception as e:

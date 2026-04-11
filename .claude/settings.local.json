@@ -25,7 +25,8 @@
       "Bash(grep:*)",
       "Bash(python -c \"import uuid; print\\(uuid.uuid4\\(\\).hex[:12]\\)\")",
       "Bash(python3:*)",
-      "Bash(python -m pytest tests/test_cefr_constants.py tests/test_topics.py -v)"
+      "Bash(python -m pytest tests/test_cefr_constants.py tests/test_topics.py -v)",
+      "Bash(python scripts/seed_exercises.py)"
     ]
   }
 }
