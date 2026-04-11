@@ -31,13 +31,6 @@ LEVEL_TO_CEFR: dict[str, CEFRLevel] = {
     "b2": CEFRLevel.B2,
 }
 
-LEVEL_LABEL: dict[str, str] = {
-    "a1": "beginner",
-    "a2": "elementary",
-    "b1": "intermediate",
-    "b2": "upper-intermediate",
-}
-
 # Short base description per topic; the seed appends the level label at runtime.
 TOPIC_BASE_DESCRIPTIONS: dict[str, str] = {
     "Greetings and Introductions": "Introduce yourself and greet colleagues with confidence in English.",
@@ -896,6 +889,142 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
             ],
         },
         'Asking basic information': {
+            'Meeting the new colleague': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'what',
+                    'options': {
+                        'word_type': 'pronoun',
+                        'meaning': 'Use what to ask for information about a thing or a person.',
+                        'example': 'What is your name?',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'qué', 'meaning': 'Usa what para pedir información sobre algo o alguien.', 'example': 'What is your name?'}},
+                        'it': {'options': {'word': 'cosa / quale', 'meaning': 'Usa what per chiedere informazioni su qualcosa o qualcuno.', 'example': 'What is your name?'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'Forming questions with the verb "to be"',
+                    'content': 'To form a yes/no or information question with ***to be***, swap the subject and the verb.',
+                    'options': {
+                        'table': [
+                            ['Statement', 'Question'],
+                            ['You are Anna.', 'Are you Anna?'],
+                            ['She is a developer.', 'Is she a developer?'],
+                            ['Your name is Laura.', 'What is your name?'],
+                        ],
+                        'examples': [
+                            {'sentence': 'What is your name?', 'note': 'Information question'},
+                            {'sentence': 'Are you from Italy?', 'note': 'Yes/no question'},
+                            {'sentence': 'Is she on your team?', 'note': 'Yes/no question'},
+                        ],
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {
+                            'question': 'Cómo formar preguntas con el verbo "to be"',
+                            'content': 'Para formar una pregunta con ***to be***, intercambia el sujeto y el verbo.',
+                            'options': {
+                                'table': [
+                                    ['Afirmación', 'Pregunta'],
+                                    ['You are Anna.', 'Are you Anna?'],
+                                    ['She is a developer.', 'Is she a developer?'],
+                                    ['Your name is Laura.', 'What is your name?'],
+                                ],
+                                'examples': [
+                                    {'sentence': 'What is your name?', 'note': 'Pregunta de información'},
+                                    {'sentence': 'Are you from Italy?', 'note': 'Pregunta de sí/no'},
+                                    {'sentence': 'Is she on your team?', 'note': 'Pregunta de sí/no'},
+                                ],
+                            },
+                        },
+                        'it': {
+                            'question': 'Come formare domande con il verbo "to be"',
+                            'content': 'Per formare una domanda con ***to be***, inverti il soggetto e il verbo.',
+                            'options': {
+                                'table': [
+                                    ['Affermazione', 'Domanda'],
+                                    ['You are Anna.', 'Are you Anna?'],
+                                    ['She is a developer.', 'Is she a developer?'],
+                                    ['Your name is Laura.', 'What is your name?'],
+                                ],
+                                'examples': [
+                                    {'sentence': 'What is your name?', 'note': 'Domanda informativa'},
+                                    {'sentence': 'Are you from Italy?', 'note': 'Domanda sì/no'},
+                                    {'sentence': 'Is she on your team?', 'note': 'Domanda sì/no'},
+                                ],
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ['What', 'your', 'name', 'is', '?']},
+                    'correct_answer': 'What is your name ?',
+                    'explanation': 'Question word + verb "to be" + subject.',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'nice to meet you',
+                    'options': {
+                        'word_type': 'phrase',
+                        'meaning': 'Say nice to meet you when you are introduced to someone for the first time.',
+                        'example': 'Hi, I am Anna. Nice to meet you!',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'encantado/a de conocerte', 'meaning': 'Di nice to meet you cuando te presentan a alguien por primera vez.', 'example': 'Hi, I am Anna. Nice to meet you!'}},
+                        'it': {'options': {'word': 'piacere di conoscerti', 'meaning': 'Dì nice to meet you quando vieni presentato a qualcuno per la prima volta.', 'example': 'Hi, I am Anna. Nice to meet you!'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.FILL_GAP,
+                    'question': '____ is your name? My name is Laura.',
+                    'correct_answer': 'What',
+                    'explanation': 'Use "What" to ask for information — here, someone\'s name.',
+                    'translations': {
+                        'es': {'question': '____ es tu nombre? Mi nombre es Laura.'},
+                        'it': {'question': '____ è il tuo nome? Il mio nome è Laura.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'new',
+                    'options': {
+                        'word_type': 'adjective',
+                        'meaning': 'Use new to describe someone or something that has just arrived or started.',
+                        'example': 'Anna is the new developer on our team.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'nuevo/a', 'meaning': 'Usa new para describir a alguien o algo que acaba de llegar o empezar.', 'example': 'Anna is the new developer on our team.'}},
+                        'it': {'options': {'word': 'nuovo/a', 'meaning': 'Usa new per descrivere qualcuno o qualcosa che è appena arrivato o iniziato.', 'example': 'Anna is the new developer on our team.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'What is true about Anna?',
+                    'content': 'Hi team, nice to meet you. I am Anna from Argentina.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Anna is from Argentina'},
+                        {'key': 'b', 'text': 'Anna works with you'},
+                        {'key': 'c', 'text': 'Anna is a developer'},
+                    ]},
+                    'correct_answer': 'a,b',
+                    'explanation': 'Anna says she is from Argentina (a) and she is talking to her new team, so she works with them (b). She never mentions her role, so (c) is not confirmed.',
+                    'translations': {
+                        'es': {'question': '¿Qué es verdad sobre Anna?'},
+                        'it': {'question': 'Cosa è vero riguardo ad Anna?'},
+                    },
+                },
+            ],
         },
         'Daily standup': {
             "Yesterday's progress": [
@@ -1349,11 +1478,7 @@ def seed_exercises() -> None:
             for topic_title, by_lesson in by_topic.items():
                 # --- Upsert topic by slug ---
                 base_desc = TOPIC_BASE_DESCRIPTIONS.get(topic_title, "")
-                description = (
-                    f"{base_desc} ({LEVEL_LABEL[band]} level)"
-                    if base_desc
-                    else None
-                )
+                description = base_desc if base_desc else None
                 topic_slug = f"{_make_slug(topic_title)}-{band}"
                 topic = db.query(Topic).filter(Topic.slug == topic_slug).first()
                 if topic is None:

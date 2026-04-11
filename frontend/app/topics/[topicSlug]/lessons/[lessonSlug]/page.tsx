@@ -1,0 +1,734 @@
+"use client";
+
+import Header from "@/components/layout/Header";
+import { useSession } from "next-auth/react";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+
+type ExerciseType = "fill_gap" | "multiple_choice" | "reading" | "listen_and_type" | "reorder_words" | "odd_one_out" | "theory" | "vocabulary";
+
+interface Exercise {
+  id: string;
+  type: ExerciseType;
+  question: string;
+  content?: string;
+  options?: any;
+  hint?: string;
+  translation?: Record<string, any>;
+}
+
+interface Feedback {
+  is_correct: boolean;
+  correct_answer: string;
+  explanation?: string;
+  hint?: string;
+}
+
+// ---------------------------------------------------------------------------
+// UI string translations
+// ---------------------------------------------------------------------------
+
+const UI_STRINGS: Record<string, Record<string, string>> = {
+  select_all_that_apply: {
+    es: "Selecciona todas las correctas",
+    it: "Seleziona tutte le risposte corrette",
+  },
+};
+
+function uiString(key: string, language: string | null): string {
+  if (!language) return "";
+  return UI_STRINGS[key]?.[language] ?? "";
+}
+
+// ---------------------------------------------------------------------------
+// Page
+// ---------------------------------------------------------------------------
+
+export default function LessonPage() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+  const params = useParams();
+  const { topicSlug, lessonSlug } = params as { topicSlug: string; lessonSlug: string };
+
+  const [exercises, setExercises] = useState<Exercise[]>([]);
+  const [language, setLanguage] = useState<string | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [userAnswer, setUserAnswer] = useState("");
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [reorderAvailable, setReorderAvailable] = useState<string[]>([]);
+  const [reorderSelected, setReorderSelected] = useState<string[]>([]);
+  const [submitting, setSubmitting] = useState(false);
+  const [isFinished, setIsFinished] = useState(false);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
+
+  useEffect(() => {
+    const load = () => {
+      const all = speechSynthesis.getVoices();
+      const english = all.filter((v) => v.lang.startsWith("en"));
+      if (english.length > 0) setTtsVoices(english);
+    };
+    load();
+    speechSynthesis.onvoiceschanged = load;
+    return () => { speechSynthesis.onvoiceschanged = null; };
+  }, []);
+
+  const pickVoice = (index: number): SpeechSynthesisVoice | null => {
+    if (ttsVoices.length === 0) return null;
+    const preferred = ttsVoices.filter((v) =>
+      v.name.includes("Enhanced") || v.name.includes("Premium") || v.name.includes("Google")
+    );
+    const pool = preferred.length > 0 ? preferred : ttsVoices;
+    const femaleHints = ["female", "samantha", "victoria", "karen", "moira", "fiona", "ava", "allison", "susan", "zoe"];
+    const maleHints = ["male", "alex", "daniel", "fred", "tom", "oliver", "rishi", "aaron", "gordon", "arthur"];
+    const female = pool.filter((v) => femaleHints.some((k) => v.name.toLowerCase().includes(k)));
+    const male = pool.filter((v) => maleHints.some((k) => v.name.toLowerCase().includes(k)));
+    if (index % 2 === 0 && female.length > 0) return female[0];
+    if (index % 2 === 1 && male.length > 0) return male[0];
+    return pool[index % pool.length];
+  };
+
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.replace("/login");
+      return;
+    }
+    if (status !== "authenticated") return;
+
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    fetch(`${apiUrl}/api/v1/lessons/${lessonSlug}/exercises`, {
+      headers: { Authorization: `Bearer ${session.accessToken}` },
+    })
+      .then((r) => {
+        if (!r.ok) throw new Error("Failed to load exercises");
+        return r.json();
+      })
+      .then((data) => {
+        setExercises(data.exercises);
+        setLanguage(data.language ?? null);
+      })
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false));
+  }, [status, session, router, lessonSlug]);
+
+  useEffect(() => {
+    if (!exercises[currentIndex]) return;
+    const ex = exercises[currentIndex];
+    if (ex.type === "reorder_words") {
+      const words = (ex.options as { words: string[] } | undefined)?.words ?? [];
+      setReorderAvailable(words);
+      setReorderSelected([]);
+      setUserAnswer("");
+    }
+  }, [currentIndex, exercises]);
+
+  const handleReorderPick = (word: string, idx: number) => {
+    if (feedback) return;
+    const newAvailable = reorderAvailable.filter((_, i) => i !== idx);
+    const newSelected = [...reorderSelected, word];
+    setReorderAvailable(newAvailable);
+    setReorderSelected(newSelected);
+    setUserAnswer(newSelected.join(" "));
+  };
+
+  const handleReorderRemove = (word: string, idx: number) => {
+    if (feedback) return;
+    const newSelected = reorderSelected.filter((_, i) => i !== idx);
+    setReorderAvailable([...reorderAvailable, word]);
+    setReorderSelected(newSelected);
+    setUserAnswer(newSelected.join(" "));
+  };
+
+  const handleGotIt = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    const currentExercise = exercises[currentIndex];
+    try {
+      await fetch(`${apiUrl}/api/v1/exercises/${currentExercise.id}/submit`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.accessToken}`,
+        },
+        body: JSON.stringify({ user_answer: "understood" }),
+      });
+    } catch {
+      // best-effort — advance regardless
+    } finally {
+      setSubmitting(false);
+    }
+    setCorrectCount((n) => n + 1);
+    setFeedback(null);
+    setUserAnswer("");
+    if (currentIndex < exercises.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+    } else {
+      setIsFinished(true);
+    }
+  };
+
+  const toggleReadingOption = (key: string) => {
+    if (feedback) return;
+    const currentKeys = userAnswer ? userAnswer.split(",").map(k => k.trim()).filter(Boolean) : [];
+    const newKeys = currentKeys.includes(key)
+      ? currentKeys.filter(k => k !== key)
+      : [...currentKeys, key];
+    setUserAnswer(newKeys.join(","));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!userAnswer || submitting) return;
+
+    setSubmitting(true);
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    const currentExercise = exercises[currentIndex];
+
+    try {
+      const res = await fetch(`${apiUrl}/api/v1/exercises/${currentExercise.id}/submit`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.accessToken}`,
+        },
+        body: JSON.stringify({ user_answer: userAnswer }),
+      });
+
+      if (!res.ok) throw new Error("Failed to submit answer");
+      const data: Feedback = await res.json();
+      setFeedback(data);
+    } catch (e: any) {
+      alert(e.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleNext = () => {
+    if (feedback?.is_correct) setCorrectCount((n) => n + 1);
+    setFeedback(null);
+    setUserAnswer("");
+    setReorderAvailable([]);
+    setReorderSelected([]);
+    if (currentIndex < exercises.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+    } else {
+      setIsFinished(true);
+    }
+  };
+
+  const renderFormattedText = (text: string) => {
+    if (!text) return null;
+    // Simple parser for ***bold-italic***, **bold**, and *italic*
+    const parts = text.split(/(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*.*?\*)/g);
+    return parts.map((part, i) => {
+      if (part.startsWith("***") && part.endsWith("***")) {
+        return <strong key={i}><em>{part.slice(3, -3)}</em></strong>;
+      } else if (part.startsWith("**") && part.endsWith("**")) {
+        return <strong key={i}>{part.slice(2, -2)}</strong>;
+      } else if (part.startsWith("*") && part.endsWith("*")) {
+        return <em key={i}>{part.slice(1, -1)}</em>;
+      }
+      return part;
+    });
+  };
+
+  if (status === "loading" || loading) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
+        <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
+        <div className="text-center">
+          <p className="text-red-500 mb-4">{error}</p>
+          <Link href={`/topics/${topicSlug}`} className="text-[rgb(255,55,1)] font-semibold hover:underline">
+            ← Back to topic
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  if (exercises.length === 0) {
+    return (
+      <>
+        <Header />
+        <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
+          <div className="max-w-md w-full bg-white rounded-3xl p-10 border-2 border-[#f8d7cc] text-center">
+            <h1 className="text-xl font-bold text-neutral-900 mb-3">
+              No exercises for your level
+            </h1>
+            <p className="text-neutral-600 mb-6 text-[15px] leading-relaxed">
+              This lesson has no exercises yet. Continue with another lesson or go back to the topic.
+            </p>
+            <div className="flex flex-col gap-3">
+              <Link
+                href="/onboarding"
+                className="block w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-3 text-[15px] font-bold text-white shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              >
+                Update my level
+              </Link>
+              <Link
+                href={`/topics/${topicSlug}`}
+                className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-3 text-[15px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
+              >
+                Back to topic
+              </Link>
+            </div>
+          </div>
+        </main>
+      </>
+    );
+  }
+
+  if (isFinished) {
+    const total = exercises.length;
+    const passThreshold = Math.max(1, Math.ceil(total * 0.6));
+    const passed = correctCount >= passThreshold;
+    return (
+      <>
+        <Header />
+        <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
+          <div className="max-w-md w-full bg-white rounded-3xl p-10 border-2 border-[#f8d7cc] text-center">
+            <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${passed ? "bg-emerald-100" : "bg-red-100"}`}>
+              {passed ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-10 h-10 text-emerald-600">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-10 h-10 text-red-500">
+                  <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              )}
+            </div>
+            <h1 className="text-3xl font-extrabold text-neutral-900 mb-2">
+              {passed ? "Lesson complete!" : "Not quite there yet"}
+            </h1>
+            <div className="flex items-center justify-center gap-2 mb-3">
+              {Array.from({ length: total }).map((_, i) => (
+                <div
+                  key={i}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
+                    i < correctCount ? "bg-emerald-500 text-white" : "bg-neutral-100 text-neutral-400"
+                  }`}
+                >
+                  {i < correctCount ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-4 h-4">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-4 h-4">
+                      <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="text-neutral-500 mb-8">
+              {passed
+                ? `You got ${correctCount} out of ${total} correct. Great job!`
+                : `You got ${correctCount} out of ${total} correct. You need at least ${passThreshold} to pass — give it another try!`}
+            </p>
+            {passed ? (
+              <Link
+                href={`/topics/${topicSlug}`}
+                className="block w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
+              >
+                Continue learning
+              </Link>
+            ) : (
+              <div className="flex flex-col gap-3">
+                <button
+                  onClick={() => {
+                    setIsFinished(false);
+                    setCurrentIndex(0);
+                    setCorrectCount(0);
+                    setFeedback(null);
+                    setUserAnswer("");
+                    setReorderAvailable([]);
+                    setReorderSelected([]);
+                  }}
+                  className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
+                >
+                  Try again
+                </button>
+                <Link
+                  href={`/topics/${topicSlug}`}
+                  className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
+                >
+                  Back to lessons
+                </Link>
+              </div>
+            )}
+          </div>
+        </main>
+      </>
+    );
+  }
+
+  const currentExercise = exercises[currentIndex];
+  if (!currentExercise) return null;
+
+  return (
+    <>
+      <Header />
+      <main className="min-h-screen bg-[#f8f5f0] py-14 px-6">
+        <div className="mx-auto max-w-2xl">
+          {/* Progress bar */}
+          <div className="mb-10">
+            <div className="flex justify-between items-center mb-2 text-sm font-semibold text-neutral-400">
+              <span>Exercise {currentIndex + 1} of {exercises.length}</span>
+              <span>
+                {Math.round((currentIndex / exercises.length) * 100)}%
+              </span>
+            </div>
+            <div className="w-full h-3 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
+              <div
+                className="h-full bg-[rgb(255,55,1)] transition-all duration-500"
+                style={{ width: `${(currentIndex / exercises.length) * 100}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm">
+            <div className="mb-8">
+              <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 ${
+                currentExercise.type === "theory" || currentExercise.type === "vocabulary"
+                  ? "bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+                  : "bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+              }`}>
+                {currentExercise.type === "listen_and_type" ? "LISTENING COMPREHENSION"
+                  : currentExercise.type === "fill_gap" ? "FILL THE GAP"
+                  : currentExercise.type === "reading" ? "READING COMPREHENSION"
+                  : currentExercise.type === "theory" ? "GRAMMAR"
+                  : currentExercise.type === "vocabulary" ? "VOCABULARY"
+                  : currentExercise.type.replaceAll("_", " ")}
+              </span>
+              {currentExercise.type !== "vocabulary" && (
+                <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
+                  {currentExercise.type === "fill_gap" || currentExercise.type === "multiple_choice"
+                    ? currentExercise.question.split(/(_+)/).map((part, i) =>
+                        /^_+$/.test(part)
+                          ? <span key={i} className="inline-block border-b-2 border-neutral-700 min-w-[80px] mx-1 align-bottom" />
+                          : part
+                      )
+                    : currentExercise.question}
+                </h2>
+              )}
+              {currentExercise.type === "multiple_choice" && currentExercise.translation?.question && (
+                <p className="text-[15px] text-neutral-500 italic mt-2">
+                  {currentExercise.translation.question.split(/(_+)/).map((part: string, i: number) =>
+                    /^_+$/.test(part)
+                      ? <span key={i} className="inline-block border-b-2 border-neutral-400 min-w-[80px] mx-1 align-bottom" />
+                      : part
+                  )}
+                </p>
+              )}
+              {currentExercise.type === "reading" && currentExercise.translation?.question && (
+                <p className="text-[15px] text-neutral-500 italic mt-2">
+                  {currentExercise.translation.question}
+                </p>
+              )}
+              {currentExercise.type === "reading" && (
+                <p className="text-sm font-medium text-neutral-500 mt-2 italic">
+                  Select all that apply
+                  {uiString("select_all_that_apply", language) && (
+                    <> · {uiString("select_all_that_apply", language)}</>
+                  )}
+                </p>
+              )}
+            </div>
+
+            {(currentExercise.type === "theory" || currentExercise.type === "vocabulary") ? (
+              <>
+                {currentExercise.type === "theory" ? (
+                  <div className="space-y-6">
+                    {(currentExercise.translation?.content || currentExercise.content) && (
+                      <p className="text-[17px] text-neutral-700 leading-relaxed">
+                        {renderFormattedText(String(currentExercise.translation?.content || currentExercise.content))}
+                      </p>
+                    )}
+
+                    {(currentExercise.translation?.table || currentExercise.options?.table) && (
+                      <div className="overflow-hidden rounded-xl border border-[#f8d7cc] bg-white">
+                        <table className="w-full text-left border-collapse">
+                          <tbody className="divide-y divide-[#f8d7cc]">
+                            {(currentExercise.translation?.table || currentExercise.options?.table).map((row: string[], i: number) => (
+                              <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-[rgb(255,248,246)]"}>
+                                <td className="px-5 py-3 font-bold text-neutral-900 border-r border-[#f8d7cc] w-1/2">{row[0]}</td>
+                                <td className="px-5 py-3 text-[rgb(255,55,1)] font-bold">{row[1]}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+
+                    {(currentExercise.translation?.examples || currentExercise.options?.examples) && (
+                      <div className="space-y-3">
+                        <p className="text-sm font-bold text-neutral-500 uppercase tracking-wider">Examples</p>
+                        {(currentExercise.translation?.examples || currentExercise.options?.examples).map((ex: { sentence: string; note?: string }, i: number) => (
+                          <div key={i} className="rounded-xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-5 py-4">
+                            <p className="text-[16px] font-semibold text-neutral-900">
+                              &ldquo;{ex.sentence}&rdquo;
+                            </p>
+                            {ex.note && <p className="text-[13px] text-[rgb(255,55,1)] font-medium mt-1">{ex.note}</p>}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <div className="rounded-2xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-6 py-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="text-[32px] font-extrabold text-neutral-900">
+                          {currentExercise.question.charAt(0).toUpperCase() + currentExercise.question.slice(1)}
+                          {currentExercise.translation?.word && (
+                            <span className="text-[24px] font-semibold text-neutral-500 italic ml-2">
+                              ({currentExercise.translation.word})
+                            </span>
+                          )}
+                        </span>
+                        <span className="text-[13px] font-semibold text-[rgb(255,55,1)] bg-[rgb(255,239,234)] px-2.5 py-1 rounded-full">
+                          {(currentExercise.options as { word_type?: string } | null)?.word_type}
+                        </span>
+                      </div>
+                      {currentExercise.translation?.meaning ? (
+                        <div className="mb-4">
+                          <p className="text-[16px] text-neutral-900 font-medium leading-relaxed">
+                            {currentExercise.translation.meaning
+                              .split(new RegExp(`(\\b${currentExercise.question}\\b)`, "gi"))
+                              .map((part, i) =>
+                                part.toLowerCase() === currentExercise.question.toLowerCase()
+                                  ? <strong key={i}><em>{part}</em></strong>
+                                  : part
+                              )}
+                          </p>
+                          <p className="text-[14px] text-neutral-500 leading-relaxed mt-1">
+                            {(currentExercise.options as { meaning?: string } | null)?.meaning}
+                          </p>
+                        </div>
+                      ) : (
+                        <p className="text-[16px] text-neutral-700 leading-relaxed mb-4">
+                          {(currentExercise.options as { meaning?: string } | null)?.meaning}
+                        </p>
+                      )}
+                      <div className="border-t border-[#f8d7cc] pt-4">
+                        <p className="text-[13px] font-semibold text-[rgb(255,55,1)] uppercase tracking-wide mb-1">Example</p>
+                        <p className="text-[15px] text-neutral-700 italic">
+                          &ldquo;{(currentExercise.options as { example?: string } | null)?.example}&rdquo;
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={handleGotIt}
+                  disabled={submitting}
+                  className="mt-8 w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50"
+                >
+                  {submitting ? "Saving…" : currentIndex < exercises.length - 1 ? "Got it — next" : "Got it — finish"}
+                </button>
+              </>
+            ) : null}
+
+            {currentExercise.type === "listen_and_type" && (
+              <div className="mb-8 p-4 bg-neutral-50 rounded-xl flex items-center gap-4">
+                <button 
+                  type="button"
+                  onClick={() => {
+                    if (!currentExercise.content) return;
+                    const utterance = new SpeechSynthesisUtterance(currentExercise.content);
+                    utterance.lang = "en-US";
+                    utterance.rate = 0.9;
+                    const voice = pickVoice(currentIndex);
+                    if (voice) utterance.voice = voice;
+                    speechSynthesis.cancel();
+                    speechSynthesis.speak(utterance);
+                  }}
+                  className="w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
+                >
+                   <svg viewBox="0 0 24 24" fill="currentColor" width={24} height={24}>
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <span className="text-sm font-medium text-neutral-500">Click to listen to the phrase</span>
+              </div>
+            )}
+
+            {currentExercise.type === "reading" && (currentExercise.translation?.content || currentExercise.content) && (
+              <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 text-[17px] text-neutral-800 leading-relaxed">
+                {renderFormattedText(String(currentExercise.translation?.content || currentExercise.content))}
+              </div>
+            )}
+
+            {currentExercise.type !== "theory" && currentExercise.type !== "vocabulary" && <form onSubmit={handleSubmit}>
+              <div className="mb-8">
+                {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" || currentExercise.type === "reading" ? (
+                  <div className="grid gap-3">
+                    {currentExercise.options?.options.map((opt) => {
+                      const isReading = currentExercise.type === "reading";
+                      const submitValue = currentExercise.type === "odd_one_out" ? opt.text : opt.key;
+                      
+                      const isSelected = isReading 
+                        ? (userAnswer ? userAnswer.split(",").includes(opt.key) : false)
+                        : userAnswer === submitValue;
+
+                      return (
+                        <button
+                          key={opt.key}
+                          type="button"
+                          onClick={() => {
+                            if (feedback) return;
+                            if (isReading) {
+                              toggleReadingOption(opt.key);
+                            } else {
+                              setUserAnswer(submitValue);
+                            }
+                          }}
+                          className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
+                            isSelected
+                              ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)]"
+                              : "border-neutral-100 hover:border-[#f8d7cc]"
+                          } ${feedback ? "opacity-60 cursor-default" : ""}`}
+                        >
+                          <div className="flex items-center gap-4">
+                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold ${
+                              isSelected ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"
+                            }`}>
+                              {isReading ? (
+                                isSelected ? (
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" className="w-5 h-5">
+                                    <polyline points="20 6 9 17 4 12" />
+                                  </svg>
+                                ) : (
+                                  <span className="w-4 h-4 rounded border-2 border-neutral-300" />
+                                )
+                              ) : (
+                                opt.key.toUpperCase()
+                              )}
+                            </div>
+                            <span className="text-[17px] font-medium text-neutral-800">{opt.text}</span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : currentExercise.type === "reorder_words" ? (
+                  <div className="space-y-4">
+                    {/* Available word tiles */}
+                    <div className="flex flex-wrap gap-3">
+                      {reorderAvailable.map((word, idx) => (
+                        <button
+                          key={`avail-${idx}`}
+                          type="button"
+                          onClick={() => handleReorderPick(word, idx)}
+                          className={`px-4 py-2 rounded-xl border-2 border-neutral-200 bg-white text-neutral-800 font-semibold text-lg transition-all hover:border-[rgb(255,55,1)] hover:scale-105 active:scale-95 ${feedback ? "cursor-default pointer-events-none opacity-50" : ""}`}
+                        >
+                          {word}
+                        </button>
+                      ))}
+                    </div>
+                    {/* Answer area */}
+                    <div className="min-h-[72px] p-3 rounded-xl border-2 border-neutral-100 bg-neutral-50 flex flex-wrap gap-2 items-center">
+                      {reorderSelected.length === 0 ? (
+                        <span className="text-neutral-400 text-sm">Tap words below to build the sentence…</span>
+                      ) : (
+                        reorderSelected.map((word, idx) => (
+                          <button
+                            key={`sel-${idx}`}
+                            type="button"
+                            onClick={() => handleReorderRemove(word, idx)}
+                            className={`px-4 py-2 rounded-xl border-2 border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)] font-semibold text-lg transition-all hover:scale-105 active:scale-95 ${feedback ? "cursor-default pointer-events-none" : ""}`}
+                          >
+                            {word}
+                          </button>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <input
+                    type="text"
+                    value={userAnswer}
+                    onChange={(e) => setUserAnswer(e.target.value)}
+                    disabled={!!feedback}
+                    placeholder="Type your answer here..."
+                    className="w-full p-4 rounded-xl border-2 border-neutral-100 focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
+                    autoFocus
+                  />
+                )}
+              </div>
+
+              {!feedback ? (
+                <button
+                  type="submit"
+                  disabled={!userAnswer || submitting}
+                  className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50 disabled:hover:scale-100"
+                >
+                  {submitting ? "Checking..." : "Check answer"}
+                </button>
+              ) : (
+                <>
+                  <div className={`p-6 rounded-2xl mb-6 ${feedback.is_correct ? "bg-emerald-50 border-2 border-emerald-100" : "bg-red-50 border-2 border-red-100"}`}>
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${feedback.is_correct ? "bg-emerald-100 text-emerald-600" : "bg-red-100 text-red-600"}`}>
+                        {feedback.is_correct ? (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
+                            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                          </svg>
+                        )}
+                      </div>
+                      <div>
+                        <h3 className={`text-lg font-bold ${feedback.is_correct ? "text-emerald-800" : "text-red-800"}`}>
+                          {feedback.is_correct ? "Correct!" : "Not quite right"}
+                        </h3>
+                        {!feedback.is_correct && (
+                          <p className="text-red-700 font-medium mt-1">
+                            Correct answer: <span className="font-bold">{feedback.correct_answer}</span>
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    {feedback.explanation && (
+                      <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700">
+                        <span className="font-bold block mb-1">Explanation:</span>
+                        {feedback.explanation}
+                      </div>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
+                  >
+                    {currentIndex < exercises.length - 1 ? "Next exercise" : "Finish lesson"}
+                  </button>
+                </>
+              )}
+            </form>}
+          </div>
+        </div>
+      </main>
+    </>
+  );
+}

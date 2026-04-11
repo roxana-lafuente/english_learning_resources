@@ -102,6 +102,7 @@ def list_exercises(
     return ExerciseListOut(
         exercises=[exercise_to_out(e, trans_maps.get(e.id)) for e in exercises],
         total=len(exercises),
+        language=lang.value if use_translations and lang else None,
     )
 
 
