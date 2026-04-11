@@ -287,3 +287,39 @@ def odd_one_out_exercise(db: Session, lesson: Lesson) -> Exercise:
         correct_answer="standup",
         explanation="'Standup' is a meeting, not a Git concept.",
     )
+
+
+@pytest.fixture
+def theory_exercise(db: Session, lesson: Lesson) -> Exercise:
+    return _make_exercise(
+        db,
+        lesson,
+        type=ExerciseType.THEORY,
+        question="Present Continuous",
+        content="Use the present continuous to describe actions happening right now.",
+        options={
+            "examples": [
+                {"sentence": "I am reviewing the pull request.", "note": "Action in progress now"},
+                {"sentence": "She is fixing the bug.", "note": "Ongoing activity"},
+            ]
+        },
+        correct_answer="understood",
+        explanation="Present continuous = am/is/are + verb-ing.",
+    )
+
+
+@pytest.fixture
+def vocabulary_exercise(db: Session, lesson: Lesson) -> Exercise:
+    return _make_exercise(
+        db,
+        lesson,
+        type=ExerciseType.VOCABULARY,
+        question="to ship",
+        options={
+            "word_type": "verb",
+            "meaning": "To release or deliver a product or feature to users.",
+            "example": "We shipped the new authentication flow on Friday.",
+        },
+        correct_answer="understood",
+        explanation="Commonly used in software development to mean deploying or releasing.",
+    )

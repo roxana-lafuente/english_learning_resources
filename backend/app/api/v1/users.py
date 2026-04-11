@@ -1,19 +1,22 @@
 from typing import Optional
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.dependencies.auth import get_current_user
-from app.models.user import CEFRLevel, User
+from app.models.user import CEFRLevel, NativeLanguage, User
 from app.schemas.auth import UserOut
 
 router = APIRouter(prefix="/api/v1/users", tags=["users"])
 
 
 class UpdateProfileRequest(BaseModel):
+    name: Optional[str] = None
     level: Optional[CEFRLevel] = None
+    native_language: Optional[NativeLanguage] = None
+    notifications_enabled: Optional[bool] = None
 
 
 @router.patch("/me", response_model=UserOut)
@@ -22,8 +25,24 @@ def update_profile(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> UserOut:
+    if request.name is not None:
+        current_user.name = request.name.strip() or None
     if request.level is not None:
         current_user.level = request.level
+    if request.native_language is not None:
+        current_user.native_language = request.native_language
+    if request.notifications_enabled is not None:
+        current_user.notifications_enabled = request.notifications_enabled
     db.commit()
     db.refresh(current_user)
     return UserOut.model_validate(current_user)
+
+
+@router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
+def delete_account(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> Response:
+    db.delete(current_user)
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

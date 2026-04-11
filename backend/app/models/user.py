@@ -48,6 +48,7 @@ class User(Base, TimestampMixin):
         UUID(as_uuid=True), primary_key=True, default=new_uuid
     )
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
+    name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     password_hash: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
 
     level: Mapped[Optional[CEFRLevel]] = mapped_column(
@@ -64,6 +65,9 @@ class User(Base, TimestampMixin):
 
     native_language: Mapped[Optional[NativeLanguage]] = mapped_column(
         Enum(NativeLanguage, name="native_language"), nullable=True
+    )
+    notifications_enabled: Mapped[bool] = mapped_column(
+        default=True, nullable=False, server_default="true"
     )
     main_goal: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 

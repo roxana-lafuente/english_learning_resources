@@ -221,3 +221,31 @@ class TestSubmitAnswer:
         resp = self._submit(client, odd_one_out_exercise, "commit")
         assert resp.json()["is_correct"] is False
 
+    # --- theory ---
+
+    def test_theory_always_correct(
+        self, client: TestClient, theory_exercise: Exercise
+    ):
+        resp = self._submit(client, theory_exercise, "understood")
+        assert resp.json()["is_correct"] is True
+
+    def test_theory_correct_with_any_answer(
+        self, client: TestClient, theory_exercise: Exercise
+    ):
+        resp = self._submit(client, theory_exercise, "anything at all")
+        assert resp.json()["is_correct"] is True
+
+    # --- vocabulary ---
+
+    def test_vocabulary_always_correct(
+        self, client: TestClient, vocabulary_exercise: Exercise
+    ):
+        resp = self._submit(client, vocabulary_exercise, "understood")
+        assert resp.json()["is_correct"] is True
+
+    def test_vocabulary_correct_with_any_answer(
+        self, client: TestClient, vocabulary_exercise: Exercise
+    ):
+        resp = self._submit(client, vocabulary_exercise, "anything at all")
+        assert resp.json()["is_correct"] is True
+

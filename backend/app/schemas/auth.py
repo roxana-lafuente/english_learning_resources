@@ -22,9 +22,12 @@ class OAuthSignInRequest(BaseModel):
 class UserOut(BaseModel):
     id: uuid.UUID
     email: str
+    name: str | None = None
     provider: str | None = None
     subscription_status: str
     level: str | None = None
+    native_language: str | None = None
+    notifications_enabled: bool = True
 
     model_config = {"from_attributes": True}
 

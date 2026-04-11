@@ -30,10 +30,33 @@ class ExerciseOut(BaseModel):
     content: Optional[str] = None
     options: Optional[Dict[str, Any]] = None
     hint: Optional[str] = None
+    # Translated options for the user's native language (vocabulary/theory only)
+    translation: Optional[Dict[str, Any]] = None
 
 
-def exercise_to_out(exercise: Exercise) -> ExerciseOut:
-    """Build API shape from an Exercise ORM object."""
+def exercise_to_out(
+    exercise: Exercise,
+    translation_map: Optional[Dict[str, str]] = None,
+) -> ExerciseOut:
+    """Build API shape from an Exercise ORM object.
+
+    translation_map: maps TranslationField value -> translated_text for the
+    user's native language, pre-loaded by the caller.
+    """
+    import json
+
+    translation: Optional[Dict[str, Any]] = None
+    if translation_map:
+        translation = {}
+        for field, text in translation_map.items():
+            if field == "options":
+                try:
+                    translation.update(json.loads(text))
+                except (ValueError, TypeError):
+                    pass
+            else:
+                translation[field] = text
+
     return ExerciseOut(
         id=exercise.id,
         lesson_id=exercise.lesson_id,
@@ -42,6 +65,7 @@ def exercise_to_out(exercise: Exercise) -> ExerciseOut:
         content=exercise.content,
         options=exercise.options,
         hint=exercise.hint,
+        translation=translation or None,
     )
 
 
@@ -65,6 +89,8 @@ class SubmitAnswerIn(BaseModel):
     - listen_and_type   : verbatim transcription string
     - reorder_words     : space-separated sentence, e.g. "I am going to the store"
     - odd_one_out       : the word/phrase the user thinks is the odd one, e.g. "cat"
+    - theory            : acknowledgement string, e.g. "understood" (always correct)
+    - vocabulary        : acknowledgement string, e.g. "understood" (always correct)
     """
 
     user_answer: str

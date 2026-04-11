@@ -10,6 +10,7 @@ Usage (from the backend/ directory):
     python scripts/seed_exercises.py
 """
 
+import json
 import os
 import sys
 
@@ -19,6 +20,7 @@ from app.database import SessionLocal
 from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.topic import Topic
+from app.models.translation import Translation, TranslationField, TranslationLanguage
 from app.models.user import CEFRLevel
 
 LEVEL_TO_CEFR: dict[str, CEFRLevel] = {
@@ -60,6 +62,280 @@ TOPIC_BASE_DESCRIPTIONS: dict[str, str] = {
 EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
     'a1': {
         'Greetings and Introductions': {
+            'Greetings': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'hello',
+                    'options': {
+                        'word_type': 'interjection',
+                        'meaning': 'Use hello to greet someone.',
+                        'example': 'Hello, I am your new colleague.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'hola', 'meaning': 'Usa hello para saludar a alguien.', 'example': 'Hello, I am your new colleague.'}},
+                        'it': {'options': {'word': 'ciao', 'meaning': 'Usa hello per salutare qualcuno.', 'example': 'Hello, I am your new colleague.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'hi',
+                    'options': {
+                        'word_type': 'interjection',
+                        'meaning': 'Use hi as an informal greeting.',
+                        'example': 'Hi, nice to meet you!',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'hola', 'meaning': 'Usa hi para saludar de forma informal.', 'example': 'Hi, nice to meet you!'}},
+                        'it': {'options': {'word': 'ciao', 'meaning': 'Usa hi per salutare in modo informale.', 'example': 'Hi, nice to meet you!'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'good morning',
+                    'options': {
+                        'word_type': 'phrase',
+                        'meaning': 'Use good morning to greet someone in the morning.',
+                        'example': 'Good morning! Ready for the standup?',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'buenos días', 'meaning': 'Usa good morning para saludar por la mañana.', 'example': 'Good morning! Ready for the standup?'}},
+                        'it': {'options': {'word': 'buongiorno', 'meaning': 'Usa good morning per salutare di mattina.', 'example': 'Good morning! Ready for the standup?'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'good afternoon',
+                    'options': {
+                        'word_type': 'phrase',
+                        'meaning': 'Use good afternoon to greet someone after midday.',
+                        'example': 'Good afternoon! Let\'s start the meeting.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'buenas tardes', 'meaning': 'Usa good afternoon para saludar después del mediodía.', 'example': 'Good afternoon! Let\'s start the meeting.'}},
+                        'it': {'options': {'word': 'buon pomeriggio', 'meaning': 'Usa good afternoon per salutare nel pomeriggio.', 'example': 'Good afternoon! Let\'s start the meeting.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'good evening',
+                    'options': {
+                        'word_type': 'phrase',
+                        'meaning': 'Use good evening to greet someone in the evening.',
+                        'example': 'Good evening! Thanks for joining the late call.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'buenas tardes', 'meaning': 'Usa good evening para saludar al caer la tarde.', 'example': 'Good evening! Thanks for joining the late call.'}},
+                        'it': {'options': {'word': 'buonasera', 'meaning': 'Usa good evening per salutare di sera.', 'example': 'Good evening! Thanks for joining the late call.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'good night',
+                    'options': {
+                        'word_type': 'phrase',
+                        'meaning': 'Use good night to say goodbye at night or before sleeping.',
+                        'example': 'Good night! See you tomorrow.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'buenas noches', 'meaning': 'Usa good night para despedirte por la noche.', 'example': 'Good night! See you tomorrow.'}},
+                        'it': {'options': {'word': 'buonanotte', 'meaning': 'Usa good night per salutare prima di dormire.', 'example': 'Good night! See you tomorrow.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'bye',
+                    'options': {
+                        'word_type': 'interjection',
+                        'meaning': 'Use bye to say goodbye informally.',
+                        'example': 'Bye! Talk to you tomorrow.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'adiós', 'meaning': 'Usa bye para despedirte de forma informal.', 'example': 'Bye! Talk to you tomorrow.'}},
+                        'it': {'options': {'word': 'arrivederci', 'meaning': 'Usa bye per salutare quando te ne vai.', 'example': 'Bye! Talk to you tomorrow.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'see you',
+                    'options': {
+                        'word_type': 'phrase',
+                        'meaning': 'Use see you to say goodbye casually.',
+                        'example': 'See you at the next sprint review!',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'nos vemos', 'meaning': 'Usa see you para despedirte de forma casual.', 'example': 'See you at the next sprint review!'}},
+                        'it': {'options': {'word': 'ci vediamo', 'meaning': 'Usa see you per salutare in modo informale.', 'example': 'See you at the next sprint review!'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'see you later',
+                    'options': {
+                        'word_type': 'phrase',
+                        'meaning': 'Use see you later to say you will meet again soon.',
+                        'example': 'See you later at the team lunch!',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'hasta luego', 'meaning': 'Usa see you later para decir que te verás pronto.', 'example': 'See you later at the team lunch!'}},
+                        'it': {'options': {'word': 'a dopo', 'meaning': 'Usa see you later per dire che vi vedrete presto.', 'example': 'See you later at the team lunch!'}},
+                    },
+                },
+            ],
+            'Subject pronouns': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'I',
+                    'options': {
+                        'word_type': 'pronoun',
+                        'meaning': 'Use I to talk about yourself.',
+                        'example': 'I am a developer.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'yo', 'meaning': 'Usa I para hablar de ti mismo.', 'example': 'I am a developer.'}},
+                        'it': {'options': {'word': 'io', 'meaning': 'Usa I per parlare di te stesso.', 'example': 'I am a developer.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'you',
+                    'options': {
+                        'word_type': 'pronoun',
+                        'meaning': 'Use you to talk to one person or a group.',
+                        'example': 'You are on my team.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'tú', 'meaning': 'Usa you para hablar con una persona o un grupo.', 'example': 'You are on my team.'}},
+                        'it': {'options': {'word': 'tu', 'meaning': 'Usa you per parlare con una persona o un gruppo.', 'example': 'You are on my team.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'he',
+                    'options': {
+                        'word_type': 'pronoun',
+                        'meaning': 'Use he to talk about one man.',
+                        'example': 'He is my manager.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'él', 'meaning': 'Usa he para hablar de un hombre.', 'example': 'He is my manager.'}},
+                        'it': {'options': {'word': 'lui', 'meaning': 'Usa he per parlare di un uomo.', 'example': 'He is my manager.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'she',
+                    'options': {
+                        'word_type': 'pronoun',
+                        'meaning': 'Use she to talk about one woman.',
+                        'example': 'She is a designer.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'ella', 'meaning': 'Usa she para hablar de una mujer.', 'example': 'She is a designer.'}},
+                        'it': {'options': {'word': 'lei', 'meaning': 'Usa she per parlare di una donna.', 'example': 'She is a designer.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'it',
+                    'options': {
+                        'word_type': 'pronoun',
+                        'meaning': 'Use it to talk about a thing or an idea.',
+                        'example': 'It is a good app.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'eso', 'meaning': 'Usa it para hablar de una cosa o una idea.', 'example': 'It is a good app.'}},
+                        'it': {'options': {'word': 'esso', 'meaning': 'Usa it per parlare di una cosa o un\'idea.', 'example': 'It is a good app.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'we',
+                    'options': {
+                        'word_type': 'pronoun',
+                        'meaning': 'Use we to talk about yourself and other people.',
+                        'example': 'We work together.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'nosotros', 'meaning': 'Usa we para hablar de ti mismo y otras personas.', 'example': 'We work together.'}},
+                        'it': {'options': {'word': 'noi', 'meaning': 'Usa we per parlare di te stesso e altre persone.', 'example': 'We work together.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'they',
+                    'options': {
+                        'word_type': 'pronoun',
+                        'meaning': 'Use they to talk about more than one person or thing.',
+                        'example': 'They are in a meeting.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'ellos', 'meaning': 'Usa they para hablar de más de una persona o cosa.', 'example': 'They are in a meeting.'}},
+                        'it': {'options': {'word': 'loro', 'meaning': 'Usa they per parlare di più di una persona o cosa.', 'example': 'They are in a meeting.'}},
+                    },
+                },
+            ],
+            'Your team': [
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'Your colleague is named Alex. He is a man. Which pronoun do you use?',
+                    'options': {'options': [{'key': 'a', 'text': 'he'}, {'key': 'b', 'text': 'she'}, {'key': 'c', 'text': 'they'}]},
+                    'correct_answer': 'a',
+                    'explanation': 'Alex is a gender-neutral name. Since he is a man, we use "he".',
+                    'translations': {
+                        'es': {'question': 'Tu colega se llama Alex. Es un hombre. ¿Qué pronombre usas?'},
+                        'it': {'question': 'Il tuo collega si chiama Alex. È un uomo. Quale pronome usi?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'Your colleague is named Sam. She is a woman. Which pronoun do you use?',
+                    'options': {'options': [{'key': 'a', 'text': 'he'}, {'key': 'b', 'text': 'she'}, {'key': 'c', 'text': 'they'}]},
+                    'correct_answer': 'b',
+                    'explanation': 'Sam is a gender-neutral name. Since she is a woman, we use "she".',
+                    'translations': {
+                        'es': {'question': 'Tu colega se llama Sam. Es una mujer. ¿Qué pronombre usas?'},
+                        'it': {'question': 'Il tuo collega si chiama Sam. È una donna. Quale pronome usi?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'Your colleagues are named Laura and Carlos. Which pronoun do you use for both of them together?',
+                    'options': {'options': [{'key': 'a', 'text': 'he'}, {'key': 'b', 'text': 'she'}, {'key': 'c', 'text': 'they'}]},
+                    'correct_answer': 'c',
+                    'explanation': 'When talking about more than one person, always use "they".',
+                    'translations': {
+                        'es': {'question': 'Tus colegas se llaman Laura y Carlos. ¿Qué pronombre usas para los dos juntos?'},
+                        'it': {'question': 'I tuoi colleghi si chiamano Laura e Carlos. Quale pronome usi per entrambi insieme?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'You and your colleague are fixing the same bug together. Which pronoun do you use for both of you?',
+                    'options': {'options': [{'key': 'a', 'text': 'they'}, {'key': 'b', 'text': 'we'}, {'key': 'c', 'text': 'he'}]},
+                    'correct_answer': 'b',
+                    'explanation': 'Use "we" when you include yourself in the group.',
+                    'translations': {
+                        'es': {'question': 'Tú y tu colega están arreglando el mismo error juntos. ¿Qué pronombre usas para los dos?'},
+                        'it': {'question': 'Tu e il tuo collega state correggendo lo stesso bug insieme. Quale pronome usi per entrambi?'},
+                    },
+                },
+            ],
         },
         'Talking about your work': {
         },
@@ -558,7 +834,21 @@ def seed_exercises() -> None:
                             options=ex_data.get("options"),
                         )
                         db.add(ex)
+                        db.flush()
                         exercise_count += 1
+
+                        for lang_code, fields in (ex_data.get("translations") or {}).items():
+                            lang = TranslationLanguage(lang_code)
+                            for field_name, text in fields.items():
+                                field = TranslationField(field_name)
+                                if field == TranslationField.OPTIONS:
+                                    text = json.dumps(text, ensure_ascii=False)
+                                db.add(Translation(
+                                    exercise_id=ex.id,
+                                    language=lang,
+                                    field=field,
+                                    translated_text=text,
+                                ))
 
         db.commit()
         print(

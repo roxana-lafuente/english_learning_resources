@@ -1,0 +1,401 @@
+"use client";
+
+import Header from "@/components/layout/Header";
+import { signOut, useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+
+type UserProfile = {
+  id: string;
+  email: string;
+  name: string | null;
+  level: string | null;
+  native_language: string | null;
+  subscription_status: string;
+  notifications_enabled: boolean;
+};
+
+const AVAILABLE_LEVELS = [
+  { code: "A1", label: "A1 — Beginner" },
+  { code: "A2", label: "A2 — Elementary" },
+  { code: "B1", label: "B1 — Intermediate" },
+  { code: "B2", label: "B2 — Upper-intermediate" },
+];
+
+const NATIVE_LANGUAGES = [
+  { code: "es", label: "Spanish" },
+  { code: "it", label: "Italian" },
+];
+
+// ---------------------------------------------------------------------------
+// Page
+// ---------------------------------------------------------------------------
+
+export default function AccountPage() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [nameInput, setNameInput] = useState("");
+  const [editingName, setEditingName] = useState(false);
+  const [savingName, setSavingName] = useState(false);
+  const [savingNotif, setSavingNotif] = useState(false);
+  const [savingLevel, setSavingLevel] = useState(false);
+  const [levelSuccess, setLevelSuccess] = useState(false);
+  const [savingLang, setSavingLang] = useState(false);
+  const [langSuccess, setLangSuccess] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.replace("/login");
+      return;
+    }
+    if (status !== "authenticated") return;
+
+    fetch(`${apiUrl}/api/v1/auth/me`, {
+      headers: { Authorization: `Bearer ${session.accessToken}` },
+    })
+      .then((r) => {
+        if (!r.ok) throw new Error();
+        return r.json();
+      })
+      .then((data) => {
+        setProfile(data);
+        setNameInput(data.name ?? session?.user?.name ?? session?.user?.email?.split("@")[0] ?? "");
+      })
+      .catch(() => setError("Could not load your profile. Please try again."))
+      .finally(() => setLoading(false));
+  }, [status, session, apiUrl, router]);
+
+  async function patch(body: Partial<UserProfile>) {
+    const res = await fetch(`${apiUrl}/api/v1/users/me`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session?.accessToken}`,
+      },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) throw new Error();
+    return res.json() as Promise<UserProfile>;
+  }
+
+  async function saveName() {
+    if (!profile || !nameInput.trim()) return;
+    setSavingName(true);
+    try {
+      const updated = await patch({ name: nameInput.trim() });
+      setProfile(updated);
+      setEditingName(false);
+    } catch {
+      setError("Could not update your name.");
+    } finally {
+      setSavingName(false);
+    }
+  }
+
+  async function toggleNotifications() {
+    if (!profile) return;
+    setSavingNotif(true);
+    try {
+      const updated = await patch({ notifications_enabled: !profile.notifications_enabled });
+      setProfile(updated);
+    } catch {
+      setError("Could not update notification settings.");
+    } finally {
+      setSavingNotif(false);
+    }
+  }
+
+  async function changeLevel(level: string) {
+    if (!profile || level === profile.level) return;
+    setSavingLevel(true);
+    setLevelSuccess(false);
+    try {
+      const updated = await patch({ level: level as UserProfile["level"] });
+      setProfile(updated);
+      setLevelSuccess(true);
+      setTimeout(() => setLevelSuccess(false), 3000);
+    } catch {
+      setError("Could not update your level.");
+    } finally {
+      setSavingLevel(false);
+    }
+  }
+
+  async function changeLanguage(lang: string) {
+    if (!profile || lang === profile.native_language) return;
+    setSavingLang(true);
+    setLangSuccess(false);
+    try {
+      const updated = await patch({ native_language: lang as UserProfile["native_language"] });
+      setProfile(updated);
+      setLangSuccess(true);
+      setTimeout(() => setLangSuccess(false), 3000);
+    } catch {
+      setError("Could not update your native language.");
+    } finally {
+      setSavingLang(false);
+    }
+  }
+
+  async function deleteAccount() {
+    setDeleting(true);
+    try {
+      const res = await fetch(`${apiUrl}/api/v1/users/me`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${session?.accessToken}` },
+      });
+      if (!res.ok) throw new Error();
+      await signOut({ callbackUrl: "/" });
+    } catch {
+      setError("Could not delete your account. Please try again.");
+      setDeleting(false);
+      setConfirmDelete(false);
+    }
+  }
+
+  const name =
+    session?.user?.name?.split(" ")[0] ??
+    session?.user?.email?.split("@")[0] ??
+    "there";
+
+  const isPaid = profile?.subscription_status === "paid";
+
+  if (status === "loading" || loading) {
+    return (
+      <>
+        <Header />
+        <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0]">
+          <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
+        </main>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Header />
+      <main className="min-h-screen bg-[#f8f5f0] py-14 px-6">
+        <div className="mx-auto max-w-2xl space-y-6">
+          <div className="mb-10">
+            <h1 className="text-[36px] font-extrabold text-neutral-900 mb-1">Account</h1>
+            <p className="text-[17px] text-neutral-500">Manage your profile and preferences.</p>
+          </div>
+
+          {error && (
+            <div className="rounded-xl bg-red-50 border border-red-100 px-5 py-4 text-sm text-red-700">
+              {error}
+            </div>
+          )}
+
+          {/* Profile */}
+          <section className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8">
+            <h2 className="text-[18px] font-bold text-neutral-900 mb-6">Profile</h2>
+            <div className="space-y-5">
+              <div>
+                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">Name</p>
+                {editingName ? (
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="text"
+                      value={nameInput}
+                      onChange={(e) => setNameInput(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === "Enter") saveName(); if (e.key === "Escape") setEditingName(false); }}
+                      autoFocus
+                      className="flex-1 rounded-xl border-2 border-[rgb(255,55,1)] px-4 py-2 text-[16px] outline-none"
+                    />
+                    <button
+                      onClick={saveName}
+                      disabled={savingName || !nameInput.trim()}
+                      className="rounded-xl bg-[rgb(255,55,1)] px-4 py-2 text-[14px] font-bold text-white disabled:opacity-50 hover:scale-105 active:scale-95 transition-all"
+                    >
+                      {savingName ? "Saving…" : "Save"}
+                    </button>
+                    <button
+                      onClick={() => { setEditingName(false); setNameInput(profile?.name ?? session?.user?.name ?? ""); }}
+                      className="rounded-xl border-2 border-neutral-200 px-4 py-2 text-[14px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-3">
+                    {nameInput ? (
+                      <p className="text-[17px] font-medium text-neutral-900">{nameInput}</p>
+                    ) : (
+                      <p className="text-[17px] text-neutral-400 italic">No name set</p>
+                    )}
+                    <button
+                      onClick={() => setEditingName(true)}
+                      className="text-[13px] font-semibold text-[rgb(255,55,1)] hover:underline"
+                    >
+                      {nameInput ? "Edit" : "Add name"}
+                    </button>
+                  </div>
+                )}
+              </div>
+              <div>
+                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-1">Email</p>
+                <p className="text-[17px] font-medium text-neutral-900">{profile?.email}</p>
+              </div>
+              <div>
+                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-1">Plan</p>
+                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-bold ${
+                  isPaid
+                    ? "bg-amber-100 text-amber-800"
+                    : "bg-neutral-100 text-neutral-600"
+                }`}>
+                  {isPaid ? (
+                    <>
+                      <svg viewBox="0 0 24 24" fill="currentColor" width={13} height={13}>
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+                      </svg>
+                      Premium
+                    </>
+                  ) : "Free"}
+                </span>
+              </div>
+            </div>
+          </section>
+
+          {/* Change level — paid only */}
+          <section className={`bg-white rounded-2xl border-2 p-8 ${isPaid ? "border-[#f8d7cc]" : "border-neutral-200 opacity-60"}`}>
+            <div className="flex items-start justify-between mb-2">
+              <h2 className="text-[18px] font-bold text-neutral-900">English level</h2>
+              {!isPaid && (
+                <span className="flex items-center gap-1 text-[12px] font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width={11} height={11}>
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+                  </svg>
+                  Premium
+                </span>
+              )}
+            </div>
+            <p className="text-[15px] text-neutral-500 mb-6">
+              {isPaid
+                ? "Update your level as your English improves."
+                : "Upgrade to Premium to change your level at any time."}
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              {AVAILABLE_LEVELS.map((lvl) => (
+                <button
+                  key={lvl.code}
+                  disabled={!isPaid || savingLevel}
+                  onClick={() => changeLevel(lvl.code)}
+                  className={`rounded-xl border-2 px-4 py-3 text-left text-[15px] font-semibold transition-all ${
+                    profile?.level === lvl.code
+                      ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+                      : isPaid
+                      ? "border-neutral-200 text-neutral-700 hover:border-[rgb(255,55,1)]"
+                      : "border-neutral-100 text-neutral-400 cursor-not-allowed"
+                  }`}
+                >
+                  {lvl.label}
+                </button>
+              ))}
+            </div>
+            {levelSuccess && (
+              <p className="mt-4 text-sm text-emerald-600 font-medium">Level updated!</p>
+            )}
+          </section>
+
+          {/* Native language */}
+          <section className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8">
+            <h2 className="text-[18px] font-bold text-neutral-900 mb-2">Native language</h2>
+            <p className="text-[15px] text-neutral-500 mb-6">
+              We use this to show translations in your language.
+            </p>
+            <div className="flex gap-3">
+              {NATIVE_LANGUAGES.map((lang) => (
+                <button
+                  key={lang.code}
+                  disabled={savingLang}
+                  onClick={() => changeLanguage(lang.code)}
+                  className={`rounded-xl border-2 px-6 py-3 text-[15px] font-semibold transition-all ${
+                    profile?.native_language === lang.code
+                      ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+                      : "border-neutral-200 text-neutral-700 hover:border-[rgb(255,55,1)]"
+                  } ${savingLang ? "opacity-60" : ""}`}
+                >
+                  {lang.label}
+                </button>
+              ))}
+            </div>
+            {langSuccess && (
+              <p className="mt-4 text-sm text-emerald-600 font-medium">Language updated!</p>
+            )}
+          </section>
+
+          {/* Notifications */}
+          <section className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8">
+            <h2 className="text-[18px] font-bold text-neutral-900 mb-2">Notifications</h2>
+            <p className="text-[15px] text-neutral-500 mb-6">
+              Receive emails about your progress, streaks, and new content.
+            </p>
+            <button
+              onClick={toggleNotifications}
+              disabled={savingNotif}
+              className="flex items-center justify-between w-full"
+            >
+              <span className="text-[16px] font-medium text-neutral-800">Email notifications</span>
+              <span className={`relative inline-flex h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ${
+                profile?.notifications_enabled ? "bg-[rgb(255,55,1)]" : "bg-neutral-200"
+              } ${savingNotif ? "opacity-60" : ""}`}>
+                <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ${
+                  profile?.notifications_enabled ? "translate-x-6" : "translate-x-1"
+                }`} />
+              </span>
+            </button>
+          </section>
+          {/* Delete account */}
+          <section className="bg-white rounded-2xl border-2 border-red-100 p-8">
+            <h2 className="text-[18px] font-bold text-neutral-900 mb-2">Delete account</h2>
+            <p className="text-[15px] text-neutral-500 mb-6">
+              Permanently delete your account and all your data. This cannot be undone.
+            </p>
+            {!confirmDelete ? (
+              <button
+                onClick={() => setConfirmDelete(true)}
+                className="rounded-xl border-2 border-red-200 px-5 py-2.5 text-[15px] font-semibold text-red-600 hover:bg-red-50 transition-all"
+              >
+                Delete my account
+              </button>
+            ) : (
+              <div className="rounded-xl bg-red-50 border border-red-200 p-5">
+                <p className="text-[15px] font-semibold text-red-800 mb-4">
+                  Are you sure? This will permanently erase all your progress and data.
+                </p>
+                <div className="flex gap-3">
+                  <button
+                    onClick={deleteAccount}
+                    disabled={deleting}
+                    className="rounded-xl bg-red-600 px-5 py-2.5 text-[15px] font-bold text-white hover:scale-105 active:scale-95 transition-all disabled:opacity-60"
+                  >
+                    {deleting ? "Deleting…" : "Yes, delete everything"}
+                  </button>
+                  <button
+                    onClick={() => setConfirmDelete(false)}
+                    disabled={deleting}
+                    className="rounded-xl border-2 border-neutral-200 px-5 py-2.5 text-[15px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
+          </section>
+        </div>
+      </main>
+    </>
+  );
+}

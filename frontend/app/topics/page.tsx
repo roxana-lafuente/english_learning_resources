@@ -175,15 +175,15 @@ export default function TopicsPage() {
             <div className="mt-16">
               <div className="mb-8">
                 <h2 className="text-[28px] font-extrabold text-neutral-900 mb-2">
-                  Coming up: {upcomingTopics[0].level}
+                  Coming up next
                 </h2>
                 <p className="text-[16px] text-neutral-500">
                   Keep practising to unlock these topics at the next level.
                 </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {upcomingTopics.map((topic) => (
-                  <TopicCard key={topic.id} topic={topic} locked />
+                  <LockedTopicCard key={topic.id} topic={topic} />
                 ))}
               </div>
             </div>
@@ -198,53 +198,60 @@ export default function TopicsPage() {
 // Topic card
 // ---------------------------------------------------------------------------
 
-function TopicCard({ topic, locked = false }: { topic: Topic; locked?: boolean }) {
-  const card = (
-    <div
-      className={`flex flex-col rounded-2xl border-2 p-8 transition-all duration-200 ${
-        locked
-          ? "border-neutral-200 bg-neutral-50 opacity-70"
-          : "border-[#f8d7cc] bg-white hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] group cursor-pointer"
-      }`}
-    >
-      <div className="flex items-start justify-between mb-1">
-        <IconBadge>
-          {TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}
-        </IconBadge>
-        {topic.level && (
-          <span className="text-[13px] font-bold px-2.5 py-1 rounded-full bg-[#fff3ef] text-[rgb(255,55,1)]">
-            {topic.level}
-          </span>
-        )}
-      </div>
+function TopicCard({ topic }: { topic: Topic }) {
+  return (
+    <Link href={`/topics/${topic.id}`}>
+      <div className="flex flex-col rounded-2xl border-2 border-[#f8d7cc] bg-white p-8 transition-all duration-200 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] group cursor-pointer">
+        <div className="flex items-start justify-between mb-1">
+          <IconBadge>
+            {TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}
+          </IconBadge>
+          {topic.level && (
+            <span className="text-[13px] font-bold px-2.5 py-1 rounded-full bg-[#fff3ef] text-[rgb(255,55,1)]">
+              {topic.level}
+            </span>
+          )}
+        </div>
 
-      <h2 className="text-[22px] font-bold text-[#1a1a1a] mb-2">
-        {topic.title}
-      </h2>
-      <p className="text-[16px] text-neutral-600 leading-relaxed mb-6 flex-1">
-        {topic.description}
-      </p>
+        <h2 className="text-[22px] font-bold text-[#1a1a1a] mb-2">
+          {topic.title}
+        </h2>
+        <p className="text-[16px] text-neutral-600 leading-relaxed mb-6 flex-1">
+          {topic.description}
+        </p>
 
-      <div className="flex items-center justify-between text-[15px] text-neutral-500">
-        <span>{topic.lesson_count} lesson{topic.lesson_count !== 1 ? "s" : ""}</span>
-        {locked ? (
-          <span className="text-neutral-400 font-semibold">Locked</span>
-        ) : (
+        <div className="flex items-center justify-between text-[15px] text-neutral-500">
+          <span>{topic.lesson_count} lesson{topic.lesson_count !== 1 ? "s" : ""}</span>
           <span className="flex items-center gap-1 text-[rgb(255,55,1)] font-semibold group-hover:gap-2 transition-all">
             Start
             <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
               <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
             </svg>
           </span>
-        )}
+        </div>
       </div>
-    </div>
-  );
-
-  if (locked) return card;
-  return (
-    <Link href={`/topics/${topic.id}`}>
-      {card}
     </Link>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Locked topic card (upcoming level)
+// ---------------------------------------------------------------------------
+
+function LockedTopicCard({ topic }: { topic: Topic }) {
+  return (
+    <div className="relative flex items-center gap-3 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-300 shadow-sm px-4 py-4">
+      <span className="absolute -top-4 left-[85%] -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
+        <svg viewBox="0 0 24 24" fill="currentColor" width={18} height={18} className="text-amber-500">
+          <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+        </svg>
+      </span>
+      <div className="w-10 h-10 rounded-full bg-amber-200/60 flex items-center justify-center text-amber-900 shrink-0">
+        <div className="scale-75">{TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}</div>
+      </div>
+      <p className="text-[15px] font-semibold text-amber-900 leading-tight pr-6">
+        {topic.title}
+      </p>
+    </div>
   );
 }

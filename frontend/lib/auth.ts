@@ -41,6 +41,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         return {
           id: data.user.id as string,
           email: data.user.email as string,
+          name: (data.user.name ?? data.user.email.split("@")[0]) as string,
           accessToken: data.access_token as string,
         };
       },

@@ -10,17 +10,16 @@ import { useEffect, useState } from "react";
 // Types
 // ---------------------------------------------------------------------------
 
-type ExerciseType = "fill_gap" | "multiple_choice" | "reading" | "listen_and_type" | "reorder_words" | "odd_one_out";
+type ExerciseType = "fill_gap" | "multiple_choice" | "reading" | "listen_and_type" | "reorder_words" | "odd_one_out" | "theory" | "vocabulary";
 
 interface Exercise {
   id: string;
   type: ExerciseType;
   question: string;
   content?: string;
-  options?: {
-    options: { key: string; text: string }[];
-  };
+  options?: Record<string, unknown>;
   hint?: string;
+  translation?: Record<string, string>;
 }
 
 interface Feedback {
@@ -127,6 +126,35 @@ export default function LessonPage() {
     setReorderAvailable([...reorderAvailable, word]);
     setReorderSelected(newSelected);
     setUserAnswer(newSelected.join(" "));
+  };
+
+  const handleGotIt = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    const currentExercise = exercises[currentIndex];
+    try {
+      await fetch(`${apiUrl}/api/v1/exercises/${currentExercise.id}/submit`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.accessToken}`,
+        },
+        body: JSON.stringify({ user_answer: "understood" }),
+      });
+    } catch {
+      // best-effort — advance regardless
+    } finally {
+      setSubmitting(false);
+    }
+    setCorrectCount((n) => n + 1);
+    setFeedback(null);
+    setUserAnswer("");
+    if (currentIndex < exercises.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+    } else {
+      setIsFinished(true);
+    }
   };
 
   const toggleReadingOption = (key: string) => {
@@ -343,22 +371,112 @@ export default function LessonPage() {
 
           <div className="bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm">
             <div className="mb-8">
-              <span className="inline-block px-3 py-1 rounded-full bg-[rgb(255,239,234)] text-[rgb(255,55,1)] text-xs font-bold uppercase tracking-wider mb-4">
-                {currentExercise.type === "listen_and_type" ? "LISTENING COMPREHENSION" : currentExercise.type === "fill_gap" ? "FILL THE GAP" : currentExercise.type === "reading" ? "READING COMPREHENSION" : currentExercise.type.replaceAll("_", " ")}
+              <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 ${
+                currentExercise.type === "theory" || currentExercise.type === "vocabulary"
+                  ? "bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+                  : "bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+              }`}>
+                {currentExercise.type === "listen_and_type" ? "LISTENING COMPREHENSION"
+                  : currentExercise.type === "fill_gap" ? "FILL THE GAP"
+                  : currentExercise.type === "reading" ? "READING COMPREHENSION"
+                  : currentExercise.type === "theory" ? "GRAMMAR"
+                  : currentExercise.type === "vocabulary" ? "VOCABULARY"
+                  : currentExercise.type.replaceAll("_", " ")}
               </span>
-              <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
-                {currentExercise.type === "fill_gap"
-                  ? currentExercise.question.split(/(_+)/).map((part, i) =>
-                      /^_+$/.test(part)
-                        ? <span key={i} className="inline-block border-b-2 border-neutral-700 min-w-[80px] mx-1 align-bottom" />
-                        : part
-                    )
-                  : currentExercise.question}
-              </h2>
+              {currentExercise.type !== "vocabulary" && (
+                <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
+                  {currentExercise.type === "fill_gap"
+                    ? currentExercise.question.split(/(_+)/).map((part, i) =>
+                        /^_+$/.test(part)
+                          ? <span key={i} className="inline-block border-b-2 border-neutral-700 min-w-[80px] mx-1 align-bottom" />
+                          : part
+                      )
+                    : currentExercise.question}
+                </h2>
+              )}
+              {currentExercise.type === "multiple_choice" && currentExercise.translation?.question && (
+                <p className="text-[15px] text-neutral-500 italic mt-2">
+                  {currentExercise.translation.question}
+                </p>
+              )}
               {currentExercise.type === "reading" && (
                 <p className="text-sm font-medium text-neutral-500 mt-2 italic">Select all that apply</p>
               )}
             </div>
+
+            {(currentExercise.type === "theory" || currentExercise.type === "vocabulary") ? (
+              <>
+                {currentExercise.type === "theory" ? (
+                  <div className="space-y-5">
+                    {currentExercise.content && (
+                      <p className="text-[17px] text-neutral-700 leading-relaxed">
+                        {currentExercise.content}
+                      </p>
+                    )}
+                    {(currentExercise.options as { examples?: { sentence: string; note: string }[] } | null)?.examples?.map((ex, i) => (
+                      <div key={i} className="rounded-xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-5 py-4">
+                        <p className="text-[16px] font-semibold text-neutral-900 mb-1">
+                          &ldquo;{ex.sentence}&rdquo;
+                        </p>
+                        <p className="text-[13px] text-[rgb(255,55,1)] font-medium">{ex.note}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <div className="rounded-2xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-6 py-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className="text-[32px] font-extrabold text-neutral-900">
+                          {currentExercise.question}
+                          {currentExercise.translation?.word && (
+                            <span className="text-[24px] font-semibold text-neutral-500 italic ml-2">
+                              ({currentExercise.translation.word})
+                            </span>
+                          )}
+                        </span>
+                        <span className="text-[13px] font-semibold text-[rgb(255,55,1)] bg-[rgb(255,239,234)] px-2.5 py-1 rounded-full">
+                          {(currentExercise.options as { word_type?: string } | null)?.word_type}
+                        </span>
+                      </div>
+                      {currentExercise.translation?.meaning ? (
+                        <div className="mb-4">
+                          <p className="text-[16px] text-neutral-900 font-medium leading-relaxed">
+                            {currentExercise.translation.meaning
+                              .split(new RegExp(`(\\b${currentExercise.question}\\b)`, "gi"))
+                              .map((part, i) =>
+                                part.toLowerCase() === currentExercise.question.toLowerCase()
+                                  ? <strong key={i}><em>{part}</em></strong>
+                                  : part
+                              )}
+                          </p>
+                          <p className="text-[14px] text-neutral-500 leading-relaxed mt-1">
+                            {(currentExercise.options as { meaning?: string } | null)?.meaning}
+                          </p>
+                        </div>
+                      ) : (
+                        <p className="text-[16px] text-neutral-700 leading-relaxed mb-4">
+                          {(currentExercise.options as { meaning?: string } | null)?.meaning}
+                        </p>
+                      )}
+                      <div className="border-t border-[#f8d7cc] pt-4">
+                        <p className="text-[13px] font-semibold text-[rgb(255,55,1)] uppercase tracking-wide mb-1">Example</p>
+                        <p className="text-[15px] text-neutral-700 italic">
+                          &ldquo;{(currentExercise.options as { example?: string } | null)?.example}&rdquo;
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={handleGotIt}
+                  disabled={submitting}
+                  className="mt-8 w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50"
+                >
+                  {submitting ? "Saving…" : currentIndex < exercises.length - 1 ? "Got it — next" : "Got it — finish"}
+                </button>
+              </>
+            ) : null}
 
             {currentExercise.type === "listen_and_type" && (
               <div className="mb-8 p-4 bg-neutral-50 rounded-xl flex items-center gap-4">
@@ -390,7 +508,7 @@ export default function LessonPage() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit}>
+            {currentExercise.type !== "theory" && currentExercise.type !== "vocabulary" && <form onSubmit={handleSubmit}>
               <div className="mb-8">
                 {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" || currentExercise.type === "reading" ? (
                   <div className="grid gap-3">
@@ -538,7 +656,7 @@ export default function LessonPage() {
                   </button>
                 </>
               )}
-            </form>
+            </form>}
           </div>
         </div>
       </main>

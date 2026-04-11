@@ -75,6 +75,14 @@ def _validate_odd_one_out(user_answer: str, exercise: Exercise) -> bool:
     return _normalise(user_answer) == _normalise(exercise.correct_answer)
 
 
+def _validate_informational(user_answer: str, exercise: Exercise) -> bool:
+    """
+    Theory and vocabulary exercises are purely informational — always correct.
+    The client submits any acknowledgement string (e.g. "understood").
+    """
+    return True
+
+
 _VALIDATORS = {
     ExerciseType.FILL_GAP: _validate_fill_gap,
     ExerciseType.MULTIPLE_CHOICE: _validate_multiple_choice,
@@ -82,6 +90,8 @@ _VALIDATORS = {
     ExerciseType.LISTEN_AND_TYPE: _validate_listen_and_type,
     ExerciseType.REORDER_WORDS: _validate_reorder_words,
     ExerciseType.ODD_ONE_OUT: _validate_odd_one_out,
+    ExerciseType.THEORY: _validate_informational,
+    ExerciseType.VOCABULARY: _validate_informational,
 }
 
 

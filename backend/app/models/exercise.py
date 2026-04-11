@@ -21,6 +21,8 @@ class ExerciseType(str, enum.Enum):
     LISTEN_AND_TYPE = "listen_and_type"
     REORDER_WORDS = "reorder_words"
     ODD_ONE_OUT = "odd_one_out"
+    THEORY = "theory"
+    VOCABULARY = "vocabulary"
 
 
 class Exercise(Base, TimestampMixin):
