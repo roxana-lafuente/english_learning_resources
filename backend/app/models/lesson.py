@@ -25,6 +25,7 @@ class Lesson(Base, TimestampMixin):
         nullable=False,
     )
     title: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    slug: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
     # 1 (easiest) – 10 (hardest)
     difficulty_level: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
 

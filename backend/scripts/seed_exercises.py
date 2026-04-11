@@ -1239,9 +1239,11 @@ def seed_exercises() -> None:
                 for lesson_order, (lesson_title, exercises) in enumerate(
                     by_lesson.items(), start=1
                 ):
+                    lesson_slug_base = lesson_title.lower().replace(" ", "-").replace(":", "").replace("'", "")
                     lesson = Lesson(
                         topic_id=topic.id,
                         title=lesson_title,
+                        slug=f"{topic.slug}-{lesson_slug_base}",
                         difficulty_level=lesson_order,
                     )
                     db.add(lesson)

@@ -9,6 +9,7 @@ class LessonOut(BaseModel):
 
     id: uuid.UUID
     title: Optional[str]
+    slug: str
     difficulty_level: int
     exercise_count: int
     completed: bool = False

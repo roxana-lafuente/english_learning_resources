@@ -104,6 +104,7 @@ def list_lessons(
         LessonOut(
             id=lesson.id,
             title=lesson.title,
+            slug=lesson.slug,
             difficulty_level=lesson.difficulty_level,
             exercise_count=exercise_count,
             completed=(

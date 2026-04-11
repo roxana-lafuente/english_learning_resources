@@ -67,20 +67,25 @@ def _bulk_translation_maps(
 
 
 @router.get(
-    "/lessons/{lesson_id}/exercises",
+    "/lessons/{lesson_slug}/exercises",
     response_model=ExerciseListOut,
     summary="List exercises for a lesson",
 )
 def list_exercises(
-    lesson_id: uuid.UUID,
+    lesson_slug: str,
     db: Session = Depends(get_db),
     current_user: Optional[User] = Depends(get_optional_user),
 ) -> ExerciseListOut:
-    stmt = select(Exercise).where(Exercise.lesson_id == lesson_id)
+    lesson = db.query(Lesson).filter(Lesson.slug == lesson_slug).first()
+    if lesson is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found"
+        )
+
+    stmt = select(Exercise).where(Exercise.lesson_id == lesson.id)
     exercises = db.execute(stmt).scalars().all()
 
-    lesson = db.get(Lesson, lesson_id)
-    topic_level = lesson.topic.level if lesson else None
+    topic_level = lesson.topic.level
 
     lang = (
         _LANG_MAP.get(current_user.native_language)
