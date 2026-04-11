@@ -25,44 +25,39 @@ type Topic = {
 // ---------------------------------------------------------------------------
 
 const TOPIC_ICONS: Record<string, React.ReactNode> = {
-  "Daily Standup": (
+  "Greetings and Introductions": (
+    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+      <path d="M21 6.5c0-.83-.67-1.5-1.5-1.5h-15C3.67 5 3 5.67 3 6.5v11c0 .83.67 1.5 1.5 1.5h15c.83 0 1.5-.67 1.5-1.5v-11zM12 13c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6 4H6v-.57c0-1.29 2.01-2.43 6-2.43s6 1.14 6 2.43V17z" />
+    </svg>
+  ),
+  "Talking about your work": (
+    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+      <path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.05 15.96 0 13.36 0c-1.46 0-2.78.6-3.73 1.6L8 3.27 6.37 1.6C5.42.6 4.1 0 2.64 0 1.18 0 0 1.18 0 2.64c0 .48.1.92.18 1.36H0v15c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 12H6v-2h6v2zm0-4H6v-2h6v2zm0-4H6V8h6v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V8h4v2z" />
+    </svg>
+  ),
+  "Asking basic information": (
+    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" />
+    </svg>
+  ),
+  "Daily standup": (
     <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
       <path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
     </svg>
   ),
-  "Code Reviews": (
+  "Making suggestions": (
     <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+      <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z" />
     </svg>
   ),
-  "Technical Writing": (
-    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-      <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
-    </svg>
-  ),
-  "Incident Response": (
-    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-      <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
-    </svg>
-  ),
-  "Job Interviews": (
-    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-    </svg>
-  ),
-  "Presenting to Stakeholders": (
-    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-      <path d="M4 9h4v11H4zm6-4h4v15h-4zm6 7h4v8h-4z" />
-    </svg>
-  ),
-  "Documentation": (
-    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-      <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 11h8v2H8zm0 4h8v2H8zm0-8h3v2H8z" />
-    </svg>
-  ),
-  "Sprint Review": (
+  "Sprint review": (
     <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
       <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17V7h2v7.17l3.59-3.58L19 12l-7 5z" />
+    </svg>
+  ),
+  "Sprint planning": (
+    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+      <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
     </svg>
   ),
   "Retrospective": (
@@ -70,14 +65,29 @@ const TOPIC_ICONS: Record<string, React.ReactNode> = {
       <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" />
     </svg>
   ),
-  "Grooming": (
+  "1:1 with manager": (
+    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+    </svg>
+  ),
+  "Code review discussion": (
+    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+    </svg>
+  ),
+  "Pair programming": (
+    <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+      <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+    </svg>
+  ),
+  "Backlog grooming": (
     <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
       <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z" />
     </svg>
   ),
-  "1-1 with Manager": (
+  "Technical writing": (
     <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+      <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
     </svg>
   ),
 };

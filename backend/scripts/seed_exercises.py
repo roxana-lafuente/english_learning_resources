@@ -37,17 +37,19 @@ LEVEL_LABEL: dict[str, str] = {
 
 # Short base description per topic; the seed appends the level label at runtime.
 TOPIC_BASE_DESCRIPTIONS: dict[str, str] = {
-    "Daily Standup": "Report your progress, plans, and blockers clearly in your team's daily standup.",
-    "Code Reviews": "Give and receive code review feedback professionally and constructively.",
-    "Technical Writing": "Write clear commit messages, PR descriptions, and technical documentation.",
-    "Incident Response": "Communicate calmly and precisely when something goes wrong in production.",
-    "Job Interviews": "Discuss your experience, skills, and technical decisions confidently.",
-    "Presenting to Stakeholders": "Explain technical work to non-technical audiences with clarity.",
-    "Documentation": "Write developer docs, API references, and guides that are easy to follow.",
-    "Sprint Review": "Present sprint results and gather feedback from stakeholders.",
+    "Greetings and Introductions": "Introduce yourself and greet colleagues with confidence in English.",
+    "Talking about your work": "Describe your role, responsibilities, and current projects clearly.",
+    "Asking basic information": "Ask and answer common workplace questions naturally.",
+    "Daily standup": "Report your progress, plans, and blockers clearly in your team's daily standup.",
+    "Making suggestions": "Propose ideas and offer suggestions politely and effectively.",
+    "Sprint review": "Present sprint results and gather feedback from stakeholders.",
+    "Sprint planning": "Discuss goals, estimates, and priorities to kick off a sprint.",
     "Retrospective": "Reflect on what went well, what didn't, and what to improve next sprint.",
-    "Grooming": "Clarify requirements, estimate effort, and align on scope before a sprint.",
-    "1-1 with Manager": "Have productive one-on-ones: share updates, ask for feedback, and grow.",
+    "1:1 with manager": "Have productive one-on-ones: share updates, ask for feedback, and grow.",
+    "Code review discussion": "Give and receive code review feedback professionally and constructively.",
+    "Pair programming": "Collaborate effectively while writing code together with a colleague.",
+    "Backlog grooming": "Clarify requirements, estimate effort, and align on scope before a sprint.",
+    "Technical writing": "Write clear commit messages, PR descriptions, and technical documentation.",
 }
 
 # ---------------------------------------------------------------------------
@@ -57,7 +59,13 @@ TOPIC_BASE_DESCRIPTIONS: dict[str, str] = {
 
 EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
     'a1': {
-        'Daily Standup': {
+        'Greetings and Introductions': {
+        },
+        'Talking about your work': {
+        },
+        'Asking basic information': {
+        },
+        'Daily standup': {
             "Yesterday's progress": [
                 {
                     'type': ExerciseType.FILL_GAP,
@@ -91,333 +99,9 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
             ],
         },
-        'Code Reviews': {
-            'Leaving comments': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "Could you _______ this function? It's doing too many things at once.",
-                    'correct_answer': 'refactor',
-                    'explanation': "'Refactor' means restructuring code without changing its behaviour.",
-                },
-            ],
-            'Requesting changes': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "I'd like to _______ changes before we merge — the error handling is missing.",
-                    'correct_answer': 'request',
-                    'explanation': "'Request changes' is the formal action in a code review workflow.",
-                },
-            ],
-            'Giving approvals': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "Looks good to me — I'm happy to _______ this PR.",
-                    'correct_answer': 'approve',
-                    'explanation': "'Approve' is the standard term for signing off on a pull request.",
-                },
-            ],
-            'Handling disagreements': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "I see your point, but I _______ disagree — here's why.",
-                    'correct_answer': 'respectfully',
-                    'explanation': "'Respectfully disagree' acknowledges the other view while stating your own.",
-                },
-            ],
-        },
-        'Technical Writing': {
-            'Writing a commit message': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "A commit message should be written in the _______ mood: 'Fix bug' not 'Fixed bug'.",
-                    'correct_answer': 'imperative',
-                    'explanation': "Git's own commit messages use the imperative mood, e.g. 'Merge branch'.",
-                },
-            ],
-            'Writing a PR description': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'A PR description should explain what changed and _______ it was necessary.',
-                    'correct_answer': 'why',
-                    'explanation': 'Reviewers need context — what changed is in the diff, why is in the description.',
-                },
-            ],
-            'Documenting an API endpoint': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'A 404 response means the requested _______ was not found.',
-                    'correct_answer': 'resource',
-                    'explanation': 'HTTP 404 indicates the server cannot find the requested resource.',
-                },
-            ],
-            'Writing a post-mortem': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'A post-mortem should focus on _______ causes, not individual blame.',
-                    'correct_answer': 'root',
-                    'explanation': "'Root cause analysis' identifies the underlying system failure, not the person who triggered it.",
-                },
-            ],
-        },
-        'Incident Response': {
-            'Declaring an incident': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "I'm declaring a _______ — the checkout service is returning 500 errors for all users.",
-                    'correct_answer': 'incident',
-                    'explanation': 'Formally declaring an incident signals to the team that a structured response process begins.',
-                },
-            ],
-            'Status updates': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'Update: we have _______ the root cause — a bad deploy rolled to 30% of servers.',
-                    'correct_answer': 'identified',
-                    'explanation': "'Identified the root cause' is a standard phrase in incident updates.",
-                },
-            ],
-            'Escalation and handoff': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "I need to _______ this to the database team — it's beyond my expertise.",
-                    'correct_answer': 'escalate',
-                    'explanation': "'Escalate' means passing an issue to someone with more authority or expertise.",
-                },
-            ],
-        },
-        'Job Interviews': {
-            'Introducing yourself': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "I'm a backend engineer with five years of _______ building distributed systems.",
-                    'correct_answer': 'experience',
-                    'explanation': "'Experience' is the standard noun used when describing professional background.",
-                },
-            ],
-            'Talking about your experience': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'In my previous role, I was _______ for the performance of the data pipeline.',
-                    'correct_answer': 'responsible',
-                    'explanation': "'Responsible for' is the standard phrase when describing your ownership of a system or task.",
-                },
-            ],
-            'Technical questions': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'A hash map provides O(1) average _______ for lookups.',
-                    'correct_answer': 'complexity',
-                    'explanation': 'Time complexity is the standard measure for algorithm performance.',
-                },
-            ],
-            'Behavioural questions': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'Tell me about a time you had to _______ a tight deadline.',
-                    'correct_answer': 'meet',
-                    'explanation': "'Meet a deadline' is the standard collocation — not 'make', 'do', or 'achieve'.",
-                },
-            ],
-        },
-        'Presenting to Stakeholders': {
-            'Explaining a technical decision': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'We chose PostgreSQL over MongoDB because of the strong _______ guarantees we needed.',
-                    'correct_answer': 'consistency',
-                    'explanation': 'ACID consistency is often the key argument for choosing a relational database.',
-                },
-            ],
-            'Presenting a roadmap': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'In Q3, we _______ to launch the new reporting dashboard.',
-                    'correct_answer': 'plan',
-                    'explanation': "'Plan to' is a common phrase for stating roadmap intentions without over-committing.",
-                },
-            ],
-            'Handling tough questions': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "That's a great question — let me _______ back to you with the exact numbers.",
-                    'correct_answer': 'get',
-                    'explanation': "'Get back to you' means you'll follow up later — a professional way to handle questions you can't answer immediately.",
-                },
-            ],
-        },
-        'Documentation': {
-            'Writing a commit message': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'A good commit message should be 50 characters or _______ on the first line.',
-                    'correct_answer': 'fewer',
-                    'explanation': 'The 50-character guideline keeps the subject line readable in git log.',
-                },
-            ],
-            'Writing a PR description': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'The PR description should include a _______ checklist so reviewers know what was tested.',
-                    'correct_answer': 'testing',
-                    'explanation': 'A testing checklist gives reviewers confidence that the change was verified.',
-                },
-            ],
-            'Documenting an API endpoint': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "The endpoint _______ a JSON object with the user's profile data.",
-                    'correct_answer': 'returns',
-                    'explanation': "'Returns' is the standard verb for describing an API response.",
-                },
-            ],
-            'Writing a README': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'A README should include a _______ section that explains how to install and run the project.',
-                    'correct_answer': 'getting started',
-                    'explanation': "'Getting started' is the conventional section title for setup instructions.",
-                },
-            ],
-        },
-        'Sprint Review': {
-            'Presenting completed work': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'This sprint we _______ all five planned user stories.',
-                    'correct_answer': 'completed',
-                    'explanation': "'Completed' is the correct past tense to describe finished sprint work.",
-                },
-            ],
-            'Demoing features': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'Let me _______ you through the new checkout flow we built this sprint.',
-                    'correct_answer': 'walk',
-                    'explanation': "'Walk you through' means to demonstrate step by step.",
-                },
-            ],
-            'Handling stakeholder questions': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "That's a good point — let me _______ that to the product team.",
-                    'correct_answer': 'raise',
-                    'explanation': "'Raise' means to bring something to someone's attention.",
-                },
-            ],
-            'Sprint metrics and velocity': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'Our _______ this sprint was 42 story points, up from 36 last sprint.',
-                    'correct_answer': 'velocity',
-                    'explanation': 'Velocity is the number of story points completed per sprint.',
-                },
-            ],
-        },
-        'Retrospective': {
-            'What went well': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'The _______ between frontend and backend teams was much smoother this sprint.',
-                    'correct_answer': 'collaboration',
-                    'explanation': "'Collaboration' describes working together effectively.",
-                },
-            ],
-            'What could improve': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "We need to _______ our deployment process — it's currently taking too long.",
-                    'correct_answer': 'streamline',
-                    'explanation': "'Streamline' means to make a process more efficient by removing unnecessary steps.",
-                },
-            ],
-            'Action items and follow-up': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'The action item is _______ to Maria and is due by next Friday.',
-                    'correct_answer': 'assigned',
-                    'explanation': "'Assigned to' means a specific person is responsible for an action item.",
-                },
-            ],
-            'Facilitating the retro': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'As the facilitator, your job is to keep the conversation _______ and on track.',
-                    'correct_answer': 'focused',
-                    'explanation': "A facilitator ensures the team stays on topic and doesn't get lost in side discussions.",
-                },
-            ],
-        },
-        'Grooming': {
-            'Writing user stories': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'As a user, I _______ to reset my password so that I can regain access to my account.',
-                    'correct_answer': 'want',
-                    'explanation': 'The user story format is: As a [role], I want [goal] so that [benefit].',
-                },
-            ],
-            'Story pointing': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'Story points measure _______, not hours.',
-                    'correct_answer': 'complexity',
-                    'explanation': 'Story points estimate relative complexity and risk, not calendar time.',
-                },
-            ],
-            'Clarifying requirements': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "Could you _______ what 'active user' means in this context?",
-                    'correct_answer': 'clarify',
-                    'explanation': "'Clarify' means to make something clearer or more precise.",
-                },
-            ],
-            'Prioritising the backlog': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "We should _______ this bug fix — it's blocking users from completing checkout.",
-                    'correct_answer': 'prioritise',
-                    'explanation': "'Prioritise' means to decide that something is more important and should be done first.",
-                },
-            ],
-        },
-        '1-1 with Manager': {
-            'Sharing your progress': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'This week I _______ the CI pipeline setup for the new microservice.',
-                    'correct_answer': 'finished',
-                    'explanation': 'Use simple past to report completed work in a 1-1.',
-                },
-            ],
-            'Asking for feedback': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "I'd love to get your _______ on how I handled the incident last week.",
-                    'correct_answer': 'feedback',
-                    'explanation': "'Feedback' is the standard word for structured input on your performance.",
-                },
-            ],
-            'Discussing career goals': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "In the long run, I'd like to move into a _______ engineering role.",
-                    'correct_answer': 'staff',
-                    'explanation': 'Staff engineer is a common senior individual contributor level above senior engineer.',
-                },
-            ],
-            'Raising concerns': [
-                {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': 'I wanted to flag a _______ about the new on-call schedule.',
-                    'correct_answer': 'concern',
-                    'explanation': "'Flag a concern' is a professional way to raise an issue without sounding aggressive.",
-                },
-            ],
-        },
     },
     'a2': {
-        'Daily Standup': {
+        'Daily standup': {
             "Yesterday's progress": [
                 {
                     'type': ExerciseType.MULTIPLE_CHOICE,
@@ -455,371 +139,15 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
             ],
         },
-        'Code Reviews': {
-            'Leaving comments': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which comment is the most constructive for a code review?',
-                    'options': {'options': [{'key': 'a', 'text': 'This is wrong.'}, {'key': 'b', 'text': 'This helper could be extracted into a separate utility — it would make it easier to test independently.'}, {'key': 'c', 'text': 'Why did you write it like this?'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'A good review comment explains what to change and why.',
-                },
-            ],
-            'Requesting changes': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which phrase best introduces a change request?',
-                    'options': {'options': [{'key': 'a', 'text': 'This needs a complete rewrite.'}, {'key': 'b', 'text': "I'm requesting changes — the authentication logic needs to be moved to middleware."}, {'key': 'c', 'text': "I don't like this."}]},
-                    'correct_answer': 'b',
-                    'explanation': 'A change request should explain what needs to change and why.',
-                },
-            ],
-            'Giving approvals': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which message is the most useful approval comment?',
-                    'options': {'options': [{'key': 'a', 'text': 'LGTM'}, {'key': 'b', 'text': 'Approving. The caching strategy is well thought out and the tests cover the edge cases nicely.'}, {'key': 'c', 'text': 'Fine.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'An approval that explains what you verified gives the author useful feedback.',
-                },
-            ],
-            'Handling disagreements': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which is the best way to handle a disagreement during a code review?',
-                    'options': {'options': [{'key': 'a', 'text': "You're wrong. My approach is better."}, {'key': 'b', 'text': 'I see it differently — could we jump on a call to discuss the trade-offs?'}, {'key': 'c', 'text': "Let's just merge it, it doesn't matter."}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Proposing a conversation shifts from text debate to a constructive discussion.',
-                },
-            ],
+        'Talking about your work': {
         },
-        'Technical Writing': {
-            'Writing a commit message': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which commit message follows best practices?',
-                    'options': {'options': [{'key': 'a', 'text': 'stuff'}, {'key': 'b', 'text': 'Fix null pointer exception in user session timeout handler'}, {'key': 'c', 'text': 'Fixed the bug that was causing issues'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'A good commit message is concise, imperative, and specific about what was changed.',
-                },
-            ],
-            'Writing a PR description': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which section should NOT typically be in a PR description?',
-                    'options': {'options': [{'key': 'a', 'text': 'Summary of changes'}, {'key': 'b', 'text': 'Testing steps'}, {'key': 'c', 'text': 'Your personal opinion of the codebase'}, {'key': 'd', 'text': 'Related tickets or issues'}]},
-                    'correct_answer': 'c',
-                    'explanation': 'PR descriptions focus on the change, not subjective opinions about the code.',
-                },
-            ],
-            'Documenting an API endpoint': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which element is essential in API endpoint documentation?',
-                    'options': {'options': [{'key': 'a', 'text': "The developer's name"}, {'key': 'b', 'text': 'Request parameters, response schema, and possible error codes'}, {'key': 'c', 'text': 'A history of all changes ever made to the endpoint'}]},
-                    'correct_answer': 'b',
-                    'explanation': "Consumers need to know what to send, what they'll receive, and how errors look.",
-                },
-            ],
-            'Writing a post-mortem': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'What is the primary goal of a post-mortem?',
-                    'options': {'options': [{'key': 'a', 'text': 'To find out who made the mistake and hold them accountable'}, {'key': 'b', 'text': 'To document what happened, why, and how to prevent it in the future'}, {'key': 'c', 'text': 'To calculate the financial cost of the incident'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Post-mortems are blameless — they focus on system improvements, not individual fault.',
-                },
-            ],
+        'Making suggestions': {
         },
-        'Incident Response': {
-            'Declaring an incident': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which message best declares an incident?',
-                    'options': {'options': [{'key': 'a', 'text': 'Something seems off with the API.'}, {'key': 'b', 'text': "Incident declared: the database is unreachable from all app servers. Severity: P1. I'm the incident commander."}, {'key': 'c', 'text': 'Has anyone looked at the error logs?'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'An incident declaration states what is broken, the severity, and who is coordinating.',
-                },
-            ],
-            'Status updates': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'How often should you post status updates during an active incident?',
-                    'options': {'options': [{'key': 'a', 'text': 'Only when the incident is resolved'}, {'key': 'b', 'text': 'At regular intervals (e.g. every 15–30 minutes) even if there is no new information'}, {'key': 'c', 'text': 'Whenever you feel like it'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Regular updates reduce noise in the communication channel and keep stakeholders informed.',
-                },
-            ],
-            'Escalation and handoff': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'When handing off an incident to another engineer, what must you communicate?',
-                    'options': {'options': [{'key': 'a', 'text': 'Current status, what has been tried, and next steps'}, {'key': 'b', 'text': 'A full history of every commit made in the last month'}, {'key': 'c', 'text': 'Your personal opinion about why the system is poorly designed'}]},
-                    'correct_answer': 'a',
-                    'explanation': 'A handoff gives the incoming engineer the context they need to continue without losing momentum.',
-                },
-            ],
-        },
-        'Job Interviews': {
-            'Introducing yourself': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which is the best way to open a job interview introduction?',
-                    'options': {'options': [{'key': 'a', 'text': 'I need a job.'}, {'key': 'b', 'text': "I'm a software engineer with 4 years of experience in mobile development, currently at Fintech Corp where I lead the iOS team."}, {'key': 'c', 'text': 'My name is on the resume.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'A strong introduction states your role, experience level, current employer, and key area.',
-                },
-            ],
-            'Talking about your experience': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which answer best uses the STAR method to describe experience?',
-                    'options': {'options': [{'key': 'a', 'text': 'I did a lot of backend work.'}, {'key': 'b', 'text': 'At my last company, the API was slow (Situation). I was tasked with improving it (Task). I introduced Redis caching (Action). Response times dropped by 60% (Result).'}, {'key': 'c', 'text': 'I know how to use Redis.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'STAR (Situation, Task, Action, Result) is the standard structured approach for interview answers.',
-                },
-            ],
-            'Technical questions': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': "If you don't know the answer to a technical interview question, what should you do?",
-                    'options': {'options': [{'key': 'a', 'text': 'Make something up and hope for the best.'}, {'key': 'b', 'text': "Say 'I don't know' and then explain how you would find the answer."}, {'key': 'c', 'text': 'Change the subject immediately.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Interviewers value intellectual honesty and problem-solving approach over pretending to know everything.',
-                },
-            ],
-            'Behavioural questions': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': "Which answer best responds to 'Tell me about a conflict with a colleague'?",
-                    'options': {'options': [{'key': 'a', 'text': 'I never have conflicts.'}, {'key': 'b', 'text': 'My colleague was completely wrong and I was right.'}, {'key': 'c', 'text': 'We disagreed on the API design. I listened to their concerns, shared my reasoning, and we agreed on a hybrid approach that worked for both teams.'}]},
-                    'correct_answer': 'c',
-                    'explanation': 'Good behavioural answers show collaboration and a resolution, not avoidance or blame.',
-                },
-            ],
-        },
-        'Presenting to Stakeholders': {
-            'Explaining a technical decision': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'When explaining a technical decision to non-technical stakeholders, you should:',
-                    'options': {'options': [{'key': 'a', 'text': 'Use as much jargon as possible to show your expertise.'}, {'key': 'b', 'text': 'Focus on business impact: cost, speed, reliability, and risk.'}, {'key': 'c', 'text': 'Tell them not to worry about it.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Non-technical audiences care about outcomes — translate the technical choice into business terms.',
-                },
-            ],
-            'Presenting a roadmap': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'What is the most important thing to communicate in a roadmap presentation?',
-                    'options': {'options': [{'key': 'a', 'text': 'The exact line count of each feature'}, {'key': 'b', 'text': 'Priorities, expected timelines, and key dependencies'}, {'key': 'c', 'text': 'All the work that has been postponed'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Stakeholders need to know what is coming, when, and what could affect the timeline.',
-                },
-            ],
-            'Handling tough questions': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': "A stakeholder asks a question you can't answer. What should you do?",
-                    'options': {'options': [{'key': 'a', 'text': 'Make up an answer to avoid looking unprepared.'}, {'key': 'b', 'text': "Acknowledge the question, say you don't have that data now, and commit to following up."}, {'key': 'c', 'text': "Tell them it's not an important question."}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Honesty and a follow-up commitment are more credible than an improvised answer.',
-                },
-            ],
-        },
-        'Documentation': {
-            'Writing a commit message': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which commit message is well-structured?',
-                    'options': {'options': [{'key': 'a', 'text': 'updated code'}, {'key': 'b', 'text': 'Add pagination to the /users endpoint'}, {'key': 'c', 'text': 'I changed some things in the user controller file today'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'A good commit message is short, uses the imperative mood, and is specific.',
-                },
-            ],
-            'Writing a PR description': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'What makes a PR description most useful to reviewers?',
-                    'options': {'options': [{'key': 'a', 'text': 'A detailed explanation of every line changed'}, {'key': 'b', 'text': 'Context for why the change was made and how to test it'}, {'key': 'c', 'text': 'A list of all commits in the branch'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Reviewers can read the diff — what they need is context and a way to verify correctness.',
-                },
-            ],
-            'Documenting an API endpoint': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'What does a 422 Unprocessable Entity status code mean?',
-                    'options': {'options': [{'key': 'a', 'text': 'The server is down.'}, {'key': 'b', 'text': 'The request was well-formed but contained invalid data.'}, {'key': 'c', 'text': 'The resource was not found.'}]},
-                    'correct_answer': 'b',
-                    'explanation': '422 means the syntax is correct but the semantics are invalid (e.g. a field fails validation).',
-                },
-            ],
-            'Writing a README': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which section is most important in a project README?',
-                    'options': {'options': [{'key': 'a', 'text': 'A full changelog of every commit'}, {'key': 'b', 'text': 'Installation and usage instructions'}, {'key': 'c', 'text': "A list of the developers' favourite foods"}]},
-                    'correct_answer': 'b',
-                    'explanation': 'New contributors and users need to know how to get started before anything else.',
-                },
-            ],
-        },
-        'Sprint Review': {
-            'Presenting completed work': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which opening line best starts a sprint review presentation?',
-                    'options': {'options': [{'key': 'a', 'text': "We didn't do much this sprint."}, {'key': 'b', 'text': "This sprint our goal was to launch the notification system, and I'm happy to report we delivered it on time."}, {'key': 'c', 'text': 'Sprint 14 was interesting.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'A strong opening states the sprint goal and immediately confirms whether it was achieved.',
-                },
-            ],
-            'Demoing features': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'What should you do if something breaks during a live demo?',
-                    'options': {'options': [{'key': 'a', 'text': 'Panic and apologise repeatedly.'}, {'key': 'b', 'text': 'Stay calm, acknowledge it briefly, and switch to a backup plan such as a recording or screenshots.'}, {'key': 'c', 'text': 'End the meeting immediately.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Staying calm and pivoting to an alternative keeps the demo professional.',
-                },
-            ],
-            'Handling stakeholder questions': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': "A stakeholder asks about a feature that's not in scope for this sprint. What do you say?",
-                    'options': {'options': [{'key': 'a', 'text': 'We never planned that, not our problem.'}, {'key': 'b', 'text': "That's outside the scope of this sprint, but it's on our backlog — let's follow up offline."}, {'key': 'c', 'text': "We'll add it now."}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Acknowledge the request, explain the current status, and offer a clear next step.',
-                },
-            ],
-            'Sprint metrics and velocity': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'What does a declining velocity over multiple sprints most likely indicate?',
-                    'options': {'options': [{'key': 'a', 'text': 'The team is getting better at estimating.'}, {'key': 'b', 'text': 'There may be impediments, scope creep, or team capacity issues.'}, {'key': 'c', 'text': 'The product is almost finished.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'A consistent decline in velocity is a signal to investigate blockers or sustainability issues.',
-                },
-            ],
-        },
-        'Retrospective': {
-            'What went well': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Why is it important to celebrate wins in a retrospective?',
-                    'options': {'options': [{'key': 'a', 'text': 'To fill time before discussing problems.'}, {'key': 'b', 'text': 'To reinforce positive practices so the team repeats them.'}, {'key': 'c', 'text': "It isn't — only problems matter."}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Acknowledging what worked encourages the team to maintain good habits.',
-                },
-            ],
-            'What could improve': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'How should improvement items be phrased in a retrospective?',
-                    'options': {'options': [{'key': 'a', 'text': 'John is always late with his pull requests.'}, {'key': 'b', 'text': "Pull request turnaround time has been too long — let's agree on a team SLA."}, {'key': 'c', 'text': 'Everything was fine.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Retrospectives are blameless — focus on systems and processes, not individuals.',
-                },
-            ],
-            'Action items and follow-up': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'What makes a retrospective action item effective?',
-                    'options': {'options': [{'key': 'a', 'text': 'It is vague so everyone can interpret it differently.'}, {'key': 'b', 'text': 'It has an owner, a deadline, and a clear success criterion.'}, {'key': 'c', 'text': 'It is assigned to the whole team with no deadline.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Without an owner and a deadline, action items tend to get forgotten.',
-                },
-            ],
-            'Facilitating the retro': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'What should a facilitator do when the discussion becomes heated?',
-                    'options': {'options': [{'key': 'a', 'text': "Let people argue until they're done."}, {'key': 'b', 'text': 'Acknowledge the tension, redirect to the process issue, and suggest following up 1-1 if needed.'}, {'key': 'c', 'text': 'End the meeting.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'A facilitator de-escalates without dismissing concerns and keeps the focus on systems.',
-                },
-            ],
-        },
-        'Grooming': {
-            'Writing user stories': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which is a well-written user story?',
-                    'options': {'options': [{'key': 'a', 'text': 'Fix the login page.'}, {'key': 'b', 'text': "As a returning user, I want to stay logged in for 30 days so that I don't have to enter my password on every visit."}, {'key': 'c', 'text': 'The login needs work.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'A user story includes the role, the goal, and the business reason.',
-                },
-            ],
-            'Story pointing': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'In planning poker, what should the team do when estimates differ significantly?',
-                    'options': {'options': [{'key': 'a', 'text': 'Always average the estimates automatically.'}, {'key': 'b', 'text': 'Discuss why the estimates differ — the disagreement often reveals hidden complexity.'}, {'key': 'c', 'text': 'Use the highest estimate to be safe.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Divergent estimates signal different assumptions — discussing them improves shared understanding.',
-                },
-            ],
-            'Clarifying requirements': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Why is it important to clarify requirements during grooming?',
-                    'options': {'options': [{'key': 'a', 'text': 'To find excuses to not do the work.'}, {'key': 'b', 'text': 'To surface ambiguity early so the team builds the right thing.'}, {'key': 'c', 'text': 'To make the meeting longer.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Ambiguous requirements lead to rework — clarifying them during grooming saves time.',
-                },
-            ],
-            'Prioritising the backlog': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'What is the RICE framework used for in backlog prioritisation?',
-                    'options': {'options': [{'key': 'a', 'text': 'Estimating the cost of infrastructure.'}, {'key': 'b', 'text': 'Scoring items by Reach, Impact, Confidence, and Effort.'}, {'key': 'c', 'text': 'Sorting bugs by severity.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'RICE is a prioritisation framework: Reach × Impact × Confidence ÷ Effort.',
-                },
-            ],
-        },
-        '1-1 with Manager': {
-            'Sharing your progress': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'What is the best way to share your progress in a 1-1?',
-                    'options': {'options': [{'key': 'a', 'text': "I've been busy."}, {'key': 'b', 'text': 'I completed the migration task and started the performance review — both are on track for the sprint goal.'}, {'key': 'c', 'text': 'Everything is fine.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Specific progress updates reference what was done and relate it to the team goal.',
-                },
-            ],
-            'Asking for feedback': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which is the most effective way to ask for feedback?',
-                    'options': {'options': [{'key': 'a', 'text': 'Am I doing okay?'}, {'key': 'b', 'text': "I'd like feedback on my communication during the sprint review — was I clear to stakeholders?"}, {'key': 'c', 'text': 'Tell me something good about my work.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Specific, contextual feedback requests get more useful answers than vague ones.',
-                },
-            ],
-            'Discussing career goals': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'When discussing career goals with your manager, what is most important?',
-                    'options': {'options': [{'key': 'a', 'text': 'Telling them you want their job.'}, {'key': 'b', 'text': 'Being specific about what skills you want to build and what roles interest you.'}, {'key': 'c', 'text': 'Asking for a raise immediately.'}]},
-                    'correct_answer': 'b',
-                    'explanation': 'Specific goals help your manager create relevant opportunities and development plans for you.',
-                },
-            ],
-            'Raising concerns': [
-                {
-                    'type': ExerciseType.MULTIPLE_CHOICE,
-                    'question': 'Which is the most professional way to raise a concern with your manager?',
-                    'options': {'options': [{'key': 'a', 'text': "This is completely unfair and I'm not happy."}, {'key': 'b', 'text': "I have a concern about the team's workload — I've noticed people skipping lunch and working late most days."}, {'key': 'c', 'text': "I don't want to complain, but everything is wrong."}]},
-                    'correct_answer': 'b',
-                    'explanation': 'A professional concern is specific, based on observable facts, and not emotional.',
-                },
-            ],
+        'Asking basic information': {
         },
     },
     'b1': {
-        'Daily Standup': {
+        'Daily standup': {
             "Yesterday's progress": [
                 {
                     'type': ExerciseType.REORDER_WORDS,
@@ -857,217 +185,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
             ],
         },
-        'Code Reviews': {
-            'Leaving comments': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Arrange the words to form a review comment:',
-                    'options': {'words': ['adding', 'Consider', 'here', 'a', 'comment', 'docstring']},
-                    'correct_answer': 'Consider adding a docstring comment here',
-                    'explanation': "'Consider' is a polite way to suggest a change without imposing it.",
-                },
-            ],
-            'Requesting changes': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'What specific change does the reviewer ask for?',
-                    'content': "Reviewer: 'I'm blocking this PR. The SQL queries are built with string concatenation, which opens the door to SQL injection. Please use parameterised queries throughout.'",
-                    'correct_answer': 'use parameterised queries instead of string concatenation',
-                    'explanation': 'The reviewer clearly identifies the security issue and the required fix.',
-                },
-            ],
-            'Giving approvals': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Form an approval message:',
-                    'options': {'words': ['clean', 'approving', 'implementation', "I'm", 'the']},
-                    'correct_answer': "I'm approving the clean implementation",
-                    'explanation': 'Mentioning what you liked makes an approval more meaningful than a silent click.',
-                },
-            ],
-            'Handling disagreements': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': "How does the author respond to the reviewer's concern?",
-                    'content': "Reviewer: 'I think using a global variable here is risky.' Author: 'I understand the concern — I've added a comment explaining the trade-off, but I believe the alternative would add too much complexity for this use case. Happy to discuss further if needed.'",
-                    'correct_answer': 'by acknowledging the concern, explaining the trade-off, and offering to discuss further',
-                    'explanation': "The author validates the reviewer's concern while defending the decision with reasoning.",
-                },
-            ],
-        },
-        'Technical Writing': {
-            'Writing a commit message': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Form a well-structured commit message:',
-                    'options': {'words': ['memory', 'leak', 'in', 'connection', 'Fix', 'pool', 'the']},
-                    'correct_answer': 'Fix memory leak in the connection pool',
-                    'explanation': 'Start with a verb, state the issue type, then describe the location.',
-                },
-            ],
-            'Writing a PR description': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'What is the main reason for this PR according to the description?',
-                    'content': 'This PR replaces the home-grown session store with Redis. The current implementation stores sessions in memory, which breaks horizontal scaling. Redis allows all instances to share session data.',
-                    'correct_answer': 'to fix session sharing for horizontal scaling',
-                    'explanation': 'The description explains the problem (in-memory sessions break scaling) and the solution (Redis).',
-                },
-            ],
-            'Documenting an API endpoint': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'What HTTP method does this endpoint use?',
-                    'content': 'POST /api/v1/users — Creates a new user. Request body: { email: string, password: string }. Returns 201 with the created user object, or 400 if validation fails.',
-                    'correct_answer': 'POST',
-                    'explanation': 'POST is used to create new resources in REST APIs.',
-                },
-            ],
-            'Writing a post-mortem': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'What action item came out of the post-mortem?',
-                    'content': 'Incident: The payment service was down for 47 minutes. Root cause: a misconfigured environment variable caused the service to fail on startup after the deployment. Action item: add a pre-deployment configuration validation step to the CI pipeline.',
-                    'correct_answer': 'add a pre-deployment configuration validation step to the CI pipeline',
-                    'explanation': 'The action item directly addresses the root cause to prevent the same failure.',
-                },
-            ],
-        },
-        'Incident Response': {
-            'Declaring an incident': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build an incident declaration message:',
-                    'options': {'words': ['P2', 'declaring', "I'm", 'incident', 'an', 'this', 'as']},
-                    'correct_answer': "I'm declaring this as a P2 incident",
-                    'explanation': 'Including the severity level immediately helps the team calibrate their response.',
-                },
-            ],
-            'Status updates': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'What is the current status of the incident according to the update?',
-                    'content': "Status update [14:32]: We've identified a memory leak in the new image processing service. A fix has been deployed to 50% of servers and error rates are dropping. ETA for full resolution: 20 minutes.",
-                    'correct_answer': 'a fix is being rolled out and error rates are dropping',
-                    'explanation': 'The update describes the root cause, progress of the fix, and an estimated resolution time.',
-                },
-            ],
-            'Escalation and handoff': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'What has already been ruled out according to the handoff note?',
-                    'content': "Handoff note: The API gateway is returning 503s. I've ruled out a network issue — internal health checks pass. Suspect the upstream auth service. Next step: check the auth service logs. Escalating to @security-team.",
-                    'correct_answer': 'a network issue',
-                    'explanation': 'The engineer says internal health checks pass, so the network is not the cause.',
-                },
-            ],
-        },
-        'Job Interviews': {
-            'Introducing yourself': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a professional self-introduction:',
-                    'options': {'words': ['on', 'I', 'currently', 'am', 'working', 'cloud', 'infrastructure']},
-                    'correct_answer': 'I am currently working on cloud infrastructure',
-                    'explanation': 'Starting with your current focus gives interviewers immediate relevant context.',
-                },
-            ],
-            'Talking about your experience': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a sentence about past experience:',
-                    'options': {'words': ['led', 'migration', 'the', 'I', 'cloud', 'AWS', 'to']},
-                    'correct_answer': 'I led the migration to AWS cloud',
-                    'explanation': "Active verbs like 'led' and 'built' show ownership and impact.",
-                },
-            ],
-            'Technical questions': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a sentence for thinking out loud during a technical question:',
-                    'options': {'words': ['approach', "I'd", 'sorting', 'a', 'take', 'greedy']},
-                    'correct_answer': "I'd take a greedy sorting approach",
-                    'explanation': 'Narrating your thought process helps interviewers understand how you think.',
-                },
-            ],
-            'Behavioural questions': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'What skill does the candidate demonstrate in this answer?',
-                    'content': 'When our lead engineer left unexpectedly, I stepped up to coordinate the sprint. I organised daily syncs, broke down the remaining work, and we delivered on time. It was challenging but I learnt a lot about team leadership.',
-                    'correct_answer': 'leadership and initiative',
-                    'explanation': 'The candidate took ownership in a difficult situation, which demonstrates leadership.',
-                },
-            ],
-        },
-        'Presenting to Stakeholders': {
-            'Explaining a technical decision': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a sentence explaining a technical decision:',
-                    'options': {'words': ['chosen', 'microservices', 'scalability', 'improve', "We've", 'to']},
-                    'correct_answer': "We've chosen microservices to improve scalability",
-                    'explanation': 'Decision + reason is the minimal structure needed to explain a technical choice.',
-                },
-            ],
-            'Presenting a roadmap': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a roadmap sentence:',
-                    'options': {'words': ['complete', 'feature', 'the', 'We', 'quarter', 'expect', 'to', 'next', 'search']},
-                    'correct_answer': 'We expect to complete the search feature next quarter',
-                    'explanation': "'Expect to' is appropriately cautious — it signals a plan without making a hard commitment.",
-                },
-            ],
-            'Handling tough questions': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'How does the presenter handle the challenging question?',
-                    'content': "Stakeholder: 'Why is this taking six months? Our competitors shipped something similar in two.' Presenter: 'That's fair feedback. Their solution covers fewer edge cases and doesn't integrate with legacy systems. I can send you a comparison document after this session.'",
-                    'correct_answer': 'by acknowledging the concern, providing context, and offering a follow-up document',
-                    'explanation': 'The presenter validates the question, gives a factual explanation, and offers further detail — avoiding defensiveness.',
-                },
-            ],
-        },
-        'Documentation': {
-            'Writing a commit message': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Form a commit message subject line:',
-                    'options': {'words': ['Remove', 'unused', 'imports', 'from', 'controller', 'the', 'user']},
-                    'correct_answer': 'Remove unused imports from the user controller',
-                    'explanation': 'Verb + what was changed + where is a clean commit message pattern.',
-                },
-            ],
-            'Writing a PR description': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a PR description sentence about testing:',
-                    'options': {'words': ['tested', 'manually', 'This', 'change', 'was', 'on', 'staging']},
-                    'correct_answer': 'This change was manually tested on staging',
-                    'explanation': 'Stating where and how you tested gives reviewers confidence in the change.',
-                },
-            ],
-            'Documenting an API endpoint': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build an API documentation sentence:',
-                    'options': {'words': ['required', 'Authorization', 'header', 'The', 'is', 'Bearer', 'token']},
-                    'correct_answer': 'The Authorization Bearer token header is required',
-                    'explanation': 'Clearly stating which headers are required prevents integration errors.',
-                },
-            ],
-            'Writing a README': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a sentence for a README prerequisites section:',
-                    'options': {'words': ['requires', 'This', 'project', '18', 'Node.js', 'or', 'higher']},
-                    'correct_answer': 'This project requires Node.js 18 or higher',
-                    'explanation': 'Listing prerequisites up front saves contributors from confusing setup errors.',
-                },
-            ],
-        },
-        'Sprint Review': {
+        'Sprint review': {
             'Presenting completed work': [
                 {
                     'type': ExerciseType.REORDER_WORDS,
@@ -1104,6 +222,8 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'explanation': 'Quoting average velocity over several sprints is more meaningful than a single sprint value.',
                 },
             ],
+        },
+        'Sprint planning': {
         },
         'Retrospective': {
             'What went well': [
@@ -1143,45 +263,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
             ],
         },
-        'Grooming': {
-            'Writing user stories': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build the beginning of a user story:',
-                    'options': {'words': ['admin,', 'a', 'I', 'want', 'system', 'As', 'an']},
-                    'correct_answer': 'As an admin, I want a system',
-                    'explanation': "User stories always start with 'As a [role]' to establish who benefits.",
-                },
-            ],
-            'Story pointing': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a sentence about story point estimation:',
-                    'options': {'words': ['similar', 'complexity', 'has', 'This', 'story', 'to', 'the', 'one', 'last', 'sprint']},
-                    'correct_answer': 'This story has similar complexity to the last one sprint',
-                    'explanation': 'Comparing to past stories is the most reliable estimation technique.',
-                },
-            ],
-            'Clarifying requirements': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a clarifying question:',
-                    'options': {'words': ['handle', 'the', 'should', 'How', 'error', 'we', 'case']},
-                    'correct_answer': 'How should we handle the error case',
-                    'explanation': 'Edge cases are the most commonly missed requirement — always ask about them.',
-                },
-            ],
-            'Prioritising the backlog': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a prioritisation statement:',
-                    'options': {'words': ['highest', 'has', 'ROI', 'This', 'story', 'the']},
-                    'correct_answer': 'This story has the highest ROI',
-                    'explanation': 'Connecting priority to business value (ROI) frames backlog decisions as strategic choices.',
-                },
-            ],
-        },
-        '1-1 with Manager': {
+        '1:1 with manager': {
             'Sharing your progress': [
                 {
                     'type': ExerciseType.REORDER_WORDS,
@@ -1221,45 +303,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
         },
     },
     'b2': {
-        'Daily Standup': {
-            "Yesterday's progress": [
-                {
-                    'type': ExerciseType.ODD_ONE_OUT,
-                    'question': "Which phrase does NOT belong in a 'yesterday's progress' update?",
-                    'options': {'options': [{'key': 'a', 'text': 'I fixed the null pointer bug.'}, {'key': 'b', 'text': 'I merged the caching PR.'}, {'key': 'c', 'text': 'Tomorrow I will deploy the feature.'}, {'key': 'd', 'text': 'I pair-programmed with Sara on the API layer.'}]},
-                    'correct_answer': 'Tomorrow I will deploy the feature.',
-                    'explanation': "Yesterday's progress covers past work only — future plans belong in a different standup section.",
-                },
-            ],
-            "Today's plan": [
-                {
-                    'type': ExerciseType.READING,
-                    'question': "What is Ana's main focus for today?",
-                    'content': "Ana says: 'Today I'm going to focus on the CI pipeline. The builds have been slow, so I'll investigate the caching configuration and open a PR if I find a fix.'",
-                    'correct_answer': 'fixing the CI pipeline',
-                    'explanation': 'Ana explicitly states she will focus on the CI pipeline.',
-                },
-            ],
-            'Flagging blockers': [
-                {
-                    'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which phrase is NOT appropriate for flagging a blocker?',
-                    'options': {'options': [{'key': 'a', 'text': "I'm stuck on the dependency upgrade."}, {'key': 'b', 'text': 'I need help getting access to the staging database.'}, {'key': 'c', 'text': 'I finished the feature yesterday.'}, {'key': 'd', 'text': "I'm waiting on the security team's sign-off."}]},
-                    'correct_answer': 'I finished the feature yesterday.',
-                    'explanation': "Reporting completed work belongs in 'yesterday's progress', not blockers.",
-                },
-            ],
-            'The complete standup': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a complete standup sentence:',
-                    'options': {'words': ['no', 'have', 'I', 'blockers', 'currently']},
-                    'correct_answer': 'I currently have no blockers',
-                    'explanation': "Ending with 'no blockers' wraps up the standup cleanly.",
-                },
-            ],
-        },
-        'Code Reviews': {
+        'Code review discussion': {
             'Leaving comments': [
                 {
                     'type': ExerciseType.ODD_ONE_OUT,
@@ -1297,213 +341,81 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
             ],
         },
-        'Technical Writing': {
-            'Writing a commit message': [
+        'Pair programming': {
+        },
+        'Backlog grooming': {
+            'Writing user stories': [
                 {
                     'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which of these is a poor commit message?',
-                    'options': {'options': [{'key': 'a', 'text': 'Add rate limiting to the public API'}, {'key': 'b', 'text': 'WIP'}, {'key': 'c', 'text': 'Remove deprecated authentication endpoint'}, {'key': 'd', 'text': 'Improve error messages for invalid input'}]},
-                    'correct_answer': 'WIP',
-                    'explanation': "'WIP' (Work in Progress) gives no information about what changed.",
+                    'question': 'Which is NOT part of the standard user story format?',
+                    'options': {'options': [{'key': 'a', 'text': 'As a [role]'}, {'key': 'b', 'text': 'I want [goal]'}, {'key': 'c', 'text': 'Implemented with [technology]'}, {'key': 'd', 'text': 'So that [benefit]'}]},
+                    'correct_answer': 'Implemented with [technology]',
+                    'explanation': "User stories describe what and why, not how — the implementation is the team's concern.",
                 },
             ],
-            'Writing a PR description': [
+            'Story pointing': [
                 {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a PR summary sentence:',
-                    'options': {'words': ['This', 'adds', 'PR', 'the', 'checkout', 'flow', 'to', 'caching']},
-                    'correct_answer': 'This PR adds caching to the checkout flow',
-                    'explanation': "PR descriptions open with 'This PR...' followed by the core change.",
+                    'type': ExerciseType.READING,
+                    'question': 'Why does the engineer give a high estimate for this story?',
+                    'content': "Engineer: 'I'm estimating this as an 8. The feature itself is simple, but we'll need to refactor the authentication module first, and we haven't touched that code in two years — there could be hidden dependencies.'",
+                    'correct_answer': 'because of the refactoring required and the risk of hidden dependencies in old code',
+                    'explanation': 'Technical debt and unfamiliar code are legitimate reasons for a higher complexity estimate.',
                 },
             ],
-            'Documenting an API endpoint': [
+            'Clarifying requirements': [
                 {
                     'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which does NOT belong in an API endpoint description?',
-                    'options': {'options': [{'key': 'a', 'text': 'Required headers'}, {'key': 'b', 'text': 'Response body schema'}, {'key': 'c', 'text': "The author's preferred code editor"}, {'key': 'd', 'text': 'Authentication requirements'}]},
-                    'correct_answer': "The author's preferred code editor",
-                    'explanation': 'API documentation is about the contract, not personal preferences.',
+                    'question': 'Which is NOT a useful question to ask during requirements clarification?',
+                    'options': {'options': [{'key': 'a', 'text': 'What is the expected behaviour when the network is unavailable?'}, {'key': 'b', 'text': 'Who is the primary user of this feature?'}, {'key': 'c', 'text': 'What did you have for breakfast today?'}, {'key': 'd', 'text': 'What does success look like for this story?'}]},
+                    'correct_answer': 'What did you have for breakfast today?',
+                    'explanation': 'Requirements clarification questions should focus on the feature, its users, and edge cases.',
                 },
             ],
-            'Writing a post-mortem': [
+            'Prioritising the backlog': [
                 {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Form the key post-mortem question:',
-                    'options': {'words': ['prevented', 'have', 'this', 'could', 'been', 'incident', 'How']},
-                    'correct_answer': 'How could this incident have been prevented',
-                    'explanation': 'Post-mortems always ask how to prevent recurrence — not who to blame.',
+                    'type': ExerciseType.READING,
+                    'question': 'Why does the PM deprioritise the reporting feature?',
+                    'content': "PM: 'I'm moving the advanced reporting feature to the next quarter. It has high effort and only affects 5% of our users. The onboarding improvement, on the other hand, impacts every new user and is smaller in scope.'",
+                    'correct_answer': 'it has high effort but only affects 5% of users, while onboarding has higher impact',
+                    'explanation': 'Good prioritisation weighs impact against effort — high effort for low reach is deprioritised.',
                 },
             ],
         },
-        'Incident Response': {
-            'Declaring an incident': [
+        '1:1 with manager': {
+            'Sharing your progress': [
                 {
                     'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which piece of information is LEAST important when declaring an incident?',
-                    'options': {'options': [{'key': 'a', 'text': 'What service is affected'}, {'key': 'b', 'text': 'The severity level'}, {'key': 'c', 'text': 'Who is the incident commander'}, {'key': 'd', 'text': 'What the developer had for lunch'}]},
-                    'correct_answer': 'What the developer had for lunch',
-                    'explanation': 'Incident declarations should be concise and contain only operationally relevant information.',
+                    'question': 'Which statement does NOT belong in a 1-1 progress update?',
+                    'options': {'options': [{'key': 'a', 'text': 'I completed the API refactor this week.'}, {'key': 'b', 'text': "I'm on track to finish the testing by Friday."}, {'key': 'c', 'text': 'I found a bug in the payment service.'}, {'key': 'd', 'text': 'I think the company direction is wrong.'}]},
+                    'correct_answer': 'I think the company direction is wrong.',
+                    'explanation': 'A 1-1 progress update focuses on your own work — strategic opinions belong in a different conversation.',
                 },
             ],
-            'Status updates': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a status update sentence:',
-                    'options': {'words': ['mitigated', 'issue', 'The', 'been', 'has', 'partially']},
-                    'correct_answer': 'The issue has been partially mitigated',
-                    'explanation': "'Partially mitigated' is accurate when the fix is deployed but not fully effective yet.",
-                },
-            ],
-            'Escalation and handoff': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a handoff sentence:',
-                    'options': {'words': ['over', 'taking', 'you', 'now', 'Are', 'incident', 'this']},
-                    'correct_answer': 'Are you taking over this incident now',
-                    'explanation': 'A handoff always confirms who is the new incident commander.',
-                },
-            ],
-        },
-        'Job Interviews': {
-            'Introducing yourself': [
-                {
-                    'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which phrase does NOT belong in a professional self-introduction?',
-                    'options': {'options': [{'key': 'a', 'text': 'I specialise in backend systems.'}, {'key': 'b', 'text': "I've been in the industry for six years."}, {'key': 'c', 'text': 'My previous employer was terrible.'}, {'key': 'd', 'text': "I'm passionate about developer tooling."}]},
-                    'correct_answer': 'My previous employer was terrible.',
-                    'explanation': 'Never speak negatively about previous employers in an interview.',
-                },
-            ],
-            'Talking about your experience': [
+            'Asking for feedback': [
                 {
                     'type': ExerciseType.READING,
-                    'question': 'What measurable result does the candidate mention?',
-                    'content': 'In my last role I optimised the search algorithm, which reduced average query time from 800ms to 120ms. This directly improved our user retention rate by 15%.',
-                    'correct_answer': 'query time reduced from 800ms to 120ms and user retention improved by 15%',
-                    'explanation': 'Quantified results make interview answers concrete and memorable.',
+                    'question': 'What specific area does the engineer ask for feedback on?',
+                    'content': "Engineer: 'I've been leading more of our architecture discussions and I wanted your perspective — do you think I'm communicating the trade-offs clearly enough, or should I be providing more written context beforehand?'",
+                    'correct_answer': 'whether they are communicating trade-offs clearly in architecture discussions',
+                    'explanation': 'Asking for feedback tied to a specific situation makes it actionable.',
                 },
             ],
-            'Technical questions': [
+            'Discussing career goals': [
                 {
                     'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which is NOT a helpful phrase when working through a technical question?',
-                    'options': {'options': [{'key': 'a', 'text': 'Let me think through this step by step.'}, {'key': 'b', 'text': "I'm not sure, but my instinct is to start with..."}, {'key': 'c', 'text': 'This is easy — everyone knows this.'}, {'key': 'd', 'text': 'Could you clarify whether we need to optimise for time or space?'}]},
-                    'correct_answer': 'This is easy — everyone knows this.',
-                    'explanation': "Dismissive remarks come across as arrogant and don't demonstrate problem-solving skills.",
+                    'question': 'Which is NOT appropriate when discussing career goals in a 1-1?',
+                    'options': {'options': [{'key': 'a', 'text': "I'd like to take on more system design work."}, {'key': 'b', 'text': 'I want to improve my mentoring skills.'}, {'key': 'c', 'text': 'I plan to leave the company in six months.'}, {'key': 'd', 'text': "I'm interested in moving toward a tech lead role."}]},
+                    'correct_answer': 'I plan to leave the company in six months.',
+                    'explanation': 'Sharing plans to leave is a separate conversation — it should not be framed as a career goal.',
                 },
             ],
-            'Behavioural questions': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a sentence using the STAR format:',
-                    'options': {'words': ['reduced', 'result', 'the', 'As', 'a', 'onboarding', 'time', 'by', '50%']},
-                    'correct_answer': 'As a result the onboarding time reduced by 50%',
-                    'explanation': "'As a result' links your action to a measurable outcome — the R in STAR.",
-                },
-            ],
-        },
-        'Presenting to Stakeholders': {
-            'Explaining a technical decision': [
+            'Raising concerns': [
                 {
                     'type': ExerciseType.READING,
-                    'question': 'What business benefit does the speaker use to justify the decision?',
-                    'content': 'We decided to migrate to a serverless architecture. I know that sounds complex, but in practice it means we only pay for what we use — our infrastructure bill will drop by roughly 40% and we eliminate the need to manage servers.',
-                    'correct_answer': '40% reduction in infrastructure costs and no server management',
-                    'explanation': 'The speaker translates the technical decision into concrete business benefits.',
-                },
-            ],
-            'Presenting a roadmap': [
-                {
-                    'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which does NOT belong in a roadmap presentation?',
-                    'options': {'options': [{'key': 'a', 'text': 'Our Q1 priority is the mobile app redesign.'}, {'key': 'b', 'text': 'We are dependent on the data team for the analytics pipeline.'}, {'key': 'c', 'text': 'I personally think the old roadmap was better.'}, {'key': 'd', 'text': 'We plan to deliver the payment integration in Q2.'}]},
-                    'correct_answer': 'I personally think the old roadmap was better.',
-                    'explanation': 'Roadmap presentations are forward-looking — personal opinions about past decisions are not relevant.',
-                },
-            ],
-            'Handling tough questions': [
-                {
-                    'type': ExerciseType.REORDER_WORDS,
-                    'question': 'Build a phrase for deferring a question:',
-                    'options': {'words': ['address', 'that', 'after', "I'll", 'the', 'presentation']},
-                    'correct_answer': "I'll address that after the presentation",
-                    'explanation': 'Parking questions for after the session keeps the presentation on track.',
-                },
-            ],
-        },
-        'Documentation': {
-            'Writing a commit message': [
-                {
-                    'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which commit message subject is most problematic?',
-                    'options': {'options': [{'key': 'a', 'text': 'Add validation for email format'}, {'key': 'b', 'text': 'asdfgh'}, {'key': 'c', 'text': 'Fix off-by-one error in pagination'}, {'key': 'd', 'text': 'Update README with setup instructions'}]},
-                    'correct_answer': 'asdfgh',
-                    'explanation': 'A commit message must communicate what changed — random characters are useless.',
-                },
-            ],
-            'Writing a PR description': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'What does this PR description say was NOT changed?',
-                    'content': 'This PR adds server-side input sanitisation to all form endpoints. Note: this does not change the API contract — all existing clients will continue to work without modification.',
-                    'correct_answer': 'the API contract',
-                    'explanation': 'The description explicitly calls out what is out of scope to reassure reviewers.',
-                },
-            ],
-            'Documenting an API endpoint': [
-                {
-                    'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which information is LEAST useful in API documentation?',
-                    'options': {'options': [{'key': 'a', 'text': 'Request body schema'}, {'key': 'b', 'text': 'Authentication requirements'}, {'key': 'c', 'text': 'The name of the engineer who wrote the endpoint'}, {'key': 'd', 'text': 'Possible error responses'}]},
-                    'correct_answer': 'The name of the engineer who wrote the endpoint',
-                    'explanation': 'API consumers need to know how to use the API, not who wrote it.',
-                },
-            ],
-            'Writing a README': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'According to this README snippet, how do you run the tests?',
-                    'content': '## Development\n\nInstall dependencies: `npm install`\n\nStart the dev server: `npm run dev`\n\nRun the tests: `npm test`',
-                    'correct_answer': 'npm test',
-                    'explanation': 'The README clearly lists the command to run the test suite.',
-                },
-            ],
-        },
-        'Sprint Review': {
-            'Presenting completed work': [
-                {
-                    'type': ExerciseType.ODD_ONE_OUT,
-                    'question': "Which does NOT belong in a 'completed work' sprint review section?",
-                    'options': {'options': [{'key': 'a', 'text': 'We shipped the dark mode feature.'}, {'key': 'b', 'text': 'We merged 12 pull requests.'}, {'key': 'c', 'text': 'Next sprint we plan to work on performance.'}, {'key': 'd', 'text': 'We closed 8 bugs reported by the QA team.'}]},
-                    'correct_answer': 'Next sprint we plan to work on performance.',
-                    'explanation': 'Future plans belong in the roadmap section, not the completed work section.',
-                },
-            ],
-            'Demoing features': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'What limitation does the presenter mention about the current demo?',
-                    'content': "Here's the new user onboarding flow. As you can see, the animations are smooth and the form validation is working. One thing to note: the email confirmation step is mocked in this environment — in production it sends a real email.",
-                    'correct_answer': "the email confirmation step is mocked and doesn't send real emails in the demo environment",
-                    'explanation': 'Being transparent about demo limitations prevents stakeholder confusion.',
-                },
-            ],
-            'Handling stakeholder questions': [
-                {
-                    'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which response to a tough stakeholder question is unprofessional?',
-                    'options': {'options': [{'key': 'a', 'text': 'Great question — let me look into that and get back to you.'}, {'key': 'b', 'text': "That's a bit outside my area — I'll connect you with the right person."}, {'key': 'c', 'text': "That's a stupid question."}, {'key': 'd', 'text': "I don't have the data right now but I'll follow up by Thursday."}]},
-                    'correct_answer': "That's a stupid question.",
-                    'explanation': 'Every stakeholder question deserves a respectful, professional response.',
-                },
-            ],
-            'Sprint metrics and velocity': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'What does the presenter attribute the velocity increase to?',
-                    'content': 'Our velocity increased from 30 to 45 story points this sprint. The main driver was clearer acceptance criteria — stories were better defined at the start, so we spent less time clarifying scope during the sprint.',
-                    'correct_answer': 'clearer acceptance criteria led to less time clarifying scope',
-                    'explanation': 'Connecting metric changes to specific process improvements gives actionable insight.',
+                    'question': "What is the engineer's underlying concern?",
+                    'content': "Engineer: 'I've been hesitant to bring this up, but I'm worried that the constant context-switching between three projects is making it hard for me to do any of them well. I'd like to discuss whether we can agree on a primary focus for each week.'",
+                    'correct_answer': 'constant context-switching is reducing their ability to do quality work',
+                    'explanation': 'The engineer raises a valid concern about focus and productivity, not a personal complaint.',
                 },
             ],
         },
@@ -1545,79 +457,41 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
             ],
         },
-        'Grooming': {
-            'Writing user stories': [
+        'Technical writing': {
+            'Writing a commit message': [
                 {
                     'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which is NOT part of the standard user story format?',
-                    'options': {'options': [{'key': 'a', 'text': 'As a [role]'}, {'key': 'b', 'text': 'I want [goal]'}, {'key': 'c', 'text': 'Implemented with [technology]'}, {'key': 'd', 'text': 'So that [benefit]'}]},
-                    'correct_answer': 'Implemented with [technology]',
-                    'explanation': "User stories describe what and why, not how — the implementation is the team's concern.",
+                    'question': 'Which of these is a poor commit message?',
+                    'options': {'options': [{'key': 'a', 'text': 'Add rate limiting to the public API'}, {'key': 'b', 'text': 'WIP'}, {'key': 'c', 'text': 'Remove deprecated authentication endpoint'}, {'key': 'd', 'text': 'Improve error messages for invalid input'}]},
+                    'correct_answer': 'WIP',
+                    'explanation': "'WIP' (Work in Progress) gives no information about what changed.",
                 },
             ],
-            'Story pointing': [
+            'Writing a PR description': [
                 {
-                    'type': ExerciseType.READING,
-                    'question': 'Why does the engineer give a high estimate for this story?',
-                    'content': "Engineer: 'I'm estimating this as an 8. The feature itself is simple, but we'll need to refactor the authentication module first, and we haven't touched that code in two years — there could be hidden dependencies.'",
-                    'correct_answer': 'because of the refactoring required and the risk of hidden dependencies in old code',
-                    'explanation': 'Technical debt and unfamiliar code are legitimate reasons for a higher complexity estimate.',
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Build a PR summary sentence:',
+                    'options': {'words': ['This', 'adds', 'PR', 'the', 'checkout', 'flow', 'to', 'caching']},
+                    'correct_answer': 'This PR adds caching to the checkout flow',
+                    'explanation': "PR descriptions open with 'This PR...' followed by the core change.",
                 },
             ],
-            'Clarifying requirements': [
-                {
-                    'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which is NOT a useful question to ask during requirements clarification?',
-                    'options': {'options': [{'key': 'a', 'text': 'What is the expected behaviour when the network is unavailable?'}, {'key': 'b', 'text': 'Who is the primary user of this feature?'}, {'key': 'c', 'text': 'What did you have for breakfast today?'}, {'key': 'd', 'text': 'What does success look like for this story?'}]},
-                    'correct_answer': 'What did you have for breakfast today?',
-                    'explanation': 'Requirements clarification questions should focus on the feature, its users, and edge cases.',
-                },
-            ],
-            'Prioritising the backlog': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': 'Why does the PM deprioritise the reporting feature?',
-                    'content': "PM: 'I'm moving the advanced reporting feature to the next quarter. It has high effort and only affects 5% of our users. The onboarding improvement, on the other hand, impacts every new user and is smaller in scope.'",
-                    'correct_answer': 'it has high effort but only affects 5% of users, while onboarding has higher impact',
-                    'explanation': 'Good prioritisation weighs impact against effort — high effort for low reach is deprioritised.',
-                },
-            ],
-        },
-        '1-1 with Manager': {
-            'Sharing your progress': [
+            'Documenting an API endpoint': [
                 {
                     'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which statement does NOT belong in a 1-1 progress update?',
-                    'options': {'options': [{'key': 'a', 'text': 'I completed the API refactor this week.'}, {'key': 'b', 'text': "I'm on track to finish the testing by Friday."}, {'key': 'c', 'text': 'I found a bug in the payment service.'}, {'key': 'd', 'text': 'I think the company direction is wrong.'}]},
-                    'correct_answer': 'I think the company direction is wrong.',
-                    'explanation': 'A 1-1 progress update focuses on your own work — strategic opinions belong in a different conversation.',
+                    'question': 'Which does NOT belong in an API endpoint description?',
+                    'options': {'options': [{'key': 'a', 'text': 'Required headers'}, {'key': 'b', 'text': 'Response body schema'}, {'key': 'c', 'text': "The author's preferred code editor"}, {'key': 'd', 'text': 'Authentication requirements'}]},
+                    'correct_answer': "The author's preferred code editor",
+                    'explanation': 'API documentation is about the contract, not personal preferences.',
                 },
             ],
-            'Asking for feedback': [
+            'Writing a post-mortem': [
                 {
-                    'type': ExerciseType.READING,
-                    'question': 'What specific area does the engineer ask for feedback on?',
-                    'content': "Engineer: 'I've been leading more of our architecture discussions and I wanted your perspective — do you think I'm communicating the trade-offs clearly enough, or should I be providing more written context beforehand?'",
-                    'correct_answer': 'whether they are communicating trade-offs clearly in architecture discussions',
-                    'explanation': 'Asking for feedback tied to a specific situation makes it actionable.',
-                },
-            ],
-            'Discussing career goals': [
-                {
-                    'type': ExerciseType.ODD_ONE_OUT,
-                    'question': 'Which is NOT appropriate when discussing career goals in a 1-1?',
-                    'options': {'options': [{'key': 'a', 'text': "I'd like to take on more system design work."}, {'key': 'b', 'text': 'I want to improve my mentoring skills.'}, {'key': 'c', 'text': 'I plan to leave the company in six months.'}, {'key': 'd', 'text': "I'm interested in moving toward a tech lead role."}]},
-                    'correct_answer': 'I plan to leave the company in six months.',
-                    'explanation': 'Sharing plans to leave is a separate conversation — it should not be framed as a career goal.',
-                },
-            ],
-            'Raising concerns': [
-                {
-                    'type': ExerciseType.READING,
-                    'question': "What is the engineer's underlying concern?",
-                    'content': "Engineer: 'I've been hesitant to bring this up, but I'm worried that the constant context-switching between three projects is making it hard for me to do any of them well. I'd like to discuss whether we can agree on a primary focus for each week.'",
-                    'correct_answer': 'constant context-switching is reducing their ability to do quality work',
-                    'explanation': 'The engineer raises a valid concern about focus and productivity, not a personal complaint.',
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Form the key post-mortem question:',
+                    'options': {'words': ['prevented', 'have', 'this', 'could', 'been', 'incident', 'How']},
+                    'correct_answer': 'How could this incident have been prevented',
+                    'explanation': 'Post-mortems always ask how to prevent recurrence — not who to blame.',
                 },
             ],
         },
