@@ -292,6 +292,20 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
             ],
             'Your team': [
                 {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'team',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A team is a group of people who work together.',
+                        'example': 'Our team is working on a new feature.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'equipo', 'meaning': 'Un team es un grupo de personas que trabajan juntas.', 'example': 'Our team is working on a new feature.'}},
+                        'it': {'options': {'word': 'team', 'meaning': 'Un team è un gruppo di persone che lavorano insieme.', 'example': 'Our team is working on a new feature.'}},
+                    },
+                },
+                {
                     'type': ExerciseType.MULTIPLE_CHOICE,
                     'question': 'Your colleague is named Alex. He is a man. Which pronoun do you use?',
                     'options': {'options': [{'key': 'a', 'text': 'he'}, {'key': 'b', 'text': 'she'}, {'key': 'c', 'text': 'they'}]},
@@ -334,6 +348,85 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                         'es': {'question': 'Tú y tu colega están arreglando el mismo error juntos. ¿Qué pronombre usas para los dos?'},
                         'it': {'question': 'Tu e il tuo collega state correggendo lo stesso bug insieme. Quale pronome usi per entrambi?'},
                     },
+                },
+            ],
+            'Roles': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'software developer',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A software developer writes code to build applications.',
+                        'example': 'The software developer writes code every day.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'desarrollador de software', 'meaning': 'Un software developer escribe código para crear aplicaciones.', 'example': 'The software developer writes code every day.'}},
+                        'it': {'options': {'word': 'sviluppatore software', 'meaning': 'Un software developer scrive codice per creare applicazioni.', 'example': 'The software developer writes code every day.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'product manager',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A product manager decides what to build and when.',
+                        'example': 'The product manager works with the team to plan features.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'gerente de producto', 'meaning': 'El product manager decide qué construir y cuándo.', 'example': 'The product manager works with the team to plan features.'}},
+                        'it': {'options': {'word': 'responsabile di prodotto', 'meaning': 'Il product manager decide cosa costruire e quando.', 'example': 'The product manager works with the team to plan features.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'UX designer',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A UX designer creates the look and feel of the product.',
+                        'example': 'The UX designer creates mockups in Figma.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'diseñador UX', 'meaning': 'El UX designer crea la apariencia y experiencia del producto.', 'example': 'The UX designer creates mockups in Figma.'}},
+                        'it': {'options': {'word': 'designer UX', 'meaning': 'Il UX designer crea l\'aspetto e l\'esperienza del prodotto.', 'example': 'The UX designer creates mockups in Figma.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'QA',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A QA tests the software to find bugs before release.',
+                        'example': 'The QA tests the app and reports bugs.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'QA', 'meaning': 'El QA prueba el software para encontrar errores antes del lanzamiento.', 'example': 'The QA tests the app and reports bugs.'}},
+                        'it': {'options': {'word': 'QA', 'meaning': 'Il QA testa il software per trovare errori prima del rilascio.', 'example': 'The QA tests the app and reports bugs.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'engineering manager',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'An engineering manager leads the dev team and supports its members.',
+                        'example': 'The engineering manager is in a 1:1 with a developer.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'gerente de ingeniería', 'meaning': 'El engineering manager lidera el equipo de desarrollo y apoya a sus miembros.', 'example': 'The engineering manager is in a 1:1 with a developer.'}},
+                        'it': {'options': {'word': 'responsabile ingegneria', 'meaning': 'L\'engineering manager guida il team di sviluppo e supporta i suoi membri.', 'example': 'The engineering manager is in a 1:1 with a developer.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.ODD_ONE_OUT,
+                    'question': 'Who is NOT part of a development team?',
+                    'options': {'options': [{'key': 'a', 'text': 'Software developer'}, {'key': 'b', 'text': 'Accountant'}, {'key': 'c', 'text': 'QA engineer'}, {'key': 'd', 'text': 'Product manager'}]},
+                    'correct_answer': 'Accountant',
+                    'explanation': 'An accountant works in finance, not in software development teams.',
                 },
             ],
         },

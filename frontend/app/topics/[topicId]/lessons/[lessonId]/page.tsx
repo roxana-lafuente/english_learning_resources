@@ -427,7 +427,7 @@ export default function LessonPage() {
                     <div className="rounded-2xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-6 py-6">
                       <div className="flex items-center gap-3 mb-4">
                         <span className="text-[32px] font-extrabold text-neutral-900">
-                          {currentExercise.question}
+                          {currentExercise.question.charAt(0).toUpperCase() + currentExercise.question.slice(1)}
                           {currentExercise.translation?.word && (
                             <span className="text-[24px] font-semibold text-neutral-500 italic ml-2">
                               ({currentExercise.translation.word})
