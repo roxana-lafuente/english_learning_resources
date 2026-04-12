@@ -451,7 +451,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': 'Who is NOT part of a development team?',
                     'options': {'options': [{'key': 'a', 'text': 'Software developer'}, {'key': 'b', 'text': 'Accountant'}, {'key': 'c', 'text': 'QA engineer'}, {'key': 'd', 'text': 'Product manager'}]},
-                    'correct_answer': 'Accountant',
+                    'correct_answer': 'b',
                     'explanation': 'An accountant works in finance, not in software development teams.',
                 },
             ],
@@ -891,7 +891,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': 'Which one is NOT something you find in an office?',
                     'options': {'options': [{'key': 'a', 'text': 'desk'}, {'key': 'b', 'text': 'computer'}, {'key': 'c', 'text': 'dog'}]},
-                    'correct_answer': 'dog',
+                    'correct_answer': 'c',
                     'explanation': 'A dog is an animal, not a typical piece of office equipment.',
                     'translations': {
                         'es': {'question': '¿Cuál NO es algo que encuentras en una oficina?'},
@@ -1582,36 +1582,770 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
             ],
         },
         'Daily standup': {
-            "Yesterday's progress": [
+            'Blockers': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'blocker',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'Something that stops you from progressing with your work.',
+                        'example': 'There is one blocker — I cannot access the database.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'bloqueo / impedimento', 'meaning': 'Algo que te impide avanzar en tu trabajo.', 'example': 'There is one blocker — I cannot access the database.'}},
+                        'it': {'options': {'word': 'blocco / impedimento', 'meaning': 'Qualcosa che ti impedisce di avanzare nel lavoro.', 'example': 'There is one blocker — I cannot access the database.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.ODD_ONE_OUT,
+                    'question': 'Which word does NOT describe an action?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'finish'},
+                        {'key': 'b', 'text': 'start'},
+                        {'key': 'c', 'text': 'blocker'},
+                    ]},
+                    'correct_answer': 'c',
+                    'explanation': '"Finish" and "start" are verbs (actions). "Blocker" is a noun — it is a thing, not an action.',
+                    'translations': {
+                        'es': {'question': '¿Qué palabra NO describe una acción?'},
+                        'it': {'question': 'Quale parola NON descrive un\'azione?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'There is',
+                    'content': 'Use ***there is*** to say that something exists or is present. It is used with ***singular*** nouns (one thing).\n\n"There is" can be shortened to ***there\'s*** in spoken English.',
+                    'options': {
+                        'table': [
+                            ['Form', 'Use', 'Example'],
+                            ['There is', 'One thing exists', 'There is one blocker.'],
+                            ["There's", 'Informal / spoken', "There's a problem with my code."],
+                        ],
+                        'examples': [
+                            {'sentence': 'There is one blocker today.'},
+                            {"sentence": "There's a bug in the login flow."},
+                        ],
+                    },
+                    'correct_answer': 'understood',
+                    'explanation': 'Use "there is" (or "there\'s") when talking about one thing that exists.',
+                    'translations': {
+                        'es': {
+                            'question': 'There is (Hay)',
+                            'content': 'Usa ***there is*** para decir que algo existe o está presente. Se usa con sustantivos ***singulares*** (una cosa).\n\n"There is" puede acortarse a ***there\'s*** en el inglés hablado.',
+                            'options': {
+                                'table': [
+                                    ['Forma', 'Uso', 'Ejemplo'],
+                                    ['There is', 'Existe una cosa', 'There is one blocker.'],
+                                    ["There's", 'Informal / hablado', "There's a problem with my code."],
+                                ],
+                            },
+                        },
+                        'it': {
+                            'question': 'There is (C\'è)',
+                            'content': 'Usa ***there is*** per dire che qualcosa esiste o è presente. Si usa con sostantivi ***singolari*** (una cosa).\n\n"There is" può essere abbreviato in ***there\'s*** nell\'inglese parlato.',
+                            'options': {
+                                'table': [
+                                    ['Forma', 'Uso', 'Esempio'],
+                                    ['There is', 'Esiste una cosa', 'There is one blocker.'],
+                                    ["There's", 'Informale / parlato', "There's a problem with my code."],
+                                ],
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'There ___ one blocker.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'is'},
+                        {'key': 'b', 'text': 'are'},
+                        {'key': 'c', 'text': 'be'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': 'Use "there is" with a singular noun. "One blocker" is singular.',
+                    'translations': {
+                        'es': {'question': 'There ___ one blocker.'},
+                        'it': {'question': 'There ___ one blocker.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'Plurals: adding -s and -es',
+                    'content': 'To talk about more than one thing in English, add ***-s*** or ***-es*** to the noun.\n\n**Add -s** to most nouns (e.g. blocker → blockers).\n\n**Add -es** when the noun ends in -s, -sh, -ch, -x, or -o (e.g. branch → branches).\n\nMore irregular plurals will be covered in future lessons.',
+                    'options': {
+                        'table': [
+                            ['Singular', 'Plural', 'Rule'],
+                            ['blocker', 'blockers', 'add -s'],
+                            ['problem', 'problems', 'add -s'],
+                            ['branch', 'branches', 'ends in -ch: add -es'],
+                        ],
+                        'examples': [
+                            {'sentence': 'There is one blocker.'},
+                            {'sentence': 'There are two blockers.'},
+                            {'sentence': 'I pushed three branches today.'},
+                        ],
+                    },
+                    'correct_answer': 'understood',
+                    'explanation': 'Add -s to most nouns, and -es to nouns ending in -s, -sh, -ch, -x, or -o.',
+                    'translations': {
+                        'es': {
+                            'question': 'Plurales: añadir -s y -es',
+                            'content': 'Para hablar de más de una cosa en inglés, añade ***-s*** o ***-es*** al sustantivo.\n\n**Añade -s** a la mayoría de los sustantivos (ej. blocker → blockers).\n\n**Añade -es** cuando el sustantivo termina en -s, -sh, -ch, -x o -o (ej. branch → branches).\n\nMás plurales irregulares se verán en lecciones futuras.',
+                            'options': {
+                                'table': [
+                                    ['Singular', 'Plural', 'Regla'],
+                                    ['blocker', 'blockers', 'añadir -s'],
+                                    ['problem', 'problems', 'añadir -s'],
+                                    ['branch', 'branches', 'termina en -ch: añadir -es'],
+                                ],
+                            },
+                        },
+                        'it': {
+                            'question': 'Plurali: aggiungere -s e -es',
+                            'content': 'Per parlare di più di una cosa in inglese, aggiungi ***-s*** o ***-es*** al sostantivo.\n\n**Aggiungi -s** alla maggior parte dei sostantivi (es. blocker → blockers).\n\n**Aggiungi -es** quando il sostantivo finisce in -s, -sh, -ch, -x o -o (es. branch → branches).\n\nAltri plurali irregolari saranno trattati nelle lezioni future.',
+                            'options': {
+                                'table': [
+                                    ['Singolare', 'Plurale', 'Regola'],
+                                    ['blocker', 'blockers', 'aggiungi -s'],
+                                    ['problem', 'problems', 'aggiungi -s'],
+                                    ['branch', 'branches', 'finisce in -ch: aggiungi -es'],
+                                ],
+                            },
+                        },
+                    },
+                },
                 {
                     'type': ExerciseType.FILL_GAP,
-                    'question': 'Yesterday I __________ the login endpoint and pushed a pull request.',
-                    'correct_answer': 'finished',
-                    'explanation': 'Use simple past to report completed work.',
+                    'question': '1 problem, 2 ______.',
+                    'correct_answer': 'problems',
+                    'explanation': 'Add -s to "problem" to make the plural: problems.',
+                    'translations': {
+                        'es': {'question': '1 problem, 2 ______.'},
+                        'it': {'question': '1 problem, 2 ______.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'There are',
+                    'content': 'Use ***there are*** to say that more than one thing exists or is present. It is used with ***plural*** nouns.',
+                    'options': {
+                        'table': [
+                            ['Form', 'Use', 'Example'],
+                            ['There is', 'One thing (singular)', 'There is one blocker.'],
+                            ['There are', 'More than one (plural)', 'There are two blockers.'],
+                        ],
+                        'examples': [
+                            {'sentence': 'There are three blockers today.'},
+                            {'sentence': 'There are no problems with the build.'},
+                        ],
+                    },
+                    'correct_answer': 'understood',
+                    'explanation': 'Use "there is" for one thing and "there are" for more than one.',
+                    'translations': {
+                        'es': {
+                            'question': 'There are (Hay)',
+                            'content': 'Usa ***there are*** para decir que existen más de una cosa o están presentes. Se usa con sustantivos en ***plural***.',
+                            'options': {
+                                'table': [
+                                    ['Forma', 'Uso', 'Ejemplo'],
+                                    ['There is', 'Una cosa (singular)', 'There is one blocker.'],
+                                    ['There are', 'Más de una (plural)', 'There are two blockers.'],
+                                ],
+                            },
+                        },
+                        'it': {
+                            'question': 'There are (Ci sono)',
+                            'content': 'Usa ***there are*** per dire che esiste più di una cosa o che sono presenti. Si usa con sostantivi al ***plurale***.',
+                            'options': {
+                                'table': [
+                                    ['Forma', 'Uso', 'Esempio'],
+                                    ['There is', 'Una cosa (singolare)', 'There is one blocker.'],
+                                    ['There are', 'Più di una (plurale)', 'There are two blockers.'],
+                                ],
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'somebody',
+                    'options': {
+                        'word_type': 'pronoun',
+                        'meaning': 'An unknown or unspecified person.',
+                        'example': 'Can somebody help me with this bug?',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'alguien', 'meaning': 'Una persona desconocida o no especificada.', 'example': 'Can somebody help me with this bug?'}},
+                        'it': {'options': {'word': 'qualcuno', 'meaning': 'Una persona sconosciuta o non specificata.', 'example': 'Can somebody help me with this bug?'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'can',
+                    'options': {
+                        'word_type': 'modal verb',
+                        'meaning': 'Used to ask for or offer help, or to say that something is possible.',
+                        'example': 'Can somebody help me?',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'poder', 'meaning': 'Se usa para pedir o ofrecer ayuda, o para decir que algo es posible.', 'example': 'Can somebody help me?'}},
+                        'it': {'options': {'word': 'potere', 'meaning': 'Si usa per chiedere o offrire aiuto, o per dire che qualcosa è possibile.', 'example': 'Can somebody help me?'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'Does the team member need help?',
+                    'content': 'Hi team, there is one blocker. My code does not work. Can somebody help me?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Yes'},
+                        {'key': 'b', 'text': 'No'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': 'The team member says "Can somebody help me?" — they are asking for help.',
+                    'translations': {
+                        'es': {'question': '¿El miembro del equipo necesita ayuda?'},
+                        'it': {'question': 'Il membro del team ha bisogno di aiuto?'},
+                    },
                 },
             ],
-            "Today's plan": [
+            'No blockers': [
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'Negative with "there is / there are"',
+                    'content': 'To make a negative sentence with ***there is*** or ***there are***, add ***no*** after the verb.\n\nYou can also use ***not any*** instead of ***no*** — both are correct.',
+                    'options': {
+                        'table': [
+                            ['Positive', 'Negative'],
+                            ['There is one blocker.', 'There is no blocker.'],
+                            ['There are two blockers.', 'There are no blockers.'],
+                            ['There are some problems.', 'There are not any problems.'],
+                        ],
+                        'examples': [
+                            {'sentence': 'There is no blocker today.'},
+                            {'sentence': 'There are no problems with the deployment.'},
+                        ],
+                    },
+                    'correct_answer': 'understood',
+                    'explanation': 'Use "there is no" or "there are no" to say something does not exist.',
+                    'translations': {
+                        'es': {
+                            'question': 'Negativo con "there is / there are"',
+                            'content': 'Para hacer una frase negativa con ***there is*** o ***there are***, añade ***no*** después del verbo.\n\nTambién puedes usar ***not any*** en lugar de ***no*** — ambas son correctas.',
+                            'options': {
+                                'table': [
+                                    ['Positivo', 'Negativo'],
+                                    ['There is one blocker.', 'There is no blocker.'],
+                                    ['There are two blockers.', 'There are no blockers.'],
+                                    ['There are some problems.', 'There are not any problems.'],
+                                ],
+                            },
+                        },
+                        'it': {
+                            'question': 'Negativo con "there is / there are"',
+                            'content': 'Per formare una frase negativa con ***there is*** o ***there are***, aggiungi ***no*** dopo il verbo.\n\nPuoi anche usare ***not any*** al posto di ***no*** — entrambe sono corrette.',
+                            'options': {
+                                'table': [
+                                    ['Positivo', 'Negativo'],
+                                    ['There is one blocker.', 'There is no blocker.'],
+                                    ['There are two blockers.', 'There are no blockers.'],
+                                    ['There are some problems.', 'There are not any problems.'],
+                                ],
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'There ___ no blockers.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'are'},
+                        {'key': 'b', 'text': 'is'},
+                        {'key': 'c', 'text': 'am'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': '"Blockers" is plural, so use "there are".',
+                    'translations': {
+                        'es': {'question': 'There ___ no blockers.'},
+                        'it': {'question': 'There ___ no blockers.'},
+                    },
+                },
                 {
                     'type': ExerciseType.FILL_GAP,
-                    'question': 'Today I __________ to finish the unit tests for the payment service.',
-                    'correct_answer': 'plan',
-                    'explanation': "'I plan to' is a natural way to state today's goal.",
+                    'question': 'There are ___ blockers.',
+                    'correct_answer': 'no',
+                    'explanation': 'Use "no" after "there are" to make a negative sentence.',
+                    'translations': {
+                        'es': {'question': 'There are ___ blockers.'},
+                        'it': {'question': 'There are ___ blockers.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ['There', 'are', 'no', 'blockers']},
+                    'correct_answer': 'There are no blockers',
+                    'explanation': 'The correct order is: There + are + no + blockers.',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+                {
+                    'type': ExerciseType.ODD_ONE_OUT,
+                    'question': 'Which word does NOT describe an obstacle or issue?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'blocker'},
+                        {'key': 'b', 'text': 'problem'},
+                        {'key': 'c', 'text': 'work'},
+                    ]},
+                    'correct_answer': 'c',
+                    'explanation': '"Blocker" and "problem" are both obstacles. "Work" is what you do — it is not an obstacle.',
+                    'translations': {
+                        'es': {'question': '¿Qué palabra NO describe un obstáculo o problema?'},
+                        'it': {'question': 'Quale parola NON descrive un ostacolo o un problema?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'everything',
+                    'options': {
+                        'word_type': 'pronoun',
+                        'meaning': 'All things; used to say that all is fine or complete.',
+                        'example': 'Everything works — no blockers today.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'todo', 'meaning': 'Todas las cosas; se usa para decir que todo está bien o completo.', 'example': 'Everything works — no blockers today.'}},
+                        'it': {'options': {'word': 'tutto', 'meaning': 'Tutte le cose; si usa per dire che tutto va bene o è completo.', 'example': 'Everything works — no blockers today.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'Are there blockers?',
+                    'content': 'Hi team, everything works. There are no blockers.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Yes'},
+                        {'key': 'b', 'text': 'No'},
+                    ]},
+                    'correct_answer': 'b',
+                    'explanation': 'The message says "There are no blockers."',
+                    'translations': {
+                        'es': {'question': '¿Hay bloqueos?'},
+                        'it': {'question': 'Ci sono blocchi?'},
+                    },
                 },
             ],
-            'Flagging blockers': [
+            'Help!': [
                 {
-                    'type': ExerciseType.FILL_GAP,
-                    'question': "I'm __________ on getting access to the production logs — could someone help?",
-                    'correct_answer': 'blocked',
-                    'explanation': "'I'm blocked on' is the standard phrase to flag an impediment.",
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'help',
+                    'options': {
+                        'word_type': 'verb / noun',
+                        'meaning': 'To assist someone; or the assistance given.',
+                        'example': 'Can you help me with this bug?',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'ayudar / ayuda', 'meaning': 'Asistir a alguien; o la asistencia prestada.', 'example': 'Can you help me with this bug?'}},
+                        'it': {'options': {'word': 'aiutare / aiuto', 'meaning': 'Assistere qualcuno; o l\'assistenza fornita.', 'example': 'Can you help me with this bug?'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'problem',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A situation that is difficult or causes trouble.',
+                        'example': 'I have a problem with my tests.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'problema', 'meaning': 'Una situación difícil o que causa problemas.', 'example': 'I have a problem with my tests.'}},
+                        'it': {'options': {'word': 'problema', 'meaning': 'Una situazione difficile o che causa problemi.', 'example': 'I have a problem with my tests.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'Present simple questions with do / does',
+                    'content': 'To form a yes/no question in the present simple, use ***do*** or ***does*** before the subject.\n\nUse ***do*** with I, you, we, they.\nUse ***does*** with he, she, it — and the main verb has NO -s.\n\nThis is different from statements, where he/she/it adds -s to the verb.',
+                    'options': {
+                        'table': [
+                            ['Subject', 'Question form', 'Example'],
+                            ['I / You / We / They', 'Do + subject + verb', 'Do you need help?'],
+                            ['He / She / It', 'Does + subject + verb (no -s)', 'Does she need help?'],
+                        ],
+                        'examples': [
+                            {'sentence': 'Do you have a blocker?'},
+                            {'sentence': 'Does he work on the backend?'},
+                            {'sentence': 'Do they know about the bug?'},
+                        ],
+                    },
+                    'correct_answer': 'understood',
+                    'explanation': 'Use "do" or "does" to form present simple questions. With "does", the verb loses its -s.',
+                    'translations': {
+                        'es': {
+                            'question': 'Preguntas en presente simple con do / does',
+                            'content': 'Para formar una pregunta de sí/no en presente simple, usa ***do*** o ***does*** antes del sujeto.\n\nUsa ***do*** con I, you, we, they.\nUsa ***does*** con he, she, it — y el verbo principal NO lleva -s.\n\nEsto es diferente de las afirmaciones, donde he/she/it añade -s al verbo.',
+                            'options': {
+                                'table': [
+                                    ['Sujeto', 'Forma de pregunta', 'Ejemplo'],
+                                    ['I / You / We / They', 'Do + sujeto + verbo', 'Do you need help?'],
+                                    ['He / She / It', 'Does + sujeto + verbo (sin -s)', 'Does she need help?'],
+                                ],
+                            },
+                        },
+                        'it': {
+                            'question': 'Domande al presente semplice con do / does',
+                            'content': 'Per formare una domanda sì/no al presente semplice, usa ***do*** o ***does*** prima del soggetto.\n\nUsa ***do*** con I, you, we, they.\nUsa ***does*** con he, she, it — e il verbo principale NON ha -s.\n\nQuesto è diverso dalle affermazioni, dove he/she/it aggiunge -s al verbo.',
+                            'options': {
+                                'table': [
+                                    ['Soggetto', 'Forma della domanda', 'Esempio'],
+                                    ['I / You / We / They', 'Do + soggetto + verbo', 'Do you need help?'],
+                                    ['He / She / It', 'Does + soggetto + verbo (senza -s)', 'Does she need help?'],
+                                ],
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': '___ you help me?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Do'},
+                        {'key': 'b', 'text': 'Does'},
+                        {'key': 'c', 'text': 'Are'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': 'Use "Do" with "you" to form a present simple question.',
+                    'translations': {
+                        'es': {'question': '___ you help me?'},
+                        'it': {'question': '___ you help me?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'I have a ___.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'problem'},
+                        {'key': 'b', 'text': 'solution'},
+                        {'key': 'c', 'text': 'work'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': '"I have a problem" means you are experiencing a difficulty.',
+                    'translations': {
+                        'es': {'question': 'I have a ___.'},
+                        'it': {'question': 'I have a ___.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ['Can', 'you', 'help', 'me']},
+                    'correct_answer': 'Can you help me',
+                    'explanation': '"Can you help me?" is a polite request for assistance.',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'Does the person ask for help?',
+                    'content': 'Hi, I have a problem with my project. Can you help me?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Yes'},
+                        {'key': 'b', 'text': 'No'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': 'The person says "Can you help me?" — they are asking for help.',
+                    'translations': {
+                        'es': {'question': '¿La persona pide ayuda?'},
+                        'it': {'question': 'La persona chiede aiuto?'},
+                    },
                 },
             ],
-            'The complete standup': [
+            'Is there any blocker?': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'any',
+                    'options': {
+                        'word_type': 'determiner',
+                        'meaning': 'Used in questions and negatives to refer to an unspecified amount or number.',
+                        'example': 'Are there any blockers today?',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'algún / ningún', 'meaning': 'Se usa en preguntas y frases negativas para referirse a una cantidad no especificada.', 'example': 'Are there any blockers today?'}},
+                        'it': {'options': {'word': 'qualche / nessun', 'meaning': 'Si usa in domande e frasi negative per riferirsi a una quantità non specificata.', 'example': 'Are there any blockers today?'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'Questions with "there is / there are"',
+                    'content': 'To ask if something exists, swap the subject and verb: put ***is*** or ***are*** at the start.\n\nUse ***any*** in questions with plural nouns.',
+                    'options': {
+                        'table': [
+                            ['Statement', 'Question'],
+                            ['There is a blocker.', 'Is there a blocker?'],
+                            ['There are blockers.', 'Are there any blockers?'],
+                        ],
+                        'examples': [
+                            {'sentence': 'Is there a problem with the build?'},
+                            {'sentence': 'Are there any blockers today?'},
+                        ],
+                    },
+                    'correct_answer': 'understood',
+                    'explanation': 'Put "is" or "are" at the start to turn a "there is/are" statement into a question.',
+                    'translations': {
+                        'es': {
+                            'question': 'Preguntas con "there is / there are"',
+                            'content': 'Para preguntar si algo existe, intercambia el sujeto y el verbo: pon ***is*** o ***are*** al principio.\n\nUsa ***any*** en preguntas con sustantivos en plural.',
+                            'options': {
+                                'table': [
+                                    ['Afirmación', 'Pregunta'],
+                                    ['There is a blocker.', 'Is there a blocker?'],
+                                    ['There are blockers.', 'Are there any blockers?'],
+                                ],
+                            },
+                        },
+                        'it': {
+                            'question': 'Domande con "there is / there are"',
+                            'content': 'Per chiedere se qualcosa esiste, inverti il soggetto e il verbo: metti ***is*** o ***are*** all\'inizio.\n\nUsa ***any*** nelle domande con sostantivi al plurale.',
+                            'options': {
+                                'table': [
+                                    ['Affermazione', 'Domanda'],
+                                    ['There is a blocker.', 'Is there a blocker?'],
+                                    ['There are blockers.', 'Are there any blockers?'],
+                                ],
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': '___ there any blockers?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Are'},
+                        {'key': 'b', 'text': 'Is'},
+                        {'key': 'c', 'text': 'Do'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': '"Blockers" is plural, so use "Are there any blockers?"',
+                    'translations': {
+                        'es': {'question': '___ there any blockers?'},
+                        'it': {'question': '___ there any blockers?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'Are there ___ blockers?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'any'},
+                        {'key': 'b', 'text': 'one'},
+                        {'key': 'c', 'text': 'be'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': 'Use "any" in questions with plural nouns.',
+                    'translations': {
+                        'es': {'question': 'Are there ___ blockers?'},
+                        'it': {'question': 'Are there ___ blockers?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ['Are', 'there', 'any', 'blockers']},
+                    'correct_answer': 'Are there any blockers',
+                    'explanation': 'The correct order is: Are + there + any + blockers.',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'question',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A sentence that asks for information.',
+                        'example': 'Are there any blockers? — That is a question.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'pregunta', 'meaning': 'Una oración que pide información.', 'example': 'Are there any blockers? — That is a question.'}},
+                        'it': {'options': {'word': 'domanda', 'meaning': 'Una frase che chiede informazioni.', 'example': 'Are there any blockers? — That is a question.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.ODD_ONE_OUT,
+                    'question': 'Which word is NOT a verb?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'is'},
+                        {'key': 'b', 'text': 'are'},
+                        {'key': 'c', 'text': 'question'},
+                    ]},
+                    'correct_answer': 'c',
+                    'explanation': '"Is" and "are" are forms of the verb "to be". "Question" is a noun.',
+                    'translations': {
+                        'es': {'question': '¿Qué palabra NO es un verbo?'},
+                        'it': {'question': 'Quale parola NON è un verbo?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'Does the person ask a question?',
+                    'content': 'Hi team, are there any blockers today?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Yes'},
+                        {'key': 'b', 'text': 'No'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': '"Are there any blockers today?" is a question.',
+                    'translations': {
+                        'es': {'question': '¿La persona hace una pregunta?'},
+                        'it': {'question': 'La persona fa una domanda?'},
+                    },
+                },
+            ],
+            'Asking for help': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'need',
+                    'options': {
+                        'word_type': 'verb',
+                        'meaning': 'To require something; to not be able to continue without it.',
+                        'example': 'I need help with this error.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'necesitar', 'meaning': 'Requerir algo; no poder continuar sin ello.', 'example': 'I need help with this error.'}},
+                        'it': {'options': {'word': 'avere bisogno', 'meaning': 'Richiedere qualcosa; non poter continuare senza di esso.', 'example': 'I need help with this error.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'I ___ help.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'need'},
+                        {'key': 'b', 'text': 'needs'},
+                        {'key': 'c', 'text': 'needing'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': 'With "I", use the base form of the verb: need (not needs).',
+                    'translations': {
+                        'es': {'question': 'I ___ help.'},
+                        'it': {'question': 'I ___ help.'},
+                    },
+                },
                 {
                     'type': ExerciseType.FILL_GAP,
-                    'question': 'Yesterday I fixed the login bug. Today I __________ write tests for it. No blockers.',
-                    'correct_answer': 'will',
-                    'explanation': "'Will' expresses a planned future action in a standup.",
+                    'question': 'She ___ help.',
+                    'correct_answer': 'needs',
+                    'explanation': 'With "she", add -s to the verb: needs.',
+                    'translations': {
+                        'es': {'question': 'She ___ help.'},
+                        'it': {'question': 'She ___ help.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ['I', 'need', 'help']},
+                    'correct_answer': 'I need help',
+                    'explanation': 'Subject + verb + object: I need help.',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'fix',
+                    'options': {
+                        'word_type': 'verb',
+                        'meaning': 'To repair or solve a problem in code.',
+                        'example': 'Can you help me fix this bug?',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'arreglar / corregir', 'meaning': 'Reparar o resolver un problema en el código.', 'example': 'Can you help me fix this bug?'}},
+                        'it': {'options': {'word': 'correggere / risolvere', 'meaning': 'Riparare o risolvere un problema nel codice.', 'example': 'Can you help me fix this bug?'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.ODD_ONE_OUT,
+                    'question': 'Which word is NOT about repairing or improving something?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'fix'},
+                        {'key': 'b', 'text': 'problem'},
+                        {'key': 'c', 'text': 'bug'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': '"Problem" and "bug" are both issues. "Fix" is the action of solving them — it is not the issue itself.',
+                    'translations': {
+                        'es': {'question': '¿Qué palabra NO trata de reparar o mejorar algo?'},
+                        'it': {'question': 'Quale parola NON riguarda la riparazione o il miglioramento di qualcosa?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'bad',
+                    'options': {
+                        'word_type': 'adjective',
+                        'meaning': 'Of poor quality; not good.',
+                        'example': 'This code looks bad — we need to refactor it.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'malo / mal', 'meaning': 'De mala calidad; no bueno.', 'example': 'This code looks bad — we need to refactor it.'}},
+                        'it': {'options': {'word': 'brutto / cattivo', 'meaning': 'Di scarsa qualità; non buono.', 'example': 'This code looks bad — we need to refactor it.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'how',
+                    'options': {
+                        'word_type': 'adverb',
+                        'meaning': 'Used to ask about the way something is done.',
+                        'example': 'Do you know how to fix it?',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'cómo', 'meaning': 'Se usa para preguntar sobre la manera en que se hace algo.', 'example': 'Do you know how to fix it?'}},
+                        'it': {'options': {'word': 'come', 'meaning': 'Si usa per chiedere il modo in cui si fa qualcosa.', 'example': 'Do you know how to fix it?'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'well',
+                    'options': {
+                        'word_type': 'adverb',
+                        'meaning': 'In a good or satisfactory way.',
+                        'example': 'The tests run well — no failures.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'bien', 'meaning': 'De manera buena o satisfactoria.', 'example': 'The tests run well — no failures.'}},
+                        'it': {'options': {'word': 'bene', 'meaning': 'In modo buono o soddisfacente.', 'example': 'The tests run well — no failures.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'What is true?',
+                    'content': 'Your colleague is at your desk and says:\n\n"The code in line 57 looks bad. Do you know how to fix it?"',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'They need help'},
+                        {'key': 'b', 'text': 'The code in line 57 works well'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': 'Your colleague says the code "looks bad" and asks if you know how to fix it — they need help.',
+                    'translations': {
+                        'es': {'question': '¿Qué es verdad?'},
+                        'it': {'question': 'Cosa è vero?'},
+                    },
                 },
             ],
         },
@@ -1825,7 +2559,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': 'Which is NOT a good tone for a code review comment?',
                     'options': {'options': [{'key': 'a', 'text': 'Nit: this variable name could be more descriptive.'}, {'key': 'b', 'text': 'This is terrible code. Rewrite it.'}, {'key': 'c', 'text': "Great approach — I hadn't thought of using a map here."}, {'key': 'd', 'text': 'Optional: you could simplify this with a list comprehension.'}]},
-                    'correct_answer': 'This is terrible code. Rewrite it.',
+                    'correct_answer': 'b',
                     'explanation': 'Code review comments should be specific and respectful, never dismissive.',
                 },
             ],
@@ -1843,7 +2577,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': 'Which phrase would NOT appear in an approval comment?',
                     'options': {'options': [{'key': 'a', 'text': 'Great work on the tests.'}, {'key': 'b', 'text': 'Ship it — this is production-ready.'}, {'key': 'c', 'text': 'This needs to be redesigned before I can approve it.'}, {'key': 'd', 'text': 'LGTM, approving.'}]},
-                    'correct_answer': 'This needs to be redesigned before I can approve it.',
+                    'correct_answer': 'c',
                     'explanation': 'That sentence is a change request, not an approval.',
                 },
             ],
@@ -1865,7 +2599,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': 'Which is NOT part of the standard user story format?',
                     'options': {'options': [{'key': 'a', 'text': 'As a [role]'}, {'key': 'b', 'text': 'I want [goal]'}, {'key': 'c', 'text': 'Implemented with [technology]'}, {'key': 'd', 'text': 'So that [benefit]'}]},
-                    'correct_answer': 'Implemented with [technology]',
+                    'correct_answer': 'c',
                     'explanation': "User stories describe what and why, not how — the implementation is the team's concern.",
                 },
             ],
@@ -1883,7 +2617,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': 'Which is NOT a useful question to ask during requirements clarification?',
                     'options': {'options': [{'key': 'a', 'text': 'What is the expected behaviour when the network is unavailable?'}, {'key': 'b', 'text': 'Who is the primary user of this feature?'}, {'key': 'c', 'text': 'What did you have for breakfast today?'}, {'key': 'd', 'text': 'What does success look like for this story?'}]},
-                    'correct_answer': 'What did you have for breakfast today?',
+                    'correct_answer': 'c',
                     'explanation': 'Requirements clarification questions should focus on the feature, its users, and edge cases.',
                 },
             ],
@@ -1903,7 +2637,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': 'Which statement does NOT belong in a 1-1 progress update?',
                     'options': {'options': [{'key': 'a', 'text': 'I completed the API refactor this week.'}, {'key': 'b', 'text': "I'm on track to finish the testing by Friday."}, {'key': 'c', 'text': 'I found a bug in the payment service.'}, {'key': 'd', 'text': 'I think the company direction is wrong.'}]},
-                    'correct_answer': 'I think the company direction is wrong.',
+                    'correct_answer': 'd',
                     'explanation': 'A 1-1 progress update focuses on your own work — strategic opinions belong in a different conversation.',
                 },
             ],
@@ -1921,7 +2655,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': 'Which is NOT appropriate when discussing career goals in a 1-1?',
                     'options': {'options': [{'key': 'a', 'text': "I'd like to take on more system design work."}, {'key': 'b', 'text': 'I want to improve my mentoring skills.'}, {'key': 'c', 'text': 'I plan to leave the company in six months.'}, {'key': 'd', 'text': "I'm interested in moving toward a tech lead role."}]},
-                    'correct_answer': 'I plan to leave the company in six months.',
+                    'correct_answer': 'c',
                     'explanation': 'Sharing plans to leave is a separate conversation — it should not be framed as a career goal.',
                 },
             ],
@@ -1941,7 +2675,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': "Which does NOT belong in the 'what went well' section?",
                     'options': {'options': [{'key': 'a', 'text': 'The daily syncs helped us catch blockers early.'}, {'key': 'b', 'text': 'Code review turnaround was under 4 hours on average.'}, {'key': 'c', 'text': 'The deployment process was too slow and caused delays.'}, {'key': 'd', 'text': "The team's documentation improved significantly."}]},
-                    'correct_answer': 'The deployment process was too slow and caused delays.',
+                    'correct_answer': 'c',
                     'explanation': "Deployment slowness is a problem, not a win — it belongs in 'what could improve'.",
                 },
             ],
@@ -1959,7 +2693,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': 'Which is NOT a property of a well-formed action item?',
                     'options': {'options': [{'key': 'a', 'text': 'It has a specific owner.'}, {'key': 'b', 'text': 'It has a due date.'}, {'key': 'c', 'text': 'It is vague enough to be reinterpreted.'}, {'key': 'd', 'text': 'It addresses a root cause identified in the retro.'}]},
-                    'correct_answer': 'It is vague enough to be reinterpreted.',
+                    'correct_answer': 'c',
                     'explanation': 'Vagueness is the enemy of accountability — action items must be precise.',
                 },
             ],
@@ -1979,7 +2713,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'type': ExerciseType.ODD_ONE_OUT,
                     'question': 'Which of these is a poor commit message?',
                     'options': {'options': [{'key': 'a', 'text': 'Add rate limiting to the public API'}, {'key': 'b', 'text': 'WIP'}, {'key': 'c', 'text': 'Remove deprecated authentication endpoint'}, {'key': 'd', 'text': 'Improve error messages for invalid input'}]},
-                    'correct_answer': 'WIP',
+                    'correct_answer': 'b',
                     'explanation': "'WIP' (Work in Progress) gives no information about what changed.",
                 },
             ],

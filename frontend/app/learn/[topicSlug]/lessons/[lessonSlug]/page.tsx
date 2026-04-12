@@ -146,8 +146,8 @@ export default function LessonPage() {
         return;
       }
 
-      // a/b/c shortcuts for multiple choice
-      if (ex.type === "multiple_choice" && !feedback) {
+      // a/b/c shortcuts for multiple choice and odd one out
+      if ((ex.type === "multiple_choice" || ex.type === "odd_one_out") && !feedback) {
         const pressed = e.key.toLowerCase();
         const opts = (ex.options as { options: { key: string; text: string }[] } | null)?.options ?? [];
         const match = opts.find((o) => o.key.toLowerCase() === pressed);
@@ -644,7 +644,7 @@ export default function LessonPage() {
                   <div className="grid gap-3">
                     {currentExercise.options?.options.map((opt) => {
                       const isReading = currentExercise.type === "reading";
-                      const submitValue = currentExercise.type === "odd_one_out" ? opt.text : opt.key;
+                      const submitValue = opt.key;
                       
                       const isSelected = isReading 
                         ? (userAnswer ? userAnswer.split(",").includes(opt.key) : false)
