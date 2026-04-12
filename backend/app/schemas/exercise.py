@@ -44,6 +44,7 @@ def exercise_to_out(
     user's native language, pre-loaded by the caller.
     """
     import json
+    import random
 
     translation: Optional[Dict[str, Any]] = None
     if translation_map:
@@ -57,13 +58,23 @@ def exercise_to_out(
             else:
                 translation[field] = text
 
+    options = exercise.options
+    if (
+        exercise.type == "reorder_words"
+        and isinstance(options, dict)
+        and isinstance(options.get("words"), list)
+    ):
+        words = list(options["words"])
+        random.shuffle(words)
+        options = {**options, "words": words}
+
     return ExerciseOut(
         id=exercise.id,
         lesson_id=exercise.lesson_id,
         type=exercise.type,
         question=exercise.question,
         content=exercise.content,
-        options=exercise.options,
+        options=options,
         hint=exercise.hint,
         translation=translation or None,
     )
