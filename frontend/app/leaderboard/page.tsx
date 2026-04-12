@@ -10,6 +10,7 @@ interface LeaderboardEntry {
   display_name: string;
   level: string | null;
   fl_score: number;
+  is_me: boolean;
 }
 
 export default function LeaderboardPage() {
@@ -44,7 +45,7 @@ export default function LeaderboardPage() {
             Leaderboard
           </h1>
           <p className="text-[17px] text-neutral-500 mb-10">
-            Ranked by Fluency Level (FL) score
+            Congrats! Keep going
           </p>
 
           {loading ? (
@@ -58,7 +59,11 @@ export default function LeaderboardPage() {
               {entries.map((entry) => (
                 <div
                   key={entry.rank}
-                  className="flex items-center gap-5 rounded-2xl border-2 border-[#f8d7cc] px-6 py-4 bg-white"
+                  className={`flex items-center gap-5 rounded-2xl border-2 px-6 py-4 ${
+                    entry.is_me
+                      ? "border-[rgb(255,55,1)] bg-[#fff5f2]"
+                      : "border-[#f8d7cc] bg-white"
+                  }`}
                 >
                   {/* Rank */}
                   <span className="w-8 shrink-0 text-center text-[17px] font-extrabold text-neutral-400">
@@ -67,9 +72,16 @@ export default function LeaderboardPage() {
 
                   {/* Name + level */}
                   <div className="flex-1 min-w-0">
-                    <p className="truncate text-neutral-900 text-[15px] font-medium">
-                      {entry.display_name}
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <p className="truncate text-neutral-900 text-[15px] font-medium">
+                        {entry.display_name}
+                      </p>
+                      {entry.is_me && (
+                        <span className="shrink-0 text-[11px] font-bold text-[rgb(255,55,1)] bg-[#ffe8e0] px-2 py-0.5 rounded-full uppercase tracking-wide">
+                          You
+                        </span>
+                      )}
+                    </div>
                     {entry.level && (
                       <span className="text-[12px] font-semibold text-neutral-400 uppercase tracking-wide">
                         {entry.level}

@@ -1,5 +1,7 @@
 import uuid
 
+from typing import Optional
+
 from pydantic import BaseModel, EmailStr
 
 
@@ -17,6 +19,7 @@ class OAuthSignInRequest(BaseModel):
     provider: str
     provider_account_id: str
     email: EmailStr
+    name: Optional[str] = None
 
 
 class UserOut(BaseModel):

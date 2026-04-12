@@ -14,6 +14,7 @@ class LeaderboardEntry(BaseModel):
     display_name: str
     level: str | None
     fl_score: int
+    is_me: bool = False
 
 
 class LeaderboardOut(BaseModel):
@@ -37,6 +38,7 @@ def get_leaderboard(
             display_name=_display_name(user),
             level=user.level.value if user.level else None,
             fl_score=user.fl_score,
+            is_me=current_user is not None and user.id == current_user.id,
         )
         for i, user in enumerate(users)
     ]

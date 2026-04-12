@@ -96,11 +96,16 @@ def oauth_signin(
         else:
             user = User(
                 email=request.email,
+                name=request.name,
                 provider=provider,
                 provider_account_id=request.provider_account_id,
                 subscription_status=SubscriptionStatus.FREE,
             )
             db.add(user)
+
+    # Keep name in sync with the OAuth provider (only fill if not already set)
+    if request.name and not user.name:
+        user.name = request.name
 
     user.last_login_date = datetime.now(timezone.utc)
     db.commit()

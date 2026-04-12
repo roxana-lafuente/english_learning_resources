@@ -63,6 +63,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             provider,
             provider_account_id: account.providerAccountId,
             email: user.email,
+            name: user.name ?? null,
           }),
         });
         if (!res.ok) return false;

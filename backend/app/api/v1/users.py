@@ -1,12 +1,12 @@
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.dependencies.auth import get_current_user
-from app.models.user import CEFRLevel, NativeLanguage, User
+from app.models.user import CEFRLevel, NativeLanguage, SubscriptionStatus, User
 from app.schemas.auth import UserOut
 from app.services.scoring import _LEVEL_BASE, award_level_up
 
@@ -29,6 +29,14 @@ def update_profile(
     if request.name is not None:
         current_user.name = request.name.strip() or None
     if request.level is not None and request.level != current_user.level:
+        if (
+            current_user.level is not None
+            and current_user.subscription_status == SubscriptionStatus.FREE
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Free users cannot change their English level. Upgrade to premium.",
+            )
         previous_level = current_user.level
         current_user.level = request.level
         if previous_level is None:
