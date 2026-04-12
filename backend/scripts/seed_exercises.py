@@ -889,6 +889,91 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
             ],
         },
         'Asking basic information': {
+            'Onboarding': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'onboarding',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'The process of introducing a new person to a team or project.',
+                        'example': 'The onboarding takes two weeks at our company.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'incorporación', 'meaning': 'El proceso de introducir a una nueva persona en un equipo o proyecto.', 'example': 'The onboarding takes two weeks at our company.'}},
+                        'it': {'options': {'word': 'inserimento', 'meaning': 'Il processo di introduzione di una nuova persona in un team o progetto.', 'example': 'The onboarding takes two weeks at our company.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'project',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A planned piece of work with a goal and a deadline.',
+                        'example': 'I am working on a new project this sprint.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'proyecto', 'meaning': 'Un trabajo planificado con un objetivo y una fecha límite.', 'example': 'I am working on a new project this sprint.'}},
+                        'it': {'options': {'word': 'progetto', 'meaning': 'Un lavoro pianificato con un obiettivo e una scadenza.', 'example': 'I am working on a new project this sprint.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.FILL_GAP,
+                    'question': '_____ is the project about? The project we work on is about gaming.',
+                    'correct_answer': 'What',
+                    'explanation': 'Use "What" to ask about the subject or topic of something.',
+                    'translations': {
+                        'es': {'question': '_____ trata el proyecto? El proyecto en el que trabajamos es sobre videojuegos.'},
+                        'it': {'question': '_____ riguarda il progetto? Il progetto su cui lavoriamo riguarda i videogiochi.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'where',
+                    'options': {
+                        'word_type': 'adverb',
+                        'meaning': 'Use where to ask about a place or location.',
+                        'example': 'Where is the code repository?',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'dónde', 'meaning': 'Usa where para preguntar sobre un lugar o ubicación.', 'example': 'Where is the code repository?'}},
+                        'it': {'options': {'word': 'dove', 'meaning': 'Usa where per chiedere di un luogo o una posizione.', 'example': 'Where is the code repository?'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'Where is the code?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'The code is in the desk'},
+                        {'key': 'b', 'text': 'The code is in /src folder'},
+                        {'key': 'c', 'text': 'The code is in the office'},
+                    ]},
+                    'correct_answer': 'b',
+                    'explanation': 'Source code lives in a folder like /src, not in a physical object.',
+                    'translations': {
+                        'es': {'question': '¿Dónde está el código?'},
+                        'it': {'question': 'Dove si trova il codice?'},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'What do we know about Tom?',
+                    'content': 'Tom is a game developer. He works at Electronic Arts. He writes code for the Madden game.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Tom writes code'},
+                        {'key': 'b', 'text': 'Tom works for Electronic Arts'},
+                        {'key': 'c', 'text': 'Tom is a developer'},
+                    ]},
+                    'correct_answer': 'a,b,c',
+                    'explanation': 'The text confirms all three: Tom writes code, he works at Electronic Arts, and he is a game developer.',
+                    'translations': {
+                        'es': {'question': '¿Qué sabemos sobre Tom?'},
+                        'it': {'question': 'Cosa sappiamo di Tom?'},
+                    },
+                },
+            ],
             'Meeting the new colleague': [
                 {
                     'type': ExerciseType.VOCABULARY,
@@ -1022,6 +1107,227 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'translations': {
                         'es': {'question': '¿Qué es verdad sobre Anna?'},
                         'it': {'question': 'Cosa è vero riguardo ad Anna?'},
+                    },
+                },
+            ],
+            'Talking about code': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'line',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A single row of code in a file.',
+                        'example': 'The bug is on line 42.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'línea', 'meaning': 'Una sola fila de código en un archivo.', 'example': 'The bug is on line 42.'}},
+                        'it': {'options': {'word': 'riga', 'meaning': 'Una singola riga di codice in un file.', 'example': 'The bug is on line 42.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'function',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A block of code that does a specific task.',
+                        'example': 'This function calculates the score.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'función', 'meaning': 'Un bloque de código que realiza una tarea específica.', 'example': 'This function calculates the score.'}},
+                        'it': {'options': {'word': 'funzione', 'meaning': 'Un blocco di codice che svolge un compito specifico.', 'example': 'This function calculates the score.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'feature',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A piece of functionality in a product.',
+                        'example': 'We are building a new login feature.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'funcionalidad', 'meaning': 'Una parte de la funcionalidad de un producto.', 'example': 'We are building a new login feature.'}},
+                        'it': {'options': {'word': 'funzionalità', 'meaning': 'Una parte della funzionalità di un prodotto.', 'example': 'We are building a new login feature.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'Where is the code for the log in feature? It ___ in line 57.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'is'},
+                        {'key': 'b', 'text': 'are'},
+                        {'key': 'c', 'text': 'am'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': 'Use "is" with "it" — the third person singular form of "to be".',
+                    'translations': {
+                        'es': {'question': '¿Dónde está el código para la función de inicio de sesión? ___ en la línea 57.'},
+                        'it': {'question': 'Dove si trova il codice per la funzionalità di login? ___ alla riga 57.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.FILL_GAP,
+                    'question': 'What does this function do? It prints ___ world.',
+                    'correct_answer': 'Hello',
+                    'explanation': '"Hello world" is the classic first program — it just prints a greeting.',
+                    'translations': {
+                        'es': {'question': '¿Qué hace esta función? Imprime ___ world.'},
+                        'it': {'question': 'Cosa fa questa funzione? Stampa ___ world.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'file',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A document that stores code or data on a computer.',
+                        'example': 'Open the file called index.js.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'archivo', 'meaning': 'Un documento que almacena código o datos en un ordenador.', 'example': 'Open the file called index.js.'}},
+                        'it': {'options': {'word': 'file', 'meaning': 'Un documento che memorizza codice o dati su un computer.', 'example': 'Open the file called index.js.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'folder',
+                    'options': {
+                        'word_type': 'noun',
+                        'meaning': 'A directory that contains files or other folders.',
+                        'example': 'All the tests are in the /tests folder.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'carpeta', 'meaning': 'Un directorio que contiene archivos u otras carpetas.', 'example': 'All the tests are in the /tests folder.'}},
+                        'it': {'options': {'word': 'cartella', 'meaning': 'Una directory che contiene file o altre cartelle.', 'example': 'All the tests are in the /tests folder.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'test',
+                    'options': {
+                        'word_type': 'noun / verb',
+                        'meaning': 'Code that checks other code works correctly.',
+                        'example': 'I need to write a test for this function.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'prueba / probar', 'meaning': 'Código que verifica que otro código funciona correctamente.', 'example': 'I need to write a test for this function.'}},
+                        'it': {'options': {'word': 'test / testare', 'meaning': 'Codice che verifica che altro codice funzioni correttamente.', 'example': 'I need to write a test for this function.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'What does the new file do?',
+                    'content': 'The code in this folder is related to the new game project. The new file will add tests for the game.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'It has the game code'},
+                        {'key': 'b', 'text': 'It has the tests for the game'},
+                        {'key': 'c', 'text': 'It has the documentation for the game'},
+                    ]},
+                    'correct_answer': 'b',
+                    'explanation': 'The text says "the new file will add tests for the game".',
+                    'translations': {
+                        'es': {'question': '¿Qué hace el nuevo archivo?'},
+                        'it': {'question': 'Cosa fa il nuovo file?'},
+                    },
+                },
+            ],
+            'Interacting with colleagues': [
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'new',
+                    'options': {
+                        'word_type': 'adjective',
+                        'meaning': 'Use new to describe someone or something that has just arrived or started.',
+                        'example': 'Anna is the new developer on our team.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'nuevo/a', 'meaning': 'Usa new para describir a alguien o algo que acaba de llegar o empezar.', 'example': 'Anna is the new developer on our team.'}},
+                        'it': {'options': {'word': 'nuovo/a', 'meaning': 'Usa new per descrivere qualcuno o qualcosa che è appena arrivato o iniziato.', 'example': 'Anna is the new developer on our team.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.FILL_GAP,
+                    'question': '_____ you the new product manager? No, that\'s Sam. I\'m the new frontend developer.',
+                    'correct_answer': 'Are',
+                    'explanation': 'Use "Are" to form a yes/no question with "you".',
+                    'translations': {
+                        'es': {'question': '_____ usted el nuevo product manager? No, ese es Sam. Soy el nuevo desarrollador frontend.'},
+                        'it': {'question': '_____ tu il nuovo product manager? No, quello è Sam. Sono il nuovo sviluppatore frontend.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ["What's", 'the', 'name', 'of', 'the', 'new', 'UX', 'designer', '?']},
+                    'correct_answer': "What's the name of the new UX designer ?",
+                    'explanation': 'Question word + verb + subject for an information question.',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'know',
+                    'options': {
+                        'word_type': 'verb',
+                        'meaning': 'To have information or be aware of something.',
+                        'example': 'I don\'t know where the documentation is.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'saber / conocer', 'meaning': 'Tener información o ser consciente de algo.', 'example': 'I don\'t know where the documentation is.'}},
+                        'it': {'options': {'word': 'sapere / conoscere', 'meaning': 'Avere informazioni o essere a conoscenza di qualcosa.', 'example': 'I don\'t know where the documentation is.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'yes',
+                    'options': {
+                        'word_type': 'adverb',
+                        'meaning': 'Use yes to give a positive answer.',
+                        'example': 'Yes, I know how to use Git.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'sí', 'meaning': 'Usa yes para dar una respuesta positiva.', 'example': 'Yes, I know how to use Git.'}},
+                        'it': {'options': {'word': 'sì', 'meaning': 'Usa yes per dare una risposta positiva.', 'example': 'Yes, I know how to use Git.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'no',
+                    'options': {
+                        'word_type': 'adverb',
+                        'meaning': 'Use no to give a negative answer.',
+                        'example': 'No, I haven\'t pushed the changes yet.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'no', 'meaning': 'Usa no para dar una respuesta negativa.', 'example': 'No, I haven\'t pushed the changes yet.'}},
+                        'it': {'options': {'word': 'no', 'meaning': 'Usa no per dare una risposta negativa.', 'example': 'No, I haven\'t pushed the changes yet.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'Does the new developer know where the documentation is?',
+                    'content': 'Hey, I am the new developer. I\'m from Barcelona. Where is the documentation?',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Yes'},
+                        {'key': 'b', 'text': 'No'},
+                    ]},
+                    'correct_answer': 'No',
+                    'explanation': 'The developer asks "Where is the documentation?" — they do not know where it is.',
+                    'translations': {
+                        'es': {'question': '¿Sabe el nuevo desarrollador dónde está la documentación?'},
+                        'it': {'question': 'Il nuovo sviluppatore sa dove si trova la documentazione?'},
                     },
                 },
             ],
