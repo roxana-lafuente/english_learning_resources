@@ -25,6 +25,9 @@ class TopicOut(BaseModel):
     order_index: int
     lesson_count: int
     level: Optional[str] = None
+    completed: bool = False
+    total_exercises: int = 0
+    completed_exercises: int = 0
 
 
 class TopicListOut(BaseModel):

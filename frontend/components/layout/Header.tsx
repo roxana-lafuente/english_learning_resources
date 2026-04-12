@@ -57,8 +57,8 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700">
           {status === "authenticated" ? (
             <>
-              <Link href="/topics" className="hover:text-[rgb(255,55,1)] transition-colors">
-                Topics
+              <Link href="/learn" className="hover:text-[rgb(255,55,1)] transition-colors">
+                Learn
               </Link>
               <Link href="/leaderboard" className="hover:text-[rgb(255,55,1)] transition-colors">
                 Leaderboard

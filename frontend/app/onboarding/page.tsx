@@ -56,7 +56,7 @@ export default function OnboardingPage() {
       .then((r) => r.json())
       .then((user) => {
         if (user.level) {
-          router.replace("/topics");
+          router.replace("/learn");
         } else {
           setScreen("choose");
         }
@@ -77,7 +77,7 @@ export default function OnboardingPage() {
         body: JSON.stringify({ level }),
       });
       if (!res.ok) throw new Error();
-      router.push("/topics");
+      router.push("/learn");
     } catch {
       setError("Something went wrong. Please try again.");
       setSaving(false);

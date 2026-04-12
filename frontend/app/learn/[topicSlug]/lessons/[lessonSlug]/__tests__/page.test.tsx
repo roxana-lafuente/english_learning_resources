@@ -103,7 +103,7 @@ describe("empty exercise list", () => {
       await screen.findByRole("heading", { name: /no exercises for your level/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /update my level/i })).toHaveAttribute("href", "/onboarding");
-    expect(screen.getByRole("link", { name: /back to topic/i })).toHaveAttribute("href", "/topics/topic-1");
+    expect(screen.getByRole("link", { name: /back to topic/i })).toHaveAttribute("href", "/learn/topic-1");
   });
 });
 

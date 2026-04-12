@@ -33,10 +33,10 @@ LEVEL_TO_CEFR: dict[str, CEFRLevel] = {
 
 # Short base description per topic; the seed appends the level label at runtime.
 TOPIC_BASE_DESCRIPTIONS: dict[str, str] = {
-    "Greetings and Introductions": "Introduce yourself and greet colleagues with confidence in English.",
+    "Greetings and Introductions": "Introduce yourself and greet colleagues.",
     "Talking about your work": "Describe your role, responsibilities, and current projects clearly.",
     "Asking basic information": "Ask and answer common workplace questions naturally.",
-    "Daily standup": "Report your progress, plans, and blockers clearly in your team's daily standup.",
+    "Daily standup": "Report your progress, plans, and blockers clearly.",
     "Making suggestions": "Propose ideas and offer suggestions politely and effectively.",
     "Sprint review": "Present sprint results and gather feedback from stakeholders.",
     "Sprint planning": "Discuss goals, estimates, and priorities to kick off a sprint.",
@@ -46,6 +46,38 @@ TOPIC_BASE_DESCRIPTIONS: dict[str, str] = {
     "Pair programming": "Collaborate effectively while writing code together with a colleague.",
     "Backlog grooming": "Clarify requirements, estimate effort, and align on scope before a sprint.",
     "Technical writing": "Write clear commit messages, PR descriptions, and technical documentation.",
+}
+
+TOPIC_DESCRIPTIONS_ES: dict[str, str] = {
+    "Greetings and Introductions": "Preséntate y saluda a tus compañeros de trabajo.",
+    "Talking about your work": "Describe tu rol, responsabilidades y proyectos actuales con claridad.",
+    "Asking basic information": "Haz y responde preguntas comunes en el entorno laboral de forma natural.",
+    "Daily standup": "Comunica tu progreso, planes y bloqueos de forma clara.",
+    "Making suggestions": "Propón ideas y haz sugerencias de manera educada y efectiva.",
+    "Sprint review": "Presenta los resultados del sprint y recoge feedback de los stakeholders.",
+    "Sprint planning": "Habla sobre objetivos, estimaciones y prioridades para iniciar un sprint.",
+    "Retrospective": "Reflexiona sobre qué fue bien, qué no, y qué mejorar en el próximo sprint.",
+    "1:1 with manager": "Ten reuniones individuales productivas: comparte avances, pide feedback y crece.",
+    "Code review discussion": "Da y recibe feedback de revisión de código de forma profesional y constructiva.",
+    "Pair programming": "Colabora eficazmente mientras escribes código junto a un compañero.",
+    "Backlog grooming": "Aclara requisitos, estima esfuerzo y alinea el alcance antes de un sprint.",
+    "Technical writing": "Escribe mensajes de commit, descripciones de PR y documentación técnica clara.",
+}
+
+TOPIC_DESCRIPTIONS_IT: dict[str, str] = {
+    "Greetings and Introductions": "Presentati e saluta i tuoi colleghi di lavoro.",
+    "Talking about your work": "Descrivi il tuo ruolo, le responsabilità e i progetti attuali con chiarezza.",
+    "Asking basic information": "Fai e rispondi a domande comuni in ambito lavorativo in modo naturale.",
+    "Daily standup": "Comunica i tuoi progressi, i piani e i blocchi in modo chiaro.",
+    "Making suggestions": "Proponi idee e fai suggerimenti in modo educato ed efficace.",
+    "Sprint review": "Presenta i risultati dello sprint e raccogli feedback dagli stakeholder.",
+    "Sprint planning": "Discuti obiettivi, stime e priorità per avviare uno sprint.",
+    "Retrospective": "Rifletti su cosa ha funzionato, cosa no e cosa migliorare nel prossimo sprint.",
+    "1:1 with manager": "Conduci riunioni individuali produttive: condividi aggiornamenti, chiedi feedback e cresci.",
+    "Code review discussion": "Dai e ricevi feedback sulla revisione del codice in modo professionale e costruttivo.",
+    "Pair programming": "Collabora in modo efficace mentre scrivi codice insieme a un collega.",
+    "Backlog grooming": "Chiarisci i requisiti, stima lo sforzo e allinea lo scope prima di uno sprint.",
+    "Technical writing": "Scrivi commit message, descrizioni di PR e documentazione tecnica chiara.",
 }
 
 # ---------------------------------------------------------------------------
@@ -1785,6 +1817,8 @@ def seed_exercises() -> None:
                 # --- Upsert topic by slug ---
                 base_desc = TOPIC_BASE_DESCRIPTIONS.get(topic_title, "")
                 description = base_desc if base_desc else None
+                desc_es = TOPIC_DESCRIPTIONS_ES.get(topic_title) or None
+                desc_it = TOPIC_DESCRIPTIONS_IT.get(topic_title) or None
                 topic_slug = f"{_make_slug(topic_title)}-{band}"
                 topic = db.query(Topic).filter(Topic.slug == topic_slug).first()
                 if topic is None:
@@ -1792,6 +1826,8 @@ def seed_exercises() -> None:
                         title=topic_title,
                         slug=topic_slug,
                         description=description,
+                        description_es=desc_es,
+                        description_it=desc_it,
                         level=LEVEL_TO_CEFR[band],
                         order_index=order_index,
                     )
@@ -1800,6 +1836,8 @@ def seed_exercises() -> None:
                 else:
                     topic.title = topic_title
                     topic.description = description
+                    topic.description_es = desc_es
+                    topic.description_it = desc_it
                     topic.order_index = order_index
                     topic.level = LEVEL_TO_CEFR[band]
                 db.flush()

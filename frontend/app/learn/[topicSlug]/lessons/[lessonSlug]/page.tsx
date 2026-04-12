@@ -129,6 +129,38 @@ export default function LessonPage() {
     }
   }, [currentIndex, exercises]);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isFinished) return;
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      const ex = exercises[currentIndex];
+      if (!ex) return;
+
+      if (e.key === "Enter") {
+        if (ex.type === "theory" || ex.type === "vocabulary") {
+          handleGotIt();
+        } else if (feedback) {
+          handleNext();
+        }
+        return;
+      }
+
+      // a/b/c shortcuts for multiple choice
+      if (ex.type === "multiple_choice" && !feedback) {
+        const pressed = e.key.toLowerCase();
+        const opts = (ex.options as { options: { key: string; text: string }[] } | null)?.options ?? [];
+        const match = opts.find((o) => o.key.toLowerCase() === pressed);
+        if (match) {
+          setUserAnswer(match.key);
+          submitAnswer(match.key);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [currentIndex, exercises, feedback, submitting, isFinished]);
+
   const handleReorderPick = (word: string, idx: number) => {
     if (feedback) return;
     const newAvailable = reorderAvailable.filter((_, i) => i !== idx);
@@ -185,14 +217,11 @@ export default function LessonPage() {
     setUserAnswer(newKeys.join(","));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!userAnswer || submitting) return;
-
+  const submitAnswer = async (answer: string) => {
+    if (!answer || submitting) return;
     setSubmitting(true);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];
-
     try {
       const res = await fetch(`${apiUrl}/api/v1/exercises/${currentExercise.id}/submit`, {
         method: "POST",
@@ -200,9 +229,8 @@ export default function LessonPage() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${session?.accessToken}`,
         },
-        body: JSON.stringify({ user_answer: userAnswer }),
+        body: JSON.stringify({ user_answer: answer }),
       });
-
       if (!res.ok) throw new Error("Failed to submit answer");
       const data: Feedback = await res.json();
       setFeedback(data);
@@ -211,6 +239,11 @@ export default function LessonPage() {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitAnswer(userAnswer);
   };
 
   const completeLesson = () => {
@@ -264,7 +297,7 @@ export default function LessonPage() {
       <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
         <div className="text-center">
           <p className="text-red-500 mb-4">{error}</p>
-          <Link href={`/topics/${topicSlug}`} className="text-[rgb(255,55,1)] font-semibold hover:underline">
+          <Link href={`/learn/${topicSlug}`} className="text-[rgb(255,55,1)] font-semibold hover:underline">
             ← Back to topic
           </Link>
         </div>
@@ -292,7 +325,7 @@ export default function LessonPage() {
                 Update my level
               </Link>
               <Link
-                href={`/topics/${topicSlug}`}
+                href={`/learn/${topicSlug}`}
                 className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-3 text-[15px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
               >
                 Back to topic
@@ -354,7 +387,7 @@ export default function LessonPage() {
             </p>
             {passed ? (
               <Link
-                href={`/topics/${topicSlug}`}
+                href={`/learn/${topicSlug}`}
                 className="block w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
               >
                 Continue learning
@@ -376,7 +409,7 @@ export default function LessonPage() {
                   Try again
                 </button>
                 <Link
-                  href={`/topics/${topicSlug}`}
+                  href={`/learn/${topicSlug}`}
                   className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
                 >
                   Back to lessons
@@ -402,13 +435,13 @@ export default function LessonPage() {
             <div className="flex justify-between items-center mb-2 text-sm font-semibold text-neutral-400">
               <span>Exercise {currentIndex + 1} of {exercises.length}</span>
               <span>
-                {Math.round((currentIndex / exercises.length) * 100)}%
+                {Math.round(((currentIndex + 1) / exercises.length) * 100)}%
               </span>
             </div>
             <div className="w-full h-3 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
               <div
                 className="h-full bg-[rgb(255,55,1)] transition-all duration-500"
-                style={{ width: `${(currentIndex / exercises.length) * 100}%` }}
+                style={{ width: `${((currentIndex + 1) / exercises.length) * 100}%` }}
               />
             </div>
           </div>
@@ -504,19 +537,19 @@ export default function LessonPage() {
                 ) : (
                   <div className="space-y-4">
                     <div className="rounded-2xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-6 py-6">
-                      <div className="flex items-center gap-3 mb-4">
+                      <div className="flex items-center gap-3 mb-1">
                         <span className="text-[32px] font-extrabold text-neutral-900">
                           {currentExercise.question.charAt(0).toUpperCase() + currentExercise.question.slice(1)}
-                          {currentExercise.translation?.word && (
-                            <span className="text-[24px] font-semibold text-neutral-500 italic ml-2">
-                              ({currentExercise.translation.word})
-                            </span>
-                          )}
                         </span>
                         <span className="text-[13px] font-semibold text-[rgb(255,55,1)] bg-[rgb(255,239,234)] px-2.5 py-1 rounded-full">
                           {(currentExercise.options as { word_type?: string } | null)?.word_type}
                         </span>
                       </div>
+                      {currentExercise.translation?.word && (
+                        <p className="text-[20px] font-semibold text-neutral-500 italic mb-4">
+                          {currentExercise.translation.word.charAt(0).toUpperCase() + currentExercise.translation.word.slice(1).toLowerCase()}
+                        </p>
+                      )}
                       {currentExercise.translation?.meaning ? (
                         <div className="mb-4">
                           <p className="text-[16px] text-neutral-900 font-medium leading-relaxed">
@@ -552,7 +585,7 @@ export default function LessonPage() {
                   disabled={submitting}
                   className="mt-8 w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50"
                 >
-                  {submitting ? "Saving…" : currentIndex < exercises.length - 1 ? "Got it — next" : "Got it — finish"}
+                  {submitting ? "Saving…" : currentIndex < exercises.length - 1 ? "Next" : "Finish"}
                 </button>
               </>
             ) : null}
@@ -731,7 +764,7 @@ export default function LessonPage() {
                     onClick={handleNext}
                     className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
                   >
-                    {currentIndex < exercises.length - 1 ? "Next exercise" : "Finish lesson"}
+                    {currentIndex < exercises.length - 1 ? "Next" : "Finish"}
                   </button>
                 </>
               )}

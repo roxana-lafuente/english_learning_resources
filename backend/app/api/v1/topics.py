@@ -13,15 +13,31 @@ from app.models.attempt import Attempt
 from app.models.exercise import Exercise
 from app.models.lesson import Lesson
 from app.models.topic import Topic
-from app.models.user import CEFRLevel, User
+from app.models.user import CEFRLevel, NativeLanguage, User
 from app.schemas.topics import LessonListOut, LessonOut, TopicListOut, TopicOut
 from app.services.scoring import award_lesson
+
+_TRANSLATION_LEVELS = {CEFRLevel.A1, CEFRLevel.A2}
+
+
+def _topic_description(topic: Topic, user: Optional[User]) -> Optional[str]:
+    """Return the description in the user's native language for A1/A2 users."""
+    if (
+        user
+        and user.level in _TRANSLATION_LEVELS
+        and user.native_language is not None
+    ):
+        if user.native_language == NativeLanguage.ES and topic.description_es:
+            return topic.description_es
+        if user.native_language == NativeLanguage.IT and topic.description_it:
+            return topic.description_it
+    return topic.description
 
 router = APIRouter(prefix="/api/v1/topics", tags=["topics"])
 
 
 def _topics_for_level(
-    db: Session, level: Optional[CEFRLevel]
+    db: Session, level: Optional[CEFRLevel], user: Optional[User] = None
 ) -> list[TopicOut]:
     q = (
         db.query(Topic, func.count(Lesson.id).label("lesson_count"))
@@ -32,15 +48,57 @@ def _topics_for_level(
     if level is not None:
         q = q.filter(Topic.level == level)
     rows = q.all()
+
+    # Build a completion map per topic for the current user.
+    completed_topic_ids: set[uuid.UUID] = set()
+    if user and rows:
+        topic_ids = [topic.id for topic, _ in rows]
+        # For each topic: count total exercises and correctly-answered ones.
+        total_rows = (
+            db.query(
+                Lesson.topic_id,
+                func.count(Exercise.id).label("total"),
+            )
+            .join(Exercise, Exercise.lesson_id == Lesson.id)
+            .filter(Lesson.topic_id.in_(topic_ids))
+            .group_by(Lesson.topic_id)
+            .all()
+        )
+        correct_rows = (
+            db.query(
+                Lesson.topic_id,
+                func.count(func.distinct(Attempt.exercise_id)).label("correct"),
+            )
+            .join(Exercise, Exercise.lesson_id == Lesson.id)
+            .join(Attempt, Attempt.exercise_id == Exercise.id)
+            .filter(
+                Attempt.user_id == user.id,
+                Attempt.is_correct.is_(True),
+                Lesson.topic_id.in_(topic_ids),
+            )
+            .group_by(Lesson.topic_id)
+            .all()
+        )
+        total_map = {r.topic_id: r.total for r in total_rows}
+        correct_map = {r.topic_id: r.correct for r in correct_rows}
+        for topic, _ in rows:
+            total = total_map.get(topic.id, 0)
+            correct = correct_map.get(topic.id, 0)
+            if total > 0 and correct >= math.ceil(total * 0.6):
+                completed_topic_ids.add(topic.id)
+
     return [
         TopicOut(
             id=topic.id,
             title=topic.title,
             slug=topic.slug,
-            description=topic.description,
+            description=_topic_description(topic, user),
             order_index=topic.order_index,
             lesson_count=lesson_count,
             level=topic.level.value if topic.level else None,
+            completed=topic.id in completed_topic_ids,
+            total_exercises=total_map.get(topic.id, 0),
+            completed_exercises=correct_map.get(topic.id, 0),
         )
         for topic, lesson_count in rows
     ]
@@ -54,8 +112,8 @@ def list_topics(
     current_level = current_user.level if current_user else None
     upcoming_level = next_cefr_level(current_level) if current_level else None
 
-    topics = _topics_for_level(db, current_level)
-    upcoming = _topics_for_level(db, upcoming_level)
+    topics = _topics_for_level(db, current_level, current_user)
+    upcoming = _topics_for_level(db, upcoming_level, current_user)
 
     return TopicListOut(topics=topics, upcoming_topics=upcoming)
 

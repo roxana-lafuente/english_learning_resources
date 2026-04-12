@@ -7,6 +7,7 @@ import { useState } from "react";
 
 export default function SignupPage() {
   const router = useRouter();
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -26,7 +27,7 @@ export default function SignupPage() {
     const res = await fetch(`${apiUrl}/api/v1/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, name: name.trim() }),
     });
 
     if (!res.ok) {
@@ -53,7 +54,7 @@ export default function SignupPage() {
       setError("Account created but sign-in failed. Please log in.");
       router.push("/login");
     } else {
-      router.push("/onboarding");
+      router.push("/welcome");
     }
   }
 
@@ -71,7 +72,7 @@ export default function SignupPage() {
         <div className="flex flex-col gap-3 mb-6">
           <button
             type="button"
-            onClick={() => signIn("google", { callbackUrl: "/onboarding" })}
+            onClick={() => signIn("google", { callbackUrl: "/welcome" })}
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <GoogleIcon />
@@ -80,7 +81,7 @@ export default function SignupPage() {
           <button
             type="button"
             onClick={() =>
-              signIn("microsoft-entra-id", { callbackUrl: "/onboarding" })
+              signIn("microsoft-entra-id", { callbackUrl: "/welcome" })
             }
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
@@ -109,6 +110,25 @@ export default function SignupPage() {
               {error}
             </div>
           )}
+
+          <div>
+            <label
+              htmlFor="name"
+              className="block text-sm font-medium text-neutral-700 mb-1"
+            >
+              Name
+            </label>
+            <input
+              id="name"
+              type="text"
+              autoComplete="name"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full rounded-xl border border-neutral-200 px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-[rgb(255,55,1)] focus:border-transparent"
+              placeholder="Your name"
+            />
+          </div>
 
           <div>
             <label

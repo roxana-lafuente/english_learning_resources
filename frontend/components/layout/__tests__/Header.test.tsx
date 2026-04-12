@@ -23,7 +23,7 @@ describe("Header", () => {
   it("renders navigation links", () => {
     render(<Header />);
     expect(screen.getByRole("link", { name: /how it works/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /topics/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /learn/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /pricing/i })).toBeInTheDocument();
   });
 });

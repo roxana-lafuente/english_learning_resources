@@ -19,6 +19,9 @@ type Topic = {
   order_index: number;
   lesson_count: number;
   level: string | null;
+  completed: boolean;
+  total_exercises: number;
+  completed_exercises: number;
 };
 
 // ---------------------------------------------------------------------------
@@ -28,7 +31,7 @@ type Topic = {
 const TOPIC_ICONS: Record<string, React.ReactNode> = {
   "Greetings and Introductions": (
     <svg viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-      <path d="M21 6.5c0-.83-.67-1.5-1.5-1.5h-15C3.67 5 3 5.67 3 6.5v11c0 .83.67 1.5 1.5 1.5h15c.83 0 1.5-.67 1.5-1.5v-11zM12 13c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6 4H6v-.57c0-1.29 2.01-2.43 6-2.43s6 1.14 6 2.43V17z" />
+      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
     </svg>
   ),
   "Talking about your work": (
@@ -152,7 +155,41 @@ export default function TopicsPage() {
         <div className="mx-auto max-w-6xl">
           {/* Header */}
           <div className="mb-12">
-            <h1 className="text-[40px] font-extrabold text-neutral-900 mb-3">
+            {/* Level progress bar */}
+            {(() => {
+              const totalEx = topics.reduce((s, t) => s + t.total_exercises, 0);
+              const doneEx = topics.reduce((s, t) => s + t.completed_exercises, 0);
+              const currentLevel = topics[0]?.level ?? null;
+              const nextLevel = upcomingTopics[0]?.level ?? null;
+              if (totalEx === 0 || !currentLevel) return null;
+              const pct = Math.min(100, Math.round((doneEx / totalEx) * 100));
+              return (
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[14px] font-bold text-neutral-700 uppercase tracking-wide">
+                      {currentLevel} Progress
+                    </span>
+                    <span className="text-[13px] font-semibold text-neutral-400">
+                      {doneEx} / {totalEx} exercises
+                    </span>
+                  </div>
+                  <div className="h-3 w-full rounded-full bg-neutral-200 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-[rgb(255,55,1)] transition-all duration-500"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                  {nextLevel && (
+                    <div className="flex justify-between mt-1.5 text-[12px] text-neutral-400 font-medium">
+                      <span>{currentLevel}</span>
+                      <span>{nextLevel}</span>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+
+            <h1 className="text-[40px] font-extrabold text-neutral-900 mb-3 mt-10">
               Learning paths
             </h1>
             <p className="text-[18px] text-neutral-500">
@@ -201,34 +238,52 @@ export default function TopicsPage() {
 
 function TopicCard({ topic }: { topic: Topic }) {
   return (
-    <Link href={`/topics/${topic.slug}`}>
-      <div className="flex flex-col rounded-2xl border-2 border-[#f8d7cc] bg-white p-8 transition-all duration-200 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] group cursor-pointer">
-        <div className="flex items-start justify-between mb-1">
-          <IconBadge>
+    <Link href={`/learn/${topic.slug}`}>
+      <div className={`relative flex flex-col rounded-2xl border-2 p-8 transition-all duration-200 hover:shadow-md hover:scale-[1.02] active:scale-[0.98] group cursor-pointer ${
+        topic.completed
+          ? "border-emerald-300 bg-emerald-50 hover:border-emerald-400"
+          : "border-[#f8d7cc] bg-white hover:border-[rgb(255,55,1)]"
+      }`}>
+        {topic.level && (
+          <span className={`absolute -top-4 right-6 px-3 py-1 rounded-full shadow-sm text-[13px] font-extrabold text-white tracking-wide ${
+            topic.completed ? "bg-emerald-700" : "bg-[rgb(255,55,1)]"
+          }`}>
+            {topic.level}
+          </span>
+        )}
+        <div className="flex items-center gap-4 mb-4">
+          <div className={`w-16 h-16 shrink-0 rounded-full flex items-center justify-center ${
+            topic.completed
+              ? "bg-emerald-100 text-emerald-700"
+              : "bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+          }`}>
             {TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}
-          </IconBadge>
-          {topic.level && (
-            <span className="text-[13px] font-bold px-2.5 py-1 rounded-full bg-[#fff3ef] text-[rgb(255,55,1)]">
-              {topic.level}
-            </span>
-          )}
+          </div>
+          <h2 className="text-[20px] font-bold text-[#1a1a1a] leading-snug">
+            {topic.title}
+          </h2>
         </div>
-
-        <h2 className="text-[22px] font-bold text-[#1a1a1a] mb-2">
-          {topic.title}
-        </h2>
         <p className="text-[16px] text-neutral-600 leading-relaxed mb-6 flex-1">
           {topic.description}
         </p>
 
         <div className="flex items-center justify-between text-[15px] text-neutral-500">
           <span>{topic.lesson_count} lesson{topic.lesson_count !== 1 ? "s" : ""}</span>
-          <span className="flex items-center gap-1 text-[rgb(255,55,1)] font-semibold group-hover:gap-2 transition-all">
-            Start
-            <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
-              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
-            </svg>
-          </span>
+          {topic.completed ? (
+            <span className="flex items-center gap-1 text-emerald-700 font-semibold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" width={16} height={16}>
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Completed
+            </span>
+          ) : (
+            <span className="flex items-center gap-1 text-[rgb(255,55,1)] font-semibold group-hover:gap-2 transition-all">
+              Start
+              <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+              </svg>
+            </span>
+          )}
         </div>
       </div>
     </Link>

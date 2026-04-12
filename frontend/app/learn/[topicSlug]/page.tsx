@@ -106,7 +106,7 @@ export default function TopicDetailPage() {
         <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
           <div className="text-center">
             <p className="text-neutral-500 mb-4">{error}</p>
-            <Link href="/topics" className="text-[rgb(255,55,1)] font-semibold hover:underline">
+            <Link href="/learn" className="text-[rgb(255,55,1)] font-semibold hover:underline">
               ← Back to topics
             </Link>
           </div>
@@ -124,7 +124,7 @@ export default function TopicDetailPage() {
         <div className="mx-auto max-w-2xl">
           {/* Back */}
           <Link
-            href="/topics"
+            href="/learn"
             className="inline-flex items-center gap-1 text-sm font-medium text-neutral-500 hover:text-neutral-800 transition-colors mb-10"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
@@ -155,7 +155,7 @@ export default function TopicDetailPage() {
               {detail.lessons.map((lesson, i) => (
                 <Link
                   key={lesson.id}
-                  href={`/topics/${detail.topic_slug}/lessons/${lesson.slug}`}
+                  href={`/learn/${detail.topic_slug}/lessons/${lesson.slug}`}
                   className={`flex items-center justify-between rounded-2xl border-2 px-7 py-5 hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 ${
                     lesson.completed
                       ? "border-emerald-300 bg-emerald-50 hover:border-emerald-400"

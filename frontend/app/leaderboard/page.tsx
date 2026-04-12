@@ -59,12 +59,19 @@ export default function LeaderboardPage() {
               {entries.map((entry) => (
                 <div
                   key={entry.rank}
-                  className={`flex items-center gap-5 rounded-2xl border-2 px-6 py-4 ${
+                  className={`relative flex items-center gap-5 rounded-2xl border-2 px-6 py-4 ${
                     entry.is_me
                       ? "border-[rgb(255,55,1)] bg-[#fff5f2]"
                       : "border-[#f8d7cc] bg-white"
                   }`}
                 >
+                  {entry.rank === 1 && (
+                    <span className="absolute -top-4 -left-4 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
+                      <svg viewBox="0 0 24 24" fill="currentColor" width={18} height={18} className="text-amber-400">
+                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
+                      </svg>
+                    </span>
+                  )}
                   {/* Rank */}
                   <span className="w-8 shrink-0 text-center text-[17px] font-extrabold text-neutral-400">
                     {entry.rank}
