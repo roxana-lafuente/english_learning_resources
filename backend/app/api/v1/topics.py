@@ -51,6 +51,8 @@ def _topics_for_level(
 
     # Build a completion map per topic for the current user.
     completed_topic_ids: set[uuid.UUID] = set()
+    total_map: dict[uuid.UUID, int] = {}
+    correct_map: dict[uuid.UUID, int] = {}
     if user and rows:
         topic_ids = [topic.id for topic, _ in rows]
         # For each topic: count total exercises and correctly-answered ones.

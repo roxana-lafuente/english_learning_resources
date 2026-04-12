@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.topic import Topic
 from app.models.user import CEFRLevel, SubscriptionStatus, User
@@ -13,7 +14,7 @@ from app.models.user import CEFRLevel, SubscriptionStatus, User
 
 @pytest.fixture
 def topic_a1(db: Session) -> Topic:
-    t = Topic(title="Daily Standup", order_index=0, level=CEFRLevel.A1)
+    t = Topic(title="Daily Standup", slug="daily-standup-a1", order_index=0, level=CEFRLevel.A1)
     db.add(t)
     db.flush()
     return t
@@ -21,7 +22,7 @@ def topic_a1(db: Session) -> Topic:
 
 @pytest.fixture
 def topic_b2(db: Session) -> Topic:
-    t = Topic(title="Code Reviews", order_index=1, level=CEFRLevel.B2)
+    t = Topic(title="Code Reviews", slug="code-reviews-b2", order_index=1, level=CEFRLevel.B2)
     db.add(t)
     db.flush()
     return t
@@ -115,7 +116,7 @@ class TestListTopics:
         from app.dependencies.auth import get_optional_user
         from app.main import app
 
-        a2_topic = Topic(title="Daily Standup", order_index=10, level=CEFRLevel.A2)
+        a2_topic = Topic(title="Daily Standup A2", slug="daily-standup-a2", order_index=10, level=CEFRLevel.A2)
         db.add(a2_topic)
         db.flush()
 
@@ -145,3 +146,89 @@ class TestListTopics:
         data = resp.json()
         assert str(topic_a1.id) in {t["id"] for t in data["topics"]}
         assert str(a2_topic.id) in {t["id"] for t in data["upcoming_topics"]}
+
+
+class TestLessonCompletion:
+    def test_lesson_shows_as_completed_after_answering_all_exercises_correctly(
+        self, db: Session
+    ) -> None:
+        """After a user submits correct answers for all exercises in a lesson,
+        the lesson should be returned as completed=true from the lessons endpoint."""
+        from app.database import get_db
+        from app.dependencies.auth import get_current_user, get_optional_user
+        from app.main import app
+        from app.services.auth import create_access_token
+
+        # Set up: topic, lesson, and 3 fill-gap exercises
+        topic = Topic(title="Blockers", slug="blockers-test", order_index=0, level=CEFRLevel.A1)
+        db.add(topic)
+        db.flush()
+
+        lesson = Lesson(
+            topic_id=topic.id,
+            title="Identifying blockers",
+            slug="blockers-test-identifying-blockers",
+            difficulty_level=1,
+        )
+        db.add(lesson)
+        db.flush()
+
+        exercises = []
+        for i in range(3):
+            ex = Exercise(
+                lesson_id=lesson.id,
+                type=ExerciseType.FILL_GAP,
+                question=f"Fill gap {i}",
+                correct_answer="answer",
+            )
+            db.add(ex)
+            exercises.append(ex)
+        db.flush()
+
+        # Set up a user and wire up the client
+        user = User(
+            email="completion@linguae.app",
+            subscription_status=SubscriptionStatus.FREE,
+            level=CEFRLevel.A1,
+        )
+        db.add(user)
+        db.flush()
+
+        def override_get_db():
+            yield db
+
+        def override_current_user():
+            return user
+
+        def override_optional_user():
+            return user
+
+        app.dependency_overrides[get_db] = override_get_db
+        app.dependency_overrides[get_current_user] = override_current_user
+        app.dependency_overrides[get_optional_user] = override_optional_user
+
+        token = create_access_token({"sub": str(user.id)})
+        headers = {"Authorization": f"Bearer {token}"}
+
+        with TestClient(app) as c:
+            # Before answering: lesson is not completed
+            resp = c.get(f"/api/v1/topics/{topic.slug}/lessons", headers=headers)
+            assert resp.status_code == 200
+            lesson_data = resp.json()["lessons"][0]
+            assert lesson_data["completed"] is False
+
+            # Submit correct answers for all exercises
+            for ex in exercises:
+                c.post(
+                    f"/api/v1/exercises/{ex.id}/submit",
+                    json={"user_answer": "answer"},
+                    headers=headers,
+                )
+
+            # After answering correctly: lesson should be completed
+            resp = c.get(f"/api/v1/topics/{topic.slug}/lessons", headers=headers)
+            assert resp.status_code == 200
+            lesson_data = resp.json()["lessons"][0]
+            assert lesson_data["completed"] is True
+
+        app.dependency_overrides.clear()

@@ -144,7 +144,7 @@ def client_level_a2(db: Session, user_a2: User) -> TestClient:
 
 @pytest.fixture
 def topic(db: Session) -> Topic:
-    t = Topic(title="Daily Standup", order_index=1, level=CEFRLevel.A1)
+    t = Topic(title="Daily Standup", slug="daily-standup-conftest", order_index=1, level=CEFRLevel.A1)
     db.add(t)
     db.flush()
     return t

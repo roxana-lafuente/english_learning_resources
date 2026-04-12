@@ -46,7 +46,7 @@ class TestRegister:
     def test_register_success(self, auth_client: TestClient) -> None:
         response = auth_client.post(
             "/api/v1/auth/register",
-            json={"email": "new@example.com", "password": "secret123"},
+            json={"email": "new@example.com", "password": "secret123", "name": "New User"},
         )
         assert response.status_code == 201
         data = response.json()
@@ -58,7 +58,7 @@ class TestRegister:
     def test_register_returns_jwt_for_new_user(self, auth_client: TestClient) -> None:
         response = auth_client.post(
             "/api/v1/auth/register",
-            json={"email": "jwt@example.com", "password": "pass1234"},
+            json={"email": "jwt@example.com", "password": "pass1234", "name": "JWT User"},
         )
         assert response.status_code == 201
         # Token must be non-empty
@@ -71,7 +71,7 @@ class TestRegister:
 
         response = auth_client.post(
             "/api/v1/auth/register",
-            json={"email": "taken@example.com", "password": "other"},
+            json={"email": "taken@example.com", "password": "other", "name": "Duplicate"},
         )
         assert response.status_code == 409
 
@@ -81,6 +81,16 @@ class TestRegister:
             json={"email": "not-an-email", "password": "secret123"},
         )
         assert response.status_code == 422
+
+    def test_register_native_language_is_null_so_welcome_screen_is_shown(
+        self, auth_client: TestClient
+    ) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={"email": "welcome@example.com", "password": "pass1234", "name": "Test"},
+        )
+        assert response.status_code == 201
+        assert response.json()["user"]["native_language"] is None
 
 
 # ---------------------------------------------------------------------------
@@ -219,6 +229,45 @@ class TestOAuthSignIn:
         )
         assert response.status_code == 200
         assert response.json()["user"]["provider"] == "microsoft"
+
+    def test_new_oauth_user_native_language_is_null_so_welcome_screen_is_shown(
+        self, auth_client: TestClient
+    ) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-welcome",
+                "email": "oauthwelcome@example.com",
+            },
+        )
+        assert response.status_code == 200
+        assert response.json()["user"]["native_language"] is None
+
+    def test_returning_oauth_user_native_language_preserved(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        from app.models.user import NativeLanguage
+
+        user = _create_user(
+            auth_db,
+            "returning-native@example.com",
+            provider=OAuthProvider.GOOGLE,
+            provider_account_id="g-native",
+        )
+        user.native_language = NativeLanguage.ES
+        auth_db.flush()
+
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-native",
+                "email": "returning-native@example.com",
+            },
+        )
+        assert response.status_code == 200
+        assert response.json()["user"]["native_language"] == "es"
 
     def test_invalid_provider_returns_400(self, auth_client: TestClient) -> None:
         response = auth_client.post(
