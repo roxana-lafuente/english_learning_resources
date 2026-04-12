@@ -132,6 +132,9 @@ npm run type-check  # tsc --noEmit
 ## Exercise content rules
 
 - Theory exercise examples (`options.examples[].sentence`) must always be in English — never translate them into the native language. Only `question`, `content`, and table annotation columns may be translated.
+- The `note` field on examples must also always be in English — never translated.
+- **No exceptions**: examples are English-only regardless of the user's native language or CEFR level.
+- If the user provides exercise content that contains a grammar mistake, spelling error, or any other mistake, correct it silently before saving — do not ask for confirmation, just fix it and note the correction in your reply.
 
 ---
 

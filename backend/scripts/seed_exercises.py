@@ -850,11 +850,6 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                                     ['An', 'Usa antes de palabras que comienzan con vocal.'],
                                     ['The', 'Usa para cosas específicas conocidas por todos.'],
                                 ],
-                                'examples': [
-                                    {'sentence': 'Trabajo en un escritorio.'},
-                                    {'sentence': 'Ella tiene una oficina.'},
-                                    {'sentence': 'La computadora es rápida.'},
-                                ]
                             },
                         },
                         'it': {
@@ -866,11 +861,6 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                                     ['An', 'Usa prima delle parole che iniziano con una vocale.'],
                                     ['The', 'Usa per cose specifiche note a tutti.'],
                                 ],
-                                'examples': [
-                                    {'sentence': 'Lavoro a una scrivania.'},
-                                    {'sentence': 'Lei ha un ufficio.'},
-                                    {'sentence': 'Il computer è veloce.'},
-                                ]
                             },
                         },
                     },
@@ -916,6 +906,243 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     'translations': {
                         'es': {'question': 'Yo _____________ un desarrollador de software.'},
                         'it': {'question': 'Io _____________ uno sviluppatore software.'},
+                    },
+                },
+            ],
+                        'Your working hours': [
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'Present simple: daily routines',
+                    'content': 'Use the ***present simple*** to talk about routines and habits — things you do regularly.\n\nThe verb changes depending on the subject. For ***he / she / it***, add ***-s*** or ***-es*** to the verb (e.g. start → starts, finish → finishes). For all other subjects, the verb stays the same.\n\nThere are more rules for other verbs — we will cover them in future lessons.',
+                    'options': {
+                        'table': [
+                            ['Subject', 'Verb form', 'Example'],
+                            ['I / You / We / They', 'start (no change)', 'I start work at 9am.'],
+                            ['He / She / It', 'start + s → starts', 'She starts work at 9am.'],
+                            ['He / She / It', 'finish + es → finishes', 'He finishes work at 5pm.'],
+                        ],
+                        'examples': [
+                            {'sentence': 'I start work at 9am.'},
+                            {'sentence': 'She finishes work at 5pm.'},
+                            {'sentence': 'We work from home on Fridays.'},
+                        ],
+                    },
+                    'correct_answer': 'understood',
+                    'explanation': 'Add -s/-es to the verb for he/she/it in the present simple.',
+                    'translations': {
+                        'es': {
+                            'question': 'Presente simple: rutinas diarias',
+                            'content': 'Usa el ***presente simple*** para hablar de rutinas y hábitos — cosas que haces regularmente.\n\nEl verbo cambia según el sujeto. Para ***he / she / it***, añade ***-s*** o ***-es*** al verbo (ej. start → starts, finish → finishes). Para los demás sujetos, el verbo no cambia.\n\nHay más reglas para otros verbos — las veremos en lecciones futuras.',
+                            'options': {
+                                'table': [
+                                    ['Sujeto', 'Forma del verbo', 'Ejemplo'],
+                                    ['I / You / We / They', 'start (sin cambio)', 'I start work at 9am.'],
+                                    ['He / She / It', 'start + s → starts', 'She starts work at 9am.'],
+                                    ['He / She / It', 'finish + es → finishes', 'He finishes work at 5pm.'],
+                                ],
+                            },
+                        },
+                        'it': {
+                            'question': 'Presente semplice: routine quotidiane',
+                            'content': 'Usa il ***presente semplice*** per parlare di routine e abitudini — cose che fai regolarmente.\n\nIl verbo cambia in base al soggetto. Per ***he / she / it***, aggiungi ***-s*** o ***-es*** al verbo (es. start → starts, finish → finishes). Per tutti gli altri soggetti, il verbo rimane invariato.\n\nCi sono altre regole per altri verbi — le vedremo nelle lezioni future.',
+                            'options': {
+                                'table': [
+                                    ['Soggetto', 'Forma del verbo', 'Esempio'],
+                                    ['I / You / We / They', 'start (invariato)', 'I start work at 9am.'],
+                                    ['He / She / It', 'start + s → starts', 'She starts work at 9am.'],
+                                    ['He / She / It', 'finish + es → finishes', 'He finishes work at 5pm.'],
+                                ],
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'start',
+                    'options': {
+                        'word_type': 'verb',
+                        'meaning': 'To begin doing something.',
+                        'example': 'I start work at 9am every day.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'empezar / comenzar', 'meaning': 'Comenzar a hacer algo.', 'example': 'I start work at 9am every day.'}},
+                        'it': {'options': {'word': 'iniziare / cominciare', 'meaning': 'Iniziare a fare qualcosa.', 'example': 'I start work at 9am every day.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'at',
+                    'options': {
+                        'word_type': 'preposition',
+                        'meaning': 'Used to say what time something happens.',
+                        'example': 'The meeting starts at 10am.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'a las', 'meaning': 'Se usa para decir a qué hora ocurre algo.', 'example': 'The meeting starts at 10am.'}},
+                        'it': {'options': {'word': 'alle', 'meaning': 'Si usa per dire a che ora succede qualcosa.', 'example': 'The meeting starts at 10am.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.FILL_GAP,
+                    'question': 'I start work ____ 9am.',
+                    'correct_answer': 'at',
+                    'explanation': 'Use "at" before a specific time.',
+                    'translations': {
+                        'es': {'question': 'Empiezo a trabajar ____ las 9am.'},
+                        'it': {'question': 'Inizio a lavorare ____ le 9am.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'finish',
+                    'options': {
+                        'word_type': 'verb',
+                        'meaning': 'To stop or complete something.',
+                        'example': 'I finish work at 5pm.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'terminar / acabar', 'meaning': 'Parar o completar algo.', 'example': 'I finish work at 5pm.'}},
+                        'it': {'options': {'word': 'finire / terminare', 'meaning': 'Smettere o completare qualcosa.', 'example': 'I finish work at 5pm.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.REORDER_WORDS,
+                    'question': 'Put the words in order:',
+                    'options': {'words': ['I', 'finish', 'work', 'at', '5pm']},
+                    'correct_answer': 'I finish work at 5pm',
+                    'explanation': 'Subject + verb + object + time expression.',
+                    'translations': {
+                        'es': {'question': 'Pon las palabras en orden:'},
+                        'it': {'question': 'Metti le parole in ordine:'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'when',
+                    'options': {
+                        'word_type': 'adverb',
+                        'meaning': 'Used to ask about or refer to a time.',
+                        'example': 'When do you start work?',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'cuándo', 'meaning': 'Se usa para preguntar sobre una hora o momento.', 'example': 'When do you start work?'}},
+                        'it': {'options': {'word': 'quando', 'meaning': 'Si usa per chiedere o riferirsi a un momento.', 'example': 'When do you start work?'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.READING,
+                    'question': 'When does Mark finish work?',
+                    'content': 'Hi team, I am Mark. I come from Italy. I am the new backend developer. I start work at 9am and I finish work at 5pm. See you soon.',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Mark finishes work at 9am'},
+                        {'key': 'b', 'text': 'Mark finishes work at 5pm'},
+                    ]},
+                    'correct_answer': 'b',
+                    'explanation': 'Mark says "I finish work at 5pm" in his message.',
+                    'translations': {
+                        'es': {'question': '¿Cuándo termina de trabajar Mark?'},
+                        'it': {'question': 'Quando finisce di lavorare Mark?'},
+                    },
+                },
+            ],
+            'My routine': [
+                {
+                    'type': ExerciseType.THEORY,
+                    'question': 'Present simple: verbs ending in -es and -ies',
+                    'content': 'In the present simple, ***he / she / it*** always adds ***-s*** to the verb. But some verbs need ***-es*** or change to ***-ies***.\n\n**Add -es** when the verb ends in: -sh, -ch, -x, -o, -ss (e.g. finish → finishes).\n\n**Change to -ies** when the verb ends in a consonant + -y: drop the -y and add ***-ies*** (e.g. study → studies).\n\nMore irregular verbs will be covered in future lessons.',
+                    'options': {
+                        'table': [
+                            ['Rule', 'Verb', 'He / She / It'],
+                            ['Most verbs: add -s', 'start', 'starts'],
+                            ['Ends in -sh/-ch/-x/-o/-ss: add -es', 'finish', 'finishes'],
+                            ['Ends in consonant + y: drop y, add -ies', 'study', 'studies'],
+                        ],
+                        'examples': [
+                            {'sentence': 'She finishes work at 5pm.'},
+                            {'sentence': 'He studies the error logs every morning.'},
+                            {'sentence': 'The script runs the tests automatically.'},
+                        ],
+                    },
+                    'correct_answer': 'understood',
+                    'explanation': 'Most verbs add -s, verbs ending in -sh/-ch/-x/-o/-ss add -es, and verbs ending in consonant + y change y to -ies.',
+                    'translations': {
+                        'es': {
+                            'question': 'Presente simple: verbos que añaden -es o -ies',
+                            'content': 'En el presente simple, ***he / she / it*** siempre añade ***-s*** al verbo. Pero algunos verbos necesitan ***-es*** o cambian a ***-ies***.\n\n**Añade -es** cuando el verbo termina en: -sh, -ch, -x, -o, -ss (ej. finish → finishes).\n\n**Cambia a -ies** cuando el verbo termina en consonante + -y: quita la -y y añade ***-ies*** (ej. study → studies).\n\nMás verbos irregulares se verán en lecciones futuras.',
+                            'options': {
+                                'table': [
+                                    ['Regla', 'Verbo', 'He / She / It'],
+                                    ['La mayoría: añade -s', 'start', 'starts'],
+                                    ['Termina en -sh/-ch/-x/-o/-ss: añade -es', 'finish', 'finishes'],
+                                    ['Termina en consonante + y: quita y, añade -ies', 'study', 'studies'],
+                                ],
+                            },
+                        },
+                        'it': {
+                            'question': 'Presente semplice: verbi che aggiungono -es o -ies',
+                            'content': 'Nel presente semplice, ***he / she / it*** aggiunge sempre ***-s*** al verbo. Ma alcuni verbi richiedono ***-es*** o cambiano in ***-ies***.\n\n**Aggiungi -es** quando il verbo finisce in: -sh, -ch, -x, -o, -ss (es. finish → finishes).\n\n**Cambia in -ies** quando il verbo finisce in consonante + -y: togli la -y e aggiungi ***-ies*** (es. study → studies).\n\nAltri verbi irregolari saranno trattati nelle lezioni future.',
+                            'options': {
+                                'table': [
+                                    ['Regola', 'Verbo', 'He / She / It'],
+                                    ['La maggior parte: aggiungi -s', 'start', 'starts'],
+                                    ['Finisce in -sh/-ch/-x/-o/-ss: aggiungi -es', 'finish', 'finishes'],
+                                    ['Finisce in consonante + y: togli y, aggiungi -ies', 'study', 'studies'],
+                                ],
+                            },
+                        },
+                    },
+                },
+                {
+                    'type': ExerciseType.FILL_GAP,
+                    'question': 'Sarah starts work at 9am. She _____ work at 5pm.',
+                    'correct_answer': 'finishes',
+                    'explanation': '"Finish" ends in -sh, so he/she/it adds -es → finishes.',
+                    'translations': {
+                        'es': {'question': 'Sarah empieza a trabajar a las 9am. Ella _____ a las 5pm.'},
+                        'it': {'question': 'Sarah inizia a lavorare alle 9am. Lei _____ alle 5pm.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.LISTEN_AND_TYPE,
+                    'question': 'Listen and type what you hear.',
+                    'content': 'I finish work at 5pm.',
+                    'correct_answer': 'I finish work at 5pm.',
+                    'explanation': 'The sentence is: "I finish work at 5pm."',
+                    'translations': {
+                        'es': {'question': 'Escucha y escribe lo que oyes.'},
+                        'it': {'question': 'Ascolta e scrivi quello che senti.'},
+                    },
+                },
+                {
+                    'type': ExerciseType.VOCABULARY,
+                    'question': 'run',
+                    'options': {
+                        'word_type': 'verb',
+                        'meaning': 'To execute a process, test, or script; also to manage or lead something.',
+                        'example': 'She runs the E2E tests every morning.',
+                    },
+                    'correct_answer': 'understood',
+                    'translations': {
+                        'es': {'options': {'word': 'ejecutar / correr', 'meaning': 'Ejecutar un proceso, prueba o script; también dirigir o gestionar algo.', 'example': 'She runs the E2E tests every morning.'}},
+                        'it': {'options': {'word': 'eseguire / gestire', 'meaning': 'Eseguire un processo, un test o uno script; anche gestire o dirigere qualcosa.', 'example': 'She runs the E2E tests every morning.'}},
+                    },
+                },
+                {
+                    'type': ExerciseType.MULTIPLE_CHOICE,
+                    'question': 'Is this sentence correct?\n\n"She runs the E2E tests. She is the QA engineer."',
+                    'options': {'options': [
+                        {'key': 'a', 'text': 'Yes'},
+                        {'key': 'b', 'text': 'No'},
+                    ]},
+                    'correct_answer': 'a',
+                    'explanation': '"Run" ends in a consonant, so he/she/it simply adds -s → runs. The sentence is grammatically correct.',
+                    'translations': {
+                        'es': {'question': '¿Es correcta esta frase?\n\n"She runs the E2E tests. She is the QA engineer."'},
+                        'it': {'question': 'Questa frase è corretta?\n\n"She runs the E2E tests. She is the QA engineer."'},
                     },
                 },
             ],
@@ -1050,11 +1277,6 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                                     ['She is a developer.', 'Is she a developer?'],
                                     ['Your name is Laura.', 'What is your name?'],
                                 ],
-                                'examples': [
-                                    {'sentence': 'What is your name?', 'note': 'Pregunta de información'},
-                                    {'sentence': 'Are you from Italy?', 'note': 'Pregunta de sí/no'},
-                                    {'sentence': 'Is she on your team?', 'note': 'Pregunta de sí/no'},
-                                ],
                             },
                         },
                         'it': {
@@ -1066,11 +1288,6 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                                     ['You are Anna.', 'Are you Anna?'],
                                     ['She is a developer.', 'Is she a developer?'],
                                     ['Your name is Laura.', 'What is your name?'],
-                                ],
-                                'examples': [
-                                    {'sentence': 'What is your name?', 'note': 'Domanda informativa'},
-                                    {'sentence': 'Are you from Italy?', 'note': 'Domanda sì/no'},
-                                    {'sentence': 'Is she on your team?', 'note': 'Domanda sì/no'},
                                 ],
                             },
                         },
@@ -1355,7 +1572,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                         {'key': 'a', 'text': 'Yes'},
                         {'key': 'b', 'text': 'No'},
                     ]},
-                    'correct_answer': 'No',
+                    'correct_answer': 'b',
                     'explanation': 'The developer asks "Where is the documentation?" — they do not know where it is.',
                     'translations': {
                         'es': {'question': '¿Sabe el nuevo desarrollador dónde está la documentación?'},
@@ -1440,7 +1657,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
         },
         'Talking about your work': {
         },
-        'Making suggestions': {
+                'Making suggestions': {
         },
         'Asking basic information': {
         },

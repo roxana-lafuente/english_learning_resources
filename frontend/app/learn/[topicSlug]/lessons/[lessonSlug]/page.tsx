@@ -268,9 +268,7 @@ export default function LessonPage() {
     }
   };
 
-  const renderFormattedText = (text: string) => {
-    if (!text) return null;
-    // Simple parser for ***bold-italic***, **bold**, and *italic*
+  const renderInline = (text: string) => {
     const parts = text.split(/(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*.*?\*)/g);
     return parts.map((part, i) => {
       if (part.startsWith("***") && part.endsWith("***")) {
@@ -282,6 +280,20 @@ export default function LessonPage() {
       }
       return part;
     });
+  };
+
+  const renderFormattedText = (text: string) => {
+    if (!text) return null;
+    const paragraphs = text.split(/\n\n+/);
+    return (
+      <>
+        {paragraphs.map((para, i) => (
+          <p key={i} className={i > 0 ? "mt-3" : ""}>
+            {renderInline(para)}
+          </p>
+        ))}
+      </>
+    );
   };
 
   if (status === "loading" || loading) {
@@ -500,9 +512,9 @@ export default function LessonPage() {
                 {currentExercise.type === "theory" ? (
                   <div className="space-y-6">
                     {(currentExercise.translation?.content || currentExercise.content) && (
-                      <p className="text-[17px] text-neutral-700 leading-relaxed">
+                      <div className="text-[17px] text-neutral-700 leading-relaxed">
                         {renderFormattedText(String(currentExercise.translation?.content || currentExercise.content))}
-                      </p>
+                      </div>
                     )}
 
                     {(currentExercise.translation?.table || currentExercise.options?.table) && (
@@ -511,8 +523,14 @@ export default function LessonPage() {
                           <tbody className="divide-y divide-[#f8d7cc]">
                             {(currentExercise.translation?.table || currentExercise.options?.table).map((row: string[], i: number) => (
                               <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-[rgb(255,248,246)]"}>
-                                <td className="px-5 py-3 font-bold text-neutral-900 border-r border-[#f8d7cc] w-1/2">{row[0]}</td>
-                                <td className="px-5 py-3 text-[rgb(255,55,1)] font-bold">{row[1]}</td>
+                                {row.map((cell: string, j: number) => (
+                                  <td
+                                    key={j}
+                                    className={`px-5 py-3 ${j < row.length - 1 ? "border-r border-[#f8d7cc]" : ""} ${j === 0 ? "font-bold text-neutral-900" : "text-[rgb(255,55,1)] font-bold"}`}
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
                               </tr>
                             ))}
                           </tbody>
