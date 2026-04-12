@@ -20,6 +20,7 @@ from app.schemas.exercise import (
     exercise_to_out,
 )
 from app.services.exercise import validate_answer
+from app.services.scoring import award_exercise
 
 router = APIRouter(prefix="/api/v1", tags=["exercises"])
 
@@ -154,6 +155,7 @@ def submit_answer(
         is_correct=is_correct,
     )
     db.add(attempt)
+    award_exercise(current_user, db)
     db.commit()
 
     return SubmitAnswerOut(

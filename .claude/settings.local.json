@@ -26,7 +26,11 @@
       "Bash(python -c \"import uuid; print\\(uuid.uuid4\\(\\).hex[:12]\\)\")",
       "Bash(python3:*)",
       "Bash(python -m pytest tests/test_cefr_constants.py tests/test_topics.py -v)",
-      "Bash(python scripts/seed_exercises.py)"
+      "Bash(python scripts/seed_exercises.py)",
+      "Bash(.venv/bin/alembic revision:*)",
+      "Bash(.venv/bin/alembic upgrade:*)",
+      "Bash(node -e \"const p = require\\('./node_modules/next-auth/package.json'\\); console.log\\(p.version\\)\")",
+      "Bash(node:*)"
     ]
   }
 }

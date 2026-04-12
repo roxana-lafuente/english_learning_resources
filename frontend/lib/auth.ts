@@ -15,10 +15,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           clientSecret: process.env.GOOGLE_CLIENT_SECRET,
         })]
       : []),
-    ...(process.env.MICROSOFT_CLIENT_ID && process.env.MICROSOFT_CLIENT_SECRET
+    ...(process.env.MICROSOFT_CLIENT_ID && process.env.MICROSOFT_CLIENT_SECRET && process.env.MICROSOFT_TENANT_ID
       ? [MicrosoftEntraID({
           clientId: process.env.MICROSOFT_CLIENT_ID,
           clientSecret: process.env.MICROSOFT_CLIENT_SECRET,
+          issuer: `https://login.microsoftonline.com/${process.env.MICROSOFT_TENANT_ID}/v2.0`,
         })]
       : []),
     Credentials({

@@ -171,6 +171,7 @@ export default function LessonPage() {
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
+      completeLesson();
       setIsFinished(true);
     }
   };
@@ -212,6 +213,14 @@ export default function LessonPage() {
     }
   };
 
+  const completeLesson = () => {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    fetch(`${apiUrl}/api/v1/topics/${topicSlug}/lessons/${lessonSlug}/complete`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${session?.accessToken}` },
+    }).catch(() => {});
+  };
+
   const handleNext = () => {
     if (feedback?.is_correct) setCorrectCount((n) => n + 1);
     setFeedback(null);
@@ -221,6 +230,7 @@ export default function LessonPage() {
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
+      completeLesson();
       setIsFinished(true);
     }
   };

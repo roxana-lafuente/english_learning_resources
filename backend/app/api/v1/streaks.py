@@ -10,6 +10,7 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.attempt import Attempt
 from app.models.user import User
+from app.services.scoring import get_current_streak
 
 router = APIRouter(prefix="/api/v1/streaks", tags=["streaks"])
 
@@ -26,7 +27,6 @@ def get_my_streak(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> StreakOut:
-    # Distinct calendar days (in UTC) on which the user submitted at least one attempt
     rows = (
         db.query(cast(Attempt.attempted_at.op("AT TIME ZONE")("UTC"), Date))
         .filter(Attempt.user_id == current_user.id)
@@ -37,15 +37,8 @@ def get_my_streak(
     practiced_days: set[date] = {row[0] for row in rows}
     today = date.today()
     practiced_today = today in practiced_days
+    streak = get_current_streak(current_user.id, db)
 
-    # Walk backwards from today counting consecutive days with activity
-    streak = 0
-    cursor = today
-    while cursor in practiced_days:
-        streak += 1
-        cursor -= timedelta(days=1)
-
-    # Build Mon–Sun array for the current ISO week
     monday = today - timedelta(days=today.weekday())
     week_practiced = [
         (monday + timedelta(days=i)) in practiced_days

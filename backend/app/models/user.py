@@ -55,6 +55,7 @@ class User(Base, TimestampMixin):
         Enum(CEFRLevel, name="cefr_level"), nullable=True
     )
     streak_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    fl_score: Mapped[int] = mapped_column(Integer, default=0, nullable=False, server_default="0")
 
     last_login_date: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True
@@ -105,6 +106,7 @@ class User(Base, TimestampMixin):
         # Leaderboard / streak queries
         Index("ix_users_streak_count", "streak_count"),
         Index("ix_users_last_practice_date", "last_practice_date"),
+        Index("ix_users_fl_score", "fl_score"),
     )
 
     def __repr__(self) -> str:

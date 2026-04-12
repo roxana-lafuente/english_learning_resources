@@ -8,6 +8,7 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import CEFRLevel, NativeLanguage, User
 from app.schemas.auth import UserOut
+from app.services.scoring import _LEVEL_BASE, award_level_up
 
 router = APIRouter(prefix="/api/v1/users", tags=["users"])
 
@@ -27,8 +28,16 @@ def update_profile(
 ) -> UserOut:
     if request.name is not None:
         current_user.name = request.name.strip() or None
-    if request.level is not None:
+    if request.level is not None and request.level != current_user.level:
+        previous_level = current_user.level
         current_user.level = request.level
+        if previous_level is None:
+            # First time setting a level — initialize to the level's base score
+            current_user.fl_score = max(
+                current_user.fl_score, _LEVEL_BASE.get(request.level, 5)
+            )
+        else:
+            award_level_up(current_user, db)
     if request.native_language is not None:
         current_user.native_language = request.native_language
     if request.notifications_enabled is not None:

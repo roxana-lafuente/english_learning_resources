@@ -28,6 +28,7 @@ class UserOut(BaseModel):
     level: str | None = None
     native_language: str | None = None
     notifications_enabled: bool = True
+    fl_score: int = 0
 
     model_config = {"from_attributes": True}
 

@@ -8,13 +8,14 @@ from sqlalchemy.orm import Session
 
 from app.constants.cefr import next_cefr_level
 from app.database import get_db
-from app.dependencies.auth import get_optional_user
+from app.dependencies.auth import get_current_user, get_optional_user
 from app.models.attempt import Attempt
 from app.models.exercise import Exercise
 from app.models.lesson import Lesson
 from app.models.topic import Topic
 from app.models.user import CEFRLevel, User
 from app.schemas.topics import LessonListOut, LessonOut, TopicListOut, TopicOut
+from app.services.scoring import award_lesson
 
 router = APIRouter(prefix="/api/v1/topics", tags=["topics"])
 
@@ -122,3 +123,19 @@ def list_lessons(
         topic_description=topic.description,
         lessons=lessons,
     )
+
+
+@router.post("/{topic_slug}/lessons/{lesson_slug}/complete", status_code=204)
+def complete_lesson(
+    topic_slug: str,
+    lesson_slug: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> None:
+    lesson = db.query(Lesson).filter(Lesson.slug == lesson_slug).first()
+    if lesson is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found"
+        )
+    award_lesson(current_user, db)
+    db.commit()

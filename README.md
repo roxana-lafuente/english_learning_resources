@@ -342,3 +342,28 @@ To inspect or reset the schema locally:
 alembic downgrade base
 alembic upgrade head
 ```
+
+# OAuth Instructions
+
+## Google
+You need to create OAuth credentials in Google Cloud Console:
+  1. Go to https://console.cloud.google.com → APIs & Services → Credentials
+  2. Click Create Credentials → OAuth client ID → Application type: Web application
+  3. Add to Authorised redirect URIs:                             
+  http://localhost:3000/api/auth/callback/google            
+  4. Copy the client ID and secret into your .env file:                     
+  GOOGLE_CLIENT_ID=your-client-id-here              
+  GOOGLE_CLIENT_SECRET=your-client-secret-here
+
+## Microsoft
+For Microsoft, the same pattern applies.
+1. Go to https://portal.azure.com
+2. App Services → Manage Microsoft Entra ID
+3. Click on + → App registrations
+4. Choose redirect URI:
+http://localhost:3000/api/auth/callback/microsoft-entra-id
+5. Set up a secret
+
+Then fill in:
+MICROSOFT_CLIENT_ID=your-client-id-here
+MICROSOFT_CLIENT_SECRET=your-client-secret-here
