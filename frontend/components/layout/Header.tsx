@@ -3,9 +3,40 @@
 import { signOut, useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+
+const WEEK_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+function useStreak(accessToken: string | undefined) {
+  const [streak, setStreak] = useState<number | null>(null);
+  const [practicedToday, setPracticedToday] = useState(false);
+  const [weekPracticed, setWeekPracticed] = useState<boolean[]>([]);
+
+  useEffect(() => {
+    if (!accessToken) return;
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    fetch(`${apiUrl}/api/v1/streaks/me`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    })
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (!data) return;
+        setStreak(data.current_streak);
+        setPracticedToday(data.practiced_today);
+        setWeekPracticed(data.week_practiced ?? []);
+      })
+      .catch(() => {});
+  }, [accessToken]);
+
+  return { streak, practicedToday, weekPracticed };
+}
 
 export default function Header() {
   const { data: session, status } = useSession();
+  const { streak, practicedToday, weekPracticed } = useStreak(
+    status === "authenticated" ? (session as any).accessToken : undefined
+  );
+  const [showStreakPopover, setShowStreakPopover] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
@@ -52,12 +83,74 @@ export default function Header() {
 
         <div className="flex items-center gap-4">
           {status === "authenticated" ? (
-            <button
-              onClick={() => signOut({ callbackUrl: "/" })}
-              className="text-[17px] font-semibold text-[rgb(255,55,1)] hover:underline"
-            >
-              Log out
-            </button>
+            <>
+              {streak !== null && (
+                <div
+                  className="relative"
+                  onMouseEnter={() => setShowStreakPopover(true)}
+                  onMouseLeave={() => setShowStreakPopover(false)}
+                >
+                  <div
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[15px] font-bold border cursor-default select-none ${
+                      practicedToday
+                        ? "bg-orange-50 border-orange-200 text-orange-600"
+                        : "bg-neutral-50 border-neutral-200 text-neutral-400"
+                    }`}
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                      <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+                    </svg>
+                    {streak}
+                  </div>
+
+                  {showStreakPopover && (
+                    <div className="absolute right-0 top-full mt-2 w-80 bg-white rounded-2xl shadow-lg border border-[#f8d7cc] p-5 z-50">
+                      <p className="text-[13px] font-bold text-neutral-500 uppercase tracking-wider mb-3">
+                        This week
+                      </p>
+                      <div className="flex justify-between gap-[3px]">
+                        {WEEK_DAYS.map((day, i) => {
+                          const practiced = weekPracticed[i] ?? false;
+                          const todayIdx = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
+                          const isToday = i === todayIdx;
+                          return (
+                            <div key={day} className="flex flex-col items-center gap-1.5">
+                              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                                practiced
+                                  ? "bg-orange-500 text-white"
+                                  : isToday
+                                  ? "border-2 border-orange-300 text-neutral-400"
+                                  : "bg-neutral-100 text-neutral-400"
+                              }`}>
+                                {practiced && (
+                                  <svg viewBox="0 0 24 24" fill="currentColor" width={14} height={14}>
+                                    <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+                                  </svg>
+                                )}
+                              </div>
+                              <span className={`text-[11px] font-semibold ${isToday ? "text-orange-500" : "text-neutral-400"}`}>
+                                {day}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <p className="text-[13px] text-neutral-500 mt-3 text-center">
+                        {streak === 0
+                          ? "Start your streak today!"
+                          : `${streak} day${streak !== 1 ? "s" : ""} streak${practicedToday ? " 🔥" : " — practice today!"}`}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+              <button
+                onClick={() => signOut({ callbackUrl: "/" })}
+                className="text-[17px] font-semibold text-[rgb(255,55,1)] hover:underline"
+              >
+                Log out
+              </button>
+            </>
           ) : (
             <>
               <Link
