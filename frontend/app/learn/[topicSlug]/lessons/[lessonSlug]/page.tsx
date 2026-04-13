@@ -449,10 +449,16 @@ export default function LessonPage() {
           {/* Progress bar */}
           <div className="mb-10">
             <div className="flex justify-between items-center mb-2 text-sm font-semibold text-neutral-400">
-              <span>Exercise {currentIndex + 1} of {exercises.length}</span>
-              <span>
-                {Math.round(((currentIndex + 1) / exercises.length) * 100)}%
-              </span>
+              {process.env.NODE_ENV === "development" ? (
+                <>
+                  <span>Exercise {currentIndex + 1} of {exercises.length}</span>
+                  <span>{Math.round(((currentIndex + 1) / exercises.length) * 100)}%</span>
+                </>
+              ) : (
+                <span className="ml-auto">
+                  {Math.round(((currentIndex + 1) / exercises.length) * 100)}%
+                </span>
+              )}
             </div>
             <div className="w-full h-3 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
               <div

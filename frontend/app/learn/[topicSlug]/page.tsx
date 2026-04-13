@@ -181,9 +181,15 @@ export default function TopicDetailPage() {
                       <p className="text-[17px] font-semibold text-neutral-900">
                         {lesson.title ?? `Lesson ${i + 1}`}
                       </p>
-                      <p className="text-[14px] text-neutral-400 mt-0.5">
-                        {lesson.exercise_count} exercise{lesson.exercise_count !== 1 ? "s" : ""}
-                      </p>
+                      {process.env.NODE_ENV === "development" ? (
+                        <p className="text-[14px] text-neutral-400 mt-0.5">
+                          {lesson.exercise_count} exercise{lesson.exercise_count !== 1 ? "s" : ""}
+                        </p>
+                      ) : lesson.completed ? (
+                        <p className="text-[14px] text-emerald-600 font-medium mt-0.5">Done</p>
+                      ) : (
+                        <p className="text-[14px] text-neutral-400 mt-0.5">Not started</p>
+                      )}
                     </div>
                   </div>
 

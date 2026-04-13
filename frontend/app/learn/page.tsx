@@ -169,7 +169,9 @@ export default function TopicsPage() {
                       {currentLevel} Progress
                     </span>
                     <span className="text-[13px] font-semibold text-neutral-400">
-                      {doneEx} / {totalEx} exercises
+                      {process.env.NODE_ENV === "development"
+                        ? `${doneEx} / ${totalEx} exercises`
+                        : `${pct}%`}
                     </span>
                   </div>
                   <div className="h-3 w-full rounded-full bg-neutral-200 overflow-hidden">
@@ -267,7 +269,14 @@ function TopicCard({ topic }: { topic: Topic }) {
         </p>
 
         <div className="flex items-center justify-between text-[15px] text-neutral-500">
-          <span>{topic.lesson_count} lesson{topic.lesson_count !== 1 ? "s" : ""}</span>
+          {process.env.NODE_ENV === "development" ? (
+            <span>{topic.completed_exercises}/{topic.total_exercises}</span>
+          ) : (() => {
+            const pct = topic.total_exercises > 0
+              ? Math.round((topic.completed_exercises / topic.total_exercises) * 100)
+              : 0;
+            return pct > 0 ? <span>{pct}%</span> : <span />;
+          })()}
           {topic.completed ? (
             <span className="flex items-center gap-1 text-emerald-700 font-semibold">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" width={16} height={16}>
