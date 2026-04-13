@@ -45,7 +45,7 @@ test.describe("Signup — email/password form", () => {
     await page.getByRole("button", { name: /create account/i }).click();
 
     // Browser constraint validation blocks submission — no error alert from our JS.
-    await expect(page.getByRole("alert")).not.toBeAttached({ timeout: 2_000 });
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).not.toBeAttached({ timeout: 2_000 });
     await expect(page).toHaveURL(/\/signup/);
   });
 
@@ -58,7 +58,7 @@ test.describe("Signup — email/password form", () => {
     });
     await page.getByRole("button", { name: /create account/i }).click();
 
-    await expect(page.getByRole("alert")).toContainText(/already exists/i);
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText(/already exists/i);
   });
 
   test("new email signs up and redirects to /welcome", async ({ page }) => {
@@ -81,7 +81,7 @@ test.describe("Signup — email/password form", () => {
     await page.getByRole("button", { name: /create account/i }).click();
 
     // Browser required-field validation blocks submission.
-    await expect(page.getByRole("alert")).not.toBeAttached({ timeout: 2_000 });
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).not.toBeAttached({ timeout: 2_000 });
     await expect(page).toHaveURL(/\/signup/);
   });
 
@@ -94,7 +94,7 @@ test.describe("Signup — email/password form", () => {
     });
     await page.getByRole("button", { name: /create account/i }).click();
 
-    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toBeVisible();
   });
 });
 

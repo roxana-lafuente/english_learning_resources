@@ -10,7 +10,6 @@
  */
 
 import { EncryptJWT } from "jose";
-// @ts-expect-error — no types shipped with this sub-path
 import hkdf from "@panva/hkdf";
 
 const AUTH_SECRET = "playwright-test-secret";
@@ -26,7 +25,7 @@ export async function createSessionToken(payload: {
   const encKey = await hkdf(
     "sha256",
     AUTH_SECRET,
-    "",
+    SALT,
     `Auth.js Generated Encryption Key (${SALT})`,
     64 // A256CBC-HS512 needs 512 bits
   );

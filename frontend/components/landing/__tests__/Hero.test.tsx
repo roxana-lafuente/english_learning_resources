@@ -33,7 +33,7 @@ describe("Hero", () => {
   it("renders all three stat items", () => {
     render(<Hero />);
     expect(screen.getByText("10,000+")).toBeInTheDocument();
-    expect(screen.getByText("6 topics")).toBeInTheDocument();
+    expect(screen.getByText("13+ topics")).toBeInTheDocument();
     expect(screen.getByText("5 min/day")).toBeInTheDocument();
   });
 });

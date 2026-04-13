@@ -17,9 +17,11 @@ interface Exercise {
   type: ExerciseType;
   question: string;
   content?: string;
-  options?: unknown;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  options?: any;
   hint?: string;
-  translation?: Record<string, unknown>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  translation?: Record<string, any>;
 }
 
 interface Feedback {
@@ -152,8 +154,9 @@ export default function LessonPage() {
         const opts = (ex.options as { options: { key: string; text: string }[] } | null)?.options ?? [];
         const match = opts.find((o) => o.key.toLowerCase() === pressed);
         if (match) {
-          setUserAnswer(match.key);
-          submitAnswer(match.key);
+          const val = ex.type === "odd_one_out" ? match.text : match.key;
+          setUserAnswer(val);
+          submitAnswer(val);
         }
       }
     };
@@ -574,7 +577,7 @@ export default function LessonPage() {
                           <p className="text-[16px] text-neutral-900 font-medium leading-relaxed">
                             {currentExercise.translation.meaning
                               .split(new RegExp(`(\\b${currentExercise.question}\\b)`, "gi"))
-                              .map((part, i) =>
+                              .map((part: string, i: number) =>
                                 part.toLowerCase() === currentExercise.question.toLowerCase()
                                   ? <strong key={i}><em>{part}</em></strong>
                                   : part
@@ -643,9 +646,9 @@ export default function LessonPage() {
               <div className="mb-8">
                 {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" || currentExercise.type === "reading" ? (
                   <div className="grid gap-3">
-                    {currentExercise.options?.options.map((opt) => {
+                    {currentExercise.options?.options.map((opt: { key: string; text: string }) => {
                       const isReading = currentExercise.type === "reading";
-                      const submitValue = opt.key;
+                      const submitValue = currentExercise.type === "odd_one_out" ? opt.text : opt.key;
                       
                       const isSelected = isReading 
                         ? (userAnswer ? userAnswer.split(",").includes(opt.key) : false)

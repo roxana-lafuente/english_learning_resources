@@ -24,12 +24,13 @@ export default defineConfig({
       reuseExistingServer: true,
     },
     {
-      command: "npm run dev -- -p 3001",
+      command: "npx next build && npx next start -p 3001",
       port: 3001,
       reuseExistingServer: !process.env.CI,
       env: {
         NEXT_PUBLIC_API_URL: "http://localhost:9999",
         AUTH_SECRET: "playwright-test-secret",
+        AUTH_URL: "http://localhost:3001",
         // Dummy OAuth credentials so NextAuth registers the providers.
         GOOGLE_CLIENT_ID: "test-google-client-id",
         GOOGLE_CLIENT_SECRET: "test-google-client-secret",
@@ -37,7 +38,7 @@ export default defineConfig({
         MICROSOFT_CLIENT_SECRET: "test-microsoft-client-secret",
         MICROSOFT_TENANT_ID: "common",
       },
-      timeout: 120_000,
+      timeout: 180_000,
     },
   ],
 });

@@ -542,14 +542,18 @@ describe("finish screen", () => {
       } as Response);
     }
 
+    // Mock the /complete call
+    fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({}) } as Response);
+
     render(<LessonPage />);
 
     for (let i = 0; i < total; i++) {
       const input = await screen.findByPlaceholderText(/type your answer/i);
       await userEvent.type(input, "answer");
       await userEvent.click(screen.getByRole("button", { name: /check answer/i }));
-      await screen.findByRole("button", { name: i < total - 1 ? /next exercise/i : /finish lesson/i });
-      await userEvent.click(screen.getByRole("button", { name: i < total - 1 ? /next exercise/i : /finish lesson/i }));
+      const nextBtnName = i < total - 1 ? /^next$/i : /^finish$/i;
+      await screen.findByRole("button", { name: nextBtnName });
+      await userEvent.click(screen.getByRole("button", { name: nextBtnName }));
     }
   }
 

@@ -14,7 +14,7 @@ test.describe("Login page", () => {
     await page.getByLabel("Password").fill("somepassword");
     await page.getByRole("button", { name: /log in/i }).click();
 
-    await expect(page.getByRole("alert")).toContainText(
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText(
       /invalid email or password/i
     );
   });
@@ -24,7 +24,7 @@ test.describe("Login page", () => {
     await page.getByLabel("Password").fill("wrongpassword");
     await page.getByRole("button", { name: /log in/i }).click();
 
-    await expect(page.getByRole("alert")).toContainText(
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText(
       /invalid email or password/i
     );
   });
@@ -34,7 +34,7 @@ test.describe("Login page", () => {
     await page.getByLabel("Password").fill("wrongpassword");
     await page.getByRole("button", { name: /log in/i }).click();
 
-    await expect(page.getByRole("alert")).toContainText(
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText(
       /invalid email or password/i
     );
   });

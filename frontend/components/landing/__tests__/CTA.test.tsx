@@ -6,18 +6,18 @@ describe("CTA", () => {
   it("renders the headline", () => {
     render(<CTA />);
     expect(
-      screen.getByText(/your next promotion might just need better english/i)
+      screen.getByText(/ready to join the developers leading in english/i)
     ).toBeInTheDocument();
   });
 
   it("renders the sign-up link pointing to /signup", () => {
     render(<CTA />);
-    const link = screen.getByRole("link", { name: /get started — it's free/i });
+    const link = screen.getByRole("link", { name: /start free trial/i });
     expect(link).toHaveAttribute("href", "/signup");
   });
 
-  it("renders the cancel anytime notice", () => {
+  it("renders the join count notice", () => {
     render(<CTA />);
-    expect(screen.getByText(/cancel anytime/i)).toBeInTheDocument();
+    expect(screen.getByText(/join 2,500\+/i)).toBeInTheDocument();
   });
 });
