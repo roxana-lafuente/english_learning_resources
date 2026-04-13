@@ -2,9 +2,25 @@
 
 import { useT } from "@/lib/i18n";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function Hero() {
   const T = useT();
+  const [exerciseCount, setExerciseCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    fetch(`${apiUrl}/api/v1/stats`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d?.exercise_count) setExerciseCount(d.exercise_count); })
+      .catch(() => {});
+  }, []);
+
+  const stats = T.hero.stats.map((s) =>
+    s.label === "interactive exercises" || s.label === "ejercicios interactivos"
+      ? { ...s, value: exerciseCount !== null ? `${exerciseCount}+` : s.value }
+      : s
+  );
 
   return (
     <>
@@ -47,7 +63,7 @@ export default function Hero() {
 
       <section className="bg-[rgb(255,55,1)] py-16 px-6">
         <div className="mx-auto max-w-3xl grid grid-cols-3 gap-8 text-center">
-          {T.hero.stats.map(({ value, label }) => (
+          {stats.map(({ value, label }) => (
             <div key={value}>
               <div className="text-[40px] font-extrabold text-white">{value}</div>
               <div className="text-[17px] text-white/80 mt-1">{label}</div>

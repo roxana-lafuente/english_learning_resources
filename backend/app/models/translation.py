@@ -45,7 +45,12 @@ class Translation(Base, TimestampMixin):
     )
 
     language: Mapped[TranslationLanguage] = mapped_column(
-        Enum(TranslationLanguage, name="translation_language"), nullable=False
+        Enum(
+            TranslationLanguage,
+            name="translation_language",
+            values_callable=lambda x: [e.value for e in x],
+        ),
+        nullable=False,
     )
     field: Mapped[TranslationField] = mapped_column(
         Enum(TranslationField, name="translation_field"), nullable=False

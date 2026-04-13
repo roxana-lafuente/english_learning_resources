@@ -66,7 +66,12 @@ class User(Base, TimestampMixin):
     )
 
     native_language: Mapped[Optional[NativeLanguage]] = mapped_column(
-        Enum(NativeLanguage, name="native_language"), nullable=True
+        Enum(
+            NativeLanguage,
+            name="native_language",
+            values_callable=lambda x: [e.value for e in x],
+        ),
+        nullable=True,
     )
     notifications_enabled: Mapped[bool] = mapped_column(
         default=True, nullable=False, server_default="true"

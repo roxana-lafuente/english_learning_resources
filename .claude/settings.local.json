@@ -63,7 +63,8 @@
       "Bash(pytest:*)",
       "Bash(python -m pytest tests/test_progress.py -x -q)",
       "Bash(npx next:*)",
-      "Bash(npx eslint:*)"
+      "Bash(npx eslint:*)",
+      "Bash(python -c \"from app.models.site_stat import SiteStat; print\\('ok'\\)\")"
     ]
   }
 }

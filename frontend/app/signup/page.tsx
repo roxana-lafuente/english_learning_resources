@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/lib/i18n";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
@@ -63,6 +64,17 @@ export default function SignupPage() {
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-md p-8">
+        <div className="flex justify-center mb-6">
+          <Image
+            src="/logo.svg"
+            alt="Lingua-e"
+            width={0}
+            height={0}
+            sizes="100vw"
+            style={{ width: "auto", height: "72px" }}
+            priority
+          />
+        </div>
         <h1 className="text-3xl font-bold text-neutral-900 mb-2">
           {T.auth.signupTitle}
         </h1>

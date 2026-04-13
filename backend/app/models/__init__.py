@@ -1,5 +1,6 @@
 from .attempt import Attempt
 from .base import Base
+from .site_stat import SiteStat
 from .exercise import Exercise, ExerciseType
 from .lesson import Lesson
 from .payment import Payment, PaymentStatus
@@ -29,4 +30,5 @@ __all__ = [
     "TranslationField",
     "UserProgress",
     "Attempt",
+    "SiteStat",
 ]

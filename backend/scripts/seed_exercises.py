@@ -22,6 +22,7 @@ from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.topic import Topic
 from app.models.translation import Translation, TranslationField, TranslationLanguage
+from app.models.site_stat import SiteStat
 from app.models.user import CEFRLevel
 
 LEVEL_TO_CEFR: dict[str, CEFRLevel] = {
@@ -4402,10 +4403,19 @@ def seed_exercises() -> None:
                         if not has_attempts:
                             db.delete(ex)
 
+        # Update the cached exercise count used on the landing page.
+        total_exercises = db.query(Exercise).count()
+        stat = db.query(SiteStat).filter(SiteStat.key == "exercise_count").first()
+        if stat:
+            stat.value = total_exercises
+        else:
+            db.add(SiteStat(key="exercise_count", value=total_exercises))
+
         db.commit()
         print(
             f"Seeded: {new_topics} new topics, {new_lessons} new lessons, "
-            f"{new_exercises} new exercises (existing rows updated in place)."
+            f"{new_exercises} new exercises (existing rows updated in place). "
+            f"Total exercises in DB: {total_exercises}."
         )
 
     except Exception as e:
