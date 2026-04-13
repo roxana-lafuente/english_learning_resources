@@ -60,6 +60,9 @@ export default function Header() {
               <Link href="/learn" className="hover:text-[rgb(255,55,1)] transition-colors">
                 Learn
               </Link>
+              <Link href="/progress" className="hover:text-[rgb(255,55,1)] transition-colors">
+                Progress
+              </Link>
               <Link href="/leaderboard" className="hover:text-[rgb(255,55,1)] transition-colors">
                 Leaderboard
               </Link>

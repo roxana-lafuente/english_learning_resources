@@ -60,7 +60,8 @@
       "Bash(ruff check:*)",
       "Bash(ruff format:*)",
       "Bash(mypy:*)",
-      "Bash(pytest:*)"
+      "Bash(pytest:*)",
+      "Bash(python -m pytest tests/test_progress.py -x -q)"
     ]
   }
 }

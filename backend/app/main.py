@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.auth import router as auth_router
 from app.api.v1.exercises import router as exercises_router
 from app.api.v1.leaderboard import router as leaderboard_router
+from app.api.v1.progress import router as progress_router
 from app.api.v1.streaks import router as streaks_router
 from app.api.v1.topics import router as topics_router
 from app.api.v1.users import router as users_router
@@ -27,6 +28,7 @@ app.include_router(topics_router)
 app.include_router(exercises_router)
 app.include_router(streaks_router)
 app.include_router(leaderboard_router)
+app.include_router(progress_router)
 
 
 @app.get("/")

@@ -1,0 +1,242 @@
+"""Tests for GET /api/v1/progress/me."""
+
+import uuid
+from datetime import datetime, timedelta, timezone
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.dependencies.auth import get_current_user
+from app.main import app
+from app.models.attempt import Attempt
+from app.models.exercise import Exercise, ExerciseType
+from app.models.lesson import Lesson
+from app.models.topic import Topic
+from app.models.user import CEFRLevel, SubscriptionStatus, User
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+
+def _user(
+    db: Session,
+    *,
+    email: str,
+    fl_score: int = 0,
+    level: CEFRLevel = CEFRLevel.A1,
+) -> User:
+    u = User(
+        email=email,
+        subscription_status=SubscriptionStatus.FREE,
+        fl_score=fl_score,
+        level=level,
+    )
+    db.add(u)
+    db.flush()
+    return u
+
+
+def _exercise(
+    db: Session, exercise_type: ExerciseType = ExerciseType.FILL_GAP
+) -> Exercise:
+    topic = Topic(
+        title="T", slug=f"t-{uuid.uuid4()}", order_index=1, level=CEFRLevel.A1
+    )
+    db.add(topic)
+    db.flush()
+    lesson = Lesson(
+        topic_id=topic.id, title="L", slug=f"l-{uuid.uuid4()}", difficulty_level=1
+    )
+    db.add(lesson)
+    db.flush()
+    ex = Exercise(
+        lesson_id=lesson.id,
+        type=exercise_type,
+        question="Q?",
+        correct_answer="A",
+    )
+    db.add(ex)
+    db.flush()
+    return ex
+
+
+def _attempt(
+    db: Session,
+    *,
+    user: User,
+    exercise: Exercise,
+    is_correct: bool = True,
+    days_ago: int = 0,
+) -> Attempt:
+    at = datetime.now(timezone.utc) - timedelta(days=days_ago)
+    attempt = Attempt(
+        user_id=user.id,
+        exercise_id=exercise.id,
+        user_answer="A",
+        is_correct=is_correct,
+        attempted_at=at,
+    )
+    db.add(attempt)
+    db.flush()
+    return attempt
+
+
+def _client(auth_db: Session, current_user: User) -> TestClient:
+    app.dependency_overrides[get_db] = lambda: auth_db
+    app.dependency_overrides[get_current_user] = lambda: current_user
+    return TestClient(app)
+
+
+# ---------------------------------------------------------------------------
+# Tests
+# ---------------------------------------------------------------------------
+
+
+class TestProgressEndpoint:
+    def test_returns_all_five_skills(self, auth_db: Session) -> None:
+        me = _user(auth_db, email="skills@x.com")
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/progress/me")
+
+        assert resp.status_code == 200
+        skills = {s["skill"] for s in resp.json()["skills"]}
+        assert skills == {"grammar", "listening", "speaking", "reading", "writing"}
+        app.dependency_overrides.clear()
+
+    def test_skill_totals_zero_with_no_attempts(self, auth_db: Session) -> None:
+        me = _user(auth_db, email="novice@x.com")
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/progress/me")
+
+        for stat in resp.json()["skills"]:
+            assert stat["correct"] == 0
+            assert stat["total"] == 0
+        app.dependency_overrides.clear()
+
+    def test_grammar_counts_theory_multiple_choice_odd_one_out(
+        self, auth_db: Session
+    ) -> None:
+        me = _user(auth_db, email="grammar@x.com")
+        theory_ex = _exercise(auth_db, ExerciseType.THEORY)
+        mc_ex = _exercise(auth_db, ExerciseType.MULTIPLE_CHOICE)
+        ooo_ex = _exercise(auth_db, ExerciseType.ODD_ONE_OUT)
+        _attempt(auth_db, user=me, exercise=theory_ex, is_correct=True)
+        _attempt(auth_db, user=me, exercise=mc_ex, is_correct=False)
+        _attempt(auth_db, user=me, exercise=ooo_ex, is_correct=True)
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/progress/me")
+
+        grammar = next(s for s in resp.json()["skills"] if s["skill"] == "grammar")
+        assert grammar["total"] == 3
+        assert grammar["correct"] == 2
+        app.dependency_overrides.clear()
+
+    def test_writing_counts_fill_gap_and_reorder_words(self, auth_db: Session) -> None:
+        me = _user(auth_db, email="writing@x.com")
+        fg_ex = _exercise(auth_db, ExerciseType.FILL_GAP)
+        rw_ex = _exercise(auth_db, ExerciseType.REORDER_WORDS)
+        _attempt(auth_db, user=me, exercise=fg_ex, is_correct=True)
+        _attempt(auth_db, user=me, exercise=rw_ex, is_correct=True)
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/progress/me")
+
+        writing = next(s for s in resp.json()["skills"] if s["skill"] == "writing")
+        assert writing["total"] == 2
+        assert writing["correct"] == 2
+        app.dependency_overrides.clear()
+
+    def test_listening_counts_only_listen_and_type(self, auth_db: Session) -> None:
+        me = _user(auth_db, email="listening@x.com")
+        lat_ex = _exercise(auth_db, ExerciseType.LISTEN_AND_TYPE)
+        other_ex = _exercise(auth_db, ExerciseType.FILL_GAP)
+        _attempt(auth_db, user=me, exercise=lat_ex, is_correct=True)
+        _attempt(auth_db, user=me, exercise=other_ex, is_correct=True)
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/progress/me")
+
+        listening = next(s for s in resp.json()["skills"] if s["skill"] == "listening")
+        assert listening["total"] == 1
+        assert listening["correct"] == 1
+        app.dependency_overrides.clear()
+
+    def test_speaking_always_zero(self, auth_db: Session) -> None:
+        me = _user(auth_db, email="speaking@x.com")
+        ex = _exercise(auth_db, ExerciseType.FILL_GAP)
+        _attempt(auth_db, user=me, exercise=ex, is_correct=True)
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/progress/me")
+
+        speaking = next(s for s in resp.json()["skills"] if s["skill"] == "speaking")
+        assert speaking["total"] == 0
+        assert speaking["correct"] == 0
+        app.dependency_overrides.clear()
+
+    def test_streak_included_in_response(self, auth_db: Session) -> None:
+        me = _user(auth_db, email="streak@x.com")
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/progress/me")
+
+        streak = resp.json()["streak"]
+        assert "current_streak" in streak
+        assert "practiced_today" in streak
+        assert "week_practiced" in streak
+        assert len(streak["week_practiced"]) == 7
+        app.dependency_overrides.clear()
+
+    def test_leaderboard_rank_reflects_position(self, auth_db: Session) -> None:
+        top = _user(auth_db, email="top@x.com", fl_score=1000)
+        me = _user(auth_db, email="second@x.com", fl_score=500)
+        _user(auth_db, email="third@x.com", fl_score=100)
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/progress/me")
+
+        lb = resp.json()["leaderboard"]
+        assert lb["all_time_rank"] == 2
+        assert lb["weekly_rank"] is not None
+        # top scored 0 this week, me scored 0 too — position is indeterminate
+        # but rank must be a positive integer
+        assert lb["weekly_rank"] >= 1
+        _ = top  # suppress unused warning
+        app.dependency_overrides.clear()
+
+    def test_weekly_rank_uses_recent_attempts(self, auth_db: Session) -> None:
+        me = _user(auth_db, email="weekly_me@x.com")
+        other = _user(auth_db, email="weekly_other@x.com")
+        ex = _exercise(auth_db)
+        # other has more recent correct attempts → ranks higher
+        _attempt(auth_db, user=other, exercise=ex, days_ago=1)
+        _attempt(auth_db, user=other, exercise=ex, days_ago=2)
+        _attempt(auth_db, user=me, exercise=ex, days_ago=1)
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/progress/me")
+
+        lb = resp.json()["leaderboard"]
+        assert lb["weekly_rank"] == 2
+        app.dependency_overrides.clear()
+
+    @pytest.mark.parametrize("require_auth", [True])
+    def test_unauthenticated_returns_401(
+        self, auth_db: Session, require_auth: bool
+    ) -> None:
+        # Without overriding get_current_user, the real dependency raises 401
+        app.dependency_overrides[get_db] = lambda: auth_db
+        client = TestClient(app)
+
+        resp = client.get("/api/v1/progress/me")
+
+        assert resp.status_code == 401
+        app.dependency_overrides.clear()
+        _ = require_auth

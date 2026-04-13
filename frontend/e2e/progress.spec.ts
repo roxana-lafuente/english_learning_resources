@@ -1,0 +1,157 @@
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { sessionCookie } from "./helpers/session";
+
+// ---------------------------------------------------------------------------
+// Fixtures
+// ---------------------------------------------------------------------------
+
+const PROGRESS_WITH_ATTEMPTS = {
+  skills: [
+    { skill: "grammar", correct: 14, total: 20 },
+    { skill: "listening", correct: 8, total: 10 },
+    { skill: "speaking", correct: 0, total: 0 },
+    { skill: "reading", correct: 18, total: 22 },
+    { skill: "writing", correct: 5, total: 15 },
+  ],
+  streak: {
+    current_streak: 5,
+    practiced_today: true,
+    week_practiced: [true, true, true, true, true, false, false],
+  },
+  leaderboard: {
+    all_time_rank: 3,
+    weekly_rank: 1,
+  },
+};
+
+const PROGRESS_NO_ATTEMPTS = {
+  skills: [
+    { skill: "grammar", correct: 0, total: 0 },
+    { skill: "listening", correct: 0, total: 0 },
+    { skill: "speaking", correct: 0, total: 0 },
+    { skill: "reading", correct: 0, total: 0 },
+    { skill: "writing", correct: 0, total: 0 },
+  ],
+  streak: {
+    current_streak: 0,
+    practiced_today: false,
+    week_practiced: Array(7).fill(false),
+  },
+  leaderboard: {
+    all_time_rank: 7,
+    weekly_rank: 7,
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+async function injectSession(context: BrowserContext) {
+  await context.addCookies([
+    await sessionCookie({
+      userId: "00000000-0000-0000-0000-000000000001",
+      email: "good@example.com",
+      name: "Good User",
+    }),
+  ]);
+}
+
+async function mockProgressApi(page: Page, payload: typeof PROGRESS_WITH_ATTEMPTS) {
+  await page.route("**/api/v1/progress/me", (route) =>
+    route.fulfill({ json: payload })
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Tests
+// ---------------------------------------------------------------------------
+
+test.describe("Progress page", () => {
+  test.beforeEach(async ({ context }) => {
+    await injectSession(context);
+  });
+
+  test("shows all five skill bars", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
+    await page.goto("/progress");
+
+    for (const skill of ["Grammar", "Listening", "Speaking", "Reading", "Writing"]) {
+      await expect(page.getByText(skill)).toBeVisible();
+    }
+  });
+
+  test("shows correct/total counts for skills with attempts", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
+    await page.goto("/progress");
+
+    // Grammar: 14/20
+    await expect(page.getByText(/14/)).toBeVisible();
+    // Listening: 8/10
+    await expect(page.getByText(/8/)).toBeVisible();
+  });
+
+  test("shows 'No exercises yet' for speaking (zero attempts)", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
+    await page.goto("/progress");
+
+    await expect(page.getByText("No exercises yet")).toBeVisible();
+  });
+
+  test("shows current streak count", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
+    await page.goto("/progress");
+
+    // The streak section contains a "5" (current_streak: 5)
+    const streakSection = page.locator("section").filter({ hasText: /Streak/i });
+    await expect(streakSection.getByText("5")).toBeVisible();
+  });
+
+  test("streak flame icon is orange when practiced today", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
+    await page.goto("/progress");
+
+    // The streak number is rendered in text-orange-500 when practiced_today is true
+    await expect(page.locator(".text-orange-500").filter({ hasText: "5" })).toBeVisible();
+  });
+
+  test("streak flame icon is gray when not practiced today", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_NO_ATTEMPTS);
+    await page.goto("/progress");
+
+    await expect(page.locator(".text-neutral-400").filter({ hasText: "0" }).first()).toBeVisible();
+  });
+
+  test("shows all-time rank as ordinal", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
+    await page.goto("/progress");
+
+    // all_time_rank: 3 → "3rd"
+    await expect(page.getByText("3rd")).toBeVisible();
+  });
+
+  test("shows weekly rank as ordinal", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
+    await page.goto("/progress");
+
+    // weekly_rank: 1 → "1st"
+    await expect(page.getByText("1st")).toBeVisible();
+  });
+
+  test("progress link is visible in nav when authenticated", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
+    await page.goto("/progress");
+
+    await expect(page.getByRole("link", { name: /progress/i })).toBeVisible();
+  });
+
+  test("shows week practice grid in streak section", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
+    await page.goto("/progress");
+
+    // 5 practiced days → 5 orange circles in the streak section
+    const streakSection = page.locator("section").filter({ hasText: /Streak/i });
+    const orangeCircles = streakSection.locator(".bg-orange-500");
+    await expect(orangeCircles).toHaveCount(5);
+  });
+});
