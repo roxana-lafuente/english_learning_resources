@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
-from sqlalchemy import cast, func
+from sqlalchemy import Integer, cast, func
 from sqlalchemy.orm import Session
 from sqlalchemy.types import Date
 
@@ -43,8 +43,9 @@ _SKILL_TYPES: dict[str, list[ExerciseType]] = {
 
 class SkillStat(BaseModel):
     skill: str
-    correct: int
-    total: int
+    correct: int  # Unique exercises completed correctly
+    total: int  # Total potential exercises in level
+    accuracy: int | None  # (correct attempts / total attempts) percentage
 
 
 class LeaderboardRanks(BaseModel):
@@ -67,10 +68,11 @@ def _skill_stats(user: User, db: Session) -> list[SkillStat]:
     """Return correct/total counts per skill for the user's level.
     Total: Total exercises of that skill type in the user's current level.
     Correct: Unique exercises in that level the user has completed correctly at least once.
+    Accuracy: (Correct attempts / Total attempts) for exercises in this level.
     """
     level = user.level or CEFRLevel.A1
 
-    # 1. Get total exercises per type for this level
+    # 1. Get total potential exercises per type for this level
     total_rows = (
         db.query(Exercise.type, func.count(Exercise.id))
         .join(Lesson, Exercise.lesson_id == Lesson.id)
@@ -82,7 +84,7 @@ def _skill_stats(user: User, db: Session) -> list[SkillStat]:
     totals_by_type = {t: count for t, count in total_rows}
 
     # 2. Get unique exercises correctly completed by the user in this level
-    correct_rows = (
+    correct_unique_rows = (
         db.query(Exercise.type, func.count(func.distinct(Exercise.id)))
         .join(Lesson, Exercise.lesson_id == Lesson.id)
         .join(Topic, Lesson.topic_id == Topic.id)
@@ -93,15 +95,50 @@ def _skill_stats(user: User, db: Session) -> list[SkillStat]:
         .group_by(Exercise.type)
         .all()
     )
-    correct_by_type = {t: count for t, count in correct_rows}
+    correct_unique_by_type = {t: count for t, count in correct_unique_rows}
+
+    # 3. Get total attempts and correct attempts for accuracy
+    attempt_rows = (
+        db.query(
+            Exercise.type,
+            func.count(Attempt.id).label("total_attempts"),
+            func.sum(cast(Attempt.is_correct, Integer)).label("correct_attempts"),
+        )
+        .join(Attempt, Attempt.exercise_id == Exercise.id)
+        .join(Lesson, Exercise.lesson_id == Lesson.id)
+        .join(Topic, Lesson.topic_id == Topic.id)
+        .filter(Topic.level == level)
+        .filter(Attempt.user_id == user.id)
+        .group_by(Exercise.type)
+        .all()
+    )
+    attempts_by_type = {
+        t: (int(total or 0), int(correct or 0)) for t, total, correct in attempt_rows
+    }
 
     stats: list[SkillStat] = []
     for skill, types in _SKILL_TYPES.items():
-        total = sum(totals_by_type.get(t, 0) for t in types)
-        correct = sum(correct_by_type.get(t, 0) for t in types)
-        # Ensure correct doesn't exceed total (shouldn't happen with distinct, but safe)
-        correct = min(correct, total)
-        stats.append(SkillStat(skill=skill, correct=correct, total=total))
+        total_potential = sum(totals_by_type.get(t, 0) for t in types)
+        correct_unique = sum(correct_unique_by_type.get(t, 0) for t in types)
+
+        total_attempts = sum(attempts_by_type.get(t, (0, 0))[0] for t in types)
+        correct_attempts = sum(attempts_by_type.get(t, (0, 0))[1] for t in types)
+
+        accuracy = None
+        if total_attempts > 0:
+            accuracy = round((correct_attempts / total_attempts) * 100)
+
+        # Ensure correct_unique doesn't exceed total_potential
+        correct_unique = min(correct_unique, total_potential)
+
+        stats.append(
+            SkillStat(
+                skill=skill,
+                correct=correct_unique,
+                total=total_potential,
+                accuracy=accuracy,
+            )
+        )
     return stats
 
 

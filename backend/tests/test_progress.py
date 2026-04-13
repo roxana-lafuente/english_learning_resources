@@ -323,3 +323,26 @@ class TestProgressEndpoint:
         assert skills["speaking"]["total"] == 0
 
         app.dependency_overrides.clear()
+
+    def test_accuracy_calculation(self, auth_db: Session) -> None:
+        me = _user(auth_db, email="accuracy@x.com")
+        ex = _exercise(auth_db, ExerciseType.THEORY)  # Grammar
+
+        # 1 correct, 1 wrong
+        _attempt(auth_db, user=me, exercise=ex, is_correct=True)
+        _attempt(auth_db, user=me, exercise=ex, is_correct=False)
+
+        client = _client(auth_db, me)
+        resp = client.get("/api/v1/progress/me")
+
+        grammar = next(s for s in resp.json()["skills"] if s["skill"] == "grammar")
+        # Unique correct: 1
+        # Total in level: 1 (from _exercise)
+        # Total attempts: 2
+        # Correct attempts: 1
+        # Accuracy: 50%
+        assert grammar["correct"] == 1
+        assert grammar["total"] == 1
+        assert grammar["accuracy"] == 50
+
+        app.dependency_overrides.clear()

@@ -7,11 +7,11 @@ import { sessionCookie } from "./helpers/session";
 
 const PROGRESS_WITH_ATTEMPTS = {
   skills: [
-    { skill: "grammar", correct: 14, total: 20 },
-    { skill: "listening", correct: 8, total: 10 },
-    { skill: "speaking", correct: 0, total: 0 },
-    { skill: "reading", correct: 18, total: 22 },
-    { skill: "writing", correct: 5, total: 15 },
+    { skill: "grammar", correct: 14, total: 20, accuracy: 85 },
+    { skill: "listening", correct: 8, total: 10, accuracy: 90 },
+    { skill: "speaking", correct: 0, total: 0, accuracy: null },
+    { skill: "reading", correct: 18, total: 22, accuracy: 95 },
+    { skill: "writing", correct: 5, total: 15, accuracy: 70 },
   ],
   streak: {
     current_streak: 5,
@@ -26,11 +26,11 @@ const PROGRESS_WITH_ATTEMPTS = {
 
 const PROGRESS_NO_ATTEMPTS = {
   skills: [
-    { skill: "grammar", correct: 0, total: 0 },
-    { skill: "listening", correct: 0, total: 0 },
-    { skill: "speaking", correct: 0, total: 0 },
-    { skill: "reading", correct: 0, total: 0 },
-    { skill: "writing", correct: 0, total: 0 },
+    { skill: "grammar", correct: 0, total: 0, accuracy: null },
+    { skill: "listening", correct: 0, total: 0, accuracy: null },
+    { skill: "speaking", correct: 0, total: 0, accuracy: null },
+    { skill: "reading", correct: 0, total: 0, accuracy: null },
+    { skill: "writing", correct: 0, total: 0, accuracy: null },
   ],
   streak: {
     current_streak: 0,
@@ -57,7 +57,25 @@ async function injectSession(context: BrowserContext) {
   ]);
 }
 
-async function mockProgressApi(page: Page, payload: typeof PROGRESS_WITH_ATTEMPTS) {
+interface ProgressPayload {
+  skills: {
+    skill: string;
+    correct: number;
+    total: number;
+    accuracy: number | null;
+  }[];
+  streak: {
+    current_streak: number;
+    practiced_today: boolean;
+    week_practiced: boolean[];
+  };
+  leaderboard: {
+    all_time_rank: number | null;
+    weekly_rank: number | null;
+  };
+}
+
+async function mockProgressApi(page: Page, payload: ProgressPayload) {
   await page.route("**/api/v1/progress/me", (route) =>
     route.fulfill({ json: payload })
   );
@@ -162,18 +180,18 @@ test.describe("Progress page", () => {
     await expect(page.getByText("No exercises yet")).toHaveCount(5);
 
     // 2. Simulate completing a lesson with all skills
-    const updatedProgress = {
+    const updatedProgress: ProgressPayload = {
       skills: [
-        { skill: "grammar", correct: 3, total: 3 },
-        { skill: "listening", correct: 1, total: 1 },
-        { skill: "speaking", correct: 0, total: 0 },
-        { skill: "reading", correct: 2, total: 2 },
-        { skill: "writing", correct: 2, total: 2 },
+        { skill: "grammar", correct: 3, total: 3, accuracy: 100 },
+        { skill: "listening", correct: 1, total: 1, accuracy: 100 },
+        { skill: "speaking", correct: 0, total: 0, accuracy: null },
+        { skill: "reading", correct: 2, total: 2, accuracy: 100 },
+        { skill: "writing", correct: 2, total: 2, accuracy: 100 },
       ],
       streak: {
         current_streak: 1,
         practiced_today: true,
-        week_practiced: [true, ...Array(6).fill(false)],
+        week_practiced: [true, false, false, false, false, false, false],
       },
       leaderboard: {
         all_time_rank: 1,
@@ -199,5 +217,15 @@ test.describe("Progress page", () => {
     // Streak should show 1
     const streakSection = page.locator("section").filter({ hasText: /Streak/i });
     await expect(streakSection.getByText("1")).toBeVisible();
+  });
+
+  test("shows accuracy percentage when available", async ({ page }) => {
+    await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
+    await page.goto("/progress");
+
+    // Grammar accuracy: 85%
+    await expect(page.getByText(/\[85% accuracy\]/)).toBeVisible();
+    // Listening accuracy: 90%
+    await expect(page.getByText(/\[90% accuracy\]/)).toBeVisible();
   });
 });

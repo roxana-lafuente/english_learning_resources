@@ -9,6 +9,7 @@ interface SkillStat {
   skill: string;
   correct: number;
   total: number;
+  accuracy: number | null;
 }
 
 interface StreakData {
@@ -123,7 +124,7 @@ export default function ProgressPage() {
                   Skills
                 </h2>
                 <div className="flex flex-col gap-3">
-                  {data.skills.map(({ skill, correct, total }) => {
+                  {data.skills.map(({ skill, correct, total, accuracy }) => {
                     const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
                     return (
                       <div
@@ -148,6 +149,11 @@ export default function ProgressPage() {
                                   {correct}
                                 </span>
                                 /{total} correct
+                                {accuracy !== null && (
+                                  <span className="ml-1.5 opacity-70">
+                                    [{accuracy}% accuracy]
+                                  </span>
+                                )}
                               </>
                             )}
                           </span>
