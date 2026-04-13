@@ -14,6 +14,7 @@ rolled back at teardown.
 
 import os
 import uuid
+from typing import Generator
 
 import pytest
 from fastapi.testclient import TestClient
@@ -46,7 +47,7 @@ TestingSessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=Fals
 
 
 @pytest.fixture(scope="session", autouse=True)
-def setup_database():
+def setup_database() -> Generator[None, None, None]:
     Base.metadata.create_all(bind=engine)
     yield
     Base.metadata.drop_all(bind=engine)
@@ -58,7 +59,7 @@ def setup_database():
 
 
 @pytest.fixture
-def db() -> Session:
+def db() -> Generator[Session, None, None]:
     connection = engine.connect()
     transaction = connection.begin()
     session = Session(bind=connection)
@@ -93,14 +94,14 @@ def placeholder_user(db: Session) -> User:
 
 
 @pytest.fixture
-def client(db: Session, placeholder_user: User) -> TestClient:
-    def override_get_db():
+def client(db: Session, placeholder_user: User) -> Generator[TestClient, None, None]:
+    def override_get_db() -> Generator[Session, None, None]:
         yield db
 
-    def override_get_current_user():
+    def override_get_current_user() -> User:
         return placeholder_user
 
-    def override_get_optional_user():
+    def override_get_optional_user() -> None:
         return None
 
     app.dependency_overrides[get_db] = override_get_db
@@ -125,16 +126,16 @@ def user_a2(db: Session) -> User:
 
 
 @pytest.fixture
-def client_level_a2(db: Session, user_a2: User) -> TestClient:
+def client_level_a2(db: Session, user_a2: User) -> Generator[TestClient, None, None]:
     """Auth + optional user both resolve to user_a2 (CEFR A2 → difficulty 2)."""
 
-    def override_get_db():
+    def override_get_db() -> Generator[Session, None, None]:
         yield db
 
-    def override_get_current_user():
+    def override_get_current_user() -> User:
         return user_a2
 
-    def override_get_optional_user():
+    def override_get_optional_user() -> User:
         return user_a2
 
     app.dependency_overrides[get_db] = override_get_db
@@ -177,7 +178,7 @@ def lesson(db: Session, topic: Topic) -> Lesson:
 
 
 @pytest.fixture
-def auth_db() -> Session:  # type: ignore[return]
+def auth_db() -> Generator[Session, None, None]:
     """Session where commit() issues a SAVEPOINT, keeping the outer transaction
     open so everything is rolled back on teardown."""
     connection = engine.connect()
@@ -192,8 +193,8 @@ def auth_db() -> Session:  # type: ignore[return]
 
 
 @pytest.fixture
-def auth_client(auth_db: Session) -> TestClient:  # type: ignore[return]
-    def override_get_db() -> Session:  # type: ignore[return]
+def auth_client(auth_db: Session) -> Generator[TestClient, None, None]:
+    def override_get_db() -> Generator[Session, None, None]:
         yield auth_db
 
     app.dependency_overrides[get_db] = override_get_db

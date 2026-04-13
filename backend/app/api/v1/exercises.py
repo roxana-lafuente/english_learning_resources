@@ -104,7 +104,7 @@ def list_exercises(
     use_translations = lang is not None and topic_level in _TRANSLATION_LEVELS
     trans_maps = (
         _bulk_translation_maps([e.id for e in exercises], lang, db)
-        if use_translations
+        if use_translations and lang is not None
         else {}
     )
 
