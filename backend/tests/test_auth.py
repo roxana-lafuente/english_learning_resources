@@ -71,7 +71,7 @@ class TestRegister:
 
         response = auth_client.post(
             "/api/v1/auth/register",
-            json={"email": "taken@example.com", "password": "other", "name": "Duplicate"},
+            json={"email": "taken@example.com", "password": "otherpass", "name": "Duplicate"},
         )
         assert response.status_code == 409
 
@@ -79,6 +79,20 @@ class TestRegister:
         response = auth_client.post(
             "/api/v1/auth/register",
             json={"email": "not-an-email", "password": "secret123"},
+        )
+        assert response.status_code == 422
+
+    def test_register_empty_password_rejected(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={"email": "empty@example.com", "password": "", "name": "Test"},
+        )
+        assert response.status_code == 422
+
+    def test_register_weak_password_rejected(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={"email": "weak@example.com", "password": "abc", "name": "Test"},
         )
         assert response.status_code == 422
 
