@@ -104,19 +104,6 @@ test.describe("Account page", () => {
   });
 
   // -------------------------------------------------------------------------
-  // Native language
-  // -------------------------------------------------------------------------
-
-  test("user can change their native language", async ({ page }) => {
-    await mockApi(page, { profile: { native_language: null } });
-    await page.goto("/account");
-
-    await page.getByRole("button", { name: "Spanish" }).click();
-
-    await expect(page.getByText("Language updated!")).toBeVisible();
-  });
-
-  // -------------------------------------------------------------------------
   // Notifications
   // -------------------------------------------------------------------------
 

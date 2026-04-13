@@ -22,7 +22,6 @@ class Topic(Base, TimestampMixin):
     slug: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     description_es: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    description_it: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     # Controls display order in the topic browser
     order_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     # CEFR level this topic is designed for

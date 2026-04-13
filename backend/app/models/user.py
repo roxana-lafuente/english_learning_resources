@@ -27,7 +27,6 @@ class CEFRLevel(str, enum.Enum):
 
 class NativeLanguage(str, enum.Enum):
     ES = "es"
-    IT = "it"
     EN = "en"
 
 

@@ -64,21 +64,6 @@ TOPIC_DESCRIPTIONS_ES: dict[str, str] = {
     "Technical writing": "Escribe mensajes de commit, descripciones de PR y documentación técnica clara.",
 }
 
-TOPIC_DESCRIPTIONS_IT: dict[str, str] = {
-    "Greetings and Introductions": "Presentati e saluta i tuoi colleghi di lavoro.",
-    "Talking about your work": "Descrivi il tuo ruolo, le responsabilità e i progetti attuali con chiarezza.",
-    "Asking basic information": "Fai e rispondi a domande comuni in ambito lavorativo in modo naturale.",
-    "Daily standup": "Comunica i tuoi progressi, i piani e i blocchi in modo chiaro.",
-    "Making suggestions": "Proponi idee e fai suggerimenti in modo educato ed efficace.",
-    "Sprint review": "Presenta i risultati dello sprint e raccogli feedback dagli stakeholder.",
-    "Sprint planning": "Discuti obiettivi, stime e priorità per avviare uno sprint.",
-    "Retrospective": "Rifletti su cosa ha funzionato, cosa no e cosa migliorare nel prossimo sprint.",
-    "1:1 with manager": "Conduci riunioni individuali produttive: condividi aggiornamenti, chiedi feedback e cresci.",
-    "Code review discussion": "Dai e ricevi feedback sulla revisione del codice in modo professionale e costruttivo.",
-    "Pair programming": "Collabora in modo efficace mentre scrivi codice insieme a un collega.",
-    "Backlog grooming": "Chiarisci i requisiti, stima lo sforzo e allinea lo scope prima di uno sprint.",
-    "Technical writing": "Scrivi commit message, descrizioni di PR e documentazione tecnica chiara.",
-}
 
 # ---------------------------------------------------------------------------
 # Exercise bank
@@ -4298,7 +4283,6 @@ def seed_exercises() -> None:
                 base_desc = TOPIC_BASE_DESCRIPTIONS.get(topic_title, "")
                 description = base_desc if base_desc else None
                 desc_es = TOPIC_DESCRIPTIONS_ES.get(topic_title) or None
-                desc_it = TOPIC_DESCRIPTIONS_IT.get(topic_title) or None
                 topic_slug = f"{_make_slug(topic_title)}-{band}"
                 topic = db.query(Topic).filter(Topic.slug == topic_slug).first()
                 if topic is None:
@@ -4307,7 +4291,6 @@ def seed_exercises() -> None:
                         slug=topic_slug,
                         description=description,
                         description_es=desc_es,
-                        description_it=desc_it,
                         level=LEVEL_TO_CEFR[band],
                         order_index=order_index,
                     )
@@ -4317,7 +4300,6 @@ def seed_exercises() -> None:
                     topic.title = topic_title
                     topic.description = description
                     topic.description_es = desc_es
-                    topic.description_it = desc_it
                     topic.order_index = order_index
                     topic.level = LEVEL_TO_CEFR[band]
                 db.flush()
@@ -4385,6 +4367,8 @@ def seed_exercises() -> None:
                         for lang_code, fields in (
                             ex_data.get("translations") or {}
                         ).items():
+                            if lang_code == "it":
+                                continue
                             lang = TranslationLanguage(lang_code)
                             for field_name, text in fields.items():
                                 field = TranslationField(field_name)

@@ -14,7 +14,6 @@ if TYPE_CHECKING:
 
 class TranslationLanguage(str, enum.Enum):
     ES = "es"
-    IT = "it"
 
 
 class TranslationField(str, enum.Enum):

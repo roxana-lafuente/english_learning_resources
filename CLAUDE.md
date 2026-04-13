@@ -2,7 +2,7 @@
 
 ## Project: Lingua-e
 
-Lingua-e is a Duolingo-style English learning app targeted at software developers who speak **Spanish or Italian**. Key differentiator: **topic-based learning paths** (not just a linear tree like Duolingo) — users can explore paths organized by topic (e.g. "Code Reviews", "Stand-ups", "Technical Writing").
+Lingua-e is a Duolingo-style English learning app targeted at software developers who speak **Spanish**. Key differentiator: **topic-based learning paths** (not just a linear tree like Duolingo) — users can explore paths organized by topic (e.g. "Code Reviews", "Stand-ups", "Technical Writing").
 
 ### Tech stack
 

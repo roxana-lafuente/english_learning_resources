@@ -24,10 +24,6 @@ const AVAILABLE_LEVELS = CEFR_LEVELS.filter((l) =>
   ["A1", "A2", "B1", "B2"].includes(l.code)
 );
 
-const NATIVE_LANGUAGES = [
-  { code: "es", label: "Spanish" },
-  { code: "it", label: "Italian" },
-];
 
 // ---------------------------------------------------------------------------
 // Page
@@ -46,8 +42,6 @@ export default function AccountPage() {
   const [savingNotif, setSavingNotif] = useState(false);
   const [savingLevel, setSavingLevel] = useState(false);
   const [levelSuccess, setLevelSuccess] = useState(false);
-  const [savingLang, setSavingLang] = useState(false);
-  const [langSuccess, setLangSuccess] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -127,22 +121,6 @@ export default function AccountPage() {
       setError("Could not update your level.");
     } finally {
       setSavingLevel(false);
-    }
-  }
-
-  async function changeLanguage(lang: string) {
-    if (!profile || lang === profile.native_language) return;
-    setSavingLang(true);
-    setLangSuccess(false);
-    try {
-      const updated = await patch({ native_language: lang as UserProfile["native_language"] });
-      setProfile(updated);
-      setLangSuccess(true);
-      setTimeout(() => setLangSuccess(false), 3000);
-    } catch {
-      setError("Could not update your native language.");
-    } finally {
-      setSavingLang(false);
     }
   }
 
@@ -299,33 +277,6 @@ export default function AccountPage() {
             </div>
             {levelSuccess && (
               <p className="mt-4 text-sm text-emerald-600 font-medium">Level updated!</p>
-            )}
-          </section>
-
-          {/* Native language */}
-          <section className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8">
-            <h2 className="text-[18px] font-bold text-neutral-900 mb-2">Native language</h2>
-            <p className="text-[15px] text-neutral-500 mb-6">
-              We use this to show translations in your language.
-            </p>
-            <div className="flex gap-3">
-              {NATIVE_LANGUAGES.map((lang) => (
-                <button
-                  key={lang.code}
-                  disabled={savingLang}
-                  onClick={() => changeLanguage(lang.code)}
-                  className={`rounded-xl border-2 px-6 py-3 text-[15px] font-semibold transition-all ${
-                    profile?.native_language === lang.code
-                      ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
-                      : "border-neutral-200 text-neutral-700 hover:border-[rgb(255,55,1)]"
-                  } ${savingLang ? "opacity-60" : ""}`}
-                >
-                  {lang.label}
-                </button>
-              ))}
-            </div>
-            {langSuccess && (
-              <p className="mt-4 text-sm text-emerald-600 font-medium">Language updated!</p>
             )}
           </section>
 

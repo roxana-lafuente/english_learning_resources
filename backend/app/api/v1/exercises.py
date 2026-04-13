@@ -26,7 +26,6 @@ router = APIRouter(prefix="/api/v1", tags=["exercises"])
 
 _LANG_MAP: dict[NativeLanguage, TranslationLanguage] = {
     NativeLanguage.ES: TranslationLanguage.ES,
-    NativeLanguage.IT: TranslationLanguage.IT,
 }
 
 _TRANSLATION_LEVELS = {CEFRLevel.A1, CEFRLevel.A2}
