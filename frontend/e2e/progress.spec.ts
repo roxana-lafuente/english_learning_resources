@@ -86,9 +86,9 @@ test.describe("Progress page", () => {
     await page.goto("/progress");
 
     // Grammar: 14/20
-    await expect(page.getByText(/14/)).toBeVisible();
+    await expect(page.getByText(/^14$/)).toBeVisible();
     // Listening: 8/10
-    await expect(page.getByText(/8/)).toBeVisible();
+    await expect(page.getByText(/^8$/)).toBeVisible();
   });
 
   test("shows 'No exercises yet' for speaking (zero attempts)", async ({ page }) => {
@@ -153,5 +153,51 @@ test.describe("Progress page", () => {
     const streakSection = page.locator("section").filter({ hasText: /Streak/i });
     const orangeCircles = streakSection.locator(".bg-orange-500");
     await expect(orangeCircles).toHaveCount(5);
+  });
+
+  test("completing a comprehensive lesson updates the dashboard", async ({ page }) => {
+    // 1. Initial state: no progress
+    await mockProgressApi(page, PROGRESS_NO_ATTEMPTS);
+    await page.goto("/progress");
+    await expect(page.getByText("No exercises yet")).toHaveCount(5);
+
+    // 2. Simulate completing a lesson with all skills
+    const updatedProgress = {
+      skills: [
+        { skill: "grammar", correct: 3, total: 3 },
+        { skill: "listening", correct: 1, total: 1 },
+        { skill: "speaking", correct: 0, total: 0 },
+        { skill: "reading", correct: 2, total: 2 },
+        { skill: "writing", correct: 2, total: 2 },
+      ],
+      streak: {
+        current_streak: 1,
+        practiced_today: true,
+        week_practiced: [true, ...Array(6).fill(false)],
+      },
+      leaderboard: {
+        all_time_rank: 1,
+        weekly_rank: 1,
+      },
+    };
+
+    // Update the mock
+    await mockProgressApi(page, updatedProgress);
+
+    // 3. Navigate back to progress and verify updates
+    await page.goto("/progress");
+
+    // Verify Skill Counts
+    await expect(page.locator("section").filter({ hasText: /Skills/i }).getByText("3/3 correct")).toBeVisible();
+    await expect(page.locator("section").filter({ hasText: /Skills/i }).getByText("1/1 correct")).toBeVisible();
+    await expect(page.locator("section").filter({ hasText: /Skills/i }).getByText("2/2 correct")).toHaveCount(2);
+
+    // Speaking should still say "No exercises yet"
+    const speakingSection = page.locator("div").filter({ hasText: "Speaking" }).filter({ hasText: "No exercises yet" }).last();
+    await expect(speakingSection).toBeVisible();
+
+    // Streak should show 1
+    const streakSection = page.locator("section").filter({ hasText: /Streak/i });
+    await expect(streakSection.getByText("1")).toBeVisible();
   });
 });

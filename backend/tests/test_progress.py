@@ -240,3 +240,44 @@ class TestProgressEndpoint:
         assert resp.status_code == 401
         app.dependency_overrides.clear()
         _ = require_auth
+
+    def test_completing_comprehensive_lesson_updates_all_skills(
+        self, auth_db: Session
+    ) -> None:
+        me = _user(auth_db, email="comprehensive@x.com", level=CEFRLevel.A1)
+        client = _client(auth_db, me)
+
+        # Exercises for each skill type
+        # Grammar: Theory, Multiple Choice, Odd One Out
+        # Listening: Listen and Type
+        # Reading: Reading, Vocabulary
+        # Writing: Fill Gap, Reorder Words
+        exercise_specs = [
+            (ExerciseType.THEORY, "ok"),
+            (ExerciseType.MULTIPLE_CHOICE, "a"),
+            (ExerciseType.ODD_ONE_OUT, "odd"),
+            (ExerciseType.LISTEN_AND_TYPE, "hello"),
+            (ExerciseType.READING, "a,b"),
+            (ExerciseType.VOCABULARY, "ok"),
+            (ExerciseType.FILL_GAP, "gap"),
+            (ExerciseType.REORDER_WORDS, "first second"),
+        ]
+
+        for etype, ans in exercise_specs:
+            ex = _exercise(auth_db, etype)
+            ex.correct_answer = ans
+            auth_db.flush()
+            client.post(f"/api/v1/exercises/{ex.id}/submit", json={"user_answer": ans})
+
+        # Verify progress
+        resp = client.get("/api/v1/progress/me")
+        assert resp.status_code == 200
+        skills = {s["skill"]: s for s in resp.json()["skills"]}
+
+        assert skills["grammar"]["total"] == 3
+        assert skills["listening"]["total"] == 1
+        assert skills["reading"]["total"] == 2
+        assert skills["writing"]["total"] == 2
+        assert skills["speaking"]["total"] == 0
+
+        app.dependency_overrides.clear()
