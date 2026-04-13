@@ -1,30 +1,16 @@
-const testimonials = [
-  {
-    quote:
-      "I was terrified of standups. After three weeks of Lingua-e, I'm the one leading the report. The technical phrases are exactly what we use on Jira.",
-    author: "Elena R.",
-    role: "Senior Fullstack Engineer",
-  },
-  {
-    quote:
-      "The feedback in Spanish is the killer feature. Understanding *why* a preposition is wrong makes it stick forever. Best career investment this year.",
-    author: "Marco T.",
-    role: "DevOps Specialist",
-  },
-  {
-    quote:
-      "My PR comments used to sound aggressive by accident. This taught me how to give professional, kind feedback that actually gets my points across.",
-    author: "David G.",
-    role: "Frontend Developer",
-  },
-];
+"use client";
+
+import { useT } from "@/lib/i18n";
 
 export default function Testimonials() {
+  const T = useT();
+  const testimonials = T.testimonials.items;
+
   return (
     <section className="bg-[#f8d7cc] py-28 px-6">
       <div className="mx-auto max-w-6xl">
         <h2 className="text-[44px] font-extrabold text-[#1a1a1a] text-center mb-18 leading-tight">
-          What developers are saying
+          {T.testimonials.heading}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

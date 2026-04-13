@@ -1,5 +1,6 @@
 "use client";
 
+import { useLang, useT } from "@/lib/i18n";
 import { signOut, useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,6 +41,8 @@ export default function Header() {
   );
   const pathname = usePathname();
   const [showStreakPopover, setShowStreakPopover] = useState(false);
+  const T = useT();
+  const { lang, setLang } = useLang();
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
@@ -63,38 +66,70 @@ export default function Header() {
                 {pathname.startsWith("/learn") && (
                   <span className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                 )}
-                Learn
+                {T.nav.learn}
               </Link>
               <Link href="/progress" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
                 {pathname.startsWith("/progress") && (
                   <span className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                 )}
-                Progress
+                {T.nav.progress}
               </Link>
               <Link href="/leaderboard" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
                 {pathname.startsWith("/leaderboard") && (
                   <span className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                 )}
-                Leaderboard
+                {T.nav.leaderboard}
               </Link>
               <Link href="/account" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
                 {pathname.startsWith("/account") && (
                   <span className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                 )}
-                Account
+                {T.nav.account}
               </Link>
+              <div className="flex items-center gap-2 ml-2">
+                <button
+                  onClick={() => setLang("en")}
+                  className={`text-[20px] transition-opacity ${lang === "en" ? "opacity-100" : "opacity-40 hover:opacity-70"}`}
+                  title="English"
+                >
+                  🇺🇸
+                </button>
+                <button
+                  onClick={() => setLang("es")}
+                  className={`text-[20px] transition-opacity ${lang === "es" ? "opacity-100" : "opacity-40 hover:opacity-70"}`}
+                  title="Español"
+                >
+                  🇪🇸
+                </button>
+              </div>
             </>
           ) : (
             <>
               <Link href="/#how-it-works" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                How it works
+                {T.nav.howItWorks}
               </Link>
               <Link href="/#topics" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                Topics
+                {T.nav.topics}
               </Link>
               <Link href="/#pricing" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                Pricing
+                {T.nav.pricing}
               </Link>
+              <div className="flex items-center gap-2 ml-2">
+                <button
+                  onClick={() => setLang("en")}
+                  className={`text-[20px] transition-opacity ${lang === "en" ? "opacity-100" : "opacity-40 hover:opacity-70"}`}
+                  title="English"
+                >
+                  🇺🇸
+                </button>
+                <button
+                  onClick={() => setLang("es")}
+                  className={`text-[20px] transition-opacity ${lang === "es" ? "opacity-100" : "opacity-40 hover:opacity-70"}`}
+                  title="Español"
+                >
+                  🇪🇸
+                </button>
+              </div>
             </>
           )}
         </nav>
@@ -124,7 +159,7 @@ export default function Header() {
                   {showStreakPopover && (
                     <div className="absolute right-0 top-full mt-2 bg-white rounded-2xl shadow-lg border border-[#f8d7cc] p-5 z-50" style={{ minWidth: "300px" }}>
                       <p className="text-[12px] font-bold text-neutral-400 uppercase tracking-wider mb-4">
-                        This week
+                        {T.progress.thisWeek}
                       </p>
                       <div className="flex gap-2">
                         {WEEK_LABELS.map((label, i) => {
@@ -160,8 +195,8 @@ export default function Header() {
                       </div>
                       <p className="text-[13px] text-neutral-500 mt-4 text-center">
                         {streak === 0
-                          ? "Start your streak today!"
-                          : `${streak} day${streak !== 1 ? "s" : ""} streak${practicedToday ? "!" : " — practice today!"}`}
+                          ? T.progress.startStreak
+                          : T.progress.streakMsg(streak, practicedToday)}
                       </p>
                     </div>
                   )}
@@ -171,7 +206,7 @@ export default function Header() {
                 onClick={() => signOut({ callbackUrl: "/" })}
                 className="text-[17px] font-semibold text-[rgb(255,55,1)] hover:underline"
               >
-                Log out
+                {T.nav.logOut}
               </button>
             </>
           ) : (
@@ -180,13 +215,13 @@ export default function Header() {
                 href="/login"
                 className="text-[17px] font-semibold text-[rgb(255,55,1)] hover:underline"
               >
-                Log in
+                {T.nav.logIn}
               </Link>
               <Link
                 href="/signup"
                 className="rounded-xl bg-[rgb(255,55,1)] px-6 py-3 text-[17px] font-bold text-white shadow-sm hover:scale-105 active:scale-95 transition-all duration-200"
               >
-                Sign up free
+                {T.nav.signUpFree}
               </Link>
             </>
           )}

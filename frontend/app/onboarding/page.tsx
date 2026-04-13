@@ -1,7 +1,7 @@
 "use client";
 
 import IconBadge from "@/components/IconBadge";
-import { CEFR_LABELS } from "@/lib/cefr";
+import { useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -19,15 +19,6 @@ type Level = {
   comingSoon?: boolean;
 };
 
-const LEVELS: Level[] = [
-  { code: "A1", label: `A1 — ${CEFR_LABELS.A1}`, description: "Basic greetings and simple phrases" },
-  { code: "A2", label: `A2 — ${CEFR_LABELS.A2}`, description: "Everyday expressions, familiar topics" },
-  { code: "B1", label: `B1 — ${CEFR_LABELS.B1}`, description: "Most work situations, clear standard speech" },
-  { code: "B2", label: `B2 — ${CEFR_LABELS.B2}`, description: "Complex topics, fluent interaction" },
-  { code: "C1", label: `C1 — ${CEFR_LABELS.C1}`, description: "Demanding professional & technical texts", comingSoon: true },
-  { code: "C2", label: `C2 — ${CEFR_LABELS.C2}`, description: "Virtually everything with ease", comingSoon: true },
-];
-
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
@@ -35,6 +26,7 @@ const LEVELS: Level[] = [
 export default function OnboardingPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const T = useT();
   const [screen, setScreen] = useState<Screen>("loading");
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
   const [comingSoonShown, setComingSoonShown] = useState(false);
@@ -42,6 +34,15 @@ export default function OnboardingPage() {
   const [error, setError] = useState<string | null>(null);
 
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+  const LEVELS: Level[] = [
+    { code: "A1", label: `A1 — ${T.onboarding.cefrLabels.A1}`, description: T.onboarding.levelDescriptions.A1 },
+    { code: "A2", label: `A2 — ${T.onboarding.cefrLabels.A2}`, description: T.onboarding.levelDescriptions.A2 },
+    { code: "B1", label: `B1 — ${T.onboarding.cefrLabels.B1}`, description: T.onboarding.levelDescriptions.B1 },
+    { code: "B2", label: `B2 — ${T.onboarding.cefrLabels.B2}`, description: T.onboarding.levelDescriptions.B2 },
+    { code: "C1", label: `C1 — ${T.onboarding.cefrLabels.C1}`, description: T.onboarding.levelDescriptions.C1, comingSoon: true },
+    { code: "C2", label: `C2 — ${T.onboarding.cefrLabels.C2}`, description: T.onboarding.levelDescriptions.C2, comingSoon: true },
+  ];
 
   // Check if user already has a level — skip onboarding if so
   useEffect(() => {
@@ -80,7 +81,7 @@ export default function OnboardingPage() {
       if (!res.ok) throw new Error();
       router.push("/learn");
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(T.onboarding.error);
       setSaving(false);
     }
   }
@@ -112,10 +113,10 @@ export default function OnboardingPage() {
         <div className="w-full max-w-2xl">
           <div className="text-center mb-10">
             <h1 className="text-4xl font-bold text-neutral-900 mb-3">
-              Welcome, {firstName}!
+              {T.onboarding.welcomeUser(firstName)}
             </h1>
             <p className="text-[17px] text-neutral-500">
-              Let&apos;s set you up. What best describes you?
+              {T.onboarding.letsSetUp}
             </p>
           </div>
 
@@ -132,10 +133,10 @@ export default function OnboardingPage() {
               </IconBadge>
               <div>
                 <p className="text-xl font-bold text-neutral-900 mb-1">
-                  Start from scratch
+                  {T.onboarding.startScratch}
                 </p>
                 <p className="text-[15px] text-neutral-500 leading-relaxed">
-                  I&apos;m a beginner — set me up at A1 and let&apos;s go!
+                  {T.onboarding.startScratchDesc}
                 </p>
               </div>
             </button>
@@ -152,10 +153,10 @@ export default function OnboardingPage() {
               </IconBadge>
               <div>
                 <p className="text-xl font-bold text-neutral-900 mb-1">
-                  I already know some English
+                  {T.onboarding.knowEnglish}
                 </p>
                 <p className="text-[15px] text-neutral-500 leading-relaxed">
-                  Choose your level and jump in from where you are.
+                  {T.onboarding.knowEnglishDesc}
                 </p>
               </div>
             </button>
@@ -180,15 +181,15 @@ export default function OnboardingPage() {
           onClick={() => setScreen("choose")}
           className="mb-8 flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-neutral-800 transition-colors"
         >
-          ← Back
+          {T.onboarding.back}
         </button>
 
         <div className="text-center mb-10">
           <h1 className="text-4xl font-bold text-neutral-900 mb-3">
-            What&apos;s your level?
+            {T.onboarding.whatsYourLevel}
           </h1>
           <p className="text-[17px] text-neutral-500">
-            Pick the one that best describes your English right now.
+            {T.onboarding.pickLevel}
           </p>
         </div>
 
@@ -227,7 +228,7 @@ export default function OnboardingPage() {
                 </span>
                 {lvl.comingSoon && (
                   <span className="rounded-full bg-neutral-200 px-2 py-0.5 text-[11px] font-semibold text-neutral-500 uppercase tracking-wide">
-                    Coming soon
+                    {T.onboarding.comingSoon}
                   </span>
                 )}
               </div>
@@ -238,7 +239,7 @@ export default function OnboardingPage() {
 
         {comingSoonShown && (
           <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-800">
-            C1 and C2 levels are not available yet. We&apos;ll email you as soon as they launch!
+            {T.onboarding.comingSoonNotice}
           </div>
         )}
 
@@ -251,7 +252,7 @@ export default function OnboardingPage() {
           disabled={!selectedLevel || saving}
           className="w-full rounded-xl bg-[rgb(255,55,1)] px-5 py-4 text-[16px] font-semibold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-40"
         >
-          {saving ? "Saving…" : "Confirm my level"}
+          {saving ? T.onboarding.saving : T.onboarding.confirmLevel}
         </button>
       </div>
     </main>

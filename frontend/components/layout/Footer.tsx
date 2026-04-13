@@ -1,7 +1,12 @@
+"use client";
+
+import { useT } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Footer() {
+  const T = useT();
+
   return (
     <footer className="bg-[#1a1a1a] text-white">
       <div className="mx-auto max-w-6xl px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -17,33 +22,33 @@ export default function Footer() {
             />
           </div>
           <p className="text-[16px] text-neutral-400 leading-relaxed">
-            English for software developers who are ready to be heard.
+            {T.footer.tagline}
           </p>
         </div>
 
         <div>
-          <h4 className="text-[17px] font-semibold mb-4">Product</h4>
+          <h4 className="text-[17px] font-semibold mb-4">{T.footer.product}</h4>
           <ul className="space-y-3 text-[16px] text-neutral-400">
-            <li><Link href="#how-it-works" className="hover:text-white transition-colors">How it works</Link></li>
-            <li><Link href="#topics" className="hover:text-white transition-colors">Topics</Link></li>
-            <li><Link href="#pricing" className="hover:text-white transition-colors">Pricing</Link></li>
+            <li><Link href="#how-it-works" className="hover:text-white transition-colors">{T.footer.howItWorks}</Link></li>
+            <li><Link href="#topics" className="hover:text-white transition-colors">{T.footer.topics}</Link></li>
+            <li><Link href="#pricing" className="hover:text-white transition-colors">{T.footer.pricing}</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-[17px] font-semibold mb-4">Company</h4>
+          <h4 className="text-[17px] font-semibold mb-4">{T.footer.company}</h4>
           <ul className="space-y-3 text-[16px] text-neutral-400">
-            <li><Link href="/about" className="hover:text-white transition-colors">About</Link></li>
-            <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link></li>
-            <li><Link href="/terms" className="hover:text-white transition-colors">Terms</Link></li>
+            <li><Link href="/about" className="hover:text-white transition-colors">{T.footer.about}</Link></li>
+            <li><Link href="/privacy" className="hover:text-white transition-colors">{T.footer.privacy}</Link></li>
+            <li><Link href="/terms" className="hover:text-white transition-colors">{T.footer.terms}</Link></li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-neutral-800 py-6 text-center text-[15px] text-neutral-500 space-y-2">
-        <p>© {new Date().getFullYear()} Lingua-e. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Lingua-e. {T.footer.allRights}</p>
         <p>
-          Made with ❤️ by{" "}
+          {T.footer.madeWith}{" "}
           <a
             href="https://www.roxanalafuente.com/?utm_source=linguae"
             className="text-neutral-400 hover:text-white transition-colors underline underline-offset-2"

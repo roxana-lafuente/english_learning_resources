@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
@@ -7,6 +8,7 @@ import { useState } from "react";
 
 export default function SignupPage() {
   const router = useRouter();
+  const T = useT();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -17,7 +19,7 @@ export default function SignupPage() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (password !== confirm) {
-      setError("Passwords do not match.");
+      setError(T.auth.errorPasswordMatch);
       return;
     }
     setPending(true);
@@ -35,8 +37,8 @@ export default function SignupPage() {
       setPending(false);
       setError(
         res.status === 409
-          ? "An account with this email already exists."
-          : data?.detail ?? "Something went wrong. Please try again."
+          ? T.auth.errorEmailExists
+          : data?.detail ?? T.auth.errorGeneric
       );
       return;
     }
@@ -51,7 +53,7 @@ export default function SignupPage() {
     setPending(false);
 
     if (result?.error) {
-      setError("Account created but sign-in failed. Please log in.");
+      setError(T.auth.errorSignInFailed);
       router.push("/login");
     } else {
       router.push("/welcome");
@@ -62,10 +64,10 @@ export default function SignupPage() {
     <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-md p-8">
         <h1 className="text-3xl font-bold text-neutral-900 mb-2">
-          Create your account
+          {T.auth.signupTitle}
         </h1>
         <p className="text-neutral-500 mb-8 text-[15px]">
-          Start learning English for free
+          {T.auth.signupSubtitle}
         </p>
 
         {/* OAuth buttons */}
@@ -76,7 +78,7 @@ export default function SignupPage() {
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <GoogleIcon />
-            Continue with Google
+            {T.auth.continueGoogle}
           </button>
           <button
             type="button"
@@ -86,7 +88,7 @@ export default function SignupPage() {
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <MicrosoftIcon />
-            Continue with Microsoft
+            {T.auth.continueMicrosoft}
           </button>
         </div>
 
@@ -96,7 +98,7 @@ export default function SignupPage() {
             <div className="w-full border-t border-neutral-200" />
           </div>
           <div className="relative flex justify-center text-sm">
-            <span className="bg-white px-3 text-neutral-400">or</span>
+            <span className="bg-white px-3 text-neutral-400">{T.auth.or}</span>
           </div>
         </div>
 
@@ -116,7 +118,7 @@ export default function SignupPage() {
               htmlFor="name"
               className="block text-sm font-medium text-neutral-700 mb-1"
             >
-              Name
+              {T.auth.name}
             </label>
             <input
               id="name"
@@ -126,7 +128,7 @@ export default function SignupPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full rounded-xl border border-neutral-200 px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-[rgb(255,55,1)] focus:border-transparent"
-              placeholder="Your name"
+              placeholder={T.auth.placeholderName}
             />
           </div>
 
@@ -135,7 +137,7 @@ export default function SignupPage() {
               htmlFor="email"
               className="block text-sm font-medium text-neutral-700 mb-1"
             >
-              Email
+              {T.auth.email}
             </label>
             <input
               id="email"
@@ -145,7 +147,7 @@ export default function SignupPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded-xl border border-neutral-200 px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-[rgb(255,55,1)] focus:border-transparent"
-              placeholder="you@example.com"
+              placeholder={T.auth.placeholderEmail}
             />
           </div>
 
@@ -154,7 +156,7 @@ export default function SignupPage() {
               htmlFor="password"
               className="block text-sm font-medium text-neutral-700 mb-1"
             >
-              Password
+              {T.auth.password}
             </label>
             <input
               id="password"
@@ -173,7 +175,7 @@ export default function SignupPage() {
               htmlFor="confirm"
               className="block text-sm font-medium text-neutral-700 mb-1"
             >
-              Confirm password
+              {T.auth.confirmPassword}
             </label>
             <input
               id="confirm"
@@ -192,17 +194,17 @@ export default function SignupPage() {
             disabled={pending}
             className="w-full rounded-xl bg-[rgb(255,55,1)] px-5 py-3 text-[15px] font-semibold text-white hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:hover:scale-100"
           >
-            {pending ? "Creating account…" : "Create account"}
+            {pending ? T.auth.creatingAccount : T.auth.createAccount}
           </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-neutral-500">
-          Already have an account?{" "}
+          {T.auth.haveAccount}{" "}
           <Link
             href="/login"
             className="font-semibold text-[rgb(255,55,1)] hover:underline"
           >
-            Log in
+            {T.auth.logIn}
           </Link>
         </p>
       </div>

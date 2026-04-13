@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
@@ -7,6 +8,7 @@ import { useState } from "react";
 
 export default function LoginPage() {
   const router = useRouter();
+  const T = useT();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +28,7 @@ export default function LoginPage() {
     setPending(false);
 
     if (result?.error) {
-      setError("Invalid email or password. Please try again.");
+      setError(T.auth.errorInvalid);
     } else {
       router.push("/onboarding");
     }
@@ -36,10 +38,10 @@ export default function LoginPage() {
     <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-md p-8">
         <h1 className="text-3xl font-bold text-neutral-900 mb-2">
-          Welcome back
+          {T.auth.loginTitle}
         </h1>
         <p className="text-neutral-500 mb-8 text-[15px]">
-          Log in to continue learning
+          {T.auth.loginSubtitle}
         </p>
 
         {/* OAuth buttons */}
@@ -50,7 +52,7 @@ export default function LoginPage() {
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <GoogleIcon />
-            Continue with Google
+            {T.auth.continueGoogle}
           </button>
           <button
             type="button"
@@ -60,7 +62,7 @@ export default function LoginPage() {
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <MicrosoftIcon />
-            Continue with Microsoft
+            {T.auth.continueMicrosoft}
           </button>
         </div>
 
@@ -70,7 +72,7 @@ export default function LoginPage() {
             <div className="w-full border-t border-neutral-200" />
           </div>
           <div className="relative flex justify-center text-sm">
-            <span className="bg-white px-3 text-neutral-400">or</span>
+            <span className="bg-white px-3 text-neutral-400">{T.auth.or}</span>
           </div>
         </div>
 
@@ -90,7 +92,7 @@ export default function LoginPage() {
               htmlFor="email"
               className="block text-sm font-medium text-neutral-700 mb-1"
             >
-              Email
+              {T.auth.email}
             </label>
             <input
               id="email"
@@ -100,7 +102,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded-xl border border-neutral-200 px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-[rgb(255,55,1)] focus:border-transparent"
-              placeholder="you@example.com"
+              placeholder={T.auth.placeholderEmail}
             />
           </div>
 
@@ -109,7 +111,7 @@ export default function LoginPage() {
               htmlFor="password"
               className="block text-sm font-medium text-neutral-700 mb-1"
             >
-              Password
+              {T.auth.password}
             </label>
             <input
               id="password"
@@ -128,17 +130,17 @@ export default function LoginPage() {
             disabled={pending}
             className="w-full rounded-xl bg-[rgb(255,55,1)] px-5 py-3 text-[15px] font-semibold text-white hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:hover:scale-100"
           >
-            {pending ? "Logging in…" : "Log in"}
+            {pending ? T.auth.loggingIn : T.auth.logIn}
           </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-neutral-500">
-          Don&apos;t have an account?{" "}
+          {T.auth.noAccount}{" "}
           <Link
             href="/signup"
             className="font-semibold text-[rgb(255,55,1)] hover:underline"
           >
-            Sign up free
+            {T.auth.signUpFree}
           </Link>
         </p>
       </div>

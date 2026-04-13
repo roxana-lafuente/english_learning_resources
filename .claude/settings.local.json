@@ -61,7 +61,9 @@
       "Bash(ruff format:*)",
       "Bash(mypy:*)",
       "Bash(pytest:*)",
-      "Bash(python -m pytest tests/test_progress.py -x -q)"
+      "Bash(python -m pytest tests/test_progress.py -x -q)",
+      "Bash(npx next:*)",
+      "Bash(npx eslint:*)"
     ]
   }
 }

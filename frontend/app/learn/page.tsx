@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import { useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -108,6 +109,7 @@ const DEFAULT_ICON = (
 export default function TopicsPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const T = useT();
   const [topics, setTopics] = useState<Topic[]>([]);
   const [upcomingTopics, setUpcomingTopics] = useState<Topic[]>([]);
   const [loading, setLoading] = useState(true);
@@ -166,7 +168,7 @@ export default function TopicsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[14px] font-bold text-neutral-700 uppercase tracking-wide">
-                      {currentLevel} Progress
+                      {T.learn.levelProgress(currentLevel)}
                     </span>
                     <span className="text-[13px] font-semibold text-neutral-400">
                       {process.env.NODE_ENV === "development"
@@ -191,10 +193,10 @@ export default function TopicsPage() {
             })()}
 
             <h1 className="text-[40px] font-extrabold text-neutral-900 mb-3 mt-10">
-              Learning paths
+              {T.learn.heading}
             </h1>
             <p className="text-[18px] text-neutral-500">
-              Choose a topic and start practising the English you use every day at work.
+              {T.learn.subheading}
             </p>
           </div>
 
@@ -214,10 +216,10 @@ export default function TopicsPage() {
             <div className="mt-16">
               <div className="mb-8">
                 <h2 className="text-[28px] font-extrabold text-neutral-900 mb-2">
-                  Coming up next
+                  {T.learn.comingUpNext}
                 </h2>
                 <p className="text-[16px] text-neutral-500">
-                  Keep practising to unlock these topics at the next level.
+                  {T.learn.comingUpNextDesc}
                 </p>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -238,6 +240,8 @@ export default function TopicsPage() {
 // ---------------------------------------------------------------------------
 
 function TopicCard({ topic }: { topic: Topic }) {
+  const T = useT();
+
   return (
     <Link href={`/learn/${topic.slug}`}>
       <div className={`relative flex flex-col rounded-2xl border-2 p-8 transition-all duration-200 hover:shadow-md hover:scale-[1.02] active:scale-[0.98] group cursor-pointer ${
@@ -282,11 +286,11 @@ function TopicCard({ topic }: { topic: Topic }) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" width={16} height={16}>
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              Completed
+              {T.learn.completed}
             </span>
           ) : (
             <span className="flex items-center gap-1 text-[rgb(255,55,1)] font-semibold group-hover:gap-2 transition-all">
-              Start
+              {T.learn.start}
               <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
                 <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
               </svg>
