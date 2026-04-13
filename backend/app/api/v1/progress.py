@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
-from sqlalchemy import Integer, cast, func
+from sqlalchemy import cast, func
 from sqlalchemy.orm import Session
 from sqlalchemy.types import Date
 
@@ -12,7 +12,9 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.attempt import Attempt
 from app.models.exercise import Exercise, ExerciseType
-from app.models.user import User
+from app.models.lesson import Lesson
+from app.models.topic import Topic
+from app.models.user import CEFRLevel, User
 from app.services.scoring import _LEVEL_BASE, get_current_streak
 from app.api.v1.streaks import StreakOut
 
@@ -61,28 +63,44 @@ class ProgressOut(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-def _skill_stats(user_id: object, db: Session) -> list[SkillStat]:
-    """Return correct/total attempt counts per skill for the given user."""
-    rows = (
-        db.query(
-            Exercise.type,
-            func.count(Attempt.id).label("total"),
-            func.sum(cast(Attempt.is_correct, Integer)).label("correct"),
-        )
-        .join(Attempt, Attempt.exercise_id == Exercise.id)
-        .filter(Attempt.user_id == user_id)
+def _skill_stats(user: User, db: Session) -> list[SkillStat]:
+    """Return correct/total counts per skill for the user's level.
+    Total: Total exercises of that skill type in the user's current level.
+    Correct: Unique exercises in that level the user has completed correctly at least once.
+    """
+    level = user.level or CEFRLevel.A1
+
+    # 1. Get total exercises per type for this level
+    total_rows = (
+        db.query(Exercise.type, func.count(Exercise.id))
+        .join(Lesson, Exercise.lesson_id == Lesson.id)
+        .join(Topic, Lesson.topic_id == Topic.id)
+        .filter(Topic.level == level)
         .group_by(Exercise.type)
         .all()
     )
+    totals_by_type = {t: count for t, count in total_rows}
 
-    by_type: dict[ExerciseType, tuple[int, int]] = {}
-    for exercise_type, total, correct in rows:
-        by_type[exercise_type] = (int(total or 0), int(correct or 0))
+    # 2. Get unique exercises correctly completed by the user in this level
+    correct_rows = (
+        db.query(Exercise.type, func.count(func.distinct(Exercise.id)))
+        .join(Lesson, Exercise.lesson_id == Lesson.id)
+        .join(Topic, Lesson.topic_id == Topic.id)
+        .join(Attempt, Attempt.exercise_id == Exercise.id)
+        .filter(Topic.level == level)
+        .filter(Attempt.user_id == user.id)
+        .filter(Attempt.is_correct.is_(True))
+        .group_by(Exercise.type)
+        .all()
+    )
+    correct_by_type = {t: count for t, count in correct_rows}
 
     stats: list[SkillStat] = []
     for skill, types in _SKILL_TYPES.items():
-        total = sum(by_type.get(t, (0, 0))[0] for t in types)
-        correct = sum(by_type.get(t, (0, 0))[1] for t in types)
+        total = sum(totals_by_type.get(t, 0) for t in types)
+        correct = sum(correct_by_type.get(t, 0) for t in types)
+        # Ensure correct doesn't exceed total (shouldn't happen with distinct, but safe)
+        correct = min(correct, total)
         stats.append(SkillStat(skill=skill, correct=correct, total=total))
     return stats
 
@@ -155,7 +173,7 @@ def get_my_progress(
     current_user: User = Depends(get_current_user),
 ) -> ProgressOut:
     return ProgressOut(
-        skills=_skill_stats(current_user.id, db),
+        skills=_skill_stats(current_user, db),
         streak=_streak_out(current_user, db),
         leaderboard=_leaderboard_ranks(current_user, db),
     )

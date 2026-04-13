@@ -108,6 +108,48 @@ class TestProgressEndpoint:
         assert skills == {"grammar", "listening", "speaking", "reading", "writing"}
         app.dependency_overrides.clear()
 
+    def test_progress_only_counts_user_level(self, auth_db: Session) -> None:
+        # A1 user
+        me = _user(auth_db, email="level_test@x.com", level=CEFRLevel.A1)
+
+        # A2 exercise
+        topic_a2 = Topic(
+            title="A2 Topic", slug="a2-topic", level=CEFRLevel.A2, order_index=1
+        )
+        auth_db.add(topic_a2)
+        auth_db.flush()
+        lesson_a2 = Lesson(topic_id=topic_a2.id, title="A2 Lesson", slug="a2-lesson")
+        auth_db.add(lesson_a2)
+        auth_db.flush()
+        ex_a2 = Exercise(
+            lesson_id=lesson_a2.id,
+            type=ExerciseType.FILL_GAP,
+            question="Q",
+            correct_answer="A",
+        )
+        auth_db.add(ex_a2)
+        auth_db.flush()
+
+        # User completes A2 exercise
+        _attempt(auth_db, user=me, exercise=ex_a2, is_correct=True)
+
+        client = _client(auth_db, me)
+        resp = client.get("/api/v1/progress/me")
+
+        # Should NOT count in A1 stats
+        writing = next(s for s in resp.json()["skills"] if s["skill"] == "writing")
+        assert writing["total"] == 0
+        assert writing["correct"] == 0
+
+        # Now add an A1 exercise
+        _exercise(auth_db, ExerciseType.FILL_GAP)  # default level is A1
+        resp = client.get("/api/v1/progress/me")
+        writing = next(s for s in resp.json()["skills"] if s["skill"] == "writing")
+        assert writing["total"] == 1
+        assert writing["correct"] == 0
+
+        app.dependency_overrides.clear()
+
     def test_skill_totals_zero_with_no_attempts(self, auth_db: Session) -> None:
         me = _user(auth_db, email="novice@x.com")
         client = _client(auth_db, me)
