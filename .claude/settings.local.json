@@ -56,7 +56,10 @@
       "Bash(python -m pytest)",
       "Bash(pytest)",
       "Bash(pip install:*)",
-      "Bash(pip3 install:*)"
+      "Bash(pip3 install:*)",
+      "Bash(ruff check:*)",
+      "Bash(ruff format:*)",
+      "Bash(mypy:*)"
     ]
   }
 }

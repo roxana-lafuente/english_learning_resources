@@ -6,12 +6,13 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+type Period = "all_time" | "weekly";
+
 function formatScore(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n % 1_000_000 === 0 ? 0 : 1)}m`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(n % 1_000 === 0 ? 0 : 1)}k`;
   return n.toString();
 }
-
 
 interface LeaderboardEntry {
   rank: number;
@@ -24,8 +25,10 @@ interface LeaderboardEntry {
 export default function LeaderboardPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const [period, setPeriod] = useState<Period>("all_time");
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [fetchedPeriod, setFetchedPeriod] = useState<Period | null>(null);
+  const loading = fetchedPeriod !== period;
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -35,14 +38,14 @@ export default function LeaderboardPage() {
     if (status !== "authenticated") return;
 
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-    fetch(`${apiUrl}/api/v1/leaderboard`, {
+    fetch(`${apiUrl}/api/v1/leaderboard?period=${period}`, {
       headers: { Authorization: `Bearer ${session?.accessToken}` },
     })
       .then((r) => r.ok ? r.json() : null)
       .then((data) => { if (data) setEntries(data.entries); })
       .catch(() => {})
-      .finally(() => setLoading(false));
-  }, [status, session, router]);
+      .finally(() => setFetchedPeriod(period));
+  }, [status, session, router, period]);
 
   return (
     <>
@@ -52,9 +55,22 @@ export default function LeaderboardPage() {
           <h1 className="text-[36px] font-extrabold text-neutral-900 mb-2 mt-8">
             Leaderboard
           </h1>
-          <p className="text-[17px] text-neutral-500 mb-10">
-            Congrats! Keep going
-          </p>
+          {/* Tabs */}
+          <div className="flex gap-1 bg-neutral-200 rounded-xl p-1 mb-8 w-fit">
+            {(["all_time", "weekly"] as Period[]).map((p) => (
+              <button
+                key={p}
+                onClick={() => setPeriod(p)}
+                className={`px-5 py-2 rounded-lg text-[14px] font-semibold transition-colors ${
+                  period === p
+                    ? "bg-white text-neutral-900 shadow-sm"
+                    : "text-neutral-500 hover:text-neutral-700"
+                }`}
+              >
+                {p === "all_time" ? "All Time" : "This Week"}
+              </button>
+            ))}
+          </div>
 
           {loading ? (
             <div className="flex justify-center py-20">
@@ -68,7 +84,7 @@ export default function LeaderboardPage() {
                 <span className="w-8 shrink-0 text-center text-[13px] font-normal text-neutral-400 uppercase tracking-wide">Rank</span>
                 <span className="flex-1 text-[13px] font-normal text-neutral-400 uppercase tracking-wide">User</span>
                 <span className="w-28 shrink-0 text-[13px] font-normal text-neutral-400 uppercase tracking-wide">Level</span>
-                <span className="w-24 shrink-0 text-right text-[13px] font-normal text-neutral-400 uppercase tracking-wide">Fluency Score</span>
+                <span className="w-24 shrink-0 text-right text-[13px] font-normal text-neutral-400 uppercase tracking-wide whitespace-nowrap">Fluency Score</span>
               </div>
               {entries.map((entry) => (
                 <div
