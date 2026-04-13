@@ -1,9 +1,17 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import { CEFR_LABELS } from "@/lib/cefr";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+
+function formatScore(n: number): string {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n % 1_000_000 === 0 ? 0 : 1)}m`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(n % 1_000 === 0 ? 0 : 1)}k`;
+  return n.toString();
+}
+
 
 interface LeaderboardEntry {
   rank: number;
@@ -56,6 +64,12 @@ export default function LeaderboardPage() {
             <p className="text-neutral-400 text-center py-20">No scores yet — start practicing!</p>
           ) : (
             <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-5 px-6 pb-1">
+                <span className="w-8 shrink-0 text-center text-[13px] font-normal text-neutral-400 uppercase tracking-wide">Rank</span>
+                <span className="flex-1 text-[13px] font-normal text-neutral-400 uppercase tracking-wide">User</span>
+                <span className="w-28 shrink-0 text-[13px] font-normal text-neutral-400 uppercase tracking-wide">Level</span>
+                <span className="w-24 shrink-0 text-right text-[13px] font-normal text-neutral-400 uppercase tracking-wide">Fluency Score</span>
+              </div>
               {entries.map((entry) => (
                 <div
                   key={entry.rank}
@@ -72,12 +86,26 @@ export default function LeaderboardPage() {
                       </svg>
                     </span>
                   )}
+                  {entry.rank === 2 && (
+                    <span className="absolute -top-4 -left-4 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
+                      <svg viewBox="0 0 24 24" fill="currentColor" width={18} height={18} className="text-slate-400">
+                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
+                      </svg>
+                    </span>
+                  )}
+                  {entry.rank === 3 && (
+                    <span className="absolute -top-4 -left-4 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
+                      <svg viewBox="0 0 24 24" fill="currentColor" width={18} height={18} className="text-amber-700">
+                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
+                      </svg>
+                    </span>
+                  )}
                   {/* Rank */}
-                  <span className="w-8 shrink-0 text-center text-[17px] font-extrabold text-neutral-400">
+                  <span className="w-8 shrink-0 text-center text-[17px] font-extrabold text-[rgb(255,55,1)]">
                     {entry.rank}
                   </span>
 
-                  {/* Name + level */}
+                  {/* Name */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <p className="truncate text-neutral-900 text-[15px] font-medium">
@@ -89,19 +117,27 @@ export default function LeaderboardPage() {
                         </span>
                       )}
                     </div>
-                    {entry.level && (
-                      <span className="text-[12px] font-semibold text-neutral-400 uppercase tracking-wide">
-                        {entry.level}
-                      </span>
+                  </div>
+
+                  {/* Level */}
+                  <div className="w-28 shrink-0">
+                    {entry.level ? (
+                      <>
+                        <p className="text-[15px] font-extrabold text-neutral-700">{entry.level}</p>
+                        <p className="text-[11px] text-neutral-400 font-medium uppercase tracking-wide">
+                          {CEFR_LABELS[entry.level] ?? entry.level}
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-[13px] text-neutral-300">—</p>
                     )}
                   </div>
 
                   {/* FL score */}
-                  <div className="text-right shrink-0">
+                  <div className="w-24 shrink-0 text-right">
                     <p className="font-extrabold text-[rgb(255,55,1)] text-[17px]">
-                      {entry.fl_score.toLocaleString()}
+                      {formatScore(entry.fl_score)}
                     </p>
-                    <p className="text-[11px] text-neutral-400 font-medium uppercase tracking-wide">Fluency Score</p>
                   </div>
                 </div>
               ))}

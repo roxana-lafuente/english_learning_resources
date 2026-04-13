@@ -1,6 +1,7 @@
 "use client";
 
 import IconBadge from "@/components/IconBadge";
+import { CEFR_LABELS } from "@/lib/cefr";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -19,12 +20,12 @@ type Level = {
 };
 
 const LEVELS: Level[] = [
-  { code: "A1", label: "A1 — Beginner", description: "Basic greetings and simple phrases" },
-  { code: "A2", label: "A2 — Elementary", description: "Everyday expressions, familiar topics" },
-  { code: "B1", label: "B1 — Intermediate", description: "Most work situations, clear standard speech" },
-  { code: "B2", label: "B2 — Upper-intermediate", description: "Complex topics, fluent interaction" },
-  { code: "C1", label: "C1 — Advanced", description: "Demanding professional & technical texts", comingSoon: true },
-  { code: "C2", label: "C2 — Proficient", description: "Virtually everything with ease", comingSoon: true },
+  { code: "A1", label: `A1 — ${CEFR_LABELS.A1}`, description: "Basic greetings and simple phrases" },
+  { code: "A2", label: `A2 — ${CEFR_LABELS.A2}`, description: "Everyday expressions, familiar topics" },
+  { code: "B1", label: `B1 — ${CEFR_LABELS.B1}`, description: "Most work situations, clear standard speech" },
+  { code: "B2", label: `B2 — ${CEFR_LABELS.B2}`, description: "Complex topics, fluent interaction" },
+  { code: "C1", label: `C1 — ${CEFR_LABELS.C1}`, description: "Demanding professional & technical texts", comingSoon: true },
+  { code: "C2", label: `C2 — ${CEFR_LABELS.C2}`, description: "Virtually everything with ease", comingSoon: true },
 ];
 
 // ---------------------------------------------------------------------------

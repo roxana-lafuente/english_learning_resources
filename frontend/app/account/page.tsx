@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import { CEFR_LEVELS } from "@/lib/cefr";
 import { signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -19,12 +20,9 @@ type UserProfile = {
   notifications_enabled: boolean;
 };
 
-const AVAILABLE_LEVELS = [
-  { code: "A1", label: "A1 — Beginner" },
-  { code: "A2", label: "A2 — Elementary" },
-  { code: "B1", label: "B1 — Intermediate" },
-  { code: "B2", label: "B2 — Upper-intermediate" },
-];
+const AVAILABLE_LEVELS = CEFR_LEVELS.filter((l) =>
+  ["A1", "A2", "B1", "B2"].includes(l.code)
+);
 
 const NATIVE_LANGUAGES = [
   { code: "es", label: "Spanish" },
