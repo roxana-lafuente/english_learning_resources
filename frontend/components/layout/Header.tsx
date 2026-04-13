@@ -35,7 +35,7 @@ function useStreak(accessToken: string | undefined) {
 export default function Header() {
   const { data: session, status } = useSession();
   const { streak, practicedToday, weekPracticed } = useStreak(
-    status === "authenticated" ? (session as any).accessToken : undefined
+    status === "authenticated" ? session?.accessToken : undefined
   );
   const [showStreakPopover, setShowStreakPopover] = useState(false);
 

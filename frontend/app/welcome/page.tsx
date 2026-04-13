@@ -24,7 +24,7 @@ export default function WelcomePage() {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${(session as any).accessToken}`,
+        Authorization: `Bearer ${session?.accessToken}`,
       },
       body: JSON.stringify({ native_language: selected }),
     });

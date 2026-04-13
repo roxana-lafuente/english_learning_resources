@@ -28,7 +28,7 @@ export default function LeaderboardPage() {
 
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     fetch(`${apiUrl}/api/v1/leaderboard`, {
-      headers: { Authorization: `Bearer ${(session as any).accessToken}` },
+      headers: { Authorization: `Bearer ${session?.accessToken}` },
     })
       .then((r) => r.ok ? r.json() : null)
       .then((data) => { if (data) setEntries(data.entries); })

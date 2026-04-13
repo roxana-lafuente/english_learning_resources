@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import LessonPage from "../page";
@@ -83,10 +83,6 @@ function mockFetch(exercise: object, submitResponse?: object) {
     } as Response);
 }
 
-/** Wait for the loading spinner to disappear and the exercise to render. */
-async function waitForExercise() {
-  await waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
-}
 
 // ---------------------------------------------------------------------------
 // Empty lesson (e.g. CEFR band has no exercises yet)

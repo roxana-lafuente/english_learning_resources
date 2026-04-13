@@ -164,11 +164,6 @@ export default function AccountPage() {
     }
   }
 
-  const name =
-    session?.user?.name?.split(" ")[0] ??
-    session?.user?.email?.split("@")[0] ??
-    "there";
-
   const isPaid = profile?.subscription_status === "paid";
 
   if (status === "loading" || loading) {

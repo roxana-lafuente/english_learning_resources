@@ -17,9 +17,9 @@ interface Exercise {
   type: ExerciseType;
   question: string;
   content?: string;
-  options?: any;
+  options?: unknown;
   hint?: string;
-  translation?: Record<string, any>;
+  translation?: Record<string, unknown>;
 }
 
 interface Feedback {
@@ -159,6 +159,7 @@ export default function LessonPage() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, exercises, feedback, submitting, isFinished]);
 
   const handleReorderPick = (word: string, idx: number) => {
@@ -234,8 +235,8 @@ export default function LessonPage() {
       if (!res.ok) throw new Error("Failed to submit answer");
       const data: Feedback = await res.json();
       setFeedback(data);
-    } catch (e: any) {
-      alert(e.message);
+    } catch (e) {
+      alert(e instanceof Error ? e.message : "Something went wrong");
     } finally {
       setSubmitting(false);
     }

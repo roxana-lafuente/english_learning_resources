@@ -35,7 +35,13 @@
       "Bash(python -m pytest tests/test_auth.py -v)",
       "Bash(python -m pytest tests/test_auth.py::TestOAuthSignIn -v)",
       "Bash(echo \"no .github dir\" cat /Users/rlafuente/Code/linguae-v2/backend/requirements*.txt)",
-      "Bash(ls /Users/rlafuente/Code/linguae-v2/backend/requirements*.txt cat /Users/rlafuente/Code/linguae-v2/backend/mypy.ini)"
+      "Bash(ls /Users/rlafuente/Code/linguae-v2/backend/requirements*.txt cat /Users/rlafuente/Code/linguae-v2/backend/mypy.ini)",
+      "Bash(sed -n '160,170p' /Users/rlafuente/Code/linguae-v2/frontend/app/account/page.tsx)",
+      "Bash(sed -n '28,35p' /Users/rlafuente/Code/linguae-v2/frontend/app/leaderboard/page.tsx)",
+      "Bash(sed -n '83,92p' \"/Users/rlafuente/Code/linguae-v2/frontend/app/learn/[topicSlug]/lessons/[lessonSlug]/__tests__/page.test.tsx\")",
+      "Bash(sed -n '17,25p' \"/Users/rlafuente/Code/linguae-v2/frontend/app/learn/[topicSlug]/lessons/[lessonSlug]/page.tsx\")",
+      "Bash(sed -n '233,240p' \"/Users/rlafuente/Code/linguae-v2/frontend/app/learn/[topicSlug]/lessons/[lessonSlug]/page.tsx\")",
+      "Bash(npm run:*)"
     ]
   }
 }

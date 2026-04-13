@@ -1,7 +1,6 @@
 "use client";
 
 import Header from "@/components/layout/Header";
-import IconBadge from "@/components/IconBadge";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
