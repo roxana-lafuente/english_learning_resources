@@ -59,7 +59,8 @@
       "Bash(pip3 install:*)",
       "Bash(ruff check:*)",
       "Bash(ruff format:*)",
-      "Bash(mypy:*)"
+      "Bash(mypy:*)",
+      "Bash(pytest:*)"
     ]
   }
 }
