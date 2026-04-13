@@ -55,6 +55,7 @@ jobs:
         working-directory: backend
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/linguae_test
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/linguae_test
 
   # ---------------------------------------------------------------------------
   # Frontend — lint, type-check, vitest
