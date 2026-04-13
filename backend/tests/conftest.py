@@ -12,6 +12,7 @@ so session.commit() only releases a savepoint — the outer transaction is alway
 rolled back at teardown.
 """
 
+import os
 import uuid
 
 import pytest
@@ -31,7 +32,9 @@ from app.models.user import CEFRLevel, SubscriptionStatus, User
 # Matches the hardcoded placeholder in the submit endpoint
 PLACEHOLDER_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
 
-TEST_DATABASE_URL = "postgresql://rlafuente@localhost:5432/linguae_test"
+TEST_DATABASE_URL = os.environ.get(
+    "TEST_DATABASE_URL", "postgresql://rlafuente@localhost:5432/linguae_test"
+)
 
 engine = create_engine(TEST_DATABASE_URL)
 TestingSessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)

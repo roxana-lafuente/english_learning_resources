@@ -33,7 +33,9 @@
       "Bash(node:*)",
       "Bash(python -m pytest tests/api/test_users.py -v)",
       "Bash(python -m pytest tests/test_auth.py -v)",
-      "Bash(python -m pytest tests/test_auth.py::TestOAuthSignIn -v)"
+      "Bash(python -m pytest tests/test_auth.py::TestOAuthSignIn -v)",
+      "Bash(echo \"no .github dir\" cat /Users/rlafuente/Code/linguae-v2/backend/requirements*.txt)",
+      "Bash(ls /Users/rlafuente/Code/linguae-v2/backend/requirements*.txt cat /Users/rlafuente/Code/linguae-v2/backend/mypy.ini)"
     ]
   }
 }
