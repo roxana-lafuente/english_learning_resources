@@ -32,7 +32,9 @@ class Topic(Base, TimestampMixin):
 
     # Relationships
     lessons: Mapped[List["Lesson"]] = relationship(
-        back_populates="topic", cascade="all, delete-orphan", order_by="Lesson.difficulty_level"
+        back_populates="topic",
+        cascade="all, delete-orphan",
+        order_by="Lesson.difficulty_level",
     )
 
     __table_args__ = (Index("ix_topics_level", "level"),)

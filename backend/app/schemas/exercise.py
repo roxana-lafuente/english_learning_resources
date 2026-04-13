@@ -83,7 +83,9 @@ def exercise_to_out(
 class ExerciseListOut(BaseModel):
     exercises: List[ExerciseOut]
     total: int
-    language: Optional[str] = None  # native language code used for translations, e.g. "es", "it"
+    language: Optional[str] = (
+        None  # native language code used for translations, e.g. "es", "it"
+    )
 
 
 # ---------------------------------------------------------------------------

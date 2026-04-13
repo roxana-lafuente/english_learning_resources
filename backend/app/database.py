@@ -13,7 +13,7 @@ DATABASE_URL = os.environ["DATABASE_URL"]
 
 engine = create_engine(
     DATABASE_URL,
-    pool_pre_ping=True,   # drops stale connections before use
+    pool_pre_ping=True,  # drops stale connections before use
     pool_size=10,
     max_overflow=20,
 )

@@ -40,10 +40,7 @@ def get_my_streak(
     streak = get_current_streak(current_user.id, db)
 
     monday = today - timedelta(days=today.weekday())
-    week_practiced = [
-        (monday + timedelta(days=i)) in practiced_days
-        for i in range(7)
-    ]
+    week_practiced = [(monday + timedelta(days=i)) in practiced_days for i in range(7)]
 
     return StreakOut(
         current_streak=streak,

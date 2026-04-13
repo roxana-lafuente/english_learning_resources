@@ -21,6 +21,7 @@ from app.models.lesson import Lesson
 # GET /api/v1/lessons/{lesson_id}/exercises
 # ---------------------------------------------------------------------------
 
+
 class TestListExercises:
     def test_returns_exercises_for_lesson(
         self, client: TestClient, lesson: Lesson, fill_gap_exercise: Exercise
@@ -44,15 +45,13 @@ class TestListExercises:
         assert resp.json()["total"] == 0
 
 
-
 # ---------------------------------------------------------------------------
 # GET /api/v1/exercises/{exercise_id}
 # ---------------------------------------------------------------------------
 
+
 class TestGetExercise:
-    def test_returns_exercise(
-        self, client: TestClient, fill_gap_exercise: Exercise
-    ):
+    def test_returns_exercise(self, client: TestClient, fill_gap_exercise: Exercise):
         resp = client.get(f"/api/v1/exercises/{fill_gap_exercise.id}")
         assert resp.status_code == 200
         assert resp.json()["id"] == str(fill_gap_exercise.id)
@@ -68,10 +67,10 @@ class TestGetExercise:
         assert resp.status_code == 404
 
 
-
 # ---------------------------------------------------------------------------
 # POST /api/v1/exercises/{exercise_id}/submit
 # ---------------------------------------------------------------------------
+
 
 class TestSubmitAnswer:
     def _submit(self, client: TestClient, exercise: Exercise, answer: str):
@@ -172,7 +171,9 @@ class TestSubmitAnswer:
     def test_listen_and_type_incorrect(
         self, client: TestClient, listen_and_type_exercise: Exercise
     ):
-        resp = self._submit(client, listen_and_type_exercise, "The pull request is merged")
+        resp = self._submit(
+            client, listen_and_type_exercise, "The pull request is merged"
+        )
         assert resp.json()["is_correct"] is False
 
     # --- reorder_words ---
@@ -223,9 +224,7 @@ class TestSubmitAnswer:
 
     # --- theory ---
 
-    def test_theory_always_correct(
-        self, client: TestClient, theory_exercise: Exercise
-    ):
+    def test_theory_always_correct(self, client: TestClient, theory_exercise: Exercise):
         resp = self._submit(client, theory_exercise, "understood")
         assert resp.json()["is_correct"] is True
 
@@ -248,4 +247,3 @@ class TestSubmitAnswer:
     ):
         resp = self._submit(client, vocabulary_exercise, "anything at all")
         assert resp.json()["is_correct"] is True
-

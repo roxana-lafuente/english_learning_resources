@@ -36,7 +36,9 @@ def _validate_reading(user_answer: str, exercise: Exercise) -> bool:
     correct_answer stores comma-separated keys of all right options.
     """
     user_keys = {k.strip().lower() for k in user_answer.split(",") if k.strip()}
-    correct_keys = {k.strip().lower() for k in exercise.correct_answer.split(",") if k.strip()}
+    correct_keys = {
+        k.strip().lower() for k in exercise.correct_answer.split(",") if k.strip()
+    }
     return user_keys == correct_keys
 
 

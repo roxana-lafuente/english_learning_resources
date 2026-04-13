@@ -36,9 +36,7 @@ class Exercise(Base, TimestampMixin):
         ForeignKey("lessons.id", ondelete="CASCADE"),
         nullable=False,
     )
-    type: Mapped[ExerciseType] = mapped_column(
-        String(50), nullable=False
-    )
+    type: Mapped[ExerciseType] = mapped_column(String(50), nullable=False)
 
     # All text fields default to English
     question: Mapped[str] = mapped_column(Text, nullable=False)

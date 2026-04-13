@@ -22,16 +22,13 @@ _TRANSLATION_LEVELS = {CEFRLevel.A1, CEFRLevel.A2}
 
 def _topic_description(topic: Topic, user: Optional[User]) -> Optional[str]:
     """Return the description in the user's native language for A1/A2 users."""
-    if (
-        user
-        and user.level in _TRANSLATION_LEVELS
-        and user.native_language is not None
-    ):
+    if user and user.level in _TRANSLATION_LEVELS and user.native_language is not None:
         if user.native_language == NativeLanguage.ES and topic.description_es:
             return topic.description_es
         if user.native_language == NativeLanguage.IT and topic.description_it:
             return topic.description_it
     return topic.description
+
 
 router = APIRouter(prefix="/api/v1/topics", tags=["topics"])
 

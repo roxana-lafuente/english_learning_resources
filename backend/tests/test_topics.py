@@ -14,7 +14,12 @@ from app.models.user import CEFRLevel, SubscriptionStatus, User
 
 @pytest.fixture
 def topic_a1(db: Session) -> Topic:
-    t = Topic(title="Daily Standup", slug="daily-standup-a1", order_index=0, level=CEFRLevel.A1)
+    t = Topic(
+        title="Daily Standup",
+        slug="daily-standup-a1",
+        order_index=0,
+        level=CEFRLevel.A1,
+    )
     db.add(t)
     db.flush()
     return t
@@ -22,7 +27,9 @@ def topic_a1(db: Session) -> Topic:
 
 @pytest.fixture
 def topic_b2(db: Session) -> Topic:
-    t = Topic(title="Code Reviews", slug="code-reviews-b2", order_index=1, level=CEFRLevel.B2)
+    t = Topic(
+        title="Code Reviews", slug="code-reviews-b2", order_index=1, level=CEFRLevel.B2
+    )
     db.add(t)
     db.flush()
     return t
@@ -116,7 +123,12 @@ class TestListTopics:
         from app.dependencies.auth import get_optional_user
         from app.main import app
 
-        a2_topic = Topic(title="Daily Standup A2", slug="daily-standup-a2", order_index=10, level=CEFRLevel.A2)
+        a2_topic = Topic(
+            title="Daily Standup A2",
+            slug="daily-standup-a2",
+            order_index=10,
+            level=CEFRLevel.A2,
+        )
         db.add(a2_topic)
         db.flush()
 
@@ -160,7 +172,9 @@ class TestLessonCompletion:
         from app.services.auth import create_access_token
 
         # Set up: topic, lesson, and 3 fill-gap exercises
-        topic = Topic(title="Blockers", slug="blockers-test", order_index=0, level=CEFRLevel.A1)
+        topic = Topic(
+            title="Blockers", slug="blockers-test", order_index=0, level=CEFRLevel.A1
+        )
         db.add(topic)
         db.flush()
 

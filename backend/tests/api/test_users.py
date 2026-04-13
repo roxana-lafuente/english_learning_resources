@@ -4,7 +4,6 @@ Free users may set their level once (onboarding) but cannot change it afterwards
 Premium (paid) users can change their level at any time.
 """
 
-import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
@@ -55,9 +54,7 @@ def _make_client(auth_db: Session, user: User) -> TestClient:
 
 
 class TestLevelChangeRestriction:
-    def test_free_user_can_set_level_for_the_first_time(
-        self, auth_db: Session
-    ) -> None:
+    def test_free_user_can_set_level_for_the_first_time(self, auth_db: Session) -> None:
         """A free user with no level set can choose their initial level."""
         user = _create_user(
             auth_db,
@@ -73,9 +70,7 @@ class TestLevelChangeRestriction:
         assert response.json()["level"] == "A1"
         app.dependency_overrides.clear()
 
-    def test_free_user_cannot_change_existing_level(
-        self, auth_db: Session
-    ) -> None:
+    def test_free_user_cannot_change_existing_level(self, auth_db: Session) -> None:
         """A free user who already has a level cannot switch to a different one."""
         user = _create_user(
             auth_db,
@@ -90,9 +85,7 @@ class TestLevelChangeRestriction:
         assert response.status_code == 403
         app.dependency_overrides.clear()
 
-    def test_free_user_setting_same_level_is_a_noop(
-        self, auth_db: Session
-    ) -> None:
+    def test_free_user_setting_same_level_is_a_noop(self, auth_db: Session) -> None:
         """Patching with the current level is always allowed (nothing changes)."""
         user = _create_user(
             auth_db,

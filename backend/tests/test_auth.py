@@ -5,7 +5,6 @@ inside endpoints uses SAVEPOINTs instead of a real commit — the outer
 transaction is rolled back after every test.
 """
 
-import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
@@ -46,7 +45,11 @@ class TestRegister:
     def test_register_success(self, auth_client: TestClient) -> None:
         response = auth_client.post(
             "/api/v1/auth/register",
-            json={"email": "new@example.com", "password": "secret123", "name": "New User"},
+            json={
+                "email": "new@example.com",
+                "password": "secret123",
+                "name": "New User",
+            },
         )
         assert response.status_code == 201
         data = response.json()
@@ -58,7 +61,11 @@ class TestRegister:
     def test_register_returns_jwt_for_new_user(self, auth_client: TestClient) -> None:
         response = auth_client.post(
             "/api/v1/auth/register",
-            json={"email": "jwt@example.com", "password": "pass1234", "name": "JWT User"},
+            json={
+                "email": "jwt@example.com",
+                "password": "pass1234",
+                "name": "JWT User",
+            },
         )
         assert response.status_code == 201
         # Token must be non-empty
@@ -71,7 +78,11 @@ class TestRegister:
 
         response = auth_client.post(
             "/api/v1/auth/register",
-            json={"email": "taken@example.com", "password": "otherpass", "name": "Duplicate"},
+            json={
+                "email": "taken@example.com",
+                "password": "otherpass",
+                "name": "Duplicate",
+            },
         )
         assert response.status_code == 409
 
@@ -101,7 +112,11 @@ class TestRegister:
     ) -> None:
         response = auth_client.post(
             "/api/v1/auth/register",
-            json={"email": "welcome@example.com", "password": "pass1234", "name": "Test"},
+            json={
+                "email": "welcome@example.com",
+                "password": "pass1234",
+                "name": "Test",
+            },
         )
         assert response.status_code == 201
         assert response.json()["user"]["native_language"] is None
@@ -143,7 +158,9 @@ class TestLogin:
         )
         assert response.status_code == 401
 
-    def test_login_wrong_email_and_wrong_password(self, auth_client: TestClient) -> None:
+    def test_login_wrong_email_and_wrong_password(
+        self, auth_client: TestClient
+    ) -> None:
         response = auth_client.post(
             "/api/v1/auth/login",
             json={"email": "nobody@example.com", "password": "badpass"},

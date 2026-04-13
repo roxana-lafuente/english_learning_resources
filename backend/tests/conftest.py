@@ -44,6 +44,7 @@ TestingSessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=Fals
 # Schema lifecycle — create once per test session, drop at the end
 # ---------------------------------------------------------------------------
 
+
 @pytest.fixture(scope="session", autouse=True)
 def setup_database():
     Base.metadata.create_all(bind=engine)
@@ -54,6 +55,7 @@ def setup_database():
 # ---------------------------------------------------------------------------
 # Per-test DB session — wraps every test in a rolled-back transaction
 # ---------------------------------------------------------------------------
+
 
 @pytest.fixture
 def db() -> Session:
@@ -72,6 +74,7 @@ def db() -> Session:
 # Placeholder user required by the submit endpoint (until auth is wired up)
 # ---------------------------------------------------------------------------
 
+
 @pytest.fixture
 def placeholder_user(db: Session) -> User:
     user = User(
@@ -87,6 +90,7 @@ def placeholder_user(db: Session) -> User:
 # ---------------------------------------------------------------------------
 # FastAPI test client wired to the per-test session
 # ---------------------------------------------------------------------------
+
 
 @pytest.fixture
 def client(db: Session, placeholder_user: User) -> TestClient:
@@ -145,9 +149,15 @@ def client_level_a2(db: Session, user_a2: User) -> TestClient:
 # Reusable data fixtures
 # ---------------------------------------------------------------------------
 
+
 @pytest.fixture
 def topic(db: Session) -> Topic:
-    t = Topic(title="Daily Standup", slug="daily-standup-conftest", order_index=1, level=CEFRLevel.A1)
+    t = Topic(
+        title="Daily Standup",
+        slug="daily-standup-conftest",
+        order_index=1,
+        level=CEFRLevel.A1,
+    )
     db.add(t)
     db.flush()
     return t
@@ -302,7 +312,10 @@ def theory_exercise(db: Session, lesson: Lesson) -> Exercise:
         content="Use the present continuous to describe actions happening right now.",
         options={
             "examples": [
-                {"sentence": "I am reviewing the pull request.", "note": "Action in progress now"},
+                {
+                    "sentence": "I am reviewing the pull request.",
+                    "note": "Action in progress now",
+                },
                 {"sentence": "She is fixing the bug.", "note": "Ongoing activity"},
             ]
         },

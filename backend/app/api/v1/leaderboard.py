@@ -26,11 +26,7 @@ def get_leaderboard(
     db: Session = Depends(get_db),
     current_user: User | None = Depends(get_optional_user),
 ) -> LeaderboardOut:
-    users = (
-        db.query(User)
-        .order_by(User.fl_score.desc())
-        .all()
-    )
+    users = db.query(User).order_by(User.fl_score.desc()).all()
 
     entries = [
         LeaderboardEntry(

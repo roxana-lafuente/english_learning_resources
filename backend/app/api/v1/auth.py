@@ -24,9 +24,7 @@ router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
     response_model=TokenResponse,
     status_code=status.HTTP_201_CREATED,
 )
-def register(
-    request: RegisterRequest, db: Session = Depends(get_db)
-) -> TokenResponse:
+def register(request: RegisterRequest, db: Session = Depends(get_db)) -> TokenResponse:
     if db.query(User).filter(User.email == request.email).first():
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -48,9 +46,7 @@ def register(
 
 
 @router.post("/login", response_model=TokenResponse)
-def login(
-    request: LoginRequest, db: Session = Depends(get_db)
-) -> TokenResponse:
+def login(request: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse:
     user = db.query(User).filter(User.email == request.email).first()
     if user is None or not user.password_hash:
         raise HTTPException(

@@ -55,7 +55,9 @@ class User(Base, TimestampMixin):
         Enum(CEFRLevel, name="cefr_level"), nullable=True
     )
     streak_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
-    fl_score: Mapped[int] = mapped_column(Integer, default=0, nullable=False, server_default="0")
+    fl_score: Mapped[int] = mapped_column(
+        Integer, default=0, nullable=False, server_default="0"
+    )
 
     last_login_date: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True

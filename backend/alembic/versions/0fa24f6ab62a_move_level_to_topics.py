@@ -5,6 +5,7 @@ Revises: a83452f4858c
 Create Date: 2026-04-10 00:00:00.000000
 
 """
+
 from typing import Sequence, Union
 
 import sqlalchemy as sa
@@ -23,7 +24,9 @@ def upgrade() -> None:
         "topics",
         sa.Column(
             "level",
-            sa.Enum("A1", "A2", "B1", "B2", "C1", "C2", name="cefr_level", create_type=False),
+            sa.Enum(
+                "A1", "A2", "B1", "B2", "C1", "C2", name="cefr_level", create_type=False
+            ),
             nullable=True,
         ),
     )
@@ -45,7 +48,9 @@ def downgrade() -> None:
             server_default="1",
         ),
     )
-    op.create_index("ix_exercises_difficulty_level", "exercises", ["difficulty_level"], unique=False)
+    op.create_index(
+        "ix_exercises_difficulty_level", "exercises", ["difficulty_level"], unique=False
+    )
 
     # Remove level from topics
     op.drop_index("ix_topics_level", table_name="topics")

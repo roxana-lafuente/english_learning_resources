@@ -38,12 +38,16 @@ def _translation_map(
     db: Session,
 ) -> dict[str, str]:
     """Return {field: translated_text} for one exercise in the given language."""
-    rows = db.execute(
-        select(Translation).where(
-            Translation.exercise_id == exercise_id,
-            Translation.language == lang,
+    rows = (
+        db.execute(
+            select(Translation).where(
+                Translation.exercise_id == exercise_id,
+                Translation.language == lang,
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
     return {row.field.value: row.translated_text for row in rows}
 
 
@@ -55,12 +59,16 @@ def _bulk_translation_maps(
     """Return {exercise_id: {field: translated_text}} for a batch of exercises."""
     if not exercise_ids:
         return {}
-    rows = db.execute(
-        select(Translation).where(
-            Translation.exercise_id.in_(exercise_ids),
-            Translation.language == lang,
+    rows = (
+        db.execute(
+            select(Translation).where(
+                Translation.exercise_id.in_(exercise_ids),
+                Translation.language == lang,
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
     result: dict[uuid.UUID, dict[str, str]] = {}
     for row in rows:
         result.setdefault(row.exercise_id, {})[row.field.value] = row.translated_text
@@ -119,7 +127,9 @@ def get_exercise(
 ) -> ExerciseOut:
     exercise = db.get(Exercise, exercise_id)
     if not exercise:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Exercise not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Exercise not found"
+        )
 
     lang = (
         _LANG_MAP.get(current_user.native_language)
@@ -144,7 +154,9 @@ def submit_answer(
 ) -> SubmitAnswerOut:
     exercise = db.get(Exercise, exercise_id)
     if not exercise:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Exercise not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Exercise not found"
+        )
 
     is_correct = validate_answer(body.user_answer, exercise)
 

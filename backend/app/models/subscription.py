@@ -38,14 +38,14 @@ class Subscription(Base, TimestampMixin):
         default=SubscriptionStatusEnum.ACTIVE,
     )
 
-    start_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    start_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
     end_date: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
 
-    provider: Mapped[str] = mapped_column(
-        String(50), nullable=False, default="paypal"
-    )
+    provider: Mapped[str] = mapped_column(String(50), nullable=False, default="paypal")
     provider_subscription_id: Mapped[str] = mapped_column(
         String(255), unique=True, nullable=False
     )
@@ -63,4 +63,6 @@ class Subscription(Base, TimestampMixin):
     )
 
     def __repr__(self) -> str:
-        return f"<Subscription id={self.id} user_id={self.user_id} status={self.status}>"
+        return (
+            f"<Subscription id={self.id} user_id={self.user_id} status={self.status}>"
+        )

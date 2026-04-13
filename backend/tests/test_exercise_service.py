@@ -22,6 +22,7 @@ def _exercise(type: ExerciseType, correct_answer: str) -> SimpleNamespace:
 # fill_gap
 # ---------------------------------------------------------------------------
 
+
 class TestFillGap:
     TYPE = ExerciseType.FILL_GAP
 
@@ -54,6 +55,7 @@ class TestFillGap:
 # multiple_choice
 # ---------------------------------------------------------------------------
 
+
 class TestMultipleChoice:
     TYPE = ExerciseType.MULTIPLE_CHOICE
 
@@ -82,6 +84,7 @@ class TestMultipleChoice:
 # ---------------------------------------------------------------------------
 # reading
 # ---------------------------------------------------------------------------
+
 
 class TestReading:
     TYPE = ExerciseType.READING
@@ -120,6 +123,7 @@ class TestReading:
 # listen_and_type
 # ---------------------------------------------------------------------------
 
+
 class TestListenAndType:
     TYPE = ExerciseType.LISTEN_AND_TYPE
 
@@ -151,6 +155,7 @@ class TestListenAndType:
 # ---------------------------------------------------------------------------
 # reorder_words
 # ---------------------------------------------------------------------------
+
 
 class TestReorderWords:
     TYPE = ExerciseType.REORDER_WORDS
@@ -184,6 +189,7 @@ class TestReorderWords:
 # odd_one_out
 # ---------------------------------------------------------------------------
 
+
 class TestOddOneOut:
     TYPE = ExerciseType.ODD_ONE_OUT
 
@@ -211,6 +217,7 @@ class TestOddOneOut:
 # ---------------------------------------------------------------------------
 # Unknown exercise type
 # ---------------------------------------------------------------------------
+
 
 class TestUnknownType:
     def test_raises_not_implemented(self):

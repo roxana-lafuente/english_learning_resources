@@ -1,8 +1,8 @@
 import enum
 import uuid
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 
-from sqlalchemy import Enum, ForeignKey, Index, String, Text, UniqueConstraint
+from sqlalchemy import Enum, ForeignKey, Index, Text, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -61,7 +61,10 @@ class Translation(Base, TimestampMixin):
     __table_args__ = (
         # Enforce one translation per (exercise, language, field)
         UniqueConstraint(
-            "exercise_id", "language", "field", name="uq_translation_exercise_lang_field"
+            "exercise_id",
+            "language",
+            "field",
+            name="uq_translation_exercise_lang_field",
         ),
         Index("ix_translations_exercise_id", "exercise_id"),
         Index("ix_translations_language", "language"),
