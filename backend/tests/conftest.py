@@ -166,7 +166,9 @@ def topic(db: Session) -> Topic:
 
 @pytest.fixture
 def lesson(db: Session, topic: Topic) -> Lesson:
-    lesson_row = Lesson(topic_id=topic.id, title="Intro", difficulty_level=1)
+    lesson_row = Lesson(
+        topic_id=topic.id, title="Intro", slug="intro-conftest", difficulty_level=1
+    )
     db.add(lesson_row)
     db.flush()
     return lesson_row

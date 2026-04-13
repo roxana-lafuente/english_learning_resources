@@ -42,7 +42,7 @@ let mockCancel: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
   fetchMock = vi.fn();
-  global.fetch = fetchMock;
+  global.fetch = fetchMock as unknown as typeof fetch;
 
   // Replace the global stub's speak/cancel with fresh spies each test
   mockSpeak = vi.fn();

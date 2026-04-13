@@ -30,3 +30,10 @@ repos:
         language: system
         files: ^frontend/
         pass_filenames: false
+
+      - id: frontend-type-check
+        name: Frontend Type Check
+        entry: bash -c "cd frontend && npm run type-check"
+        language: system
+        files: ^frontend/
+        pass_filenames: false

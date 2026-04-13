@@ -26,7 +26,7 @@ class TestListExercises:
     def test_returns_exercises_for_lesson(
         self, client: TestClient, lesson: Lesson, fill_gap_exercise: Exercise
     ):
-        resp = client.get(f"/api/v1/lessons/{lesson.id}/exercises")
+        resp = client.get(f"/api/v1/lessons/{lesson.slug}/exercises")
         assert resp.status_code == 200
         data = resp.json()
         assert data["total"] == 1
@@ -35,14 +35,13 @@ class TestListExercises:
     def test_does_not_expose_correct_answer(
         self, client: TestClient, lesson: Lesson, fill_gap_exercise: Exercise
     ):
-        resp = client.get(f"/api/v1/lessons/{lesson.id}/exercises")
+        resp = client.get(f"/api/v1/lessons/{lesson.slug}/exercises")
         exercise = resp.json()["exercises"][0]
         assert "correct_answer" not in exercise
 
-    def test_returns_empty_for_unknown_lesson(self, client: TestClient):
-        resp = client.get(f"/api/v1/lessons/{uuid.uuid4()}/exercises")
-        assert resp.status_code == 200
-        assert resp.json()["total"] == 0
+    def test_returns_404_for_unknown_lesson(self, client: TestClient):
+        resp = client.get("/api/v1/lessons/nonexistent-lesson-slug/exercises")
+        assert resp.status_code == 404
 
 
 # ---------------------------------------------------------------------------

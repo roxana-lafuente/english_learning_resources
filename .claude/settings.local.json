@@ -50,7 +50,13 @@
       "Bash(lsof -ti:9999)",
       "Bash(CI=true npx playwright test e2e/login.spec.ts:12 --reporter=line)",
       "Bash(CI=true npx playwright test e2e/signup.spec.ts:36 --reporter=line)",
-      "Bash(CI=true npx playwright test --reporter=line)"
+      "Bash(CI=true npx playwright test --reporter=line)",
+      "Bash(ls /Users/rlafuente/Code/linguae-v2/frontend/.preflight*)",
+      "Bash(ls /Users/rlafuente/Code/linguae-v2/.preflight*)",
+      "Bash(python -m pytest)",
+      "Bash(pytest)",
+      "Bash(pip install:*)",
+      "Bash(pip3 install:*)"
     ]
   }
 }
