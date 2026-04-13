@@ -129,6 +129,13 @@ class TestLogin:
         )
         assert response.status_code == 401
 
+    def test_login_wrong_email_and_wrong_password(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/login",
+            json={"email": "nobody@example.com", "password": "badpass"},
+        )
+        assert response.status_code == 401
+
     def test_login_oauth_only_user_rejected(
         self, auth_client: TestClient, auth_db: Session
     ) -> None:
@@ -190,7 +197,58 @@ class TestOAuthSignIn:
             },
         )
         assert response.status_code == 200
-        assert response.json()["user"]["provider"] == "microsoft"
+        data = response.json()
+        assert data["access_token"]
+        assert data["user"]["email"] == "msuser@example.com"
+        assert data["user"]["provider"] == "microsoft"
+
+    def test_returns_existing_google_user(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        _create_user(
+            auth_db,
+            "returning-google@example.com",
+            provider=OAuthProvider.GOOGLE,
+            provider_account_id="g-returning",
+        )
+
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-returning",
+                "email": "returning-google@example.com",
+            },
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert data["access_token"]
+        assert data["user"]["email"] == "returning-google@example.com"
+        assert data["user"]["provider"] == "google"
+
+    def test_returns_existing_microsoft_user(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        _create_user(
+            auth_db,
+            "returning-ms@example.com",
+            provider=OAuthProvider.MICROSOFT,
+            provider_account_id="ms-returning",
+        )
+
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "microsoft",
+                "provider_account_id": "ms-returning",
+                "email": "returning-ms@example.com",
+            },
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert data["access_token"]
+        assert data["user"]["email"] == "returning-ms@example.com"
+        assert data["user"]["provider"] == "microsoft"
 
     def test_returns_existing_oauth_user(
         self, auth_client: TestClient, auth_db: Session

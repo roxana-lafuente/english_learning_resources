@@ -1,0 +1,43 @@
+import { defineConfig, devices } from "@playwright/test";
+
+export default defineConfig({
+  testDir: "./e2e",
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 1 : undefined,
+  reporter: "list",
+  use: {
+    baseURL: "http://localhost:3001",
+    trace: "on-first-retry",
+  },
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
+    },
+  ],
+  webServer: [
+    {
+      command: "node e2e/mock-backend.mjs",
+      port: 9999,
+      reuseExistingServer: true,
+    },
+    {
+      command: "npm run dev -- -p 3001",
+      port: 3001,
+      reuseExistingServer: !process.env.CI,
+      env: {
+        NEXT_PUBLIC_API_URL: "http://localhost:9999",
+        AUTH_SECRET: "playwright-test-secret",
+        // Dummy OAuth credentials so NextAuth registers the providers.
+        GOOGLE_CLIENT_ID: "test-google-client-id",
+        GOOGLE_CLIENT_SECRET: "test-google-client-secret",
+        MICROSOFT_CLIENT_ID: "test-microsoft-client-id",
+        MICROSOFT_CLIENT_SECRET: "test-microsoft-client-secret",
+        MICROSOFT_TENANT_ID: "common",
+      },
+      timeout: 120_000,
+    },
+  ],
+});
