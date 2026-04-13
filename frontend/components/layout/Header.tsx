@@ -7,6 +7,71 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+const LANG_OPTIONS = [
+  { value: "en", label: "English" },
+  { value: "es", label: "Español" },
+] as const;
+
+function LangDropdown() {
+  const { lang, setLang } = useLang();
+  const [open, setOpen] = useState(false);
+  // close on outside click
+  useEffect(() => {
+    if (!open) return;
+    function handle(e: MouseEvent) {
+      const target = e.target as HTMLElement;
+      if (!target.closest("[data-lang-dropdown]")) setOpen(false);
+    }
+    document.addEventListener("mousedown", handle);
+    return () => document.removeEventListener("mousedown", handle);
+  }, [open]);
+
+  const current = LANG_OPTIONS.find((o) => o.value === lang)!;
+
+  return (
+    <div className="relative ml-2" data-lang-dropdown="">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-neutral-600 transition-all duration-150 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] focus:outline-none"
+      >
+        {current.label}
+        <svg
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          width={12}
+          height={12}
+          className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        >
+          <path d="M7 10l5 5 5-5z" />
+        </svg>
+      </button>
+
+      {open && (
+        <div className="absolute right-0 top-full mt-2 min-w-[120px] rounded-lg border border-[#f8d7cc] bg-white py-1 shadow-lg z-50">
+          {LANG_OPTIONS.map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              onClick={() => { setLang(opt.value); setOpen(false); }}
+              className={`w-full px-4 py-2 text-left text-[13px] font-semibold transition-colors duration-100 ${
+                lang === opt.value
+                  ? "text-[rgb(255,55,1)]"
+                  : "text-neutral-600 hover:bg-[#fff4f0] hover:text-[rgb(255,55,1)]"
+              }`}
+            >
+              {opt.value === lang && (
+                <span className="mr-1.5 inline-block w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] align-middle mb-0.5" />
+              )}
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const WEEK_DAYS = ["M", "T", "W", "T", "F", "S", "S"];
 const WEEK_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -42,7 +107,6 @@ export default function Header() {
   const pathname = usePathname();
   const [showStreakPopover, setShowStreakPopover] = useState(false);
   const T = useT();
-  const { lang, setLang } = useLang();
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
@@ -86,22 +150,7 @@ export default function Header() {
                 )}
                 {T.nav.account}
               </Link>
-              <div className="flex items-center gap-2 ml-2">
-                <button
-                  onClick={() => setLang("en")}
-                  className={`text-[20px] transition-opacity ${lang === "en" ? "opacity-100" : "opacity-40 hover:opacity-70"}`}
-                  title="English"
-                >
-                  🇺🇸
-                </button>
-                <button
-                  onClick={() => setLang("es")}
-                  className={`text-[20px] transition-opacity ${lang === "es" ? "opacity-100" : "opacity-40 hover:opacity-70"}`}
-                  title="Español"
-                >
-                  🇪🇸
-                </button>
-              </div>
+              <LangDropdown />
             </>
           ) : (
             <>
@@ -114,22 +163,7 @@ export default function Header() {
               <Link href="/#pricing" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
                 {T.nav.pricing}
               </Link>
-              <div className="flex items-center gap-2 ml-2">
-                <button
-                  onClick={() => setLang("en")}
-                  className={`text-[20px] transition-opacity ${lang === "en" ? "opacity-100" : "opacity-40 hover:opacity-70"}`}
-                  title="English"
-                >
-                  🇺🇸
-                </button>
-                <button
-                  onClick={() => setLang("es")}
-                  className={`text-[20px] transition-opacity ${lang === "es" ? "opacity-100" : "opacity-40 hover:opacity-70"}`}
-                  title="Español"
-                >
-                  🇪🇸
-                </button>
-              </div>
+              <LangDropdown />
             </>
           )}
         </nav>
