@@ -15,6 +15,10 @@ vi.mock("next-auth/react", () => ({
   useSession: mockUseSession,
 }));
 
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+}));
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -55,8 +59,9 @@ describe("Header", () => {
 
     it("renders navigation links", () => {
       setup();
-      expect(screen.getByRole("link", { name: /how it works/i })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: /pricing/i })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /^home$/i })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /^about$/i })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /^pricing$/i })).toBeInTheDocument();
     });
   });
 

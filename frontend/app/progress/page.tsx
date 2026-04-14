@@ -124,14 +124,15 @@ export default function ProgressPage() {
                   Skills
                 </h2>
                 <div className="flex flex-col gap-6">
-                  {data.skills.filter(({ correct, total }) => total > 0 && Math.round((correct / total) * 100) >= 1).map(({ skill, correct, total, accuracy }) => {
-                    const pct = Math.round((correct / total) * 100);
+                  {data.skills.map(({ skill, correct, total, accuracy }) => {
+                    const hasData = total > 0;
+                    const pct = hasData ? Math.round((correct / total) * 100) : 0;
                     return (
                       <div
                         key={skill}
                         className="relative bg-white rounded-2xl border-2 border-[#f8d7cc] px-6 py-4"
                       >
-                        {accuracy !== null && (
+                        {hasData && accuracy !== null && (
                           <span className="absolute -top-3.5 right-4 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#f8d7cc] text-[12px] font-bold text-neutral-500">
                             {accuracy}% accuracy
                           </span>
@@ -146,24 +147,23 @@ export default function ProgressPage() {
                             </span>
                           </div>
                           <span className="text-[13px] text-neutral-400">
-                            {total === 0 ? (
+                            {!hasData ? (
                               "No exercises yet"
-                            ) : process.env.NODE_ENV === "development" ? (
-                              <>
-                                <span className="font-bold text-neutral-700">{pct}% completion</span>
-                                <span className="ml-1.5">· {correct}/{total}</span>
-                              </>
                             ) : (
-                              <span className="font-bold text-neutral-700">{pct}% completion</span>
+                              <span className="font-bold text-neutral-700">
+                                <span>{correct}</span>/{total} correct
+                              </span>
                             )}
                           </span>
                         </div>
-                        <div className="h-2 rounded-full bg-neutral-100 overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-[rgb(255,55,1)] transition-all duration-500"
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
+                        {hasData && (
+                          <div className="h-2 rounded-full bg-neutral-100 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-[rgb(255,55,1)] transition-all duration-500"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        )}
                       </div>
                     );
                   })}

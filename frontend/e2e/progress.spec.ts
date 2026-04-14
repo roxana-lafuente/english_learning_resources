@@ -224,8 +224,8 @@ test.describe("Progress page", () => {
     await page.goto("/progress");
 
     // Grammar accuracy: 85%
-    await expect(page.getByText(/\[85% accuracy\]/)).toBeVisible();
+    await expect(page.getByText(/85% accuracy/)).toBeVisible();
     // Listening accuracy: 90%
-    await expect(page.getByText(/\[90% accuracy\]/)).toBeVisible();
+    await expect(page.getByText(/90% accuracy/)).toBeVisible();
   });
 });
