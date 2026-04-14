@@ -2,8 +2,9 @@ import logging
 from datetime import datetime, timezone
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel
+from typing import Optional
 from sqlalchemy.orm import Session
 
 from app.config import PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, PAYPAL_SANDBOX
@@ -21,10 +22,36 @@ PAYPAL_BASE = (
     "https://api-m.sandbox.paypal.com" if PAYPAL_SANDBOX else "https://api-m.paypal.com"
 )
 
-PLAN_PRICES = {
-    "monthly": {"amount": "25.00", "description": "Lingua-e Pro (Monthly)"},
-    "yearly": {"amount": "120.00", "description": "Lingua-e Pro (Yearly)"},
-}
+
+def record_payment(
+    db: Session,
+    *,
+    user_id: object,
+    subscription_id: object,
+    provider_payment_id: str,
+    amount_usd: float,
+    currency: str = "USD",
+) -> None:
+    """Create a Payment row if it doesn't already exist (idempotent)."""
+    existing = (
+        db.query(Payment)
+        .filter(Payment.provider_payment_id == provider_payment_id)
+        .first()
+    )
+    if existing:
+        return
+    db.add(
+        Payment(
+            user_id=user_id,
+            subscription_id=subscription_id,
+            amount_usd=amount_usd,
+            currency=currency,
+            status=PaymentStatus.COMPLETED,
+            provider="paypal",
+            provider_payment_id=provider_payment_id,
+            paid_at=datetime.now(timezone.utc),
+        )
+    )
 
 
 async def get_paypal_token() -> str:
@@ -38,67 +65,19 @@ async def get_paypal_token() -> str:
         return res.json()["access_token"]
 
 
-class CreateOrderRequest(BaseModel):
+# ---------------------------------------------------------------------------
+# Activate subscription (called after user approves in PayPal popup)
+# ---------------------------------------------------------------------------
+
+
+class ActivateSubscriptionRequest(BaseModel):
+    subscription_id: str
     billing: str  # "monthly" | "yearly"
 
 
-class CreateOrderResponse(BaseModel):
-    order_id: str
-
-
-class CaptureOrderRequest(BaseModel):
-    order_id: str
-    billing: str
-
-
-@router.post("/paypal/order", response_model=CreateOrderResponse)
-async def create_order(
-    body: CreateOrderRequest,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
-) -> CreateOrderResponse:
-    billing = body.billing if body.billing in PLAN_PRICES else "monthly"
-    plan = PLAN_PRICES[billing]
-
-    try:
-        token = await get_paypal_token()
-    except Exception:
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY, detail="Could not reach PayPal."
-        )
-
-    async with httpx.AsyncClient() as client:
-        res = await client.post(
-            f"{PAYPAL_BASE}/v2/checkout/orders",
-            json={
-                "intent": "CAPTURE",
-                "purchase_units": [
-                    {
-                        "amount": {"currency_code": "USD", "value": plan["amount"]},
-                        "description": plan["description"],
-                        "custom_id": str(current_user.id),
-                    }
-                ],
-            },
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "application/json",
-            },
-        )
-
-    if res.status_code not in (200, 201):
-        logger.error("PayPal order creation failed: %s", res.text)
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="Could not create PayPal order.",
-        )
-
-    return CreateOrderResponse(order_id=res.json()["id"])
-
-
-@router.post("/paypal/capture")
-async def capture_order(
-    body: CaptureOrderRequest,
+@router.post("/paypal/subscription/activate")
+async def activate_subscription(
+    body: ActivateSubscriptionRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> dict:
@@ -109,61 +88,272 @@ async def capture_order(
             status_code=status.HTTP_502_BAD_GATEWAY, detail="Could not reach PayPal."
         )
 
+    # Verify subscription status with PayPal
     async with httpx.AsyncClient() as client:
-        res = await client.post(
-            f"{PAYPAL_BASE}/v2/checkout/orders/{body.order_id}/capture",
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "application/json",
-            },
-            json={},
+        res = await client.get(
+            f"{PAYPAL_BASE}/v1/billing/subscriptions/{body.subscription_id}",
+            headers={"Authorization": f"Bearer {token}"},
         )
 
-    if res.status_code not in (200, 201):
-        logger.error("PayPal capture failed: %s", res.text)
+    if res.status_code != 200:
+        logger.error("PayPal subscription lookup failed: %s", res.text)
         raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY, detail="Payment capture failed."
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Could not verify subscription.",
         )
 
     data = res.json()
-    capture = data["purchase_units"][0]["payments"]["captures"][0]
-    capture_id = capture["id"]
-    amount = float(capture["amount"]["value"])
+    pp_status = data.get("status", "")
+    if pp_status not in ("ACTIVE", "APPROVAL_PENDING"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Subscription not active (status: {pp_status}).",
+        )
 
+    # Idempotency: skip if already recorded
     existing = (
-        db.query(Payment).filter(Payment.provider_payment_id == capture_id).first()
+        db.query(Subscription)
+        .filter(Subscription.provider_subscription_id == body.subscription_id)
+        .first()
     )
     if existing:
-        return {"status": "already_processed"}
+        return {"status": "already_active"}
 
-    payment = Payment(
+    subscription = Subscription(
         user_id=current_user.id,
-        amount_usd=amount,
-        currency="USD",
-        status=PaymentStatus.COMPLETED,
+        status=SubscriptionStatusEnum.ACTIVE,
         provider="paypal",
-        provider_payment_id=capture_id,
+        provider_subscription_id=body.subscription_id,
+        start_date=datetime.now(timezone.utc),
     )
-    db.add(payment)
+    db.add(subscription)
+    db.flush()  # gives subscription.id before commit
 
-    subscription = (
-        db.query(Subscription).filter(Subscription.user_id == current_user.id).first()
-    )
-    if subscription:
-        subscription.status = SubscriptionStatusEnum.ACTIVE
-        subscription.provider_subscription_id = capture_id
-    else:
-        subscription = Subscription(
+    # Record the first charge from PayPal's subscription data
+    last_payment = data.get("billing_info", {}).get("last_payment", {})
+    if last_payment:
+        record_payment(
+            db,
             user_id=current_user.id,
-            status=SubscriptionStatusEnum.ACTIVE,
-            provider="paypal",
-            provider_subscription_id=capture_id,
-            start_date=datetime.now(timezone.utc),
+            subscription_id=subscription.id,
+            provider_payment_id=f"{body.subscription_id}-initial",
+            amount_usd=float(last_payment.get("amount", {}).get("value", 0)),
+            currency=last_payment.get("amount", {}).get("currency_code", "USD"),
         )
-        db.add(subscription)
 
     current_user.subscription_status = SubscriptionStatus.PAID
     db.commit()
 
-    logger.info("User %s upgraded to paid via PayPal", current_user.id)
+    logger.info("User %s subscribed via PayPal (%s)", current_user.id, body.billing)
+    return {"status": "ok"}
+
+
+# ---------------------------------------------------------------------------
+# Subscription info
+# ---------------------------------------------------------------------------
+
+
+class SubscriptionInfoResponse(BaseModel):
+    status: str
+    next_billing_date: Optional[str]
+    amount: Optional[str]
+    currency: Optional[str]
+
+
+@router.get("/subscription/info", response_model=SubscriptionInfoResponse)
+async def get_subscription_info(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> SubscriptionInfoResponse:
+    sub = (
+        db.query(Subscription)
+        .filter(
+            Subscription.user_id == current_user.id,
+            Subscription.status == SubscriptionStatusEnum.ACTIVE,
+        )
+        .order_by(Subscription.start_date.desc())  # type: ignore[arg-type]
+        .first()
+    )
+    if not sub:
+        return SubscriptionInfoResponse(
+            status="none", next_billing_date=None, amount=None, currency=None
+        )
+
+    try:
+        token = await get_paypal_token()
+    except Exception:
+        return SubscriptionInfoResponse(
+            status=sub.status.value, next_billing_date=None, amount=None, currency=None
+        )
+
+    async with httpx.AsyncClient() as client:
+        res = await client.get(
+            f"{PAYPAL_BASE}/v1/billing/subscriptions/{sub.provider_subscription_id}",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+
+    if res.status_code != 200:
+        return SubscriptionInfoResponse(
+            status=sub.status.value, next_billing_date=None, amount=None, currency=None
+        )
+
+    data = res.json()
+    billing_info = data.get("billing_info", {})
+    next_billing_time = billing_info.get("next_billing_time")
+    last_payment = billing_info.get("last_payment", {})
+    amount = last_payment.get("amount", {}).get("value")
+    currency = last_payment.get("amount", {}).get("currency_code", "USD")
+
+    return SubscriptionInfoResponse(
+        status=data.get("status", sub.status.value).lower(),
+        next_billing_date=next_billing_time,
+        amount=amount,
+        currency=currency,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Cancel subscription
+# ---------------------------------------------------------------------------
+
+
+@router.post("/subscription/cancel")
+async def cancel_subscription(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    sub = (
+        db.query(Subscription)
+        .filter(
+            Subscription.user_id == current_user.id,
+            Subscription.status == SubscriptionStatusEnum.ACTIVE,
+        )
+        .order_by(Subscription.start_date.desc())  # type: ignore[arg-type]
+        .first()
+    )
+    if not sub:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="No active subscription."
+        )
+
+    try:
+        token = await get_paypal_token()
+    except Exception:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY, detail="Could not reach PayPal."
+        )
+
+    async with httpx.AsyncClient() as client:
+        res = await client.post(
+            f"{PAYPAL_BASE}/v1/billing/subscriptions/{sub.provider_subscription_id}/cancel",
+            json={"reason": "User requested cancellation"},
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+            },
+        )
+
+    # 204 = success, 422 = already cancelled
+    if res.status_code not in (204, 422):
+        logger.error("PayPal cancel failed: %s", res.text)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Could not cancel subscription.",
+        )
+
+    sub.status = SubscriptionStatusEnum.CANCELED
+    sub.end_date = datetime.now(timezone.utc)
+    current_user.subscription_status = SubscriptionStatus.FREE
+    db.commit()
+
+    logger.info("User %s cancelled their subscription", current_user.id)
+    return {"status": "cancelled"}
+
+
+# ---------------------------------------------------------------------------
+# Webhook (handles renewals, cancellations, failures)
+# ---------------------------------------------------------------------------
+
+
+@router.post("/paypal/webhook", status_code=status.HTTP_200_OK)
+async def paypal_webhook(
+    request: Request,
+    db: Session = Depends(get_db),
+) -> dict:
+    try:
+        event = await request.json()
+    except Exception:
+        return {"status": "ignored"}
+
+    event_type = event.get("event_type", "")
+    resource = event.get("resource", {})
+
+    if event_type == "BILLING.SUBSCRIPTION.CANCELLED":
+        sub_id = resource.get("id")
+        if sub_id:
+            sub = (
+                db.query(Subscription)
+                .filter(Subscription.provider_subscription_id == sub_id)
+                .first()
+            )
+            if sub:
+                sub.status = SubscriptionStatusEnum.CANCELED
+                sub.end_date = datetime.now(timezone.utc)
+                user = db.query(User).filter(User.id == sub.user_id).first()
+                if user:
+                    user.subscription_status = SubscriptionStatus.FREE
+                db.commit()
+                logger.info("Subscription %s cancelled", sub_id)
+
+    elif event_type == "BILLING.SUBSCRIPTION.SUSPENDED":
+        sub_id = resource.get("id")
+        if sub_id:
+            sub = (
+                db.query(Subscription)
+                .filter(Subscription.provider_subscription_id == sub_id)
+                .first()
+            )
+            if sub:
+                sub.status = SubscriptionStatusEnum.PAST_DUE
+                db.commit()
+                logger.info("Subscription %s suspended (past due)", sub_id)
+
+    elif event_type == "PAYMENT.SALE.COMPLETED":
+        # Fires on every successful recurring charge
+        sale_id = resource.get("id")
+        sub_id = resource.get("billing_agreement_id")  # PayPal subscription ID
+        amount = float(resource.get("amount", {}).get("total", 0))
+        currency = resource.get("amount", {}).get("currency", "USD")
+        if sale_id and sub_id:
+            sub = (
+                db.query(Subscription)
+                .filter(Subscription.provider_subscription_id == sub_id)
+                .first()
+            )
+            if sub:
+                record_payment(
+                    db,
+                    user_id=sub.user_id,
+                    subscription_id=sub.id,
+                    provider_payment_id=sale_id,
+                    amount_usd=amount,
+                    currency=currency,
+                )
+                db.commit()
+
+    elif event_type == "BILLING.SUBSCRIPTION.ACTIVATED":
+        sub_id = resource.get("id")
+        if sub_id:
+            sub = (
+                db.query(Subscription)
+                .filter(Subscription.provider_subscription_id == sub_id)
+                .first()
+            )
+            if sub and sub.status != SubscriptionStatusEnum.ACTIVE:
+                sub.status = SubscriptionStatusEnum.ACTIVE
+                user = db.query(User).filter(User.id == sub.user_id).first()
+                if user:
+                    user.subscription_status = SubscriptionStatus.PAID
+                db.commit()
+
     return {"status": "ok"}

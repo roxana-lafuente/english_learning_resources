@@ -36,6 +36,7 @@ export default function AccountPage() {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
   const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [nextBillingDate, setNextBillingDate] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [nameInput, setNameInput] = useState("");
   const [editingName, setEditingName] = useState(false);
@@ -45,6 +46,8 @@ export default function AccountPage() {
   const [levelSuccess, setLevelSuccess] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -54,16 +57,27 @@ export default function AccountPage() {
     }
     if (status !== "authenticated") return;
 
-    fetch(`${apiUrl}/api/v1/auth/me`, {
-      headers: { Authorization: `Bearer ${session.accessToken}` },
-    })
-      .then((r) => {
+    const headers = { Authorization: `Bearer ${session.accessToken}` };
+
+    Promise.all([
+      fetch(`${apiUrl}/api/v1/auth/me`, { headers }).then((r) => {
         if (!r.ok) throw new Error();
         return r.json();
-      })
-      .then((data) => {
-        setProfile(data);
-        setNameInput(data.name ?? session?.user?.name ?? session?.user?.email?.split("@")[0] ?? "");
+      }),
+      fetch(`${apiUrl}/api/v1/payments/subscription/info`, { headers }).then((r) =>
+        r.ok ? r.json() : null
+      ),
+    ])
+      .then(([profileData, subInfo]) => {
+        setProfile(profileData);
+        setNameInput(profileData.name ?? session?.user?.name ?? session?.user?.email?.split("@")[0] ?? "");
+        if (subInfo?.next_billing_date) {
+          setNextBillingDate(
+            new Date(subInfo.next_billing_date).toLocaleDateString(undefined, {
+              year: "numeric", month: "long", day: "numeric",
+            })
+          );
+        }
       })
       .catch(() => setError("Could not load your profile. Please try again."))
       .finally(() => setLoading(false));
@@ -122,6 +136,24 @@ export default function AccountPage() {
       setError("Could not update your level.");
     } finally {
       setSavingLevel(false);
+    }
+  }
+
+  async function cancelSubscription() {
+    setCancelling(true);
+    try {
+      const res = await fetch(`${apiUrl}/api/v1/payments/subscription/cancel`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${session?.accessToken}` },
+      });
+      if (!res.ok) throw new Error();
+      setProfile((p) => p ? { ...p, subscription_status: "free" } : p);
+      setNextBillingDate(null);
+      setConfirmCancel(false);
+    } catch {
+      setError("Could not cancel your subscription. Please try again.");
+    } finally {
+      setCancelling(false);
     }
   }
 
@@ -237,14 +269,15 @@ export default function AccountPage() {
                       </>
                     ) : "Free"}
                   </span>
-                  {isPaid ? (
+                  {isPaid && !confirmCancel && (
                     <button
                       className="text-[13px] font-medium text-neutral-400 hover:text-neutral-500 underline underline-offset-2 transition-colors"
-                      onClick={() => {/* TODO: cancellation flow */}}
+                      onClick={() => setConfirmCancel(true)}
                     >
                       Cancel subscription
                     </button>
-                  ) : (
+                  )}
+                  {!isPaid && (
                     <Link
                       href="/pricing"
                       className="inline-flex items-center gap-1.5 rounded-full bg-[rgb(255,55,1)] px-4 py-1.5 text-[13px] font-bold text-white hover:bg-[rgb(230,48,0)] transition-colors"
@@ -253,6 +286,34 @@ export default function AccountPage() {
                     </Link>
                   )}
                 </div>
+                {isPaid && nextBillingDate && !confirmCancel && (
+                  <p className="text-[13px] text-neutral-400 mt-2">
+                    Next billing date: <span className="text-neutral-600 font-medium">{nextBillingDate}</span>
+                  </p>
+                )}
+                {isPaid && confirmCancel && (
+                  <div className="mt-3 rounded-xl bg-neutral-50 border border-neutral-200 p-4">
+                    <p className="text-[14px] font-semibold text-neutral-800 mb-3">
+                      Cancel your subscription? You will lose access to Pro features at the end of the current billing period.
+                    </p>
+                    <div className="flex gap-3">
+                      <button
+                        onClick={cancelSubscription}
+                        disabled={cancelling}
+                        className="rounded-xl bg-neutral-800 px-4 py-2 text-[13px] font-bold text-white hover:bg-neutral-700 transition-all disabled:opacity-60"
+                      >
+                        {cancelling ? "Cancelling…" : "Yes, cancel"}
+                      </button>
+                      <button
+                        onClick={() => setConfirmCancel(false)}
+                        disabled={cancelling}
+                        className="rounded-xl border-2 border-neutral-200 px-4 py-2 text-[13px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all"
+                      >
+                        Keep subscription
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </section>

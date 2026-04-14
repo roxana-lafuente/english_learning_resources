@@ -5,7 +5,7 @@ import { useT } from "@/lib/i18n";
 import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
 import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 
 function CheckoutContent() {
   const T = useT();
@@ -16,30 +16,28 @@ function CheckoutContent() {
   const { data: session, status } = useSession();
   const router = useRouter();
 
-  if (status === "unauthenticated") {
-    router.replace(`/login?callbackUrl=/checkout?billing=${billing}`);
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.replace(`/login?callbackUrl=/checkout?billing=${billing}`);
+    }
+  }, [status, billing, router]);
+
+  if (status === "loading" || status === "unauthenticated") {
     return null;
   }
 
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
   const authHeader = { Authorization: `Bearer ${session?.accessToken}` };
 
-  async function createOrder() {
-    const res = await fetch(`${apiUrl}/api/v1/payments/paypal/order`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...authHeader },
-      body: JSON.stringify({ billing }),
-    });
-    if (!res.ok) throw new Error("Failed to create order");
-    const { order_id } = await res.json();
-    return order_id;
-  }
+  const planId = billing === "yearly"
+    ? process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_YEARLY ?? ""
+    : process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_MONTHLY ?? "";
 
-  async function onApprove(data: { orderID: string }) {
-    const res = await fetch(`${apiUrl}/api/v1/payments/paypal/capture`, {
+  async function onApprove(data: { subscriptionID?: string | null }) {
+    const res = await fetch(`${apiUrl}/api/v1/payments/paypal/subscription/activate`, {
       method: "POST",
       headers: { "Content-Type": "application/json", ...authHeader },
-      body: JSON.stringify({ order_id: data.orderID, billing }),
+      body: JSON.stringify({ subscription_id: data.subscriptionID, billing }),
     });
     if (!res.ok) {
       router.push("/checkout/failure");
@@ -90,8 +88,10 @@ function CheckoutContent() {
           </p>
 
           <PayPalButtons
-            style={{ layout: "vertical", color: "gold", shape: "rect", label: "pay" }}
-            createOrder={createOrder}
+            style={{ layout: "vertical", color: "gold", shape: "rect", label: "subscribe" }}
+            createSubscription={(_data, actions) =>
+              actions.subscription.create({ plan_id: planId })
+            }
             onApprove={onApprove}
             onError={() => router.push("/checkout/failure")}
           />
@@ -109,6 +109,8 @@ export default function CheckoutPage() {
       options={{
         clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID ?? "",
         currency: "USD",
+        vault: true,
+        intent: "subscription",
       }}
     >
       <Suspense>
