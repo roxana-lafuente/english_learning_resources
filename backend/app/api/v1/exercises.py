@@ -50,7 +50,10 @@ def _extend_trial(user_id: uuid.UUID, db: Session, now: datetime) -> bool:
 
 
 def _maybe_reward_referral(user: User, db: Session) -> None:
-    """On a user's first exercise submission, reward both the referred user and their referrer with +7 trial days."""
+    """On a user's first exercise submission, reward the referrer with +7 trial days.
+
+    The referred user already received their +7 days at signup.
+    """
     referral = (
         db.query(Referral)
         .filter(Referral.referred_id == user.id, Referral.rewarded_at.is_(None))
@@ -66,9 +69,6 @@ def _maybe_reward_referral(user: User, db: Session) -> None:
         return
 
     referral.rewarded_at = now
-
-    # Also extend the referred user's own trial
-    _extend_trial(user.id, db, now)
 
 
 router = APIRouter(prefix="/api/v1", tags=["exercises"])

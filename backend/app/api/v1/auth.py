@@ -48,7 +48,12 @@ def _start_trial(db: Session, user: User) -> None:
 
 
 def _attach_referral(db: Session, new_user: User, referred_by: str) -> None:
-    """Create a Referral row if the code is valid and not self-referral."""
+    """Create a Referral row if the code is valid and not self-referral.
+
+    Also extends the referred user's trial immediately — they get +7 days on signup.
+    The referrer's reward is granted separately when the referred user completes
+    their first exercise.
+    """
     referrer = db.query(User).filter(User.referral_code == referred_by).first()
     if referrer is None or referrer.id == new_user.id:
         return
@@ -59,6 +64,17 @@ def _attach_referral(db: Session, new_user: User, referred_by: str) -> None:
             referred_id=new_user.id,
         )
     )
+    # Extend the referred user's own trial immediately
+    trial_sub = (
+        db.query(Subscription)
+        .filter(
+            Subscription.user_id == new_user.id,
+            Subscription.status == SubscriptionStatusEnum.TRIAL,
+        )
+        .first()
+    )
+    if trial_sub and trial_sub.end_date:
+        trial_sub.end_date = trial_sub.end_date + timedelta(days=TRIAL_DAYS)
 
 
 router = APIRouter(prefix="/api/v1/auth", tags=["auth"])

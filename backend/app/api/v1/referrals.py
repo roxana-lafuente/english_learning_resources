@@ -1,3 +1,5 @@
+import secrets
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -23,22 +25,31 @@ class ClaimReferralIn(BaseModel):
     referred_by: str
 
 
+def _ensure_referral_code(user: User, db: Session) -> str:
+    """Return the user's referral code, generating one if they don't have one yet."""
+    if user.referral_code:
+        return user.referral_code
+    for _ in range(10):
+        code = secrets.token_urlsafe(6)
+        if not db.query(User).filter(User.referral_code == code).first():
+            user.referral_code = code
+            db.commit()
+            return code
+    raise RuntimeError("Could not generate a unique referral code")
+
+
 @router.get("/me", response_model=ReferralStatsOut)
 def get_referral_stats(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> ReferralStatsOut:
-    if not current_user.referral_code:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="No referral code found for this user",
-        )
+    code = _ensure_referral_code(current_user, db)
 
     referrals = db.query(Referral).filter(Referral.referrer_id == current_user.id).all()
 
     return ReferralStatsOut(
-        referral_code=current_user.referral_code,
-        referral_link=f"{BASE_URL}/signup?ref={current_user.referral_code}",
+        referral_code=code,
+        referral_link=f"{BASE_URL}/signup?ref={code}",
         total_referred=len(referrals),
         total_rewarded=sum(1 for r in referrals if r.rewarded_at is not None),
     )

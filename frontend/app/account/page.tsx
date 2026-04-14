@@ -358,44 +358,48 @@ export default function AccountPage() {
           </section>
 
           {/* Refer a friend */}
-          {referralStats && (
-            <section className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8">
-              <h2 className="text-[18px] font-bold text-neutral-900 mb-2">{T.referral.sectionTitle}</h2>
-              <p className="text-[15px] text-neutral-500 mb-6">{T.referral.sectionBody}</p>
-              <div className="mb-5">
-                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">{T.referral.yourLink}</p>
-                <div className="flex items-center gap-2">
-                  <input
-                    readOnly
-                    value={referralStats.referral_link}
-                    className="flex-1 rounded-xl border border-neutral-200 px-4 py-2.5 text-[14px] text-neutral-700 bg-neutral-50 select-all"
-                    onClick={(e) => (e.target as HTMLInputElement).select()}
-                  />
-                  <button
-                    onClick={() => {
-                      navigator.clipboard.writeText(referralStats.referral_link).then(() => {
-                        setLinkCopied(true);
-                        setTimeout(() => setLinkCopied(false), 2000);
-                      });
-                    }}
-                    className="shrink-0 rounded-xl bg-[rgb(255,55,1)] px-4 py-2.5 text-[14px] font-semibold text-white hover:scale-[1.02] active:scale-[0.98] transition-all"
-                  >
-                    {linkCopied ? T.referral.copied : T.referral.copyLink}
-                  </button>
+          <section className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8">
+            <h2 className="text-[18px] font-bold text-neutral-900 mb-2">{T.referral.sectionTitle}</h2>
+            <p className="text-[15px] text-neutral-500 mb-6">{T.referral.sectionBody}</p>
+            {referralStats ? (
+              <>
+                <div className="mb-5">
+                  <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">{T.referral.yourLink}</p>
+                  <div className="flex items-center gap-2">
+                    <input
+                      readOnly
+                      value={referralStats.referral_link}
+                      className="flex-1 rounded-xl border border-neutral-200 px-4 py-2.5 text-[14px] text-neutral-700 bg-neutral-50 select-all"
+                      onClick={(e) => (e.target as HTMLInputElement).select()}
+                    />
+                    <button
+                      onClick={() => {
+                        navigator.clipboard.writeText(referralStats.referral_link).then(() => {
+                          setLinkCopied(true);
+                          setTimeout(() => setLinkCopied(false), 2000);
+                        });
+                      }}
+                      className="shrink-0 rounded-xl bg-[rgb(255,55,1)] px-4 py-2.5 text-[14px] font-semibold text-white hover:scale-[1.02] active:scale-[0.98] transition-all"
+                    >
+                      {linkCopied ? T.referral.copied : T.referral.copyLink}
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <div className="flex gap-6">
-                <div>
-                  <p className="text-[28px] font-extrabold text-neutral-900">{referralStats.total_referred}</p>
-                  <p className="text-[13px] text-neutral-500">{T.referral.stats}</p>
+                <div className="flex gap-6">
+                  <div>
+                    <p className="text-[28px] font-extrabold text-neutral-900">{referralStats.total_referred}</p>
+                    <p className="text-[13px] text-neutral-500">{T.referral.stats}</p>
+                  </div>
+                  <div>
+                    <p className="text-[28px] font-extrabold text-[rgb(255,55,1)]">{referralStats.total_rewarded}</p>
+                    <p className="text-[13px] text-neutral-500">{T.referral.converted}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[28px] font-extrabold text-[rgb(255,55,1)]">{referralStats.total_rewarded}</p>
-                  <p className="text-[13px] text-neutral-500">{T.referral.converted}</p>
-                </div>
-              </div>
-            </section>
-          )}
+              </>
+            ) : (
+              <div className="h-16 rounded-xl bg-neutral-100 animate-pulse" />
+            )}
+          </section>
 
           {/* Change level — paid only */}
           <section className={`bg-white rounded-2xl border-2 p-8 ${isPaid ? "border-[#f8d7cc]" : "border-neutral-200 opacity-60"}`}>

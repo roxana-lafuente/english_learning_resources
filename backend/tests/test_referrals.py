@@ -1,10 +1,12 @@
 """Referral endpoint and reward logic tests."""
 
+import uuid
 from datetime import datetime, timedelta, timezone
 
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from app.database import get_db
 from app.dependencies.auth import get_current_user, get_optional_user
 from app.main import app
 from app.models.attempt import Attempt
@@ -133,16 +135,20 @@ class TestGetReferralStats:
         assert data["total_referred"] == 2
         assert data["total_rewarded"] == 1
 
-    def test_returns_404_when_no_referral_code(self, db: Session) -> None:
-        user = _make_user(db, "nocode@example.com", referral_code=None)
+    def test_generates_code_when_missing(self, auth_db: Session) -> None:
+        user = _make_user(auth_db, "nocode@example.com", referral_code=None)
+        auth_db.commit()
 
-        client = _client_for(db, user)
+        client = _client_for(auth_db, user)
         try:
             resp = client.get("/api/v1/referrals/me")
         finally:
             app.dependency_overrides.clear()
 
-        assert resp.status_code == 404
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["referral_code"]
+        assert data["referral_code"] in data["referral_link"]
 
     def test_zero_referrals(self, db: Session) -> None:
         user = _make_user(db, "zero@example.com", referral_code="ZERO123")
@@ -176,8 +182,6 @@ class TestClaimReferral:
         def override_user():
             return new_user
 
-        from app.database import get_db
-
         app.dependency_overrides[get_db] = override_db
         app.dependency_overrides[get_current_user] = override_user
         try:
@@ -208,8 +212,6 @@ class TestClaimReferral:
         def override_user():
             return new_user
 
-        from app.database import get_db
-
         app.dependency_overrides[get_db] = override_db
         app.dependency_overrides[get_current_user] = override_user
         try:
@@ -237,8 +239,6 @@ class TestClaimReferral:
         def override_user():
             return new_user
 
-        from app.database import get_db
-
         app.dependency_overrides[get_db] = override_db
         app.dependency_overrides[get_current_user] = override_user
         try:
@@ -262,8 +262,6 @@ class TestClaimReferral:
         def override_user():
             return user
 
-        from app.database import get_db
-
         app.dependency_overrides[get_db] = override_db
         app.dependency_overrides[get_current_user] = override_user
         try:
@@ -279,12 +277,60 @@ class TestClaimReferral:
 
 
 # ---------------------------------------------------------------------------
-# Reward logic — triggered on first exercise submission
+# Signup reward — referred user gets +7 days immediately at registration
+# ---------------------------------------------------------------------------
+
+
+class TestSignupReferralReward:
+    def test_referred_user_gets_extra_week_on_signup(self, auth_db: Session) -> None:
+        _make_user(auth_db, "refcode@example.com", referral_code="SIGNUP01")
+        auth_db.commit()
+
+        def override_db():
+            yield auth_db
+
+        app.dependency_overrides[get_db] = override_db
+        try:
+            with TestClient(app) as client:
+                resp = client.post(
+                    "/api/v1/auth/register",
+                    json={
+                        "email": "newdev@example.com",
+                        "password": "password1",
+                        "name": "New Dev",
+                        "referred_by": "SIGNUP01",
+                    },
+                )
+        finally:
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 201
+
+        new_user_id = uuid.UUID(resp.json()["user"]["id"])
+        trial = (
+            auth_db.query(Subscription)
+            .filter(
+                Subscription.user_id == new_user_id,
+                Subscription.status == SubscriptionStatusEnum.TRIAL,
+            )
+            .first()
+        )
+        assert trial is not None
+        assert trial.end_date is not None
+        # Standard trial is 7 days; with referral bonus it should be 14 days
+        days_remaining = (
+            trial.end_date - datetime.now(timezone.utc)
+        ).total_seconds() / 86400
+        assert days_remaining > 13  # at least 13 days remaining (14 - epsilon)
+
+
+# ---------------------------------------------------------------------------
+# Referrer reward — triggered on referred user's first exercise submission
 # ---------------------------------------------------------------------------
 
 
 class TestReferralReward:
-    def test_first_submission_rewards_both_users(self, auth_db: Session) -> None:
+    def test_first_submission_rewards_referrer(self, auth_db: Session) -> None:
         referrer = _make_user(
             auth_db, "referrer_r@example.com", referral_code="REWARD1"
         )
@@ -294,9 +340,9 @@ class TestReferralReward:
 
         referred = _make_user(auth_db, "referred_r@example.com")
         referred.subscription_status = SubscriptionStatus.PAID
-        referred_trial = _make_trial(auth_db, referred, days_left=7)
-        referred_original_end = referred_trial.end_date
-
+        _make_trial(
+            auth_db, referred, days_left=14
+        )  # already has 2-week trial from signup
         _make_referral(auth_db, referrer, referred)
 
         lesson = _make_lesson(auth_db)
@@ -308,8 +354,6 @@ class TestReferralReward:
 
         def override_user():
             return referred
-
-        from app.database import get_db
 
         app.dependency_overrides[get_db] = override_db
         app.dependency_overrides[get_current_user] = override_user
@@ -324,17 +368,11 @@ class TestReferralReward:
 
         assert resp.status_code == 200
 
-        # Referrer gets +7 days
+        # Referrer gets +7 days on first exercise
         auth_db.refresh(referrer_trial)
         assert referrer_trial.end_date is not None
         assert referrer_original_end is not None
         assert referrer_trial.end_date > referrer_original_end + timedelta(days=6)
-
-        # Referred user also gets +7 days
-        auth_db.refresh(referred_trial)
-        assert referred_trial.end_date is not None
-        assert referred_original_end is not None
-        assert referred_trial.end_date > referred_original_end + timedelta(days=6)
 
         ref_row = (
             auth_db.query(Referral).filter(Referral.referred_id == referred.id).first()
@@ -371,8 +409,6 @@ class TestReferralReward:
         def override_user():
             return referred
 
-        from app.database import get_db
-
         app.dependency_overrides[get_db] = override_db
         app.dependency_overrides[get_current_user] = override_user
         try:
@@ -403,8 +439,6 @@ class TestReferralReward:
 
         def override_user():
             return referred
-
-        from app.database import get_db
 
         app.dependency_overrides[get_db] = override_db
         app.dependency_overrides[get_current_user] = override_user
@@ -457,8 +491,6 @@ class TestReferralReward:
         def override_user():
             return referred
 
-        from app.database import get_db
-
         app.dependency_overrides[get_db] = override_db
         app.dependency_overrides[get_current_user] = override_user
         try:
@@ -475,3 +507,182 @@ class TestReferralReward:
         assert referrer.subscription_status == SubscriptionStatus.PAID
         assert trial.end_date is not None
         assert trial.end_date > now
+
+
+# ---------------------------------------------------------------------------
+# End-to-end: full referral flow through HTTP endpoints
+# ---------------------------------------------------------------------------
+
+
+class TestReferralEndToEnd:
+    """
+    Full happy-path flow:
+      1. Alice registers  → gets 7-day trial + unique referral code
+      2. Bob registers with Alice's code → gets 14-day trial immediately
+      3. Alice's stats show 1 invited, 0 rewarded
+      4. Bob submits his first exercise → Alice gets +7 days (14-day trial)
+      5. Alice's stats show 1 invited, 1 rewarded
+      6. Bob submits a second exercise → Alice's trial does NOT grow again
+    """
+
+    def test_full_referral_flow(self, auth_db: Session) -> None:
+        # ── shared exercise content ──────────────────────────────────────────
+        topic = Topic(
+            title="E2E Topic",
+            slug="e2e-referral-topic",
+            order_index=50,
+            level=CEFRLevel.A1,
+        )
+        auth_db.add(topic)
+        auth_db.flush()
+        lesson = Lesson(
+            topic_id=topic.id,
+            title="E2E Lesson",
+            slug="e2e-referral-lesson",
+            difficulty_level=1,
+        )
+        auth_db.add(lesson)
+        auth_db.flush()
+        exercise = Exercise(
+            lesson_id=lesson.id,
+            question="She ___ the PR.",
+            correct_answer="merged",
+            type=ExerciseType.FILL_GAP,
+        )
+        auth_db.add(exercise)
+        auth_db.commit()
+
+        # ── 1. Alice registers ───────────────────────────────────────────────
+        app.dependency_overrides[get_db] = lambda: (yield auth_db)
+        with TestClient(app) as client:
+            alice_resp = client.post(
+                "/api/v1/auth/register",
+                json={
+                    "email": "alice@example.com",
+                    "password": "password1",
+                    "name": "Alice",
+                },
+            )
+        app.dependency_overrides.clear()
+
+        assert alice_resp.status_code == 201
+        alice_data = alice_resp.json()
+        alice_token = alice_data["access_token"]
+        alice_code = alice_data["user"]["referral_code"]
+        assert alice_code, "Alice must have a referral code after registration"
+
+        alice_trial = (
+            auth_db.query(Subscription)
+            .filter(
+                Subscription.user_id == uuid.UUID(alice_data["user"]["id"]),
+                Subscription.status == SubscriptionStatusEnum.TRIAL,
+            )
+            .first()
+        )
+        assert alice_trial is not None
+        assert alice_trial.end_date is not None
+        alice_trial_days = (
+            alice_trial.end_date - datetime.now(timezone.utc)
+        ).total_seconds() / 86400
+        assert 6 < alice_trial_days < 8, "Alice should have ~7 days trial"
+
+        # ── 2. Bob registers with Alice's referral code ──────────────────────
+        app.dependency_overrides[get_db] = lambda: (yield auth_db)
+        with TestClient(app) as client:
+            bob_resp = client.post(
+                "/api/v1/auth/register",
+                json={
+                    "email": "bob@example.com",
+                    "password": "password1",
+                    "name": "Bob",
+                    "referred_by": alice_code,
+                },
+            )
+        app.dependency_overrides.clear()
+
+        assert bob_resp.status_code == 201
+        bob_data = bob_resp.json()
+        bob_token = bob_data["access_token"]
+        bob_id = uuid.UUID(bob_data["user"]["id"])
+
+        bob_trial = (
+            auth_db.query(Subscription)
+            .filter(
+                Subscription.user_id == bob_id,
+                Subscription.status == SubscriptionStatusEnum.TRIAL,
+            )
+            .first()
+        )
+        assert bob_trial is not None
+        assert bob_trial.end_date is not None
+        bob_trial_days = (
+            bob_trial.end_date - datetime.now(timezone.utc)
+        ).total_seconds() / 86400
+        assert (
+            bob_trial_days > 13
+        ), "Bob should have ~14 days trial (7 + 7 referral bonus)"
+
+        # ── 3. Alice's stats: 1 invited, 0 rewarded ─────────────────────────
+        app.dependency_overrides[get_db] = lambda: (yield auth_db)
+        with TestClient(app) as client:
+            stats_resp = client.get(
+                "/api/v1/referrals/me",
+                headers={"Authorization": f"Bearer {alice_token}"},
+            )
+        app.dependency_overrides.clear()
+
+        assert stats_resp.status_code == 200
+        stats = stats_resp.json()
+        assert stats["total_referred"] == 1
+        assert stats["total_rewarded"] == 0
+
+        # ── 4. Bob submits his first exercise ────────────────────────────────
+        alice_end_before = alice_trial.end_date
+
+        app.dependency_overrides[get_db] = lambda: (yield auth_db)
+        with TestClient(app) as client:
+            submit_resp = client.post(
+                f"/api/v1/exercises/{exercise.id}/submit",
+                json={"user_answer": "merged"},
+                headers={"Authorization": f"Bearer {bob_token}"},
+            )
+        app.dependency_overrides.clear()
+
+        assert submit_resp.status_code == 200
+
+        auth_db.refresh(alice_trial)
+        assert alice_trial.end_date is not None
+        assert alice_trial.end_date > alice_end_before + timedelta(
+            days=6
+        ), "Alice should get +7 days after Bob's first exercise"
+
+        # ── 5. Alice's stats: 1 invited, 1 rewarded ─────────────────────────
+        app.dependency_overrides[get_db] = lambda: (yield auth_db)
+        with TestClient(app) as client:
+            stats_resp2 = client.get(
+                "/api/v1/referrals/me",
+                headers={"Authorization": f"Bearer {alice_token}"},
+            )
+        app.dependency_overrides.clear()
+
+        assert stats_resp2.status_code == 200
+        stats2 = stats_resp2.json()
+        assert stats2["total_referred"] == 1
+        assert stats2["total_rewarded"] == 1
+
+        # ── 6. Bob submits a second exercise — Alice's trial does not grow ───
+        alice_end_after_reward = alice_trial.end_date
+
+        app.dependency_overrides[get_db] = lambda: (yield auth_db)
+        with TestClient(app) as client:
+            client.post(
+                f"/api/v1/exercises/{exercise.id}/submit",
+                json={"user_answer": "merged"},
+                headers={"Authorization": f"Bearer {bob_token}"},
+            )
+        app.dependency_overrides.clear()
+
+        auth_db.refresh(alice_trial)
+        assert (
+            alice_trial.end_date == alice_end_after_reward
+        ), "Alice's trial must not grow on Bob's second submission"
