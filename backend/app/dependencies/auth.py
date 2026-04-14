@@ -39,28 +39,46 @@ def get_current_user(
             detail="User not found",
         )
 
-    # Lazy downgrade: if user is PAID but has no subscription with future access, set FREE.
-    if user.subscription_status == SubscriptionStatus.PAID:
+    # Lazy sync: keep subscription_status in step with the subscriptions table.
+    #   ACTIVE paypal sub           → PAID
+    #   CANCELED paypal sub, in-period → PAID  (they paid for this time)
+    #   TRIAL sub, still valid      → TRIAL
+    #   anything else               → FREE
+    if user.subscription_status in (
+        SubscriptionStatus.PAID,
+        SubscriptionStatus.TRIAL,
+    ):
         now = datetime.now(timezone.utc)
-        has_access = (
+        paid_access = (
             db.query(Subscription)
             .filter(
                 Subscription.user_id == user.id,
-                Subscription.status == SubscriptionStatusEnum.ACTIVE,
+                Subscription.status.in_(  # type: ignore[union-attr]
+                    [SubscriptionStatusEnum.ACTIVE, SubscriptionStatusEnum.CANCELED]
+                ),
             )
-            .union(
-                db.query(Subscription).filter(
-                    Subscription.user_id == user.id,
-                    Subscription.status.in_(  # type: ignore[union-attr]
-                        [SubscriptionStatusEnum.CANCELED, SubscriptionStatusEnum.TRIAL]
-                    ),
-                    Subscription.end_date > now,  # type: ignore[operator]
-                )
+            .filter(
+                # ACTIVE: no end_date required; CANCELED: end_date must be future
+                (Subscription.status == SubscriptionStatusEnum.ACTIVE)
+                | (Subscription.end_date > now)  # type: ignore[operator]
             )
             .first()
         )
-        if not has_access:
-            user.subscription_status = SubscriptionStatus.FREE
+        if paid_access:
+            correct = SubscriptionStatus.PAID
+        else:
+            trial_sub = (
+                db.query(Subscription)
+                .filter(
+                    Subscription.user_id == user.id,
+                    Subscription.status == SubscriptionStatusEnum.TRIAL,
+                    Subscription.end_date > now,  # type: ignore[operator]
+                )
+                .first()
+            )
+            correct = SubscriptionStatus.TRIAL if trial_sub else SubscriptionStatus.FREE
+        if user.subscription_status != correct:
+            user.subscription_status = correct
             db.commit()
 
     return user

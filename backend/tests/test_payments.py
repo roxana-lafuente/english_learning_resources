@@ -584,7 +584,7 @@ class TestTrialDowngrade:
         user = User(
             id=uuid.uuid4(),
             email=f"trial-{uuid.uuid4()}@example.com",
-            subscription_status=SubscriptionStatus.PAID,
+            subscription_status=SubscriptionStatus.TRIAL,
         )
         db.add(user)
         db.flush()
@@ -601,7 +601,7 @@ class TestTrialDowngrade:
         token = create_access_token({"sub": str(user.id)})
         return user, token
 
-    def test_trial_user_stays_paid_during_trial(
+    def test_trial_user_stays_trial_during_trial(
         self, auth_db: Session, auth_client: TestClient
     ) -> None:
         user, token = self._trial_user(
@@ -613,9 +613,9 @@ class TestTrialDowngrade:
         )
 
         assert resp.status_code == 200
-        assert resp.json()["subscription_status"] == "paid"
+        assert resp.json()["subscription_status"] == "trial"
         auth_db.refresh(user)
-        assert user.subscription_status == SubscriptionStatus.PAID
+        assert user.subscription_status == SubscriptionStatus.TRIAL
 
     def test_trial_user_downgraded_to_free_after_trial_ends(
         self, auth_db: Session, auth_client: TestClient

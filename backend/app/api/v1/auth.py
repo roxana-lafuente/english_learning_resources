@@ -44,7 +44,7 @@ def _start_trial(db: Session, user: User) -> None:
             end_date=now + timedelta(days=TRIAL_DAYS),
         )
     )
-    user.subscription_status = SubscriptionStatus.PAID
+    user.subscription_status = SubscriptionStatus.TRIAL
 
 
 def _attach_referral(db: Session, new_user: User, referred_by: str) -> None:

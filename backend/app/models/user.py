@@ -34,6 +34,7 @@ class NativeLanguage(str, enum.Enum):
 
 class SubscriptionStatus(str, enum.Enum):
     FREE = "free"
+    TRIAL = "trial"
     PAID = "paid"
 
 

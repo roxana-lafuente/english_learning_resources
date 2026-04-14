@@ -76,7 +76,8 @@
       "Bash(alembic revision:*)",
       "Bash(alembic upgrade:*)",
       "Bash(alembic downgrade:*)",
-      "Bash(psql linguae_test:*)"
+      "Bash(psql linguae_test:*)",
+      "Bash(alembic current:*)"
     ]
   }
 }

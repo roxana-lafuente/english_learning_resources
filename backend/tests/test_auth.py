@@ -72,7 +72,7 @@ class TestRegister:
         # Token must be non-empty
         assert len(response.json()["access_token"]) > 20
 
-    def test_register_grants_paid_status_immediately(
+    def test_register_grants_trial_status_immediately(
         self, auth_client: TestClient
     ) -> None:
         response = auth_client.post(
@@ -84,7 +84,7 @@ class TestRegister:
             },
         )
         assert response.status_code == 201
-        assert response.json()["user"]["subscription_status"] == "paid"
+        assert response.json()["user"]["subscription_status"] == "trial"
 
     def test_register_creates_trial_subscription(
         self, auth_client: TestClient, auth_db: Session
@@ -286,7 +286,7 @@ class TestOAuthSignIn:
             },
         )
         assert response.status_code == 200
-        assert response.json()["user"]["subscription_status"] == "paid"
+        assert response.json()["user"]["subscription_status"] == "trial"
 
     def test_new_oauth_user_has_trial_subscription(
         self, auth_client: TestClient, auth_db: Session

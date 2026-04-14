@@ -334,12 +334,12 @@ class TestReferralReward:
         referrer = _make_user(
             auth_db, "referrer_r@example.com", referral_code="REWARD1"
         )
-        referrer.subscription_status = SubscriptionStatus.PAID
+        referrer.subscription_status = SubscriptionStatus.TRIAL
         referrer_trial = _make_trial(auth_db, referrer, days_left=7)
         referrer_original_end = referrer_trial.end_date
 
         referred = _make_user(auth_db, "referred_r@example.com")
-        referred.subscription_status = SubscriptionStatus.PAID
+        referred.subscription_status = SubscriptionStatus.TRIAL
         _make_trial(
             auth_db, referred, days_left=14
         )  # already has 2-week trial from signup
@@ -382,7 +382,7 @@ class TestReferralReward:
 
     def test_second_submission_does_not_reward_again(self, auth_db: Session) -> None:
         referrer = _make_user(auth_db, "ref2r@example.com", referral_code="REWARD2")
-        referrer.subscription_status = SubscriptionStatus.PAID
+        referrer.subscription_status = SubscriptionStatus.TRIAL
         trial = _make_trial(auth_db, referrer, days_left=7)
 
         referred = _make_user(auth_db, "referred2r@example.com")
@@ -477,7 +477,7 @@ class TestReferralReward:
         auth_db.flush()
 
         referred = _make_user(auth_db, "referred4r@example.com")
-        referred.subscription_status = SubscriptionStatus.PAID
+        referred.subscription_status = SubscriptionStatus.TRIAL
         _make_trial(auth_db, referred, days_left=7)
         _make_referral(auth_db, referrer, referred)
 
@@ -504,7 +504,7 @@ class TestReferralReward:
 
         auth_db.refresh(referrer)
         auth_db.refresh(trial)
-        assert referrer.subscription_status == SubscriptionStatus.PAID
+        assert referrer.subscription_status == SubscriptionStatus.TRIAL
         assert trial.end_date is not None
         assert trial.end_date > now
 

@@ -45,7 +45,7 @@ def _extend_trial(user_id: uuid.UUID, db: Session, now: datetime) -> bool:
     trial_sub.end_date = base + timedelta(days=REFERRAL_REWARD_DAYS)
     owner = db.query(User).filter(User.id == user_id).first()
     if owner and owner.subscription_status == SubscriptionStatus.FREE:
-        owner.subscription_status = SubscriptionStatus.PAID
+        owner.subscription_status = SubscriptionStatus.TRIAL
     return True
 
 
