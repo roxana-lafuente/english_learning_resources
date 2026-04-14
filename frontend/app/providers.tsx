@@ -2,6 +2,7 @@
 
 import FeedbackModal from "@/components/FeedbackModal";
 import Footer from "@/components/layout/Footer";
+import TestimonialBanner from "@/components/testimonial/TestimonialBanner";
 import { useT } from "@/lib/i18n";
 import { LanguageProvider } from "@/lib/i18n";
 import { SessionProvider, useSession } from "next-auth/react";
@@ -46,6 +47,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
       {children}
       {showFooter && <Footer />}
       <FeedbackButton />
+      {status === "authenticated" && <TestimonialBanner />}
     </>
   );
 }

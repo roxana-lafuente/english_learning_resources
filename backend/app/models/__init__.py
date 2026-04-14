@@ -3,6 +3,7 @@ from .base import Base
 from .feedback import Feedback
 from .referral import Referral
 from .site_stat import SiteStat
+from .testimonial import Testimonial
 from .exercise import Exercise, ExerciseType
 from .lesson import Lesson
 from .payment import Payment, PaymentStatus
@@ -35,4 +36,5 @@ __all__ = [
     "Feedback",
     "Referral",
     "SiteStat",
+    "Testimonial",
 ]

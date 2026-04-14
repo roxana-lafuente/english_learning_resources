@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from .progress import UserProgress
     from .referral import Referral
     from .subscription import Subscription
+    from .testimonial import Testimonial
 
 
 class CEFRLevel(str, enum.Enum):
@@ -125,6 +126,11 @@ class User(Base, TimestampMixin):
         "Referral",
         foreign_keys="Referral.referred_id",
         back_populates="referred",
+        uselist=False,
+        cascade="all, delete-orphan",
+    )
+    testimonial: Mapped[Optional["Testimonial"]] = relationship(
+        back_populates="user",
         uselist=False,
         cascade="all, delete-orphan",
     )
