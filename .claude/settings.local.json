@@ -74,7 +74,9 @@
       "Bash(python:*)",
       "Bash(alembic heads:*)",
       "Bash(alembic revision:*)",
-      "Bash(alembic upgrade:*)"
+      "Bash(alembic upgrade:*)",
+      "Bash(alembic downgrade:*)",
+      "Bash(psql linguae_test:*)"
     ]
   }
 }

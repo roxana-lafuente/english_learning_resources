@@ -55,7 +55,6 @@ class User(Base, TimestampMixin):
     level: Mapped[Optional[CEFRLevel]] = mapped_column(
         Enum(CEFRLevel, name="cefr_level"), nullable=True
     )
-    streak_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     fl_score: Mapped[int] = mapped_column(
         Integer, default=0, nullable=False, server_default="0"
     )
@@ -66,7 +65,6 @@ class User(Base, TimestampMixin):
     last_practice_date: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
-
     native_language: Mapped[Optional[NativeLanguage]] = mapped_column(
         Enum(
             NativeLanguage,
@@ -133,9 +131,7 @@ class User(Base, TimestampMixin):
     __table_args__ = (
         # Fast OAuth lookups
         Index("ix_users_provider_account", "provider", "provider_account_id"),
-        # Leaderboard / streak queries
-        Index("ix_users_streak_count", "streak_count"),
-        Index("ix_users_last_practice_date", "last_practice_date"),
+        # Leaderboard queries
         Index("ix_users_fl_score", "fl_score"),
     )
 
