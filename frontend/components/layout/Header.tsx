@@ -128,25 +128,25 @@ export default function Header() {
             <>
               <Link href="/learn" className="relative rounded-xl bg-[rgb(255,55,1)] px-5 py-2 text-white font-bold hover:scale-105 active:scale-95 transition-all duration-200">
                 {pathname.startsWith("/learn") && (
-                  <span className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                 )}
                 {T.nav.learn}
               </Link>
               <Link href="/progress" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
                 {pathname.startsWith("/progress") && (
-                  <span className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                 )}
                 {T.nav.progress}
               </Link>
               <Link href="/leaderboard" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
                 {pathname.startsWith("/leaderboard") && (
-                  <span className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                 )}
                 {T.nav.leaderboard}
               </Link>
               <Link href="/account" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
                 {pathname.startsWith("/account") && (
-                  <span className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                 )}
                 {T.nav.account}
               </Link>
@@ -154,13 +154,22 @@ export default function Header() {
             </>
           ) : (
             <>
-              <Link href="/#how-it-works" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                {T.nav.howItWorks}
+              <Link href="/" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                {pathname === "/" && (
+                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                )}
+                {T.nav.home}
               </Link>
-              <Link href="/#topics" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                {T.nav.topics}
+              <Link href="/about" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                {pathname === "/about" && (
+                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                )}
+                {T.nav.about}
               </Link>
-              <Link href="/#pricing" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+              <Link href="/pricing" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                {pathname === "/pricing" && (
+                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                )}
                 {T.nav.pricing}
               </Link>
               <LangDropdown />

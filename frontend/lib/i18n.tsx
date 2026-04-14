@@ -11,10 +11,12 @@ const en = {
     leaderboard: "Leaderboard",
     account: "Account",
     logOut: "Log out",
+    home: "Home",
     logIn: "Log in",
     signUpFree: "Sign up free",
     howItWorks: "How it works",
     topics: "Topics",
+    about: "About",
     pricing: "Pricing",
   },
   hero: {
@@ -53,6 +55,18 @@ const en = {
       },
     ],
   },
+  whoItsFor: {
+    heading: "Who this is for",
+    intro: "Developers who:",
+    items: [
+      "Already understand some English",
+      "Learn on their own",
+      "Are tired of \"knowing\" English but not using it",
+      "Want to feel confident in real conversations",
+    ],
+    notFor1: "This is not for beginners.",
+    notFor2: "This is not a grammar course.",
+  },
   howItWorks: {
     heading: "How it works",
     subheading: "No fluff. Just a simple loop that builds real fluency, fast.",
@@ -60,12 +74,12 @@ const en = {
       {
         title: "Pick a topic that matters to you",
         description:
-          "Choose from paths like Daily Standup, Code Reviews, Technical Writing, Incident Response, and more. Your learning follows your actual work, not someone else's curriculum.",
+          "Choose from paths like Daily Standup, Code Reviews, Technical Writing, Incident Response, and more. Your learning follows your actual work and English level.",
       },
       {
         title: "Practice with real exercises",
         description:
-          "Complete short, focused exercises built around authentic developer language. Listen, read, type, and think in English, all in under 10 minutes a day.",
+          "Complete short, focused exercises built around authentic developer language. Listen, read, type, and think in English, all in under 5 minutes a day.",
       },
       {
         title: "Get instant, clear feedback",
@@ -107,6 +121,7 @@ const en = {
     subheading:
       "Every topic covers the real scenarios you face every week. No textbook English. No generic phrases.",
     exercises: (n: number) => `${n} exercises`,
+    moreTopics: { before: "And more topics waiting for you once you ", link: "sign up", after: "." },
     items: [
       {
         title: "Daily Standup",
@@ -147,16 +162,17 @@ const en = {
     seePricing: "See pricing",
   },
   footer: {
-    tagline:
-      "English for software developers who are ready to be heard.",
+    tagline: "Say what your code does. Clearly. In English.",
     product: "Product",
     company: "Company",
+    resources: "Resources",
     howItWorks: "How it works",
     topics: "Topics",
     pricing: "Pricing",
     about: "About",
     privacy: "Privacy",
     terms: "Terms",
+    cefrLevels: "CEFR levels",
     allRights: "All rights reserved.",
     madeWith: "Made with ❤️ by",
   },
@@ -353,11 +369,13 @@ const es: Translations = {
     progress: "Progreso",
     leaderboard: "Clasificación",
     account: "Cuenta",
+    home: "Inicio",
     logOut: "Cerrar sesión",
     logIn: "Iniciar sesión",
     signUpFree: "Registrarse gratis",
     howItWorks: "Cómo funciona",
     topics: "Temas",
+    about: "Sobre nosotros",
     pricing: "Precios",
   },
   hero: {
@@ -395,6 +413,18 @@ const es: Translations = {
           "Ejercicios diseñados para entrenar el inglés del mundo real: entiende conversaciones rápidas, responde sin bloquearte, habla con naturalidad sin traducir, y lee contenido técnico con confianza, para que puedas usar el inglés en tiempo real, sin pensar.",
       },
     ],
+  },
+  whoItsFor: {
+    heading: "Para quién es esto",
+    intro: "Developers que:",
+    items: [
+      "Ya entienden algo de inglés",
+      "Aprenden por su cuenta",
+      "Están hartos de \"saber\" inglés pero no usarlo",
+      "Quieren sentirse seguros en conversaciones reales",
+    ],
+    notFor1: "Esto no es para principiantes.",
+    notFor2: "Esto no es un curso de gramática.",
   },
   howItWorks: {
     heading: "Cómo funciona",
@@ -451,6 +481,7 @@ const es: Translations = {
     subheading:
       "Cada tema cubre los escenarios reales que enfrentas cada semana. Sin inglés de libro de texto. Sin frases genéricas.",
     exercises: (n: number) => `${n} ejercicios`,
+    moreTopics: { before: "Y más temas te esperan cuando ", link: "te registres", after: "." },
     items: [
       {
         title: "Daily Standup",
@@ -491,16 +522,17 @@ const es: Translations = {
     seePricing: "Ver precios",
   },
   footer: {
-    tagline:
-      "Inglés para desarrolladores de software listos para ser escuchados.",
+    tagline: "Di lo que hace tu código. Con claridad. En inglés.",
     product: "Producto",
     company: "Empresa",
+    resources: "Recursos",
     howItWorks: "Cómo funciona",
     topics: "Temas",
     pricing: "Precios",
     about: "Acerca de",
     privacy: "Privacidad",
     terms: "Términos",
+    cefrLevels: "Niveles CEFR",
     allRights: "Todos los derechos reservados.",
     madeWith: "Hecho con ❤️ por",
   },

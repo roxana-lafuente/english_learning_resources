@@ -2,6 +2,7 @@
 
 import IconBadge from "@/components/IconBadge";
 import { useT } from "@/lib/i18n";
+import Link from "next/link";
 
 const TOPIC_ICONS = [
   // Chat bubble — Daily Standup
@@ -30,8 +31,7 @@ const TOPIC_ICONS = [
   </svg>,
 ];
 
-const TOPIC_EXERCISE_COUNTS = [24, 32, 28, 20, 36, 22];
-const TOPIC_LEVELS = ["A2 – B2", "B1 – C1", "B1 – C1", "B2 – C1", "B1 – C2", "B2 – C2"];
+const TOPIC_LEVELS = ["A1 – B2", "B1 – B2", "B1 – B2", "B2", "B1 – B2", "B2"];
 
 export default function Topics() {
   const T = useT();
@@ -49,21 +49,24 @@ export default function Topics() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
           {items.map((item, i) => (
             <div
               key={item.title}
               className="rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
-              <IconBadge>{TOPIC_ICONS[i]}</IconBadge>
-              <h3 className="text-[22px] font-bold text-[#1a1a1a] mb-2">
-                {item.title}
-              </h3>
+              <div className="flex items-center gap-3 mb-2">
+                <div className="[&>div]:mb-0">
+                  <IconBadge>{TOPIC_ICONS[i]}</IconBadge>
+                </div>
+                <h3 className="text-[22px] font-bold text-[#1a1a1a]">
+                  {item.title}
+                </h3>
+              </div>
               <p className="text-[16px] text-neutral-600 leading-relaxed mb-6">
                 {item.description}
               </p>
-              <div className="flex items-center justify-between text-[15px] text-neutral-500">
-                <span>{T.topicsSection.exercises(TOPIC_EXERCISE_COUNTS[i] ?? 0)}</span>
+              <div className="flex items-center justify-end text-[15px] text-neutral-500">
                 <span className="rounded-full bg-[rgb(255,239,234)] px-3 py-1 text-[rgb(255,55,1)] font-medium">
                   {TOPIC_LEVELS[i]}
                 </span>
@@ -71,6 +74,13 @@ export default function Topics() {
             </div>
           ))}
         </div>
+        <p className="text-center text-[17px] text-neutral-500">
+          {T.topicsSection.moreTopics.before}
+          <Link href="/signup" className="text-[rgb(255,55,1)] font-semibold hover:underline">
+            {T.topicsSection.moreTopics.link}
+          </Link>
+          {T.topicsSection.moreTopics.after}
+        </p>
       </div>
     </section>
   );
