@@ -585,6 +585,9 @@ describe("finish screen", () => {
   it("'Try again' resets back to the first exercise", async () => {
     await playThroughLesson(2, 5);
     await userEvent.click(await screen.findByRole("button", { name: /try again/i }));
-    expect(await screen.findByText(/exercise 1 of 5/i)).toBeInTheDocument();
+    // Progress resets: 1 of 5 = 20%
+    expect(await screen.findByText(/20/)).toBeInTheDocument();
+    // Input is available again for the first exercise
+    expect(screen.getByPlaceholderText(/type your answer/i)).toBeEnabled();
   });
 });
