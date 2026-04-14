@@ -1,12 +1,50 @@
 "use client";
 
+import FeedbackModal from "@/components/FeedbackModal";
+import { useT } from "@/lib/i18n";
 import { LanguageProvider } from "@/lib/i18n";
-import { SessionProvider } from "next-auth/react";
+import { SessionProvider, useSession } from "next-auth/react";
+import { useState } from "react";
+
+function FeedbackButton() {
+  const T = useT();
+  const { status } = useSession();
+  const [open, setOpen] = useState(false);
+
+  if (status !== "authenticated") return null;
+
+  return (
+    <>
+      <button
+        onClick={() => setOpen(true)}
+        className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2 rounded-full bg-white border-2 border-neutral-200 shadow-lg px-4 py-2.5 text-[14px] font-semibold text-neutral-700 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all"
+        aria-label={T.feedback.floatingButton}
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16} className="shrink-0">
+          <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z" />
+        </svg>
+        {T.feedback.floatingButton}
+      </button>
+      <FeedbackModal isOpen={open} onClose={() => setOpen(false)} source="voluntary" />
+    </>
+  );
+}
+
+function AppShell({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      {children}
+      <FeedbackButton />
+    </>
+  );
+}
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <SessionProvider>
-      <LanguageProvider>{children}</LanguageProvider>
+      <LanguageProvider>
+        <AppShell>{children}</AppShell>
+      </LanguageProvider>
     </SessionProvider>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import FeedbackModal from "@/components/FeedbackModal";
 import Header from "@/components/layout/Header";
 import { CEFR_LEVELS } from "@/lib/cefr";
 import { signOut, useSession } from "next-auth/react";
@@ -49,6 +50,7 @@ export default function AccountPage() {
   const [deleting, setDeleting] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -163,6 +165,7 @@ export default function AccountPage() {
         })
       );
       setConfirmCancel(false);
+      setFeedbackOpen(true);
     } catch {
       setError("Could not cancel your subscription. Please try again.");
     } finally {
@@ -438,6 +441,11 @@ export default function AccountPage() {
           </section>
         </div>
       </main>
+      <FeedbackModal
+        isOpen={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        source="cancellation"
+      />
     </>
   );
 }

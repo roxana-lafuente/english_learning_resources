@@ -11,6 +11,7 @@ from .base import Base, TimestampMixin, new_uuid
 
 if TYPE_CHECKING:
     from .attempt import Attempt
+    from .feedback import Feedback
     from .payment import Payment
     from .progress import UserProgress
     from .subscription import Subscription
@@ -103,6 +104,9 @@ class User(Base, TimestampMixin):
         back_populates="user", cascade="all, delete-orphan"
     )
     attempts: Mapped[List["Attempt"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    feedback: Mapped[List["Feedback"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
 

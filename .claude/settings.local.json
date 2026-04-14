@@ -69,7 +69,8 @@
       "Bash(python -c \"from app.models.topic import Topic; from app.schemas.topics import TopicOut, TopicListOut; print\\('OK'\\)\")",
       "Bash(ls /Users/rlafuente/Code/linguae-v2/*.md)",
       "Bash(pip show:*)",
-      "Bash(python -m pytest tests/test_payments.py -v)"
+      "Bash(python -m pytest tests/test_payments.py -v)",
+      "Bash(python -m pytest tests/ -x -q)"
     ]
   }
 }

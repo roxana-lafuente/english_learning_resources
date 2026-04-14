@@ -1,11 +1,16 @@
 "use client";
 
+import FeedbackModal from "@/components/FeedbackModal";
 import { useT } from "@/lib/i18n";
+import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function Footer() {
   const T = useT();
+  const { status } = useSession();
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   return (
     <footer className="bg-[#1a1a1a] text-white">
@@ -48,8 +53,19 @@ export default function Footer() {
           <h4 className="text-[17px] font-semibold mb-4">{T.footer.resources}</h4>
           <ul className="space-y-3 text-[16px] text-neutral-400">
             <li><Link href="/cefr" className="hover:text-white transition-colors">{T.footer.cefrLevels}</Link></li>
+            {status === "authenticated" && (
+              <li>
+                <button
+                  onClick={() => setFeedbackOpen(true)}
+                  className="hover:text-white transition-colors"
+                >
+                  {T.feedback.footerLink}
+                </button>
+              </li>
+            )}
           </ul>
         </div>
+        <FeedbackModal isOpen={feedbackOpen} onClose={() => setFeedbackOpen(false)} source="voluntary" />
       </div>
 
       <div className="border-t border-neutral-800 py-6 text-center text-[15px] text-neutral-500 space-y-2">
