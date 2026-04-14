@@ -28,11 +28,13 @@ class TopicOut(BaseModel):
     completed: bool = False
     total_exercises: int = 0
     completed_exercises: int = 0
+    is_premium: bool = False
 
 
 class TopicListOut(BaseModel):
     topics: List[TopicOut]
     upcoming_topics: List[TopicOut] = []
+    user_subscription_status: str = "free"
 
 
 class LessonListOut(BaseModel):

@@ -1,63 +1,10 @@
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import Link from "next/link";
+"use client";
 
-const PLANS = [
-  {
-    name: "Free",
-    price: 0,
-    period: null,
-    description: "Get started and see if Lingua-e works for you.",
-    cta: "Start for free",
-    ctaHref: "/signup",
-    highlighted: false,
-    features: [
-      { text: "Access to 3 topics", included: true },
-      { text: "Up to 20 exercises per month", included: true },
-      { text: "Instant feedback in Spanish", included: true },
-      { text: "CEFR level tracking", included: true },
-      { text: "All topics and learning paths", included: false },
-      { text: "Unlimited exercises", included: false },
-      { text: "Mock technical interviews", included: false },
-    ],
-  },
-  {
-    name: "Pro",
-    price: 20,
-    period: "month",
-    description: "Full access to every topic and exercise. The complete learning experience.",
-    cta: "Get Pro",
-    ctaHref: "/signup?plan=pro",
-    highlighted: true,
-    badge: "Most popular",
-    features: [
-      { text: "Access to all topics", included: true },
-      { text: "Unlimited exercises", included: true },
-      { text: "Instant feedback in Spanish", included: true },
-      { text: "CEFR level tracking", included: true },
-      { text: "Progress and streak tracking", included: true },
-      { text: "Leaderboard access", included: true },
-      { text: "Mock technical interviews", included: false },
-    ],
-  },
-  {
-    name: "Premium",
-    price: 100,
-    period: "month",
-    description: "Everything in Pro, plus live mock interviews with a real person to prepare you for the real thing.",
-    cta: "Get Premium",
-    ctaHref: "/signup?plan=premium",
-    highlighted: false,
-    features: [
-      { text: "Everything in Pro", included: true },
-      { text: "Monthly mock technical interview", included: true },
-      { text: "1:1 session with a real interviewer", included: true },
-      { text: "Personalised feedback after each session", included: true },
-      { text: "Interview recording to review later", included: true },
-      { text: "Priority support", included: true },
-    ],
-  },
-];
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import { useT } from "@/lib/i18n";
+import Link from "next/link";
+import { useState } from "react";
 
 function CheckIcon() {
   return (
@@ -76,7 +23,49 @@ function CrossIcon() {
   );
 }
 
+function FaqAccordion({ items }: { items: { q: string; a: string }[] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <div className="divide-y divide-neutral-200 border-t border-neutral-200">
+      {items.map(({ q, a }, i) => (
+        <div key={q}>
+          <button
+            onClick={() => setOpen(open === i ? null : i)}
+            className="w-full flex items-center justify-between py-5 text-left gap-4"
+          >
+            <span className="text-[18px] font-bold text-[#1a1a1a]">{q}</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              width={20}
+              height={20}
+              className={`shrink-0 text-neutral-400 transition-transform duration-200 ${open === i ? "rotate-180" : ""}`}
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          {open === i && (
+            <p className="text-[16px] text-neutral-600 leading-relaxed pb-8">
+              {a}
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function PricingPage() {
+  const T = useT();
+  const P = T.pricing;
+  const [yearly, setYearly] = useState(false);
+  const proPrice = yearly ? 10 : 25;
+  const proPeriod = yearly ? P.proPeriodYearly : P.proPeriodMonthly;
+
   return (
     <>
       <Header />
@@ -85,103 +74,100 @@ export default function PricingPage() {
         {/* Hero */}
         <div className="py-24 px-6 text-center">
           <h1 className="text-[48px] font-extrabold text-[#1a1a1a] mb-4">
-            English for Developers
+            {P.heading}
           </h1>
-          <p className="text-[20px] text-neutral-600 max-w-xl mx-auto">
-            Start free. Upgrade when you are ready. No hidden fees.
+          <p className="text-[20px] text-neutral-600 max-w-xl mx-auto mb-10">
+            {P.subheading}
           </p>
+
+          {/* Billing toggle */}
+          <div className="inline-flex items-center gap-3 bg-neutral-100 rounded-full p-1">
+            <button
+              onClick={() => setYearly(false)}
+              className={`px-5 py-2 rounded-full text-[15px] font-semibold transition-all ${
+                !yearly ? "bg-white shadow text-[#1a1a1a]" : "text-neutral-500"
+              }`}
+            >
+              {P.monthly}
+            </button>
+            <button
+              onClick={() => setYearly(true)}
+              className={`px-5 py-2 rounded-full text-[15px] font-semibold transition-all flex items-center gap-2 ${
+                yearly ? "bg-white shadow text-[#1a1a1a]" : "text-neutral-500"
+              }`}
+            >
+              {P.yearly}
+              <span className="text-[12px] font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">
+                {P.save}
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* Cards */}
-        <div className="mx-auto max-w-6xl px-6 pb-28 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-          {PLANS.map((plan) => (
-            <div
-              key={plan.name}
-              className={`rounded-2xl border-2 p-8 flex flex-col ${
-                plan.highlighted
-                  ? "border-[rgb(255,55,1)] shadow-xl shadow-orange-100 relative"
-                  : "border-neutral-200"
-              }`}
-            >
-              {"badge" in plan && plan.badge && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                  <span className="bg-[rgb(255,55,1)] text-white text-[13px] font-bold px-4 py-1.5 rounded-full">
-                    {plan.badge}
-                  </span>
-                </div>
-              )}
+        <div className="mx-auto max-w-3xl px-6 pb-28 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
 
-              <div className="mb-6">
-                <p className="text-[15px] font-semibold text-neutral-500 uppercase tracking-widest mb-2">
-                  {plan.name}
-                </p>
-                <div className="flex items-end gap-1 mb-3">
-                  {plan.price === 0 ? (
-                    <span className="text-[48px] font-extrabold text-[#1a1a1a] leading-none">Free</span>
-                  ) : (
-                    <>
-                      <span className="text-[48px] font-extrabold text-[#1a1a1a] leading-none">${plan.price}</span>
-                      <span className="text-[16px] text-neutral-500 mb-2">/ {plan.period}</span>
-                    </>
-                  )}
-                </div>
-                <p className="text-[16px] text-neutral-600 leading-relaxed">
-                  {plan.description}
-                </p>
+          {/* Free */}
+          <div className="rounded-2xl border-2 border-neutral-200 p-8 flex flex-col">
+            <div className="mb-6">
+              <p className="text-[15px] font-semibold text-neutral-500 uppercase tracking-widest mb-2">{P.freeName}</p>
+              <div className="flex items-end gap-1 mb-3">
+                <span className="text-[48px] font-extrabold text-[#1a1a1a] leading-none">{P.freePrice}</span>
               </div>
-
-              <ul className="space-y-3 mb-8 flex-1">
-                {plan.features.map((feature) => (
-                  <li key={feature.text} className="flex items-center gap-3">
-                    {feature.included ? <CheckIcon /> : <CrossIcon />}
-                    <span className={`text-[15px] ${feature.included ? "text-[#1a1a1a]" : "text-neutral-400"}`}>
-                      {feature.text}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <Link
-                href={plan.ctaHref}
-                className={`block text-center font-bold text-[16px] px-6 py-4 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] ${
-                  plan.highlighted
-                    ? "bg-[rgb(255,55,1)] text-white hover:bg-[rgb(230,48,0)]"
-                    : "border-2 border-neutral-200 text-[#1a1a1a] hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)]"
-                }`}
-              >
-                {plan.cta}
-              </Link>
+              <p className="text-[16px] text-neutral-600 leading-relaxed">{P.freeDesc}</p>
             </div>
-          ))}
+            <ul className="space-y-3 mb-8 flex-1">
+              {P.freeFeatures.map((f) => (
+                <li key={f.text} className="flex items-center gap-3">
+                  {f.included ? <CheckIcon /> : <CrossIcon />}
+                  <span className={`text-[15px] ${f.included ? "text-[#1a1a1a]" : "text-neutral-400"}`}>{f.text}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/signup"
+              className="block text-center font-bold text-[16px] px-6 py-4 rounded-xl border-2 border-neutral-200 text-[#1a1a1a] hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              {P.freeCta}
+            </Link>
+            <p className="text-center text-[13px] text-neutral-400 mt-3">{P.freeCtaNote}</p>
+          </div>
+
+          {/* Pro */}
+          <div className="rounded-2xl border-2 border-[rgb(255,55,1)] shadow-xl shadow-orange-100 p-8 flex flex-col relative">
+            <div className="mb-6">
+              <p className="text-[15px] font-semibold text-neutral-500 uppercase tracking-widest mb-2">{P.proName}</p>
+              <div className="flex items-end gap-1 mb-1">
+                <span className="text-[48px] font-extrabold text-[#1a1a1a] leading-none">${proPrice}</span>
+                <span className="text-[16px] text-neutral-500 mb-2">/ {proPeriod}</span>
+              </div>
+              {yearly && (
+                <p className="text-[13px] text-neutral-400 mb-3">{P.proBilledYearly}</p>
+              )}
+              <p className="text-[16px] text-neutral-600 leading-relaxed">{P.proDesc}</p>
+            </div>
+            <ul className="space-y-3 mb-8 flex-1">
+              {P.proFeatures.map((f) => (
+                <li key={f} className="flex items-center gap-3">
+                  <CheckIcon />
+                  <span className="text-[15px] text-[#1a1a1a]">{f}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={`/signup?plan=pro&billing=${yearly ? "yearly" : "monthly"}`}
+              className="block text-center font-bold text-[16px] px-6 py-4 rounded-xl bg-[rgb(255,55,1)] text-white hover:bg-[rgb(230,48,0)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              {P.proCta}
+            </Link>
+          </div>
         </div>
 
-        {/* FAQ / reassurance */}
+        {/* FAQ */}
         <div className="bg-neutral-50 py-20 px-6">
-          <div className="mx-auto max-w-2xl space-y-8">
-            <h2 className="text-[30px] font-extrabold text-[#1a1a1a]">Good to know</h2>
-            {[
-              {
-                q: "Can I cancel anytime?",
-                a: "Yes. No contracts, no cancellation fees. Cancel from your account settings whenever you want.",
-              },
-              {
-                q: "What counts as a mock interview?",
-                a: "A 45-minute live session with a real English-speaking interviewer. You will practice technical questions, behavioural questions, and get detailed feedback at the end.",
-              },
-              {
-                q: "Can I switch plans?",
-                a: "Absolutely. Upgrade or downgrade at any time. Changes take effect at the start of your next billing cycle.",
-              },
-              {
-                q: "Is there a free trial for Pro?",
-                a: "The Free plan lets you explore the app with no time limit. When you are ready for more, upgrading to Pro unlocks everything instantly.",
-              },
-            ].map(({ q, a }) => (
-              <div key={q}>
-                <p className="text-[18px] font-bold text-[#1a1a1a] mb-1">{q}</p>
-                <p className="text-[16px] text-neutral-600 leading-relaxed">{a}</p>
-              </div>
-            ))}
+          <div className="mx-auto max-w-2xl">
+            <h2 className="text-[30px] font-extrabold text-[#1a1a1a] mb-8">{P.faqHeading}</h2>
+            <FaqAccordion items={P.faq} />
           </div>
         </div>
 

@@ -22,6 +22,7 @@ type Topic = {
   completed: boolean;
   total_exercises: number;
   completed_exercises: number;
+  is_premium: boolean;
 };
 
 // ---------------------------------------------------------------------------
@@ -112,6 +113,7 @@ export default function TopicsPage() {
   const T = useT();
   const [topics, setTopics] = useState<Topic[]>([]);
   const [upcomingTopics, setUpcomingTopics] = useState<Topic[]>([]);
+  const [subscriptionStatus, setSubscriptionStatus] = useState<string>("free");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -133,6 +135,7 @@ export default function TopicsPage() {
       .then((data) => {
         setTopics(data.topics);
         setUpcomingTopics(data.upcoming_topics ?? []);
+        setSubscriptionStatus(data.user_subscription_status ?? "free");
       })
       .catch(() => setError("Could not load topics. Please try again."))
       .finally(() => setLoading(false));
@@ -207,7 +210,11 @@ export default function TopicsPage() {
           {/* Topic grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {topics.map((topic) => (
-              <TopicCard key={topic.id} topic={topic} />
+              <TopicCard
+                key={topic.id}
+                topic={topic}
+                isPremiumUser={subscriptionStatus === "paid"}
+              />
             ))}
           </div>
 
@@ -239,8 +246,19 @@ export default function TopicsPage() {
 // Topic card
 // ---------------------------------------------------------------------------
 
-function TopicCard({ topic }: { topic: Topic }) {
+function TopicCard({
+  topic,
+  isPremiumUser,
+}: {
+  topic: Topic;
+  isPremiumUser: boolean;
+}) {
   const T = useT();
+  const locked = topic.is_premium && !isPremiumUser;
+
+  if (locked) {
+    return <PremiumLockedTopicCard topic={topic} />;
+  }
 
   return (
     <Link href={`/learn/${topic.slug}`}>
@@ -303,21 +321,68 @@ function TopicCard({ topic }: { topic: Topic }) {
 }
 
 // ---------------------------------------------------------------------------
+// Premium locked topic card (paid plan required)
+// ---------------------------------------------------------------------------
+
+function PremiumLockedTopicCard({ topic }: { topic: Topic }) {
+  return (
+    <Link href="/pricing">
+      <div className="relative flex flex-col rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-yellow-50 p-8 cursor-pointer hover:shadow-lg hover:border-amber-400 hover:from-amber-100 hover:to-yellow-100 transition-all duration-200 group">
+        {topic.level && (
+          <span className="absolute -top-4 right-6 px-3 py-1 rounded-full shadow-sm text-[13px] font-extrabold text-white tracking-wide bg-amber-500">
+            {topic.level}
+          </span>
+        )}
+        <span className="absolute -top-4 left-6 flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 shadow-sm">
+          <svg viewBox="0 0 24 24" fill="currentColor" width={14} height={14} className="text-white">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+          </svg>
+        </span>
+        <div className="flex items-center gap-4 mb-4">
+          <div className="w-16 h-16 shrink-0 rounded-full flex items-center justify-center bg-amber-100 text-amber-600">
+            {TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}
+          </div>
+          <h2 className="text-[20px] font-bold text-amber-900 leading-snug">
+            {topic.title}
+          </h2>
+        </div>
+        <p className="text-[16px] text-amber-800/70 leading-relaxed mb-6 flex-1">
+          {topic.description}
+        </p>
+        <div className="flex items-center justify-between text-[15px]">
+          <span className="text-[14px] text-amber-700 font-semibold">
+            Pro feature
+          </span>
+          <span className="text-[13px] text-amber-700 font-semibold group-hover:underline">
+            Upgrade
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Locked topic card (upcoming level)
 // ---------------------------------------------------------------------------
 
 function LockedTopicCard({ topic }: { topic: Topic }) {
   return (
-    <div className="relative flex items-center gap-3 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-300 shadow-sm px-4 py-4">
-      <span className="absolute -top-4 left-[85%] -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
-        <svg viewBox="0 0 24 24" fill="currentColor" width={18} height={18} className="text-amber-500">
+    <div className="relative flex items-center gap-3 rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-yellow-50 shadow-sm px-4 py-4">
+      <span className="absolute -top-3.5 left-4 flex h-7 w-7 items-center justify-center rounded-full bg-amber-500 shadow-sm">
+        <svg viewBox="0 0 24 24" fill="currentColor" width={13} height={13} className="text-white">
           <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
         </svg>
       </span>
-      <div className="w-10 h-10 rounded-full bg-amber-200/60 flex items-center justify-center text-amber-900 shrink-0">
+      {topic.level && (
+        <span className="absolute -top-3.5 right-4 px-2.5 py-0.5 rounded-full text-[12px] font-extrabold text-white bg-amber-500 shadow-sm tracking-wide">
+          {topic.level}
+        </span>
+      )}
+      <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 shrink-0 mt-2">
         <div className="scale-75">{TOPIC_ICONS[topic.title] ?? DEFAULT_ICON}</div>
       </div>
-      <p className="text-[15px] font-semibold text-amber-900 leading-tight pr-6">
+      <p className="text-[15px] font-semibold text-amber-900 leading-tight mt-2">
         {topic.title}
       </p>
     </div>

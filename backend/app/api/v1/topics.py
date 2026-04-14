@@ -96,6 +96,7 @@ def _topics_for_level(
             completed=topic.id in completed_topic_ids,
             total_exercises=total_map.get(topic.id, 0),
             completed_exercises=correct_map.get(topic.id, 0),
+            is_premium=topic.is_premium,
         )
         for topic, lesson_count in rows
     ]
@@ -112,7 +113,14 @@ def list_topics(
     topics = _topics_for_level(db, current_level, current_user)
     upcoming = _topics_for_level(db, upcoming_level, current_user)
 
-    return TopicListOut(topics=topics, upcoming_topics=upcoming)
+    subscription_status = (
+        current_user.subscription_status.value if current_user else "free"
+    )
+    return TopicListOut(
+        topics=topics,
+        upcoming_topics=upcoming,
+        user_subscription_status=subscription_status,
+    )
 
 
 @router.get("/{topic_slug}/lessons", response_model=LessonListOut)

@@ -65,7 +65,8 @@
       "Bash(npx next:*)",
       "Bash(npx eslint:*)",
       "Bash(python -c \"from app.models.site_stat import SiteStat; print\\('ok'\\)\")",
-      "Bash(npx vitest:*)"
+      "Bash(npx vitest:*)",
+      "Bash(python -c \"from app.models.topic import Topic; from app.schemas.topics import TopicOut, TopicListOut; print\\('OK'\\)\")"
     ]
   }
 }

@@ -1,7 +1,7 @@
 import uuid
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import Enum as SAEnum, Index, Integer, String, Text
+from sqlalchemy import Boolean, Enum as SAEnum, Index, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -27,6 +27,10 @@ class Topic(Base, TimestampMixin):
     # CEFR level this topic is designed for
     level: Mapped[Optional[CEFRLevel]] = mapped_column(
         SAEnum(CEFRLevel, name="cefr_level", create_type=False), nullable=True
+    )
+    # Premium topics are only accessible on paid plans
+    is_premium: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
     )
 
     # Relationships
