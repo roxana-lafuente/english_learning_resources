@@ -32,39 +32,24 @@ const en = {
     ],
   },
   features: {
-    heading: "Everything you need. Nothing you don't.",
+    heading: { before: "Developers need very ", highlight: "specific", after: " language" },
     subheading:
-      "Lingua-e is focused. It does one thing: gets you speaking and writing English at work with confidence.",
+      "Knowing how to order coffee won't get you hired by a US company. Lingua-e teaches you the English you actually use: standups, code reviews, offer negotiations, and more.",
     items: [
       {
         title: "Built around your actual job",
         description:
-          "Every lesson is rooted in real developer scenarios — not small talk about the weather. You practice the language of pull requests, incident reports, and technical proposals.",
+          "You don't need to talk about the weather. You need to explain why the deploy failed, push back on an unrealistic deadline, and describe your architecture to someone who's never met you. Every lesson is built around those moments.",
       },
       {
-        title: "Topic-based paths, not a rigid tree",
+        title: "Your priorities, your path",
         description:
-          "Choose what matters to you right now. Need to improve in code reviews this week? Go there directly. Lingua-e adapts to your priorities, not a fixed linear curriculum.",
+          "Struggling with code reviews this week? Go there. Preparing for an interview next month? Start there. No fixed curriculum, no mandatory units, you move through what matters to you right now.",
       },
       {
-        title: "Six exercise types that actually work",
+        title: "Eight exercises to reach fluency",
         description:
-          "Fill-the-gap, multiple choice, listening, reordering, reading comprehension, and odd-one-out — all designed to build muscle memory for the phrases you'll use tomorrow.",
-      },
-      {
-        title: "Made for Spanish speakers",
-        description:
-          "Hints and explanations are available in your native language. We know exactly where Spanish speakers get tripped up in English — and we fix it.",
-      },
-      {
-        title: "Streak-based motivation",
-        description:
-          "Consistency beats intensity. Five minutes a day builds more fluency than two hours on the weekend. Track your streak and watch your confidence compound.",
-      },
-      {
-        title: "Track your CEFR level",
-        description:
-          "Start at your current level — A1 to C2 — and see yourself move up. Know exactly where you stand and what to work on next.",
+          "Exercises designed to train real-world English: understand fast conversations, respond without freezing, speak naturally without translating, and read technical content with confidence, so you can use English in real time, without thinking.",
       },
     ],
   },
@@ -75,17 +60,17 @@ const en = {
       {
         title: "Pick a topic that matters to you",
         description:
-          "Choose from paths like Daily Standup, Code Reviews, Technical Writing, Incident Response, and more. Your learning follows your actual work — not someone else's curriculum.",
+          "Choose from paths like Daily Standup, Code Reviews, Technical Writing, Incident Response, and more. Your learning follows your actual work, not someone else's curriculum.",
       },
       {
         title: "Practice with real exercises",
         description:
-          "Complete short, focused exercises built around authentic developer language. Listen, read, type, and think in English — all in under 10 minutes a day.",
+          "Complete short, focused exercises built around authentic developer language. Listen, read, type, and think in English, all in under 10 minutes a day.",
       },
       {
         title: "Get instant, clear feedback",
         description:
-          "Every answer is graded instantly. When you're wrong, you see the correct form and why — with explanations in your native language if you need them.",
+          "Every answer is graded instantly. When you're wrong, you see the correct form and why, with explanations in your native language if you need them.",
       },
       {
         title: "Watch your level and streak grow",
@@ -212,7 +197,7 @@ const en = {
     welcomeUser: (name: string) => `Welcome, ${name}!`,
     letsSetUp: "Let's set you up. What best describes you?",
     startScratch: "Start from scratch",
-    startScratchDesc: "I'm a beginner — set me up at A1 and let's go!",
+    startScratchDesc: "I'm a beginner, set me up at A1 and let's go!",
     knowEnglish: "I already know some English",
     knowEnglishDesc: "Choose your level and jump in from where you are.",
     back: "← Back",
@@ -255,7 +240,7 @@ const en = {
   },
   topic: {
     back: "← Back",
-    noLessons: "No lessons yet — check back soon.",
+    noLessons: "No lessons yet, check back soon.",
     done: "Done",
     notStarted: "Not started",
     difficultyLabels: [
@@ -279,7 +264,7 @@ const en = {
     passedResult: (correct: number, total: number) =>
       `You got ${correct} out of ${total} correct. Great job!`,
     failedResult: (correct: number, total: number, threshold: number) =>
-      `You got ${correct} out of ${total} correct. You need at least ${threshold} to pass — give it another try!`,
+      `You got ${correct} out of ${total} correct. You need at least ${threshold} to pass. Give it another try!`,
     continueLearning: "Continue learning",
     tryAgain: "Try again",
     backToLessons: "Back to lessons",
@@ -299,11 +284,11 @@ const en = {
     completionPct: (n: number) => `${n}% completion`,
     streak: "Streak",
     dayStreak: "day streak",
-    practiceToday: " — practice today!",
+    practiceToday: " Practice today!",
     thisWeek: "This week",
     startStreak: "Start your streak today!",
     streakMsg: (n: number, practiced: boolean) =>
-      `${n} day${n !== 1 ? "s" : ""} streak${practiced ? "!" : " — practice today!"}`,
+      `${n} day${n !== 1 ? "s" : ""} streak${practiced ? "!" : ". Practice today!"}`,
     leaderboard: "Leaderboard",
     allTime: "All Time",
     thisWeekTab: "This Week",
@@ -313,7 +298,7 @@ const en = {
     title: "Leaderboard",
     allTime: "All Time",
     thisWeek: "This Week",
-    noScores: "No scores yet — start practicing!",
+    noScores: "No scores yet. Start practicing!",
     rank: "Rank",
     user: "User",
     level: "Level",
@@ -390,39 +375,24 @@ const es: Translations = {
     ],
   },
   features: {
-    heading: "Todo lo que necesitas. Nada más.",
+    heading: { before: "Los developers necesitan un lenguaje muy ", highlight: "específico", after: "" },
     subheading:
-      "Lingua-e es enfocada. Hace una sola cosa: lograr que hables y escribas inglés en el trabajo con confianza.",
+      "Saber pedir un café no te va a conseguir trabajo en una empresa de EEUU. Lingua-e te enseña el inglés que realmente usas: standups, code reviews, negociaciones de oferta y mucho más.",
     items: [
       {
         title: "Diseñado para tu trabajo real",
         description:
-          "Cada lección está basada en escenarios reales de desarrolladores — no en charlas sobre el tiempo. Practicas el lenguaje de pull requests, informes de incidentes y propuestas técnicas.",
+          "No necesitas hablar del tiempo. Necesitas explicar por qué falló el deploy, rechazar un deadline imposible y describir tu arquitectura a alguien que nunca te ha conocido. Cada lección está construida alrededor de esos momentos.",
       },
       {
-        title: "Rutas por tema, no un árbol rígido",
+        title: "Tus prioridades, tu camino",
         description:
-          "Elige lo que te importa ahora mismo. ¿Necesitas mejorar en code reviews esta semana? Ve directamente allí. Lingua-e se adapta a tus prioridades, no a un currículo lineal fijo.",
+          "¿Tienes dificultades con los code reviews esta semana? Ve allí. ¿Preparando una entrevista el mes que viene? Empieza por ahí. Sin currículo fijo, sin unidades obligatorias, avanzas por lo que te importa ahora mismo.",
       },
       {
-        title: "Seis tipos de ejercicios que funcionan",
+        title: "Ocho ejercicios para alcanzar la fluidez",
         description:
-          "Rellenar huecos, opción múltiple, escucha, reordenamiento, comprensión lectora y el intruso — todos diseñados para crear memoria muscular de las frases que usarás mañana.",
-      },
-      {
-        title: "Hecho para hispanohablantes",
-        description:
-          "Las pistas y explicaciones están disponibles en tu idioma. Sabemos exactamente dónde los hispanohablantes se tropiezan con el inglés — y lo solucionamos.",
-      },
-      {
-        title: "Motivación basada en rachas",
-        description:
-          "La constancia supera a la intensidad. Cinco minutos al día construyen más fluidez que dos horas el fin de semana. Sigue tu racha y ve cómo crece tu confianza.",
-      },
-      {
-        title: "Sigue tu nivel CEFR",
-        description:
-          "Empieza en tu nivel actual — de A1 a C2 — y ve cómo subes. Sabe exactamente dónde estás y en qué trabajar a continuación.",
+          "Ejercicios diseñados para entrenar el inglés del mundo real: entiende conversaciones rápidas, responde sin bloquearte, habla con naturalidad sin traducir, y lee contenido técnico con confianza, para que puedas usar el inglés en tiempo real, sin pensar.",
       },
     ],
   },
@@ -434,17 +404,17 @@ const es: Translations = {
       {
         title: "Elige un tema que te importe",
         description:
-          "Elige entre rutas como Daily Standup, Code Reviews, Technical Writing, Respuesta a Incidentes y más. Tu aprendizaje sigue tu trabajo real — no el currículo de otra persona.",
+          "Elige entre rutas como Daily Standup, Code Reviews, Technical Writing, Respuesta a Incidentes y más. Tu aprendizaje sigue tu trabajo real, no el currículo de otra persona.",
       },
       {
         title: "Practica con ejercicios reales",
         description:
-          "Completa ejercicios cortos y enfocados basados en lenguaje auténtico de desarrolladores. Escucha, lee, escribe y piensa en inglés — todo en menos de 10 minutos al día.",
+          "Completa ejercicios cortos y enfocados basados en lenguaje auténtico de desarrolladores. Escucha, lee, escribe y piensa en inglés, todo en menos de 10 minutos al día.",
       },
       {
         title: "Recibe feedback instantáneo y claro",
         description:
-          "Cada respuesta se evalúa al instante. Cuando te equivocas, ves la forma correcta y el porqué — con explicaciones en tu idioma si las necesitas.",
+          "Cada respuesta se evalúa al instante. Cuando te equivocas, ves la forma correcta y el porqué, con explicaciones en tu idioma si las necesitas.",
       },
       {
         title: "Ve crecer tu nivel y tu racha",
@@ -573,7 +543,7 @@ const es: Translations = {
     welcomeUser: (name: string) => `¡Bienvenido, ${name}!`,
     letsSetUp: "Vamos a configurarte. ¿Qué te describe mejor?",
     startScratch: "Empezar desde cero",
-    startScratchDesc: "Soy principiante — ponme en A1 y ¡vamos!",
+    startScratchDesc: "Soy principiante, ponme en A1 y ¡vamos!",
     knowEnglish: "Ya sé algo de inglés",
     knowEnglishDesc: "Elige tu nivel y empieza desde donde estás.",
     back: "← Atrás",
@@ -616,7 +586,7 @@ const es: Translations = {
   },
   topic: {
     back: "← Atrás",
-    noLessons: "Sin lecciones aún — vuelve pronto.",
+    noLessons: "Sin lecciones aún, vuelve pronto.",
     done: "Hecho",
     notStarted: "Sin empezar",
     difficultyLabels: [
@@ -640,7 +610,7 @@ const es: Translations = {
     passedResult: (correct: number, total: number) =>
       `Respondiste ${correct} de ${total} correctamente. ¡Muy bien!`,
     failedResult: (correct: number, total: number, threshold: number) =>
-      `Respondiste ${correct} de ${total} correctamente. Necesitas al menos ${threshold} para pasar — ¡inténtalo de nuevo!`,
+      `Respondiste ${correct} de ${total} correctamente. Necesitas al menos ${threshold} para pasar. ¡Inténtalo de nuevo!`,
     continueLearning: "Continuar aprendiendo",
     tryAgain: "Intentar de nuevo",
     backToLessons: "Volver a las lecciones",
@@ -660,11 +630,11 @@ const es: Translations = {
     completionPct: (n: number) => `${n}% completado`,
     streak: "Racha",
     dayStreak: "días de racha",
-    practiceToday: " — ¡practica hoy!",
+    practiceToday: " ¡Practica hoy!",
     thisWeek: "Esta semana",
     startStreak: "¡Empieza tu racha hoy!",
     streakMsg: (n: number, practiced: boolean) =>
-      `Racha de ${n} día${n !== 1 ? "s" : ""}${practiced ? "!" : " — ¡practica hoy!"}`,
+      `Racha de ${n} día${n !== 1 ? "s" : ""}${practiced ? "!" : ". ¡Practica hoy!"}`,
     leaderboard: "Clasificación",
     allTime: "Todo el tiempo",
     thisWeekTab: "Esta semana",
@@ -674,7 +644,7 @@ const es: Translations = {
     title: "Clasificación",
     allTime: "Todo el tiempo",
     thisWeek: "Esta semana",
-    noScores: "Sin puntuaciones aún — ¡empieza a practicar!",
+    noScores: "Sin puntuaciones aún. ¡Empieza a practicar!",
     rank: "Posición",
     user: "Usuario",
     level: "Nivel",

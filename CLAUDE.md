@@ -138,6 +138,12 @@ npm run type-check  # tsc --noEmit
 
 ---
 
+## Copy and content
+
+- Never use em dashes (—) in any user-facing text. Replace with a colon, comma, or reword the sentence.
+
+---
+
 ## Commit hygiene
 
 - Write commits in the imperative mood: "Add feature X", not "Added feature X".
