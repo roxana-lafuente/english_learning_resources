@@ -70,7 +70,11 @@
       "Bash(ls /Users/rlafuente/Code/linguae-v2/*.md)",
       "Bash(pip show:*)",
       "Bash(python -m pytest tests/test_payments.py -v)",
-      "Bash(python -m pytest tests/ -x -q)"
+      "Bash(python -m pytest tests/ -x -q)",
+      "Bash(python:*)",
+      "Bash(alembic heads:*)",
+      "Bash(alembic revision:*)",
+      "Bash(alembic upgrade:*)"
     ]
   }
 }

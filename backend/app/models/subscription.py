@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 
 
 class SubscriptionStatusEnum(str, enum.Enum):
+    TRIAL = "trial"
     ACTIVE = "active"
     CANCELED = "canceled"
     PAST_DUE = "past_due"

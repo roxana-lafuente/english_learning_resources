@@ -9,6 +9,7 @@ class RegisterRequest(BaseModel):
     email: EmailStr
     password: str
     name: str
+    referred_by: Optional[str] = None
 
     @field_validator("password")
     @classmethod
@@ -28,6 +29,7 @@ class OAuthSignInRequest(BaseModel):
     provider_account_id: str
     email: EmailStr
     name: Optional[str] = None
+    referred_by: Optional[str] = None
 
 
 class UserOut(BaseModel):
@@ -40,6 +42,7 @@ class UserOut(BaseModel):
     native_language: str | None = None
     notifications_enabled: bool = True
     fl_score: int = 0
+    referral_code: str | None = None
 
     model_config = {"from_attributes": True}
 

@@ -51,7 +51,9 @@ def get_current_user(
             .union(
                 db.query(Subscription).filter(
                     Subscription.user_id == user.id,
-                    Subscription.status == SubscriptionStatusEnum.CANCELED,
+                    Subscription.status.in_(  # type: ignore[union-attr]
+                        [SubscriptionStatusEnum.CANCELED, SubscriptionStatusEnum.TRIAL]
+                    ),
                     Subscription.end_date > now,  # type: ignore[operator]
                 )
             )

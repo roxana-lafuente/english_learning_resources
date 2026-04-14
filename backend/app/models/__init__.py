@@ -1,6 +1,7 @@
 from .attempt import Attempt
 from .base import Base
 from .feedback import Feedback
+from .referral import Referral
 from .site_stat import SiteStat
 from .exercise import Exercise, ExerciseType
 from .lesson import Lesson
@@ -32,5 +33,6 @@ __all__ = [
     "UserProgress",
     "Attempt",
     "Feedback",
+    "Referral",
     "SiteStat",
 ]

@@ -1,4 +1,5 @@
 import logging
+import uuid
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -14,12 +15,15 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/feedback", tags=["feedback"])
 
+VALID_SOURCES = ("voluntary", "cancellation", "trial_end", "exercise")
+
 
 class FeedbackRequest(BaseModel):
     rating: int = Field(..., ge=1, le=5)
     missing_features: Optional[str] = None
     what_didnt_work: Optional[str] = None
     source: str = Field(default="voluntary")
+    exercise_id: Optional[uuid.UUID] = None
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)
@@ -28,7 +32,7 @@ def submit_feedback(
     current_user: Optional[User] = Depends(get_optional_user),
     db: Session = Depends(get_db),
 ) -> dict:
-    if body.source not in ("voluntary", "cancellation", "trial_end"):
+    if body.source not in VALID_SOURCES:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Invalid source.",
@@ -36,6 +40,7 @@ def submit_feedback(
 
     feedback = Feedback(
         user_id=current_user.id if current_user else None,
+        exercise_id=body.exercise_id,
         rating=body.rating,
         missing_features=(body.missing_features or "").strip() or None,
         what_didnt_work=(body.what_didnt_work or "").strip() or None,

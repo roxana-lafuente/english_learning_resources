@@ -175,7 +175,9 @@ async def get_subscription_info(
             or_(
                 Subscription.status == SubscriptionStatusEnum.ACTIVE,
                 and_(
-                    Subscription.status == SubscriptionStatusEnum.CANCELED,
+                    Subscription.status.in_(  # type: ignore[union-attr]
+                        [SubscriptionStatusEnum.CANCELED, SubscriptionStatusEnum.TRIAL]
+                    ),
                     Subscription.end_date > now,  # type: ignore[operator]
                 ),
             ),
@@ -188,6 +190,16 @@ async def get_subscription_info(
             status="none",
             next_billing_date=None,
             cancels_at=None,
+            amount=None,
+            currency=None,
+        )
+
+    # Trial: return end_date without calling PayPal.
+    if sub.status == SubscriptionStatusEnum.TRIAL:
+        return SubscriptionInfoResponse(
+            status="trial",
+            next_billing_date=None,
+            cancels_at=sub.end_date.isoformat() if sub.end_date else None,
             amount=None,
             currency=None,
         )

@@ -1,9 +1,11 @@
 "use client";
 
 import FeedbackModal from "@/components/FeedbackModal";
+import Footer from "@/components/layout/Footer";
 import { useT } from "@/lib/i18n";
 import { LanguageProvider } from "@/lib/i18n";
 import { SessionProvider, useSession } from "next-auth/react";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 function FeedbackButton() {
@@ -30,10 +32,19 @@ function FeedbackButton() {
   );
 }
 
+// Pages that already render their own Footer (public pages)
+const PUBLIC_FOOTER_PATHS = ["/", "/about", "/pricing", "/cefr"];
+
 function AppShell({ children }: { children: React.ReactNode }) {
+  const { status } = useSession();
+  const pathname = usePathname();
+  const showFooter =
+    status === "authenticated" && !PUBLIC_FOOTER_PATHS.includes(pathname);
+
   return (
     <>
       {children}
+      {showFooter && <Footer />}
       <FeedbackButton />
     </>
   );

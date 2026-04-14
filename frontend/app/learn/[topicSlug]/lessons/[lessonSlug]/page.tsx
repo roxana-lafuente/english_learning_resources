@@ -70,6 +70,7 @@ export default function LessonPage() {
   const [isFinished, setIsFinished] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [exerciseVoted, setExerciseVoted] = useState(false);
 
   useEffect(() => {
     const load = () => {
@@ -204,6 +205,7 @@ export default function LessonPage() {
     setCorrectCount((n) => n + 1);
     setFeedback(null);
     setUserAnswer("");
+    setExerciseVoted(false);
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
@@ -264,6 +266,7 @@ export default function LessonPage() {
     setUserAnswer("");
     setReorderAvailable([]);
     setReorderSelected([]);
+    setExerciseVoted(false);
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
@@ -271,6 +274,51 @@ export default function LessonPage() {
       setIsFinished(true);
     }
   };
+
+  const voteOnExercise = (thumbsUp: boolean) => {
+    if (exerciseVoted) return;
+    setExerciseVoted(true);
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    fetch(`${apiUrl}/api/v1/feedback`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(session?.accessToken ? { Authorization: `Bearer ${session.accessToken}` } : {}),
+      },
+      body: JSON.stringify({
+        rating: thumbsUp ? 5 : 1,
+        source: "exercise",
+        exercise_id: currentExercise?.id ?? null,
+      }),
+    }).catch(() => {});
+  };
+
+  const ExerciseThumbs = () =>
+    exerciseVoted ? null : (
+      <div className="flex items-center justify-center gap-2 mt-4">
+        <span className="text-[13px] text-neutral-800 font-medium mr-1">Was this helpful?</span>
+        <button
+          type="button"
+          onClick={() => voteOnExercise(true)}
+          className="p-1.5 rounded-lg text-neutral-800 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+          aria-label="Thumbs up"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" width={18} height={18}>
+            <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => voteOnExercise(false)}
+          className="p-1.5 rounded-lg text-neutral-800 hover:text-red-500 hover:bg-red-50 transition-colors"
+          aria-label="Thumbs down"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" width={18} height={18}>
+            <path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z" />
+          </svg>
+        </button>
+      </div>
+    );
 
   const renderInline = (text: string) => {
     const parts = text.split(/(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*.*?\*)/g);
@@ -615,6 +663,7 @@ export default function LessonPage() {
                 >
                   {submitting ? "Saving…" : currentIndex < exercises.length - 1 ? "Next" : "Finish"}
                 </button>
+                <ExerciseThumbs />
               </>
             ) : null}
 
@@ -794,6 +843,7 @@ export default function LessonPage() {
                   >
                     {currentIndex < exercises.length - 1 ? "Next" : "Finish"}
                   </button>
+                  <ExerciseThumbs />
                 </>
               )}
             </form>}

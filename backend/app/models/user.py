@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from .feedback import Feedback
     from .payment import Payment
     from .progress import UserProgress
+    from .referral import Referral
     from .subscription import Subscription
 
 
@@ -93,6 +94,12 @@ class User(Base, TimestampMixin):
         String(255), nullable=True
     )
 
+    # Referral programme
+    referral_code: Mapped[Optional[str]] = mapped_column(
+        String(20), unique=True, nullable=True
+    )
+    referred_by: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+
     # Relationships
     subscriptions: Mapped[List["Subscription"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
@@ -108,6 +115,19 @@ class User(Base, TimestampMixin):
     )
     feedback: Mapped[List["Feedback"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
+    )
+    referrals_given: Mapped[List["Referral"]] = relationship(
+        "Referral",
+        foreign_keys="Referral.referrer_id",
+        back_populates="referrer",
+        cascade="all, delete-orphan",
+    )
+    referral_received: Mapped[Optional["Referral"]] = relationship(
+        "Referral",
+        foreign_keys="Referral.referred_id",
+        back_populates="referred",
+        uselist=False,
+        cascade="all, delete-orphan",
     )
 
     __table_args__ = (

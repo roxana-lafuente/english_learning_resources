@@ -447,6 +447,15 @@ const en = {
     pendingBody: "Your payment is being processed. We'll activate your plan as soon as it's confirmed.",
     pendingCta: "Go to dashboard",
   },
+  referral: {
+    sectionTitle: "Invite a friend",
+    sectionBody: "Invite another developer and get +7 days when they start learning. They get +7 days too. Help another developer practice real English.",
+    yourLink: "Your referral link",
+    copyLink: "Copy link",
+    copied: "Copied!",
+    stats: "Invitations sent",
+    converted: "converted to trial",
+  },
   feedback: {
     title: "Share your feedback",
     subtitle: "Your opinion helps us improve Lingua-e.",
@@ -959,6 +968,15 @@ const es: Translations = {
     finalP2: "Para eso está hecho Lingua-e.",
     ctaStart: "Empieza gratis",
     ctaTopics: "Ver los temas",
+  },
+  referral: {
+    sectionTitle: "Invita a un amigo",
+    sectionBody: "Invita a otro desarrollador y consigue +7 días cuando empiece a aprender. Él también consigue +7 días. Ayuda a otro desarrollador a practicar inglés real.",
+    yourLink: "Tu enlace de invitación",
+    copyLink: "Copiar enlace",
+    copied: "Copiado",
+    stats: "Invitaciones enviadas",
+    converted: "convertidas en prueba",
   },
   feedback: {
     title: "Comparte tu opinión",

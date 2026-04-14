@@ -1,10 +1,13 @@
-from datetime import datetime, timezone
+import secrets
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.dependencies.auth import get_current_user
+from app.models.referral import Referral
+from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.user import CEFRLevel, OAuthProvider, SubscriptionStatus, User
 from app.services.scoring import _LEVEL_BASE
 from app.schemas.auth import (
@@ -15,6 +18,48 @@ from app.schemas.auth import (
     UserOut,
 )
 from app.services.auth import create_access_token, hash_password, verify_password
+
+TRIAL_DAYS = 7
+
+
+def _generate_referral_code(db: Session) -> str:
+    """Return a unique 8-character URL-safe referral code."""
+    for _ in range(10):
+        code = secrets.token_urlsafe(6)  # 8 chars after base64 padding
+        if not db.query(User).filter(User.referral_code == code).first():
+            return code
+    raise RuntimeError("Could not generate a unique referral code")
+
+
+def _start_trial(db: Session, user: User) -> None:
+    """Grant a new user one week of full-access trial."""
+    now = datetime.now(timezone.utc)
+    db.add(
+        Subscription(
+            user_id=user.id,
+            status=SubscriptionStatusEnum.TRIAL,
+            provider="trial",
+            provider_subscription_id=f"trial-{user.id}",
+            start_date=now,
+            end_date=now + timedelta(days=TRIAL_DAYS),
+        )
+    )
+    user.subscription_status = SubscriptionStatus.PAID
+
+
+def _attach_referral(db: Session, new_user: User, referred_by: str) -> None:
+    """Create a Referral row if the code is valid and not self-referral."""
+    referrer = db.query(User).filter(User.referral_code == referred_by).first()
+    if referrer is None or referrer.id == new_user.id:
+        return
+    new_user.referred_by = referred_by
+    db.add(
+        Referral(
+            referrer_id=referrer.id,
+            referred_id=new_user.id,
+        )
+    )
+
 
 router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 
@@ -37,8 +82,13 @@ def register(request: RegisterRequest, db: Session = Depends(get_db)) -> TokenRe
         subscription_status=SubscriptionStatus.FREE,
         level=CEFRLevel.A1,
         fl_score=_LEVEL_BASE[CEFRLevel.A1],
+        referral_code=_generate_referral_code(db),
     )
     db.add(user)
+    db.flush()
+    _start_trial(db, user)
+    if request.referred_by:
+        _attach_referral(db, user, request.referred_by)
     db.commit()
     db.refresh(user)
     token = create_access_token({"sub": str(user.id)})
@@ -102,8 +152,13 @@ def oauth_signin(
                 subscription_status=SubscriptionStatus.FREE,
                 level=CEFRLevel.A1,
                 fl_score=_LEVEL_BASE[CEFRLevel.A1],
+                referral_code=_generate_referral_code(db),
             )
             db.add(user)
+            db.flush()
+            _start_trial(db, user)
+            if request.referred_by:
+                _attach_referral(db, user, request.referred_by)
 
     # Keep name in sync with the OAuth provider (only fill if not already set)
     if request.name and not user.name:

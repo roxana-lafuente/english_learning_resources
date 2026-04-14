@@ -567,3 +567,112 @@ class TestLazyDowngrade:
 
         assert resp.status_code == 200
         assert resp.json()["subscription_status"] == "paid"
+
+
+# ---------------------------------------------------------------------------
+# Trial — lazy downgrade and subscription info
+#
+# Trial users are PAID for 7 days. After the trial ends, the lazy downgrade
+# in get_current_user flips them to FREE exactly like a cancelled subscription.
+# ---------------------------------------------------------------------------
+
+
+class TestTrialDowngrade:
+    def _trial_user(self, db: Session, end_date: datetime) -> tuple[User, str]:
+        user = User(
+            id=uuid.uuid4(),
+            email=f"trial-{uuid.uuid4()}@example.com",
+            subscription_status=SubscriptionStatus.PAID,
+        )
+        db.add(user)
+        db.flush()
+        sub = Subscription(
+            user_id=user.id,
+            status=SubscriptionStatusEnum.TRIAL,
+            provider="trial",
+            provider_subscription_id=f"trial-{user.id}",
+            start_date=end_date - timedelta(days=7),
+            end_date=end_date,
+        )
+        db.add(sub)
+        db.flush()
+        token = create_access_token({"sub": str(user.id)})
+        return user, token
+
+    def test_trial_user_stays_paid_during_trial(
+        self, auth_db: Session, auth_client: TestClient
+    ) -> None:
+        user, token = self._trial_user(
+            auth_db, end_date=datetime.now(timezone.utc) + timedelta(days=3)
+        )
+
+        resp = auth_client.get(
+            "/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"}
+        )
+
+        assert resp.status_code == 200
+        assert resp.json()["subscription_status"] == "paid"
+        auth_db.refresh(user)
+        assert user.subscription_status == SubscriptionStatus.PAID
+
+    def test_trial_user_downgraded_to_free_after_trial_ends(
+        self, auth_db: Session, auth_client: TestClient
+    ) -> None:
+        user, token = self._trial_user(
+            auth_db, end_date=datetime.now(timezone.utc) - timedelta(seconds=1)
+        )
+
+        resp = auth_client.get(
+            "/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"}
+        )
+
+        assert resp.status_code == 200
+        assert resp.json()["subscription_status"] == "free"
+        auth_db.refresh(user)
+        assert user.subscription_status == SubscriptionStatus.FREE
+
+    def test_subscription_info_returns_trial_status(self, auth_db: Session) -> None:
+        """GET /subscription/info for an active trial returns status='trial'
+        and cancels_at equal to the trial end date — no PayPal call is made."""
+        end_date = datetime.now(timezone.utc) + timedelta(days=5)
+        user, _ = self._trial_user(auth_db, end_date=end_date)
+
+        client = _client_for(auth_db, user)
+        resp = client.get("/api/v1/payments/subscription/info")
+        app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["status"] == "trial"
+        assert data["cancels_at"] is not None
+        # cancels_at must encode the trial end date (within a 2-second window)
+        returned = datetime.fromisoformat(data["cancels_at"])
+        assert abs((returned - end_date).total_seconds()) < 2
+
+    def test_subscription_info_returns_none_after_trial_expires(
+        self, auth_db: Session
+    ) -> None:
+        """After the trial end_date, the info endpoint returns status='none'."""
+        end_date = datetime.now(timezone.utc) - timedelta(seconds=1)
+        user, _ = self._trial_user(auth_db, end_date=end_date)
+
+        client = _client_for(auth_db, user)
+        resp = client.get("/api/v1/payments/subscription/info")
+        app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "none"
+
+    def test_trial_user_cannot_cancel_via_paypal_endpoint(
+        self, auth_db: Session
+    ) -> None:
+        """Trial subscriptions have no ACTIVE PayPal row; cancel returns 404
+        before any PayPal call is made."""
+        end_date = datetime.now(timezone.utc) + timedelta(days=5)
+        user, _ = self._trial_user(auth_db, end_date=end_date)
+
+        client = _client_for(auth_db, user)
+        resp = client.post("/api/v1/payments/subscription/cancel")
+        app.dependency_overrides.clear()
+
+        assert resp.status_code == 404

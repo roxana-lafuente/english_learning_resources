@@ -101,6 +101,17 @@ class TestSubmitFeedback:
 
         app.dependency_overrides.clear()
 
+    def test_exercise_source_accepted(self, db: Session) -> None:
+        client = _anon_client(db)
+
+        res = client.post(
+            "/api/v1/feedback",
+            json={"rating": 5, "source": "exercise"},
+        )
+        assert res.status_code == 201
+
+        app.dependency_overrides.clear()
+
     def test_rating_required(self, db: Session) -> None:
         client = _anon_client(db)
 

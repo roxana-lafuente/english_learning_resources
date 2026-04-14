@@ -3,12 +3,13 @@
 import { useT } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function SignupPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const T = useT();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -16,6 +17,13 @@ export default function SignupPage() {
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    const ref = searchParams.get("ref");
+    if (ref) {
+      localStorage.setItem("pending_ref", ref);
+    }
+  }, [searchParams]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,10 +35,16 @@ export default function SignupPage() {
     setError(null);
 
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    const referredBy = localStorage.getItem("pending_ref");
     const res = await fetch(`${apiUrl}/api/v1/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password, name: name.trim() }),
+      body: JSON.stringify({
+        email,
+        password,
+        name: name.trim(),
+        ...(referredBy ? { referred_by: referredBy } : {}),
+      }),
     });
 
     if (!res.ok) {
@@ -57,6 +71,7 @@ export default function SignupPage() {
       setError(T.auth.errorSignInFailed);
       router.push("/login");
     } else {
+      localStorage.removeItem("pending_ref");
       router.push("/welcome");
     }
   }
@@ -94,9 +109,7 @@ export default function SignupPage() {
           </button>
           <button
             type="button"
-            onClick={() =>
-              signIn("microsoft-entra-id", { callbackUrl: "/welcome" })
-            }
+            onClick={() => signIn("microsoft-entra-id", { callbackUrl: "/welcome" })}
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <MicrosoftIcon />

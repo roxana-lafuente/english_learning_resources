@@ -16,12 +16,25 @@ export default function WelcomePage() {
     setPending(true);
 
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    const headers = {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session?.accessToken}`,
+    };
+
+    // Claim a pending referral for OAuth users (email/password users have it captured at register)
+    const pendingRef = localStorage.getItem("pending_ref");
+    if (pendingRef) {
+      await fetch(`${apiUrl}/api/v1/referrals/claim`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ referred_by: pendingRef }),
+      }).catch(() => {});
+      localStorage.removeItem("pending_ref");
+    }
+
     await fetch(`${apiUrl}/api/v1/users/me`, {
       method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${session?.accessToken}`,
-      },
+      headers,
       body: JSON.stringify({ native_language: "es" }),
     });
 

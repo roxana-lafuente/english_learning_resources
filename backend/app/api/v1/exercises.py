@@ -1,4 +1,5 @@
 import uuid
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -10,8 +11,10 @@ from app.dependencies.auth import get_current_user, get_optional_user
 from app.models.attempt import Attempt
 from app.models.exercise import Exercise
 from app.models.lesson import Lesson
+from app.models.referral import Referral
+from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.translation import Translation, TranslationLanguage
-from app.models.user import CEFRLevel, NativeLanguage, User
+from app.models.user import CEFRLevel, NativeLanguage, SubscriptionStatus, User
 from app.schemas.exercise import (
     ExerciseListOut,
     ExerciseOut,
@@ -21,6 +24,52 @@ from app.schemas.exercise import (
 )
 from app.services.exercise import validate_answer
 from app.services.scoring import award_exercise
+
+REFERRAL_REWARD_DAYS = 7
+
+
+def _extend_trial(user_id: uuid.UUID, db: Session, now: datetime) -> bool:
+    """Extend a user's TRIAL subscription by REFERRAL_REWARD_DAYS. Returns True if extended."""
+    trial_sub = (
+        db.query(Subscription)
+        .filter(
+            Subscription.user_id == user_id,
+            Subscription.status == SubscriptionStatusEnum.TRIAL,
+        )
+        .order_by(Subscription.start_date.desc())  # type: ignore[arg-type]
+        .first()
+    )
+    if trial_sub is None:
+        return False
+    base = max(trial_sub.end_date, now) if trial_sub.end_date else now
+    trial_sub.end_date = base + timedelta(days=REFERRAL_REWARD_DAYS)
+    owner = db.query(User).filter(User.id == user_id).first()
+    if owner and owner.subscription_status == SubscriptionStatus.FREE:
+        owner.subscription_status = SubscriptionStatus.PAID
+    return True
+
+
+def _maybe_reward_referral(user: User, db: Session) -> None:
+    """On a user's first exercise submission, reward both the referred user and their referrer with +7 trial days."""
+    referral = (
+        db.query(Referral)
+        .filter(Referral.referred_id == user.id, Referral.rewarded_at.is_(None))
+        .first()
+    )
+    if referral is None:
+        return
+
+    now = datetime.now(timezone.utc)
+
+    referrer_extended = _extend_trial(referral.referrer_id, db, now)
+    if not referrer_extended:
+        return
+
+    referral.rewarded_at = now
+
+    # Also extend the referred user's own trial
+    _extend_trial(user.id, db, now)
+
 
 router = APIRouter(prefix="/api/v1", tags=["exercises"])
 
@@ -159,6 +208,9 @@ def submit_answer(
 
     is_correct = validate_answer(body.user_answer, exercise)
 
+    is_first_attempt = (
+        db.query(Attempt).filter(Attempt.user_id == current_user.id).count() == 0
+    )
     attempt = Attempt(
         user_id=current_user.id,
         exercise_id=exercise_id,
@@ -166,6 +218,8 @@ def submit_answer(
         is_correct=is_correct,
     )
     db.add(attempt)
+    if is_first_attempt:
+        _maybe_reward_referral(current_user, db)
     award_exercise(current_user, db)
     db.commit()
 

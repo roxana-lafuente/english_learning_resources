@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.auth import router as auth_router
 from app.api.v1.feedback import router as feedback_router
 from app.api.v1.payments import router as payments_router
+from app.api.v1.referrals import router as referrals_router
 from app.api.v1.stats import router as stats_router
 from app.api.v1.exercises import router as exercises_router
 from app.api.v1.leaderboard import router as leaderboard_router
@@ -28,6 +29,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(feedback_router)
 app.include_router(payments_router)
+app.include_router(referrals_router)
 app.include_router(users_router)
 app.include_router(topics_router)
 app.include_router(exercises_router)

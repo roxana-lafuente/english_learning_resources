@@ -3,6 +3,7 @@
 import FeedbackModal from "@/components/FeedbackModal";
 import Header from "@/components/layout/Header";
 import { CEFR_LEVELS } from "@/lib/cefr";
+import { useT } from "@/lib/i18n";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -22,6 +23,13 @@ type UserProfile = {
   notifications_enabled: boolean;
 };
 
+type ReferralStats = {
+  referral_code: string;
+  referral_link: string;
+  total_referred: number;
+  total_rewarded: number;
+};
+
 const AVAILABLE_LEVELS = CEFR_LEVELS.filter((l) =>
   ["A1", "A2", "B1", "B2"].includes(l.code)
 );
@@ -35,8 +43,11 @@ export default function AccountPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+  const T = useT();
 
   const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [referralStats, setReferralStats] = useState<ReferralStats | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [nextBillingDate, setNextBillingDate] = useState<string | null>(null);
   const [cancelsAt, setCancelsAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -70,8 +81,11 @@ export default function AccountPage() {
       fetch(`${apiUrl}/api/v1/payments/subscription/info`, { headers }).then((r) =>
         r.ok ? r.json() : null
       ),
+      fetch(`${apiUrl}/api/v1/referrals/me`, { headers }).then((r) =>
+        r.ok ? r.json() : null
+      ),
     ])
-      .then(([profileData, subInfo]) => {
+      .then(([profileData, subInfo, refStats]) => {
         setProfile(profileData);
         setNameInput(profileData.name ?? session?.user?.name ?? session?.user?.email?.split("@")[0] ?? "");
         if (subInfo?.next_billing_date) {
@@ -87,6 +101,9 @@ export default function AccountPage() {
               year: "numeric", month: "long", day: "numeric",
             })
           );
+        }
+        if (refStats) {
+          setReferralStats(refStats as ReferralStats);
         }
       })
       .catch(() => setError("Could not load your profile. Please try again."))
@@ -339,6 +356,46 @@ export default function AccountPage() {
               </div>
             </div>
           </section>
+
+          {/* Refer a friend */}
+          {referralStats && (
+            <section className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8">
+              <h2 className="text-[18px] font-bold text-neutral-900 mb-2">{T.referral.sectionTitle}</h2>
+              <p className="text-[15px] text-neutral-500 mb-6">{T.referral.sectionBody}</p>
+              <div className="mb-5">
+                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">{T.referral.yourLink}</p>
+                <div className="flex items-center gap-2">
+                  <input
+                    readOnly
+                    value={referralStats.referral_link}
+                    className="flex-1 rounded-xl border border-neutral-200 px-4 py-2.5 text-[14px] text-neutral-700 bg-neutral-50 select-all"
+                    onClick={(e) => (e.target as HTMLInputElement).select()}
+                  />
+                  <button
+                    onClick={() => {
+                      navigator.clipboard.writeText(referralStats.referral_link).then(() => {
+                        setLinkCopied(true);
+                        setTimeout(() => setLinkCopied(false), 2000);
+                      });
+                    }}
+                    className="shrink-0 rounded-xl bg-[rgb(255,55,1)] px-4 py-2.5 text-[14px] font-semibold text-white hover:scale-[1.02] active:scale-[0.98] transition-all"
+                  >
+                    {linkCopied ? T.referral.copied : T.referral.copyLink}
+                  </button>
+                </div>
+              </div>
+              <div className="flex gap-6">
+                <div>
+                  <p className="text-[28px] font-extrabold text-neutral-900">{referralStats.total_referred}</p>
+                  <p className="text-[13px] text-neutral-500">{T.referral.stats}</p>
+                </div>
+                <div>
+                  <p className="text-[28px] font-extrabold text-[rgb(255,55,1)]">{referralStats.total_rewarded}</p>
+                  <p className="text-[13px] text-neutral-500">{T.referral.converted}</p>
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* Change level — paid only */}
           <section className={`bg-white rounded-2xl border-2 p-8 ${isPaid ? "border-[#f8d7cc]" : "border-neutral-200 opacity-60"}`}>

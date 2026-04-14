@@ -8,6 +8,7 @@ transaction is rolled back after every test.
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.user import OAuthProvider, SubscriptionStatus, User
 from app.services.auth import create_access_token, hash_password
 
@@ -70,6 +71,48 @@ class TestRegister:
         assert response.status_code == 201
         # Token must be non-empty
         assert len(response.json()["access_token"]) > 20
+
+    def test_register_grants_paid_status_immediately(
+        self, auth_client: TestClient
+    ) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "trial@example.com",
+                "password": "pass1234",
+                "name": "Trial User",
+            },
+        )
+        assert response.status_code == 201
+        assert response.json()["user"]["subscription_status"] == "paid"
+
+    def test_register_creates_trial_subscription(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        from datetime import datetime, timedelta, timezone
+
+        auth_client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "trialsub@example.com",
+                "password": "pass1234",
+                "name": "Trial Sub",
+            },
+        )
+        user = auth_db.query(User).filter(User.email == "trialsub@example.com").first()
+        assert user is not None
+
+        sub = (
+            auth_db.query(Subscription).filter(Subscription.user_id == user.id).first()
+        )
+        assert sub is not None
+        assert sub.status == SubscriptionStatusEnum.TRIAL
+        assert sub.provider == "trial"
+        assert sub.end_date is not None
+
+        now = datetime.now(timezone.utc)
+        assert sub.end_date > now + timedelta(days=6)
+        assert sub.end_date < now + timedelta(days=8)
 
     def test_register_duplicate_email(
         self, auth_client: TestClient, auth_db: Session
@@ -232,6 +275,87 @@ class TestOAuthSignIn:
         assert data["access_token"]
         assert data["user"]["email"] == "msuser@example.com"
         assert data["user"]["provider"] == "microsoft"
+
+    def test_new_oauth_user_gets_trial(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-trial-new",
+                "email": "oauthtrial@example.com",
+            },
+        )
+        assert response.status_code == 200
+        assert response.json()["user"]["subscription_status"] == "paid"
+
+    def test_new_oauth_user_has_trial_subscription(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-trialsub",
+                "email": "oauthtrialsub@example.com",
+            },
+        )
+        user = (
+            auth_db.query(User)
+            .filter(User.email == "oauthtrialsub@example.com")
+            .first()
+        )
+        assert user is not None
+        sub = (
+            auth_db.query(Subscription).filter(Subscription.user_id == user.id).first()
+        )
+        assert sub is not None
+        assert sub.status == SubscriptionStatusEnum.TRIAL
+
+    def test_returning_oauth_user_does_not_get_new_trial(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        existing = _create_user(
+            auth_db,
+            "returning-notrial@example.com",
+            provider=OAuthProvider.GOOGLE,
+            provider_account_id="g-notrial",
+        )
+
+        auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-notrial",
+                "email": "returning-notrial@example.com",
+            },
+        )
+
+        # Existing user created with FREE status — should remain FREE
+        auth_db.refresh(existing)
+        assert existing.subscription_status == SubscriptionStatus.FREE
+        count = (
+            auth_db.query(Subscription)
+            .filter(Subscription.user_id == existing.id)
+            .count()
+        )
+        assert count == 0
+
+    def test_linking_oauth_to_existing_email_does_not_grant_trial(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        existing = _create_user(auth_db, "link-notrial@example.com", password="pass")
+
+        auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-link-notrial",
+                "email": "link-notrial@example.com",
+            },
+        )
+
+        auth_db.refresh(existing)
+        assert existing.subscription_status == SubscriptionStatus.FREE
 
     def test_returns_existing_google_user(
         self, auth_client: TestClient, auth_db: Session

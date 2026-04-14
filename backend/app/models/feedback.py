@@ -22,6 +22,11 @@ class Feedback(Base, TimestampMixin):
         ForeignKey("users.id", ondelete="SET NULL"),
         nullable=True,
     )
+    exercise_id: Mapped[Optional[uuid.UUID]] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("exercises.id", ondelete="SET NULL"),
+        nullable=True,
+    )
     rating: Mapped[int] = mapped_column(Integer, nullable=False)
     missing_features: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     what_didnt_work: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
