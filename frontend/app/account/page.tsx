@@ -37,6 +37,7 @@ export default function AccountPage() {
 
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [nextBillingDate, setNextBillingDate] = useState<string | null>(null);
+  const [cancelsAt, setCancelsAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [nameInput, setNameInput] = useState("");
   const [editingName, setEditingName] = useState(false);
@@ -74,6 +75,13 @@ export default function AccountPage() {
         if (subInfo?.next_billing_date) {
           setNextBillingDate(
             new Date(subInfo.next_billing_date).toLocaleDateString(undefined, {
+              year: "numeric", month: "long", day: "numeric",
+            })
+          );
+        }
+        if (subInfo?.cancels_at) {
+          setCancelsAt(
+            new Date(subInfo.cancels_at).toLocaleDateString(undefined, {
               year: "numeric", month: "long", day: "numeric",
             })
           );
@@ -147,8 +155,13 @@ export default function AccountPage() {
         headers: { Authorization: `Bearer ${session?.accessToken}` },
       });
       if (!res.ok) throw new Error();
-      setProfile((p) => p ? { ...p, subscription_status: "free" } : p);
+      const data = await res.json() as { access_until: string };
       setNextBillingDate(null);
+      setCancelsAt(
+        new Date(data.access_until).toLocaleDateString(undefined, {
+          year: "numeric", month: "long", day: "numeric",
+        })
+      );
       setConfirmCancel(false);
     } catch {
       setError("Could not cancel your subscription. Please try again.");
@@ -174,6 +187,7 @@ export default function AccountPage() {
   }
 
   const isPaid = profile?.subscription_status === "paid";
+  const isCancelling = isPaid && cancelsAt !== null;
 
   if (status === "loading" || loading) {
     return (
@@ -269,7 +283,7 @@ export default function AccountPage() {
                       </>
                     ) : "Free"}
                   </span>
-                  {isPaid && !confirmCancel && (
+                  {isPaid && !isCancelling && !confirmCancel && (
                     <button
                       className="text-[13px] font-medium text-neutral-400 hover:text-neutral-500 underline underline-offset-2 transition-colors"
                       onClick={() => setConfirmCancel(true)}
@@ -289,6 +303,11 @@ export default function AccountPage() {
                 {isPaid && nextBillingDate && !confirmCancel && (
                   <p className="text-[13px] text-neutral-400 mt-2">
                     Next billing date: <span className="text-neutral-600 font-medium">{nextBillingDate}</span>
+                  </p>
+                )}
+                {isCancelling && (
+                  <p className="text-[13px] text-neutral-400 mt-2">
+                    Your subscription is cancelled. You have access until <span className="text-neutral-600 font-medium">{cancelsAt}</span>.
                   </p>
                 )}
                 {isPaid && confirmCancel && (

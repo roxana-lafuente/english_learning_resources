@@ -1,10 +1,11 @@
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel
 from typing import Optional
+from sqlalchemy import and_, or_
 from sqlalchemy.orm import Session
 
 from app.config import PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, PAYPAL_SANDBOX
@@ -156,6 +157,7 @@ async def activate_subscription(
 class SubscriptionInfoResponse(BaseModel):
     status: str
     next_billing_date: Optional[str]
+    cancels_at: Optional[str]
     amount: Optional[str]
     currency: Optional[str]
 
@@ -165,25 +167,50 @@ async def get_subscription_info(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> SubscriptionInfoResponse:
+    now = datetime.now(timezone.utc)
     sub = (
         db.query(Subscription)
         .filter(
             Subscription.user_id == current_user.id,
-            Subscription.status == SubscriptionStatusEnum.ACTIVE,
+            or_(
+                Subscription.status == SubscriptionStatusEnum.ACTIVE,
+                and_(
+                    Subscription.status == SubscriptionStatusEnum.CANCELED,
+                    Subscription.end_date > now,  # type: ignore[operator]
+                ),
+            ),
         )
         .order_by(Subscription.start_date.desc())  # type: ignore[arg-type]
         .first()
     )
     if not sub:
         return SubscriptionInfoResponse(
-            status="none", next_billing_date=None, amount=None, currency=None
+            status="none",
+            next_billing_date=None,
+            cancels_at=None,
+            amount=None,
+            currency=None,
+        )
+
+    # Cancelled-but-still-active: no need to call PayPal, just return end_date.
+    if sub.status == SubscriptionStatusEnum.CANCELED:
+        return SubscriptionInfoResponse(
+            status="canceling",
+            next_billing_date=None,
+            cancels_at=sub.end_date.isoformat() if sub.end_date else None,
+            amount=None,
+            currency=None,
         )
 
     try:
         token = await get_paypal_token()
     except Exception:
         return SubscriptionInfoResponse(
-            status=sub.status.value, next_billing_date=None, amount=None, currency=None
+            status=sub.status.value,
+            next_billing_date=None,
+            cancels_at=None,
+            amount=None,
+            currency=None,
         )
 
     async with httpx.AsyncClient() as client:
@@ -194,7 +221,11 @@ async def get_subscription_info(
 
     if res.status_code != 200:
         return SubscriptionInfoResponse(
-            status=sub.status.value, next_billing_date=None, amount=None, currency=None
+            status=sub.status.value,
+            next_billing_date=None,
+            cancels_at=None,
+            amount=None,
+            currency=None,
         )
 
     data = res.json()
@@ -207,6 +238,7 @@ async def get_subscription_info(
     return SubscriptionInfoResponse(
         status=data.get("status", sub.status.value).lower(),
         next_billing_date=next_billing_time,
+        cancels_at=None,
         amount=amount,
         currency=currency,
     )
@@ -243,6 +275,18 @@ async def cancel_subscription(
             status_code=status.HTTP_502_BAD_GATEWAY, detail="Could not reach PayPal."
         )
 
+    # Fetch current billing info before cancelling to capture next_billing_time.
+    next_billing_time: Optional[str] = None
+    async with httpx.AsyncClient() as client:
+        info_res = await client.get(
+            f"{PAYPAL_BASE}/v1/billing/subscriptions/{sub.provider_subscription_id}",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        if info_res.status_code == 200:
+            next_billing_time = (
+                info_res.json().get("billing_info", {}).get("next_billing_time")
+            )
+
     async with httpx.AsyncClient() as client:
         res = await client.post(
             f"{PAYPAL_BASE}/v1/billing/subscriptions/{sub.provider_subscription_id}/cancel",
@@ -261,13 +305,23 @@ async def cancel_subscription(
             detail="Could not cancel subscription.",
         )
 
+    if next_billing_time:
+        access_until = datetime.fromisoformat(next_billing_time.replace("Z", "+00:00"))
+    else:
+        # PayPal sandbox often omits next_billing_time; fall back to 30 days.
+        access_until = datetime.now(timezone.utc) + timedelta(days=30)
+
     sub.status = SubscriptionStatusEnum.CANCELED
-    sub.end_date = datetime.now(timezone.utc)
-    current_user.subscription_status = SubscriptionStatus.FREE
+    sub.end_date = access_until
+    # User keeps PAID access until end_date — do NOT downgrade here.
     db.commit()
 
-    logger.info("User %s cancelled their subscription", current_user.id)
-    return {"status": "cancelled"}
+    logger.info(
+        "User %s cancelled their subscription (access until %s)",
+        current_user.id,
+        access_until,
+    )
+    return {"status": "cancelled", "access_until": access_until.isoformat()}
 
 
 # ---------------------------------------------------------------------------
@@ -296,14 +350,15 @@ async def paypal_webhook(
                 .filter(Subscription.provider_subscription_id == sub_id)
                 .first()
             )
-            if sub:
+            if sub and sub.status != SubscriptionStatusEnum.CANCELED:
                 sub.status = SubscriptionStatusEnum.CANCELED
-                sub.end_date = datetime.now(timezone.utc)
-                user = db.query(User).filter(User.id == sub.user_id).first()
-                if user:
-                    user.subscription_status = SubscriptionStatus.FREE
+                # Only set end_date to now if not already set (e.g. cancelled via our API).
+                if sub.end_date is None:
+                    sub.end_date = datetime.now(timezone.utc)
                 db.commit()
-                logger.info("Subscription %s cancelled", sub_id)
+                logger.info("Subscription %s cancelled via webhook", sub_id)
+            # User's subscription_status is NOT touched here; the lazy downgrade
+            # in get_current_user will handle it when end_date passes.
 
     elif event_type == "BILLING.SUBSCRIPTION.SUSPENDED":
         sub_id = resource.get("id")
