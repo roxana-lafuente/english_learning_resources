@@ -540,3 +540,80 @@ class TestMe:
             headers={"Authorization": f"Bearer {token}"},
         )
         assert response.status_code == 401
+
+    def test_me_token_missing_sub_returns_401(self, auth_client: TestClient) -> None:
+        """A valid JWT that has no 'sub' claim must be rejected."""
+        token = create_access_token({"role": "ghost"})  # no "sub" key
+
+        response = auth_client.get(
+            "/api/v1/auth/me",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert response.status_code == 401
+
+    def test_me_token_for_nonexistent_user_returns_401(
+        self, auth_client: TestClient
+    ) -> None:
+        """A structurally valid token whose user ID doesn't exist must be rejected."""
+        import uuid
+
+        token = create_access_token({"sub": str(uuid.uuid4())})
+
+        response = auth_client.get(
+            "/api/v1/auth/me",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert response.status_code == 401
+
+
+# ---------------------------------------------------------------------------
+# get_optional_user dependency — authenticated path
+# ---------------------------------------------------------------------------
+
+
+class TestGetOptionalUserAuthenticated:
+    def test_valid_token_resolves_to_user_on_optional_auth_endpoint(
+        self, auth_db: Session
+    ) -> None:
+        """get_optional_user must return the matching User when a valid token is sent."""
+        from fastapi.testclient import TestClient
+
+        from app.database import get_db
+        from app.main import app
+        from app.models.topic import Topic
+        from app.models.lesson import Lesson
+        from app.models.user import CEFRLevel
+
+        user = _create_user(auth_db, "opt-valid@example.com", password="pass")
+        token = create_access_token({"sub": str(user.id)})
+
+        topic = Topic(
+            title="Optional Auth Topic",
+            slug="opt-auth-topic-valid",
+            order_index=99,
+            level=CEFRLevel.A1,
+        )
+        auth_db.add(topic)
+        auth_db.flush()
+        lesson = Lesson(
+            topic_id=topic.id,
+            title="Optional Auth Lesson",
+            slug="opt-auth-lesson-valid",
+            difficulty_level=1,
+        )
+        auth_db.add(lesson)
+        auth_db.flush()
+        auth_db.commit()
+
+        app.dependency_overrides[get_db] = lambda: (yield auth_db)
+        try:
+            client = TestClient(app)
+            resp = client.get(
+                f"/api/v1/lessons/{lesson.slug}/exercises",
+                headers={"Authorization": f"Bearer {token}"},
+            )
+        finally:
+            app.dependency_overrides.clear()
+
+        # The endpoint resolves optional_user to our user and returns 200
+        assert resp.status_code == 200

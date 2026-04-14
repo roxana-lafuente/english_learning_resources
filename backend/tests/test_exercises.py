@@ -9,12 +9,18 @@ Coverage:
 One correct + one incorrect submission is tested for every exercise type.
 """
 
+import json
 import uuid
 
 from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
 
-from app.models.exercise import Exercise
+from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
+from app.models.topic import Topic
+from app.models.translation import Translation, TranslationField, TranslationLanguage
+from app.models.user import CEFRLevel, NativeLanguage, SubscriptionStatus, User
+from app.services.auth import create_access_token
 
 
 # ---------------------------------------------------------------------------
@@ -246,3 +252,153 @@ class TestSubmitAnswer:
     ):
         resp = self._submit(client, vocabulary_exercise, "anything at all")
         assert resp.json()["is_correct"] is True
+
+
+# ---------------------------------------------------------------------------
+# Translation paths — _translation_map / _bulk_translation_maps
+# ---------------------------------------------------------------------------
+
+
+def _make_es_user(db: Session) -> tuple[User, str]:
+    user = User(
+        email=f"es-user-{id(db)}@example.com",
+        subscription_status=SubscriptionStatus.FREE,
+        level=CEFRLevel.A1,
+        native_language=NativeLanguage.ES,
+    )
+    db.add(user)
+    db.flush()
+    token = create_access_token({"sub": str(user.id)})
+    return user, token
+
+
+def _make_topic_lesson_exercise(db: Session) -> tuple[Topic, Lesson, Exercise]:
+    topic = Topic(
+        title="Trans Topic",
+        slug=f"trans-topic-{id(db)}",
+        order_index=55,
+        level=CEFRLevel.A1,
+    )
+    db.add(topic)
+    db.flush()
+    lesson = Lesson(
+        topic_id=topic.id,
+        title="Trans Lesson",
+        slug=f"trans-lesson-{id(db)}",
+        difficulty_level=1,
+    )
+    db.add(lesson)
+    db.flush()
+    ex = Exercise(
+        lesson_id=lesson.id,
+        question="What does 'to ship' mean?",
+        correct_answer="understood",
+        type=ExerciseType.VOCABULARY,
+        options={
+            "word_type": "verb",
+            "meaning": "To release a product.",
+        },
+    )
+    db.add(ex)
+    db.flush()
+    return topic, lesson, ex
+
+
+class TestTranslationPaths:
+    """Exercise endpoints with an ES-native A1 user trigger translation logic."""
+
+    def test_list_exercises_returns_translation_for_es_user(
+        self, auth_db: Session
+    ) -> None:
+        from app.database import get_db
+        from app.main import app
+
+        _, lesson, ex = _make_topic_lesson_exercise(auth_db)
+        _, token = _make_es_user(auth_db)
+
+        translated_options = {"meaning": "Lanzar un producto.", "word_type": "verbo"}
+        auth_db.add(
+            Translation(
+                exercise_id=ex.id,
+                language=TranslationLanguage.ES,
+                field=TranslationField.OPTIONS,
+                translated_text=json.dumps(translated_options),
+            )
+        )
+        auth_db.commit()
+
+        app.dependency_overrides[get_db] = lambda: (yield auth_db)
+        try:
+            client = TestClient(app, headers={"Authorization": f"Bearer {token}"})
+            resp = client.get(f"/api/v1/lessons/{lesson.slug}/exercises")
+        finally:
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["language"] == "es"
+        ex_data = data["exercises"][0]
+        assert ex_data["translation"] is not None
+        assert ex_data["translation"]["meaning"] == "Lanzar un producto."
+
+    def test_list_exercises_no_translation_for_non_es_user(
+        self, auth_db: Session
+    ) -> None:
+        from app.database import get_db
+        from app.main import app
+
+        _, lesson, _ = _make_topic_lesson_exercise(auth_db)
+
+        # User with no native language — no translation should be served
+        user = User(
+            email=f"no-lang-{id(auth_db)}@example.com",
+            subscription_status=SubscriptionStatus.FREE,
+            level=CEFRLevel.A1,
+        )
+        auth_db.add(user)
+        auth_db.flush()
+        token = create_access_token({"sub": str(user.id)})
+        auth_db.commit()
+
+        app.dependency_overrides[get_db] = lambda: (yield auth_db)
+        try:
+            client = TestClient(app, headers={"Authorization": f"Bearer {token}"})
+            resp = client.get(f"/api/v1/lessons/{lesson.slug}/exercises")
+        finally:
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["language"] is None
+        assert data["exercises"][0]["translation"] is None
+
+    def test_get_exercise_returns_translation_for_es_user(
+        self, auth_db: Session
+    ) -> None:
+        from app.database import get_db
+        from app.main import app
+
+        _, _, ex = _make_topic_lesson_exercise(auth_db)
+        _, token = _make_es_user(auth_db)
+
+        auth_db.add(
+            Translation(
+                exercise_id=ex.id,
+                language=TranslationLanguage.ES,
+                field=TranslationField.QUESTION,
+                translated_text="¿Qué significa 'lanzar'?",
+            )
+        )
+        auth_db.commit()
+
+        app.dependency_overrides[get_db] = lambda: (yield auth_db)
+        try:
+            client = TestClient(app, headers={"Authorization": f"Bearer {token}"})
+            resp = client.get(f"/api/v1/exercises/{ex.id}")
+        finally:
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["translation"] is not None
+        assert data["translation"]["question"] == "¿Qué significa 'lanzar'?"

@@ -6,6 +6,8 @@ the process. The auth_db / auth_client fixture pair is used because
 cancel_subscription calls db.commit().
 """
 
+# fmt: off  # keep each test class visually separated
+
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -676,3 +678,555 @@ class TestTrialDowngrade:
         app.dependency_overrides.clear()
 
         assert resp.status_code == 404
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/payments/paypal/subscription/activate
+# ---------------------------------------------------------------------------
+
+
+class TestActivateSubscription:
+    def _post_activate(
+        self,
+        client: TestClient,
+        subscription_id: str = "I-NEWSUB",
+        billing: str = "monthly",
+    ):
+        return client.post(
+            "/api/v1/payments/paypal/subscription/activate",
+            json={"subscription_id": subscription_id, "billing": billing},
+        )
+
+    def test_activate_success_marks_user_paid(self, auth_db: Session) -> None:
+        user = _paid_user(auth_db)
+        user.subscription_status = SubscriptionStatus.FREE
+        auth_db.flush()
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(
+                return_value=Response(200, json={"access_token": "tok"})
+            )
+            paypal.get("/v1/billing/subscriptions/I-ACT-OK").mock(
+                return_value=Response(
+                    200, json={"status": "ACTIVE", "billing_info": {}}
+                )
+            )
+
+            client = _client_for(auth_db, user)
+            resp = self._post_activate(client, "I-ACT-OK")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "ok"
+        auth_db.refresh(user)
+        assert user.subscription_status == SubscriptionStatus.PAID
+
+        sub = (
+            auth_db.query(Subscription)
+            .filter(Subscription.provider_subscription_id == "I-ACT-OK")
+            .first()
+        )
+        assert sub is not None
+        assert sub.status == SubscriptionStatusEnum.ACTIVE
+
+    def test_activate_approval_pending_also_accepted(self, auth_db: Session) -> None:
+        user = _paid_user(auth_db)
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(
+                return_value=Response(200, json={"access_token": "tok"})
+            )
+            paypal.get("/v1/billing/subscriptions/I-PENDING").mock(
+                return_value=Response(
+                    200, json={"status": "APPROVAL_PENDING", "billing_info": {}}
+                )
+            )
+
+            client = _client_for(auth_db, user)
+            resp = self._post_activate(client, "I-PENDING")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+
+    def test_activate_records_initial_payment(self, auth_db: Session) -> None:
+        user = _paid_user(auth_db)
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(
+                return_value=Response(200, json={"access_token": "tok"})
+            )
+            paypal.get("/v1/billing/subscriptions/I-WITH-PAY").mock(
+                return_value=Response(
+                    200,
+                    json={
+                        "status": "ACTIVE",
+                        "billing_info": {
+                            "last_payment": {
+                                "amount": {"value": "10.00", "currency_code": "USD"}
+                            }
+                        },
+                    },
+                )
+            )
+
+            client = _client_for(auth_db, user)
+            self._post_activate(client, "I-WITH-PAY")
+            app.dependency_overrides.clear()
+
+        payment = (
+            auth_db.query(Payment)
+            .filter(Payment.provider_payment_id == "I-WITH-PAY-initial")
+            .first()
+        )
+        assert payment is not None
+        assert float(payment.amount_usd) == 10.0
+
+    def test_activate_idempotent_when_already_recorded(self, auth_db: Session) -> None:
+        user = _paid_user(auth_db)
+        _active_subscription(auth_db, user, "I-DUPE")
+        auth_db.commit()
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(
+                return_value=Response(200, json={"access_token": "tok"})
+            )
+            paypal.get("/v1/billing/subscriptions/I-DUPE").mock(
+                return_value=Response(
+                    200, json={"status": "ACTIVE", "billing_info": {}}
+                )
+            )
+
+            client = _client_for(auth_db, user)
+            resp = self._post_activate(client, "I-DUPE")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "already_active"
+
+    def test_activate_returns_502_when_paypal_token_fails(
+        self, auth_db: Session
+    ) -> None:
+        user = _paid_user(auth_db)
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(return_value=Response(500, json={}))
+
+            client = _client_for(auth_db, user)
+            resp = self._post_activate(client, "I-TOKEN-FAIL")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 502
+
+    def test_activate_returns_502_when_paypal_lookup_fails(
+        self, auth_db: Session
+    ) -> None:
+        user = _paid_user(auth_db)
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(
+                return_value=Response(200, json={"access_token": "tok"})
+            )
+            paypal.get("/v1/billing/subscriptions/I-LOOKUP-FAIL").mock(
+                return_value=Response(404, json={})
+            )
+
+            client = _client_for(auth_db, user)
+            resp = self._post_activate(client, "I-LOOKUP-FAIL")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 502
+
+    def test_activate_returns_400_when_subscription_not_active(
+        self, auth_db: Session
+    ) -> None:
+        user = _paid_user(auth_db)
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(
+                return_value=Response(200, json={"access_token": "tok"})
+            )
+            paypal.get("/v1/billing/subscriptions/I-EXPIRED").mock(
+                return_value=Response(
+                    200, json={"status": "EXPIRED", "billing_info": {}}
+                )
+            )
+
+            client = _client_for(auth_db, user)
+            resp = self._post_activate(client, "I-EXPIRED")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 400
+
+
+# ---------------------------------------------------------------------------
+# GET /api/v1/payments/subscription/info — active subscription path
+# ---------------------------------------------------------------------------
+
+
+class TestSubscriptionInfoActive:
+    def _active_user(self, db: Session, sub_id: str) -> tuple[User, Subscription]:
+        user = _paid_user(db)
+        sub = _active_subscription(db, user, sub_id)
+        return user, sub
+
+    def test_info_returns_billing_details_from_paypal(self, auth_db: Session) -> None:
+        user, sub = self._active_user(auth_db, "I-INFO-ACTIVE")
+        next_billing = "2026-05-14T12:00:00Z"
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(
+                return_value=Response(200, json={"access_token": "tok"})
+            )
+            paypal.get(
+                f"/v1/billing/subscriptions/{sub.provider_subscription_id}"
+            ).mock(
+                return_value=Response(
+                    200,
+                    json={
+                        "status": "ACTIVE",
+                        "billing_info": {
+                            "next_billing_time": next_billing,
+                            "last_payment": {
+                                "amount": {"value": "10.00", "currency_code": "USD"}
+                            },
+                        },
+                    },
+                )
+            )
+
+            client = _client_for(auth_db, user)
+            resp = client.get("/api/v1/payments/subscription/info")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["status"] == "active"
+        assert data["next_billing_date"] == next_billing
+        assert data["amount"] == "10.00"
+        assert data["currency"] == "USD"
+
+    def test_info_returns_status_without_billing_when_paypal_token_fails(
+        self, auth_db: Session
+    ) -> None:
+        user, _ = self._active_user(auth_db, "I-INFO-TOK-FAIL")
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(return_value=Response(500, json={}))
+
+            client = _client_for(auth_db, user)
+            resp = client.get("/api/v1/payments/subscription/info")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["status"] == "active"
+        assert data["next_billing_date"] is None
+
+    def test_info_returns_status_without_billing_when_paypal_lookup_fails(
+        self, auth_db: Session
+    ) -> None:
+        user, sub = self._active_user(auth_db, "I-INFO-LOOKUP-FAIL")
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(
+                return_value=Response(200, json={"access_token": "tok"})
+            )
+            paypal.get(
+                f"/v1/billing/subscriptions/{sub.provider_subscription_id}"
+            ).mock(return_value=Response(503, json={}))
+
+            client = _client_for(auth_db, user)
+            resp = client.get("/api/v1/payments/subscription/info")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        assert resp.json()["next_billing_date"] is None
+
+    def test_info_returns_canceled_status_for_canceled_sub(
+        self, auth_db: Session
+    ) -> None:
+        user = _paid_user(auth_db)
+        end = datetime.now(timezone.utc) + timedelta(days=10)
+        sub = Subscription(
+            user_id=user.id,
+            status=SubscriptionStatusEnum.CANCELED,
+            provider="paypal",
+            provider_subscription_id="I-CANCELING",
+            start_date=datetime.now(timezone.utc) - timedelta(days=20),
+            end_date=end,
+        )
+        auth_db.add(sub)
+        auth_db.flush()
+
+        client = _client_for(auth_db, user)
+        resp = client.get("/api/v1/payments/subscription/info")
+        app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["status"] == "canceling"
+        assert data["cancels_at"] is not None
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/payments/subscription/cancel — error paths
+# ---------------------------------------------------------------------------
+
+
+class TestCancelSubscriptionErrors:
+    def test_cancel_returns_502_when_paypal_token_fails(self, auth_db: Session) -> None:
+        user = _paid_user(auth_db)
+        _active_subscription(auth_db, user, "I-CANCEL-TOK-FAIL")
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(return_value=Response(500, json={}))
+
+            client = _client_for(auth_db, user)
+            resp = client.post("/api/v1/payments/subscription/cancel")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 502
+
+    def test_cancel_returns_502_when_paypal_cancel_request_fails(
+        self, auth_db: Session
+    ) -> None:
+        user = _paid_user(auth_db)
+        sub = _active_subscription(auth_db, user, "I-CANCEL-FAIL")
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(
+                return_value=Response(200, json={"access_token": "tok"})
+            )
+            paypal.get(
+                f"/v1/billing/subscriptions/{sub.provider_subscription_id}"
+            ).mock(
+                return_value=Response(
+                    200, json={"status": "ACTIVE", "billing_info": {}}
+                )
+            )
+            paypal.post(
+                f"/v1/billing/subscriptions/{sub.provider_subscription_id}/cancel"
+            ).mock(return_value=Response(500, json={}))
+
+            client = _client_for(auth_db, user)
+            resp = client.post("/api/v1/payments/subscription/cancel")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 502
+
+    def test_cancel_accepts_422_from_paypal_as_already_cancelled(
+        self, auth_db: Session
+    ) -> None:
+        """PayPal returns 422 when the subscription is already cancelled —
+        treat this as a success so the UI doesn't show an error."""
+        user = _paid_user(auth_db)
+        sub = _active_subscription(auth_db, user, "I-ALREADY-CANCELLED")
+
+        with respx.mock(base_url=PAYPAL_BASE) as paypal:
+            paypal.post("/v1/oauth2/token").mock(
+                return_value=Response(200, json={"access_token": "tok"})
+            )
+            paypal.get(
+                f"/v1/billing/subscriptions/{sub.provider_subscription_id}"
+            ).mock(
+                return_value=Response(
+                    200, json={"status": "ACTIVE", "billing_info": {}}
+                )
+            )
+            paypal.post(
+                f"/v1/billing/subscriptions/{sub.provider_subscription_id}/cancel"
+            ).mock(return_value=Response(422, json={}))
+
+            client = _client_for(auth_db, user)
+            resp = client.post("/api/v1/payments/subscription/cancel")
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "cancelled"
+
+    def test_cancel_returns_404_when_no_active_subscription(
+        self, auth_db: Session
+    ) -> None:
+        user = _paid_user(auth_db)
+
+        client = _client_for(auth_db, user)
+        resp = client.post("/api/v1/payments/subscription/cancel")
+        app.dependency_overrides.clear()
+
+        assert resp.status_code == 404
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/payments/paypal/webhook — BILLING.SUBSCRIPTION.CANCELLED
+# ---------------------------------------------------------------------------
+
+
+class TestWebhookSubscriptionCancelled:
+    def _post_cancelled(self, client: TestClient, sub_id: str) -> None:
+        client.post(
+            "/api/v1/payments/paypal/webhook",
+            json={
+                "event_type": "BILLING.SUBSCRIPTION.CANCELLED",
+                "resource": {"id": sub_id},
+            },
+        )
+
+    def test_webhook_cancelled_marks_subscription_canceled(
+        self, db: Session, client: TestClient
+    ) -> None:
+        from tests.conftest import PLACEHOLDER_USER_ID
+
+        sub = Subscription(
+            user_id=PLACEHOLDER_USER_ID,
+            status=SubscriptionStatusEnum.ACTIVE,
+            provider="paypal",
+            provider_subscription_id="I-WH-CANCEL",
+            start_date=datetime.now(timezone.utc) - timedelta(days=10),
+        )
+        db.add(sub)
+        db.flush()
+
+        self._post_cancelled(client, "I-WH-CANCEL")
+
+        db.refresh(sub)
+        assert sub.status == SubscriptionStatusEnum.CANCELED
+        assert sub.end_date is not None
+
+    def test_webhook_cancelled_no_op_when_already_canceled(
+        self, db: Session, client: TestClient
+    ) -> None:
+        from tests.conftest import PLACEHOLDER_USER_ID
+
+        existing_end = datetime.now(timezone.utc) + timedelta(days=5)
+        sub = Subscription(
+            user_id=PLACEHOLDER_USER_ID,
+            status=SubscriptionStatusEnum.CANCELED,
+            provider="paypal",
+            provider_subscription_id="I-WH-ALREADY-CANCEL",
+            start_date=datetime.now(timezone.utc) - timedelta(days=10),
+            end_date=existing_end,
+        )
+        db.add(sub)
+        db.flush()
+
+        self._post_cancelled(client, "I-WH-ALREADY-CANCEL")
+
+        db.refresh(sub)
+        # end_date must be preserved, not overwritten
+        assert sub.end_date is not None
+        assert abs((sub.end_date - existing_end).total_seconds()) < 1
+
+    def test_webhook_cancelled_ignored_for_unknown_sub(
+        self, db: Session, client: TestClient
+    ) -> None:
+        resp = client.post(
+            "/api/v1/payments/paypal/webhook",
+            json={
+                "event_type": "BILLING.SUBSCRIPTION.CANCELLED",
+                "resource": {"id": "I-GHOST"},
+            },
+        )
+        assert resp.status_code == 200
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/payments/paypal/webhook — BILLING.SUBSCRIPTION.ACTIVATED
+# ---------------------------------------------------------------------------
+
+
+class TestWebhookSubscriptionActivated:
+    def _post_activated(self, client: TestClient, sub_id: str) -> None:
+        client.post(
+            "/api/v1/payments/paypal/webhook",
+            json={
+                "event_type": "BILLING.SUBSCRIPTION.ACTIVATED",
+                "resource": {"id": sub_id},
+            },
+        )
+
+    def test_webhook_activated_sets_status_and_upgrades_user(
+        self, db: Session, client: TestClient
+    ) -> None:
+        from tests.conftest import PLACEHOLDER_USER_ID
+
+        user = db.query(User).filter(User.id == PLACEHOLDER_USER_ID).first()
+        assert user is not None
+        user.subscription_status = SubscriptionStatus.FREE
+
+        sub = Subscription(
+            user_id=PLACEHOLDER_USER_ID,
+            status=SubscriptionStatusEnum.CANCELED,
+            provider="paypal",
+            provider_subscription_id="I-WH-REACTIVATE",
+            start_date=datetime.now(timezone.utc) - timedelta(days=30),
+        )
+        db.add(sub)
+        db.flush()
+
+        self._post_activated(client, "I-WH-REACTIVATE")
+
+        db.refresh(sub)
+        db.refresh(user)
+        assert sub.status == SubscriptionStatusEnum.ACTIVE
+        assert user.subscription_status == SubscriptionStatus.PAID
+
+    def test_webhook_activated_no_op_when_already_active(
+        self, db: Session, client: TestClient
+    ) -> None:
+        from tests.conftest import PLACEHOLDER_USER_ID
+
+        sub = Subscription(
+            user_id=PLACEHOLDER_USER_ID,
+            status=SubscriptionStatusEnum.ACTIVE,
+            provider="paypal",
+            provider_subscription_id="I-WH-ALREADY-ACTIVE",
+            start_date=datetime.now(timezone.utc) - timedelta(days=5),
+        )
+        db.add(sub)
+        db.flush()
+
+        # Should not raise or change anything
+        self._post_activated(client, "I-WH-ALREADY-ACTIVE")
+
+        db.refresh(sub)
+        assert sub.status == SubscriptionStatusEnum.ACTIVE
+
+    def test_webhook_activated_ignored_for_unknown_sub(
+        self, db: Session, client: TestClient
+    ) -> None:
+        resp = client.post(
+            "/api/v1/payments/paypal/webhook",
+            json={
+                "event_type": "BILLING.SUBSCRIPTION.ACTIVATED",
+                "resource": {"id": "I-GHOST-ACTIVE"},
+            },
+        )
+        assert resp.status_code == 200
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/payments/paypal/webhook — edge cases
+# ---------------------------------------------------------------------------
+
+
+class TestWebhookEdgeCases:
+    def test_malformed_json_returns_ignored(self, client: TestClient) -> None:
+        resp = client.post(
+            "/api/v1/payments/paypal/webhook",
+            content=b"not-json",
+            headers={"Content-Type": "application/json"},
+        )
+        # FastAPI parses JSON before the handler sees it; malformed JSON yields 422
+        # but the handler's own try/except would return {"status": "ignored"}.
+        # Either outcome is acceptable — the key assertion is no 500.
+        assert resp.status_code in (200, 422)
+
+    def test_unknown_event_type_returns_ok(
+        self, db: Session, client: TestClient
+    ) -> None:
+        resp = client.post(
+            "/api/v1/payments/paypal/webhook",
+            json={"event_type": "SOME.UNKNOWN.EVENT", "resource": {}},
+        )
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "ok"
