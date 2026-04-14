@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, startTransition, useContext, useEffect, useState } from "react";
 
 export type Lang = "en" | "es";
 
@@ -425,6 +425,27 @@ const en = {
     finalP2: "That's what Lingua-e is built for.",
     ctaStart: "Start for free",
     ctaTopics: "See the topics",
+  },
+  checkout: {
+    heading: "Complete your order",
+    subheading: "You're one step away from full access.",
+    orderSummary: "Order summary",
+    billingMonthly: "Monthly billing",
+    billingYearly: "Yearly billing",
+    perMonth: "/ month",
+    perMonthYearly: "/ mo",
+    billedYearly: "Billed as $120 / year",
+    payWith: "Pay with",
+    secureNote: "Secure payment. Cancel anytime from your account settings.",
+    successHeading: "You're all set!",
+    successBody: "Your Pro plan is now active. Enjoy full access to all topics and exercises.",
+    successCta: "Start learning",
+    failureHeading: "Payment failed",
+    failureBody: "Something went wrong with your payment. Please try again.",
+    failureCta: "Try again",
+    pendingHeading: "Payment pending",
+    pendingBody: "Your payment is being processed. We'll activate your plan as soon as it's confirmed.",
+    pendingCta: "Go to dashboard",
   },
   pricing: {
     heading: "English for Developers",
@@ -921,6 +942,27 @@ const es: Translations = {
     ctaStart: "Empieza gratis",
     ctaTopics: "Ver los temas",
   },
+  checkout: {
+    heading: "Completa tu pedido",
+    subheading: "Estás a un paso de tener acceso completo.",
+    orderSummary: "Resumen del pedido",
+    billingMonthly: "Facturación mensual",
+    billingYearly: "Facturación anual",
+    perMonth: "/ mes",
+    perMonthYearly: "/ mes",
+    billedYearly: "Facturado como $120 / año",
+    payWith: "Pagar con",
+    secureNote: "Pago seguro. Cancela cuando quieras desde los ajustes de tu cuenta.",
+    successHeading: "¡Todo listo!",
+    successBody: "Tu plan Pro ya está activo. Disfruta del acceso completo a todos los temas y ejercicios.",
+    successCta: "Empezar a aprender",
+    failureHeading: "Pago fallido",
+    failureBody: "Algo salió mal con tu pago. Por favor, inténtalo de nuevo.",
+    failureCta: "Reintentar",
+    pendingHeading: "Pago pendiente",
+    pendingBody: "Tu pago está siendo procesado. Activaremos tu plan en cuanto se confirme.",
+    pendingCta: "Ir al inicio",
+  },
   pricing: {
     heading: "Inglés para Desarrolladores",
     subheading: "Una habilidad. Mejores oportunidades. Trabajos mejor pagados por menos de lo que gastas en delivery.",
@@ -1004,11 +1046,12 @@ export function LanguageProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    if (typeof window === "undefined") return "en";
+  const [lang, setLangState] = useState<Lang>("en");
+
+  useEffect(() => {
     const stored = localStorage.getItem("ui-lang");
-    return stored === "es" || stored === "en" ? stored : "en";
-  });
+    if (stored === "es" || stored === "en") startTransition(() => setLangState(stored));
+  }, []);
 
   function setLang(l: Lang) {
     setLangState(l);

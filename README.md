@@ -54,13 +54,29 @@ linguae-v2/
 
 ### 1. Clone and configure environment variables
 
+This project has **two separate env files** — one for the backend, one for the frontend. Both follow the same pattern: an `.example` file is committed to git as a template; you copy it and fill in the real values locally.
+
+| File | Read by | Committed? |
+|---|---|---|
+| `.env` | FastAPI backend | No (gitignored) |
+| `frontend/.env.local` | Next.js frontend | No (gitignored) |
+| `.env.example` | Template for `.env` | Yes (no real secrets) |
+| `frontend/.env.local.example` | Template for `frontend/.env.local` | Yes (no real secrets) |
+
+**Setup:**
+
 ```bash
 git clone https://github.com/roxana-lafuente/linguae-v2.git
 cd linguae-v2
+
+# Backend env
 cp .env.example .env
+
+# Frontend env
+cp frontend/.env.local.example frontend/.env.local
 ```
 
-Edit `.env` and fill in all required values (see [Environment variables](#environment-variables) below).
+Then fill in the real values in both files. After that you only ever edit `.env` and `frontend/.env.local` — never the `.example` files.
 
 ---
 
@@ -130,11 +146,7 @@ The app will be available at `http://localhost:3000`.
 
 #### Frontend environment variables
 
-Create `frontend/.env.local` (gitignored) with:
-
-```bash
-NEXT_PUBLIC_API_URL=http://localhost:8000
-```
+Copy `frontend/.env.local.example` to `frontend/.env.local` and fill in the values. See the table in step 1 and the [Environment variables](#environment-variables) section below.
 
 #### Replacing the logo
 
@@ -158,6 +170,7 @@ Copy `.env.example` to `.env` and fill in:
 | `MICROSOFT_CLIENT_ID` / `MICROSOFT_CLIENT_SECRET` | Microsoft OAuth app credentials |
 | `PAYPAL_CLIENT_ID` / `PAYPAL_CLIENT_SECRET` | PayPal API credentials |
 | `PAYPAL_WEBHOOK_ID` | PayPal webhook ID for payment event verification |
+| `NEXT_PUBLIC_PAYPAL_CLIENT_ID` | PayPal client ID exposed to the browser (same value as `PAYPAL_CLIENT_ID`, set in `frontend/.env.local`) |
 | `NEXT_PUBLIC_API_URL` | Backend URL as seen by the browser (e.g. `http://localhost:8000`) |
 
 ---
@@ -367,3 +380,19 @@ http://localhost:3000/api/auth/callback/microsoft-entra-id
 Then fill in:
 MICROSOFT_CLIENT_ID=your-client-id-here
 MICROSOFT_CLIENT_SECRET=your-client-secret-here
+
+### Running the checkout E2E tests
+
+The E2E tests mock the PayPal SDK and backend endpoints — no real network calls are made. You only need the app running locally.
+
+```bash
+cd frontend
+npx playwright test e2e/checkout.spec.ts
+npx playwright test e2e/upgrade.spec.ts
+```
+
+To run with the Playwright UI for debugging:
+
+```bash
+npx playwright test --ui
+```

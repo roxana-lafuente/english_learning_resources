@@ -3,6 +3,7 @@
 import Header from "@/components/layout/Header";
 import { CEFR_LEVELS } from "@/lib/cefr";
 import { signOut, useSession } from "next-auth/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -220,21 +221,38 @@ export default function AccountPage() {
                 <p className="text-[17px] font-medium text-neutral-900">{profile?.email}</p>
               </div>
               <div>
-                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-1">Plan</p>
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-bold ${
-                  isPaid
-                    ? "bg-amber-100 text-amber-800"
-                    : "bg-neutral-100 text-neutral-600"
-                }`}>
+                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">Plan</p>
+                <div className="flex items-center gap-4">
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-bold ${
+                    isPaid
+                      ? "bg-amber-100 text-amber-800"
+                      : "bg-neutral-100 text-neutral-600"
+                  }`}>
+                    {isPaid ? (
+                      <>
+                        <svg viewBox="0 0 24 24" fill="currentColor" width={13} height={13}>
+                          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+                        </svg>
+                        Premium
+                      </>
+                    ) : "Free"}
+                  </span>
                   {isPaid ? (
-                    <>
-                      <svg viewBox="0 0 24 24" fill="currentColor" width={13} height={13}>
-                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
-                      </svg>
-                      Premium
-                    </>
-                  ) : "Free"}
-                </span>
+                    <button
+                      className="text-[13px] font-medium text-neutral-400 hover:text-neutral-500 underline underline-offset-2 transition-colors"
+                      onClick={() => {/* TODO: cancellation flow */}}
+                    >
+                      Cancel subscription
+                    </button>
+                  ) : (
+                    <Link
+                      href="/pricing"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[rgb(255,55,1)] px-4 py-1.5 text-[13px] font-bold text-white hover:bg-[rgb(230,48,0)] transition-colors"
+                    >
+                      Upgrade to Pro
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </section>

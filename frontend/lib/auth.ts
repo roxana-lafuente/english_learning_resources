@@ -49,7 +49,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    async signIn({ user, account }) {
+    async jwt({ token, user, account }) {
+      // Credentials login: user is present on first call, carries accessToken from authorize()
+      if (user?.accessToken) {
+        token.accessToken = user.accessToken;
+        token.userId = user.id;
+      }
+      // OAuth login: account is present on first call
       if (
         account?.provider === "google" ||
         account?.provider === "microsoft-entra-id"
@@ -62,21 +68,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           body: JSON.stringify({
             provider,
             provider_account_id: account.providerAccountId,
-            email: user.email,
-            name: user.name ?? null,
+            email: token.email,
+            name: token.name ?? null,
           }),
         });
-        if (!res.ok) return false;
-        const data = await res.json();
-        user.accessToken = data.access_token as string;
-        user.id = data.user.id as string;
-      }
-      return true;
-    },
-    async jwt({ token, user }) {
-      if (user) {
-        token.accessToken = user.accessToken;
-        token.userId = user.id;
+        if (res.ok) {
+          const data = await res.json();
+          token.accessToken = data.access_token as string;
+          token.userId = data.user.id as string;
+        }
       }
       return token;
     },

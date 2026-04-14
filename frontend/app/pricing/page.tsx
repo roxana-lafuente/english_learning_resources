@@ -155,7 +155,7 @@ export default function PricingPage() {
               ))}
             </ul>
             <Link
-              href={`/signup?plan=pro&billing=${yearly ? "yearly" : "monthly"}`}
+              href={`/checkout?billing=${yearly ? "yearly" : "monthly"}`}
               className="block text-center font-bold text-[16px] px-6 py-4 rounded-xl bg-[rgb(255,55,1)] text-white hover:bg-[rgb(230,48,0)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
             >
               {P.proCta}
