@@ -164,4 +164,91 @@ test.describe("Account page", () => {
     await expect(page.getByText(/are you sure/i)).not.toBeVisible();
     await expect(page).toHaveURL("/account");
   });
+
+  // -------------------------------------------------------------------------
+  // Subscription cancellation
+  // -------------------------------------------------------------------------
+
+  test("cancelling subscription keeps user Premium until next billing date", async ({ page }) => {
+    // next billing date is 25 days from now
+    const accessUntil = new Date(Date.now() + 25 * 24 * 60 * 60 * 1000);
+
+    await mockApi(page, { profile: { subscription_status: "paid" } });
+    await page.route("**/api/v1/payments/subscription/info", (route) =>
+      route.fulfill({
+        json: {
+          status: "active",
+          next_billing_date: null,
+          cancels_at: null,
+          amount: "25.00",
+          currency: "USD",
+        },
+      })
+    );
+    await page.route("**/api/v1/payments/subscription/cancel", (route) =>
+      route.fulfill({ json: { status: "cancelled", access_until: accessUntil.toISOString() } })
+    );
+
+    await page.goto("/account");
+
+    // Starts as Premium with cancel button visible
+    await expect(page.getByText("Premium")).toBeVisible();
+    await expect(page.getByText("Cancel subscription")).toBeVisible();
+
+    // Open confirmation dialog and confirm
+    await page.getByText("Cancel subscription").click();
+    await expect(page.getByText(/cancel your subscription/i)).toBeVisible();
+    await page.getByRole("button", { name: /yes, cancel/i }).click();
+
+    // Still shows Premium badge — user was not immediately downgraded
+    await expect(page.getByText("Premium")).toBeVisible();
+    await expect(page.getByText(/upgrade to pro/i)).not.toBeVisible();
+
+    // Shows "access until" message with the next billing date
+    await expect(page.getByText(/your subscription is cancelled/i)).toBeVisible();
+    await expect(
+      page.getByText(
+        accessUntil.toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
+      )
+    ).toBeVisible();
+
+    // Cancel button is gone — cannot cancel twice
+    await expect(page.getByText("Cancel subscription")).not.toBeVisible();
+  });
+
+  test("already-cancelled premium user sees access-until date on page load", async ({ page }) => {
+    const cancelsAt = new Date(Date.now() + 18 * 24 * 60 * 60 * 1000);
+
+    await mockApi(page, { profile: { subscription_status: "paid" } });
+    await page.route("**/api/v1/payments/subscription/info", (route) =>
+      route.fulfill({
+        json: {
+          status: "canceling",
+          next_billing_date: null,
+          cancels_at: cancelsAt.toISOString(),
+          amount: null,
+          currency: null,
+        },
+      })
+    );
+
+    await page.goto("/account");
+
+    await expect(page.getByText("Premium")).toBeVisible();
+    await expect(page.getByText(/your subscription is cancelled/i)).toBeVisible();
+    await expect(
+      page.getByText(
+        cancelsAt.toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
+      )
+    ).toBeVisible();
+    await expect(page.getByText("Cancel subscription")).not.toBeVisible();
+  });
 });
