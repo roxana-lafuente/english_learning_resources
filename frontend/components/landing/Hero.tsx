@@ -6,34 +6,56 @@ import { useEffect, useState } from "react";
 
 export default function Hero() {
   const T = useT();
-  const [exerciseCount, setExerciseCount] = useState<number | null>(null);
+  const [counts, setCounts] = useState<{ exercises: number | null; topics: number | null }>({
+    exercises: null,
+    topics: null,
+  });
 
   useEffect(() => {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     fetch(`${apiUrl}/api/v1/stats`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d?.exercise_count) setExerciseCount(d.exercise_count); })
+      .then((d) => {
+        if (!d) return;
+        setCounts({
+          exercises: d.exercise_count || null,
+          topics: d.topic_count || null,
+        });
+      })
       .catch(() => {});
   }, []);
 
-  const stats = T.hero.stats.map((s) =>
-    s.label === "interactive exercises" || s.label === "ejercicios interactivos"
-      ? { ...s, value: exerciseCount !== null ? `${exerciseCount}+` : s.value }
-      : s
-  );
+  const stats = T.hero.stats.map((s) => {
+    if (s.key === "exercises" && counts.exercises !== null)
+      return { ...s, value: `${counts.exercises}+` };
+    if (s.key === "topics" && counts.topics !== null)
+      return { ...s, value: `${counts.topics}+ topics` };
+    return s;
+  });
 
   return (
     <>
       <section className="bg-[rgb(255,239,234)] pt-16 pb-20 px-6 sm:pt-20 sm:pb-24 md:pt-28 md:pb-32 lg:pt-36 lg:pb-40">
         <div className="mx-auto max-w-4xl text-center">
-          <span className="inline-block rounded-full bg-[#f8d7cc] border border-[rgb(255,55,1)]/20 px-5 py-2 text-[16px] font-semibold text-[rgb(255,55,1)] mb-8">
-            {T.hero.badge}
-          </span>
+          <div className="flex items-center justify-center gap-2 mb-6">
+            <div style={{ width: 32, height: 2, background: "rgb(255,55,1)" }} />
+            <span
+              style={{
+                fontFamily: "var(--font-geist-mono), monospace",
+                fontSize: "0.95rem",
+                color: "rgb(255,55,1)",
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+              }}
+            >
+              {T.hero.badge}
+            </span>
+          </div>
 
-          <h1 className="text-[56px] leading-[1.1] font-extrabold text-[rgb(255,55,1)] mb-8 tracking-tight">
-            {T.hero.headline1}
+          <h1 className="text-[56px] leading-[1.1] font-extrabold text-[#1a1a1a] mb-8 tracking-tight">
+            {T.hero.headline1.before}<span className="text-[rgb(255,55,1)]">{T.hero.headline1.highlight}</span>
             <br />
-            <span className="text-[#1a1a1a]">{T.hero.headline2}</span>
+            {T.hero.headline2.before}<span className="italic underline decoration-[rgb(255,55,1)] decoration-[10px] underline-offset-4"><span className="text-[rgb(255,55,1)]">{T.hero.headline2.highlight.split(" ")[0]}</span>{" "}{T.hero.headline2.highlight.split(" ").slice(1).join(" ")}</span>
           </h1>
 
           <p className="text-[22px] text-neutral-700 leading-relaxed max-w-2xl mx-auto mb-12">
@@ -63,8 +85,8 @@ export default function Hero() {
 
       <section className="bg-[rgb(255,55,1)] py-16 px-6">
         <div className="mx-auto max-w-3xl grid grid-cols-3 gap-8 text-center">
-          {stats.map(({ value, label }) => (
-            <div key={value}>
+          {stats.map(({ key, value, label }) => (
+            <div key={key}>
               <div className="text-[40px] font-extrabold text-white">{value}</div>
               <div className="text-[17px] text-white/80 mt-1">{label}</div>
             </div>

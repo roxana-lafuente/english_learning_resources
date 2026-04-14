@@ -4403,19 +4403,24 @@ def seed_exercises() -> None:
                         if not has_attempts:
                             db.delete(ex)
 
-        # Update the cached exercise count used on the landing page.
+        # Update cached counts used on the landing page.
         total_exercises = db.query(Exercise).count()
-        stat = db.query(SiteStat).filter(SiteStat.key == "exercise_count").first()
-        if stat:
-            stat.value = total_exercises
-        else:
-            db.add(SiteStat(key="exercise_count", value=total_exercises))
+        total_topics = db.query(Topic).count()
+        for key, value in [
+            ("exercise_count", total_exercises),
+            ("topic_count", total_topics),
+        ]:
+            stat = db.query(SiteStat).filter(SiteStat.key == key).first()
+            if stat:
+                stat.value = value
+            else:
+                db.add(SiteStat(key=key, value=value))
 
         db.commit()
         print(
             f"Seeded: {new_topics} new topics, {new_lessons} new lessons, "
             f"{new_exercises} new exercises (existing rows updated in place). "
-            f"Total exercises in DB: {total_exercises}."
+            f"Total in DB: {total_exercises} exercises, {total_topics} topics."
         )
 
     except Exception as e:

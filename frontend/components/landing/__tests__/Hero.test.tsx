@@ -1,39 +1,144 @@
-import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { render, screen, waitFor, act } from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { useEffect } from "react";
+import { LanguageProvider, useLang, type Lang } from "@/lib/i18n";
 import Hero from "../Hero";
 
-describe("Hero", () => {
-  it("renders the main headline", () => {
-    render(<Hero />);
-    expect(screen.getByText(/stop translating in your head/i)).toBeInTheDocument();
-  });
+// Renders Hero inside LanguageProvider, optionally forcing a specific lang
+// via an inner component that calls setLang on mount.
+function renderHero(lang?: Lang) {
+  function LangSetter({ children }: { children: React.ReactNode }) {
+    const { setLang } = useLang();
+    useEffect(() => {
+      if (lang) setLang(lang);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    return <>{children}</>;
+  }
 
-  it("renders the subheadline", () => {
-    render(<Hero />);
-    expect(screen.getByText(/start leading in english/i)).toBeInTheDocument();
+  return render(
+    <LanguageProvider>
+      <LangSetter>
+        <Hero />
+      </LangSetter>
+    </LanguageProvider>
+  );
+}
+
+function mockStats(stats: { exercise_count: number; topic_count: number }) {
+  vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
+    ok: true,
+    json: async () => stats,
+  } as Response);
+}
+
+beforeEach(() => {
+  vi.spyOn(globalThis, "fetch").mockResolvedValue({
+    ok: true,
+    json: async () => ({ exercise_count: 0, topic_count: 0 }),
+  } as Response);
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  localStorage.clear();
+});
+
+describe("Hero — headlines and copy", () => {
+  it("renders the first headline", () => {
+    renderHero();
+    expect(screen.getByText(/you know how to/i)).toBeInTheDocument();
   });
 
   it("renders the Start for free CTA linking to /signup", () => {
-    render(<Hero />);
-    const cta = screen.getByRole("link", { name: /start for free/i });
-    expect(cta).toHaveAttribute("href", "/signup");
+    renderHero();
+    expect(screen.getByRole("link", { name: /start for free/i })).toHaveAttribute("href", "/signup");
   });
 
-  it("renders the secondary CTA linking to how-it-works", () => {
-    render(<Hero />);
-    const link = screen.getByRole("link", { name: /see how it works/i });
-    expect(link).toHaveAttribute("href", "#how-it-works");
+  it("renders the secondary CTA linking to #how-it-works", () => {
+    renderHero();
+    expect(screen.getByRole("link", { name: /see how it works/i })).toHaveAttribute("href", "#how-it-works");
   });
 
-  it("renders the no credit card notice", () => {
-    render(<Hero />);
+  it("renders the no credit card disclaimer", () => {
+    renderHero();
     expect(screen.getByText(/no credit card required/i)).toBeInTheDocument();
   });
+});
 
-  it("renders all three stat items", () => {
-    render(<Hero />);
-    expect(screen.getByText("10,000+")).toBeInTheDocument();
-    expect(screen.getByText("13+ topics")).toBeInTheDocument();
-    expect(screen.getByText("5 min/day")).toBeInTheDocument();
+describe("Hero — exercise count stat", () => {
+  it("shows the fallback value when the API returns zero exercises", async () => {
+    mockStats({ exercise_count: 0, topic_count: 0 });
+    renderHero();
+    // 0 is falsy so the component keeps the i18n fallback
+    await waitFor(() => {
+      expect(screen.getByText("10,000+")).toBeInTheDocument();
+    });
+  });
+
+  it("shows the live count when the API returns exercises", async () => {
+    mockStats({ exercise_count: 177, topic_count: 0 });
+    renderHero();
+    await waitFor(() => {
+      expect(screen.getByText("177+")).toBeInTheDocument();
+    });
+  });
+
+  it("increments by 1 when a new exercise is added", async () => {
+    mockStats({ exercise_count: 177, topic_count: 0 });
+    renderHero();
+    await waitFor(() => expect(screen.getByText("177+")).toBeInTheDocument());
+
+    mockStats({ exercise_count: 178, topic_count: 0 });
+    renderHero();
+    await waitFor(() => expect(screen.getByText("178+")).toBeInTheDocument());
+  });
+});
+
+describe("Hero — topic count stat", () => {
+  it("shows the fallback value when the API returns zero topics", async () => {
+    mockStats({ exercise_count: 0, topic_count: 0 });
+    renderHero();
+    await waitFor(() => {
+      expect(screen.getByText("13+ topics")).toBeInTheDocument();
+    });
+  });
+
+  it("shows the live count when the API returns topics", async () => {
+    mockStats({ exercise_count: 0, topic_count: 19 });
+    renderHero();
+    await waitFor(() => {
+      expect(screen.getByText("19+ topics")).toBeInTheDocument();
+    });
+  });
+
+  it("increments by 1 when a new topic is added", async () => {
+    mockStats({ exercise_count: 0, topic_count: 19 });
+    renderHero();
+    await waitFor(() => expect(screen.getByText("19+ topics")).toBeInTheDocument());
+
+    mockStats({ exercise_count: 0, topic_count: 20 });
+    renderHero();
+    await waitFor(() => expect(screen.getByText("20+ topics")).toBeInTheDocument());
+  });
+});
+
+describe("Hero — language", () => {
+  it("renders in English by default", () => {
+    renderHero();
+    expect(screen.getByText(/start for free/i)).toBeInTheDocument();
+  });
+
+  it("renders in Spanish when lang is set to es", async () => {
+    renderHero("es");
+    await waitFor(() => {
+      expect(screen.getByText(/empezar gratis/i)).toBeInTheDocument();
+    });
+  });
+
+  it("renders in English when lang is set to en", async () => {
+    renderHero("en");
+    await waitFor(() => {
+      expect(screen.getByText(/start for free/i)).toBeInTheDocument();
+    });
   });
 });
