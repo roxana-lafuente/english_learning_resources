@@ -16,8 +16,10 @@ from sqlalchemy.orm import Session
 
 from app.dependencies.auth import get_current_user, get_optional_user
 from app.main import app
+from app.models.payment import Payment
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.user import SubscriptionStatus, User
+from app.services.auth import create_access_token
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -220,3 +222,348 @@ class TestCancelSubscription:
         auth_db.refresh(sub)
         assert sub.end_date is not None
         assert abs((access_until - sub.end_date).total_seconds()) < 1
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/payments/paypal/webhook — renewal charge
+#
+# We cannot test that PayPal actually charges the user (that is PayPal's job).
+# What we own is the PAYMENT.SALE.COMPLETED webhook handler, which fires on
+# every successful recurring charge. These tests verify that our side of the
+# billing cycle is correct: payment recorded, idempotent, correct amount.
+# ---------------------------------------------------------------------------
+
+
+class TestRenewalWebhook:
+    def _post_sale_completed(
+        self,
+        client: TestClient,
+        sale_id: str,
+        subscription_id: str,
+        amount: str = "25.00",
+        currency: str = "USD",
+    ) -> None:
+        client.post(
+            "/api/v1/payments/paypal/webhook",
+            json={
+                "event_type": "PAYMENT.SALE.COMPLETED",
+                "resource": {
+                    "id": sale_id,
+                    "billing_agreement_id": subscription_id,
+                    "amount": {"total": amount, "currency": currency},
+                },
+            },
+        )
+
+    def test_renewal_webhook_records_payment(
+        self, db: Session, client: TestClient
+    ) -> None:
+        """PAYMENT.SALE.COMPLETED creates a Payment row linked to the subscription."""
+        from tests.conftest import PLACEHOLDER_USER_ID
+
+        sub = Subscription(
+            user_id=PLACEHOLDER_USER_ID,
+            status=SubscriptionStatusEnum.ACTIVE,
+            provider="paypal",
+            provider_subscription_id="I-RENEWAL-SUB",
+            start_date=datetime.now(timezone.utc) - timedelta(days=30),
+        )
+        db.add(sub)
+        db.flush()
+
+        self._post_sale_completed(client, "SALE-001", "I-RENEWAL-SUB", "25.00", "USD")
+
+        payment = (
+            db.query(Payment).filter(Payment.provider_payment_id == "SALE-001").first()
+        )
+        assert payment is not None
+        assert float(payment.amount_usd) == 25.0
+        assert payment.currency == "USD"
+        assert payment.subscription_id == sub.id
+        assert payment.user_id == PLACEHOLDER_USER_ID
+
+    def test_renewal_webhook_is_idempotent(
+        self, db: Session, client: TestClient
+    ) -> None:
+        """Delivering the same PAYMENT.SALE.COMPLETED event twice must not create
+        duplicate Payment rows — PayPal can retry webhooks on network errors."""
+        from tests.conftest import PLACEHOLDER_USER_ID
+
+        sub = Subscription(
+            user_id=PLACEHOLDER_USER_ID,
+            status=SubscriptionStatusEnum.ACTIVE,
+            provider="paypal",
+            provider_subscription_id="I-IDEMPOTENT-SUB",
+            start_date=datetime.now(timezone.utc) - timedelta(days=30),
+        )
+        db.add(sub)
+        db.flush()
+
+        self._post_sale_completed(client, "SALE-002", "I-IDEMPOTENT-SUB")
+        self._post_sale_completed(client, "SALE-002", "I-IDEMPOTENT-SUB")
+
+        count = (
+            db.query(Payment).filter(Payment.provider_payment_id == "SALE-002").count()
+        )
+        assert count == 1
+
+    def test_renewal_webhook_records_correct_amount(
+        self, db: Session, client: TestClient
+    ) -> None:
+        """The recorded amount must match what PayPal reported in the webhook."""
+        from tests.conftest import PLACEHOLDER_USER_ID
+
+        sub = Subscription(
+            user_id=PLACEHOLDER_USER_ID,
+            status=SubscriptionStatusEnum.ACTIVE,
+            provider="paypal",
+            provider_subscription_id="I-AMOUNT-SUB",
+            start_date=datetime.now(timezone.utc) - timedelta(days=365),
+        )
+        db.add(sub)
+        db.flush()
+
+        self._post_sale_completed(client, "SALE-003", "I-AMOUNT-SUB", "120.00", "USD")
+
+        payment = (
+            db.query(Payment).filter(Payment.provider_payment_id == "SALE-003").first()
+        )
+        assert payment is not None
+        assert float(payment.amount_usd) == 120.0
+
+    def test_renewal_webhook_ignored_for_unknown_subscription(
+        self, db: Session, client: TestClient
+    ) -> None:
+        """Webhook for an unrecognised subscription ID must be silently ignored —
+        no Payment row should be created and the endpoint must return 200."""
+        self._post_sale_completed(client, "SALE-999", "I-UNKNOWN-SUB")
+
+        payment = (
+            db.query(Payment).filter(Payment.provider_payment_id == "SALE-999").first()
+        )
+        assert payment is None
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/payments/paypal/webhook — payment failure
+#
+# PayPal fires BILLING.SUBSCRIPTION.SUSPENDED when a recurring charge fails
+# after all retry attempts. At that point we must revoke access immediately.
+# ---------------------------------------------------------------------------
+
+
+class TestPaymentFailureWebhook:
+    def _post_suspended(self, client: TestClient, subscription_id: str) -> None:
+        client.post(
+            "/api/v1/payments/paypal/webhook",
+            json={
+                "event_type": "BILLING.SUBSCRIPTION.SUSPENDED",
+                "resource": {"id": subscription_id},
+            },
+        )
+
+    def test_failed_payment_downgrades_user_to_free(
+        self, db: Session, client: TestClient
+    ) -> None:
+        """When PayPal suspends a subscription due to a failed payment, the user
+        must be moved back to FREE immediately."""
+        from tests.conftest import PLACEHOLDER_USER_ID
+
+        # Ensure placeholder user starts as PAID.
+        user = db.query(User).filter(User.id == PLACEHOLDER_USER_ID).first()
+        assert user is not None
+        user.subscription_status = SubscriptionStatus.PAID
+
+        sub = Subscription(
+            user_id=PLACEHOLDER_USER_ID,
+            status=SubscriptionStatusEnum.ACTIVE,
+            provider="paypal",
+            provider_subscription_id="I-FAILED-PAY",
+            start_date=datetime.now(timezone.utc) - timedelta(days=30),
+        )
+        db.add(sub)
+        db.flush()
+
+        self._post_suspended(client, "I-FAILED-PAY")
+
+        db.refresh(user)
+        assert user.subscription_status == SubscriptionStatus.FREE
+
+    def test_failed_payment_marks_subscription_past_due(
+        self, db: Session, client: TestClient
+    ) -> None:
+        """The subscription row must be marked PAST_DUE (not CANCELED) so we can
+        resume it if the user updates their payment method."""
+        from tests.conftest import PLACEHOLDER_USER_ID
+
+        sub = Subscription(
+            user_id=PLACEHOLDER_USER_ID,
+            status=SubscriptionStatusEnum.ACTIVE,
+            provider="paypal",
+            provider_subscription_id="I-PAST-DUE",
+            start_date=datetime.now(timezone.utc) - timedelta(days=30),
+        )
+        db.add(sub)
+        db.flush()
+
+        self._post_suspended(client, "I-PAST-DUE")
+
+        db.refresh(sub)
+        assert sub.status == SubscriptionStatusEnum.PAST_DUE
+
+    def test_failed_payment_webhook_ignored_for_unknown_subscription(
+        self, db: Session, client: TestClient
+    ) -> None:
+        """Webhook for an unrecognised subscription must be silently ignored and
+        must not crash or change any user's status."""
+        from tests.conftest import PLACEHOLDER_USER_ID
+
+        user = db.query(User).filter(User.id == PLACEHOLDER_USER_ID).first()
+        assert user is not None
+        original_status = user.subscription_status
+
+        self._post_suspended(client, "I-GHOST-SUB")
+
+        db.refresh(user)
+        assert user.subscription_status == original_status
+
+
+# ---------------------------------------------------------------------------
+# Lazy downgrade — get_current_user
+#
+# When a user cancels their subscription they keep PAID access until end_date.
+# On the first authenticated request after end_date passes, get_current_user
+# detects the expired access and flips the user to FREE in the same request.
+#
+# These tests use auth_db / auth_client so db.commit() inside get_current_user
+# is handled via savepoints and the outer transaction rolls back after the test.
+# ---------------------------------------------------------------------------
+
+
+class TestLazyDowngrade:
+    def _make_paid_user(self, db: Session) -> tuple[User, str]:
+        """Return a PAID user and a valid JWT for them."""
+        user = User(
+            id=uuid.uuid4(),
+            email=f"lazy-{uuid.uuid4()}@example.com",
+            subscription_status=SubscriptionStatus.PAID,
+        )
+        db.add(user)
+        db.flush()
+        token = create_access_token({"sub": str(user.id)})
+        return user, token
+
+    def _canceled_sub(
+        self, db: Session, user: User, end_date: datetime, sub_id: str
+    ) -> Subscription:
+        sub = Subscription(
+            user_id=user.id,
+            status=SubscriptionStatusEnum.CANCELED,
+            provider="paypal",
+            provider_subscription_id=sub_id,
+            start_date=end_date - timedelta(days=30),
+            end_date=end_date,
+        )
+        db.add(sub)
+        db.flush()
+        return sub
+
+    def test_user_downgraded_to_free_after_end_date_passes(
+        self, auth_db: Session, auth_client: TestClient
+    ) -> None:
+        """A PAID user whose cancellation end_date is in the past must be moved
+        to FREE on their next authenticated request."""
+        user, token = self._make_paid_user(auth_db)
+        self._canceled_sub(
+            auth_db,
+            user,
+            end_date=datetime.now(timezone.utc) - timedelta(seconds=1),
+            sub_id="I-EXPIRED",
+        )
+
+        resp = auth_client.get(
+            "/api/v1/auth/me",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+
+        assert resp.status_code == 200
+        assert resp.json()["subscription_status"] == "free"
+
+        auth_db.refresh(user)
+        assert user.subscription_status == SubscriptionStatus.FREE
+
+    def test_user_stays_paid_while_end_date_is_in_the_future(
+        self, auth_db: Session, auth_client: TestClient
+    ) -> None:
+        """A PAID user whose end_date is tomorrow must still be PAID."""
+        user, token = self._make_paid_user(auth_db)
+        self._canceled_sub(
+            auth_db,
+            user,
+            end_date=datetime.now(timezone.utc) + timedelta(days=1),
+            sub_id="I-TOMORROW",
+        )
+
+        resp = auth_client.get(
+            "/api/v1/auth/me",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+
+        assert resp.status_code == 200
+        assert resp.json()["subscription_status"] == "paid"
+
+        auth_db.refresh(user)
+        assert user.subscription_status == SubscriptionStatus.PAID
+
+    def test_downgrade_happens_exactly_when_end_date_passes(
+        self, auth_db: Session, auth_client: TestClient
+    ) -> None:
+        """Boundary check: one second before → still PAID; one second after → FREE."""
+        user_before, token_before = self._make_paid_user(auth_db)
+        self._canceled_sub(
+            auth_db,
+            user_before,
+            end_date=datetime.now(timezone.utc) + timedelta(seconds=1),
+            sub_id="I-BEFORE",
+        )
+
+        user_after, token_after = self._make_paid_user(auth_db)
+        self._canceled_sub(
+            auth_db,
+            user_after,
+            end_date=datetime.now(timezone.utc) - timedelta(seconds=1),
+            sub_id="I-AFTER",
+        )
+
+        resp_before = auth_client.get(
+            "/api/v1/auth/me", headers={"Authorization": f"Bearer {token_before}"}
+        )
+        resp_after = auth_client.get(
+            "/api/v1/auth/me", headers={"Authorization": f"Bearer {token_after}"}
+        )
+
+        assert resp_before.json()["subscription_status"] == "paid"
+        assert resp_after.json()["subscription_status"] == "free"
+
+    def test_active_subscription_is_never_downgraded(
+        self, auth_db: Session, auth_client: TestClient
+    ) -> None:
+        """A user with an ACTIVE subscription must never be touched by the lazy
+        downgrade, even if they somehow have no CANCELED sub."""
+        user, token = self._make_paid_user(auth_db)
+        sub = Subscription(
+            user_id=user.id,
+            status=SubscriptionStatusEnum.ACTIVE,
+            provider="paypal",
+            provider_subscription_id="I-ACTIVE",
+            start_date=datetime.now(timezone.utc) - timedelta(days=5),
+        )
+        auth_db.add(sub)
+        auth_db.flush()
+
+        resp = auth_client.get(
+            "/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"}
+        )
+
+        assert resp.status_code == 200
+        assert resp.json()["subscription_status"] == "paid"

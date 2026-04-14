@@ -370,8 +370,13 @@ async def paypal_webhook(
             )
             if sub:
                 sub.status = SubscriptionStatusEnum.PAST_DUE
+                user = db.query(User).filter(User.id == sub.user_id).first()
+                if user:
+                    user.subscription_status = SubscriptionStatus.FREE
                 db.commit()
-                logger.info("Subscription %s suspended (past due)", sub_id)
+                logger.info(
+                    "Subscription %s suspended — user downgraded to free", sub_id
+                )
 
     elif event_type == "PAYMENT.SALE.COMPLETED":
         # Fires on every successful recurring charge
