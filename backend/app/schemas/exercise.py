@@ -82,7 +82,9 @@ def exercise_to_out(
 
 class ExerciseListOut(BaseModel):
     exercises: List[ExerciseOut]
-    total: int
+    total: int  # total exercises in the lesson (not just this batch)
+    exercises_attempted: int = 0  # unique exercises this user has attempted
+    lesson_complete: bool = False  # True when all exercises have been attempted once
     language: Optional[str] = (
         None  # native language code used for translations, e.g. "es", "it"
     )

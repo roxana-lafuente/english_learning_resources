@@ -59,6 +59,9 @@ export default function LessonPage() {
 
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [language, setLanguage] = useState<string | null>(null);
+  const [lessonTotal, setLessonTotal] = useState(0);
+  const [exercisesAttempted, setExercisesAttempted] = useState(0);
+  const [lessonComplete, setLessonComplete] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -116,6 +119,9 @@ export default function LessonPage() {
       .then((data) => {
         setExercises(data.exercises);
         setLanguage(data.language ?? null);
+        setLessonTotal(data.total ?? data.exercises.length);
+        setExercisesAttempted(data.exercises_attempted ?? 0);
+        setLessonComplete(data.lesson_complete ?? false);
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
@@ -402,30 +408,62 @@ export default function LessonPage() {
   }
 
   if (isFinished) {
-    const total = exercises.length;
-    const passThreshold = Math.max(1, Math.ceil(total * 0.6));
-    const passed = correctCount >= passThreshold;
+    const batchSize = exercises.length;
+    const newAttempted = lessonComplete
+      ? exercisesAttempted
+      : Math.min(exercisesAttempted + batchSize, lessonTotal);
+    const nowComplete = !lessonComplete && lessonTotal > 0 && newAttempted >= lessonTotal;
+    const overallPct = lessonTotal > 0 ? Math.round((newAttempted / lessonTotal) * 100) : 0;
+
+    const handleNextBatch = () => {
+      setIsFinished(false);
+      setCurrentIndex(0);
+      setCorrectCount(0);
+      setFeedback(null);
+      setUserAnswer("");
+      setReorderAvailable([]);
+      setReorderSelected([]);
+      setLoading(true);
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+      fetch(`${apiUrl}/api/v1/lessons/${lessonSlug}/exercises`, {
+        headers: { Authorization: `Bearer ${session?.accessToken}` },
+      })
+        .then((r) => r.json())
+        .then((data) => {
+          setExercises(data.exercises);
+          setLanguage(data.language ?? null);
+          setLessonTotal(data.total ?? data.exercises.length);
+          setExercisesAttempted(data.exercises_attempted ?? 0);
+          setLessonComplete(data.lesson_complete ?? false);
+        })
+        .catch((e) => setError(e.message))
+        .finally(() => setLoading(false));
+    };
+
     return (
       <>
         <Header />
         <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
           <div className="max-w-md w-full bg-white rounded-3xl p-10 border-2 border-[#f8d7cc] text-center">
-            <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${passed ? "bg-emerald-100" : "bg-red-100"}`}>
-              {passed ? (
+            <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${nowComplete ? "bg-emerald-100" : "bg-[rgb(255,239,234)]"}`}>
+              {nowComplete ? (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-10 h-10 text-emerald-600">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               ) : (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-10 h-10 text-red-500">
-                  <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-10 h-10 text-[rgb(255,55,1)]">
+                  <polyline points="20 6 9 17 4 12" />
                 </svg>
               )}
             </div>
+
             <h1 className="text-3xl font-extrabold text-neutral-900 mb-2">
-              {passed ? "Lesson complete!" : "Not quite there yet"}
+              {nowComplete ? "Lesson complete!" : lessonComplete ? "Practice done!" : "Session done!"}
             </h1>
+
+            {/* Batch score dots */}
             <div className="flex items-center justify-center gap-2 mb-3">
-              {Array.from({ length: total }).map((_, i) => (
+              {Array.from({ length: batchSize }).map((_, i) => (
                 <div
                   key={i}
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
@@ -444,42 +482,52 @@ export default function LessonPage() {
                 </div>
               ))}
             </div>
-            <p className="text-neutral-500 mb-8">
-              {passed
-                ? `You got ${correctCount} out of ${total} correct. Great job!`
-                : `You got ${correctCount} out of ${total} correct. You need at least ${passThreshold} to pass — give it another try!`}
+
+            <p className="text-neutral-500 mb-6">
+              {correctCount} / {batchSize} correct in this session
             </p>
-            {passed ? (
-              <Link
-                href={`/learn/${topicSlug}`}
-                className="block w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
-              >
-                Continue learning
-              </Link>
-            ) : (
-              <div className="flex flex-col gap-3">
-                <button
-                  onClick={() => {
-                    setIsFinished(false);
-                    setCurrentIndex(0);
-                    setCorrectCount(0);
-                    setFeedback(null);
-                    setUserAnswer("");
-                    setReorderAvailable([]);
-                    setReorderSelected([]);
-                  }}
-                  className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
-                >
-                  Try again
-                </button>
-                <Link
-                  href={`/learn/${topicSlug}`}
-                  className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
-                >
-                  Back to lessons
-                </Link>
+
+            {/* Overall lesson progress */}
+            {!lessonComplete && lessonTotal > 0 && (
+              <div className="mb-8 max-w-md mx-auto text-center">
+                <div className="flex justify-between text-[13px] text-neutral-400 mb-1.5">
+                  <span>Lesson progress</span>
+                  <span>{overallPct}%</span>
+                </div>
+                <div className="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all duration-500 ${nowComplete ? "bg-emerald-500" : "bg-[rgb(255,55,1)]"}`}
+                    style={{ width: `${overallPct}%` }}
+                  />
+                </div>
+                {!nowComplete && (
+                  <p className="text-[13px] text-neutral-400 mt-1.5">
+                    {newAttempted} / {lessonTotal} exercises done
+                  </p>
+                )}
               </div>
             )}
+
+            <div className="flex flex-col gap-3">
+              {!nowComplete && (
+                <button
+                  onClick={handleNextBatch}
+                  className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
+                >
+                  {lessonComplete ? "Practice more" : "Keep going"}
+                </button>
+              )}
+              <Link
+                href={`/learn/${topicSlug}`}
+                className={`block w-full rounded-xl px-6 py-4 text-[17px] font-semibold transition-all duration-200 ${
+                  nowComplete
+                    ? "bg-[rgb(255,55,1)] text-white shadow-sm hover:scale-[1.05] active:scale-[0.95]"
+                    : "border-2 border-neutral-200 text-neutral-600 hover:border-neutral-300"
+                }`}
+              >
+                {nowComplete ? "Continue learning" : "Back to lessons"}
+              </Link>
+            </div>
           </div>
         </main>
       </>
@@ -494,26 +542,35 @@ export default function LessonPage() {
       <Header />
       <main className="min-h-screen bg-[#f8f5f0] py-14 px-6">
         <div className="mx-auto max-w-2xl">
-          {/* Progress bar */}
-          <div className="mb-10">
-            <div className="flex justify-between items-center mb-2 text-sm font-semibold text-neutral-400">
-              {process.env.NODE_ENV === "development" ? (
-                <>
-                  <span>Exercise {currentIndex + 1} of {exercises.length}</span>
-                  <span>{Math.round(((currentIndex + 1) / exercises.length) * 100)}%</span>
-                </>
-              ) : (
-                <span className="ml-auto">
-                  {Math.round(((currentIndex + 1) / exercises.length) * 100)}%
+          {/* Progress bars */}
+          <div className="mb-10 flex flex-col gap-3 max-w-md">
+            {/* Session progress */}
+            <div>
+              <div className="flex justify-between items-center mb-1.5 text-sm font-semibold text-neutral-400">
+                <span>Exercise {currentIndex + 1} of {exercises.length}</span>
+                <span>{Math.round(((currentIndex + 1) / exercises.length) * 100)}%</span>
+              </div>
+              <div className="w-full h-1.5 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
+                <div
+                  className="h-full bg-[rgb(255,55,1)] transition-all duration-500"
+                  style={{ width: `${((currentIndex + 1) / exercises.length) * 100}%` }}
+                />
+              </div>
+            </div>
+            {/* Overall lesson progress */}
+            {lessonTotal > 0 && (
+              <div className="flex items-center gap-2">
+                <div className="flex-1 h-1.5 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
+                  <div
+                    className="h-full bg-emerald-400 transition-all duration-500"
+                    style={{ width: `${Math.round((exercisesAttempted / lessonTotal) * 100)}%` }}
+                  />
+                </div>
+                <span className="text-[12px] text-neutral-400 shrink-0">
+                  {lessonComplete ? "Practice mode" : `Lesson: ${Math.round((exercisesAttempted / lessonTotal) * 100)}% done`}
                 </span>
-              )}
-            </div>
-            <div className="w-full h-3 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
-              <div
-                className="h-full bg-[rgb(255,55,1)] transition-all duration-500"
-                style={{ width: `${((currentIndex + 1) / exercises.length) * 100}%` }}
-              />
-            </div>
+              </div>
+            )}
           </div>
 
           <div className="bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm">

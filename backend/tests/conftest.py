@@ -113,6 +113,30 @@ def client(db: Session, placeholder_user: User) -> Generator[TestClient, None, N
 
 
 @pytest.fixture
+def authed_client(
+    db: Session, placeholder_user: User
+) -> Generator[TestClient, None, None]:
+    """Like `client` but get_optional_user also returns the placeholder user,
+    so endpoints that use get_optional_user see an authenticated user."""
+
+    def override_get_db() -> Generator[Session, None, None]:
+        yield db
+
+    def override_get_current_user() -> User:
+        return placeholder_user
+
+    def override_get_optional_user() -> User:
+        return placeholder_user
+
+    app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = override_get_current_user
+    app.dependency_overrides[get_optional_user] = override_get_optional_user
+    with TestClient(app) as c:
+        yield c
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture
 def user_a2(db: Session) -> User:
     u = User(
         id=uuid.UUID("00000000-0000-0000-0000-000000000002"),

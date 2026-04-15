@@ -1,3 +1,4 @@
+import random
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -71,6 +72,8 @@ def _maybe_reward_referral(user: User, db: Session) -> None:
     referral.rewarded_at = now
 
 
+BATCH_SIZE = 10
+
 router = APIRouter(prefix="/api/v1", tags=["exercises"])
 
 _LANG_MAP: dict[NativeLanguage, TranslationLanguage] = {
@@ -140,10 +143,37 @@ def list_exercises(
         )
 
     stmt = select(Exercise).where(Exercise.lesson_id == lesson.id)
-    exercises = db.execute(stmt).scalars().all()
+    all_exercises = list(db.execute(stmt).scalars().all())
+    total = len(all_exercises)
+
+    exercises_attempted = 0
+    lesson_complete = False
+
+    if current_user and all_exercises:
+        attempted_ids: set[uuid.UUID] = set(
+            db.execute(
+                select(Attempt.exercise_id)
+                .where(
+                    Attempt.user_id == current_user.id,
+                    Attempt.exercise_id.in_([e.id for e in all_exercises]),
+                )
+                .distinct()
+            )
+            .scalars()
+            .all()
+        )
+        exercises_attempted = len(attempted_ids)
+        unattempted = [e for e in all_exercises if e.id not in attempted_ids]
+
+        if not unattempted:
+            lesson_complete = True
+            selected = random.sample(all_exercises, min(BATCH_SIZE, total))
+        else:
+            selected = unattempted[:BATCH_SIZE]
+    else:
+        selected = all_exercises[:BATCH_SIZE]
 
     topic_level = lesson.topic.level
-
     lang = (
         _LANG_MAP.get(current_user.native_language)
         if current_user and current_user.native_language
@@ -151,14 +181,16 @@ def list_exercises(
     )
     use_translations = lang is not None and topic_level in _TRANSLATION_LEVELS
     trans_maps = (
-        _bulk_translation_maps([e.id for e in exercises], lang, db)
+        _bulk_translation_maps([e.id for e in selected], lang, db)
         if use_translations and lang is not None
         else {}
     )
 
     return ExerciseListOut(
-        exercises=[exercise_to_out(e, trans_maps.get(e.id)) for e in exercises],
-        total=len(exercises),
+        exercises=[exercise_to_out(e, trans_maps.get(e.id)) for e in selected],
+        total=total,
+        exercises_attempted=exercises_attempted,
+        lesson_complete=lesson_complete,
         language=lang.value if use_translations and lang else None,
     )
 

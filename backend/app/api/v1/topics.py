@@ -161,8 +161,24 @@ def list_lessons(
             .all()
         )
         correct_map = {row.lesson_id: row.correct for row in correct_rows}
+
+        attempted_rows = (
+            db.query(
+                Exercise.lesson_id,
+                func.count(func.distinct(Attempt.exercise_id)).label("attempted"),
+            )
+            .join(Attempt, Attempt.exercise_id == Exercise.id)
+            .filter(
+                Attempt.user_id == current_user.id,
+                Exercise.lesson_id.in_(lesson_ids),
+            )
+            .group_by(Exercise.lesson_id)
+            .all()
+        )
+        attempted_map = {row.lesson_id: row.attempted for row in attempted_rows}
     else:
         correct_map = {}
+        attempted_map = {}
 
     lessons = [
         LessonOut(
@@ -171,6 +187,7 @@ def list_lessons(
             slug=lesson.slug,
             difficulty_level=lesson.difficulty_level,
             exercise_count=exercise_count,
+            exercises_attempted=attempted_map.get(lesson.id, 0),
             completed=(
                 exercise_count > 0
                 and correct_map.get(lesson.id, 0)

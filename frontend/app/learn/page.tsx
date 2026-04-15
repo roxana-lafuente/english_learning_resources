@@ -168,7 +168,7 @@ export default function TopicsPage() {
               if (totalEx === 0 || !currentLevel) return null;
               const pct = Math.min(100, Math.round((doneEx / totalEx) * 100));
               return (
-                <div>
+                <div className="max-w-md">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[14px] font-bold text-neutral-700 uppercase tracking-wide">
                       {T.learn.levelProgress(currentLevel)}
@@ -179,7 +179,7 @@ export default function TopicsPage() {
                         : `${pct}%`}
                     </span>
                   </div>
-                  <div className="h-3 w-full rounded-full bg-neutral-200 overflow-hidden">
+                  <div className="h-1.5 w-full rounded-full bg-neutral-200 overflow-hidden">
                     <div
                       className="h-full rounded-full bg-[rgb(255,55,1)] transition-all duration-500"
                       style={{ width: `${pct}%` }}

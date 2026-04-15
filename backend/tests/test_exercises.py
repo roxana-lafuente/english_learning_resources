@@ -15,6 +15,7 @@ import uuid
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from app.models.attempt import Attempt
 from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.topic import Topic
@@ -402,3 +403,118 @@ class TestTranslationPaths:
         data = resp.json()
         assert data["translation"] is not None
         assert data["translation"]["question"] == "¿Qué significa 'lanzar'?"
+
+
+# ---------------------------------------------------------------------------
+# Batch / progress behaviour for GET /api/v1/lessons/{lesson_slug}/exercises
+# ---------------------------------------------------------------------------
+
+
+def _make_exercises(db: Session, lesson: Lesson, n: int) -> list[Exercise]:
+    """Create n fill-gap exercises in the given lesson."""
+    exercises = []
+    for i in range(n):
+        ex = Exercise(
+            lesson_id=lesson.id,
+            type=ExerciseType.FILL_GAP,
+            question=f"Batch question {i}?",
+            correct_answer=f"answer{i}",
+        )
+        db.add(ex)
+        exercises.append(ex)
+    db.flush()
+    return exercises
+
+
+def _attempt(db: Session, user_id: uuid.UUID, exercise: Exercise) -> None:
+    db.add(
+        Attempt(
+            user_id=user_id,
+            exercise_id=exercise.id,
+            user_answer="anything",
+            is_correct=True,
+        )
+    )
+    db.flush()
+
+
+class TestListExercisesBatching:
+    def test_unauthenticated_returns_at_most_10(
+        self, client: TestClient, db: Session, lesson: Lesson
+    ):
+        _make_exercises(db, lesson, 12)
+        resp = client.get(f"/api/v1/lessons/{lesson.slug}/exercises")
+        assert resp.status_code == 200
+        data = resp.json()
+        assert len(data["exercises"]) == 10
+        assert data["total"] == 12
+
+    def test_authenticated_returns_unattempted_first(
+        self,
+        authed_client: TestClient,
+        db: Session,
+        lesson: Lesson,
+        placeholder_user: User,
+    ):
+        exercises = _make_exercises(db, lesson, 5)
+        # Attempt the first two
+        _attempt(db, placeholder_user.id, exercises[0])
+        _attempt(db, placeholder_user.id, exercises[1])
+
+        resp = authed_client.get(f"/api/v1/lessons/{lesson.slug}/exercises")
+        assert resp.status_code == 200
+        data = resp.json()
+        returned_ids = {e["id"] for e in data["exercises"]}
+        # Should not include already-attempted exercises
+        assert str(exercises[0].id) not in returned_ids
+        assert str(exercises[1].id) not in returned_ids
+        assert data["exercises_attempted"] == 2
+        assert data["lesson_complete"] is False
+
+    def test_exercises_attempted_count(
+        self,
+        authed_client: TestClient,
+        db: Session,
+        lesson: Lesson,
+        placeholder_user: User,
+    ):
+        exercises = _make_exercises(db, lesson, 4)
+        _attempt(db, placeholder_user.id, exercises[0])
+        _attempt(db, placeholder_user.id, exercises[2])
+
+        resp = authed_client.get(f"/api/v1/lessons/{lesson.slug}/exercises")
+        assert resp.json()["exercises_attempted"] == 2
+
+    def test_lesson_complete_when_all_attempted(
+        self,
+        authed_client: TestClient,
+        db: Session,
+        lesson: Lesson,
+        placeholder_user: User,
+    ):
+        exercises = _make_exercises(db, lesson, 3)
+        for ex in exercises:
+            _attempt(db, placeholder_user.id, ex)
+
+        resp = authed_client.get(f"/api/v1/lessons/{lesson.slug}/exercises")
+        data = resp.json()
+        assert data["lesson_complete"] is True
+        assert data["exercises_attempted"] == 3
+        # Still returns exercises (random practice batch)
+        assert len(data["exercises"]) == 3
+
+    def test_complete_lesson_batch_capped_at_10(
+        self,
+        authed_client: TestClient,
+        db: Session,
+        lesson: Lesson,
+        placeholder_user: User,
+    ):
+        exercises = _make_exercises(db, lesson, 15)
+        for ex in exercises:
+            _attempt(db, placeholder_user.id, ex)
+
+        resp = authed_client.get(f"/api/v1/lessons/{lesson.slug}/exercises")
+        data = resp.json()
+        assert data["lesson_complete"] is True
+        assert len(data["exercises"]) == 10

@@ -12,6 +12,7 @@ class LessonOut(BaseModel):
     slug: str
     difficulty_level: int
     exercise_count: int
+    exercises_attempted: int = 0
     completed: bool = False
 
 
