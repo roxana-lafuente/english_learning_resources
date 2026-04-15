@@ -81,7 +81,8 @@
       "Bash(pkill -f \"next start\")",
       "Bash(pkill -f \"next-server\")",
       "Bash(lsof -i:3001)",
-      "Bash(git stash:*)"
+      "Bash(git stash:*)",
+      "Bash(.venv/bin/ruff format:*)"
     ]
   }
 }

@@ -68,9 +68,10 @@ export default function Testimonials() {
 
   if (items.length === 0) return null;
 
+  const canSlide = items.length > VISIBLE;
   const nextIndex = (index + 1) % items.length;
   const currentSlice = getSlice(items, index);
-  const nextSlice = getSlice(items, nextIndex);
+  const nextSlice = canSlide ? getSlice(items, nextIndex) : [];
 
   return (
     <section className="bg-[#f8d7cc] py-28 px-6">
@@ -84,7 +85,7 @@ export default function Testimonials() {
           <div
             style={{
               display: "flex",
-              width: "200%",
+              width: canSlide ? "200%" : "100%",
               transform: sliding ? "translateX(-50%)" : "translateX(0)",
               transition: sliding
                 ? `transform ${DURATION}ms cubic-bezier(0.4, 0, 0.2, 1)`
@@ -92,7 +93,7 @@ export default function Testimonials() {
             }}
           >
             {/* Current panel */}
-            <div style={{ width: "50%", paddingRight: "0.5rem" }}>
+            <div style={{ width: canSlide ? "50%" : "100%", paddingRight: canSlide ? "0.5rem" : undefined }}>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {currentSlice.map((t, i) => (
                   <Card key={i} t={t} />
@@ -100,14 +101,16 @@ export default function Testimonials() {
               </div>
             </div>
 
-            {/* Incoming panel */}
-            <div style={{ width: "50%", paddingLeft: "0.5rem" }}>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {nextSlice.map((t, i) => (
-                  <Card key={i} t={t} />
-                ))}
+            {/* Incoming panel — only rendered when there are enough items to slide */}
+            {canSlide && (
+              <div style={{ width: "50%", paddingLeft: "0.5rem" }}>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {nextSlice.map((t, i) => (
+                    <Card key={i} t={t} />
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
 
