@@ -168,7 +168,7 @@ export default function TopicsPage() {
               if (totalEx === 0 || !currentLevel) return null;
               const pct = Math.min(100, Math.round((doneEx / totalEx) * 100));
               return (
-                <div className="max-w-md">
+                <div className="w-full">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[14px] font-bold text-neutral-700 uppercase tracking-wide">
                       {T.learn.levelProgress(currentLevel)}
