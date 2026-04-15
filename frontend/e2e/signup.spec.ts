@@ -61,7 +61,7 @@ test.describe("Signup — email/password form", () => {
     await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText(/already exists/i);
   });
 
-  test("new email signs up and redirects to /welcome", async ({ page }) => {
+  test("new email signs up and redirects to /learn", async ({ page }) => {
     await fillSignupForm(page, {
       name: "New User",
       email: NEW_EMAIL,
@@ -70,7 +70,7 @@ test.describe("Signup — email/password form", () => {
     });
     await page.getByRole("button", { name: /create account/i }).click();
 
-    await expect(page).toHaveURL(/\/welcome/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/learn/, { timeout: 10_000 });
   });
 
   test("empty password is blocked by the browser before reaching the server", async ({

@@ -189,7 +189,7 @@ describe("SignupPage", () => {
       );
     });
 
-    it("successful signup signs in automatically and redirects to /welcome", async () => {
+    it("successful signup signs in automatically and redirects to /learn", async () => {
       mockRegisterResponse(201, {
         access_token: "tok",
         user: { id: "1", email: "new@example.com", subscription_status: "free" },
@@ -209,7 +209,7 @@ describe("SignupPage", () => {
           password: "password123",
           redirect: false,
         });
-        expect(mockPush).toHaveBeenCalledWith("/welcome");
+        expect(mockPush).toHaveBeenCalledWith("/learn");
       });
     });
 
@@ -240,23 +240,23 @@ describe("SignupPage", () => {
   // -------------------------------------------------------------------------
 
   describe("OAuth buttons", () => {
-    it("Google button calls signIn with callbackUrl /welcome", async () => {
+    it("Google button calls signIn with callbackUrl /learn", async () => {
       const { user } = setup();
       await user.click(
         screen.getByRole("button", { name: /continue with google/i })
       );
       expect(mockSignIn).toHaveBeenCalledWith("google", {
-        callbackUrl: "/welcome",
+        callbackUrl: "/learn",
       });
     });
 
-    it("Microsoft button calls signIn with callbackUrl /welcome", async () => {
+    it("Microsoft button calls signIn with callbackUrl /learn", async () => {
       const { user } = setup();
       await user.click(
         screen.getByRole("button", { name: /continue with microsoft/i })
       );
       expect(mockSignIn).toHaveBeenCalledWith("microsoft-entra-id", {
-        callbackUrl: "/welcome",
+        callbackUrl: "/learn",
       });
     });
   });

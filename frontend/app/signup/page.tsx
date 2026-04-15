@@ -72,7 +72,7 @@ function SignupPageContent() {
       router.push("/login");
     } else {
       localStorage.removeItem("pending_ref");
-      router.push("/welcome");
+      router.push("/learn");
     }
   }
 
@@ -101,7 +101,7 @@ function SignupPageContent() {
         <div className="flex flex-col gap-3 mb-6">
           <button
             type="button"
-            onClick={() => signIn("google", { callbackUrl: "/welcome" })}
+            onClick={() => signIn("google", { callbackUrl: "/learn" })}
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <GoogleIcon />
@@ -109,7 +109,7 @@ function SignupPageContent() {
           </button>
           <button
             type="button"
-            onClick={() => signIn("microsoft-entra-id", { callbackUrl: "/welcome" })}
+            onClick={() => signIn("microsoft-entra-id", { callbackUrl: "/learn" })}
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <MicrosoftIcon />
