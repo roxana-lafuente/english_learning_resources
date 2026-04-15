@@ -7,14 +7,16 @@ Covers:
 - 401 for unauthenticated requests
 - 403 for authenticated non-admin users
 - 200 + correct response shape for admin users
-- Metric values computed from seeded data
+- Exact metric values computed from precisely seeded data
 """
 
 import uuid
+from datetime import datetime, timedelta, timezone
 from typing import Generator
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -24,6 +26,7 @@ from app.models.attempt import Attempt
 from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.payment import Payment, PaymentStatus
+from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.topic import Topic
 from app.models.user import CEFRLevel, SubscriptionStatus, User
 
@@ -33,22 +36,125 @@ from app.models.user import CEFRLevel, SubscriptionStatus, User
 # ---------------------------------------------------------------------------
 
 
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
 def _make_user(
     db: Session,
     *,
     email: str,
     is_admin: bool = False,
     subscription_status: SubscriptionStatus = SubscriptionStatus.FREE,
+    buyer_intent_at: datetime | None = None,
+    almost_buyer_at: datetime | None = None,
 ) -> User:
     u = User(
         id=uuid.uuid4(),
         email=email,
         is_admin=is_admin,
         subscription_status=subscription_status,
+        buyer_intent_at=buyer_intent_at,
+        almost_buyer_at=almost_buyer_at,
     )
     db.add(u)
     db.flush()
     return u
+
+
+def _set_created_at(db: Session, user: User, ts: datetime) -> None:
+    """Override server_default created_at for a user row."""
+    db.execute(
+        text("UPDATE users SET created_at = :ts WHERE id = :id"),
+        {"ts": ts, "id": str(user.id)},
+    )
+    db.flush()
+
+
+def _make_exercise(db: Session) -> Exercise:
+    topic = Topic(
+        title=f"T-{uuid.uuid4().hex[:6]}",
+        slug=f"t-{uuid.uuid4().hex[:8]}",
+        order_index=99,
+        level=CEFRLevel.A1,
+    )
+    db.add(topic)
+    db.flush()
+    lesson = Lesson(
+        topic_id=topic.id,
+        title="L",
+        slug=f"l-{uuid.uuid4().hex[:8]}",
+        difficulty_level=1,
+    )
+    db.add(lesson)
+    db.flush()
+    ex = Exercise(
+        lesson_id=lesson.id,
+        type=ExerciseType.FILL_GAP,
+        question="Q?",
+        correct_answer="a",
+    )
+    db.add(ex)
+    db.flush()
+    return ex
+
+
+def _make_attempt(db: Session, user: User, ex: Exercise, at: datetime) -> Attempt:
+    a = Attempt(
+        user_id=user.id,
+        exercise_id=ex.id,
+        user_answer="a",
+        is_correct=True,
+        attempted_at=at,
+    )
+    db.add(a)
+    db.flush()
+    return a
+
+
+def _make_payment(
+    db: Session,
+    user: User,
+    amount: float = 9.99,
+    paid_at: datetime | None = None,
+    status: PaymentStatus = PaymentStatus.COMPLETED,
+) -> Payment:
+    p = Payment(
+        user_id=user.id,
+        amount_usd=amount,
+        status=status,
+        provider_payment_id=f"test-{uuid.uuid4()}",
+        paid_at=paid_at or _now(),
+    )
+    db.add(p)
+    db.flush()
+    return p
+
+
+def _make_subscription(
+    db: Session,
+    user: User,
+    status: SubscriptionStatusEnum,
+    start_date: datetime | None = None,
+    end_date: datetime | None = None,
+    updated_at: datetime | None = None,
+) -> Subscription:
+    sub = Subscription(
+        user_id=user.id,
+        status=status,
+        start_date=start_date or _now(),
+        end_date=end_date,
+        provider_subscription_id=f"test-{uuid.uuid4()}",
+    )
+    db.add(sub)
+    db.flush()
+    if updated_at is not None:
+        db.execute(
+            text("UPDATE subscriptions SET updated_at = :ts WHERE id = :id"),
+            {"ts": updated_at, "id": str(sub.id)},
+        )
+        db.flush()
+    return sub
 
 
 def _make_client(db: Session, user: User) -> TestClient:
@@ -67,14 +173,20 @@ def _clear() -> None:
     app.dependency_overrides.clear()
 
 
+def _get(db: Session, user: User) -> dict:
+    client = _make_client(db, user)
+    resp = client.get("/api/v1/admin/analytics")
+    _clear()
+    assert resp.status_code == 200
+    return resp.json()
+
+
 # ---------------------------------------------------------------------------
-# Test classes
+# Auth
 # ---------------------------------------------------------------------------
 
 
 class TestAdminAnalyticsAuth:
-    """Authentication and authorisation guards."""
-
     def test_unauthenticated_returns_401(self, auth_db: Session) -> None:
         app.dependency_overrides[get_db] = lambda: auth_db
         client = TestClient(app)
@@ -97,17 +209,16 @@ class TestAdminAnalyticsAuth:
         assert resp.status_code == 200
 
 
-class TestAdminAnalyticsShape:
-    """Response payload has the expected top-level keys and nested shapes."""
+# ---------------------------------------------------------------------------
+# Shape
+# ---------------------------------------------------------------------------
 
+
+class TestAdminAnalyticsShape:
     @pytest.fixture(autouse=True)
     def setup(self, db: Session) -> Generator[None, None, None]:
         admin = _make_user(db, email="shape_admin@test.com", is_admin=True)
-        client = _make_client(db, admin)
-        resp = client.get("/api/v1/admin/analytics")
-        _clear()
-        assert resp.status_code == 200
-        self.payload = resp.json()
+        self.payload = _get(db, admin)
         yield
 
     def test_has_generated_at(self) -> None:
@@ -153,8 +264,11 @@ class TestAdminAnalyticsShape:
             assert key in self.payload, f"missing key: {key}"
 
     def test_subscription_breakdown_has_free_trial_paid(self) -> None:
-        sb = self.payload["subscription_breakdown"]
-        assert set(sb.keys()) == {"free", "trial", "paid"}
+        assert set(self.payload["subscription_breakdown"].keys()) == {
+            "free",
+            "trial",
+            "paid",
+        }
 
     def test_signups_by_day_is_30_entries(self) -> None:
         assert len(self.payload["signups_by_day"]) == 30
@@ -165,146 +279,446 @@ class TestAdminAnalyticsShape:
     def test_revenue_by_day_is_30_entries(self) -> None:
         assert len(self.payload["revenue_by_day"]) == 30
 
-    def test_daily_count_entries_have_date_and_count(self) -> None:
+    def test_daily_count_entry_shape(self) -> None:
         entry = self.payload["signups_by_day"][0]
-        assert "date" in entry
-        assert "count" in entry
+        assert "date" in entry and "count" in entry
 
-    def test_daily_revenue_entries_have_date_and_revenue_usd(self) -> None:
+    def test_daily_revenue_entry_shape(self) -> None:
         entry = self.payload["revenue_by_day"][0]
-        assert "date" in entry
-        assert "revenue_usd" in entry
+        assert "date" in entry and "revenue_usd" in entry
 
 
-class TestAdminAnalyticsMetrics:
-    """Metric values reflect the data seeded in the test database."""
+# ---------------------------------------------------------------------------
+# Exact metric values
+# ---------------------------------------------------------------------------
 
-    def test_total_users_counts_all_users(self, db: Session) -> None:
-        admin = _make_user(db, email="mu_admin@test.com", is_admin=True)
-        _make_user(db, email="mu_u1@test.com")
-        _make_user(db, email="mu_u2@test.com")
 
-        client = _make_client(db, admin)
-        payload = client.get("/api/v1/admin/analytics").json()
-        _clear()
+class TestAdminMetricsExact:
+    """
+    Each test seeds exactly the data it needs and asserts exact values.
+    Because each test runs in a rolled-back transaction, the DB is empty
+    at the start of every test.
+    """
 
-        # At least 3 users exist (admin + 2); exact count depends on other fixtures
-        assert payload["total_users"] >= 3
+    # ---- total_users --------------------------------------------------------
 
-    def test_subscription_breakdown_counts_match(self, db: Session) -> None:
-        admin = _make_user(db, email="sb_admin@test.com", is_admin=True)
+    def test_total_users_exact(self, db: Session) -> None:
+        admin = _make_user(db, email="tu_admin@x.com", is_admin=True)
+        _make_user(db, email="tu_u1@x.com")
+        _make_user(db, email="tu_u2@x.com")
+        payload = _get(db, admin)
+        assert payload["total_users"] == 3
+
+    # ---- DAU / WAU / MAU ----------------------------------------------------
+
+    def test_dau_only_counts_today(self, db: Session) -> None:
+        admin = _make_user(db, email="dau_admin@x.com", is_admin=True)
+        u_today = _make_user(db, email="dau_today@x.com")
+        u_yesterday = _make_user(db, email="dau_yesterday@x.com")
+        ex = _make_exercise(db)
+        _make_attempt(db, u_today, ex, _now())
+        _make_attempt(db, u_yesterday, ex, _now() - timedelta(days=1))
+        payload = _get(db, admin)
+        assert payload["dau"] == 1
+
+    def test_wau_counts_last_7_days_only(self, db: Session) -> None:
+        admin = _make_user(db, email="wau_admin@x.com", is_admin=True)
+        u_in = _make_user(db, email="wau_in@x.com")
+        u_out = _make_user(db, email="wau_out@x.com")
+        ex = _make_exercise(db)
+        _make_attempt(db, u_in, ex, _now() - timedelta(days=6))
+        _make_attempt(db, u_out, ex, _now() - timedelta(days=8))
+        payload = _get(db, admin)
+        assert payload["wau"] == 1
+
+    def test_mau_counts_last_30_days_only(self, db: Session) -> None:
+        admin = _make_user(db, email="mau_admin@x.com", is_admin=True)
+        u_in = _make_user(db, email="mau_in@x.com")
+        u_out = _make_user(db, email="mau_out@x.com")
+        ex = _make_exercise(db)
+        _make_attempt(db, u_in, ex, _now() - timedelta(days=29))
+        _make_attempt(db, u_out, ex, _now() - timedelta(days=31))
+        payload = _get(db, admin)
+        assert payload["mau"] == 1
+
+    def test_dau_deduplicates_multiple_attempts_same_user(self, db: Session) -> None:
+        admin = _make_user(db, email="dau_dedup_admin@x.com", is_admin=True)
+        u = _make_user(db, email="dau_dedup@x.com")
+        ex = _make_exercise(db)
+        _make_attempt(db, u, ex, _now())
+        _make_attempt(db, u, ex, _now())
+        payload = _get(db, admin)
+        assert payload["dau"] == 1
+
+    # ---- new_users_last_30d -------------------------------------------------
+
+    def test_new_users_last_30d_excludes_older_users(self, db: Session) -> None:
+        admin = _make_user(db, email="nu_admin@x.com", is_admin=True)
+        _make_user(db, email="nu_recent@x.com")
+        old = _make_user(db, email="nu_old@x.com")
+        _set_created_at(db, old, _now() - timedelta(days=31))
+        # admin and recent were created now (within 30d); old is outside
+        payload = _get(db, admin)
+        assert payload["new_users_last_30d"] == 2  # admin + recent
+
+    # ---- D7 / D14 / D21 retention -------------------------------------------
+
+    def test_d7_retention_pct_exact(self, db: Session) -> None:
+        # Cohort: signed up 14–7 days ago. 2 users in cohort, 1 retained.
+        admin = _make_user(db, email="d7_admin@x.com", is_admin=True)
+        retained = _make_user(db, email="d7_retained@x.com")
+        churned = _make_user(db, email="d7_churned@x.com")
+        # Place both users in the cohort window (10 days ago → within 14-7 range)
+        _set_created_at(db, retained, _now() - timedelta(days=10))
+        _set_created_at(db, churned, _now() - timedelta(days=10))
+        # Only retained made an attempt in the last 7 days
+        ex = _make_exercise(db)
+        _make_attempt(db, retained, ex, _now() - timedelta(days=3))
+        payload = _get(db, admin)
+        assert payload["d7_retention_pct"] == 50.0
+
+    def test_d7_retention_pct_zero_when_no_cohort(self, db: Session) -> None:
+        admin = _make_user(db, email="d7z_admin@x.com", is_admin=True)
+        payload = _get(db, admin)
+        assert payload["d7_retention_pct"] == 0.0
+
+    def test_d14_retention_pct_exact(self, db: Session) -> None:
+        # Cohort: signed up 28–14 days ago. 2 users, 1 retained in last 14 days.
+        admin = _make_user(db, email="d14_admin@x.com", is_admin=True)
+        retained = _make_user(db, email="d14_retained@x.com")
+        churned = _make_user(db, email="d14_churned@x.com")
+        _set_created_at(db, retained, _now() - timedelta(days=20))
+        _set_created_at(db, churned, _now() - timedelta(days=20))
+        ex = _make_exercise(db)
+        _make_attempt(db, retained, ex, _now() - timedelta(days=10))
+        payload = _get(db, admin)
+        assert payload["d14_retention_pct"] == 50.0
+
+    def test_d21_retention_pct_exact(self, db: Session) -> None:
+        # Cohort: signed up 42–21 days ago. 2 users, 1 retained in last 21 days.
+        admin = _make_user(db, email="d21_admin@x.com", is_admin=True)
+        retained = _make_user(db, email="d21_retained@x.com")
+        churned = _make_user(db, email="d21_churned@x.com")
+        _set_created_at(db, retained, _now() - timedelta(days=30))
+        _set_created_at(db, churned, _now() - timedelta(days=30))
+        ex = _make_exercise(db)
+        _make_attempt(db, retained, ex, _now() - timedelta(days=15))
+        payload = _get(db, admin)
+        assert payload["d21_retention_pct"] == 50.0
+
+    # ---- subscription_breakdown ---------------------------------------------
+
+    def test_subscription_breakdown_exact(self, db: Session) -> None:
+        admin = _make_user(db, email="sb_admin@x.com", is_admin=True)
         _make_user(
-            db,
-            email="sb_paid@test.com",
-            subscription_status=SubscriptionStatus.PAID,
+            db, email="sb_free1@x.com", subscription_status=SubscriptionStatus.FREE
         )
         _make_user(
-            db,
-            email="sb_trial@test.com",
-            subscription_status=SubscriptionStatus.TRIAL,
+            db, email="sb_free2@x.com", subscription_status=SubscriptionStatus.FREE
         )
-
-        client = _make_client(db, admin)
-        payload = client.get("/api/v1/admin/analytics").json()
-        _clear()
-
+        _make_user(
+            db, email="sb_trial@x.com", subscription_status=SubscriptionStatus.TRIAL
+        )
+        _make_user(
+            db, email="sb_paid@x.com", subscription_status=SubscriptionStatus.PAID
+        )
+        payload = _get(db, admin)
         sb = payload["subscription_breakdown"]
-        assert sb["paid"] >= 1
-        assert sb["trial"] >= 1
+        # admin counts as free (default)
+        assert sb["free"] == 3
+        assert sb["trial"] == 1
+        assert sb["paid"] == 1
 
-    def test_dau_counts_users_who_attempted_today(self, db: Session) -> None:
-        from datetime import datetime, timezone
+    # ---- trial_to_paid_pct --------------------------------------------------
 
-        admin = _make_user(db, email="dau_admin@test.com", is_admin=True)
-        user = _make_user(db, email="dau_user@test.com")
+    def test_trial_to_paid_pct_exact(self, db: Session) -> None:
+        # 2 users ever trialled, 1 completed a payment → 50%
+        admin = _make_user(db, email="ttp_admin@x.com", is_admin=True)
+        u1 = _make_user(db, email="ttp_u1@x.com")
+        u2 = _make_user(db, email="ttp_u2@x.com")
+        _make_subscription(db, u1, SubscriptionStatusEnum.TRIAL)
+        _make_subscription(db, u2, SubscriptionStatusEnum.TRIAL)
+        _make_payment(db, u1)
+        payload = _get(db, admin)
+        assert payload["trial_to_paid_pct"] == 50.0
 
-        # Create a minimal exercise to attach the attempt to
-        topic = Topic(
-            title="DAU Topic",
-            slug="dau-topic",
-            order_index=99,
-            level=CEFRLevel.A1,
-        )
-        db.add(topic)
-        db.flush()
-        lesson = Lesson(
-            topic_id=topic.id,
-            title="DAU Lesson",
-            slug="dau-lesson",
-            difficulty_level=1,
-        )
-        db.add(lesson)
-        db.flush()
-        exercise = Exercise(
-            lesson_id=lesson.id,
-            type=ExerciseType.FILL_GAP,
-            question="Test?",
-            correct_answer="test",
-        )
-        db.add(exercise)
-        db.flush()
+    def test_trial_to_paid_pct_zero_when_no_trials(self, db: Session) -> None:
+        admin = _make_user(db, email="ttp0_admin@x.com", is_admin=True)
+        payload = _get(db, admin)
+        assert payload["trial_to_paid_pct"] == 0.0
 
-        attempt = Attempt(
-            user_id=user.id,
-            exercise_id=exercise.id,
-            user_answer="test",
-            is_correct=True,
-            attempted_at=datetime.now(timezone.utc),
-        )
-        db.add(attempt)
-        db.flush()
+    # ---- intent / almost-buyer ----------------------------------------------
 
-        client = _make_client(db, admin)
-        payload = client.get("/api/v1/admin/analytics").json()
-        _clear()
-
-        assert payload["dau"] >= 1
-
-    def test_intent_not_paid_counts_correctly(self, db: Session) -> None:
-        from datetime import datetime, timezone
-
-        admin = _make_user(db, email="inp_admin@test.com", is_admin=True)
-
-        # User with buyer_intent_at set but still free
-        buyer = User(
-            id=uuid.uuid4(),
-            email="inp_buyer@test.com",
-            is_admin=False,
-            subscription_status=SubscriptionStatus.FREE,
-            buyer_intent_at=datetime.now(timezone.utc),
-        )
-        db.add(buyer)
-        db.flush()
-
-        client = _make_client(db, admin)
-        payload = client.get("/api/v1/admin/analytics").json()
-        _clear()
-
-        assert payload["intent_not_paid"] >= 1
-
-    def test_revenue_last_30d_includes_completed_payments(self, db: Session) -> None:
-        from datetime import datetime, timezone
-
-        admin = _make_user(db, email="rev_admin@test.com", is_admin=True)
-        payer = _make_user(
+    def test_intent_not_paid_exact(self, db: Session) -> None:
+        admin = _make_user(db, email="inp_admin@x.com", is_admin=True)
+        _make_user(db, email="inp_buyer@x.com", buyer_intent_at=_now())
+        _make_user(db, email="inp_no_intent@x.com")
+        # paid user with intent should not count
+        _make_user(
             db,
-            email="rev_payer@test.com",
+            email="inp_paid@x.com",
             subscription_status=SubscriptionStatus.PAID,
+            buyer_intent_at=_now(),
+        )
+        payload = _get(db, admin)
+        assert payload["intent_not_paid"] == 1
+
+    def test_almost_buyer_not_paid_exact(self, db: Session) -> None:
+        admin = _make_user(db, email="abp_admin@x.com", is_admin=True)
+        _make_user(db, email="abp_buyer@x.com", almost_buyer_at=_now())
+        _make_user(db, email="abp_none@x.com")
+        _make_user(
+            db,
+            email="abp_paid@x.com",
+            subscription_status=SubscriptionStatus.PAID,
+            almost_buyer_at=_now(),
+        )
+        payload = _get(db, admin)
+        assert payload["almost_buyer_not_paid"] == 1
+
+    # ---- cancellations ------------------------------------------------------
+
+    def test_cancellations_last_30d_exact(self, db: Session) -> None:
+        admin = _make_user(db, email="cl30_admin@x.com", is_admin=True)
+        u_recent = _make_user(db, email="cl30_recent@x.com")
+        u_old = _make_user(db, email="cl30_old@x.com")
+        # Recent cancellation (updated_at defaults to now → within 30d)
+        _make_subscription(db, u_recent, SubscriptionStatusEnum.CANCELED)
+        # Old cancellation (updated_at set to 40 days ago)
+        _make_subscription(
+            db,
+            u_old,
+            SubscriptionStatusEnum.CANCELED,
+            updated_at=_now() - timedelta(days=40),
+        )
+        payload = _get(db, admin)
+        assert payload["cancellations_last_30d"] == 1
+
+    def test_cancellations_total_exact(self, db: Session) -> None:
+        admin = _make_user(db, email="ct_admin@x.com", is_admin=True)
+        u1 = _make_user(db, email="ct_u1@x.com")
+        u2 = _make_user(db, email="ct_u2@x.com")
+        _make_subscription(db, u1, SubscriptionStatusEnum.CANCELED)
+        _make_subscription(db, u2, SubscriptionStatusEnum.CANCELED)
+        payload = _get(db, admin)
+        assert payload["cancellations_total"] == 2
+
+    def test_cancellations_pct_of_ever_paid(self, db: Session) -> None:
+        # 1 cancellation, 2 ever-paid users → 50%
+        admin = _make_user(db, email="cpct_admin@x.com", is_admin=True)
+        u1 = _make_user(db, email="cpct_u1@x.com")
+        u2 = _make_user(db, email="cpct_u2@x.com")
+        _make_payment(db, u1)
+        _make_payment(db, u2)
+        _make_subscription(db, u1, SubscriptionStatusEnum.CANCELED)
+        payload = _get(db, admin)
+        assert payload["cancellations_total_pct"] == 50.0
+
+    def test_cancellations_pct_zero_when_no_payments(self, db: Session) -> None:
+        admin = _make_user(db, email="cpct0_admin@x.com", is_admin=True)
+        u = _make_user(db, email="cpct0_u@x.com")
+        _make_subscription(db, u, SubscriptionStatusEnum.CANCELED)
+        payload = _get(db, admin)
+        assert payload["cancellations_total_pct"] == 0.0
+
+    # ---- monthly churn / retention ------------------------------------------
+
+    def test_monthly_churn_rate_pct_exact(self, db: Session) -> None:
+        # 1 paid user + 1 cancellation in 30d → churn = 1 / (1+1) * 100 = 50%
+        admin = _make_user(db, email="mcr_admin@x.com", is_admin=True)
+        _make_user(
+            db, email="mcr_paid@x.com", subscription_status=SubscriptionStatus.PAID
+        )
+        churned = _make_user(db, email="mcr_churned@x.com")
+        _make_subscription(db, churned, SubscriptionStatusEnum.CANCELED)
+        payload = _get(db, admin)
+        assert payload["monthly_churn_rate_pct"] == 50.0
+
+    def test_monthly_retention_rate_pct_is_complement_of_churn(
+        self, db: Session
+    ) -> None:
+        admin = _make_user(db, email="mrr_admin@x.com", is_admin=True)
+        _make_user(
+            db, email="mrr_paid@x.com", subscription_status=SubscriptionStatus.PAID
+        )
+        churned = _make_user(db, email="mrr_churned@x.com")
+        _make_subscription(db, churned, SubscriptionStatusEnum.CANCELED)
+        payload = _get(db, admin)
+        assert payload["monthly_retention_rate_pct"] == round(
+            100.0 - payload["monthly_churn_rate_pct"], 1
         )
 
-        payment = Payment(
-            user_id=payer.id,
-            amount_usd=9.99,
-            status=PaymentStatus.COMPLETED,
-            provider_payment_id=f"test-{uuid.uuid4()}",
-            paid_at=datetime.now(timezone.utc),
+    def test_monthly_churn_zero_with_no_cancellations(self, db: Session) -> None:
+        admin = _make_user(db, email="mcr0_admin@x.com", is_admin=True)
+        _make_user(
+            db, email="mcr0_paid@x.com", subscription_status=SubscriptionStatus.PAID
         )
-        db.add(payment)
-        db.flush()
+        payload = _get(db, admin)
+        assert payload["monthly_churn_rate_pct"] == 0.0
+        assert payload["monthly_retention_rate_pct"] == 100.0
 
-        client = _make_client(db, admin)
-        payload = client.get("/api/v1/admin/analytics").json()
-        _clear()
+    # ---- avg_subscription_days ----------------------------------------------
 
-        assert payload["revenue_last_30d_usd"] >= 9.99
-        assert payload["payments_last_30d"] >= 1
+    def test_avg_subscription_days_exact(self, db: Session) -> None:
+        admin = _make_user(db, email="asd_admin@x.com", is_admin=True)
+        u = _make_user(db, email="asd_u@x.com")
+        start = _now() - timedelta(days=30)
+        end = _now() - timedelta(days=10)  # 20 days
+        _make_subscription(
+            db, u, SubscriptionStatusEnum.CANCELED, start_date=start, end_date=end
+        )
+        payload = _get(db, admin)
+        assert payload["avg_subscription_days"] == 20.0
+
+    def test_avg_subscription_days_zero_when_no_canceled_subs(
+        self, db: Session
+    ) -> None:
+        admin = _make_user(db, email="asd0_admin@x.com", is_admin=True)
+        payload = _get(db, admin)
+        assert payload["avg_subscription_days"] == 0.0
+
+    # ---- revenue metrics ----------------------------------------------------
+
+    def test_revenue_last_30d_includes_only_recent_completed(self, db: Session) -> None:
+        admin = _make_user(db, email="rev_admin@x.com", is_admin=True)
+        u = _make_user(
+            db, email="rev_u@x.com", subscription_status=SubscriptionStatus.PAID
+        )
+        _make_payment(db, u, amount=10.00, paid_at=_now() - timedelta(days=5))
+        _make_payment(db, u, amount=20.00, paid_at=_now() - timedelta(days=40))
+        _make_payment(db, u, amount=5.00, status=PaymentStatus.FAILED)
+        payload = _get(db, admin)
+        assert payload["revenue_last_30d_usd"] == 10.00
+
+    def test_payments_last_30d_exact(self, db: Session) -> None:
+        admin = _make_user(db, email="pld_admin@x.com", is_admin=True)
+        u = _make_user(db, email="pld_u@x.com")
+        _make_payment(db, u, paid_at=_now() - timedelta(days=5))
+        _make_payment(db, u, paid_at=_now() - timedelta(days=5))
+        _make_payment(db, u, paid_at=_now() - timedelta(days=40))
+        payload = _get(db, admin)
+        assert payload["payments_last_30d"] == 2
+
+    def test_revenue_total_usd_sums_all_completed(self, db: Session) -> None:
+        admin = _make_user(db, email="rtot_admin@x.com", is_admin=True)
+        u = _make_user(db, email="rtot_u@x.com")
+        _make_payment(db, u, amount=10.00, paid_at=_now() - timedelta(days=5))
+        _make_payment(db, u, amount=20.00, paid_at=_now() - timedelta(days=40))
+        _make_payment(db, u, amount=5.00, status=PaymentStatus.FAILED)
+        payload = _get(db, admin)
+        assert payload["revenue_total_usd"] == 30.00
+
+    def test_revenue_by_day_contains_entry_for_today(self, db: Session) -> None:
+        admin = _make_user(db, email="rbd_admin@x.com", is_admin=True)
+        u = _make_user(db, email="rbd_u@x.com")
+        _make_payment(db, u, amount=7.50, paid_at=_now())
+        payload = _get(db, admin)
+        today_str = datetime.now(timezone.utc).date().isoformat()
+        today_entry = next(
+            (e for e in payload["revenue_by_day"] if e["date"] == today_str), None
+        )
+        assert today_entry is not None
+        assert today_entry["revenue_usd"] == 7.5
+
+    # ---- ARPU and LTV -------------------------------------------------------
+
+    def test_arpu_usd_exact(self, db: Session) -> None:
+        # 2 paid users, $20 revenue in 30d → ARPU = $10
+        admin = _make_user(db, email="arpu_admin@x.com", is_admin=True)
+        u1 = _make_user(
+            db, email="arpu_u1@x.com", subscription_status=SubscriptionStatus.PAID
+        )
+        u2 = _make_user(
+            db, email="arpu_u2@x.com", subscription_status=SubscriptionStatus.PAID
+        )
+        _make_payment(db, u1, amount=10.00)
+        _make_payment(db, u2, amount=10.00)
+        payload = _get(db, admin)
+        assert payload["arpu_usd"] == 10.00
+
+    def test_arpu_zero_when_no_paid_users(self, db: Session) -> None:
+        admin = _make_user(db, email="arpu0_admin@x.com", is_admin=True)
+        payload = _get(db, admin)
+        assert payload["arpu_usd"] == 0.0
+
+    def test_ltv_usd_exact(self, db: Session) -> None:
+        # 1 paid user, $10 revenue → ARPU = $10
+        # 1 cancellation in 30d → churn = 1/(1+1)*100 = 50%
+        # LTV = 10 / 0.5 = $20
+        admin = _make_user(db, email="ltv_admin@x.com", is_admin=True)
+        paid = _make_user(
+            db, email="ltv_paid@x.com", subscription_status=SubscriptionStatus.PAID
+        )
+        churned = _make_user(db, email="ltv_churned@x.com")
+        _make_payment(db, paid, amount=10.00)
+        _make_subscription(db, churned, SubscriptionStatusEnum.CANCELED)
+        payload = _get(db, admin)
+        assert payload["ltv_usd"] == 20.00
+
+    def test_ltv_usd_zero_when_no_churn(self, db: Session) -> None:
+        admin = _make_user(db, email="ltv0_admin@x.com", is_admin=True)
+        paid = _make_user(
+            db, email="ltv0_paid@x.com", subscription_status=SubscriptionStatus.PAID
+        )
+        _make_payment(db, paid, amount=10.00)
+        payload = _get(db, admin)
+        assert payload["ltv_usd"] == 0.0
+
+    # ---- active users -------------------------------------------------------
+
+    def test_active_users_count_exact(self, db: Session) -> None:
+        admin = _make_user(db, email="au_admin@x.com", is_admin=True)
+        active = _make_user(db, email="au_active@x.com")
+        _make_user(db, email="au_inactive@x.com")
+        ex = _make_exercise(db)
+        _make_attempt(
+            db, active, ex, _now() - timedelta(days=60)
+        )  # old but still counts
+        payload = _get(db, admin)
+        assert payload["active_users_count"] == 1
+
+    def test_active_users_pct_exact(self, db: Session) -> None:
+        # 3 total users, 1 active → 33.3%
+        admin = _make_user(db, email="aupct_admin@x.com", is_admin=True)
+        active = _make_user(db, email="aupct_active@x.com")
+        _make_user(db, email="aupct_inactive@x.com")
+        ex = _make_exercise(db)
+        _make_attempt(db, active, ex, _now())
+        payload = _get(db, admin)
+        assert payload["active_users_count"] == 1
+        assert payload["active_users_pct"] == round(1 / 3 * 100, 1)
+
+    # ---- time-series charts -------------------------------------------------
+
+    def test_signups_by_day_counts_todays_signup(self, db: Session) -> None:
+        admin = _make_user(db, email="sbd_admin@x.com", is_admin=True)
+        # admin was created today; check today's entry
+        today_str = datetime.now(timezone.utc).date().isoformat()
+        payload = _get(db, admin)
+        today_entry = next(
+            (e for e in payload["signups_by_day"] if e["date"] == today_str), None
+        )
+        assert today_entry is not None
+        assert today_entry["count"] >= 1
+
+    def test_attempts_by_day_counts_todays_attempts(self, db: Session) -> None:
+        admin = _make_user(db, email="abd_admin@x.com", is_admin=True)
+        u = _make_user(db, email="abd_u@x.com")
+        ex = _make_exercise(db)
+        _make_attempt(db, u, ex, _now())
+        _make_attempt(db, u, ex, _now())
+        today_str = datetime.now(timezone.utc).date().isoformat()
+        payload = _get(db, admin)
+        today_entry = next(
+            (e for e in payload["attempts_by_day"] if e["date"] == today_str), None
+        )
+        assert today_entry is not None
+        assert today_entry["count"] == 2
+
+    def test_signups_by_day_excludes_old_signups(self, db: Session) -> None:
+        admin = _make_user(db, email="sbdold_admin@x.com", is_admin=True)
+        old = _make_user(db, email="sbdold_u@x.com")
+        _set_created_at(db, old, _now() - timedelta(days=40))
+        payload = _get(db, admin)
+        total = sum(e["count"] for e in payload["signups_by_day"])
+        assert total == 1  # only admin (created today)
