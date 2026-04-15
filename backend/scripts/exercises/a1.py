@@ -991,6 +991,45 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "softwere developer",
+                "correct_answer": "software developer",
+                "explanation": "'Software' is spelled s-o-f-t-w-a-r-e.",
+                "translations": {
+                    "es": {"question": "softwere developer"},
+                },
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "frontend",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "Frontend is the part of the app that users see.",
+                    "example": "The frontend shows the UI.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "backend",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "Backend is the part of the app that works on the server.",
+                    "example": "The backend processes data.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "manager",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A manager is a person who leads a team.",
+                    "example": "The manager works with the team.",
+                },
+                "correct_answer": "understood",
+            },
+            {
                 "type": ExerciseType.VOCABULARY,
                 "question": "product manager",
                 "options": {
@@ -1015,6 +1054,33 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         }
                     },
                 },
+            },
+            {
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "produt manager",
+                "correct_answer": "product manager",
+                "explanation": "'Product' is spelled p-r-o-d-u-c-t.",
+            },
+            {
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which one does NOT belong?",
+                "options": [
+                    "Backend developer",
+                    "Frontend developer",
+                    "Product manager",
+                ],
+                "correct_answer": "Product manager",
+                "explanation": "Frontend and backend developers write code. A product manager does not write code.",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "design",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To design means to plan how something looks or works.",
+                    "example": "I design an app.",
+                },
+                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -1043,8 +1109,97 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "UX desiner",
+                "correct_answer": "UX designer",
+                "explanation": "'Designer' is spelled d-e-s-i-g-n-e-r.",
+            },
+            {
                 "type": ExerciseType.VOCABULARY,
-                "question": "QA",
+                "question": "machine",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A machine is a device that does work.",
+                    "example": "A computer is a machine.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "learn",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To learn means to get knowledge or a new skill.",
+                    "example": "I learn English.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "engineer",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "An engineer is a person who builds or creates systems.",
+                    "example": "The engineer works on the system.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "machine learning engineer",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A machine learning engineer works with models and data.",
+                    "example": "The machine learning engineer builds models.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "data",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "Data is information used by a computer.",
+                    "example": "The app uses data.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "data scientist",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A data scientist works with data to find insights.",
+                    "example": "The data scientist analyzes data.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.MATCHING,
+                "question": "Match the words to build roles.",
+                "options": {
+                    "pairs": [
+                        {"left": "Frontend", "right": "developer"},
+                        {"left": "Backend", "right": "developer"},
+                        {"left": "Engineering", "right": "manager"},
+                        {"left": "Data", "right": "scientist"},
+                    ]
+                },
+                "correct_answer": "matched",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "quality",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "Quality is how good something is.",
+                    "example": "The app has good quality.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "Quality Assurance",
                 "options": {
                     "word_type": "noun",
                     "meaning": "A QA tests the software to find bugs before release.",
@@ -1067,6 +1222,22 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         }
                     },
                 },
+            },
+            {
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "QA enginer",
+                "correct_answer": "QA engineer",
+                "explanation": "'Engineer' is spelled e-n-g-i-n-e-e-r.",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "boss",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A boss is the person who is in charge of you at work.",
+                    "example": "My boss gives me tasks.",
+                },
+                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -1095,6 +1266,12 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "engeneering manager",
+                "correct_answer": "engineering manager",
+                "explanation": "'Engineering' is spelled e-n-g-i-n-e-e-r-i-n-g.",
+            },
+            {
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Who is NOT part of a development team?",
                 "options": {
@@ -1107,6 +1284,69 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
                 "correct_answer": "b",
                 "explanation": "An accountant works in finance, not in software development teams.",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "employee",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "An employee is a person who works for a company.",
+                    "example": "The employee works in a team.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "empleado",
+                            "meaning": "Un empleado es una persona que trabaja para una empresa.",
+                            "example": "The employee works in a team.",
+                        }
+                    },
+                    "it": {
+                        "options": {
+                            "word": "dipendente",
+                            "meaning": "Un dipendente è una persona che lavora per un'azienda.",
+                            "example": "The employee works in a team.",
+                        }
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "colleague",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A colleague is a person you work with.",
+                    "example": "My colleague helps me with code.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "coworker",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A coworker is a person you work with.",
+                    "example": "My coworker is in a meeting.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "workmate",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A workmate is a person you work with.",
+                    "example": "My workmate works on the same project.",
+                },
+                "correct_answer": "understood",
+            },
+            {
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Which word is similar to 'colleague'?",
+                "options": ["coworker", "boss", "machine", "manager"],
+                "correct_answer": "coworker",
+                "explanation": "'Coworker', 'colleague', and 'workmate' all mean a person you work with.",
             },
         ],
         "Introductions": [

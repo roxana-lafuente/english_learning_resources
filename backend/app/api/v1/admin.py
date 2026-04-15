@@ -1,0 +1,305 @@
+"""
+Admin analytics endpoint.
+
+GET /api/v1/admin/analytics — returns engagement and conversion metrics.
+Requires a user with is_admin=True; all others receive 403.
+"""
+
+from datetime import date, datetime, timedelta, timezone
+
+from fastapi import APIRouter, Depends
+from pydantic import BaseModel
+from sqlalchemy import func
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.dependencies.auth import get_admin_user
+from app.models.attempt import Attempt
+from app.models.payment import Payment, PaymentStatus
+from app.models.subscription import Subscription, SubscriptionStatusEnum
+from app.models.user import SubscriptionStatus, User
+
+router = APIRouter(prefix="/api/v1/admin", tags=["admin"])
+
+
+# ---------------------------------------------------------------------------
+# Response schemas
+# ---------------------------------------------------------------------------
+
+
+class DailyCount(BaseModel):
+    date: str  # "YYYY-MM-DD"
+    count: int
+
+
+class DailyRevenue(BaseModel):
+    date: str  # "YYYY-MM-DD"
+    revenue_usd: float
+
+
+class SubscriptionBreakdown(BaseModel):
+    free: int
+    trial: int
+    paid: int
+
+
+class AdminAnalyticsOut(BaseModel):
+    generated_at: str  # ISO-8601 UTC timestamp
+
+    # --- Engagement ---
+    total_users: int
+    dau: int  # distinct users with an attempt today
+    wau: int  # distinct users with an attempt in the last 7 days
+    mau: int  # distinct users with an attempt in the last 30 days
+    new_users_last_30d: int
+    d7_retention_pct: float  # 0–100, 1 decimal place
+
+    signups_by_day: list[DailyCount]  # last 30 days
+    attempts_by_day: list[DailyCount]  # last 30 days
+
+    # --- Conversion ---
+    subscription_breakdown: SubscriptionBreakdown
+    trial_to_paid_pct: float  # % of users who ever trialled and then paid
+    intent_not_paid: int  # buyer_intent_at set, still free
+    almost_buyer_not_paid: int  # almost_buyer_at set, still free
+
+    revenue_last_30d_usd: float
+    payments_last_30d: int
+    revenue_by_day: list[DailyRevenue]  # last 30 days
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+
+def _date_str(d: date) -> str:
+    return d.isoformat()
+
+
+def _fill_days(
+    rows: list[tuple[date, int]],
+    days: int,
+    today: date,
+) -> list[DailyCount]:
+    """Return a DailyCount list for the last `days` days, filling gaps with 0."""
+    lookup = {row[0]: row[1] for row in rows}
+    return [
+        DailyCount(
+            date=_date_str(today - timedelta(days=days - 1 - i)),
+            count=lookup.get(today - timedelta(days=days - 1 - i), 0),
+        )
+        for i in range(days)
+    ]
+
+
+def _fill_revenue_days(
+    rows: list[tuple[date, float]],
+    days: int,
+    today: date,
+) -> list[DailyRevenue]:
+    lookup = {row[0]: float(row[1]) for row in rows}
+    return [
+        DailyRevenue(
+            date=_date_str(today - timedelta(days=days - 1 - i)),
+            revenue_usd=lookup.get(today - timedelta(days=days - 1 - i), 0.0),
+        )
+        for i in range(days)
+    ]
+
+
+# ---------------------------------------------------------------------------
+# Endpoint
+# ---------------------------------------------------------------------------
+
+
+@router.get("/analytics", response_model=AdminAnalyticsOut)
+def get_analytics(
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> AdminAnalyticsOut:
+    now = datetime.now(timezone.utc)
+    today = now.date()
+    window_30 = now - timedelta(days=30)
+    window_7 = now - timedelta(days=7)
+
+    # ---- Total users -------------------------------------------------------
+    total_users: int = db.query(func.count(User.id)).scalar() or 0
+
+    # ---- DAU / WAU / MAU ---------------------------------------------------
+    dau: int = (
+        db.query(func.count(func.distinct(Attempt.user_id)))
+        .filter(func.date(Attempt.attempted_at) == today)
+        .scalar()
+        or 0
+    )
+    wau: int = (
+        db.query(func.count(func.distinct(Attempt.user_id)))
+        .filter(Attempt.attempted_at >= window_7)
+        .scalar()
+        or 0
+    )
+    mau: int = (
+        db.query(func.count(func.distinct(Attempt.user_id)))
+        .filter(Attempt.attempted_at >= window_30)
+        .scalar()
+        or 0
+    )
+
+    # ---- New users last 30 days --------------------------------------------
+    new_users_last_30d: int = (
+        db.query(func.count(User.id)).filter(User.created_at >= window_30).scalar() or 0
+    )
+
+    # ---- D7 retention ------------------------------------------------------
+    # Cohort: users who signed up 14–7 days ago.
+    # Retained: those who also made an attempt in the last 7 days.
+    cohort_start = now - timedelta(days=14)
+    cohort_end = now - timedelta(days=7)
+    cohort_size: int = (
+        db.query(func.count(User.id))
+        .filter(User.created_at >= cohort_start, User.created_at < cohort_end)
+        .scalar()
+        or 0
+    )
+    retained: int = 0
+    if cohort_size > 0:
+        retained = (
+            db.query(func.count(func.distinct(Attempt.user_id)))
+            .join(User, User.id == Attempt.user_id)
+            .filter(
+                User.created_at >= cohort_start,
+                User.created_at < cohort_end,
+                Attempt.attempted_at >= window_7,
+            )
+            .scalar()
+            or 0
+        )
+    d7_retention_pct = round(retained / cohort_size * 100, 1) if cohort_size else 0.0
+
+    # ---- Daily signups (last 30 days) --------------------------------------
+    signup_rows: list[tuple[date, int]] = (
+        db.query(
+            func.date(User.created_at).label("day"), func.count(User.id).label("cnt")
+        )
+        .filter(User.created_at >= window_30)
+        .group_by(func.date(User.created_at))
+        .all()
+    )
+    signups_by_day = _fill_days(signup_rows, 30, today)
+
+    # ---- Daily attempts (last 30 days) -------------------------------------
+    attempt_rows: list[tuple[date, int]] = (
+        db.query(
+            func.date(Attempt.attempted_at).label("day"),
+            func.count(Attempt.id).label("cnt"),
+        )
+        .filter(Attempt.attempted_at >= window_30)
+        .group_by(func.date(Attempt.attempted_at))
+        .all()
+    )
+    attempts_by_day = _fill_days(attempt_rows, 30, today)
+
+    # ---- Subscription breakdown --------------------------------------------
+    sub_rows = (
+        db.query(User.subscription_status, func.count(User.id))
+        .group_by(User.subscription_status)
+        .all()
+    )
+    sub_map = {(s.value if s is not None else "free"): c for s, c in sub_rows}
+    breakdown = SubscriptionBreakdown(
+        free=sub_map.get("free", 0),
+        trial=sub_map.get("trial", 0),
+        paid=sub_map.get("paid", 0),
+    )
+
+    # ---- Trial → paid conversion -------------------------------------------
+    ever_trialled: int = (
+        db.query(func.count(func.distinct(Subscription.user_id)))
+        .filter(Subscription.status == SubscriptionStatusEnum.TRIAL)
+        .scalar()
+        or 0
+    )
+    ever_paid: int = (
+        db.query(func.count(func.distinct(Payment.user_id)))
+        .filter(Payment.status == PaymentStatus.COMPLETED)
+        .scalar()
+        or 0
+    )
+    trial_to_paid_pct = (
+        round(ever_paid / ever_trialled * 100, 1) if ever_trialled else 0.0
+    )
+
+    # ---- High-intent users not yet converted --------------------------------
+    intent_not_paid: int = (
+        db.query(func.count(User.id))
+        .filter(
+            User.buyer_intent_at.isnot(None),
+            User.subscription_status == SubscriptionStatus.FREE,
+        )
+        .scalar()
+        or 0
+    )
+    almost_buyer_not_paid: int = (
+        db.query(func.count(User.id))
+        .filter(
+            User.almost_buyer_at.isnot(None),
+            User.subscription_status == SubscriptionStatus.FREE,
+        )
+        .scalar()
+        or 0
+    )
+
+    # ---- Revenue last 30 days ----------------------------------------------
+    rev_scalar = (
+        db.query(func.coalesce(func.sum(Payment.amount_usd), 0))
+        .filter(
+            Payment.status == PaymentStatus.COMPLETED,
+            Payment.paid_at >= window_30,
+        )
+        .scalar()
+    )
+    revenue_last_30d_usd = float(rev_scalar or 0)
+
+    payments_last_30d: int = (
+        db.query(func.count(Payment.id))
+        .filter(
+            Payment.status == PaymentStatus.COMPLETED,
+            Payment.paid_at >= window_30,
+        )
+        .scalar()
+        or 0
+    )
+
+    rev_rows: list[tuple[date, float]] = (
+        db.query(
+            func.date(Payment.paid_at).label("day"),
+            func.sum(Payment.amount_usd).label("rev"),
+        )
+        .filter(
+            Payment.status == PaymentStatus.COMPLETED,
+            Payment.paid_at >= window_30,
+        )
+        .group_by(func.date(Payment.paid_at))
+        .all()
+    )
+    revenue_by_day = _fill_revenue_days(rev_rows, 30, today)
+
+    return AdminAnalyticsOut(
+        generated_at=now.isoformat(),
+        total_users=total_users,
+        dau=dau,
+        wau=wau,
+        mau=mau,
+        new_users_last_30d=new_users_last_30d,
+        d7_retention_pct=d7_retention_pct,
+        signups_by_day=signups_by_day,
+        attempts_by_day=attempts_by_day,
+        subscription_breakdown=breakdown,
+        trial_to_paid_pct=trial_to_paid_pct,
+        intent_not_paid=intent_not_paid,
+        almost_buyer_not_paid=almost_buyer_not_paid,
+        revenue_last_30d_usd=revenue_last_30d_usd,
+        payments_last_30d=payments_last_30d,
+        revenue_by_day=revenue_by_day,
+    )

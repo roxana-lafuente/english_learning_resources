@@ -84,6 +84,9 @@ class User(Base, TimestampMixin):
     notifications_enabled: Mapped[bool] = mapped_column(
         default=True, nullable=False, server_default="true"
     )
+    is_admin: Mapped[bool] = mapped_column(
+        default=False, nullable=False, server_default="false"
+    )
     main_goal: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     subscription_status: Mapped[SubscriptionStatus] = mapped_column(
