@@ -76,9 +76,14 @@ async function injectSession(context: BrowserContext) {
  */
 async function mockLearnApi(
   page: Page,
-  opts: { streakBefore: StreakPayload; streakAfter: StreakPayload }
+  opts: {
+    streakBefore: StreakPayload;
+    streakAfter: StreakPayload;
+    completionResponse?: Record<string, unknown>;
+  }
 ) {
   let lessonCompleted = false;
+  const completionResponse = opts.completionResponse ?? {};
 
   // Topics list — returns updated completed_exercises after the lesson is done
   await page.route("**/api/v1/topics", (route) =>
@@ -114,7 +119,7 @@ async function mockLearnApi(
     `**/api/v1/topics/${TOPIC_SLUG}/lessons/${LESSON_SLUG}/complete`,
     (route) => {
       lessonCompleted = true;
-      route.fulfill({ status: 200, json: {} });
+      route.fulfill({ status: 200, json: completionResponse });
     }
   );
 
@@ -213,5 +218,58 @@ test.describe("Learn flow", () => {
     const updatedBadge = page.locator(".text-orange-600");
     await expect(updatedBadge).toBeVisible();
     await expect(updatedBadge).toContainText("1");
+  });
+
+  test("level-up modal appears when backend signals leveled_up", async ({
+    page,
+  }) => {
+    const noStreak: StreakPayload = {
+      current_streak: 0,
+      practiced_today: false,
+      week_practiced: Array(7).fill(false),
+    };
+    await mockLearnApi(page, {
+      streakBefore: noStreak,
+      streakAfter: noStreak,
+      completionResponse: { leveled_up: true, new_level: "A2" },
+    });
+
+    await page.goto("/learn");
+    await page.getByRole("link", { name: /daily standup/i }).click();
+    await page.getByRole("link", { name: /intro/i }).click();
+    await page.getByRole("button", { name: /finish/i }).click();
+
+    // Lesson completion screen is shown
+    await expect(page.getByText("Lesson complete!")).toBeVisible();
+
+    // Level-up modal appears on top
+    const modal = page.getByRole("dialog");
+    await expect(modal).toBeVisible();
+    await expect(modal.getByText("Level up")).toBeVisible();
+    await expect(modal.getByRole("heading", { name: "A2" })).toBeVisible();
+    await expect(modal.getByRole("button", { name: /Start A2/i })).toBeVisible();
+  });
+
+  test("level-up modal is not shown when backend does not signal leveled_up", async ({
+    page,
+  }) => {
+    const noStreak: StreakPayload = {
+      current_streak: 0,
+      practiced_today: false,
+      week_practiced: Array(7).fill(false),
+    };
+    await mockLearnApi(page, {
+      streakBefore: noStreak,
+      streakAfter: noStreak,
+      completionResponse: { leveled_up: false, new_level: null },
+    });
+
+    await page.goto("/learn");
+    await page.getByRole("link", { name: /daily standup/i }).click();
+    await page.getByRole("link", { name: /intro/i }).click();
+    await page.getByRole("button", { name: /finish/i }).click();
+
+    await expect(page.getByText("Lesson complete!")).toBeVisible();
+    await expect(page.getByRole("dialog")).not.toBeVisible();
   });
 });

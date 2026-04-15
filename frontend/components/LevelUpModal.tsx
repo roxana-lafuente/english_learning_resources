@@ -41,7 +41,7 @@ export default function LevelUpModal({ newLevel, onClose }: Props) {
         </p>
         <h2 className="text-4xl font-extrabold text-neutral-900 mb-1">{newLevel}</h2>
         <p className="text-[16px] text-neutral-500 mb-8">
-          You completed all the exercises for your level. Keep it up!
+          You completed all the exercises for your level. Let&apos;s celebrate!
         </p>
 
         <button
