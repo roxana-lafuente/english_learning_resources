@@ -14,8 +14,14 @@ from app.models.exercise import Exercise
 from app.models.lesson import Lesson
 from app.models.topic import Topic
 from app.models.user import CEFRLevel, NativeLanguage, User
-from app.schemas.topics import LessonListOut, LessonOut, TopicListOut, TopicOut
-from app.services.scoring import award_lesson
+from app.schemas.topics import (
+    LessonCompleteOut,
+    LessonListOut,
+    LessonOut,
+    TopicListOut,
+    TopicOut,
+)
+from app.services.scoring import award_lesson, award_level_up
 
 _TRANSLATION_LEVELS = {CEFRLevel.A1, CEFRLevel.A2}
 
@@ -205,17 +211,76 @@ def list_lessons(
     )
 
 
-@router.post("/{topic_slug}/lessons/{lesson_slug}/complete", status_code=204)
+def _is_level_complete(user: User, db: Session) -> bool:
+    """Return True when the user has completed all non-empty topics at their level."""
+    if user.level is None:
+        return False
+    topics = db.query(Topic).filter(Topic.level == user.level).all()
+    if not topics:
+        return False
+    topic_ids = [t.id for t in topics]
+
+    total_rows = (
+        db.query(Lesson.topic_id, func.count(Exercise.id).label("total"))
+        .join(Exercise, Exercise.lesson_id == Lesson.id)
+        .filter(Lesson.topic_id.in_(topic_ids))
+        .group_by(Lesson.topic_id)
+        .all()
+    )
+    total_map = {r.topic_id: r.total for r in total_rows}
+
+    correct_rows = (
+        db.query(
+            Lesson.topic_id,
+            func.count(func.distinct(Attempt.exercise_id)).label("correct"),
+        )
+        .join(Exercise, Exercise.lesson_id == Lesson.id)
+        .join(Attempt, Attempt.exercise_id == Exercise.id)
+        .filter(
+            Attempt.user_id == user.id,
+            Attempt.is_correct.is_(True),
+            Lesson.topic_id.in_(topic_ids),
+        )
+        .group_by(Lesson.topic_id)
+        .all()
+    )
+    correct_map = {r.topic_id: r.correct for r in correct_rows}
+
+    for topic in topics:
+        total = total_map.get(topic.id, 0)
+        if total == 0:
+            continue  # skip topics with no exercises yet
+        correct = correct_map.get(topic.id, 0)
+        if correct < math.ceil(total * 0.6):
+            return False
+    return True
+
+
+@router.post(
+    "/{topic_slug}/lessons/{lesson_slug}/complete", response_model=LessonCompleteOut
+)
 def complete_lesson(
     topic_slug: str,
     lesson_slug: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
-) -> None:
+) -> LessonCompleteOut:
     lesson = db.query(Lesson).filter(Lesson.slug == lesson_slug).first()
     if lesson is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found"
         )
     award_lesson(current_user, db)
+
+    leveled_up = False
+    new_level: Optional[str] = None
+    if current_user.level is not None and _is_level_complete(current_user, db):
+        next_level = next_cefr_level(current_user.level)
+        if next_level is not None:
+            current_user.level = next_level
+            award_level_up(current_user, db)
+            leveled_up = True
+            new_level = next_level.value
+
     db.commit()
+    return LessonCompleteOut(leveled_up=leveled_up, new_level=new_level)

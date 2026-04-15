@@ -74,7 +74,24 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
         ],
     },
-    "Talking about your work": {},
+    "Talking about your work": {
+        "Describing your role": [
+            {
+                "type": ExerciseType.FILL_GAP,
+                "hint": "present continuous of 'work'",
+                "question": "I am _____ on a bug in the authentication service.",
+                "correct_answer": "working",
+                "explanation": "Use 'working on' to describe a task you are currently doing.",
+                "translations": {
+                    "es": {
+                        "question": "Estoy _____ en un bug en el servicio de autenticación.",
+                        "explanation": "Usa 'working on' para describir una tarea que estás haciendo ahora.",
+                        "hint": "presente continuo de 'work'",
+                    }
+                },
+            },
+        ],
+    },
     "Making suggestions": {},
     "Asking basic information": {},
 }

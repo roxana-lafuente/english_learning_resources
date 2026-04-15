@@ -246,3 +246,160 @@ class TestLessonCompletion:
             assert lesson_data["completed"] is True
 
         app.dependency_overrides.clear()
+
+    def test_complete_lesson_triggers_level_up_when_all_topics_done(
+        self, db: Session
+    ) -> None:
+        """When all topics at the user's level are completed and complete_lesson is
+        called, the user should be moved to the next level and the response should
+        include leveled_up=True and the new level value."""
+        from app.database import get_db
+        from app.dependencies.auth import get_current_user, get_optional_user
+        from app.main import app
+
+        # One A1 topic with one lesson and two exercises
+        topic = Topic(
+            title="Level Up Topic",
+            slug="level-up-topic-a1",
+            order_index=0,
+            level=CEFRLevel.A1,
+        )
+        db.add(topic)
+        db.flush()
+
+        lesson = Lesson(
+            topic_id=topic.id,
+            title="Level Up Lesson",
+            slug="level-up-topic-a1-level-up-lesson",
+            difficulty_level=1,
+        )
+        db.add(lesson)
+        db.flush()
+
+        exercises = []
+        for i in range(2):
+            ex = Exercise(
+                lesson_id=lesson.id,
+                type=ExerciseType.FILL_GAP,
+                question=f"Level up gap {i}",
+                correct_answer="answer",
+            )
+            db.add(ex)
+            exercises.append(ex)
+        db.flush()
+
+        user = User(
+            email="levelup@linguae.app",
+            subscription_status=SubscriptionStatus.FREE,
+            level=CEFRLevel.A1,
+        )
+        db.add(user)
+        db.flush()
+
+        def override_get_db():
+            yield db
+
+        def override_current_user():
+            return user
+
+        def override_optional_user():
+            return user
+
+        app.dependency_overrides[get_db] = override_get_db
+        app.dependency_overrides[get_current_user] = override_current_user
+        app.dependency_overrides[get_optional_user] = override_optional_user
+
+        with TestClient(app) as c:
+            # Submit correct answers to complete the only topic
+            for ex in exercises:
+                c.post(
+                    f"/api/v1/exercises/{ex.id}/submit",
+                    json={"user_answer": "answer"},
+                )
+
+            # Trigger lesson completion
+            resp = c.post(f"/api/v1/topics/{topic.slug}/lessons/{lesson.slug}/complete")
+
+        app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["leveled_up"] is True
+        assert data["new_level"] == "A2"
+        assert user.level == CEFRLevel.A2
+
+    def test_complete_lesson_no_level_up_when_topics_incomplete(
+        self, db: Session
+    ) -> None:
+        """complete_lesson should not level up the user when not all topics are done."""
+        from app.database import get_db
+        from app.dependencies.auth import get_current_user, get_optional_user
+        from app.main import app
+
+        topic = Topic(
+            title="Incomplete Topic",
+            slug="incomplete-topic-a1",
+            order_index=0,
+            level=CEFRLevel.A1,
+        )
+        db.add(topic)
+        db.flush()
+
+        lesson = Lesson(
+            topic_id=topic.id,
+            title="Incomplete Lesson",
+            slug="incomplete-topic-a1-incomplete-lesson",
+            difficulty_level=1,
+        )
+        db.add(lesson)
+        db.flush()
+
+        # Three exercises; user will only answer one (below the 60% threshold)
+        exercises = []
+        for i in range(3):
+            ex = Exercise(
+                lesson_id=lesson.id,
+                type=ExerciseType.FILL_GAP,
+                question=f"Incomplete gap {i}",
+                correct_answer="answer",
+            )
+            db.add(ex)
+            exercises.append(ex)
+        db.flush()
+
+        user = User(
+            email="nolevelup@linguae.app",
+            subscription_status=SubscriptionStatus.FREE,
+            level=CEFRLevel.A1,
+        )
+        db.add(user)
+        db.flush()
+
+        def override_get_db():
+            yield db
+
+        def override_current_user():
+            return user
+
+        def override_optional_user():
+            return user
+
+        app.dependency_overrides[get_db] = override_get_db
+        app.dependency_overrides[get_current_user] = override_current_user
+        app.dependency_overrides[get_optional_user] = override_optional_user
+
+        with TestClient(app) as c:
+            # Answer only one of three exercises correctly (33% < 60%)
+            c.post(
+                f"/api/v1/exercises/{exercises[0].id}/submit",
+                json={"user_answer": "answer"},
+            )
+            resp = c.post(f"/api/v1/topics/{topic.slug}/lessons/{lesson.slug}/complete")
+
+        app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["leveled_up"] is False
+        assert data["new_level"] is None
+        assert user.level == CEFRLevel.A1

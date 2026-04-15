@@ -44,3 +44,8 @@ class LessonListOut(BaseModel):
     topic_title: str
     topic_description: Optional[str]
     lessons: List[LessonOut]
+
+
+class LessonCompleteOut(BaseModel):
+    leveled_up: bool = False
+    new_level: Optional[str] = None

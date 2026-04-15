@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import LevelUpModal from "@/components/LevelUpModal";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -77,6 +78,8 @@ export default function LessonPage() {
   const [submitting, setSubmitting] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
+  const [leveledUp, setLeveledUp] = useState(false);
+  const [newLevel, setNewLevel] = useState<string | null>(null);
   const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [exerciseVoted, setExerciseVoted] = useState(false);
 
@@ -272,7 +275,7 @@ export default function LessonPage() {
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      completeLesson();
+      await completeLesson();
       setIsFinished(true);
     }
   };
@@ -315,15 +318,26 @@ export default function LessonPage() {
     await submitAnswer(userAnswer);
   };
 
-  const completeLesson = () => {
+  const completeLesson = async () => {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-    fetch(`${apiUrl}/api/v1/topics/${topicSlug}/lessons/${lessonSlug}/complete`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${session?.accessToken}` },
-    }).catch(() => {});
+    try {
+      const res = await fetch(
+        `${apiUrl}/api/v1/topics/${topicSlug}/lessons/${lessonSlug}/complete`,
+        { method: "POST", headers: { Authorization: `Bearer ${session?.accessToken}` } },
+      );
+      if (res.ok) {
+        const data = await res.json();
+        if (data.leveled_up && data.new_level) {
+          setLeveledUp(true);
+          setNewLevel(data.new_level);
+        }
+      }
+    } catch {
+      // best-effort
+    }
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (feedback?.is_correct) setCorrectCount((n) => n + 1);
     setFeedback(null);
     setUserAnswer("");
@@ -336,7 +350,7 @@ export default function LessonPage() {
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      completeLesson();
+      await completeLesson();
       setIsFinished(true);
     }
   };
@@ -590,6 +604,9 @@ export default function LessonPage() {
             </div>
           </div>
         </main>
+        {leveledUp && newLevel && (
+          <LevelUpModal newLevel={newLevel} onClose={() => setLeveledUp(false)} />
+        )}
       </>
     );
   }
