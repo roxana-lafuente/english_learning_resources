@@ -174,6 +174,16 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     },
                 },
                 {
+                    "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                    "question": "Good ______",
+                    "content": "Good morning.",
+                    "correct_answer": "morning",
+                    "explanation": '"Good morning" is a greeting used earlier in the day.',
+                    "translations": {
+                        "es": {"question": "Good ______"},
+                    },
+                },
+                {
                     "type": ExerciseType.VOCABULARY,
                     "question": "good afternoon",
                     "options": {
@@ -196,6 +206,19 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                                 "meaning": "Usa good afternoon per salutare nel pomeriggio.",
                                 "example": "Good afternoon! Let's start the meeting.",
                             }
+                        },
+                    },
+                },
+                {
+                    "type": ExerciseType.LISTEN_AND_REORDER,
+                    "question": "Listen and put the words in the correct order.",
+                    "content": "Good morning.",
+                    "options": {"words": ["morning", "Good"]},
+                    "correct_answer": "Good morning",
+                    "explanation": '"Good morning" is a greeting used earlier in the day.',
+                    "translations": {
+                        "es": {
+                            "question": "Escucha y ordena las palabras correctamente."
                         },
                     },
                 },
@@ -223,6 +246,16 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                                 "example": "Good evening! Thanks for joining the late call.",
                             }
                         },
+                    },
+                },
+                {
+                    "type": ExerciseType.READ_ALOUD,
+                    "question": "Read the sentence out loud.",
+                    "content": "Good evening.",
+                    "correct_answer": "good evening",
+                    "explanation": '"Good evening" is a greeting used in the evening.',
+                    "translations": {
+                        "es": {"question": "Lee la oración en voz alta."},
                     },
                 },
                 {
@@ -793,6 +826,15 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     "correct_answer": "b",
                     "explanation": "An accountant works in finance, not in software development teams.",
                 },
+                {
+                    "type": ExerciseType.ERROR_CORRECTION,
+                    "question": "She say hello to her colleague.",
+                    "correct_answer": "She says hello to her colleague.",
+                    "explanation": 'With "she", the verb needs the third-person -s: says, not say.',
+                    "translations": {
+                        "es": {"question": "She say hello to her colleague."},
+                    },
+                },
             ],
             "Introductions": [
                 {
@@ -1020,6 +1062,16 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     "translations": {
                         "es": {"question": "¿De dónde es Marco?"},
                         "it": {"question": "Da dove viene Marco?"},
+                    },
+                },
+                {
+                    "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                    "question": "Rewrite the sentence using 'she'.",
+                    "content": "I am a software engineer.",
+                    "correct_answer": "She is a software engineer.",
+                    "explanation": '"I am" becomes "she is" when changing the subject from first to third person.',
+                    "translations": {
+                        "es": {"question": "Reescribe la oración usando 'she'."},
                     },
                 },
             ],

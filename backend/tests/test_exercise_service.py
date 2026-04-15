@@ -215,6 +215,171 @@ class TestOddOneOut:
 
 
 # ---------------------------------------------------------------------------
+# sentence_transformation
+# ---------------------------------------------------------------------------
+
+
+class TestSentenceTransformation:
+    TYPE = ExerciseType.SENTENCE_TRANSFORMATION
+
+    def test_correct_transformation(self):
+        ex = _exercise(self.TYPE, "She is a software engineer.")
+        assert validate_answer("She is a software engineer.", ex) is True
+
+    def test_case_insensitive(self):
+        ex = _exercise(self.TYPE, "She is a software engineer.")
+        assert validate_answer("she is a software engineer.", ex) is True
+
+    def test_punctuation_insensitive(self):
+        ex = _exercise(self.TYPE, "She is a software engineer.")
+        assert validate_answer("She is a software engineer", ex) is True
+
+    def test_strips_whitespace(self):
+        ex = _exercise(self.TYPE, "She is a software engineer.")
+        assert validate_answer("  She is a software engineer.  ", ex) is True
+
+    def test_untransformed_original_fails(self):
+        ex = _exercise(self.TYPE, "She is a software engineer.")
+        assert validate_answer("I am a software engineer.", ex) is False
+
+    def test_wrong_pronoun_fails(self):
+        ex = _exercise(self.TYPE, "She is a software engineer.")
+        assert validate_answer("He is a software engineer.", ex) is False
+
+    def test_wrong_verb_form_fails(self):
+        ex = _exercise(self.TYPE, "She is a software engineer.")
+        assert validate_answer("She am a software engineer.", ex) is False
+
+
+# ---------------------------------------------------------------------------
+# error_correction
+# ---------------------------------------------------------------------------
+
+
+class TestErrorCorrection:
+    TYPE = ExerciseType.ERROR_CORRECTION
+
+    def test_correct_sentence(self):
+        ex = _exercise(self.TYPE, "She says hello to her colleague.")
+        assert validate_answer("She says hello to her colleague.", ex) is True
+
+    def test_case_insensitive(self):
+        ex = _exercise(self.TYPE, "She says hello to her colleague.")
+        assert validate_answer("she says hello to her colleague.", ex) is True
+
+    def test_punctuation_insensitive(self):
+        ex = _exercise(self.TYPE, "She says hello to her colleague.")
+        assert validate_answer("She says hello to her colleague", ex) is True
+
+    def test_strips_whitespace(self):
+        ex = _exercise(self.TYPE, "She says hello to her colleague.")
+        assert validate_answer("  She says hello to her colleague.  ", ex) is True
+
+    def test_uncorrected_sentence_fails(self):
+        ex = _exercise(self.TYPE, "She says hello to her colleague.")
+        assert validate_answer("She say hello to her colleague.", ex) is False
+
+    def test_wrong_correction_fails(self):
+        ex = _exercise(self.TYPE, "She says hello to her colleague.")
+        assert validate_answer("She said hello to her colleague.", ex) is False
+
+
+# ---------------------------------------------------------------------------
+# read_aloud
+# ---------------------------------------------------------------------------
+
+
+class TestReadAloud:
+    TYPE = ExerciseType.READ_ALOUD
+
+    def test_exact_match(self):
+        ex = _exercise(self.TYPE, "good evening")
+        assert validate_answer("good evening", ex) is True
+
+    def test_case_insensitive(self):
+        ex = _exercise(self.TYPE, "good evening")
+        assert validate_answer("Good Evening", ex) is True
+
+    def test_trailing_period_ignored(self):
+        ex = _exercise(self.TYPE, "good evening")
+        assert validate_answer("good evening.", ex) is True
+
+    def test_strips_whitespace(self):
+        ex = _exercise(self.TYPE, "good evening")
+        assert validate_answer("  good evening  ", ex) is True
+
+    def test_wrong_phrase(self):
+        ex = _exercise(self.TYPE, "good evening")
+        assert validate_answer("good morning", ex) is False
+
+    def test_partial_match_fails(self):
+        ex = _exercise(self.TYPE, "good evening")
+        assert validate_answer("good", ex) is False
+
+
+# ---------------------------------------------------------------------------
+# listen_and_reorder
+# ---------------------------------------------------------------------------
+
+
+class TestListenAndReorder:
+    TYPE = ExerciseType.LISTEN_AND_REORDER
+
+    def test_correct_order(self):
+        ex = _exercise(self.TYPE, "Good morning")
+        assert validate_answer("Good morning", ex) is True
+
+    def test_case_insensitive(self):
+        ex = _exercise(self.TYPE, "Good morning")
+        assert validate_answer("good morning", ex) is True
+
+    def test_extra_spaces_ignored(self):
+        ex = _exercise(self.TYPE, "Good morning")
+        assert validate_answer("Good  morning", ex) is True
+
+    def test_leading_trailing_spaces_ignored(self):
+        ex = _exercise(self.TYPE, "Good morning")
+        assert validate_answer("  Good morning  ", ex) is True
+
+    def test_wrong_order(self):
+        ex = _exercise(self.TYPE, "Good morning")
+        assert validate_answer("morning Good", ex) is False
+
+    def test_wrong_word(self):
+        ex = _exercise(self.TYPE, "Good morning")
+        assert validate_answer("Good afternoon", ex) is False
+
+
+# ---------------------------------------------------------------------------
+# listen_and_fill_gap
+# ---------------------------------------------------------------------------
+
+
+class TestListenAndFillGap:
+    TYPE = ExerciseType.LISTEN_AND_FILL_GAP
+
+    def test_exact_match(self):
+        ex = _exercise(self.TYPE, "morning")
+        assert validate_answer("morning", ex) is True
+
+    def test_case_insensitive(self):
+        ex = _exercise(self.TYPE, "morning")
+        assert validate_answer("Morning", ex) is True
+
+    def test_strips_whitespace(self):
+        ex = _exercise(self.TYPE, "morning")
+        assert validate_answer("  morning  ", ex) is True
+
+    def test_wrong_word(self):
+        ex = _exercise(self.TYPE, "morning")
+        assert validate_answer("afternoon", ex) is False
+
+    def test_partial_match_fails(self):
+        ex = _exercise(self.TYPE, "morning")
+        assert validate_answer("morn", ex) is False
+
+
+# ---------------------------------------------------------------------------
 # listen_and_repeat
 # ---------------------------------------------------------------------------
 

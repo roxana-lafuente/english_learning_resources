@@ -27,6 +27,11 @@ class ExerciseType(str, enum.Enum):
     WRITE_OPPOSITE = "write_opposite"
     WRITE_SYNONYM = "write_synonym"
     LISTEN_AND_REPEAT = "listen_and_repeat"
+    LISTEN_AND_FILL_GAP = "listen_and_fill_gap"
+    LISTEN_AND_REORDER = "listen_and_reorder"
+    READ_ALOUD = "read_aloud"
+    ERROR_CORRECTION = "error_correction"
+    SENTENCE_TRANSFORMATION = "sentence_transformation"
 
 
 class Exercise(Base, TimestampMixin):

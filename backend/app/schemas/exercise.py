@@ -109,7 +109,12 @@ class SubmitAnswerIn(BaseModel):
     - vocabulary        : acknowledgement string, e.g. "understood" (always correct)
     - write_opposite    : the opposite word/phrase, e.g. "goodbye" (any accepted variant)
     - write_synonym     : a synonym of the given word, e.g. "hello" (any accepted variant)
-    - listen_and_repeat : speech-to-text transcription of the spoken phrase (read-only on the client)
+    - listen_and_repeat    : speech-to-text transcription of the spoken phrase (read-only on the client)
+    - listen_and_fill_gap  : the missing word heard in the audio, e.g. "morning"
+    - listen_and_reorder   : space-separated sentence reordered from the audio, e.g. "good morning"
+    - read_aloud           : speech-to-text transcription of the displayed sentence (read-only on the client)
+    - error_correction          : the corrected version of the displayed sentence, e.g. "She says hello."
+    - sentence_transformation   : the sentence rewritten according to the given cue, e.g. "She is a software engineer."
     """
 
     user_answer: str

@@ -77,6 +77,73 @@ def _validate_odd_one_out(user_answer: str, exercise: Exercise) -> bool:
     return _normalise(user_answer) == _normalise(exercise.correct_answer)
 
 
+def _validate_sentence_transformation(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User rewrites a given sentence according to a transformation cue.
+    Punctuation-insensitive, case-insensitive comparison.
+    """
+    import re
+
+    def strip_punctuation(s: str) -> str:
+        return re.sub(r"[^\w\s]", "", s)
+
+    return strip_punctuation(_normalise(user_answer)) == strip_punctuation(
+        _normalise(exercise.correct_answer)
+    )
+
+
+def _validate_error_correction(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User rewrites the displayed sentence with its error corrected.
+    Punctuation-insensitive, case-insensitive comparison.
+    """
+    import re
+
+    def strip_punctuation(s: str) -> str:
+        return re.sub(r"[^\w\s]", "", s)
+
+    return strip_punctuation(_normalise(user_answer)) == strip_punctuation(
+        _normalise(exercise.correct_answer)
+    )
+
+
+def _validate_read_aloud(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User reads the displayed sentence aloud; the frontend sends the speech-to-text
+    transcription as the answer (read-only on the client).
+    Punctuation-insensitive, case-insensitive comparison.
+    """
+    import re
+
+    def strip_punctuation(s: str) -> str:
+        return re.sub(r"[^\w\s]", "", s)
+
+    return strip_punctuation(_normalise(user_answer)) == strip_punctuation(
+        _normalise(exercise.correct_answer)
+    )
+
+
+def _validate_listen_and_reorder(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User hears audio and reorders the displayed scrambled words.
+    Same normalisation as reorder_words: space-collapsed, case-insensitive.
+    """
+    import re
+
+    def normalise_spaces(s: str) -> str:
+        return re.sub(r"\s+", " ", _normalise(s))
+
+    return normalise_spaces(user_answer) == normalise_spaces(exercise.correct_answer)
+
+
+def _validate_listen_and_fill_gap(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User hears audio and types the missing word in the displayed sentence.
+    Same normalisation as fill_gap: exact match, case-insensitive, trimmed.
+    """
+    return _normalise(user_answer) == _normalise(exercise.correct_answer)
+
+
 def _validate_listen_and_repeat(user_answer: str, exercise: Exercise) -> bool:
     """
     User speaks the phrase aloud; the frontend sends the speech-to-text transcription.
@@ -133,6 +200,11 @@ _VALIDATORS = {
     ExerciseType.WRITE_OPPOSITE: _validate_write_opposite,
     ExerciseType.WRITE_SYNONYM: _validate_write_synonym,
     ExerciseType.LISTEN_AND_REPEAT: _validate_listen_and_repeat,
+    ExerciseType.LISTEN_AND_FILL_GAP: _validate_listen_and_fill_gap,
+    ExerciseType.LISTEN_AND_REORDER: _validate_listen_and_reorder,
+    ExerciseType.READ_ALOUD: _validate_read_aloud,
+    ExerciseType.ERROR_CORRECTION: _validate_error_correction,
+    ExerciseType.SENTENCE_TRANSFORMATION: _validate_sentence_transformation,
 }
 
 
