@@ -489,7 +489,7 @@ export default function LessonPage() {
 
             {/* Overall lesson progress */}
             {!lessonComplete && lessonTotal > 0 && (
-              <div className="mb-8 max-w-md mx-auto text-center">
+              <div className="mb-8 w-3/4 mx-auto text-center">
                 <div className="flex justify-between text-[13px] text-neutral-400 mb-1.5">
                   <span>Lesson progress</span>
                   <span>{overallPct}%</span>
@@ -543,7 +543,7 @@ export default function LessonPage() {
       <main className="min-h-screen bg-[#f8f5f0] py-14 px-6">
         <div className="mx-auto max-w-2xl">
           {/* Progress bars */}
-          <div className="mb-10 flex flex-col gap-3 max-w-md">
+          <div className="mb-10 flex flex-col gap-3 w-3/4 mx-auto">
             {/* Session progress */}
             <div>
               <div className="flex justify-between items-center mb-1.5 text-sm font-semibold text-neutral-400">

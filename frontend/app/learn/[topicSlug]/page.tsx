@@ -183,7 +183,7 @@ export default function TopicDetailPage() {
                         {lesson.title ?? `Lesson ${i + 1}`}
                       </p>
                       {lesson.exercise_count > 0 && (
-                        <div className="mt-1.5 w-1/2 min-w-[140px]">
+                        <div className="mt-1.5 w-3/4 min-w-[140px]">
                           <div className="flex items-center justify-between mb-1">
                             <span className="text-[12px] text-neutral-400">
                               {lesson.exercises_attempted} / {lesson.exercise_count} exercises
