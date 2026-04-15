@@ -21,14 +21,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "meaning": "Usa hello para saludar a alguien.",
                             "example": "Hello, I am your new colleague.",
                         }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "ciao",
-                            "meaning": "Usa hello per salutare qualcuno.",
-                            "example": "Hello, I am your new colleague.",
-                        }
-                    },
+                    }
                 },
             },
             {
@@ -57,14 +50,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "meaning": "Usa hi para saludar de forma informal.",
                             "example": "Hi, nice to meet you!",
                         }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "ciao",
-                            "meaning": "Usa hi per salutare in modo informale.",
-                            "example": "Hi, nice to meet you!",
-                        }
-                    },
+                    }
                 },
             },
             {
@@ -1380,11 +1366,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                                 ["We", "are ('re)"],
                                 ["They", "are ('re)"],
                             ],
-                            "examples": [
-                                {"sentence": "I am a software developer."},
-                                {"sentence": "She is our new UX designer."},
-                                {"sentence": "We are pair programming today."},
-                            ],
                         },
                     },
                     "it": {
@@ -1397,11 +1378,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                                 ["He / She / It", "is ('s)"],
                                 ["We", "are ('re)"],
                                 ["They", "are ('re)"],
-                            ],
-                            "examples": [
-                                {"sentence": "I am a software developer."},
-                                {"sentence": "She is our new UX designer."},
-                                {"sentence": "We are pair programming today."},
                             ],
                         },
                     },
@@ -1524,10 +1500,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                                     "Decir el país de otra persona",
                                 ],
                             ],
-                            "examples": [
-                                {"sentence": "Hi, I am Marco. I am from Italy."},
-                                {"sentence": "This is Ana. She is from Spain."},
-                            ],
                         },
                     },
                     "it": {
@@ -1544,10 +1516,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                                     "He is from Brazil.",
                                     "Dire il paese di qualcun altro",
                                 ],
-                            ],
-                            "examples": [
-                                {"sentence": "Hi, I am Marco. I am from Italy."},
-                                {"sentence": "This is Ana. She is from Spain."},
                             ],
                         },
                     },

@@ -715,10 +715,10 @@ export default function LessonPage() {
                       </div>
                     )}
 
-                    {(currentExercise.translation?.examples || currentExercise.options?.examples) && (
+                    {currentExercise.options?.examples && (
                       <div className="space-y-3">
                         <p className="text-sm font-bold text-neutral-500 uppercase tracking-wider">Examples</p>
-                        {(currentExercise.translation?.examples || currentExercise.options?.examples).map((ex: { sentence: string; note?: string }, i: number) => (
+                        {currentExercise.options.examples.map((ex: { sentence: string; note?: string }, i: number) => (
                           <div key={i} className="rounded-xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-5 py-4">
                             <p className="text-[16px] font-semibold text-neutral-900">
                               &ldquo;{ex.sentence}&rdquo;
