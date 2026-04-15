@@ -107,6 +107,8 @@ class SubmitAnswerIn(BaseModel):
     - odd_one_out       : the word/phrase the user thinks is the odd one, e.g. "cat"
     - theory            : acknowledgement string, e.g. "understood" (always correct)
     - vocabulary        : acknowledgement string, e.g. "understood" (always correct)
+    - write_opposite    : the opposite word/phrase, e.g. "goodbye" (any accepted variant)
+    - write_synonym     : a synonym of the given word, e.g. "hello" (any accepted variant)
     """
 
     user_answer: str

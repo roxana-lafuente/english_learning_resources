@@ -128,6 +128,16 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     },
                 },
                 {
+                    "type": ExerciseType.WRITE_SYNONYM,
+                    "hint": "",
+                    "question": "Write a synonym for 'hi'.",
+                    "correct_answer": "hello",
+                    "explanation": "'Hi' and 'hello' are both common greetings in English.",
+                    "translations": {
+                        "es": {"question": "Escribe un sinónimo de 'hi'."},
+                    },
+                },
+                {
                     "type": ExerciseType.VOCABULARY,
                     "question": "good morning",
                     "options": {
@@ -255,6 +265,16 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                                 "example": "Bye! Talk to you tomorrow.",
                             }
                         },
+                    },
+                },
+                {
+                    "type": ExerciseType.WRITE_OPPOSITE,
+                    "hint": "",
+                    "question": "What is the opposite of 'hello'?",
+                    "correct_answer": "bye|bye bye|goodbye|good bye",
+                    "explanation": "Common ways to say goodbye in English: bye, bye bye, goodbye.",
+                    "translations": {
+                        "es": {"question": "¿Cuál es el opuesto de 'hello'?"},
                     },
                 },
                 {
@@ -1166,6 +1186,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "I am a software engineer. Sarah is a UX designer, ____ is my colleague.",
                     "correct_answer": "she",
                     "explanation": 'Use "she" to refer to a woman (Sarah) as the subject of a sentence.',
@@ -1405,6 +1426,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "I _____________ a software developer.",
                     "correct_answer": "am",
                     "explanation": 'Use "am" with the pronoun "I".',
@@ -1555,6 +1577,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "I start work ____ 9am.",
                     "correct_answer": "at",
                     "explanation": 'Use "at" before a specific time.',
@@ -1721,6 +1744,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "Sarah starts work at 9am. She _____ work at 5pm.",
                     "correct_answer": "finishes",
                     "explanation": '"Finish" ends in -sh, so he/she/it adds -es → finishes.',
@@ -1848,6 +1872,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "_____ is the project about? The project we work on is about gaming.",
                     "correct_answer": "What",
                     "explanation": 'Use "What" to ask about the subject or topic of something.',
@@ -2042,6 +2067,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "____ is your name? My name is Laura.",
                     "correct_answer": "What",
                     "explanation": 'Use "What" to ask for information — here, someone\'s name.',
@@ -2197,6 +2223,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "What does this function do? It prints ___ world.",
                     "correct_answer": "Hello",
                     "explanation": '"Hello world" is the classic first program — it just prints a greeting.',
@@ -2338,6 +2365,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "_____ you the new product manager? No, that's Sam. I'm the new frontend developer.",
                     "correct_answer": "Are",
                     "explanation": 'Use "Are" to form a yes/no question with "you".',
@@ -2654,6 +2682,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "1 problem, 2 ______.",
                     "correct_answer": "problems",
                     "explanation": 'Add -s to "problem" to make the plural: problems.',
@@ -2875,6 +2904,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "There are ___ blockers.",
                     "correct_answer": "no",
                     "explanation": 'Use "no" after "there are" to make a negative sentence.',
@@ -3363,6 +3393,7 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                 },
                 {
                     "type": ExerciseType.FILL_GAP,
+                    "hint": "",
                     "question": "She ___ help.",
                     "correct_answer": "needs",
                     "explanation": 'With "she", add -s to the verb: needs.',

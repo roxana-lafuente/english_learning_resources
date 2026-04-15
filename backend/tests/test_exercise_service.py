@@ -215,6 +215,85 @@ class TestOddOneOut:
 
 
 # ---------------------------------------------------------------------------
+# write_opposite
+# ---------------------------------------------------------------------------
+
+
+class TestWriteOpposite:
+    TYPE = ExerciseType.WRITE_OPPOSITE
+
+    def test_first_accepted_answer(self):
+        ex = _exercise(self.TYPE, "bye|bye bye|goodbye|good bye")
+        assert validate_answer("bye", ex) is True
+
+    def test_second_accepted_answer(self):
+        ex = _exercise(self.TYPE, "bye|bye bye|goodbye|good bye")
+        assert validate_answer("bye bye", ex) is True
+
+    def test_multi_word_accepted_answer(self):
+        ex = _exercise(self.TYPE, "bye|bye bye|goodbye|good bye")
+        assert validate_answer("good bye", ex) is True
+
+    def test_case_insensitive(self):
+        ex = _exercise(self.TYPE, "bye|bye bye|goodbye|good bye")
+        assert validate_answer("GOODBYE", ex) is True
+
+    def test_strips_whitespace(self):
+        ex = _exercise(self.TYPE, "bye|bye bye|goodbye|good bye")
+        assert validate_answer("  bye  ", ex) is True
+
+    def test_wrong_answer(self):
+        ex = _exercise(self.TYPE, "bye|bye bye|goodbye|good bye")
+        assert validate_answer("hello", ex) is False
+
+    def test_partial_match_fails(self):
+        ex = _exercise(self.TYPE, "bye|bye bye|goodbye|good bye")
+        assert validate_answer("by", ex) is False
+
+    def test_single_accepted_answer(self):
+        ex = _exercise(self.TYPE, "sad")
+        assert validate_answer("sad", ex) is True
+        assert validate_answer("unhappy", ex) is False
+
+
+# ---------------------------------------------------------------------------
+# write_synonym
+# ---------------------------------------------------------------------------
+
+
+class TestWriteSynonym:
+    TYPE = ExerciseType.WRITE_SYNONYM
+
+    def test_correct_synonym(self):
+        ex = _exercise(self.TYPE, "hello")
+        assert validate_answer("hello", ex) is True
+
+    def test_one_of_multiple_synonyms(self):
+        ex = _exercise(self.TYPE, "hello|hey|hi there")
+        assert validate_answer("hey", ex) is True
+
+    def test_multi_word_synonym(self):
+        ex = _exercise(self.TYPE, "hello|hi there")
+        assert validate_answer("hi there", ex) is True
+
+    def test_case_insensitive(self):
+        ex = _exercise(self.TYPE, "hello|hey")
+        assert validate_answer("HELLO", ex) is True
+
+    def test_strips_whitespace(self):
+        ex = _exercise(self.TYPE, "hello")
+        assert validate_answer("  hello  ", ex) is True
+
+    def test_wrong_answer(self):
+        ex = _exercise(self.TYPE, "hello|hey")
+        assert validate_answer("bye", ex) is False
+
+    def test_partial_match_fails(self):
+        ex = _exercise(self.TYPE, "hello")
+        assert validate_answer("hell", ex) is False
+
+
+# ---------------------------------------------------------------------------
 # Unknown exercise type
 # ---------------------------------------------------------------------------
 

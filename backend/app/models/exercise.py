@@ -24,6 +24,8 @@ class ExerciseType(str, enum.Enum):
     THEORY = "theory"
     VOCABULARY = "vocabulary"
     MATCHING = "matching"
+    WRITE_OPPOSITE = "write_opposite"
+    WRITE_SYNONYM = "write_synonym"
 
 
 class Exercise(Base, TimestampMixin):

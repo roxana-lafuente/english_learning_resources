@@ -77,6 +77,26 @@ def _validate_odd_one_out(user_answer: str, exercise: Exercise) -> bool:
     return _normalise(user_answer) == _normalise(exercise.correct_answer)
 
 
+def _validate_write_opposite(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User writes the opposite of the given word.
+    correct_answer stores pipe-separated acceptable answers, e.g. "bye|bye bye|goodbye".
+    Any match (case-insensitive, trimmed) is accepted.
+    """
+    accepted = {_normalise(a) for a in exercise.correct_answer.split("|") if a.strip()}
+    return _normalise(user_answer) in accepted
+
+
+def _validate_write_synonym(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User writes a synonym of the given word.
+    correct_answer stores pipe-separated acceptable synonyms, e.g. "hello|hey".
+    Any match (case-insensitive, trimmed) is accepted.
+    """
+    accepted = {_normalise(a) for a in exercise.correct_answer.split("|") if a.strip()}
+    return _normalise(user_answer) in accepted
+
+
 def _validate_informational(user_answer: str, exercise: Exercise) -> bool:
     """
     Theory and vocabulary exercises are purely informational — always correct.
@@ -95,6 +115,8 @@ _VALIDATORS = {
     ExerciseType.THEORY: _validate_informational,
     ExerciseType.VOCABULARY: _validate_informational,
     ExerciseType.MATCHING: _validate_informational,
+    ExerciseType.WRITE_OPPOSITE: _validate_write_opposite,
+    ExerciseType.WRITE_SYNONYM: _validate_write_synonym,
 }
 
 
