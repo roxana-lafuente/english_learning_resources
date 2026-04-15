@@ -7,7 +7,7 @@ Requires a user with is_admin=True; all others receive 403.
 
 from datetime import date, datetime, timedelta, timezone
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy import extract, func
 from sqlalchemy.orm import Session
@@ -17,6 +17,7 @@ from app.dependencies.auth import get_admin_user
 from app.models.attempt import Attempt
 from app.models.payment import Payment, PaymentStatus
 from app.models.subscription import Subscription, SubscriptionStatusEnum
+from app.models.testimonial import Testimonial
 from app.models.user import SubscriptionStatus, User
 
 router = APIRouter(prefix="/api/v1/admin", tags=["admin"])
@@ -458,4 +459,96 @@ def get_analytics(
         payments_last_30d=payments_last_30d,
         revenue_by_day=revenue_by_day,
         active_users_pct=active_users_pct,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Testimonial moderation
+# ---------------------------------------------------------------------------
+
+
+class TestimonialAdminOut(BaseModel):
+    id: str
+    user_id: str
+    email: str
+    rating: int
+    text: str | None
+    consent: bool
+    is_published: bool
+    created_at: str
+
+
+@router.get("/testimonials", response_model=list[TestimonialAdminOut])
+def list_testimonials(
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> list[TestimonialAdminOut]:
+    rows = (
+        db.query(Testimonial, User)
+        .join(User, User.id == Testimonial.user_id)
+        .order_by(Testimonial.is_published.asc(), Testimonial.created_at.desc())  # type: ignore[arg-type]
+        .all()
+    )
+    return [
+        TestimonialAdminOut(
+            id=str(t.id),
+            user_id=str(t.user_id),
+            email=u.email,
+            rating=t.rating,
+            text=t.text,
+            consent=t.consent,
+            is_published=t.is_published,
+            created_at=t.created_at.isoformat(),
+        )
+        for t, u in rows
+    ]
+
+
+@router.patch("/testimonials/{testimonial_id}/publish")
+def publish_testimonial(
+    testimonial_id: str,
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> TestimonialAdminOut:
+    t = db.query(Testimonial).filter(Testimonial.id == testimonial_id).first()
+    if not t:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
+    t.is_published = True
+    db.commit()
+    db.refresh(t)
+    u = db.query(User).filter(User.id == t.user_id).first()
+    return TestimonialAdminOut(
+        id=str(t.id),
+        user_id=str(t.user_id),
+        email=u.email if u else "",
+        rating=t.rating,
+        text=t.text,
+        consent=t.consent,
+        is_published=t.is_published,
+        created_at=t.created_at.isoformat(),
+    )
+
+
+@router.patch("/testimonials/{testimonial_id}/unpublish")
+def unpublish_testimonial(
+    testimonial_id: str,
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> TestimonialAdminOut:
+    t = db.query(Testimonial).filter(Testimonial.id == testimonial_id).first()
+    if not t:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
+    t.is_published = False
+    db.commit()
+    db.refresh(t)
+    u = db.query(User).filter(User.id == t.user_id).first()
+    return TestimonialAdminOut(
+        id=str(t.id),
+        user_id=str(t.user_id),
+        email=u.email if u else "",
+        rating=t.rating,
+        text=t.text,
+        consent=t.consent,
+        is_published=t.is_published,
+        created_at=t.created_at.isoformat(),
     )

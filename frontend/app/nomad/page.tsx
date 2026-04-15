@@ -35,6 +35,17 @@ type AtRiskUser = {
   last_attempt_at: string | null;
 };
 
+type TestimonialAdmin = {
+  id: string;
+  user_id: string;
+  email: string;
+  rating: number;
+  text: string | null;
+  consent: boolean;
+  is_published: boolean;
+  created_at: string;
+};
+
 type ChurnData = {
   generated_at: string;
   churn: {
@@ -100,7 +111,7 @@ type AnalyticsData = {
 // Sub-components
 // ---------------------------------------------------------------------------
 
-function Tooltip({ text }: { text: string }) {
+function Tooltip({ text, below }: { text: string; below?: boolean }) {
   const [visible, setVisible] = useState(false);
   return (
     <div
@@ -112,11 +123,12 @@ function Tooltip({ text }: { text: string }) {
         ?
       </span>
       {visible && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 z-50 pointer-events-none">
+        <div className={`absolute left-1/2 -translate-x-1/2 w-64 z-50 pointer-events-none ${below ? "top-full mt-2" : "bottom-full mb-2"}`}>
+          {below && <div className="w-2 h-2 bg-gray-900 rotate-45 mx-auto -mb-1" />}
           <div className="bg-gray-900 text-white text-xs rounded-lg px-3 py-2 leading-relaxed whitespace-pre-line shadow-xl">
             {text}
           </div>
-          <div className="w-2 h-2 bg-gray-900 rotate-45 mx-auto -mt-1" />
+          {!below && <div className="w-2 h-2 bg-gray-900 rotate-45 mx-auto -mt-1" />}
         </div>
       )}
     </div>
@@ -457,8 +469,9 @@ function CohortTable({ rows }: { rows: CohortRow[] }) {
 
   return (
     <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6 overflow-x-auto">
-      <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">
+      <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4 flex items-center">
         Cohort retention (last 6 months)
+        <Tooltip below text={`Each row is a cohort of paid/active subscribers who started in that calendar month.\n\nRetention at 30, 60, and 90 days means the subscription was still active at that point: either no end date, or end date is at least N days after the start date.\n\nTrial subscriptions are excluded.`} />
       </h3>
       <table className="w-full text-sm">
         <thead>
@@ -559,6 +572,8 @@ export default function AdminAnalyticsPage() {
   const [churnData, setChurnData] = useState<ChurnData | null>(null);
   const [churnLoading, setChurnLoading] = useState(false);
   const [churnError, setChurnError] = useState<string | null>(null);
+  const [testimonials, setTestimonials] = useState<TestimonialAdmin[] | null>(null);
+  const [testimonialsLoading, setTestimonialsLoading] = useState(false);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -621,6 +636,27 @@ export default function AdminAnalyticsPage() {
     }
     fetchChurn();
   }, [status, session, apiUrl, activeTab, churnData, churnLoading]);
+
+  useEffect(() => {
+    if (status !== "authenticated" || activeTab !== "actions" || testimonials || testimonialsLoading) return;
+
+    setTestimonialsLoading(true);
+    async function fetchTestimonials() {
+      try {
+        const res = await fetch(`${apiUrl}/api/v1/admin/testimonials`, {
+          headers: {
+            Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}`,
+          },
+        });
+        if (res.ok) {
+          setTestimonials(await res.json());
+        }
+      } finally {
+        setTestimonialsLoading(false);
+      }
+    }
+    fetchTestimonials();
+  }, [status, session, apiUrl, activeTab, testimonials, testimonialsLoading]);
 
   if (status === "loading" || (status === "authenticated" && loading)) {
     return (
@@ -934,6 +970,7 @@ export default function AdminAnalyticsPage() {
                     label="ARPU (30d)"
                     value={`$${data.arpu_usd.toFixed(2)}`}
                     sub="Revenue per paying user"
+                    tooltip="Average Revenue Per User: total revenue collected in the last 30 days divided by the number of active paid subscribers."
                   />
                   <StatCard
                     label="Total revenue"
@@ -1045,33 +1082,101 @@ export default function AdminAnalyticsPage() {
 
         {/* Tab: Actions */}
         {activeTab === "actions" && (
-          <div className="flex flex-col gap-4">
-            <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">
-                    Buyer intent, not paid
-                  </p>
-                  <p className="text-3xl font-bold text-gray-900">{data.intent_not_paid}</p>
-                  <p className="text-sm text-gray-500 mt-1">
-                    Visited the pricing page but haven&apos;t subscribed yet. High-intent users worth reaching out to.
-                  </p>
+          <div className="flex flex-col gap-8">
+            {/* Testimonial moderation */}
+            <section>
+              <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                Testimonials
+              </h2>
+              {testimonialsLoading && (
+                <div className="flex items-center justify-center py-10">
+                  <div className="w-6 h-6 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
                 </div>
-              </div>
-            </div>
-            <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">
-                    Almost buyer, not paid
-                  </p>
-                  <p className="text-3xl font-bold text-gray-900">{data.almost_buyer_not_paid}</p>
-                  <p className="text-sm text-gray-500 mt-1">
-                    Started the checkout flow but didn&apos;t complete payment. Likely hit a friction point.
-                  </p>
+              )}
+              {testimonials && testimonials.length === 0 && (
+                <p className="text-sm text-gray-400">No testimonials submitted yet.</p>
+              )}
+              {testimonials && testimonials.length > 0 && (
+                <div className="flex flex-col gap-3">
+                  {testimonials.map((t) => (
+                    <div
+                      key={t.id}
+                      className={`bg-white rounded-2xl border-2 p-5 flex gap-4 items-start ${t.is_published ? "border-emerald-200" : "border-[#f8d7cc]"}`}
+                    >
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-xs font-semibold text-gray-500">{t.email}</span>
+                          <span className="text-xs text-gray-400">{new Date(t.created_at).toLocaleDateString()}</span>
+                          {t.is_published && (
+                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                              Published
+                            </span>
+                          )}
+                          {t.consent ? (
+                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                              Consent given
+                            </span>
+                          ) : (
+                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">
+                              No consent
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex gap-0.5 mb-2">
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <span key={i} className={i < t.rating ? "text-amber-400" : "text-gray-200"}>
+                              ★
+                            </span>
+                          ))}
+                        </div>
+                        {t.text ? (
+                          <p className="text-sm text-gray-700 leading-relaxed">{t.text}</p>
+                        ) : (
+                          <p className="text-sm text-gray-400 italic">No text</p>
+                        )}
+                      </div>
+                      <div className="shrink-0">
+                        {t.is_published ? (
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const res = await fetch(`${apiUrl}/api/v1/admin/testimonials/${t.id}/unpublish`, {
+                                method: "PATCH",
+                                headers: { Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}` },
+                              });
+                              if (res.ok) {
+                                const updated: TestimonialAdmin = await res.json();
+                                setTestimonials((prev) => prev?.map((x) => x.id === updated.id ? updated : x) ?? null);
+                              }
+                            }}
+                            className="text-sm font-semibold px-4 py-2 rounded-xl border-2 border-gray-200 text-gray-500 hover:border-gray-300 hover:text-gray-700 transition-colors"
+                          >
+                            Unpublish
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const res = await fetch(`${apiUrl}/api/v1/admin/testimonials/${t.id}/publish`, {
+                                method: "PATCH",
+                                headers: { Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}` },
+                              });
+                              if (res.ok) {
+                                const updated: TestimonialAdmin = await res.json();
+                                setTestimonials((prev) => prev?.map((x) => x.id === updated.id ? updated : x) ?? null);
+                              }
+                            }}
+                            className="text-sm font-semibold px-4 py-2 rounded-xl bg-[rgb(255,55,1)] text-white hover:opacity-90 transition-opacity"
+                          >
+                            Publish
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
-            </div>
+              )}
+            </section>
           </div>
         )}
       </div>
