@@ -140,6 +140,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "Good ______",
+                "content": "Good afternoon.",
+                "correct_answer": "afternoon",
+                "explanation": "Used in the middle of the day.",
+                "translations": {"es": {"question": "Good ______"}},
+            },
+            {
                 "type": ExerciseType.LISTEN_AND_REORDER,
                 "question": "Listen and put the words in the correct order.",
                 "content": "Good morning.",
@@ -250,6 +258,44 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
             {
                 "type": ExerciseType.VOCABULARY,
+                "question": "see",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To use your eyes to look at something or someone.",
+                    "example": "See you in the next meeting.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "ver",
+                            "meaning": "Usar los ojos para mirar algo o a alguien.",
+                            "example": "See you in the next meeting.",
+                        }
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "you",
+                "options": {
+                    "word_type": "pronoun",
+                    "meaning": "Use 'you' to talk to one person or more than one person.",
+                    "example": "You review the code.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "tú / vosotros / ustedes",
+                            "meaning": "Se usa 'you' para hablar con una persona o con varias.",
+                            "example": "You review the code.",
+                        }
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
                 "question": "see you",
                 "options": {
                     "word_type": "phrase",
@@ -270,6 +316,25 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "word": "ci vediamo",
                             "meaning": "Usa see you per salutare in modo informale.",
                             "example": "See you at the next sprint review!",
+                        }
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "later",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "Use 'later' to talk about a future time, often in farewells.",
+                    "example": "See you later.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "más tarde",
+                            "meaning": "Usa 'later' para hablar de un momento en el futuro, en despedidas.",
+                            "example": "See you later.",
                         }
                     },
                 },
@@ -301,16 +366,180 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
+                "tomorrow": {
+                    "type": ExerciseType.VOCABULARY,
+                    "question": "tomorrow",
+                    "options": {
+                        "word_type": "adverb",
+                        "meaning": "The day after today.",
+                        "example": "The meeting is tomorrow.",
+                    },
+                    "correct_answer": "understood",
+                    "translations": {
+                        "es": {
+                            "options": {
+                                "word": "mañana",
+                                "meaning": "El día después de hoy.",
+                                "example": "The meeting is tomorrow.",
+                            }
+                        },
+                    },
+                },
+                "see_you_tomorrow": {
+                    "type": ExerciseType.VOCABULARY,
+                    "question": "see you tomorrow",
+                    "options": {
+                        "word_type": "phrase",
+                        "meaning": "A farewell. It means you will meet the person again tomorrow.",
+                        "example": "Bye, see you tomorrow.",
+                    },
+                    "correct_answer": "understood",
+                    "translations": {
+                        "es": {
+                            "options": {
+                                "word": "hasta mañana",
+                                "meaning": "Despedida. Significa que verás a la persona mañana.",
+                                "example": "Bye, see you tomorrow.",
+                            }
+                        },
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which word does NOT belong?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "hello"},
+                        {"key": "b", "text": "hi"},
+                        {"key": "c", "text": "bye"},
+                        {"key": "d", "text": "hey"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": "'Bye' is a farewell.",
+                "translations": {"es": {"question": "¿Qué palabra NO pertenece?"}},
+            },
+            {
                 "type": ExerciseType.MATCHING,
                 "question": "Match the greeting with the correct situation.",
                 "options": {
                     "pairs": [
                         {"left": "Hello", "right": "Greeting"},
                         {"left": "Bye", "right": "Farewell"},
+                        {"left": "Good morning", "right": "Greeting"},
                         {"left": "Bye bye", "right": "Farewell"},
                     ]
                 },
                 "correct_answer": "matched",
+            },
+            {
+                "type": ExerciseType.THEORY,
+                "question": "Greetings vs Farewells",
+                "content": "A ***greeting*** starts a conversation.\nA ***farewell*** ends a conversation.",
+                "options": {
+                    "examples": [
+                        {"sentence": "Hello, I join the meeting."},
+                        {"sentence": "Goodbye, see you tomorrow."},
+                    ]
+                },
+                "correct_answer": "understood",
+                "explanation": "Use greetings at the start and farewells at the end.",
+                "translations": {
+                    "es": {
+                        "question": "Saludos y despedidas",
+                        "content": "Un ***saludo*** empieza una conversación. Una ***despedida*** la termina.",
+                    }
+                },
+            },
+            {
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Put the words in order:",
+                "options": {"words": ["Good", "morning"]},
+                "correct_answer": "Good morning",
+                "translations": {"es": {"question": "Ordena las palabras:"}},
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "AM",
+                "options": {
+                    "word_type": "abbreviation",
+                    "meaning": "Time before midday.",
+                    "example": "I start work at 8 AM.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "a. m.",
+                            "meaning": "Tiempo antes del mediodía.",
+                            "example": "I start work at 8 AM.",
+                        }
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "PM",
+                "options": {
+                    "word_type": "abbreviation",
+                    "meaning": "Time after midday.",
+                    "example": "The demo is at 4 PM.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "p. m.",
+                            "meaning": "Tiempo después del mediodía.",
+                            "example": "The demo is at 4 PM.",
+                        }
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.MATCHING,
+                "question": "Match greeting with situation.",
+                "options": {
+                    "pairs": [
+                        {"left": "Good morning", "right": "9 AM"},
+                        {"left": "Good afternoon", "right": "3 PM"},
+                        {"left": "Good evening", "right": "8 PM"},
+                    ]
+                },
+                "correct_answer": "matched",
+            },
+            {
+                "type": ExerciseType.THEORY,
+                "question": "Formal vs informal greetings",
+                "content": "***Good morning*** is more formal than ***hello***. Use it in meetings, emails, or with people you do not know well.",
+                "options": {
+                    "examples": [
+                        {"sentence": "Good morning, I join the meeting."},
+                        {"sentence": "Hello, I fix the bug."},
+                    ]
+                },
+                "correct_answer": "understood",
+                "explanation": "Use 'Good morning' in formal work situations. Use 'hello' in neutral or informal situations.",
+                "translations": {
+                    "es": {
+                        "question": "Saludos formales e informales",
+                        "content": "***Good morning*** es más formal que ***hello***. Úsalo en reuniones, emails o con personas que no conoces bien.",
+                    }
+                },
+            },
+            {
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which one does NOT belong?",
+                "options": ["Good morning", "See you later", "Hi"],
+                "correct_answer": "See you later",
+                "explanation": "'See you later' is used to say goodbye, while 'Good morning' and 'Hi' are greetings.",
+                "translations": {
+                    "es": {
+                        "question": "¿Cuál NO pertenece?",
+                        "explanation": "'See you later' se usa para despedirse, mientras que 'Good morning' y 'Hi' son saludos.",
+                    }
+                },
             },
         ],
         "Subject pronouns": [
@@ -499,32 +728,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Your team": [
             {
-                "type": ExerciseType.VOCABULARY,
-                "question": "team",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A team is a group of people who work together.",
-                    "example": "Our team is working on a new feature.",
-                },
-                "correct_answer": "understood",
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "equipo",
-                            "meaning": "Un team es un grupo de personas que trabajan juntas.",
-                            "example": "Our team is working on a new feature.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "team",
-                            "meaning": "Un team è un gruppo di persone che lavorano insieme.",
-                            "example": "Our team is working on a new feature.",
-                        }
-                    },
-                },
-            },
-            {
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Your colleague is named Alex. He is a man. Which pronoun do you use?",
                 "options": {
@@ -607,6 +810,157 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "question": "Tu e il tuo collega state correggendo lo stesso bug insieme. Quale pronome usi per entrambi?"
                     },
                 },
+            },
+            {
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Which word do you use to talk about one man?",
+                "options": ["he", "she", "they"],
+                "correct_answer": "he",
+                "explanation": "Use 'he' to talk about one man.",
+                "translations": {
+                    "es": {
+                        "question": "¿Qué palabra usas para hablar de un hombre?",
+                    }
+                },
+            },
+            {
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Which word do you use to talk about a thing?",
+                "options": ["it", "they", "we"],
+                "correct_answer": "it",
+                "explanation": "Use 'it' to talk about a thing or idea.",
+            },
+            {
+                "type": ExerciseType.FILL_GAP,
+                "hint": "pronoun",
+                "question": "_____ are in a meeting. (Ana and Luis)",
+                "correct_answer": "They",
+                "explanation": "Use 'they' for more than one person.",
+            },
+            {
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which one does NOT belong?",
+                "options": ["he", "she", "it", "we"],
+                "correct_answer": "we",
+                "explanation": "'We' is used for a group that includes you. The others are for one person or thing.",
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "team",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A team is a group of people who work together.",
+                    "example": "Our team is working on a new feature.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "equipo",
+                            "meaning": "Un team es un grupo de personas que trabajan juntas.",
+                            "example": "Our team is working on a new feature.",
+                        }
+                    },
+                    "it": {
+                        "options": {
+                            "word": "team",
+                            "meaning": "Un team è un gruppo di persone che lavorano insieme.",
+                            "example": "Our team is working on a new feature.",
+                        }
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "man",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A man is an adult male person.",
+                    "example": "The man is my manager.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "hombre",
+                            "meaning": "Un hombre es una persona adulta de sexo masculino.",
+                            "example": "The man is my manager.",
+                        }
+                    },
+                    "it": {
+                        "options": {
+                            "word": "uomo",
+                            "meaning": "Un uomo è una persona adulta di sesso maschile.",
+                            "example": "The man is my manager.",
+                        }
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "woman",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A woman is an adult female person.",
+                    "example": "The woman is a designer.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "mujer",
+                            "meaning": "Una mujer es una persona adulta de sexo femenino.",
+                            "example": "The woman is a designer.",
+                        }
+                    },
+                    "it": {
+                        "options": {
+                            "word": "donna",
+                            "meaning": "Una donna è una persona adulta di sesso femminile.",
+                            "example": "The woman is a designer.",
+                        }
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "person",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A person is a human being. It can be a man, a woman, or any individual.",
+                    "example": "One person is in the meeting.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "persona",
+                            "meaning": "Una persona es un ser humano. Puede ser un hombre, una mujer o cualquier individuo.",
+                            "example": "One person is in the meeting.",
+                        }
+                    },
+                    "it": {
+                        "options": {
+                            "word": "persona",
+                            "meaning": "Una persona è un essere umano. Può essere un uomo, una donna o qualsiasi individuo.",
+                            "example": "One person is in the meeting.",
+                        }
+                    },
+                },
+            },
+            {
+                "type": ExerciseType.MATCHING,
+                "question": "Match the description with the correct word.",
+                "options": {
+                    "pairs": [
+                        {"left": "One man", "right": "he"},
+                        {"left": "One woman", "right": "she"},
+                        {"left": "A thing", "right": "it"},
+                        {"left": "More than one person", "right": "they"},
+                        {"left": "You and your team", "right": "we"},
+                    ]
+                },
+                "correct_answer": "matched",
             },
         ],
         "Roles": [
@@ -753,15 +1107,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
                 "correct_answer": "b",
                 "explanation": "An accountant works in finance, not in software development teams.",
-            },
-            {
-                "type": ExerciseType.ERROR_CORRECTION,
-                "question": "She say hello to her colleague.",
-                "correct_answer": "She says hello to her colleague.",
-                "explanation": 'With "she", the verb needs the third-person -s: says, not say.',
-                "translations": {
-                    "es": {"question": "She say hello to her colleague."},
-                },
             },
         ],
         "Introductions": [
