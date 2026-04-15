@@ -39,7 +39,7 @@ test.describe("Upgrade flow", () => {
 
     // 1. Start on account page — verify free badge and upgrade button
     await page.goto("/account");
-    await expect(page.getByText("Free")).toBeVisible();
+    await expect(page.getByText("Free", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /upgrade to pro/i })).toBeVisible();
 
     // 2. Click upgrade → pricing page
@@ -92,7 +92,7 @@ test.describe("Upgrade flow", () => {
 
     // Account still shows Free badge
     await page.goto("/account");
-    await expect(page.getByText("Free")).toBeVisible();
+    await expect(page.getByText("Free", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /upgrade to pro/i })).toBeVisible();
   });
 

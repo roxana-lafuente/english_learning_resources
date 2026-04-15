@@ -94,7 +94,13 @@ const server = http.createServer(async (req, res) => {
 
     if (password.length < 8) {
       res.writeHead(422, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ detail: "Password must be at least 8 characters." }));
+      res.end(JSON.stringify({ detail: [{ type: "value_error", loc: ["body", "password"], msg: "Password must be at least 8 characters." }] }));
+      return;
+    }
+
+    if (/^\d+$/.test(password)) {
+      res.writeHead(422, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ detail: [{ type: "value_error", loc: ["body", "password"], msg: "Password must contain at least one letter." }] }));
       return;
     }
 

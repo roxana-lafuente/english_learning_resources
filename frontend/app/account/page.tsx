@@ -69,12 +69,13 @@ export default function AccountPage() {
       router.replace("/login");
       return;
     }
-    if (status !== "authenticated") return;
+    if (status !== "authenticated" || !session?.accessToken) return;
 
     const headers = { Authorization: `Bearer ${session.accessToken}` };
 
     Promise.all([
       fetch(`${apiUrl}/api/v1/auth/me`, { headers }).then((r) => {
+        if (r.status === 401) throw Object.assign(new Error("unauthorized"), { status: 401 });
         if (!r.ok) throw new Error();
         return r.json();
       }),
@@ -106,9 +107,15 @@ export default function AccountPage() {
           setReferralStats(refStats as ReferralStats);
         }
       })
-      .catch(() => setError("Could not load your profile. Please try again."))
+      .catch((err: unknown) => {
+        if (err instanceof Error && (err as Error & { status?: number }).status === 401) {
+          signOut({ redirect: false }).then(() => router.replace("/login"));
+          return;
+        }
+        setError("Could not load your profile. Please try again.");
+      })
       .finally(() => setLoading(false));
-  }, [status, session?.accessToken, apiUrl, router]);
+  }, [status, session?.accessToken, session?.user?.email, session?.user?.name, apiUrl, router]);
 
   async function patch(body: Partial<UserProfile>) {
     const res = await fetch(`${apiUrl}/api/v1/users/me`, {

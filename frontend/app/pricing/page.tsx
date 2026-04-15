@@ -3,8 +3,9 @@
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { useT } from "@/lib/i18n";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function CheckIcon() {
   return (
@@ -65,6 +66,24 @@ export default function PricingPage() {
   const [yearly, setYearly] = useState(false);
   const proPrice = yearly ? 10 : 25;
   const proPeriod = yearly ? P.proPeriodYearly : P.proPeriodMonthly;
+  const { data: session } = useSession();
+  const planId = yearly ? "pro_yearly" : "pro_monthly";
+  const proHref = session
+    ? `/checkout?plan=${planId}`
+    : `/signup?plan=${planId}`;
+
+  useEffect(() => {
+    if (!session?.accessToken) return;
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    fetch(`${apiUrl}/api/v1/users/me/intent`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.accessToken}`,
+      },
+      body: JSON.stringify({ intent_type: "buyer_intent" }),
+    }).catch(() => {});
+  }, [session?.accessToken]);
 
   return (
     <>
@@ -155,7 +174,7 @@ export default function PricingPage() {
               ))}
             </ul>
             <Link
-              href={`/checkout?billing=${yearly ? "yearly" : "monthly"}`}
+              href={proHref}
               className="block text-center font-bold text-[16px] px-6 py-4 rounded-xl bg-[rgb(255,55,1)] text-white hover:bg-[rgb(230,48,0)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
             >
               {P.proCta}

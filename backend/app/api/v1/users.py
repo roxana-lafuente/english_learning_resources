@@ -1,4 +1,5 @@
-from typing import Optional
+from datetime import datetime, timezone
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from pydantic import BaseModel
@@ -53,6 +54,26 @@ def update_profile(
     db.commit()
     db.refresh(current_user)
     return UserOut.model_validate(current_user)
+
+
+class MarkIntentRequest(BaseModel):
+    intent_type: Literal["buyer_intent", "almost_buyer"]
+
+
+@router.post("/me/intent", status_code=status.HTTP_204_NO_CONTENT)
+def mark_intent(
+    request: MarkIntentRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> Response:
+    now = datetime.now(tz=timezone.utc)
+    if request.intent_type == "buyer_intent" and current_user.buyer_intent_at is None:
+        current_user.buyer_intent_at = now
+        db.commit()
+    elif request.intent_type == "almost_buyer" and current_user.almost_buyer_at is None:
+        current_user.almost_buyer_at = now
+        db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)

@@ -5,6 +5,7 @@ const NEW_EMAIL = "signup-new@example.com";
 const NEW_PASSWORD = "newpassword123";
 const EXISTING_EMAIL = "signup-existing@example.com";
 const WEAK_PASSWORD = "abc"; // shorter than 8 characters
+const NUMERIC_PASSWORD = "12345678"; // all-numeric, rejected as too weak
 
 // ---------------------------------------------------------------------------
 // Helper
@@ -85,7 +86,7 @@ test.describe("Signup — email/password form", () => {
     await expect(page).toHaveURL(/\/signup/);
   });
 
-  test("weak password shows error", async ({ page }) => {
+  test("password shorter than 8 characters shows too-short error", async ({ page }) => {
     await fillSignupForm(page, {
       name: "Test User",
       email: NEW_EMAIL,
@@ -94,7 +95,51 @@ test.describe("Signup — email/password form", () => {
     });
     await page.getByRole("button", { name: /create account/i }).click();
 
-    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toBeVisible();
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText(/at least 8 characters/i);
+  });
+
+  test("all-numeric password shows too-weak error", async ({ page }) => {
+    await fillSignupForm(page, {
+      name: "Test User",
+      email: NEW_EMAIL,
+      password: NUMERIC_PASSWORD,
+      confirm: NUMERIC_PASSWORD,
+    });
+    await page.getByRole("button", { name: /create account/i }).click();
+
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText(/at least one letter/i);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Direct signup (no plan) — redirects to /learn, no buyer-intent
+// ---------------------------------------------------------------------------
+
+test.describe("Signup — direct (no plan)", () => {
+  test("signing up without a plan redirects to /learn and does not call intent API", async ({
+    page,
+  }) => {
+    let intentCalled = false;
+    await page.route("**/api/v1/users/me/intent", (route) => {
+      intentCalled = true;
+      route.fulfill({ status: 204, body: "" });
+    });
+
+    await page.goto("/signup");
+
+    // No plan banner should be shown.
+    await expect(page.getByText(/signing up for/i)).not.toBeVisible();
+
+    await page.getByLabel("Name").fill("Direct User");
+    await page.getByLabel("Email").fill(NEW_EMAIL);
+    await page.getByLabel("Password", { exact: true }).fill(NEW_PASSWORD);
+    await page.getByLabel("Confirm password").fill(NEW_PASSWORD);
+    await page.getByRole("button", { name: /create account/i }).click();
+
+    await page.waitForURL("**/learn", { timeout: 10_000 });
+
+    // Intent API must NOT have been called.
+    expect(intentCalled).toBe(false);
   });
 });
 

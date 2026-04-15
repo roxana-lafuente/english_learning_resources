@@ -67,6 +67,12 @@ class User(Base, TimestampMixin):
     last_practice_date: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    buyer_intent_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    almost_buyer_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     native_language: Mapped[Optional[NativeLanguage]] = mapped_column(
         Enum(
             NativeLanguage,

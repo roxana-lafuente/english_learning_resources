@@ -85,7 +85,8 @@
       "Bash(.venv/bin/ruff format:*)",
       "Bash(.venv/bin/ruff --version)",
       "Bash(backend/.venv/bin/pre-commit install:*)",
-      "Bash(backend/.venv/bin/ruff format:*)"
+      "Bash(backend/.venv/bin/ruff format:*)",
+      "Bash(.venv/bin/ruff check:*)"
     ]
   }
 }

@@ -202,6 +202,12 @@ const en = {
     errorSignInFailed: "Account created but sign-in failed. Please log in.",
     placeholderName: "Your name",
     placeholderEmail: "you@example.com",
+    errorPasswordTooShort: "Password must be at least 8 characters.",
+    errorPasswordTooWeak: "Password must contain at least one letter.",
+    errorInvalidEmail: "Please enter a valid email address.",
+    planBannerMonthly: "You're signing up for: Pro Plan - $25/month",
+    planBannerYearly:
+      "You're signing up for: Pro Plan - $10/month, billed at $120/year",
   },
   welcome: {
     title: "Welcome!",
@@ -763,6 +769,12 @@ const es: Translations = {
       "Cuenta creada pero el inicio de sesión falló. Por favor, inicia sesión.",
     placeholderName: "Tu nombre",
     placeholderEmail: "tu@ejemplo.com",
+    errorPasswordTooShort: "La contraseña debe tener al menos 8 caracteres.",
+    errorPasswordTooWeak: "La contraseña debe contener al menos una letra.",
+    errorInvalidEmail: "Por favor, ingresa un correo electrónico válido.",
+    planBannerMonthly: "Te estás registrando para: Plan Pro - $25/mes",
+    planBannerYearly:
+      "Te estás registrando para: Plan Pro - $10/mes, facturado a $120/año",
   },
   welcome: {
     title: "¡Bienvenido!",

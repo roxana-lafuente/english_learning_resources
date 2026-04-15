@@ -16,6 +16,8 @@ class RegisterRequest(BaseModel):
     def password_min_length(cls, v: str) -> str:
         if len(v) < 8:
             raise ValueError("Password must be at least 8 characters.")
+        if v.isdigit():
+            raise ValueError("Password must contain at least one letter.")
         return v
 
 

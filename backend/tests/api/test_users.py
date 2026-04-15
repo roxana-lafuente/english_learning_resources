@@ -134,3 +134,72 @@ class TestLevelChangeRestriction:
         assert response.status_code == 200
         assert response.json()["level"] == "B1"
         app.dependency_overrides.clear()
+
+
+class TestMarkIntent:
+    def test_mark_buyer_intent(self, auth_db: Session) -> None:
+        user = _create_user(
+            auth_db,
+            email="intent_buyer@example.com",
+            subscription_status=SubscriptionStatus.FREE,
+        )
+        client = _make_client(auth_db, user)
+
+        response = client.post(
+            "/api/v1/users/me/intent", json={"intent_type": "buyer_intent"}
+        )
+
+        assert response.status_code == 204
+        auth_db.refresh(user)
+        assert user.buyer_intent_at is not None
+        app.dependency_overrides.clear()
+
+    def test_mark_buyer_intent_is_idempotent(self, auth_db: Session) -> None:
+        """Calling buyer_intent twice does not overwrite the first timestamp."""
+        user = _create_user(
+            auth_db,
+            email="intent_buyer_idem@example.com",
+            subscription_status=SubscriptionStatus.FREE,
+        )
+        client = _make_client(auth_db, user)
+
+        client.post("/api/v1/users/me/intent", json={"intent_type": "buyer_intent"})
+        auth_db.refresh(user)
+        first_at = user.buyer_intent_at
+
+        client.post("/api/v1/users/me/intent", json={"intent_type": "buyer_intent"})
+        auth_db.refresh(user)
+        assert user.buyer_intent_at == first_at
+        app.dependency_overrides.clear()
+
+    def test_mark_almost_buyer(self, auth_db: Session) -> None:
+        user = _create_user(
+            auth_db,
+            email="intent_almost@example.com",
+            subscription_status=SubscriptionStatus.FREE,
+        )
+        client = _make_client(auth_db, user)
+
+        response = client.post(
+            "/api/v1/users/me/intent", json={"intent_type": "almost_buyer"}
+        )
+
+        assert response.status_code == 204
+        auth_db.refresh(user)
+        assert user.almost_buyer_at is not None
+        app.dependency_overrides.clear()
+
+    def test_invalid_intent_type_is_rejected(self, auth_db: Session) -> None:
+        user = _create_user(
+            auth_db,
+            email="intent_invalid@example.com",
+            subscription_status=SubscriptionStatus.FREE,
+        )
+        client = _make_client(auth_db, user)
+
+        response = client.post(
+            "/api/v1/users/me/intent", json={"intent_type": "unknown_type"}
+        )
+
+        assert response.status_code == 422
+        app.dependency_overrides.clear()

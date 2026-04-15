@@ -5,44 +5,92 @@ import { useT } from "@/lib/i18n";
 import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
 import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
+
+type Billing = "monthly" | "yearly";
+
+function resolveBilling(
+  planParam: string | null,
+  billingParam: string | null,
+): Billing | null {
+  if (planParam === "pro_yearly" || billingParam === "yearly") return "yearly";
+  if (planParam === "pro_monthly" || billingParam === "monthly") return "monthly";
+  return null;
+}
 
 function CheckoutContent() {
   const T = useT();
   const C = T.checkout;
   const params = useSearchParams();
-  const billing = params.get("billing") === "yearly" ? "yearly" : "monthly";
-  const period = billing === "yearly" ? C.perMonthYearly : C.perMonth;
   const { data: session, status } = useSession();
   const router = useRouter();
+  const urlBilling = resolveBilling(params.get("plan"), params.get("billing"));
+  const [storedBilling] = useState<Billing | null>(() => {
+    if (typeof window === "undefined") return null;
+    return resolveBilling(localStorage.getItem("pending_plan"), null);
+  });
+  const billing = urlBilling ?? storedBilling;
 
   useEffect(() => {
-    if (status === "unauthenticated") {
-      router.replace(`/login?callbackUrl=/checkout?billing=${billing}`);
+    if (urlBilling) {
+      localStorage.setItem(
+        "pending_plan",
+        urlBilling === "yearly" ? "pro_yearly" : "pro_monthly",
+      );
+      return;
+    }
+    if (!storedBilling) {
+      router.replace("/pricing");
+    }
+  }, [urlBilling, storedBilling, router]);
+
+  useEffect(() => {
+    if (status === "unauthenticated" && billing) {
+      const planId = billing === "yearly" ? "pro_yearly" : "pro_monthly";
+      router.replace(`/login?callbackUrl=/checkout?plan=${planId}`);
     }
   }, [status, billing, router]);
 
-  if (status === "loading" || status === "unauthenticated") {
+  useEffect(() => {
+    if (!session?.accessToken) return;
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    fetch(`${apiUrl}/api/v1/users/me/intent`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.accessToken}`,
+      },
+      body: JSON.stringify({ intent_type: "almost_buyer" }),
+    }).catch(() => {});
+  }, [session?.accessToken]);
+
+  if (billing === null || status === "loading" || status === "unauthenticated") {
     return null;
   }
 
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
   const authHeader = { Authorization: `Bearer ${session?.accessToken}` };
+  const period = billing === "yearly" ? C.perMonthYearly : C.perMonth;
 
-  const planId = billing === "yearly"
-    ? process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_YEARLY ?? ""
-    : process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_MONTHLY ?? "";
+  const planId =
+    billing === "yearly"
+      ? process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_YEARLY ?? ""
+      : process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_MONTHLY ?? "";
 
   async function onApprove(data: { subscriptionID?: string | null }) {
-    const res = await fetch(`${apiUrl}/api/v1/payments/paypal/subscription/activate`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...authHeader },
-      body: JSON.stringify({ subscription_id: data.subscriptionID, billing }),
-    });
+    const res = await fetch(
+      `${apiUrl}/api/v1/payments/paypal/subscription/activate`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...authHeader },
+        body: JSON.stringify({ subscription_id: data.subscriptionID, billing }),
+      },
+    );
     if (!res.ok) {
       router.push("/checkout/failure");
       return;
     }
+    localStorage.removeItem("pending_plan");
     router.push("/checkout/success");
   }
 
@@ -64,7 +112,9 @@ function CheckoutContent() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[17px] font-bold text-neutral-900">Lingua-e Pro</p>
-                <p className="text-[14px] text-neutral-400">{billing === "yearly" ? C.billingYearly : C.billingMonthly}</p>
+                <p className="text-[14px] text-neutral-400">
+                  {billing === "yearly" ? C.billingYearly : C.billingMonthly}
+                </p>
               </div>
               <div className="text-right">
                 {billing === "yearly" ? (

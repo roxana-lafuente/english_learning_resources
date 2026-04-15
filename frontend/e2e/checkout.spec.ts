@@ -91,19 +91,70 @@ test.describe("Checkout result pages", () => {
 // ---------------------------------------------------------------------------
 
 test.describe("Pricing to checkout navigation", () => {
-  test("Get Pro (monthly) links to /checkout?billing=monthly", async ({ page }) => {
+  test("Get Pro (monthly) links to /signup?plan=pro_monthly for unauthenticated users", async ({ page }) => {
     await page.goto("/pricing");
 
     const proLink = page.getByRole("link", { name: /get pro/i });
-    await expect(proLink).toHaveAttribute("href", "/checkout?billing=monthly");
+    await expect(proLink).toHaveAttribute("href", "/signup?plan=pro_monthly");
   });
 
-  test("Get Pro (yearly) links to /checkout?billing=yearly", async ({ page }) => {
+  test("Get Pro (yearly) links to /signup?plan=pro_yearly for unauthenticated users", async ({ page }) => {
     await page.goto("/pricing");
 
     await page.getByRole("button", { name: /yearly/i }).click();
 
     const proLink = page.getByRole("link", { name: /get pro/i });
-    await expect(proLink).toHaveAttribute("href", "/checkout?billing=yearly");
+    await expect(proLink).toHaveAttribute("href", "/signup?plan=pro_yearly");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Logged-out purchase flow: pricing → signup → checkout
+// ---------------------------------------------------------------------------
+
+test.describe("Logged-out purchase flow", () => {
+  test("shows plan banner on signup and redirects to checkout; marks user as almost_buyer", async ({
+    page,
+  }) => {
+    // Intercept the intent API so we can assert it is called with the right
+    // payload and avoid relying on the mock backend catch-all.
+    await page.route("**/api/v1/users/me/intent", (route) =>
+      route.fulfill({ status: 204, body: "" })
+    );
+    const intentPromise = page.waitForRequest(
+      (req) =>
+        req.url().includes("/api/v1/users/me/intent") &&
+        req.method() === "POST",
+      { timeout: 8_000 }
+    );
+
+    // 1. Visit pricing page while logged out — Get Pro links to signup.
+    await page.goto("/pricing");
+    const proLink = page.getByRole("link", { name: /get pro/i });
+    await expect(proLink).toHaveAttribute("href", "/signup?plan=pro_monthly");
+
+    // 2. Follow the link to signup.
+    await proLink.click();
+    await page.waitForURL("**/signup?plan=pro_monthly");
+
+    // 3. Plan banner is visible and shows the correct plan.
+    await expect(
+      page.getByText("You're signing up for: Pro Plan - $25/month")
+    ).toBeVisible();
+
+    // 4. Fill in and submit the signup form.
+    await page.getByLabel("Name").fill("Buyer User");
+    await page.getByLabel("Email").fill("signup-new@example.com");
+    await page.getByLabel("Password", { exact: true }).fill("newpassword123");
+    await page.getByLabel("Confirm password").fill("newpassword123");
+    await page.getByRole("button", { name: /create account/i }).click();
+
+    // 5. Redirected straight to checkout with plan preserved (not /learn).
+    await page.waitForURL("**/checkout**", { timeout: 10_000 });
+    expect(page.url()).toContain("plan=pro_monthly");
+
+    // 6. Checkout page marks the new user as almost_buyer.
+    const intentReq = await intentPromise;
+    expect(intentReq.postDataJSON()).toMatchObject({ intent_type: "almost_buyer" });
   });
 });

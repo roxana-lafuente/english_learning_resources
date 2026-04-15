@@ -7,6 +7,30 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useEffect, useState, Suspense } from "react";
 
+type AuthStrings = {
+  errorPasswordTooShort: string;
+  errorPasswordTooWeak: string;
+  errorInvalidEmail: string;
+  errorGeneric: string;
+};
+
+type PydanticError = { type: string; loc: string[]; msg: string };
+
+function translateRegisterError(
+  detail: unknown,
+  strings: AuthStrings,
+): string {
+  if (!Array.isArray(detail) || detail.length === 0) return strings.errorGeneric;
+  const first = detail[0] as PydanticError;
+  const field = first.loc?.at(-1);
+  if (field === "password") {
+    if (first.msg?.includes("letter")) return strings.errorPasswordTooWeak;
+    return strings.errorPasswordTooShort;
+  }
+  if (field === "email") return strings.errorInvalidEmail;
+  return strings.errorGeneric;
+}
+
 function SignupPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -17,13 +41,17 @@ function SignupPageContent() {
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const pendingPlan = searchParams.get("plan");
 
   useEffect(() => {
     const ref = searchParams.get("ref");
-    if (ref) {
-      localStorage.setItem("pending_ref", ref);
-    }
-  }, [searchParams]);
+    if (ref) localStorage.setItem("pending_ref", ref);
+    if (pendingPlan) localStorage.setItem("pending_plan", pendingPlan);
+  }, [pendingPlan, searchParams]);
+
+  const oauthCallbackUrl = pendingPlan
+    ? `/checkout?plan=${pendingPlan}`
+    : "/learn";
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -53,7 +81,9 @@ function SignupPageContent() {
       setError(
         res.status === 409
           ? T.auth.errorEmailExists
-          : data?.detail ?? T.auth.errorGeneric
+          : typeof data?.detail === "string"
+          ? data.detail
+          : translateRegisterError(data?.detail, T.auth)
       );
       return;
     }
@@ -71,8 +101,10 @@ function SignupPageContent() {
       setError(T.auth.errorSignInFailed);
       router.push("/login");
     } else {
+      const storedPlan = localStorage.getItem("pending_plan");
       localStorage.removeItem("pending_ref");
-      router.push("/learn");
+      localStorage.removeItem("pending_plan");
+      router.push(storedPlan ? `/checkout?plan=${storedPlan}` : "/learn");
     }
   }
 
@@ -97,11 +129,20 @@ function SignupPageContent() {
           {T.auth.signupSubtitle}
         </p>
 
+        {/* Plan banner */}
+        {pendingPlan && (
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-xl px-4 py-3 mb-6 text-[14px] text-neutral-700">
+            {pendingPlan === "pro_yearly"
+              ? T.auth.planBannerYearly
+              : T.auth.planBannerMonthly}
+          </div>
+        )}
+
         {/* OAuth buttons */}
         <div className="flex flex-col gap-3 mb-6">
           <button
             type="button"
-            onClick={() => signIn("google", { callbackUrl: "/learn" })}
+            onClick={() => signIn("google", { callbackUrl: oauthCallbackUrl })}
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <GoogleIcon />
@@ -109,7 +150,9 @@ function SignupPageContent() {
           </button>
           <button
             type="button"
-            onClick={() => signIn("microsoft-entra-id", { callbackUrl: "/learn" })}
+            onClick={() =>
+              signIn("microsoft-entra-id", { callbackUrl: oauthCallbackUrl })
+            }
             className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
             <MicrosoftIcon />
