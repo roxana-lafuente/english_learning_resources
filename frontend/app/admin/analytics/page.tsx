@@ -371,13 +371,13 @@ export default function AdminAnalyticsPage() {
               value={data.intent_not_paid}
               sub="buyer_intent_at set"
             />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <StatCard
               label="Almost buyer, not paid"
               value={data.almost_buyer_not_paid}
               sub="almost_buyer_at set"
             />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="md:col-span-2">
               <BarChart
                 data={data.revenue_by_day}

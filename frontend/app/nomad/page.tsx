@@ -11,6 +11,58 @@ import { useEffect, useState } from "react";
 type DailyCount = { date: string; count: number };
 type DailyRevenue = { date: string; revenue_usd: number };
 
+type CohortRow = {
+  month: string;
+  cohort_size: number;
+  retained_30d: number;
+  retained_60d: number;
+  retained_90d: number;
+  retained_30d_pct: number;
+  retained_60d_pct: number;
+  retained_90d_pct: number;
+};
+
+type AttemptBucket = {
+  bucket: string;
+  churned_users: number;
+  pct_of_churned: number;
+};
+
+type AtRiskUser = {
+  user_id: string;
+  email: string;
+  days_inactive: number;
+  last_attempt_at: string | null;
+};
+
+type ChurnData = {
+  generated_at: string;
+  churn: {
+    monthly_churn_rate_pct: number;
+    churn_after_trial_pct: number;
+    churn_after_first_payment_pct: number;
+  };
+  early_churn: {
+    cancel_before_trial_end_pct: number;
+    cancel_before_month2_pct: number;
+  };
+  cohort_retention: { cohort_rows: CohortRow[] };
+  ltv: {
+    avg_subscription_days: number;
+    avg_monthly_price_usd: number;
+    monthly_churn_rate_pct: number;
+    ltv_usd: number;
+  };
+  segmentation: {
+    churn_by_attempts: AttemptBucket[];
+    aha_churned_pct: number;
+    no_aha_churned_pct: number;
+    referral_churn_rate_pct: number;
+    organic_churn_rate_pct: number;
+  };
+  at_risk_users: AtRiskUser[];
+};
+
 type AnalyticsData = {
   generated_at: string;
   total_users: number;
@@ -32,6 +84,16 @@ type AnalyticsData = {
   active_users_pct: number;
   d14_retention_pct: number;
   d21_retention_pct: number;
+  cancellations_last_30d: number;
+  cancellations_last_30d_pct: number;
+  cancellations_total: number;
+  cancellations_total_pct: number;
+  monthly_churn_rate_pct: number;
+  monthly_retention_rate_pct: number;
+  avg_subscription_days: number;
+  arpu_usd: number;
+  revenue_total_usd: number;
+  ltv_usd: number;
 };
 
 // ---------------------------------------------------------------------------
@@ -129,42 +191,58 @@ function BarChart({
 }) {
   const values = data.map(getValue);
   const max = Math.max(...values, 1);
+  const mid = max / 2;
   const barColor = color ?? "rgb(255,55,1)";
+  const fmt = formatValue ?? ((v: number) => String(v));
 
   return (
     <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
       <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">
         {label}
       </h3>
-      <div className="flex items-end gap-[2px] h-24">
-        {data.map((d, i) => {
-          const v = getValue(d);
-          const heightPct = max > 0 ? (v / max) * 100 : 0;
-          return (
-            <div
-              key={i}
-              className="group relative flex-1 flex flex-col items-center justify-end"
-            >
-              <div
-                className="w-full rounded-t-sm"
-                style={{
-                  height: `${heightPct}%`,
-                  minHeight: v > 0 ? "2px" : "0",
-                  backgroundColor: barColor,
-                  opacity: 0.8,
-                }}
-              />
-              <div className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col items-center z-10 pointer-events-none">
-                <div className="bg-gray-900 text-white text-xs rounded px-2 py-1 whitespace-nowrap">
-                  {("date" in d ? d.date : "")}:{" "}
-                  {formatValue ? formatValue(v) : v}
+      <div className="flex gap-2">
+        {/* Y-axis labels */}
+        <div className="flex flex-col justify-between text-[10px] text-gray-400 text-right pr-1 shrink-0" style={{ height: "96px" }}>
+          <span>{fmt(max)}</span>
+          <span>{fmt(Math.round(mid))}</span>
+          <span>0</span>
+        </div>
+        {/* Bars + grid lines */}
+        <div className="relative flex-1">
+          {/* Grid lines */}
+          <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
+            <div className="border-t border-gray-100" />
+            <div className="border-t border-gray-100" />
+            <div className="border-t border-gray-100" />
+          </div>
+          <div className="flex gap-[2px] h-24">
+            {data.map((d, i) => {
+              const v = getValue(d);
+              const heightPct = max > 0 ? (v / max) * 100 : 0;
+              return (
+                <div key={i} className="group relative flex-1 h-full">
+                  <div
+                    className="absolute bottom-0 left-0 right-0 rounded-t-sm"
+                    style={{
+                      height: `${heightPct}%`,
+                      minHeight: v > 0 ? "2px" : "0",
+                      backgroundColor: barColor,
+                      opacity: 0.8,
+                    }}
+                  />
+                  <div className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col items-center z-10 pointer-events-none">
+                    <div className="bg-gray-900 text-white text-xs rounded px-2 py-1 whitespace-nowrap">
+                      {("date" in d ? d.date : "")}:{" "}
+                      {fmt(v)}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          );
-        })}
+              );
+            })}
+          </div>
+        </div>
       </div>
-      <div className="flex justify-between text-xs text-gray-400 mt-1">
+      <div className="flex justify-between text-xs text-gray-400 mt-1 pl-8">
         <span>{data[0]?.date?.slice(5) ?? ""}</span>
         <span>{data[data.length - 1]?.date?.slice(5) ?? ""}</span>
       </div>
@@ -292,6 +370,28 @@ function premiumUsersPctHealth(p: number): HealthColor {
   return "red";
 }
 
+// Trial to paid conversion: >30% good, 15-30% watch, <15% problem.
+function trialToPaidHealth(p: number): HealthColor {
+  if (p >= 30) return "green";
+  if (p >= 15) return "orange";
+  return "red";
+}
+
+// Revenue (30d): >$1000 good, $500-1000 watch, <$500 problem.
+function revenueHealth(usd: number): HealthColor {
+  if (usd > 1000) return "green";
+  if (usd > 500) return "orange";
+  return "red";
+}
+
+// Monthly churn: <2% good, 2-5% watch, >5% problem.
+function churnHealth(p: number): HealthColor {
+  if (p < 2) return "green";
+  if (p <= 5) return "orange";
+  return "red";
+}
+
+
 // D7 retention: >40% good, 20-40% watch, <20% problem.
 function d7RetentionHealth(p: number): HealthColor {
   if (p >= 40) return "green";
@@ -309,6 +409,122 @@ function buildUsersOverTime(
     running += d.count;
     return { date: d.date, count: running };
   });
+}
+
+// Churn after trial: <20% good, 20-50% watch, >50% problem.
+function churnAfterTrialHealth(p: number): HealthColor {
+  if (p < 20) return "green";
+  if (p <= 50) return "orange";
+  return "red";
+}
+
+// Churn after first payment: <10% good, 10-30% watch, >30% problem.
+function churnAfterFirstPaymentHealth(p: number): HealthColor {
+  if (p < 10) return "green";
+  if (p <= 30) return "orange";
+  return "red";
+}
+
+// Cohort retention %: >70% good, 40-70% watch, <40% problem.
+function cohortRetentionHealth(p: number): HealthColor {
+  if (p >= 70) return "green";
+  if (p >= 40) return "orange";
+  return "red";
+}
+
+function CohortTable({ rows }: { rows: CohortRow[] }) {
+  if (rows.length === 0) {
+    return (
+      <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6 text-sm text-gray-400">
+        No cohort data available yet.
+      </div>
+    );
+  }
+  const retentionCell = (pct: number, col: number) => {
+    const color = cohortRetentionHealth(pct);
+    const bg =
+      color === "green"
+        ? "bg-emerald-50 text-emerald-700"
+        : color === "orange"
+          ? "bg-amber-50 text-amber-700"
+          : "bg-red-50 text-red-600";
+    return (
+      <td key={col} className={`px-3 py-2 text-right text-sm font-semibold rounded ${bg}`}>
+        {pct.toFixed(1)}%
+      </td>
+    );
+  };
+
+  return (
+    <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6 overflow-x-auto">
+      <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">
+        Cohort retention (last 6 months)
+      </h3>
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-xs text-gray-400 uppercase tracking-wide">
+            <th className="px-3 py-2 text-left">Month</th>
+            <th className="px-3 py-2 text-right">Cohort</th>
+            <th className="px-3 py-2 text-right">30d</th>
+            <th className="px-3 py-2 text-right">60d</th>
+            <th className="px-3 py-2 text-right">90d</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-50">
+          {rows.map((row) => (
+            <tr key={row.month} className="hover:bg-gray-50">
+              <td className="px-3 py-2 font-medium text-gray-700">{row.month}</td>
+              <td className="px-3 py-2 text-right text-gray-600">{row.cohort_size}</td>
+              {retentionCell(row.retained_30d_pct, 0)}
+              {retentionCell(row.retained_60d_pct, 1)}
+              {retentionCell(row.retained_90d_pct, 2)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function AtRiskTable({ users }: { users: AtRiskUser[] }) {
+  if (users.length === 0) {
+    return (
+      <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6 text-sm text-gray-400">
+        No at-risk users right now.
+      </div>
+    );
+  }
+  return (
+    <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6 overflow-x-auto">
+      <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">
+        At-risk paid users (inactive 7+ days)
+      </h3>
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-xs text-gray-400 uppercase tracking-wide">
+            <th className="px-3 py-2 text-left">Email</th>
+            <th className="px-3 py-2 text-right">Days inactive</th>
+            <th className="px-3 py-2 text-right">Last attempt</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-50">
+          {users.map((u) => (
+            <tr key={u.user_id} className="hover:bg-gray-50">
+              <td className="px-3 py-2 text-gray-700">{u.email}</td>
+              <td className={`px-3 py-2 text-right font-semibold ${u.days_inactive >= 30 ? "text-red-600" : u.days_inactive >= 14 ? "text-amber-600" : "text-gray-600"}`}>
+                {u.days_inactive >= 999 ? "Never" : `${u.days_inactive}d`}
+              </td>
+              <td className="px-3 py-2 text-right text-gray-400">
+                {u.last_attempt_at
+                  ? new Date(u.last_attempt_at).toLocaleDateString()
+                  : "Never"}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -336,9 +552,13 @@ export default function AdminAnalyticsPage() {
   const router = useRouter();
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+  const [activeTab, setActiveTab] = useState<"usage" | "conversion" | "actions" | "churn">("usage");
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [churnData, setChurnData] = useState<ChurnData | null>(null);
+  const [churnLoading, setChurnLoading] = useState(false);
+  const [churnError, setChurnError] = useState<string | null>(null);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -375,6 +595,32 @@ export default function AdminAnalyticsPage() {
 
     fetchAnalytics();
   }, [status, session, apiUrl]);
+
+  useEffect(() => {
+    if (status !== "authenticated" || activeTab !== "churn" || churnData || churnLoading) return;
+
+    setChurnLoading(true);
+    async function fetchChurn() {
+      try {
+        const res = await fetch(`${apiUrl}/api/v1/admin/churn`, {
+          headers: {
+            Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}`,
+          },
+        });
+        if (!res.ok) {
+          setChurnError("fetch_failed");
+          return;
+        }
+        const json: ChurnData = await res.json();
+        setChurnData(json);
+      } catch {
+        setChurnError("fetch_failed");
+      } finally {
+        setChurnLoading(false);
+      }
+    }
+    fetchChurn();
+  }, [status, session, apiUrl, activeTab, churnData, churnLoading]);
 
   if (status === "loading" || (status === "authenticated" && loading)) {
     return (
@@ -417,149 +663,169 @@ export default function AdminAnalyticsPage() {
   const wauMauPct = pct(data.wau, data.mau);
   const mauTotalPct = pct(data.mau, data.total_users);
 
+  const TABS = [
+    { id: "usage", label: "Lingua-e usage" },
+    { id: "conversion", label: "Conversion" },
+    { id: "churn", label: "Churn" },
+    { id: "actions", label: "Actions" },
+  ] as const;
+
   return (
     <div className="min-h-screen bg-[#f8f5f0]">
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900">Admin analytics</h1>
-          <p className="text-sm text-gray-400 mt-1">
-            Generated at {generatedAt}
-          </p>
+          <p className="text-sm text-gray-400 mt-1">Generated at {generatedAt}</p>
         </div>
 
-        {/* Engagement: stat cards */}
-        <section className="mb-8">
-          <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
-            Lingua-e Usage
-          </h2>
-          {/* Row 1: absolute counts */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-            <StatCard label="Total users" value={data.total_users} />
-            <StatCard
-              label="Free users"
-              value={data.subscription_breakdown.free}
-              pctLabel={`${pct(data.subscription_breakdown.free, data.total_users)}%`}
-              health={freeUsersPctHealth(pct(data.subscription_breakdown.free, data.total_users))}
-            />
-            <StatCard
-              label="Trial users"
-              value={data.subscription_breakdown.trial}
-              pctLabel={`${pct(data.subscription_breakdown.trial, data.total_users)}%`}
-              health={trialUsersPctHealth(pct(data.subscription_breakdown.trial, data.total_users))}
-            />
-            <StatCard
-              label="Premium users"
-              value={data.subscription_breakdown.paid}
-              pctLabel={`${pct(data.subscription_breakdown.paid, data.total_users)}%`}
-              health={premiumUsersPctHealth(pct(data.subscription_breakdown.paid, data.total_users))}
-            />
-            <StatCard
-              label="Active users"
-              value={data.active_users_count}
-              pctLabel={`${data.active_users_pct}%`}
-              sub="Ever completed an exercise"
-              tooltip={ACTIVE_PCT_TOOLTIP}
-              health={activeUsersPctHealth(data.active_users_pct)}
-            />
-            <StatCard label="DAU" value={data.dau} sub="Today" tooltip={DAU_TOOLTIP} />
-            <StatCard label="WAU" value={data.wau} sub="Last 7 days" tooltip={WAU_TOOLTIP} />
-            <StatCard label="MAU" value={data.mau} sub="Last 30 days" tooltip={MAU_TOOLTIP} />
-          </div>
-          {/* Row 2: engagement ratios */}
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
-            <StatCard
-              label="DAU/MAU"
-              value={`${dauMauPct}%`}
-              sub="Daily stickiness"
-              tooltip={DAU_MAU_TOOLTIP}
-              health={dauMauHealth(dauMauPct)}
-            />
-            <StatCard
-              label="WAU/MAU"
-              value={`${wauMauPct}%`}
-              sub="Weekly stickiness"
-              tooltip={WAU_MAU_TOOLTIP}
-              health={wauMauHealth(wauMauPct)}
-            />
-            <StatCard
-              label="MAU/Total"
-              value={`${mauTotalPct}%`}
-              sub="Monthly reach"
-              tooltip={MAU_TOTAL_TOOLTIP}
-              health={mauTotalHealth(mauTotalPct)}
-            />
-            <StatCard
-              label="7-day retention"
-              value={`${data.d7_retention_pct}%`}
-              sub="Cohort: signed up 14-7 days ago"
-              health={d7RetentionHealth(data.d7_retention_pct)}
-            />
-            <StatCard
-              label="14-day retention"
-              value={`${data.d14_retention_pct}%`}
-              sub="Cohort: signed up 28-14 days ago"
-              health={d7RetentionHealth(data.d14_retention_pct)}
-            />
-            <StatCard
-              label="21-day retention"
-              value={`${data.d21_retention_pct}%`}
-              sub="Cohort: signed up 42-21 days ago"
-              health={d7RetentionHealth(data.d21_retention_pct)}
-            />
-          </div>
-        </section>
+        {/* Tabs */}
+        <div className="flex gap-1 mb-8 bg-white border-2 border-[#f8d7cc] rounded-2xl p-1 w-fit">
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-150 ${
+                activeTab === tab.id
+                  ? "bg-[rgb(255,55,1)] text-white shadow-sm"
+                  : "text-gray-500 hover:text-gray-800"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
 
-        {/* Charts row */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-          <BarChart
-            data={data.signups_by_day}
-            getValue={(d) => (d as DailyCount).count}
-            label="Daily signups (30d)"
-          />
-          <BarChart
-            data={data.attempts_by_day}
-            getValue={(d) => (d as DailyCount).count}
-            label="Daily attempts (30d)"
-          />
-        </section>
-        <section className="mb-8">
-          <BarChart
-            data={usersOverTime}
-            getValue={(d) => (d as DailyCount).count}
-            label="Total users over time (30d)"
-            color="rgb(99,102,241)"
-          />
-        </section>
+        {/* Tab: Lingua-e usage */}
+        {activeTab === "usage" && (
+          <>
+            {/* Row 1: absolute counts */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+              <StatCard label="Total users" value={data.total_users} />
+              <StatCard
+                label="Free users"
+                value={data.subscription_breakdown.free}
+                pctLabel={`${pct(data.subscription_breakdown.free, data.total_users)}%`}
+                health={freeUsersPctHealth(pct(data.subscription_breakdown.free, data.total_users))}
+              />
+              <StatCard
+                label="Trial users"
+                value={data.subscription_breakdown.trial}
+                pctLabel={`${pct(data.subscription_breakdown.trial, data.total_users)}%`}
+                health={trialUsersPctHealth(pct(data.subscription_breakdown.trial, data.total_users))}
+              />
+              <StatCard
+                label="Premium users"
+                value={data.subscription_breakdown.paid}
+                pctLabel={`${pct(data.subscription_breakdown.paid, data.total_users)}%`}
+                health={premiumUsersPctHealth(pct(data.subscription_breakdown.paid, data.total_users))}
+              />
+              <StatCard
+                label="Active users"
+                value={data.active_users_count}
+                pctLabel={`${data.active_users_pct}%`}
+                sub="Ever completed an exercise"
+                tooltip={ACTIVE_PCT_TOOLTIP}
+                health={activeUsersPctHealth(data.active_users_pct)}
+              />
+              <StatCard label="DAU" value={data.dau} sub="Today" tooltip={DAU_TOOLTIP} />
+              <StatCard label="WAU" value={data.wau} sub="Last 7 days" tooltip={WAU_TOOLTIP} />
+              <StatCard label="MAU" value={data.mau} sub="Last 30 days" tooltip={MAU_TOOLTIP} />
+            </div>
+            {/* Row 2: engagement ratios */}
+            <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-8">
+              <StatCard
+                label="DAU/MAU"
+                value={`${dauMauPct}%`}
+                sub="Daily stickiness"
+                tooltip={DAU_MAU_TOOLTIP}
+                health={dauMauHealth(dauMauPct)}
+              />
+              <StatCard
+                label="WAU/MAU"
+                value={`${wauMauPct}%`}
+                sub="Weekly stickiness"
+                tooltip={WAU_MAU_TOOLTIP}
+                health={wauMauHealth(wauMauPct)}
+              />
+              <StatCard
+                label="MAU/Total"
+                value={`${mauTotalPct}%`}
+                sub="Monthly reach"
+                tooltip={MAU_TOTAL_TOOLTIP}
+                health={mauTotalHealth(mauTotalPct)}
+              />
+              <StatCard
+                label="7-day retention"
+                value={`${data.d7_retention_pct}%`}
+                sub="Cohort: signed up 14-7 days ago"
+                health={d7RetentionHealth(data.d7_retention_pct)}
+              />
+              <StatCard
+                label="14-day retention"
+                value={`${data.d14_retention_pct}%`}
+                sub="Cohort: signed up 28-14 days ago"
+                health={d7RetentionHealth(data.d14_retention_pct)}
+              />
+              <StatCard
+                label="21-day retention"
+                value={`${data.d21_retention_pct}%`}
+                sub="Cohort: signed up 42-21 days ago"
+                health={d7RetentionHealth(data.d21_retention_pct)}
+              />
+            </div>
+            {/* Charts */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <BarChart
+                data={data.signups_by_day}
+                getValue={(d) => (d as DailyCount).count}
+                label="Daily signups (30d)"
+              />
+              <BarChart
+                data={data.attempts_by_day}
+                getValue={(d) => (d as DailyCount).count}
+                label="Daily attempts (30d)"
+              />
+            </div>
+            <BarChart
+              data={usersOverTime}
+              getValue={(d) => (d as DailyCount).count}
+              label="Total users over time (30d)"
+              color="rgb(99,102,241)"
+            />
+          </>
+        )}
 
-        {/* Conversion */}
-        <section className="mb-8">
-          <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
-            Conversion
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-            <StatCard
-              label="Revenue (30d)"
-              value={`$${data.revenue_last_30d_usd.toFixed(2)}`}
-            />
-            <StatCard label="Payments (30d)" value={data.payments_last_30d} />
-            <StatCard
-              label="Trial to paid"
-              value={`${data.trial_to_paid_pct}%`}
-            />
-            <StatCard
-              label="Intent, not paid"
-              value={data.intent_not_paid}
-              sub="buyer_intent_at set"
-            />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <StatCard
-              label="Almost buyer, not paid"
-              value={data.almost_buyer_not_paid}
-              sub="almost_buyer_at set"
-            />
-            <div className="md:col-span-2">
+        {/* Tab: Conversion */}
+        {activeTab === "conversion" && (
+          <>
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
+              <StatCard
+                label="Revenue (30d)"
+                value={`$${data.revenue_last_30d_usd.toFixed(2)}`}
+                health={revenueHealth(data.revenue_last_30d_usd)}
+              />
+              <StatCard label="Payments (30d)" value={data.payments_last_30d} />
+              <StatCard
+                label="Trial to paid"
+                value={`${data.trial_to_paid_pct}%`}
+                health={trialToPaidHealth(data.trial_to_paid_pct)}
+              />
+              <StatCard
+                label="Intent, not paid"
+                value={data.intent_not_paid}
+                pctLabel={`${pct(data.intent_not_paid, data.total_users)}%`}
+                sub="Visited pricing, still free"
+              />
+              <StatCard
+                label="Almost buyer, not paid"
+                value={data.almost_buyer_not_paid}
+                pctLabel={`${pct(data.almost_buyer_not_paid, data.total_users)}%`}
+                sub="Started checkout, didn't pay"
+              />
+            </div>
+            <div className="mb-4">
               <BarChart
                 data={data.revenue_by_day}
                 getValue={(d) => (d as DailyRevenue).revenue_usd}
@@ -567,17 +833,247 @@ export default function AdminAnalyticsPage() {
                 label="Daily revenue (30d)"
               />
             </div>
-          </div>
-        </section>
+            <FunnelBar
+              free={data.subscription_breakdown.free}
+              trial={data.subscription_breakdown.trial}
+              paid={data.subscription_breakdown.paid}
+            />
+          </>
+        )}
 
-        {/* Subscription breakdown */}
-        <section>
-          <FunnelBar
-            free={data.subscription_breakdown.free}
-            trial={data.subscription_breakdown.trial}
-            paid={data.subscription_breakdown.paid}
-          />
-        </section>
+        {/* Tab: Churn */}
+        {activeTab === "churn" && (
+          <>
+            {churnLoading && (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
+              </div>
+            )}
+            {churnError && (
+              <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8 text-center">
+                <p className="text-lg font-semibold text-gray-700">Failed to load churn data</p>
+                <p className="text-sm text-gray-500 mt-1">Please try again later.</p>
+              </div>
+            )}
+            {churnData && (
+              <>
+                {/* Cancellations */}
+                <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                  Cancellations
+                </h2>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                  <StatCard
+                    label="Cancellations (30d)"
+                    value={data.cancellations_last_30d}
+                    pctLabel={`${data.cancellations_last_30d_pct}%`}
+                    sub="of ever-paid users"
+                  />
+                  <StatCard
+                    label="Cancellations (all time)"
+                    value={data.cancellations_total}
+                    pctLabel={`${data.cancellations_total_pct}%`}
+                    sub="of ever-paid users"
+                  />
+                </div>
+
+                {/* Churn rates */}
+                <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                  Churn rates
+                </h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                  <StatCard
+                    label="Monthly churn"
+                    value={`${churnData.churn.monthly_churn_rate_pct}%`}
+                    sub="Cancellations last 30d / subscribers"
+                    health={churnHealth(churnData.churn.monthly_churn_rate_pct)}
+                  />
+                  <StatCard
+                    label="Churn after trial"
+                    value={`${churnData.churn.churn_after_trial_pct}%`}
+                    sub="Trial users who never paid"
+                    health={churnAfterTrialHealth(churnData.churn.churn_after_trial_pct)}
+                  />
+                  <StatCard
+                    label="Churn after first payment"
+                    value={`${churnData.churn.churn_after_first_payment_pct}%`}
+                    sub="Paid once, then canceled"
+                    health={churnAfterFirstPaymentHealth(churnData.churn.churn_after_first_payment_pct)}
+                  />
+                </div>
+
+                {/* Early churn */}
+                <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                  Early churn
+                </h2>
+                <div className="grid grid-cols-2 md:grid-cols-2 gap-4 mb-8">
+                  <StatCard
+                    label="Canceled before trial ended"
+                    value={`${churnData.early_churn.cancel_before_trial_end_pct}%`}
+                    sub="Trial subscriptions with an early end date"
+                    health={churnAfterTrialHealth(churnData.early_churn.cancel_before_trial_end_pct)}
+                  />
+                  <StatCard
+                    label="Canceled before month 2"
+                    value={`${churnData.early_churn.cancel_before_month2_pct}%`}
+                    sub="Subscriptions lasting under 30 days"
+                    health={churnAfterFirstPaymentHealth(churnData.early_churn.cancel_before_month2_pct)}
+                  />
+                </div>
+
+                {/* Cohort retention table */}
+                <div className="mb-8">
+                  <CohortTable rows={churnData.cohort_retention.cohort_rows} />
+                </div>
+
+                {/* LTV */}
+                <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                  Customer lifetime value
+                </h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+                  <StatCard
+                    label="ARPU (30d)"
+                    value={`$${data.arpu_usd.toFixed(2)}`}
+                    sub="Revenue per paying user"
+                  />
+                  <StatCard
+                    label="Total revenue"
+                    value={`$${data.revenue_total_usd.toFixed(2)}`}
+                    sub="All-time completed payments"
+                  />
+                  <StatCard
+                    label="LTV"
+                    value={churnData.ltv.ltv_usd > 0 ? `$${churnData.ltv.ltv_usd.toFixed(2)}` : "—"}
+                    sub="Avg price / monthly churn rate"
+                    tooltip="Customer Lifetime Value: estimated total revenue per paying user over their subscription lifetime."
+                  />
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                  <StatCard
+                    label="Avg subscription length"
+                    value={`${churnData.ltv.avg_subscription_days}d`}
+                    sub="Churned subscriptions only"
+                  />
+                  <StatCard
+                    label="Avg monthly price"
+                    value={`$${churnData.ltv.avg_monthly_price_usd.toFixed(2)}`}
+                    sub="Completed payments"
+                  />
+                  <StatCard
+                    label="Monthly churn rate"
+                    value={`${churnData.ltv.monthly_churn_rate_pct}%`}
+                    health={churnHealth(churnData.ltv.monthly_churn_rate_pct)}
+                  />
+                </div>
+
+                {/* Segmentation */}
+                <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                  Churn segmentation
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+                    <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">
+                      Churned users by exercises completed
+                    </h3>
+                    <div className="flex flex-col gap-3">
+                      {churnData.segmentation.churn_by_attempts.map((b) => (
+                        <div key={b.bucket}>
+                          <div className="flex justify-between text-sm mb-1">
+                            <span className="text-gray-600 font-medium">{b.bucket} exercises</span>
+                            <span className="text-gray-500">{b.churned_users} ({b.pct_of_churned.toFixed(1)}%)</span>
+                          </div>
+                          <div className="w-full bg-gray-100 rounded-full h-2">
+                            <div
+                              className="h-2 rounded-full"
+                              style={{
+                                width: `${b.pct_of_churned}%`,
+                                backgroundColor: "rgb(255,55,1)",
+                              }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-4">
+                    <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+                      <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
+                        Aha moment (5+ exercises)
+                      </h3>
+                      <div className="flex gap-4">
+                        <div>
+                          <p className="text-xs text-gray-400 uppercase tracking-wide">Reached aha, then churned</p>
+                          <p className={`text-2xl font-bold ${churnAfterFirstPaymentHealth(churnData.segmentation.aha_churned_pct) === "green" ? "text-emerald-600" : churnAfterFirstPaymentHealth(churnData.segmentation.aha_churned_pct) === "orange" ? "text-amber-600" : "text-red-600"}`}>
+                            {churnData.segmentation.aha_churned_pct.toFixed(1)}%
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-xs text-gray-400 uppercase tracking-wide">Never reached aha, churned</p>
+                          <p className="text-2xl font-bold text-gray-900">
+                            {churnData.segmentation.no_aha_churned_pct.toFixed(1)}%
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+                      <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
+                        Churn by acquisition
+                      </h3>
+                      <div className="flex gap-4">
+                        <div>
+                          <p className="text-xs text-gray-400 uppercase tracking-wide">Referred</p>
+                          <p className={`text-2xl font-bold ${churnHealth(churnData.segmentation.referral_churn_rate_pct) === "green" ? "text-emerald-600" : churnHealth(churnData.segmentation.referral_churn_rate_pct) === "orange" ? "text-amber-600" : "text-red-600"}`}>
+                            {churnData.segmentation.referral_churn_rate_pct.toFixed(1)}%
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-xs text-gray-400 uppercase tracking-wide">Organic</p>
+                          <p className={`text-2xl font-bold ${churnHealth(churnData.segmentation.organic_churn_rate_pct) === "green" ? "text-emerald-600" : churnHealth(churnData.segmentation.organic_churn_rate_pct) === "orange" ? "text-amber-600" : "text-red-600"}`}>
+                            {churnData.segmentation.organic_churn_rate_pct.toFixed(1)}%
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* At-risk users */}
+                <AtRiskTable users={churnData.at_risk_users} />
+              </>
+            )}
+          </>
+        )}
+
+        {/* Tab: Actions */}
+        {activeTab === "actions" && (
+          <div className="flex flex-col gap-4">
+            <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">
+                    Buyer intent, not paid
+                  </p>
+                  <p className="text-3xl font-bold text-gray-900">{data.intent_not_paid}</p>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Visited the pricing page but haven&apos;t subscribed yet. High-intent users worth reaching out to.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">
+                    Almost buyer, not paid
+                  </p>
+                  <p className="text-3xl font-bold text-gray-900">{data.almost_buyer_not_paid}</p>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Started the checkout flow but didn&apos;t complete payment. Likely hit a friction point.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

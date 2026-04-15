@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
-from sqlalchemy import func
+from sqlalchemy import extract, func
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -64,6 +64,18 @@ class AdminAnalyticsOut(BaseModel):
     trial_to_paid_pct: float  # % of users who ever trialled and then paid
     intent_not_paid: int  # buyer_intent_at set, still free
     almost_buyer_not_paid: int  # almost_buyer_at set, still free
+    cancellations_last_30d: int  # subscriptions cancelled in the last 30 days
+    cancellations_last_30d_pct: float  # as % of ever-paid users
+    cancellations_total: int  # all-time cancelled subscriptions (distinct users)
+    cancellations_total_pct: float  # as % of ever-paid users
+
+    # --- Churn / Retention / LTV ---
+    monthly_churn_rate_pct: float  # cancellations_30d / (paid + cancellations_30d)
+    monthly_retention_rate_pct: float  # 100 - monthly_churn_rate_pct
+    avg_subscription_days: float  # avg days active for churned subscriptions
+    arpu_usd: float  # revenue_last_30d / paid users (monthly ARPU)
+    revenue_total_usd: float  # all-time completed payment revenue
+    ltv_usd: float  # ARPU / monthly_churn_rate (0 if no churn data)
 
     revenue_last_30d_usd: float
     payments_last_30d: int
@@ -311,6 +323,61 @@ def get_analytics(
         or 0
     )
 
+    # ---- Cancellations -------------------------------------------------------
+    cancellations_last_30d: int = (
+        db.query(func.count(func.distinct(Subscription.user_id)))
+        .filter(
+            Subscription.status == SubscriptionStatusEnum.CANCELED,
+            Subscription.updated_at >= window_30,
+        )
+        .scalar()
+        or 0
+    )
+    cancellations_total: int = (
+        db.query(func.count(func.distinct(Subscription.user_id)))
+        .filter(Subscription.status == SubscriptionStatusEnum.CANCELED)
+        .scalar()
+        or 0
+    )
+    cancellations_last_30d_pct = (
+        round(cancellations_last_30d / ever_paid * 100, 1) if ever_paid else 0.0
+    )
+    cancellations_total_pct = (
+        round(cancellations_total / ever_paid * 100, 1) if ever_paid else 0.0
+    )
+
+    # ---- Churn / Retention / LTV --------------------------------------------
+    paid_users: int = breakdown.paid
+    churn_denominator = paid_users + cancellations_last_30d
+    monthly_churn_rate_pct = (
+        round(cancellations_last_30d / churn_denominator * 100, 1)
+        if churn_denominator
+        else 0.0
+    )
+    monthly_retention_rate_pct = round(100.0 - monthly_churn_rate_pct, 1)
+
+    avg_days_raw = (
+        db.query(
+            func.avg(
+                extract("epoch", Subscription.end_date - Subscription.start_date)
+                / 86400
+            )
+        )
+        .filter(
+            Subscription.status == SubscriptionStatusEnum.CANCELED,
+            Subscription.end_date.isnot(None),
+        )
+        .scalar()
+    )
+    avg_subscription_days = round(float(avg_days_raw), 1) if avg_days_raw else 0.0
+
+    rev_total_scalar = (
+        db.query(func.coalesce(func.sum(Payment.amount_usd), 0))
+        .filter(Payment.status == PaymentStatus.COMPLETED)
+        .scalar()
+    )
+    revenue_total_usd = float(rev_total_scalar or 0)
+
     # ---- Revenue last 30 days ----------------------------------------------
     rev_scalar = (
         db.query(func.coalesce(func.sum(Payment.amount_usd), 0))
@@ -321,6 +388,14 @@ def get_analytics(
         .scalar()
     )
     revenue_last_30d_usd = float(rev_scalar or 0)
+    arpu_usd = round(revenue_last_30d_usd / paid_users, 2) if paid_users else 0.0
+
+    # LTV = ARPU / monthly_churn_rate  (churn expressed as a fraction)
+    ltv_usd = (
+        round(arpu_usd / (monthly_churn_rate_pct / 100), 2)
+        if monthly_churn_rate_pct > 0
+        else 0.0
+    )
 
     payments_last_30d: int = (
         db.query(func.count(Payment.id))
@@ -369,6 +444,16 @@ def get_analytics(
         trial_to_paid_pct=trial_to_paid_pct,
         intent_not_paid=intent_not_paid,
         almost_buyer_not_paid=almost_buyer_not_paid,
+        cancellations_last_30d=cancellations_last_30d,
+        cancellations_last_30d_pct=cancellations_last_30d_pct,
+        cancellations_total=cancellations_total,
+        cancellations_total_pct=cancellations_total_pct,
+        monthly_churn_rate_pct=monthly_churn_rate_pct,
+        monthly_retention_rate_pct=monthly_retention_rate_pct,
+        avg_subscription_days=avg_subscription_days,
+        arpu_usd=arpu_usd,
+        revenue_total_usd=revenue_total_usd,
+        ltv_usd=ltv_usd,
         revenue_last_30d_usd=revenue_last_30d_usd,
         payments_last_30d=payments_last_30d,
         revenue_by_day=revenue_by_day,

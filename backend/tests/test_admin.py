@@ -139,6 +139,16 @@ class TestAdminAnalyticsShape:
             "revenue_by_day",
             "active_users_pct",
             "active_users_count",
+            "cancellations_last_30d",
+            "cancellations_last_30d_pct",
+            "cancellations_total",
+            "cancellations_total_pct",
+            "monthly_churn_rate_pct",
+            "monthly_retention_rate_pct",
+            "avg_subscription_days",
+            "arpu_usd",
+            "revenue_total_usd",
+            "ltv_usd",
         ):
             assert key in self.payload, f"missing key: {key}"
 
