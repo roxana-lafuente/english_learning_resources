@@ -1,32 +1,64 @@
-import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import Testimonials from "../Testimonials";
 
 describe("Testimonials", () => {
-  it("renders the section heading", () => {
-    render(<Testimonials />);
-    expect(screen.getByText(/what developers are saying/i)).toBeInTheDocument();
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn());
   });
 
-  it("renders all three testimonial authors", () => {
-    render(<Testimonials />);
-    expect(screen.getByText("Elena R.")).toBeInTheDocument();
-    expect(screen.getByText("Marco T.")).toBeInTheDocument();
-    expect(screen.getByText("David G.")).toBeInTheDocument();
+  it("renders nothing when the API returns an empty list", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      json: async () => [],
+    } as Response);
+
+    const { container } = render(<Testimonials />);
+    await waitFor(() => {
+      expect(container.firstChild).toBeNull();
+    });
   });
 
-  it("renders role labels for each author", () => {
+  it("renders the section heading when testimonials are returned", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      json: async () => [
+        { text: "Great app!", author: "Ana G.", rating: 5 },
+      ],
+    } as Response);
+
     render(<Testimonials />);
-    expect(screen.getByText(/senior fullstack engineer/i)).toBeInTheDocument();
-    expect(screen.getByText(/devops specialist/i)).toBeInTheDocument();
-    expect(screen.getByText(/frontend developer/i)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(
+        screen.getByRole("heading", { name: /what developers are saying/i })
+      ).toBeInTheDocument();
+    });
   });
 
-  it("renders three quote blocks", () => {
+  it("renders each returned testimonial", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      json: async () => [
+        { text: "Standups feel natural now.", author: "Ana G.", rating: 5 },
+        { text: "My PR comments improved a lot.", author: "Marco T.", rating: 4 },
+      ],
+    } as Response);
+
     render(<Testimonials />);
-    // Avatar initials indicate three cards
-    expect(screen.getByText("E")).toBeInTheDocument();
-    expect(screen.getByText("M")).toBeInTheDocument();
-    expect(screen.getByText("D")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText(/Standups feel natural now/)).toBeInTheDocument();
+      expect(screen.getByText(/My PR comments improved a lot/)).toBeInTheDocument();
+      expect(screen.getByText("Ana G.")).toBeInTheDocument();
+      expect(screen.getByText("Marco T.")).toBeInTheDocument();
+    });
+  });
+
+  it("renders nothing when the API call fails", async () => {
+    vi.mocked(fetch).mockRejectedValueOnce(new Error("Network error"));
+
+    const { container } = render(<Testimonials />);
+    await waitFor(() => {
+      expect(container.firstChild).toBeNull();
+    });
   });
 });

@@ -4,6 +4,7 @@ import CTA from "@/components/landing/CTA";
 import Features from "@/components/landing/Features";
 import Hero from "@/components/landing/Hero";
 import HowItWorks from "@/components/landing/HowItWorks";
+import Testimonials from "@/components/landing/Testimonials";
 import Topics from "@/components/landing/Topics";
 import WhoItsFor from "@/components/landing/WhoItsFor";
 import { auth } from "@/lib/auth";
@@ -21,6 +22,7 @@ export default async function HomePage() {
         <WhoItsFor />
         <HowItWorks />
         <Topics />
+        <Testimonials />
         <CTA />
       </main>
       <Footer />

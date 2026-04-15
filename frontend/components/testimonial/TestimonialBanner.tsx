@@ -128,31 +128,26 @@ export default function TestimonialBanner() {
   // -------------------------------------------------------------------------
   if (step === "banner") {
     return (
-      <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-30 w-full max-w-sm px-4">
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-white border-2 border-neutral-200 shadow-lg px-4 py-3">
-          <div className="min-w-0">
-            <p className="text-[14px] font-bold text-neutral-900 truncate">
-              {T.testimonial.bannerTitle}
-            </p>
-            <p className="text-[12px] text-neutral-500">{T.testimonial.bannerBody}</p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => setStep("rating")}
-              className="rounded-xl bg-[rgb(255,55,1)] px-3 py-1.5 text-[13px] font-bold text-white hover:bg-[rgb(230,48,0)] transition-all active:scale-95"
-            >
-              {T.testimonial.bannerCta}
-            </button>
-            <button
-              onClick={dismiss}
-              className="text-neutral-400 hover:text-neutral-600 transition-colors"
-              aria-label="Dismiss"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-              </svg>
-            </button>
-          </div>
+      <div className="fixed bottom-20 left-4 z-30 w-full max-w-sm px-4">
+        <div className="relative rounded-2xl bg-white border-2 border-neutral-200 shadow-lg px-4 py-3">
+          <button
+            onClick={dismiss}
+            className="absolute top-2 right-2 text-neutral-400 hover:text-neutral-600 transition-colors"
+            aria-label="Dismiss"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </button>
+          <p className="text-[14px] font-bold text-neutral-900 mb-2 pr-5">
+            {T.testimonial.bannerTitle}
+          </p>
+          <button
+            onClick={() => setStep("rating")}
+            className="w-full rounded-xl bg-[rgb(255,55,1)] px-3 py-1.5 text-[13px] font-bold text-white hover:bg-[rgb(230,48,0)] transition-all active:scale-95"
+          >
+            {T.testimonial.bannerCta}
+          </button>
         </div>
       </div>
     );

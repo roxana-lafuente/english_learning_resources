@@ -213,7 +213,7 @@ export default function TopicsPage() {
               <TopicCard
                 key={topic.id}
                 topic={topic}
-                isPremiumUser={subscriptionStatus === "paid"}
+                isPremiumUser={subscriptionStatus === "paid" || subscriptionStatus === "trial"}
               />
             ))}
           </div>

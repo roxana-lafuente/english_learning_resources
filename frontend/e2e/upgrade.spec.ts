@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { mockPayPalSDK, mockPayPalSDKFail } from "./helpers/paypal";
 import { sessionCookie } from "./helpers/session";
 
 const FREE_USER = {
@@ -8,68 +9,6 @@ const FREE_USER = {
   accessToken: "mock-access-token",
 };
 
-// PayPal SDK mock — intercepts the SDK script and provides a minimal
-// window.paypal with Buttons support. On click, runs createSubscription
-// (actions.subscription.create returns a fake ID) then calls onApprove.
-const PAYPAL_SDK_MOCK = `
-  window.paypal = {
-    Buttons: function(config) {
-      return {
-        isEligible: function() { return true; },
-        render: function(container) {
-          var el = typeof container === 'string'
-            ? document.querySelector(container)
-            : container;
-          if (!el) return;
-          var btn = document.createElement('button');
-          btn.textContent = 'Pay with PayPal';
-          btn.setAttribute('data-testid', 'paypal-mock-btn');
-          btn.style.cssText = 'padding:12px 24px;background:#ffd140;border:none;cursor:pointer;font-size:16px;border-radius:6px;';
-          el.appendChild(btn);
-          btn.addEventListener('click', function() {
-            var actions = {
-              subscription: {
-                create: function() { return Promise.resolve('I-MOCK-SUB-123'); }
-              }
-            };
-            Promise.resolve(config.createSubscription({}, actions))
-              .then(function(subID) {
-                return config.onApprove({ subscriptionID: subID, payerID: 'TESTPAYER' });
-              })
-              .catch(function(err) { if (config.onError) config.onError(err); });
-          });
-        },
-      };
-    },
-    version: '5.0.5',
-  };
-`;
-
-// Same mock but the button immediately triggers onError (simulates payment rejection).
-const PAYPAL_SDK_MOCK_FAIL = `
-  window.paypal = {
-    Buttons: function(config) {
-      return {
-        isEligible: function() { return true; },
-        render: function(container) {
-          var el = typeof container === 'string'
-            ? document.querySelector(container)
-            : container;
-          if (!el) return;
-          var btn = document.createElement('button');
-          btn.textContent = 'Pay with PayPal';
-          btn.setAttribute('data-testid', 'paypal-mock-btn');
-          btn.style.cssText = 'padding:12px 24px;background:#ffd140;border:none;cursor:pointer;font-size:16px;border-radius:6px;';
-          el.appendChild(btn);
-          btn.addEventListener('click', function() {
-            if (config.onError) config.onError(new Error('Insufficient funds'));
-          });
-        },
-      };
-    },
-    version: '5.0.5',
-  };
-`;
 
 test.describe("Upgrade flow", () => {
   test("free user upgrades to Pro via PayPal and sees success page", async ({
@@ -92,9 +31,7 @@ test.describe("Upgrade flow", () => {
       })
     );
 
-    await page.route("https://www.paypal.com/sdk/js*", (route) =>
-      route.fulfill({ contentType: "application/javascript", body: PAYPAL_SDK_MOCK })
-    );
+    await mockPayPalSDK(page);
 
     await page.route("**/api/v1/payments/paypal/subscription/activate", (route) =>
       route.fulfill({ json: { status: "ok" } })
@@ -143,9 +80,7 @@ test.describe("Upgrade flow", () => {
     );
 
     // PayPal rejects the payment (e.g. insufficient funds)
-    await page.route("https://www.paypal.com/sdk/js*", (route) =>
-      route.fulfill({ contentType: "application/javascript", body: PAYPAL_SDK_MOCK_FAIL })
-    );
+    await mockPayPalSDKFail(page);
 
     await page.goto("/checkout?billing=monthly");
     await expect(page.getByTestId("paypal-mock-btn")).toBeVisible();
@@ -181,9 +116,7 @@ test.describe("Upgrade flow", () => {
       })
     );
 
-    await page.route("https://www.paypal.com/sdk/js*", (route) =>
-      route.fulfill({ contentType: "application/javascript", body: PAYPAL_SDK_MOCK })
-    );
+    await mockPayPalSDK(page);
 
     await page.route("**/api/v1/payments/paypal/subscription/activate", (route) =>
       route.fulfill({ json: { status: "ok" } })

@@ -475,8 +475,8 @@ const en = {
     footerLink: "Give feedback",
   },
   testimonial: {
-    bannerTitle: "Enjoying Lingua-e?",
-    bannerBody: "Share your experience and get 1 free month.",
+    bannerTitle: "Are you enjoying the app?",
+    bannerBody: "",
     bannerCta: "Share my experience",
     bannerDismiss: "Maybe later",
     step1Title: "How would you rate your experience?",
@@ -1037,8 +1037,8 @@ const es: Translations = {
     pendingCta: "Ir al inicio",
   },
   testimonial: {
-    bannerTitle: "¿Disfrutando de Lingua-e?",
-    bannerBody: "Comparte tu experiencia y obtén 1 mes gratis.",
+    bannerTitle: "¿Estás disfrutando la app?",
+    bannerBody: "",
     bannerCta: "Compartir mi experiencia",
     bannerDismiss: "Quizás más tarde",
     step1Title: "¿Cómo valorarías tu experiencia?",

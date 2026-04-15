@@ -35,6 +35,12 @@ class TestimonialStatusOut(BaseModel):
     qualifies: bool  # attempt_count >= QUALIFY_ATTEMPTS
 
 
+class PublishedTestimonialOut(BaseModel):
+    text: str
+    author: str
+    rating: int
+
+
 router = APIRouter(prefix="/api/v1/testimonials", tags=["testimonials"])
 
 
@@ -69,6 +75,31 @@ def _grant_trial(user: User, db: Session) -> None:
 
     if user.subscription_status == SubscriptionStatus.FREE:
         user.subscription_status = SubscriptionStatus.TRIAL
+
+
+@router.get("/published", response_model=list[PublishedTestimonialOut])
+def get_published_testimonials(
+    db: Session = Depends(get_db),
+) -> list[PublishedTestimonialOut]:
+    rows = (
+        db.query(Testimonial, User)
+        .join(User, User.id == Testimonial.user_id)
+        .filter(
+            Testimonial.is_published.is_(True),
+            Testimonial.consent.is_(True),
+            Testimonial.text.isnot(None),
+        )
+        .order_by(Testimonial.created_at.desc())  # type: ignore[arg-type]
+        .all()
+    )
+    return [
+        PublishedTestimonialOut(
+            text=t.text,  # type: ignore[arg-type]
+            author=u.name or u.email.split("@")[0],
+            rating=t.rating,
+        )
+        for t, u in rows
+    ]
 
 
 @router.get("/me/status", response_model=TestimonialStatusOut)

@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext } from "@playwright/test";
+import { mockPayPalSDK } from "./helpers/paypal";
 import { sessionCookie } from "./helpers/session";
 
 // ---------------------------------------------------------------------------
@@ -48,16 +49,9 @@ test.describe("Checkout page", () => {
   });
 
   test("shows PayPal button", async ({ page }) => {
-    await page.route("https://www.paypal.com/sdk/js*", (route) =>
-      route.fulfill({
-        contentType: "application/javascript",
-        body: `window.paypal = { Buttons: function(c) { return { isEligible: function(){ return true; }, render: function(el){ var b=document.createElement('button'); b.textContent='Pay with PayPal'; (typeof el==='string'?document.querySelector(el):el).appendChild(b); } }; }, version: '5.0.5' };`,
-      })
-    );
-
+    await mockPayPalSDK(page);
     await page.goto("/checkout?billing=monthly");
-
-    await expect(page.getByRole("button", { name: /pay with paypal/i })).toBeVisible();
+    await expect(page.getByTestId("paypal-mock-btn")).toBeVisible();
   });
 });
 

@@ -122,6 +122,21 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // GET /api/v1/referrals/me — no referral data by default (null keeps the
+  // referral section hidden so it doesn't inject an extra textbox)
+  if (req.method === "GET" && req.url === "/api/v1/referrals/me") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(null));
+    return;
+  }
+
+  // GET /api/v1/testimonials/published — no published testimonials by default
+  if (req.method === "GET" && req.url === "/api/v1/testimonials/published") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify([]));
+    return;
+  }
+
   // All other endpoints: return empty 200 so pages don't hard-error.
   res.writeHead(200, { "Content-Type": "application/json" });
   res.end(JSON.stringify({}));
