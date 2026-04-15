@@ -4279,6 +4279,8 @@ def seed_exercises() -> None:
         new_topics = new_lessons = new_exercises = 0
 
         for band, by_topic in EXERCISES_BY_LEVEL.items():
+            if band != "a1":
+                continue
             for topic_title, by_lesson in by_topic.items():
                 # --- Upsert topic by slug ---
                 base_desc = TOPIC_BASE_DESCRIPTIONS.get(topic_title, "")
