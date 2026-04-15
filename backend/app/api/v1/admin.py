@@ -46,7 +46,7 @@ class SubscriptionBreakdown(BaseModel):
 class AdminAnalyticsOut(BaseModel):
     generated_at: str  # ISO-8601 UTC timestamp
 
-    # --- Engagement ---
+    # --- Learning Engagement ---
     total_users: int
     dau: int  # distinct users with an attempt today
     wau: int  # distinct users with an attempt in the last 7 days
@@ -66,6 +66,9 @@ class AdminAnalyticsOut(BaseModel):
     revenue_last_30d_usd: float
     payments_last_30d: int
     revenue_by_day: list[DailyRevenue]  # last 30 days
+
+    active_users_count: int  # users with at least one attempt ever
+    active_users_pct: float  # users with at least one attempt ever / total_users
 
 
 # ---------------------------------------------------------------------------
@@ -285,9 +288,16 @@ def get_analytics(
     )
     revenue_by_day = _fill_revenue_days(rev_rows, 30, today)
 
+    # ---- Active users (ever attempted at least once) -----------------------
+    ever_active: int = (
+        db.query(func.count(func.distinct(Attempt.user_id))).scalar() or 0
+    )
+    active_users_pct = round(ever_active / total_users * 100, 1) if total_users else 0.0
+
     return AdminAnalyticsOut(
         generated_at=now.isoformat(),
         total_users=total_users,
+        active_users_count=ever_active,
         dau=dau,
         wau=wau,
         mau=mau,
@@ -302,4 +312,5 @@ def get_analytics(
         revenue_last_30d_usd=revenue_last_30d_usd,
         payments_last_30d=payments_last_30d,
         revenue_by_day=revenue_by_day,
+        active_users_pct=active_users_pct,
     )

@@ -90,7 +90,9 @@
       "Bash(awk NR>=4360 && NR<=4380:*)",
       "Bash(awk 'NR>=4355 && NR<=4375' /Users/rlafuente/Code/linguae-v2/backend/scripts/seed_exercises.py)",
       "Read(//Users/rlafuente/Code/linguae-v2/backend/**)",
-      "Bash(wc:*)"
+      "Bash(wc:*)",
+      "Bash(alembic merge:*)",
+      "Bash(npx tsc:*)"
     ]
   }
 }

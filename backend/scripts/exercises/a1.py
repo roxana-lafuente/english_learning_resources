@@ -366,42 +366,40 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "tomorrow": {
-                    "type": ExerciseType.VOCABULARY,
-                    "question": "tomorrow",
-                    "options": {
-                        "word_type": "adverb",
-                        "meaning": "The day after today.",
-                        "example": "The meeting is tomorrow.",
-                    },
-                    "correct_answer": "understood",
-                    "translations": {
-                        "es": {
-                            "options": {
-                                "word": "mañana",
-                                "meaning": "El día después de hoy.",
-                                "example": "The meeting is tomorrow.",
-                            }
-                        },
+                "type": ExerciseType.VOCABULARY,
+                "question": "tomorrow",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "The day after today.",
+                    "example": "The meeting is tomorrow.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "mañana",
+                            "meaning": "El día después de hoy.",
+                            "example": "The meeting is tomorrow.",
+                        }
                     },
                 },
-                "see_you_tomorrow": {
-                    "type": ExerciseType.VOCABULARY,
-                    "question": "see you tomorrow",
-                    "options": {
-                        "word_type": "phrase",
-                        "meaning": "A farewell. It means you will meet the person again tomorrow.",
-                        "example": "Bye, see you tomorrow.",
-                    },
-                    "correct_answer": "understood",
-                    "translations": {
-                        "es": {
-                            "options": {
-                                "word": "hasta mañana",
-                                "meaning": "Despedida. Significa que verás a la persona mañana.",
-                                "example": "Bye, see you tomorrow.",
-                            }
-                        },
+            },
+            {
+                "type": ExerciseType.VOCABULARY,
+                "question": "see you tomorrow",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "A farewell. It means you will meet the person again tomorrow.",
+                    "example": "Bye, see you tomorrow.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "hasta mañana",
+                            "meaning": "Despedida. Significa que verás a la persona mañana.",
+                            "example": "Bye, see you tomorrow.",
+                        }
                     },
                 },
             },

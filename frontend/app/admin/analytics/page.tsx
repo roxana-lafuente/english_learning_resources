@@ -17,6 +17,8 @@ type AnalyticsData = {
   dau: number;
   wau: number;
   mau: number;
+  active_users_count: number;
+  active_users_pct: number;
   new_users_last_30d: number;
   d7_retention_pct: number;
   signups_by_day: DailyCount[];
@@ -29,6 +31,15 @@ type AnalyticsData = {
   payments_last_30d: number;
   revenue_by_day: DailyRevenue[];
 };
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+function pct(numerator: number, denominator: number): string {
+  if (!denominator) return "0%";
+  return `${((numerator / denominator) * 100).toFixed(1)}%`;
+}
 
 // ---------------------------------------------------------------------------
 // Sub-components
@@ -253,6 +264,8 @@ export default function AdminAnalyticsPage() {
   }
 
   const generatedAt = new Date(data.generated_at).toLocaleString();
+  const { total_users, dau, wau, mau, active_users_count, active_users_pct, d7_retention_pct, subscription_breakdown } = data;
+  const { free, trial, paid } = subscription_breakdown;
 
   return (
     <div className="min-h-screen bg-[#f8f5f0]">
@@ -267,29 +280,62 @@ export default function AdminAnalyticsPage() {
           </p>
         </div>
 
-        {/* Engagement: stat cards */}
-        <section className="mb-8">
-          <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
-            Engagement
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <StatCard label="Total users" value={data.total_users} />
-            <StatCard label="DAU" value={data.dau} sub="Today" />
-            <StatCard label="WAU" value={data.wau} sub="Last 7 days" />
-            <StatCard label="MAU" value={data.mau} sub="Last 30 days" />
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
-            <StatCard
-              label="New users (30d)"
-              value={data.new_users_last_30d}
-            />
-            <StatCard
-              label="D7 retention"
-              value={`${data.d7_retention_pct}%`}
-              sub="Cohort: signed up 14-7 days ago"
-            />
-          </div>
-        </section>
+        {/* Row 1: counts */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+          <StatCard label="Total users" value={total_users} />
+          <StatCard label="DAU" value={dau} sub="Today" />
+          <StatCard label="WAU" value={wau} sub="Last 7 days" />
+          <StatCard label="MAU" value={mau} sub="Last 30 days" />
+          <StatCard
+            label="Active users"
+            value={active_users_count}
+            sub={`${active_users_pct.toFixed(1)}% of total`}
+          />
+          <StatCard
+            label="Free users"
+            value={free}
+            sub={pct(free, total_users)}
+          />
+          <StatCard
+            label="Trial users"
+            value={trial}
+            sub={pct(trial, total_users)}
+          />
+          <StatCard
+            label="Premium users"
+            value={paid}
+            sub={pct(paid, total_users)}
+          />
+        </div>
+
+        {/* Row 2: engagement ratios */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+          <StatCard
+            label="Active users"
+            value={`${active_users_pct.toFixed(1)}%`}
+            sub="ever attempted"
+          />
+          <StatCard
+            label="DAU / MAU"
+            value={pct(dau, mau)}
+            sub="stickiness"
+          />
+          <StatCard
+            label="WAU / MAU"
+            value={pct(wau, mau)}
+            sub="weekly engagement"
+          />
+          <StatCard
+            label="MAU / Total"
+            value={pct(mau, total_users)}
+            sub="monthly reach"
+          />
+          <StatCard
+            label="D7 retention"
+            value={`${d7_retention_pct.toFixed(1)}%`}
+            sub="cohort: 14-7 days ago"
+          />
+        </div>
 
         {/* Charts row */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
@@ -346,9 +392,9 @@ export default function AdminAnalyticsPage() {
         {/* Subscription breakdown */}
         <section>
           <FunnelBar
-            free={data.subscription_breakdown.free}
-            trial={data.subscription_breakdown.trial}
-            paid={data.subscription_breakdown.paid}
+            free={free}
+            trial={trial}
+            paid={paid}
           />
         </section>
       </div>

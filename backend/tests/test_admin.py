@@ -135,6 +135,8 @@ class TestAdminAnalyticsShape:
             "revenue_last_30d_usd",
             "payments_last_30d",
             "revenue_by_day",
+            "active_users_pct",
+            "active_users_count",
         ):
             assert key in self.payload, f"missing key: {key}"
 

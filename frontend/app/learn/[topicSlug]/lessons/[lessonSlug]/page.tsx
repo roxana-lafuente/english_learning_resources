@@ -608,7 +608,6 @@ export default function LessonPage() {
             <div>
               <div className="flex justify-between items-center mb-1.5 text-sm font-semibold text-neutral-400">
                 <span>Exercise {currentIndex + 1} of {exercises.length}</span>
-                <span>{Math.round(((currentIndex + 1) / exercises.length) * 100)}%</span>
               </div>
               <div className="w-full h-1.5 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
                 <div
@@ -617,20 +616,6 @@ export default function LessonPage() {
                 />
               </div>
             </div>
-            {/* Overall lesson progress */}
-            {lessonTotal > 0 && (
-              <div className="flex items-center gap-2">
-                <div className="flex-1 h-1.5 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
-                  <div
-                    className="h-full bg-emerald-400 transition-all duration-500"
-                    style={{ width: `${Math.round((exercisesAttempted / lessonTotal) * 100)}%` }}
-                  />
-                </div>
-                <span className="text-[12px] text-neutral-400 shrink-0">
-                  {lessonComplete ? "Practice mode" : `Lesson: ${Math.round((exercisesAttempted / lessonTotal) * 100)}% done`}
-                </span>
-              </div>
-            )}
           </div>
 
           <div className="bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm">
