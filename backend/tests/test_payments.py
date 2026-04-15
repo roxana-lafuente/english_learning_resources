@@ -133,7 +133,7 @@ class TestCancelSubscription:
         auth_db.refresh(sub)
         assert sub.status == SubscriptionStatusEnum.CANCELED
         assert sub.end_date is not None
-        assert sub.end_date.date() == next_billing.date()
+        assert sub.end_date.astimezone(timezone.utc).date() == next_billing.date()
 
     def test_cancel_falls_back_to_30_days_when_paypal_omits_next_billing_time(
         self, auth_db: Session

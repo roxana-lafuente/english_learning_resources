@@ -8,7 +8,7 @@ Rules (all multiplied by the user's level base):
   - Level up           : +current_streak * 2 * base
 """
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from sqlalchemy import cast
 from sqlalchemy.orm import Session
@@ -40,7 +40,7 @@ def get_current_streak(user_id, db: Session) -> int:
         .all()
     )
     practiced_days: set[date] = {row[0] for row in rows}
-    today = date.today()
+    today = datetime.now(timezone.utc).date()
     streak = 0
     cursor = today
     while cursor in practiced_days:

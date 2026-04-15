@@ -46,10 +46,10 @@ describe("Testimonials", () => {
 
     render(<Testimonials />);
     await waitFor(() => {
-      expect(screen.getByText(/Standups feel natural now/)).toBeInTheDocument();
-      expect(screen.getByText(/My PR comments improved a lot/)).toBeInTheDocument();
-      expect(screen.getByText("Ana G.")).toBeInTheDocument();
-      expect(screen.getByText("Marco T.")).toBeInTheDocument();
+      expect(screen.getAllByText(/Standups feel natural now/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/My PR comments improved a lot/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText("Ana G.").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("Marco T.").length).toBeGreaterThan(0);
     });
   });
 

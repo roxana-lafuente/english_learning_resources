@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
@@ -35,7 +35,7 @@ def get_my_streak(
     )
 
     practiced_days: set[date] = {row[0] for row in rows}
-    today = date.today()
+    today = datetime.now(timezone.utc).date()
     practiced_today = today in practiced_days
     streak = get_current_streak(current_user.id, db)
 

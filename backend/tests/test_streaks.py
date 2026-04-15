@@ -118,7 +118,7 @@ class TestStreakEndpoint:
         data = resp.json()
         assert data["practiced_today"] is True
         # Today's weekday index must be True in week_practiced
-        today_idx = date.today().weekday()
+        today_idx = datetime.now(timezone.utc).date().weekday()
         assert data["week_practiced"][today_idx] is True
 
     def test_consecutive_days_build_streak(self, auth_db: Session) -> None:

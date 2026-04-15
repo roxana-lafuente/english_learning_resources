@@ -11,7 +11,10 @@ const mockSignIn = vi.hoisted(() => vi.fn());
 const mockPush = vi.hoisted(() => vi.fn());
 
 vi.mock("next-auth/react", () => ({ signIn: mockSignIn }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: mockPush }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: mockPush }),
+  useSearchParams: () => ({ get: () => null }),
+}));
 
 // ---------------------------------------------------------------------------
 // Helpers
