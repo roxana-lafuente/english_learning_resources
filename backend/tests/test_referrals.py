@@ -618,9 +618,9 @@ class TestReferralEndToEnd:
         bob_trial_days = (
             bob_trial.end_date - datetime.now(timezone.utc)
         ).total_seconds() / 86400
-        assert (
-            bob_trial_days > 13
-        ), "Bob should have ~14 days trial (7 + 7 referral bonus)"
+        assert bob_trial_days > 13, (
+            "Bob should have ~14 days trial (7 + 7 referral bonus)"
+        )
 
         # ── 3. Alice's stats: 1 invited, 0 rewarded ─────────────────────────
         app.dependency_overrides[get_db] = lambda: (yield auth_db)
@@ -652,9 +652,9 @@ class TestReferralEndToEnd:
 
         auth_db.refresh(alice_trial)
         assert alice_trial.end_date is not None
-        assert alice_trial.end_date > alice_end_before + timedelta(
-            days=6
-        ), "Alice should get +7 days after Bob's first exercise"
+        assert alice_trial.end_date > alice_end_before + timedelta(days=6), (
+            "Alice should get +7 days after Bob's first exercise"
+        )
 
         # ── 5. Alice's stats: 1 invited, 1 rewarded ─────────────────────────
         app.dependency_overrides[get_db] = lambda: (yield auth_db)
@@ -683,6 +683,6 @@ class TestReferralEndToEnd:
         app.dependency_overrides.clear()
 
         auth_db.refresh(alice_trial)
-        assert (
-            alice_trial.end_date == alice_end_after_reward
-        ), "Alice's trial must not grow on Bob's second submission"
+        assert alice_trial.end_date == alice_end_after_reward, (
+            "Alice's trial must not grow on Bob's second submission"
+        )
