@@ -86,7 +86,11 @@
       "Bash(.venv/bin/ruff --version)",
       "Bash(backend/.venv/bin/pre-commit install:*)",
       "Bash(backend/.venv/bin/ruff format:*)",
-      "Bash(.venv/bin/ruff check:*)"
+      "Bash(.venv/bin/ruff check:*)",
+      "Bash(awk NR>=4360 && NR<=4380:*)",
+      "Bash(awk 'NR>=4355 && NR<=4375' /Users/rlafuente/Code/linguae-v2/backend/scripts/seed_exercises.py)",
+      "Read(//Users/rlafuente/Code/linguae-v2/backend/**)",
+      "Bash(wc:*)"
     ]
   }
 }
