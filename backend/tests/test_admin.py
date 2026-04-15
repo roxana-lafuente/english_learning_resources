@@ -121,6 +121,8 @@ class TestAdminAnalyticsShape:
             "mau",
             "new_users_last_30d",
             "d7_retention_pct",
+            "d14_retention_pct",
+            "d21_retention_pct",
             "signups_by_day",
             "attempts_by_day",
         ):

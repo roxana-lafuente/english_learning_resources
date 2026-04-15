@@ -30,6 +30,8 @@ type AnalyticsData = {
   revenue_by_day: DailyRevenue[];
   active_users_count: number;
   active_users_pct: number;
+  d14_retention_pct: number;
+  d21_retention_pct: number;
 };
 
 // ---------------------------------------------------------------------------
@@ -465,7 +467,7 @@ export default function AdminAnalyticsPage() {
             <StatCard label="MAU" value={data.mau} sub="Last 30 days" tooltip={MAU_TOOLTIP} />
           </div>
           {/* Row 2: engagement ratios */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
             <StatCard
               label="DAU/MAU"
               value={`${dauMauPct}%`}
@@ -492,6 +494,18 @@ export default function AdminAnalyticsPage() {
               value={`${data.d7_retention_pct}%`}
               sub="Cohort: signed up 14-7 days ago"
               health={d7RetentionHealth(data.d7_retention_pct)}
+            />
+            <StatCard
+              label="14-day retention"
+              value={`${data.d14_retention_pct}%`}
+              sub="Cohort: signed up 28-14 days ago"
+              health={d7RetentionHealth(data.d14_retention_pct)}
+            />
+            <StatCard
+              label="21-day retention"
+              value={`${data.d21_retention_pct}%`}
+              sub="Cohort: signed up 42-21 days ago"
+              health={d7RetentionHealth(data.d21_retention_pct)}
             />
           </div>
         </section>

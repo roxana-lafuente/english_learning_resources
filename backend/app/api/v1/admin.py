@@ -53,6 +53,8 @@ class AdminAnalyticsOut(BaseModel):
     mau: int  # distinct users with an attempt in the last 30 days
     new_users_last_30d: int
     d7_retention_pct: float  # 0–100, 1 decimal place
+    d14_retention_pct: float  # 0–100, 1 decimal place
+    d21_retention_pct: float  # 0–100, 1 decimal place
 
     signups_by_day: list[DailyCount]  # last 30 days
     attempts_by_day: list[DailyCount]  # last 30 days
@@ -180,6 +182,62 @@ def get_analytics(
         )
     d7_retention_pct = round(retained / cohort_size * 100, 1) if cohort_size else 0.0
 
+    # ---- D14 retention -----------------------------------------------------
+    # Cohort: users who signed up 28–14 days ago.
+    # Retained: those who also made an attempt in the last 14 days.
+    window_14 = now - timedelta(days=14)
+    cohort14_start = now - timedelta(days=28)
+    cohort14_size: int = (
+        db.query(func.count(User.id))
+        .filter(User.created_at >= cohort14_start, User.created_at < window_14)
+        .scalar()
+        or 0
+    )
+    retained14: int = 0
+    if cohort14_size > 0:
+        retained14 = (
+            db.query(func.count(func.distinct(Attempt.user_id)))
+            .join(User, User.id == Attempt.user_id)
+            .filter(
+                User.created_at >= cohort14_start,
+                User.created_at < window_14,
+                Attempt.attempted_at >= window_14,
+            )
+            .scalar()
+            or 0
+        )
+    d14_retention_pct = (
+        round(retained14 / cohort14_size * 100, 1) if cohort14_size else 0.0
+    )
+
+    # ---- D21 retention -----------------------------------------------------
+    # Cohort: users who signed up 42–21 days ago.
+    # Retained: those who also made an attempt in the last 21 days.
+    window_21 = now - timedelta(days=21)
+    cohort21_start = now - timedelta(days=42)
+    cohort21_size: int = (
+        db.query(func.count(User.id))
+        .filter(User.created_at >= cohort21_start, User.created_at < window_21)
+        .scalar()
+        or 0
+    )
+    retained21: int = 0
+    if cohort21_size > 0:
+        retained21 = (
+            db.query(func.count(func.distinct(Attempt.user_id)))
+            .join(User, User.id == Attempt.user_id)
+            .filter(
+                User.created_at >= cohort21_start,
+                User.created_at < window_21,
+                Attempt.attempted_at >= window_21,
+            )
+            .scalar()
+            or 0
+        )
+    d21_retention_pct = (
+        round(retained21 / cohort21_size * 100, 1) if cohort21_size else 0.0
+    )
+
     # ---- Daily signups (last 30 days) --------------------------------------
     signup_rows: list[tuple[date, int]] = (
         db.query(
@@ -303,6 +361,8 @@ def get_analytics(
         mau=mau,
         new_users_last_30d=new_users_last_30d,
         d7_retention_pct=d7_retention_pct,
+        d14_retention_pct=d14_retention_pct,
+        d21_retention_pct=d21_retention_pct,
         signups_by_day=signups_by_day,
         attempts_by_day=attempts_by_day,
         subscription_breakdown=breakdown,
