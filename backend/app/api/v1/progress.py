@@ -29,11 +29,26 @@ _SKILL_TYPES: dict[str, list[ExerciseType]] = {
         ExerciseType.THEORY,
         ExerciseType.MULTIPLE_CHOICE,
         ExerciseType.ODD_ONE_OUT,
+        ExerciseType.ERROR_CORRECTION,
+        ExerciseType.SENTENCE_TRANSFORMATION,
     ],
-    "listening": [ExerciseType.LISTEN_AND_TYPE],
-    "speaking": [],
+    "listening": [
+        ExerciseType.LISTEN_AND_TYPE,
+        ExerciseType.LISTEN_AND_FILL_GAP,
+        ExerciseType.LISTEN_AND_REORDER,
+    ],
+    "speaking": [
+        ExerciseType.LISTEN_AND_REPEAT,
+        ExerciseType.READ_ALOUD,
+    ],
     "reading": [ExerciseType.READING, ExerciseType.VOCABULARY],
-    "writing": [ExerciseType.FILL_GAP, ExerciseType.REORDER_WORDS],
+    "writing": [
+        ExerciseType.FILL_GAP,
+        ExerciseType.REORDER_WORDS,
+        ExerciseType.MATCHING,
+        ExerciseType.WRITE_OPPOSITE,
+        ExerciseType.WRITE_SYNONYM,
+    ],
 }
 
 # ---------------------------------------------------------------------------

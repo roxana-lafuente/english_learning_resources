@@ -324,6 +324,30 @@ class TestProgressEndpoint:
 
         app.dependency_overrides.clear()
 
+    def test_skill_totals_sum_to_total_exercise_count(self, auth_db: Session) -> None:
+        """The sum of all skill totals must equal the total number of exercises.
+
+        One exercise of every ExerciseType is created. If any type is missing
+        from _SKILL_TYPES it won't be counted and the assertion will fail,
+        catching mapping gaps like the ones that caused listening to show 0/1.
+        """
+        me = _user(auth_db, email="all_types@x.com", level=CEFRLevel.A1)
+
+        all_types = list(ExerciseType)
+        for ex_type in all_types:
+            _exercise(auth_db, ex_type)
+
+        client = _client(auth_db, me)
+        resp = client.get("/api/v1/progress/me")
+        assert resp.status_code == 200
+
+        skill_total = sum(s["total"] for s in resp.json()["skills"])
+        assert skill_total == len(all_types), (
+            f"Skill totals ({skill_total}) != exercise count ({len(all_types)}). "
+            "Some ExerciseType values are missing from _SKILL_TYPES."
+        )
+        app.dependency_overrides.clear()
+
     def test_accuracy_calculation(self, auth_db: Session) -> None:
         me = _user(auth_db, email="accuracy@x.com")
         ex = _exercise(auth_db, ExerciseType.THEORY)  # Grammar
