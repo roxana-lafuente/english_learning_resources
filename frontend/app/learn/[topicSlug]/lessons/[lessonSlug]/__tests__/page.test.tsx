@@ -562,14 +562,14 @@ describe("finish screen", () => {
     expect(await screen.findByText(/lesson complete!/i)).toBeInTheDocument();
   });
 
-  it("shows 'Not quite there yet' when fewer than 3 out of 5 are correct", async () => {
+  it("shows 'Lesson complete!' even with a low score", async () => {
     await playThroughLesson(2, 5);
-    expect(await screen.findByText(/not quite there yet/i)).toBeInTheDocument();
+    expect(await screen.findByText(/lesson complete!/i)).toBeInTheDocument();
   });
 
-  it("shows the score report (X out of Y correct)", async () => {
+  it("shows the score report in 'N / M correct in this session' format", async () => {
     await playThroughLesson(3, 5);
-    expect(await screen.findByText(/3 out of 5 correct/i)).toBeInTheDocument();
+    expect(await screen.findByText(/3 \/ 5 correct in this session/i)).toBeInTheDocument();
   });
 
   it("shows 'Continue learning' link when passed", async () => {
@@ -577,17 +577,8 @@ describe("finish screen", () => {
     expect(await screen.findByRole("link", { name: /continue learning/i })).toBeInTheDocument();
   });
 
-  it("shows 'Try again' button when failed", async () => {
+  it("shows 'Continue learning' link even with a low score", async () => {
     await playThroughLesson(2, 5);
-    expect(await screen.findByRole("button", { name: /try again/i })).toBeInTheDocument();
-  });
-
-  it("'Try again' resets back to the first exercise", async () => {
-    await playThroughLesson(2, 5);
-    await userEvent.click(await screen.findByRole("button", { name: /try again/i }));
-    // Progress resets: 1 of 5 = 20%
-    expect(await screen.findByText(/20/)).toBeInTheDocument();
-    // Input is available again for the first exercise
-    expect(screen.getByPlaceholderText(/type your answer/i)).toBeEnabled();
+    expect(await screen.findByRole("link", { name: /continue learning/i })).toBeInTheDocument();
   });
 });
