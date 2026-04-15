@@ -167,7 +167,7 @@ def seed_exercises() -> None:
                                 lesson_id=lesson.id,
                                 type=ex_data["type"],
                                 question=ex_data["question"],
-                                correct_answer=ex_data["correct_answer"],
+                                correct_answer=ex_data.get("correct_answer"),
                                 explanation=ex_data.get("explanation"),
                                 hint=ex_data.get("hint"),
                                 content=ex_data.get("content"),
@@ -176,7 +176,7 @@ def seed_exercises() -> None:
                             db.add(ex)
                             new_exercises += 1
                         else:
-                            ex.correct_answer = ex_data["correct_answer"]
+                            ex.correct_answer = ex_data.get("correct_answer")
                             ex.explanation = ex_data.get("explanation")
                             ex.hint = ex_data.get("hint")
                             ex.content = ex_data.get("content")

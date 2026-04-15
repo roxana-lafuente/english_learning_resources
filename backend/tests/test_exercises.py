@@ -293,7 +293,6 @@ def _make_topic_lesson_exercise(db: Session) -> tuple[Topic, Lesson, Exercise]:
     ex = Exercise(
         lesson_id=lesson.id,
         question="What does 'to ship' mean?",
-        correct_answer="understood",
         type=ExerciseType.VOCABULARY,
         options={
             "word_type": "verb",

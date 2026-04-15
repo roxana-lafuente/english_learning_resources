@@ -51,7 +51,7 @@ class Exercise(Base, TimestampMixin):
     question: Mapped[str] = mapped_column(Text, nullable=False)
     # Additional media reference (e.g. audio URL, image URL)
     content: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    correct_answer: Mapped[str] = mapped_column(Text, nullable=False)
+    correct_answer: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     # For multiple-choice: [{"key": "a", "text": "..."}]
     # For reorder: [{"index": 0, "text": "..."}]

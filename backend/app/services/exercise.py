@@ -18,6 +18,7 @@ def _normalise(text: str) -> str:
 
 def _validate_fill_gap(user_answer: str, exercise: Exercise) -> bool:
     """Single blank: exact match after normalisation."""
+    assert exercise.correct_answer is not None
     return _normalise(user_answer) == _normalise(exercise.correct_answer)
 
 
@@ -26,6 +27,7 @@ def _validate_multiple_choice(user_answer: str, exercise: Exercise) -> bool:
     User submits the option key (e.g. "b").
     correct_answer stores the key of the right option.
     """
+    assert exercise.correct_answer is not None
     return _normalise(user_answer) == _normalise(exercise.correct_answer)
 
 
@@ -35,6 +37,7 @@ def _validate_reading(user_answer: str, exercise: Exercise) -> bool:
     User submits comma-separated keys (e.g. "a,c").
     correct_answer stores comma-separated keys of all right options.
     """
+    assert exercise.correct_answer is not None
     user_keys = {k.strip().lower() for k in user_answer.split(",") if k.strip()}
     correct_keys = {
         k.strip().lower() for k in exercise.correct_answer.split(",") if k.strip()
@@ -46,6 +49,7 @@ def _validate_listen_and_type(user_answer: str, exercise: Exercise) -> bool:
     """
     User transcribes audio. Punctuation-insensitive, case-insensitive comparison.
     """
+    assert exercise.correct_answer is not None
     import re
 
     def strip_punctuation(s: str) -> str:
@@ -61,6 +65,7 @@ def _validate_reorder_words(user_answer: str, exercise: Exercise) -> bool:
     User submits the sentence with words in the correct order as a plain string.
     Collapse multiple spaces before comparing.
     """
+    assert exercise.correct_answer is not None
     import re
 
     def normalise_spaces(s: str) -> str:
@@ -74,6 +79,7 @@ def _validate_odd_one_out(user_answer: str, exercise: Exercise) -> bool:
     User submits the word/phrase they believe is the odd one out.
     correct_answer stores that word/phrase.
     """
+    assert exercise.correct_answer is not None
     return _normalise(user_answer) == _normalise(exercise.correct_answer)
 
 
@@ -82,6 +88,7 @@ def _validate_sentence_transformation(user_answer: str, exercise: Exercise) -> b
     User rewrites a given sentence according to a transformation cue.
     Punctuation-insensitive, case-insensitive comparison.
     """
+    assert exercise.correct_answer is not None
     import re
 
     def strip_punctuation(s: str) -> str:
@@ -97,6 +104,7 @@ def _validate_error_correction(user_answer: str, exercise: Exercise) -> bool:
     User rewrites the displayed sentence with its error corrected.
     Punctuation-insensitive, case-insensitive comparison.
     """
+    assert exercise.correct_answer is not None
     import re
 
     def strip_punctuation(s: str) -> str:
@@ -113,6 +121,7 @@ def _validate_read_aloud(user_answer: str, exercise: Exercise) -> bool:
     transcription as the answer (read-only on the client).
     Punctuation-insensitive, case-insensitive comparison.
     """
+    assert exercise.correct_answer is not None
     import re
 
     def strip_punctuation(s: str) -> str:
@@ -128,6 +137,7 @@ def _validate_listen_and_reorder(user_answer: str, exercise: Exercise) -> bool:
     User hears audio and reorders the displayed scrambled words.
     Same normalisation as reorder_words: space-collapsed, case-insensitive.
     """
+    assert exercise.correct_answer is not None
     import re
 
     def normalise_spaces(s: str) -> str:
@@ -141,6 +151,7 @@ def _validate_listen_and_fill_gap(user_answer: str, exercise: Exercise) -> bool:
     User hears audio and types the missing word in the displayed sentence.
     Same normalisation as fill_gap: exact match, case-insensitive, trimmed.
     """
+    assert exercise.correct_answer is not None
     return _normalise(user_answer) == _normalise(exercise.correct_answer)
 
 
@@ -149,6 +160,7 @@ def _validate_listen_and_repeat(user_answer: str, exercise: Exercise) -> bool:
     User speaks the phrase aloud; the frontend sends the speech-to-text transcription.
     Same normalisation as listen_and_type: punctuation-insensitive, case-insensitive.
     """
+    assert exercise.correct_answer is not None
     import re
 
     def strip_punctuation(s: str) -> str:
@@ -165,6 +177,7 @@ def _validate_write_opposite(user_answer: str, exercise: Exercise) -> bool:
     correct_answer stores pipe-separated acceptable answers, e.g. "bye|bye bye|goodbye".
     Any match (case-insensitive, trimmed) is accepted.
     """
+    assert exercise.correct_answer is not None
     accepted = {_normalise(a) for a in exercise.correct_answer.split("|") if a.strip()}
     return _normalise(user_answer) in accepted
 
@@ -175,6 +188,7 @@ def _validate_write_synonym(user_answer: str, exercise: Exercise) -> bool:
     correct_answer stores pipe-separated acceptable synonyms, e.g. "hello|hey".
     Any match (case-insensitive, trimmed) is accepted.
     """
+    assert exercise.correct_answer is not None
     accepted = {_normalise(a) for a in exercise.correct_answer.split("|") if a.strip()}
     return _normalise(user_answer) in accepted
 

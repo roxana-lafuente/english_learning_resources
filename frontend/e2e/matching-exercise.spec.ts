@@ -40,6 +40,8 @@ async function mockMatchingApi(page: Page) {
 }
 
 test.describe("Matching Exercise E2E", () => {
+  test.describe.configure({ mode: "serial" });
+
   test.beforeEach(async ({ context, page }) => {
     await injectSession(context);
     await mockMatchingApi(page);
@@ -50,10 +52,12 @@ test.describe("Matching Exercise E2E", () => {
     // 1. Hello -> Greeting
     await page.getByRole("button", { name: "Hello", exact: true }).click();
     await page.getByRole("button", { name: "Greeting", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Hello", exact: true })).toHaveClass(/opacity-60/);
 
     // 2. Bye -> Farewell
     await page.getByRole("button", { name: "Bye", exact: true }).click();
     await page.getByRole("button", { name: "Farewell", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Bye", exact: true })).toHaveClass(/opacity-60/);
 
     // 3. Hi -> Greeting
     await page.getByRole("button", { name: "Hi", exact: true }).click();

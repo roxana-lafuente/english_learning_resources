@@ -13,7 +13,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use hello to greet someone.",
                     "example": "Hello, I am your new colleague.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -42,7 +41,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use hi as an informal greeting.",
                     "example": "Hi, nice to meet you!",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -71,7 +69,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use good morning to greet someone in the morning.",
                     "example": "Good morning! Ready for the standup?",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -100,7 +97,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use good afternoon to greet someone after midday.",
                     "example": "Good afternoon! Let's start the meeting.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -138,7 +134,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use good evening to greet someone in the evening.",
                     "example": "Good evening! Thanks for joining the late call.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -167,7 +162,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use good night to say goodbye at night or before sleeping.",
                     "example": "Good night! See you tomorrow.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -186,7 +180,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use bye to say goodbye informally.",
                     "example": "Bye! Talk to you tomorrow.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -215,7 +208,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To use your eyes to look at something or someone.",
                     "example": "See you in the next meeting.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -234,7 +226,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use 'you' to talk to one person or more than one person.",
                     "example": "You review the code.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -253,7 +244,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use see you to say goodbye casually.",
                     "example": "See you at the next sprint review!",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -272,7 +262,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use 'later' to talk about a future time, often in farewells.",
                     "example": "See you later.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -291,7 +280,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use see you later to say you will meet again soon.",
                     "example": "See you later at the team lunch!",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -310,7 +298,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "The day after today.",
                     "example": "The meeting is tomorrow.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -329,7 +316,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A farewell. It means you will meet the person again tomorrow.",
                     "example": "Bye, see you tomorrow.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -366,7 +352,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"left": "Bye bye", "right": "Farewell"},
                     ]
                 },
-                "correct_answer": "matched",
             },
             {
                 "type": ExerciseType.THEORY,
@@ -378,7 +363,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "Goodbye, see you tomorrow."},
                     ]
                 },
-                "correct_answer": "understood",
                 "explanation": "Use greetings at the start and farewells at the end.",
                 "translations": {
                     "es": {
@@ -402,7 +386,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Time before midday.",
                     "example": "I start work at 8 AM.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -421,7 +404,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Time after midday.",
                     "example": "The demo is at 4 PM.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -442,7 +424,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"left": "Good evening", "right": "8 PM"},
                     ]
                 },
-                "correct_answer": "matched",
             },
             {
                 "type": ExerciseType.THEORY,
@@ -454,7 +435,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "Hello, I fix the bug."},
                     ]
                 },
-                "correct_answer": "understood",
                 "explanation": "Use 'Good morning' in formal work situations. Use 'hello' in neutral or informal situations.",
                 "translations": {
                     "es": {
@@ -486,7 +466,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use I to talk about yourself.",
                     "example": "I am a developer.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -505,7 +484,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use you to talk to one person or a group.",
                     "example": "You are on my team.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -524,7 +502,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use he to talk about one man.",
                     "example": "He is my manager.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -543,7 +520,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use she to talk about one woman.",
                     "example": "She is a designer.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -562,7 +538,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use it to talk about a thing or an idea.",
                     "example": "It is a good app.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -581,7 +556,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use we to talk about yourself and other people.",
                     "example": "We work together.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -600,7 +574,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use they to talk about more than one person or thing.",
                     "example": "They are in a meeting.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -726,7 +699,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A team is a group of people who work together.",
                     "example": "Our team is working on a new feature.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -745,7 +717,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A man is an adult male person.",
                     "example": "The man is my manager.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -764,7 +735,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A woman is an adult female person.",
                     "example": "The woman is a designer.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -783,7 +753,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A person is a human being. It can be a man, a woman, or any individual.",
                     "example": "One person is in the meeting.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -806,7 +775,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"left": "You and your team", "right": "we"},
                     ]
                 },
-                "correct_answer": "matched",
             },
         ],
         "Roles": [
@@ -818,7 +786,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A software developer writes code to build applications.",
                     "example": "The software developer writes code every day.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -846,7 +813,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Frontend is the part of the app that users see.",
                     "example": "The frontend shows the UI.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -856,7 +822,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Backend is the part of the app that works on the server.",
                     "example": "The backend processes data.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -866,7 +831,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A manager is a person who leads a team.",
                     "example": "The manager works with the team.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -876,7 +840,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A product manager decides what to build and when.",
                     "example": "The product manager works with the team to plan features.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -912,7 +875,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To design means to plan how something looks or works.",
                     "example": "I design an app.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -922,7 +884,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A UX designer creates the look and feel of the product.",
                     "example": "The UX designer creates mockups in Figma.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -947,7 +908,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A machine is a device that does work.",
                     "example": "A computer is a machine.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -957,7 +917,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To learn means to get knowledge or a new skill.",
                     "example": "I learn English.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -967,7 +926,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "An engineer is a person who builds or creates systems.",
                     "example": "The engineer works on the system.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -977,7 +935,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A machine learning engineer works with models and data.",
                     "example": "The machine learning engineer builds models.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -987,7 +944,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Data is information used by a computer.",
                     "example": "The app uses data.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -997,7 +953,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A data scientist works with data to find insights.",
                     "example": "The data scientist analyzes data.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.MATCHING,
@@ -1010,7 +965,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"left": "Data", "right": "scientist"},
                     ]
                 },
-                "correct_answer": "matched",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -1020,7 +974,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Quality is how good something is.",
                     "example": "The app has good quality.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -1030,7 +983,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A QA tests the software to find bugs before release.",
                     "example": "The QA tests the app and reports bugs.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1055,7 +1007,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A boss is the person who is in charge of you at work.",
                     "example": "My boss gives me tasks.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -1065,7 +1016,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "An engineering manager leads the dev team and supports its members.",
                     "example": "The engineering manager is in a 1:1 with a developer.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1104,7 +1054,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "An employee is a person who works for a company.",
                     "example": "The employee works in a team.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1123,7 +1072,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A colleague is a person you work with.",
                     "example": "My colleague helps me with code.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -1133,7 +1081,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A coworker is a person you work with.",
                     "example": "My coworker is in a meeting.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.VOCABULARY,
@@ -1143,7 +1090,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A workmate is a person you work with.",
                     "example": "My workmate works on the same project.",
                 },
-                "correct_answer": "understood",
             },
             {
                 "type": ExerciseType.MULTIPLE_CHOICE,
@@ -1172,7 +1118,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "We are pair programming today."},
                     ],
                 },
-                "correct_answer": "understood",
                 "explanation": 'Use "am" with "I", "is" with "he/she/it", and "are" with "you/we/they".',
                 "translations": {
                     "es": {
@@ -1285,7 +1230,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "This is Ana. She is from Spain."},
                     ],
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "question": "Decir de dónde eres",
@@ -1345,7 +1289,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "The instructions written in a programming language.",
                     "example": "I write code to build web applications.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1364,7 +1307,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To create text or code.",
                     "example": "We write documentation for our users.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1439,7 +1381,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A person you work with.",
                     "example": "Sarah is my colleague — we are on the same team.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1458,7 +1399,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "An informal word for a person you work with.",
                     "example": "Tom is my workmate — we share the same desk area.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1518,7 +1458,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A room or building where people work.",
                     "example": "Our office is in the city center.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1537,7 +1476,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A piece of furniture that you sit at to work.",
                     "example": "My desk is always clean.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1556,7 +1494,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "An electronic machine used for working and coding.",
                     "example": "I use my computer to write software.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1592,7 +1529,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "The computer is fast."},
                     ],
                 },
-                "correct_answer": "understood",
                 "explanation": 'Use "a" or "an" for general things and "the" for specific ones.',
                 "translations": {
                     "es": {
@@ -1704,7 +1640,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "We work from home on Fridays."},
                     ],
                 },
-                "correct_answer": "understood",
                 "explanation": "Add -s/-es to the verb for he/she/it in the present simple.",
                 "translations": {
                     "es": {
@@ -1741,7 +1676,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To begin doing something.",
                     "example": "I start work at 9am every day.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1760,7 +1694,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Used to say what time something happens.",
                     "example": "The meeting starts at 10am.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1789,7 +1722,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To stop or complete something.",
                     "example": "I finish work at 5pm.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1818,7 +1750,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Used to ask about or refer to a time.",
                     "example": "When do you start work?",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1872,7 +1803,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "The script runs the tests automatically."},
                     ],
                 },
-                "correct_answer": "understood",
                 "explanation": "Most verbs add -s, verbs ending in -sh/-ch/-x/-o/-ss add -es, and verbs ending in consonant + y change y to -ies.",
                 "translations": {
                     "es": {
@@ -1927,7 +1857,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To execute a process, test, or script; also to manage or lead something.",
                     "example": "She runs the E2E tests every morning.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1967,7 +1896,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "The process of introducing a new person to a team or project.",
                     "example": "The onboarding takes two weeks at our company.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -1986,7 +1914,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A planned piece of work with a goal and a deadline.",
                     "example": "I am working on a new project this sprint.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2017,7 +1944,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use where to ask about a place or location.",
                     "example": "Where is the code repository?",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2071,7 +1997,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use what to ask for information about a thing or a person.",
                     "example": "What is your name?",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2108,7 +2033,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         },
                     ],
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "question": 'Cómo formar preguntas con el verbo "to be"',
@@ -2142,7 +2066,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Say nice to meet you when you are introduced to someone for the first time.",
                     "example": "Hi, I am Anna. Nice to meet you!",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2171,7 +2094,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use new to describe someone or something that has just arrived or started.",
                     "example": "Anna is the new developer on our team.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2209,7 +2131,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A single row of code in a file.",
                     "example": "The bug is on line 42.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2228,7 +2149,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A block of code that does a specific task.",
                     "example": "This function calculates the score.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2247,7 +2167,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A piece of functionality in a product.",
                     "example": "We are building a new login feature.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2294,7 +2213,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A document that stores code or data on a computer.",
                     "example": "Open the file called index.js.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2313,7 +2231,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A directory that contains files or other folders.",
                     "example": "All the tests are in the /tests folder.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2332,7 +2249,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Code that checks other code works correctly.",
                     "example": "I need to write a test for this function.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2373,7 +2289,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use new to describe someone or something that has just arrived or started.",
                     "example": "Anna is the new developer on our team.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2426,7 +2341,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To have information or be aware of something.",
                     "example": "I don't know where the documentation is.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2445,7 +2359,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use yes to give a positive answer.",
                     "example": "Yes, I know how to use Git.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2464,7 +2377,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Use no to give a negative answer.",
                     "example": "No, I haven't pushed the changes yet.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2505,7 +2417,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Something that stops you from progressing with your work.",
                     "example": "There is one blocker — I cannot access the database.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2551,7 +2462,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "There's a bug in the login flow."},
                     ],
                 },
-                "correct_answer": "understood",
                 "explanation": 'Use "there is" (or "there\'s") when talking about one thing that exists.',
                 "translations": {
                     "es": {
@@ -2608,7 +2518,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "I pushed three branches today."},
                     ],
                 },
-                "correct_answer": "understood",
                 "explanation": "Add -s to most nouns, and -es to nouns ending in -s, -sh, -ch, -x, or -o.",
                 "translations": {
                     "es": {
@@ -2662,7 +2571,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "There are no problems with the build."},
                     ],
                 },
-                "correct_answer": "understood",
                 "explanation": 'Use "there is" for one thing and "there are" for more than one.',
                 "translations": {
                     "es": {
@@ -2694,7 +2602,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "An unknown or unspecified person.",
                     "example": "Can somebody help me with this bug?",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2713,7 +2620,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Used to ask for or offer help, or to say that something is possible.",
                     "example": "Can somebody help me?",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2758,7 +2664,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "There are no problems with the deployment."},
                     ],
                 },
-                "correct_answer": "understood",
                 "explanation": 'Use "there is no" or "there are no" to say something does not exist.',
                 "translations": {
                     "es": {
@@ -2843,7 +2748,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "All things; used to say that all is fine or complete.",
                     "example": "Everything works — no blockers today.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2880,7 +2784,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To assist someone; or the assistance given.",
                     "example": "Can you help me with this bug?",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2899,7 +2802,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A situation that is difficult or causes trouble.",
                     "example": "I have a problem with my tests.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -2934,7 +2836,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "Do they know about the bug?"},
                     ],
                 },
-                "correct_answer": "understood",
                 "explanation": 'Use "do" or "does" to form present simple questions. With "does", the verb loses its -s.',
                 "translations": {
                     "es": {
@@ -3026,7 +2927,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Used in questions and negatives to refer to an unspecified amount or number.",
                     "example": "Are there any blockers today?",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -3052,7 +2952,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"sentence": "Are there any blockers today?"},
                     ],
                 },
-                "correct_answer": "understood",
                 "explanation": 'Put "is" or "are" at the start to turn a "there is/are" statement into a question.',
                 "translations": {
                     "es": {
@@ -3118,7 +3017,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "A sentence that asks for information.",
                     "example": "Are there any blockers? — That is a question.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -3171,7 +3069,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To require something; to not be able to continue without it.",
                     "example": "I need help with this error.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -3226,7 +3123,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "To repair or solve a problem in code.",
                     "example": "Can you help me fix this bug?",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -3263,7 +3159,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Of poor quality; not good.",
                     "example": "This code looks bad — we need to refactor it.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -3282,7 +3177,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "Used to ask about the way something is done.",
                     "example": "Do you know how to fix it?",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {
@@ -3301,7 +3195,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "meaning": "In a good or satisfactory way.",
                     "example": "The tests run well — no failures.",
                 },
-                "correct_answer": "understood",
                 "translations": {
                     "es": {
                         "options": {

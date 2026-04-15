@@ -92,7 +92,8 @@
       "Read(//Users/rlafuente/Code/linguae-v2/backend/**)",
       "Bash(wc:*)",
       "Bash(alembic merge:*)",
-      "Bash(npx tsc:*)"
+      "Bash(npx tsc:*)",
+      "Bash(ls:*)"
     ]
   }
 }

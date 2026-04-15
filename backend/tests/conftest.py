@@ -346,7 +346,6 @@ def theory_exercise(db: Session, lesson: Lesson) -> Exercise:
                 {"sentence": "She is fixing the bug.", "note": "Ongoing activity"},
             ]
         },
-        correct_answer="understood",
         explanation="Present continuous = am/is/are + verb-ing.",
     )
 
@@ -363,6 +362,5 @@ def vocabulary_exercise(db: Session, lesson: Lesson) -> Exercise:
             "meaning": "To release or deliver a product or feature to users.",
             "example": "We shipped the new authentication flow on Friday.",
         },
-        correct_answer="understood",
         explanation="Commonly used in software development to mean deploying or releasing.",
     )

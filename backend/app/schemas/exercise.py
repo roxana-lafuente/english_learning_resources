@@ -124,6 +124,6 @@ class SubmitAnswerOut(BaseModel):
     """Feedback returned after submitting an answer."""
 
     is_correct: bool
-    correct_answer: str
+    correct_answer: Optional[str] = None
     explanation: Optional[str] = None
     hint: Optional[str] = None
