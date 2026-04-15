@@ -109,6 +109,7 @@ class SubmitAnswerIn(BaseModel):
     - vocabulary        : acknowledgement string, e.g. "understood" (always correct)
     - write_opposite    : the opposite word/phrase, e.g. "goodbye" (any accepted variant)
     - write_synonym     : a synonym of the given word, e.g. "hello" (any accepted variant)
+    - listen_and_repeat : speech-to-text transcription of the spoken phrase (read-only on the client)
     """
 
     user_answer: str

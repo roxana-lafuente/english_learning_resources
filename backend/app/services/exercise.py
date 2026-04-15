@@ -77,6 +77,21 @@ def _validate_odd_one_out(user_answer: str, exercise: Exercise) -> bool:
     return _normalise(user_answer) == _normalise(exercise.correct_answer)
 
 
+def _validate_listen_and_repeat(user_answer: str, exercise: Exercise) -> bool:
+    """
+    User speaks the phrase aloud; the frontend sends the speech-to-text transcription.
+    Same normalisation as listen_and_type: punctuation-insensitive, case-insensitive.
+    """
+    import re
+
+    def strip_punctuation(s: str) -> str:
+        return re.sub(r"[^\w\s]", "", s)
+
+    return strip_punctuation(_normalise(user_answer)) == strip_punctuation(
+        _normalise(exercise.correct_answer)
+    )
+
+
 def _validate_write_opposite(user_answer: str, exercise: Exercise) -> bool:
     """
     User writes the opposite of the given word.
@@ -117,6 +132,7 @@ _VALIDATORS = {
     ExerciseType.MATCHING: _validate_informational,
     ExerciseType.WRITE_OPPOSITE: _validate_write_opposite,
     ExerciseType.WRITE_SYNONYM: _validate_write_synonym,
+    ExerciseType.LISTEN_AND_REPEAT: _validate_listen_and_repeat,
 }
 
 

@@ -102,6 +102,16 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                     },
                 },
                 {
+                    "type": ExerciseType.LISTEN_AND_REPEAT,
+                    "question": "Listen and repeat.",
+                    "content": "Hello.",
+                    "correct_answer": "hello",
+                    "explanation": '"Hello" is a standard greeting in English.',
+                    "translations": {
+                        "es": {"question": "Escucha y repite."},
+                    },
+                },
+                {
                     "type": ExerciseType.VOCABULARY,
                     "question": "hi",
                     "options": {

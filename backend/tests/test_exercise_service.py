@@ -215,6 +215,39 @@ class TestOddOneOut:
 
 
 # ---------------------------------------------------------------------------
+# listen_and_repeat
+# ---------------------------------------------------------------------------
+
+
+class TestListenAndRepeat:
+    TYPE = ExerciseType.LISTEN_AND_REPEAT
+
+    def test_exact_match(self):
+        ex = _exercise(self.TYPE, "hello")
+        assert validate_answer("hello", ex) is True
+
+    def test_case_insensitive(self):
+        ex = _exercise(self.TYPE, "hello")
+        assert validate_answer("Hello", ex) is True
+
+    def test_trailing_period_ignored(self):
+        ex = _exercise(self.TYPE, "hello")
+        assert validate_answer("hello.", ex) is True
+
+    def test_wrong_word(self):
+        ex = _exercise(self.TYPE, "hello")
+        assert validate_answer("hi", ex) is False
+
+    def test_strips_whitespace(self):
+        ex = _exercise(self.TYPE, "hello")
+        assert validate_answer("  hello  ", ex) is True
+
+    def test_multi_word_phrase(self):
+        ex = _exercise(self.TYPE, "Good morning")
+        assert validate_answer("good morning", ex) is True
+
+
+# ---------------------------------------------------------------------------
 # write_opposite
 # ---------------------------------------------------------------------------
 
