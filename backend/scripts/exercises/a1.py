@@ -80,13 +80,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Good morning! Ready for the standup?",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "buongiorno",
-                            "meaning": "Usa good morning per salutare di mattina.",
-                            "example": "Good morning! Ready for the standup?",
-                        }
-                    },
                 },
             },
             {
@@ -113,13 +106,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "buenas tardes",
                             "meaning": "Usa good afternoon para saludar después del mediodía.",
-                            "example": "Good afternoon! Let's start the meeting.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "buon pomeriggio",
-                            "meaning": "Usa good afternoon per salutare nel pomeriggio.",
                             "example": "Good afternoon! Let's start the meeting.",
                         }
                     },
@@ -161,13 +147,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Good evening! Thanks for joining the late call.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "buonasera",
-                            "meaning": "Usa good evening per salutare di sera.",
-                            "example": "Good evening! Thanks for joining the late call.",
-                        }
-                    },
                 },
             },
             {
@@ -197,13 +176,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Good night! See you tomorrow.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "buonanotte",
-                            "meaning": "Usa good night per salutare prima di dormire.",
-                            "example": "Good night! See you tomorrow.",
-                        }
-                    },
                 },
             },
             {
@@ -220,13 +192,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "adiós",
                             "meaning": "Usa bye para despedirte de forma informal.",
-                            "example": "Bye! Talk to you tomorrow.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "arrivederci",
-                            "meaning": "Usa bye per salutare quando te ne vai.",
                             "example": "Bye! Talk to you tomorrow.",
                         }
                     },
@@ -297,13 +262,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "See you at the next sprint review!",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "ci vediamo",
-                            "meaning": "Usa see you per salutare in modo informale.",
-                            "example": "See you at the next sprint review!",
-                        }
-                    },
                 },
             },
             {
@@ -339,13 +297,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "hasta luego",
                             "meaning": "Usa see you later para decir que te verás pronto.",
-                            "example": "See you later at the team lunch!",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "a dopo",
-                            "meaning": "Usa see you later per dire che vi vedrete presto.",
                             "example": "See you later at the team lunch!",
                         }
                     },
@@ -544,13 +495,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "I am a developer.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "io",
-                            "meaning": "Usa I per parlare di te stesso.",
-                            "example": "I am a developer.",
-                        }
-                    },
                 },
             },
             {
@@ -567,13 +511,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "tú",
                             "meaning": "Usa you para hablar con una persona o un grupo.",
-                            "example": "You are on my team.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "tu",
-                            "meaning": "Usa you per parlare con una persona o un gruppo.",
                             "example": "You are on my team.",
                         }
                     },
@@ -596,13 +533,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "He is my manager.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "lui",
-                            "meaning": "Usa he per parlare di un uomo.",
-                            "example": "He is my manager.",
-                        }
-                    },
                 },
             },
             {
@@ -619,13 +549,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "ella",
                             "meaning": "Usa she para hablar de una mujer.",
-                            "example": "She is a designer.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "lei",
-                            "meaning": "Usa she per parlare di una donna.",
                             "example": "She is a designer.",
                         }
                     },
@@ -648,13 +571,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "It is a good app.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "esso",
-                            "meaning": "Usa it per parlare di una cosa o un'idea.",
-                            "example": "It is a good app.",
-                        }
-                    },
                 },
             },
             {
@@ -674,13 +590,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "We work together.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "noi",
-                            "meaning": "Usa we per parlare di te stesso e altre persone.",
-                            "example": "We work together.",
-                        }
-                    },
                 },
             },
             {
@@ -697,13 +606,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "ellos",
                             "meaning": "Usa they para hablar de más de una persona o cosa.",
-                            "example": "They are in a meeting.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "loro",
-                            "meaning": "Usa they per parlare di più di una persona o cosa.",
                             "example": "They are in a meeting.",
                         }
                     },
@@ -727,9 +629,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {
                         "question": "Tu colega se llama Alex. Es un hombre. ¿Qué pronombre usas?"
                     },
-                    "it": {
-                        "question": "Il tuo collega si chiama Alex. È un uomo. Quale pronome usi?"
-                    },
                 },
             },
             {
@@ -747,9 +646,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "Tu colega se llama Sam. Es una mujer. ¿Qué pronombre usas?"
-                    },
-                    "it": {
-                        "question": "Il tuo collega si chiama Sam. È una donna. Quale pronome usi?"
                     },
                 },
             },
@@ -769,9 +665,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {
                         "question": "Tus colegas se llaman Laura y Carlos. ¿Qué pronombre usas para los dos juntos?"
                     },
-                    "it": {
-                        "question": "I tuoi colleghi si chiamano Laura e Carlos. Quale pronome usi per entrambi insieme?"
-                    },
                 },
             },
             {
@@ -789,9 +682,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "Tú y tu colega están arreglando el mismo error juntos. ¿Qué pronombre usas para los dos?"
-                    },
-                    "it": {
-                        "question": "Tu e il tuo collega state correggendo lo stesso bug insieme. Quale pronome usi per entrambi?"
                     },
                 },
             },
@@ -845,13 +735,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Our team is working on a new feature.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "team",
-                            "meaning": "Un team è un gruppo di persone che lavorano insieme.",
-                            "example": "Our team is working on a new feature.",
-                        }
-                    },
                 },
             },
             {
@@ -868,13 +751,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "hombre",
                             "meaning": "Un hombre es una persona adulta de sexo masculino.",
-                            "example": "The man is my manager.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "uomo",
-                            "meaning": "Un uomo è una persona adulta di sesso maschile.",
                             "example": "The man is my manager.",
                         }
                     },
@@ -897,13 +773,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "The woman is a designer.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "donna",
-                            "meaning": "Una donna è una persona adulta di sesso femminile.",
-                            "example": "The woman is a designer.",
-                        }
-                    },
                 },
             },
             {
@@ -920,13 +789,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "persona",
                             "meaning": "Una persona es un ser humano. Puede ser un hombre, una mujer o cualquier individuo.",
-                            "example": "One person is in the meeting.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "persona",
-                            "meaning": "Una persona è un essere umano. Può essere un uomo, una donna o qualsiasi individuo.",
                             "example": "One person is in the meeting.",
                         }
                     },
@@ -962,13 +824,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "desarrollador de software",
                             "meaning": "Un software developer escribe código para crear aplicaciones.",
-                            "example": "The software developer writes code every day.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "sviluppatore software",
-                            "meaning": "Un software developer scrive codice per creare applicazioni.",
                             "example": "The software developer writes code every day.",
                         }
                     },
@@ -1030,13 +885,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "The product manager works with the team to plan features.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "responsabile di prodotto",
-                            "meaning": "Il product manager decide cosa costruire e quando.",
-                            "example": "The product manager works with the team to plan features.",
-                        }
-                    },
                 },
             },
             {
@@ -1080,13 +928,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "diseñador UX",
                             "meaning": "El UX designer crea la apariencia y experiencia del producto.",
-                            "example": "The UX designer creates mockups in Figma.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "designer UX",
-                            "meaning": "Il UX designer crea l'aspetto e l'esperienza del prodotto.",
                             "example": "The UX designer creates mockups in Figma.",
                         }
                     },
@@ -1198,13 +1039,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "The QA tests the app and reports bugs.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "QA",
-                            "meaning": "Il QA testa il software per trovare errori prima del rilascio.",
-                            "example": "The QA tests the app and reports bugs.",
-                        }
-                    },
                 },
             },
             {
@@ -1237,13 +1071,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "gerente de ingeniería",
                             "meaning": "El engineering manager lidera el equipo de desarrollo y apoya a sus miembros.",
-                            "example": "The engineering manager is in a 1:1 with a developer.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "responsabile ingegneria",
-                            "meaning": "L'engineering manager guida il team di sviluppo e supporta i suoi membri.",
                             "example": "The engineering manager is in a 1:1 with a developer.",
                         }
                     },
@@ -1283,13 +1110,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "empleado",
                             "meaning": "Un empleado es una persona que trabaja para una empresa.",
-                            "example": "The employee works in a team.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "dipendente",
-                            "meaning": "Un dipendente è una persona che lavora per un'azienda.",
                             "example": "The employee works in a team.",
                         }
                     },
@@ -1368,19 +1188,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": 'Il verbo "essere"',
-                        "content": "Per presentare te stesso e gli altri, usiamo il verbo ***to be***.",
-                        "options": {
-                            "table": [
-                                ["I", "am ('m)"],
-                                ["You", "are ('re)"],
-                                ["He / She / It", "is ('s)"],
-                                ["We", "are ('re)"],
-                                ["They", "are ('re)"],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -1397,7 +1204,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Always use "am" with the pronoun "I".',
                 "translations": {
                     "es": {"question": "¿Cómo te presentas a ti mismo?"},
-                    "it": {"question": "Come presenti te stesso?"},
                 },
             },
             {
@@ -1414,7 +1220,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Use "she" for a female person and "is" for the singular third person.',
                 "translations": {
                     "es": {"question": "¿Cómo presentas a una compañera de trabajo?"},
-                    "it": {"question": "Come presenti una collega?"},
                 },
             },
             {
@@ -1431,7 +1236,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Use "he" for a male person and "is" for the singular third person.',
                 "translations": {
                     "es": {"question": "¿Cómo presentas a un compañero de trabajo?"},
-                    "it": {"question": "Come presenti un collega?"},
                 },
             },
             {
@@ -1448,7 +1252,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Use "are" with the plural pronoun "they".',
                 "translations": {
                     "es": {"question": "¿Cómo presentas a otros colegas?"},
-                    "it": {"question": "Come presenti gli altri colleghi?"},
                 },
             },
             {
@@ -1465,7 +1268,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Use "are" with the plural pronoun "we".',
                 "translations": {
                     "es": {"question": "¿Cómo presentas a tu grupo?"},
-                    "it": {"question": "Come presenti il tuo gruppo?"},
                 },
             },
             {
@@ -1502,23 +1304,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": "Dire da dove vieni",
-                        "content": "Usa ***I am from*** + paese per dire da dove vieni.",
-                        "options": {
-                            "table": [
-                                ["I am from Italy.", "Dire il proprio paese"],
-                                [
-                                    "She is from Spain.",
-                                    "Dire il paese di qualcun altro",
-                                ],
-                                [
-                                    "He is from Brazil.",
-                                    "Dire il paese di qualcun altro",
-                                ],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -1536,7 +1321,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Marco says "I am from Italy" — that tells us where he is from.',
                 "translations": {
                     "es": {"question": "¿De dónde es Marco?"},
-                    "it": {"question": "Da dove viene Marco?"},
                 },
             },
             {
@@ -1570,13 +1354,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Escribo código para crear aplicaciones web.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "codice / programmare",
-                            "meaning": "Le istruzioni scritte in un linguaggio di programmazione.",
-                            "example": "Scrivo codice per creare applicazioni web.",
-                        }
-                    },
                 },
             },
             {
@@ -1594,13 +1371,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "word": "escribir",
                             "meaning": "Crear texto o código.",
                             "example": "Escribimos documentación para nuestros usuarios.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "scrivere",
-                            "meaning": "Creare testo o codice.",
-                            "example": "Scriviamo documentazione per i nostri utenti.",
                         }
                     },
                 },
@@ -1621,9 +1391,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {
                         "question": "¿Qué frase es correcta para un desarrollador de software?"
                     },
-                    "it": {
-                        "question": "Quale frase è corretta per uno sviluppatore software?"
-                    },
                 },
             },
             {
@@ -1640,7 +1407,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'The present simple for "I" is "write".',
                 "translations": {
                     "es": {"question": "¿Cómo dices que programas?"},
-                    "it": {"question": "Come dici che programmi?"},
                 },
             },
             {
@@ -1651,7 +1417,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Subject + Verb + Article + Noun phrase.",
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
             {
@@ -1662,7 +1427,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Subject + Verb + Preposition + Noun phrase.",
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
         ],
@@ -1684,13 +1448,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Sarah es mi colega, estamos en el mismo equipo.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "collega",
-                            "meaning": "Una persona con cui lavori.",
-                            "example": "Sarah è la mia collega, siamo nello stesso team.",
-                        }
-                    },
                 },
             },
             {
@@ -1710,13 +1467,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Tom es mi compañero de trabajo, compartimos la misma área de trabajo.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "collega di lavoro",
-                            "meaning": "Un termine informale per una persona con cui lavori.",
-                            "example": "Tom è il mio collega di lavoro, condividiamo la stessa area.",
-                        }
-                    },
                 },
             },
             {
@@ -1729,9 +1479,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {
                         "question": "Soy un ingeniero de software. Sarah es diseñadora UX, ____ es mi colega."
                     },
-                    "it": {
-                        "question": "Sono un ingegnere software. Sarah è una UX designer, ____ è la mia collega."
-                    },
                 },
             },
             {
@@ -1742,7 +1489,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Subject + Verb + Possessive + Noun + Name.",
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
             {
@@ -1760,7 +1506,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Laura says "I am a developer" — that is her job.',
                 "translations": {
                     "es": {"question": "¿Cuál es el trabajo de Laura?"},
-                    "it": {"question": "Qual è il lavoro di Laura?"},
                 },
             },
         ],
@@ -1782,13 +1527,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Nuestra oficina está en el centro de la ciudad.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "ufficio",
-                            "meaning": "Una stanza o un edificio dove le persone lavorano.",
-                            "example": "Il nostro ufficio è nel centro della città.",
-                        }
-                    },
                 },
             },
             {
@@ -1808,13 +1546,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Mi escritorio siempre está limpio.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "scrivania",
-                            "meaning": "Un mobile su cui ti siedi per lavorare.",
-                            "example": "La mia scrivania è sempre pulita.",
-                        }
-                    },
                 },
             },
             {
@@ -1832,13 +1563,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "word": "computadora",
                             "meaning": "Una máquina electrónica utilizada para trabajar y programar.",
                             "example": "Uso mi computadora para escribir software.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "computer",
-                            "meaning": "Una macchina elettronica utilizzata per lavorare e programmare.",
-                            "example": "Uso il mio computer per scrivere software.",
                         }
                     },
                 },
@@ -1891,23 +1615,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": "Articoli: A, An, The",
-                        "content": "Gli articoli sono parole che precedono i sostantivi per indicare se sono specifici o generici.",
-                        "options": {
-                            "table": [
-                                [
-                                    "A",
-                                    "Usa prima delle parole che iniziano con una consonante.",
-                                ],
-                                [
-                                    "An",
-                                    "Usa prima delle parole che iniziano con una vocale.",
-                                ],
-                                ["The", "Usa per cose specifiche note a tutti."],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -1924,7 +1631,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "You use a computer to write code.",
                 "translations": {
                     "es": {"question": "Escribo código en la _____________"},
-                    "it": {"question": "Scrivo codice nel _____________"},
                 },
             },
             {
@@ -1935,7 +1641,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'In English, we usually say "at my desk".',
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
             {
@@ -1954,7 +1659,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {
                         "question": "¿Cuál NO es algo que encuentras en una oficina?"
                     },
-                    "it": {"question": "Quale NON è qualcosa che trovi in un ufficio?"},
                 },
             },
             {
@@ -1967,7 +1671,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {
                         "question": "Yo _____________ un desarrollador de software."
                     },
-                    "it": {"question": "Io _____________ uno sviluppatore software."},
                 },
             },
         ],
@@ -2028,30 +1731,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": "Presente semplice: routine quotidiane",
-                        "content": "Usa il ***presente semplice*** per parlare di routine e abitudini — cose che fai regolarmente.\n\nIl verbo cambia in base al soggetto. Per ***he / she / it***, aggiungi ***-s*** o ***-es*** al verbo (es. start → starts, finish → finishes). Per tutti gli altri soggetti, il verbo rimane invariato.\n\nCi sono altre regole per altri verbi — le vedremo nelle lezioni future.",
-                        "options": {
-                            "table": [
-                                ["Soggetto", "Forma del verbo", "Esempio"],
-                                [
-                                    "I / You / We / They",
-                                    "start (invariato)",
-                                    "I start work at 9am.",
-                                ],
-                                [
-                                    "He / She / It",
-                                    "start + s → starts",
-                                    "She starts work at 9am.",
-                                ],
-                                [
-                                    "He / She / It",
-                                    "finish + es → finishes",
-                                    "He finishes work at 5pm.",
-                                ],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -2068,13 +1747,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "empezar / comenzar",
                             "meaning": "Comenzar a hacer algo.",
-                            "example": "I start work at 9am every day.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "iniziare / cominciare",
-                            "meaning": "Iniziare a fare qualcosa.",
                             "example": "I start work at 9am every day.",
                         }
                     },
@@ -2097,13 +1769,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "The meeting starts at 10am.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "alle",
-                            "meaning": "Si usa per dire a che ora succede qualcosa.",
-                            "example": "The meeting starts at 10am.",
-                        }
-                    },
                 },
             },
             {
@@ -2114,7 +1779,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Use "at" before a specific time.',
                 "translations": {
                     "es": {"question": "Empiezo a trabajar ____ las 9am."},
-                    "it": {"question": "Inizio a lavorare ____ le 9am."},
                 },
             },
             {
@@ -2134,13 +1798,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "I finish work at 5pm.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "finire / terminare",
-                            "meaning": "Smettere o completare qualcosa.",
-                            "example": "I finish work at 5pm.",
-                        }
-                    },
                 },
             },
             {
@@ -2151,7 +1808,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Subject + verb + object + time expression.",
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
             {
@@ -2171,13 +1827,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "When do you start work?",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "quando",
-                            "meaning": "Si usa per chiedere o riferirsi a un momento.",
-                            "example": "When do you start work?",
-                        }
-                    },
                 },
             },
             {
@@ -2194,7 +1843,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Mark says "I finish work at 5pm" in his message.',
                 "translations": {
                     "es": {"question": "¿Cuándo termina de trabajar Mark?"},
-                    "it": {"question": "Quando finisce di lavorare Mark?"},
                 },
             },
         ],
@@ -2247,30 +1895,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": "Presente semplice: verbi che aggiungono -es o -ies",
-                        "content": "Nel presente semplice, ***he / she / it*** aggiunge sempre ***-s*** al verbo. Ma alcuni verbi richiedono ***-es*** o cambiano in ***-ies***.\n\n**Aggiungi -es** quando il verbo finisce in: -sh, -ch, -x, -o, -ss (es. finish → finishes).\n\n**Cambia in -ies** quando il verbo finisce in consonante + -y: togli la -y e aggiungi ***-ies*** (es. study → studies).\n\nAltri verbi irregolari saranno trattati nelle lezioni future.",
-                        "options": {
-                            "table": [
-                                ["Regola", "Verbo", "He / She / It"],
-                                [
-                                    "La maggior parte: aggiungi -s",
-                                    "start",
-                                    "starts",
-                                ],
-                                [
-                                    "Finisce in -sh/-ch/-x/-o/-ss: aggiungi -es",
-                                    "finish",
-                                    "finishes",
-                                ],
-                                [
-                                    "Finisce in consonante + y: togli y, aggiungi -ies",
-                                    "study",
-                                    "studies",
-                                ],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -2283,9 +1907,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {
                         "question": "Sarah empieza a trabajar a las 9am. Ella _____ a las 5pm."
                     },
-                    "it": {
-                        "question": "Sarah inizia a lavorare alle 9am. Lei _____ alle 5pm."
-                    },
                 },
             },
             {
@@ -2296,7 +1917,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'The sentence is: "I finish work at 5pm."',
                 "translations": {
                     "es": {"question": "Escucha y escribe lo que oyes."},
-                    "it": {"question": "Ascolta e scrivi quello che senti."},
                 },
             },
             {
@@ -2316,13 +1936,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "She runs the E2E tests every morning.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "eseguire / gestire",
-                            "meaning": "Eseguire un processo, un test o uno script; anche gestire o dirigere qualcosa.",
-                            "example": "She runs the E2E tests every morning.",
-                        }
-                    },
                 },
             },
             {
@@ -2339,9 +1952,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": '¿Es correcta esta frase?\n\n"She runs the E2E tests. She is the QA engineer."'
-                    },
-                    "it": {
-                        "question": 'Questa frase è corretta?\n\n"She runs the E2E tests. She is the QA engineer."'
                     },
                 },
             },
@@ -2366,13 +1976,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "The onboarding takes two weeks at our company.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "inserimento",
-                            "meaning": "Il processo di introduzione di una nuova persona in un team o progetto.",
-                            "example": "The onboarding takes two weeks at our company.",
-                        }
-                    },
                 },
             },
             {
@@ -2392,13 +1995,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "I am working on a new project this sprint.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "progetto",
-                            "meaning": "Un lavoro pianificato con un obiettivo e una scadenza.",
-                            "example": "I am working on a new project this sprint.",
-                        }
-                    },
                 },
             },
             {
@@ -2410,9 +2006,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "_____ trata el proyecto? El proyecto en el que trabajamos es sobre videojuegos."
-                    },
-                    "it": {
-                        "question": "_____ riguarda il progetto? Il progetto su cui lavoriamo riguarda i videogiochi."
                     },
                 },
             },
@@ -2433,13 +2026,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Where is the code repository?",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "dove",
-                            "meaning": "Usa where per chiedere di un luogo o una posizione.",
-                            "example": "Where is the code repository?",
-                        }
-                    },
                 },
             },
             {
@@ -2456,7 +2042,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Source code lives in a folder like /src, not in a physical object.",
                 "translations": {
                     "es": {"question": "¿Dónde está el código?"},
-                    "it": {"question": "Dove si trova il codice?"},
                 },
             },
             {
@@ -2474,7 +2059,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "The text confirms all three: Tom writes code, he works at Electronic Arts, and he is a game developer.",
                 "translations": {
                     "es": {"question": "¿Qué sabemos sobre Tom?"},
-                    "it": {"question": "Cosa sappiamo di Tom?"},
                 },
             },
         ],
@@ -2493,13 +2077,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "qué",
                             "meaning": "Usa what para pedir información sobre algo o alguien.",
-                            "example": "What is your name?",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "cosa / quale",
-                            "meaning": "Usa what per chiedere informazioni su qualcosa o qualcuno.",
                             "example": "What is your name?",
                         }
                     },
@@ -2545,18 +2122,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": 'Come formare domande con il verbo "to be"',
-                        "content": "Per formare una domanda con ***to be***, inverti il soggetto e il verbo.",
-                        "options": {
-                            "table": [
-                                ["Affermazione", "Domanda"],
-                                ["You are Anna.", "Are you Anna?"],
-                                ["She is a developer.", "Is she a developer?"],
-                                ["Your name is Laura.", "What is your name?"],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -2567,7 +2132,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Question word + verb "to be" + subject.',
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
             {
@@ -2587,13 +2151,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Hi, I am Anna. Nice to meet you!",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "piacere di conoscerti",
-                            "meaning": "Dì nice to meet you quando vieni presentato a qualcuno per la prima volta.",
-                            "example": "Hi, I am Anna. Nice to meet you!",
-                        }
-                    },
                 },
             },
             {
@@ -2604,7 +2161,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Use "What" to ask for information — here, someone\'s name.',
                 "translations": {
                     "es": {"question": "____ es tu nombre? Mi nombre es Laura."},
-                    "it": {"question": "____ è il tuo nome? Il mio nome è Laura."},
                 },
             },
             {
@@ -2621,13 +2177,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "nuevo/a",
                             "meaning": "Usa new para describir a alguien o algo que acaba de llegar o empezar.",
-                            "example": "Anna is the new developer on our team.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "nuovo/a",
-                            "meaning": "Usa new per descrivere qualcuno o qualcosa che è appena arrivato o iniziato.",
                             "example": "Anna is the new developer on our team.",
                         }
                     },
@@ -2648,7 +2197,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Anna says she is from Argentina (a) and she is talking to her new team, so she works with them (b). She never mentions her role, so (c) is not confirmed.",
                 "translations": {
                     "es": {"question": "¿Qué es verdad sobre Anna?"},
-                    "it": {"question": "Cosa è vero riguardo ad Anna?"},
                 },
             },
         ],
@@ -2667,13 +2215,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "línea",
                             "meaning": "Una sola fila de código en un archivo.",
-                            "example": "The bug is on line 42.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "riga",
-                            "meaning": "Una singola riga di codice in un file.",
                             "example": "The bug is on line 42.",
                         }
                     },
@@ -2696,13 +2237,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "This function calculates the score.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "funzione",
-                            "meaning": "Un blocco di codice che svolge un compito specifico.",
-                            "example": "This function calculates the score.",
-                        }
-                    },
                 },
             },
             {
@@ -2719,13 +2253,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "funcionalidad",
                             "meaning": "Una parte de la funcionalidad de un producto.",
-                            "example": "We are building a new login feature.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "funzionalità",
-                            "meaning": "Una parte della funzionalità di un prodotto.",
                             "example": "We are building a new login feature.",
                         }
                     },
@@ -2747,9 +2274,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {
                         "question": "¿Dónde está el código para la función de inicio de sesión? ___ en la línea 57."
                     },
-                    "it": {
-                        "question": "Dove si trova il codice per la funzionalità di login? ___ alla riga 57."
-                    },
                 },
             },
             {
@@ -2760,7 +2284,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": '"Hello world" is the classic first program — it just prints a greeting.',
                 "translations": {
                     "es": {"question": "¿Qué hace esta función? Imprime ___ world."},
-                    "it": {"question": "Cosa fa questa funzione? Stampa ___ world."},
                 },
             },
             {
@@ -2777,13 +2300,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "archivo",
                             "meaning": "Un documento que almacena código o datos en un ordenador.",
-                            "example": "Open the file called index.js.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "file",
-                            "meaning": "Un documento che memorizza codice o dati su un computer.",
                             "example": "Open the file called index.js.",
                         }
                     },
@@ -2806,13 +2322,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "All the tests are in the /tests folder.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "cartella",
-                            "meaning": "Una directory che contiene file o altre cartelle.",
-                            "example": "All the tests are in the /tests folder.",
-                        }
-                    },
                 },
             },
             {
@@ -2829,13 +2338,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "prueba / probar",
                             "meaning": "Código que verifica que otro código funciona correctamente.",
-                            "example": "I need to write a test for this function.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "test / testare",
-                            "meaning": "Codice che verifica che altro codice funzioni correttamente.",
                             "example": "I need to write a test for this function.",
                         }
                     },
@@ -2859,7 +2361,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'The text says "the new file will add tests for the game".',
                 "translations": {
                     "es": {"question": "¿Qué hace el nuevo archivo?"},
-                    "it": {"question": "Cosa fa il nuovo file?"},
                 },
             },
         ],
@@ -2881,13 +2382,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Anna is the new developer on our team.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "nuovo/a",
-                            "meaning": "Usa new per descrivere qualcuno o qualcosa che è appena arrivato o iniziato.",
-                            "example": "Anna is the new developer on our team.",
-                        }
-                    },
                 },
             },
             {
@@ -2899,9 +2393,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "_____ usted el nuevo product manager? No, ese es Sam. Soy el nuevo desarrollador frontend."
-                    },
-                    "it": {
-                        "question": "_____ tu il nuovo product manager? No, quello è Sam. Sono il nuovo sviluppatore frontend."
                     },
                 },
             },
@@ -2925,7 +2416,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Question word + verb + subject for an information question.",
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
             {
@@ -2942,13 +2432,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "saber / conocer",
                             "meaning": "Tener información o ser consciente de algo.",
-                            "example": "I don't know where the documentation is.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "sapere / conoscere",
-                            "meaning": "Avere informazioni o essere a conoscenza di qualcosa.",
                             "example": "I don't know where the documentation is.",
                         }
                     },
@@ -2971,13 +2454,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Yes, I know how to use Git.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "sì",
-                            "meaning": "Usa yes per dare una risposta positiva.",
-                            "example": "Yes, I know how to use Git.",
-                        }
-                    },
                 },
             },
             {
@@ -2994,13 +2470,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "no",
                             "meaning": "Usa no para dar una respuesta negativa.",
-                            "example": "No, I haven't pushed the changes yet.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "no",
-                            "meaning": "Usa no per dare una risposta negativa.",
                             "example": "No, I haven't pushed the changes yet.",
                         }
                     },
@@ -3021,9 +2490,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Sabe el nuevo desarrollador dónde está la documentación?"
-                    },
-                    "it": {
-                        "question": "Il nuovo sviluppatore sa dove si trova la documentazione?"
                     },
                 },
             },
@@ -3048,13 +2514,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "There is one blocker — I cannot access the database.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "blocco / impedimento",
-                            "meaning": "Qualcosa che ti impedisce di avanzare nel lavoro.",
-                            "example": "There is one blocker — I cannot access the database.",
-                        }
-                    },
                 },
             },
             {
@@ -3071,7 +2530,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": '"Finish" and "start" are verbs (actions). "Blocker" is a noun — it is a thing, not an action.',
                 "translations": {
                     "es": {"question": "¿Qué palabra NO describe una acción?"},
-                    "it": {"question": "Quale parola NON descrive un'azione?"},
                 },
             },
             {
@@ -3115,25 +2573,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": "There is (C'è)",
-                        "content": "Usa ***there is*** per dire che qualcosa esiste o è presente. Si usa con sostantivi ***singolari*** (una cosa).\n\n\"There is\" può essere abbreviato in ***there's*** nell'inglese parlato.",
-                        "options": {
-                            "table": [
-                                ["Forma", "Uso", "Esempio"],
-                                [
-                                    "There is",
-                                    "Esiste una cosa",
-                                    "There is one blocker.",
-                                ],
-                                [
-                                    "There's",
-                                    "Informale / parlato",
-                                    "There's a problem with my code.",
-                                ],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -3150,7 +2589,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Use "there is" with a singular noun. "One blocker" is singular.',
                 "translations": {
                     "es": {"question": "There ___ one blocker."},
-                    "it": {"question": "There ___ one blocker."},
                 },
             },
             {
@@ -3189,22 +2627,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": "Plurali: aggiungere -s e -es",
-                        "content": "Per parlare di più di una cosa in inglese, aggiungi ***-s*** o ***-es*** al sostantivo.\n\n**Aggiungi -s** alla maggior parte dei sostantivi (es. blocker → blockers).\n\n**Aggiungi -es** quando il sostantivo finisce in -s, -sh, -ch, -x o -o (es. branch → branches).\n\nAltri plurali irregolari saranno trattati nelle lezioni future.",
-                        "options": {
-                            "table": [
-                                ["Singolare", "Plurale", "Regola"],
-                                ["blocker", "blockers", "aggiungi -s"],
-                                ["problem", "problems", "aggiungi -s"],
-                                [
-                                    "branch",
-                                    "branches",
-                                    "finisce in -ch: aggiungi -es",
-                                ],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -3215,7 +2637,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Add -s to "problem" to make the plural: problems.',
                 "translations": {
                     "es": {"question": "1 problem, 2 ______."},
-                    "it": {"question": "1 problem, 2 ______."},
                 },
             },
             {
@@ -3263,25 +2684,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": "There are (Ci sono)",
-                        "content": "Usa ***there are*** per dire che esiste più di una cosa o che sono presenti. Si usa con sostantivi al ***plurale***.",
-                        "options": {
-                            "table": [
-                                ["Forma", "Uso", "Esempio"],
-                                [
-                                    "There is",
-                                    "Una cosa (singolare)",
-                                    "There is one blocker.",
-                                ],
-                                [
-                                    "There are",
-                                    "Più di una (plurale)",
-                                    "There are two blockers.",
-                                ],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -3298,13 +2700,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "alguien",
                             "meaning": "Una persona desconocida o no especificada.",
-                            "example": "Can somebody help me with this bug?",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "qualcuno",
-                            "meaning": "Una persona sconosciuta o non specificata.",
                             "example": "Can somebody help me with this bug?",
                         }
                     },
@@ -3327,13 +2722,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Can somebody help me?",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "potere",
-                            "meaning": "Si usa per chiedere o offrire aiuto, o per dire che qualcosa è possibile.",
-                            "example": "Can somebody help me?",
-                        }
-                    },
                 },
             },
             {
@@ -3350,7 +2738,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'The team member says "Can somebody help me?" — they are asking for help.',
                 "translations": {
                     "es": {"question": "¿El miembro del equipo necesita ayuda?"},
-                    "it": {"question": "Il membro del team ha bisogno di aiuto?"},
                 },
             },
         ],
@@ -3392,24 +2779,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": 'Negativo con "there is / there are"',
-                        "content": "Per formare una frase negativa con ***there is*** o ***there are***, aggiungi ***no*** dopo il verbo.\n\nPuoi anche usare ***not any*** al posto di ***no*** — entrambe sono corrette.",
-                        "options": {
-                            "table": [
-                                ["Positivo", "Negativo"],
-                                ["There is one blocker.", "There is no blocker."],
-                                [
-                                    "There are two blockers.",
-                                    "There are no blockers.",
-                                ],
-                                [
-                                    "There are some problems.",
-                                    "There are not any problems.",
-                                ],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -3426,7 +2795,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": '"Blockers" is plural, so use "there are".',
                 "translations": {
                     "es": {"question": "There ___ no blockers."},
-                    "it": {"question": "There ___ no blockers."},
                 },
             },
             {
@@ -3437,7 +2805,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Use "no" after "there are" to make a negative sentence.',
                 "translations": {
                     "es": {"question": "There are ___ blockers."},
-                    "it": {"question": "There are ___ blockers."},
                 },
             },
             {
@@ -3448,7 +2815,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "The correct order is: There + are + no + blockers.",
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
             {
@@ -3466,9 +2832,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Qué palabra NO describe un obstáculo o problema?"
-                    },
-                    "it": {
-                        "question": "Quale parola NON descrive un ostacolo o un problema?"
                     },
                 },
             },
@@ -3489,13 +2852,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Everything works — no blockers today.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "tutto",
-                            "meaning": "Tutte le cose; si usa per dire che tutto va bene o è completo.",
-                            "example": "Everything works — no blockers today.",
-                        }
-                    },
                 },
             },
             {
@@ -3512,7 +2868,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'The message says "There are no blockers."',
                 "translations": {
                     "es": {"question": "¿Hay bloqueos?"},
-                    "it": {"question": "Ci sono blocchi?"},
                 },
             },
         ],
@@ -3534,13 +2889,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Can you help me with this bug?",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "aiutare / aiuto",
-                            "meaning": "Assistere qualcuno; o l'assistenza fornita.",
-                            "example": "Can you help me with this bug?",
-                        }
-                    },
                 },
             },
             {
@@ -3557,13 +2905,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "problema",
                             "meaning": "Una situación difícil o que causa problemas.",
-                            "example": "I have a problem with my tests.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "problema",
-                            "meaning": "Una situazione difficile o che causa problemi.",
                             "example": "I have a problem with my tests.",
                         }
                     },
@@ -3615,25 +2956,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": "Domande al presente semplice con do / does",
-                        "content": "Per formare una domanda sì/no al presente semplice, usa ***do*** o ***does*** prima del soggetto.\n\nUsa ***do*** con I, you, we, they.\nUsa ***does*** con he, she, it — e il verbo principale NON ha -s.\n\nQuesto è diverso dalle affermazioni, dove he/she/it aggiunge -s al verbo.",
-                        "options": {
-                            "table": [
-                                ["Soggetto", "Forma della domanda", "Esempio"],
-                                [
-                                    "I / You / We / They",
-                                    "Do + soggetto + verbo",
-                                    "Do you need help?",
-                                ],
-                                [
-                                    "He / She / It",
-                                    "Does + soggetto + verbo (senza -s)",
-                                    "Does she need help?",
-                                ],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -3650,7 +2972,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Use "Do" with "you" to form a present simple question.',
                 "translations": {
                     "es": {"question": "___ you help me?"},
-                    "it": {"question": "___ you help me?"},
                 },
             },
             {
@@ -3667,7 +2988,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": '"I have a problem" means you are experiencing a difficulty.',
                 "translations": {
                     "es": {"question": "I have a ___."},
-                    "it": {"question": "I have a ___."},
                 },
             },
             {
@@ -3678,7 +2998,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": '"Can you help me?" is a polite request for assistance.',
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
             {
@@ -3695,7 +3014,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'The person says "Can you help me?" — they are asking for help.',
                 "translations": {
                     "es": {"question": "¿La persona pide ayuda?"},
-                    "it": {"question": "La persona chiede aiuto?"},
                 },
             },
         ],
@@ -3714,13 +3032,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "algún / ningún",
                             "meaning": "Se usa en preguntas y frases negativas para referirse a una cantidad no especificada.",
-                            "example": "Are there any blockers today?",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "qualche / nessun",
-                            "meaning": "Si usa in domande e frasi negative per riferirsi a una quantità non specificata.",
                             "example": "Are there any blockers today?",
                         }
                     },
@@ -3755,17 +3066,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             ],
                         },
                     },
-                    "it": {
-                        "question": 'Domande con "there is / there are"',
-                        "content": "Per chiedere se qualcosa esiste, inverti il soggetto e il verbo: metti ***is*** o ***are*** all'inizio.\n\nUsa ***any*** nelle domande con sostantivi al plurale.",
-                        "options": {
-                            "table": [
-                                ["Affermazione", "Domanda"],
-                                ["There is a blocker.", "Is there a blocker?"],
-                                ["There are blockers.", "Are there any blockers?"],
-                            ],
-                        },
-                    },
                 },
             },
             {
@@ -3782,7 +3082,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": '"Blockers" is plural, so use "Are there any blockers?"',
                 "translations": {
                     "es": {"question": "___ there any blockers?"},
-                    "it": {"question": "___ there any blockers?"},
                 },
             },
             {
@@ -3799,7 +3098,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Use "any" in questions with plural nouns.',
                 "translations": {
                     "es": {"question": "Are there ___ blockers?"},
-                    "it": {"question": "Are there ___ blockers?"},
                 },
             },
             {
@@ -3810,7 +3108,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "The correct order is: Are + there + any + blockers.",
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
             {
@@ -3830,13 +3127,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Are there any blockers? — That is a question.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "domanda",
-                            "meaning": "Una frase che chiede informazioni.",
-                            "example": "Are there any blockers? — That is a question.",
-                        }
-                    },
                 },
             },
             {
@@ -3853,7 +3143,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": '"Is" and "are" are forms of the verb "to be". "Question" is a noun.',
                 "translations": {
                     "es": {"question": "¿Qué palabra NO es un verbo?"},
-                    "it": {"question": "Quale parola NON è un verbo?"},
                 },
             },
             {
@@ -3870,7 +3159,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": '"Are there any blockers today?" is a question.',
                 "translations": {
                     "es": {"question": "¿La persona hace una pregunta?"},
-                    "it": {"question": "La persona fa una domanda?"},
                 },
             },
         ],
@@ -3892,13 +3180,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "I need help with this error.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "avere bisogno",
-                            "meaning": "Richiedere qualcosa; non poter continuare senza di esso.",
-                            "example": "I need help with this error.",
-                        }
-                    },
                 },
             },
             {
@@ -3915,7 +3196,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'With "I", use the base form of the verb: need (not needs).',
                 "translations": {
                     "es": {"question": "I ___ help."},
-                    "it": {"question": "I ___ help."},
                 },
             },
             {
@@ -3926,7 +3206,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'With "she", add -s to the verb: needs.',
                 "translations": {
                     "es": {"question": "She ___ help."},
-                    "it": {"question": "She ___ help."},
                 },
             },
             {
@@ -3937,7 +3216,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Subject + verb + object: I need help.",
                 "translations": {
                     "es": {"question": "Pon las palabras en orden:"},
-                    "it": {"question": "Metti le parole in ordine:"},
                 },
             },
             {
@@ -3954,13 +3232,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "arreglar / corregir",
                             "meaning": "Reparar o resolver un problema en el código.",
-                            "example": "Can you help me fix this bug?",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "correggere / risolvere",
-                            "meaning": "Riparare o risolvere un problema nel codice.",
                             "example": "Can you help me fix this bug?",
                         }
                     },
@@ -3982,9 +3253,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {
                         "question": "¿Qué palabra NO trata de reparar o mejorar algo?"
                     },
-                    "it": {
-                        "question": "Quale parola NON riguarda la riparazione o il miglioramento di qualcosa?"
-                    },
                 },
             },
             {
@@ -4001,13 +3269,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "options": {
                             "word": "malo / mal",
                             "meaning": "De mala calidad; no bueno.",
-                            "example": "This code looks bad — we need to refactor it.",
-                        }
-                    },
-                    "it": {
-                        "options": {
-                            "word": "brutto / cattivo",
-                            "meaning": "Di scarsa qualità; non buono.",
                             "example": "This code looks bad — we need to refactor it.",
                         }
                     },
@@ -4030,13 +3291,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Do you know how to fix it?",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "come",
-                            "meaning": "Si usa per chiedere il modo in cui si fa qualcosa.",
-                            "example": "Do you know how to fix it?",
-                        }
-                    },
                 },
             },
             {
@@ -4056,13 +3310,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "The tests run well — no failures.",
                         }
                     },
-                    "it": {
-                        "options": {
-                            "word": "bene",
-                            "meaning": "In modo buono o soddisfacente.",
-                            "example": "The tests run well — no failures.",
-                        }
-                    },
                 },
             },
             {
@@ -4079,7 +3326,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Your colleague says the code "looks bad" and asks if you know how to fix it — they need help.',
                 "translations": {
                     "es": {"question": "¿Qué es verdad?"},
-                    "it": {"question": "Cosa è vero?"},
                 },
             },
         ],
