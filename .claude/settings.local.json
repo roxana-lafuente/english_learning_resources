@@ -77,7 +77,11 @@
       "Bash(alembic upgrade:*)",
       "Bash(alembic downgrade:*)",
       "Bash(psql linguae_test:*)",
-      "Bash(alembic current:*)"
+      "Bash(alembic current:*)",
+      "Bash(pkill -f \"next start\")",
+      "Bash(pkill -f \"next-server\")",
+      "Bash(lsof -i:3001)",
+      "Bash(git stash:*)"
     ]
   }
 }

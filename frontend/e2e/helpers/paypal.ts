@@ -26,12 +26,15 @@ export async function mockPayPalSDK(page: Page): Promise<void> {
           isEligible: function () {
             return true;
           },
+          close: function () {
+            return Promise.resolve();
+          },
           render: function (container: string | HTMLElement) {
             const el =
               typeof container === "string"
                 ? document.querySelector(container)
                 : container;
-            if (!el) return;
+            if (!el) return Promise.resolve();
             const btn = document.createElement("button");
             btn.textContent = "Pay with PayPal";
             btn.setAttribute("data-testid", "paypal-mock-btn");
@@ -63,6 +66,7 @@ export async function mockPayPalSDK(page: Page): Promise<void> {
                   if (config.onError) config.onError(err);
                 });
             });
+            return Promise.resolve();
           },
         };
       },
@@ -89,12 +93,15 @@ export async function mockPayPalSDKFail(page: Page): Promise<void> {
           isEligible: function () {
             return true;
           },
+          close: function () {
+            return Promise.resolve();
+          },
           render: function (container: string | HTMLElement) {
             const el =
               typeof container === "string"
                 ? document.querySelector(container)
                 : container;
-            if (!el) return;
+            if (!el) return Promise.resolve();
             const btn = document.createElement("button");
             btn.textContent = "Pay with PayPal";
             btn.setAttribute("data-testid", "paypal-mock-btn");
@@ -104,6 +111,7 @@ export async function mockPayPalSDKFail(page: Page): Promise<void> {
             btn.addEventListener("click", function () {
               if (config.onError) config.onError(new Error("Insufficient funds"));
             });
+            return Promise.resolve();
           },
         };
       },

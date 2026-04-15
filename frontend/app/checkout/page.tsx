@@ -111,6 +111,7 @@ export default function CheckoutPage() {
         currency: "USD",
         vault: true,
         intent: "subscription",
+        dataNamespace: "paypal",
       }}
     >
       <Suspense>

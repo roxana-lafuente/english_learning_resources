@@ -34,17 +34,18 @@ async function mockApi(
     deleteShouldSucceed?: boolean;
   } = {}
 ) {
-  const profile = { ...BASE_PROFILE, ...opts.profile };
+  const current = { ...BASE_PROFILE, ...opts.profile };
 
   await page.route("**/api/v1/auth/me", (route) =>
-    route.fulfill({ json: profile })
+    route.fulfill({ json: { ...current } })
   );
 
   await page.route("**/api/v1/users/me", (route) => {
     if (route.request().method() === "PATCH") {
       const body = JSON.parse(route.request().postData() ?? "{}") as Record<string, unknown>;
-      const updated = opts.onPatch ? opts.onPatch(body) : { ...profile, ...body };
-      return route.fulfill({ json: updated });
+      const updated = opts.onPatch ? opts.onPatch(body) : { ...current, ...body };
+      Object.assign(current, updated);
+      return route.fulfill({ json: { ...current } });
     }
     if (route.request().method() === "DELETE") {
       return route.fulfill({
@@ -75,7 +76,9 @@ test.describe("Account page", () => {
     await expect(page.getByText("Good User")).toBeVisible();
 
     await page.getByRole("button", { name: /edit/i }).click();
-    await page.getByRole("textbox").fill("Jane Doe");
+    const nameInput = page.getByRole("textbox");
+    await nameInput.clear();
+    await nameInput.pressSequentially("Jane Doe");
     await page.getByRole("button", { name: /^save$/i }).click();
 
     await expect(page.getByText("Jane Doe")).toBeVisible();

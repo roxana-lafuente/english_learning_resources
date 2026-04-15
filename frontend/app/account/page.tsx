@@ -108,7 +108,7 @@ export default function AccountPage() {
       })
       .catch(() => setError("Could not load your profile. Please try again."))
       .finally(() => setLoading(false));
-  }, [status, session, apiUrl, router]);
+  }, [status, session?.accessToken, apiUrl, router]);
 
   async function patch(body: Partial<UserProfile>) {
     const res = await fetch(`${apiUrl}/api/v1/users/me`, {
