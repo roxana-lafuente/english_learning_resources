@@ -434,17 +434,6 @@ export default function AdminAnalyticsPage() {
           {/* Row 1: absolute counts */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
             <StatCard label="Total users" value={data.total_users} />
-            <StatCard label="DAU" value={data.dau} sub="Today" tooltip={DAU_TOOLTIP} />
-            <StatCard label="WAU" value={data.wau} sub="Last 7 days" tooltip={WAU_TOOLTIP} />
-            <StatCard label="MAU" value={data.mau} sub="Last 30 days" tooltip={MAU_TOOLTIP} />
-            <StatCard
-              label="Active users"
-              value={data.active_users_count}
-              pctLabel={`${data.active_users_pct}%`}
-              sub="Ever completed an exercise"
-              tooltip={ACTIVE_PCT_TOOLTIP}
-              health={activeUsersPctHealth(data.active_users_pct)}
-            />
             <StatCard
               label="Free users"
               value={data.subscription_breakdown.free}
@@ -463,6 +452,17 @@ export default function AdminAnalyticsPage() {
               pctLabel={`${pct(data.subscription_breakdown.paid, data.total_users)}%`}
               health={premiumUsersPctHealth(pct(data.subscription_breakdown.paid, data.total_users))}
             />
+            <StatCard
+              label="Active users"
+              value={data.active_users_count}
+              pctLabel={`${data.active_users_pct}%`}
+              sub="Ever completed an exercise"
+              tooltip={ACTIVE_PCT_TOOLTIP}
+              health={activeUsersPctHealth(data.active_users_pct)}
+            />
+            <StatCard label="DAU" value={data.dau} sub="Today" tooltip={DAU_TOOLTIP} />
+            <StatCard label="WAU" value={data.wau} sub="Last 7 days" tooltip={WAU_TOOLTIP} />
+            <StatCard label="MAU" value={data.mau} sub="Last 30 days" tooltip={MAU_TOOLTIP} />
           </div>
           {/* Row 2: engagement ratios */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
