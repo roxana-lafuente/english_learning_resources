@@ -309,6 +309,18 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
                         },
                     },
                 },
+                {
+                    "type": ExerciseType.MATCHING,
+                    "question": "Match the greeting with the correct situation.",
+                    "options": {
+                        "pairs": [
+                            {"left": "Hello", "right": "Greeting"},
+                            {"left": "Bye", "right": "Farewell"},
+                            {"left": "Bye bye", "right": "Farewell"},
+                        ]
+                    },
+                    "correct_answer": "matched",
+                },
             ],
             "Subject pronouns": [
                 {

@@ -23,6 +23,7 @@ class ExerciseType(str, enum.Enum):
     ODD_ONE_OUT = "odd_one_out"
     THEORY = "theory"
     VOCABULARY = "vocabulary"
+    MATCHING = "matching"
 
 
 class Exercise(Base, TimestampMixin):

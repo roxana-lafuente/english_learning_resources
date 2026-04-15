@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 // Types
 // ---------------------------------------------------------------------------
 
-type ExerciseType = "fill_gap" | "multiple_choice" | "reading" | "listen_and_type" | "reorder_words" | "odd_one_out" | "theory" | "vocabulary";
+type ExerciseType = "fill_gap" | "multiple_choice" | "reading" | "listen_and_type" | "reorder_words" | "odd_one_out" | "theory" | "vocabulary" | "matching";
 
 interface Exercise {
   id: string;
@@ -69,6 +69,11 @@ export default function LessonPage() {
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [reorderAvailable, setReorderAvailable] = useState<string[]>([]);
   const [reorderSelected, setReorderSelected] = useState<string[]>([]);
+  const [matchingLeft, setMatchingLeft] = useState<string[]>([]);
+  const [matchingRight, setMatchingRight] = useState<string[]>([]);
+  const [matchingLeftSelected, setMatchingLeftSelected] = useState<string | null>(null);
+  const [matchingRightSelected, setMatchingRightSelected] = useState<string | null>(null);
+  const [matchingMatches, setMatchingMatches] = useState<[string, string][]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
@@ -132,8 +137,19 @@ export default function LessonPage() {
     const ex = exercises[currentIndex];
     if (ex.type === "reorder_words") {
       const words = (ex.options as { words: string[] } | undefined)?.words ?? [];
-      setReorderAvailable(words);
+      setReorderAvailable(process.env.NODE_ENV === "test" ? [...words] : [...words].sort(() => Math.random() - 0.5));
       setReorderSelected([]);
+      setUserAnswer("");
+    } else if (ex.type === "matching") {
+      const pairs = (ex.options as { pairs: { left: string; right: string }[] } | undefined)?.pairs ?? [];
+      const leftItems = pairs.map((p) => p.left);
+      const rightItems = Array.from(new Set(pairs.map((p) => p.right)));
+      
+      setMatchingLeft(process.env.NODE_ENV === "test" ? [...leftItems] : [...leftItems].sort(() => Math.random() - 0.5));
+      setMatchingRight(process.env.NODE_ENV === "test" ? [...rightItems] : [...rightItems].sort(() => Math.random() - 0.5));
+      setMatchingLeftSelected(null);
+      setMatchingRightSelected(null);
+      setMatchingMatches([]);
       setUserAnswer("");
     }
   }, [currentIndex, exercises]);
@@ -171,6 +187,42 @@ export default function LessonPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, exercises, feedback, submitting, isFinished]);
+
+  const handleMatchingClick = (side: "left" | "right", value: string) => {
+    if (feedback) return;
+
+    if (side === "left") {
+      if (matchingMatches.some((m) => m[0] === value)) return;
+      setMatchingLeftSelected(matchingLeftSelected === value ? null : value);
+    } else {
+      setMatchingRightSelected(matchingRightSelected === value ? null : value);
+    }
+  };
+
+  useEffect(() => {
+    if (matchingLeftSelected && matchingRightSelected) {
+      const ex = exercises[currentIndex];
+      const pairs = (ex.options as { pairs: { left: string; right: string }[] }).pairs;
+      const isMatch = pairs.some((p) => p.left === matchingLeftSelected && p.right === matchingRightSelected);
+
+      if (isMatch) {
+        const newMatches: [string, string][] = [...matchingMatches, [matchingLeftSelected, matchingRightSelected]];
+        setMatchingMatches(newMatches);
+        setMatchingLeftSelected(null);
+        setMatchingRightSelected(null);
+
+        if (newMatches.length === pairs.length) {
+          setUserAnswer("matched");
+        }
+      } else {
+        // Not a match, reset both
+        setTimeout(() => {
+          setMatchingLeftSelected(null);
+          setMatchingRightSelected(null);
+        }, 300);
+      }
+    }
+  }, [matchingLeftSelected, matchingRightSelected, matchingMatches, currentIndex, exercises]);
 
   const handleReorderPick = (word: string, idx: number) => {
     if (feedback) return;
@@ -211,6 +263,11 @@ export default function LessonPage() {
     setCorrectCount((n) => n + 1);
     setFeedback(null);
     setUserAnswer("");
+    setReorderAvailable([]);
+    setReorderSelected([]);
+    setMatchingLeftSelected(null);
+    setMatchingRightSelected(null);
+    setMatchingMatches([]);
     setExerciseVoted(false);
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
@@ -272,6 +329,9 @@ export default function LessonPage() {
     setUserAnswer("");
     setReorderAvailable([]);
     setReorderSelected([]);
+    setMatchingLeftSelected(null);
+    setMatchingRightSelected(null);
+    setMatchingMatches([]);
     setExerciseVoted(false);
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
@@ -805,6 +865,60 @@ export default function LessonPage() {
                         </button>
                       );
                     })}
+                  </div>
+                ) : currentExercise.type === "matching" ? (
+                  <div className="grid grid-cols-2 gap-8">
+                    <div className="flex flex-col gap-3">
+                      {matchingLeft.map((val) => {
+                        const isMatched = matchingMatches.some(m => m[0] === val);
+                        const isSelected = matchingLeftSelected === val;
+                        return (
+                          <button
+                            key={val}
+                            type="button"
+                            onClick={() => handleMatchingClick("left", val)}
+                            disabled={isMatched || !!feedback}
+                            className={`p-4 rounded-xl border-2 font-semibold text-[17px] transition-all ${
+                              isMatched
+                                ? "border-emerald-200 bg-emerald-50 text-emerald-700 opacity-60"
+                                : isSelected
+                                ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+                                : "border-neutral-100 bg-white hover:border-[#f8d7cc]"
+                            }`}
+                          >
+                            {val}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="flex flex-col gap-3">
+                      {matchingRight.map((val) => {
+                        // Right side matched if all its pairs are matched
+                        const pairs = (currentExercise.options as { pairs: { left: string; right: string }[] }).pairs;
+                        const totalNeeded = pairs.filter((p) => p.right === val).length;
+                        const currentMatchesCount = matchingMatches.filter(m => m[1] === val).length;
+                        const isFullyMatched = currentMatchesCount >= totalNeeded;
+                        
+                        const isSelected = matchingRightSelected === val;
+                        return (
+                          <button
+                            key={val}
+                            type="button"
+                            onClick={() => handleMatchingClick("right", val)}
+                            disabled={!!feedback}
+                            className={`p-4 rounded-xl border-2 font-semibold text-[17px] transition-all ${
+                              isFullyMatched
+                                ? "border-emerald-200 bg-emerald-50 text-emerald-700 opacity-60"
+                                : isSelected
+                                ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+                                : "border-neutral-100 bg-white hover:border-[#f8d7cc]"
+                            }`}
+                          >
+                            {val}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 ) : currentExercise.type === "reorder_words" ? (
                   <div className="space-y-4">

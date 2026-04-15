@@ -94,6 +94,7 @@ _VALIDATORS = {
     ExerciseType.ODD_ONE_OUT: _validate_odd_one_out,
     ExerciseType.THEORY: _validate_informational,
     ExerciseType.VOCABULARY: _validate_informational,
+    ExerciseType.MATCHING: _validate_informational,
 }
 
 
