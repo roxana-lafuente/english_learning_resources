@@ -671,6 +671,17 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
+                "order_index": 1.3,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'I'.",
+                "content": "I",
+                "correct_answer": "I",
+                "explanation": '"I" is the first person singular pronoun.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'I'."},
+                },
+            },
+            {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "you",
@@ -687,6 +698,28 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "You are on my team.",
                         }
                     },
+                },
+            },
+            {
+                "order_index": 2.3,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'You'.",
+                "content": "You",
+                "correct_answer": "you",
+                "explanation": '"You" is used to address one person or a group.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'You'."},
+                },
+            },
+            {
+                "order_index": 2.6,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Correct the spelling: 'yu'",
+                "content": "yu",
+                "correct_answer": "you",
+                "explanation": 'The correct spelling is "you", not "yu".',
+                "translations": {
+                    "es": {"question": "Corrige la ortografía: 'yu'"},
                 },
             },
             {
@@ -709,6 +742,28 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
+                "order_index": 3.3,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'He'.",
+                "content": "He",
+                "correct_answer": "he",
+                "explanation": '"He" is used for one man.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'He'."},
+                },
+            },
+            {
+                "order_index": 3.6,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Correct the spelling: 'hee'",
+                "content": "hee",
+                "correct_answer": "he",
+                "explanation": 'The correct spelling is "he", not "hee".',
+                "translations": {
+                    "es": {"question": "Corrige la ortografía: 'hee'"},
+                },
+            },
+            {
                 "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "she",
@@ -725,6 +780,28 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "She is a designer.",
                         }
                     },
+                },
+            },
+            {
+                "order_index": 4.3,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'She'.",
+                "content": "She",
+                "correct_answer": "she",
+                "explanation": '"She" is used for one woman.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'She'."},
+                },
+            },
+            {
+                "order_index": 4.6,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Correct the spelling: 'shi'",
+                "content": "shi",
+                "correct_answer": "she",
+                "explanation": 'The correct spelling is "she", not "shi".',
+                "translations": {
+                    "es": {"question": "Corrige la ortografía: 'shi'"},
                 },
             },
             {
@@ -747,6 +824,17 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
+                "order_index": 5.3,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'It'.",
+                "content": "It",
+                "correct_answer": "it",
+                "explanation": '"It" is used for a thing or an idea.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'It'."},
+                },
+            },
+            {
                 "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "we",
@@ -763,6 +851,28 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "We work together.",
                         }
                     },
+                },
+            },
+            {
+                "order_index": 6.3,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'We'.",
+                "content": "We",
+                "correct_answer": "we",
+                "explanation": '"We" is used for yourself and other people.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'We'."},
+                },
+            },
+            {
+                "order_index": 6.6,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Correct the spelling: 'wi'",
+                "content": "wi",
+                "correct_answer": "we",
+                "explanation": 'The correct spelling is "we", not "wi".',
+                "translations": {
+                    "es": {"question": "Corrige la ortografía: 'wi'"},
                 },
             },
             {
@@ -785,7 +895,70 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8.0,
+                "order_index": 7.3,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'They'.",
+                "content": "They",
+                "correct_answer": "they",
+                "explanation": '"They" is used for more than one person or thing.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'They'."},
+                },
+            },
+            {
+                "order_index": 7.6,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Correct the spelling: 'dey'",
+                "content": "dey",
+                "correct_answer": "they",
+                "explanation": 'The correct spelling is "they", not "dey".',
+                "translations": {
+                    "es": {"question": "Corrige la ortografía: 'dey'"},
+                },
+            },
+            {
+                "order_index": 7.8,
+                "type": ExerciseType.THEORY,
+                "question": "Person or group?",
+                "content": (
+                    "Some pronouns are for one person. Others are for a group.\n\n"
+                    "One person: I, you, he, she, it\n"
+                    "Group: we, they\n\n"
+                    "Note: 'you' can mean one person or a group in English."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "¿Persona o grupo?",
+                        "content": (
+                            "Algunos pronombres son para una persona. Otros son para un grupo.\n\n"
+                            "Una persona: I, you, he, she, it\n"
+                            "Grupo: we, they\n\n"
+                            "Nota: 'you' puede referirse a una persona o un grupo en inglés."
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 8.5,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each pronoun with person or group.",
+                "options": {
+                    "pairs": [
+                        {"left": "he", "right": "1 person"},
+                        {"left": "she", "right": "1 person"},
+                        {"left": "we", "right": "group"},
+                        {"left": "they", "right": "group"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Relaciona cada pronombre con persona o grupo.",
+                    }
+                },
+            },
+            {
+                "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "man",
                 "options": {
@@ -804,7 +977,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 9.0,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "woman",
                 "options": {
@@ -823,7 +996,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10.0,
+                "order_index": 11.0,
                 "type": ExerciseType.MATCHING,
                 "question": "Match the description with the correct word.",
                 "options": {
@@ -834,7 +1007,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "thing",
                 "options": {
@@ -854,7 +1027,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.0,
+                "order_index": 13.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which word do you use to talk about a thing?",
                 "options": ["it", "they", "we"],
@@ -862,7 +1035,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Use 'it' to talk about a thing or idea.",
             },
             {
-                "order_index": 13.0,
+                "order_index": 14.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which word do you use to talk about one man?",
                 "options": ["he", "she", "they"],
@@ -875,7 +1048,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14.0,
+                "order_index": 15.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which one does NOT belong?",
                 "options": ["he", "she", "it", "we"],
