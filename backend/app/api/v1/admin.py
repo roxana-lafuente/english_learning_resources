@@ -147,7 +147,7 @@ def get_analytics(
     # ---- DAU / WAU / MAU ---------------------------------------------------
     dau: int = (
         db.query(func.count(func.distinct(Attempt.user_id)))
-        .filter(func.date(Attempt.attempted_at) == today)
+        .filter(func.date(func.timezone("UTC", Attempt.attempted_at)) == today)
         .scalar()
         or 0
     )
@@ -254,10 +254,11 @@ def get_analytics(
     # ---- Daily signups (last 30 days) --------------------------------------
     signup_rows: list[tuple[date, int]] = (
         db.query(
-            func.date(User.created_at).label("day"), func.count(User.id).label("cnt")
+            func.date(func.timezone("UTC", User.created_at)).label("day"),
+            func.count(User.id).label("cnt"),
         )
         .filter(User.created_at >= window_30)
-        .group_by(func.date(User.created_at))
+        .group_by(func.date(func.timezone("UTC", User.created_at)))
         .all()
     )
     signups_by_day = _fill_days(signup_rows, 30, today)
@@ -265,11 +266,11 @@ def get_analytics(
     # ---- Daily attempts (last 30 days) -------------------------------------
     attempt_rows: list[tuple[date, int]] = (
         db.query(
-            func.date(Attempt.attempted_at).label("day"),
+            func.date(func.timezone("UTC", Attempt.attempted_at)).label("day"),
             func.count(Attempt.id).label("cnt"),
         )
         .filter(Attempt.attempted_at >= window_30)
-        .group_by(func.date(Attempt.attempted_at))
+        .group_by(func.date(func.timezone("UTC", Attempt.attempted_at)))
         .all()
     )
     attempts_by_day = _fill_days(attempt_rows, 30, today)
@@ -410,14 +411,14 @@ def get_analytics(
 
     rev_rows: list[tuple[date, float]] = (
         db.query(
-            func.date(Payment.paid_at).label("day"),
+            func.date(func.timezone("UTC", Payment.paid_at)).label("day"),
             func.sum(Payment.amount_usd).label("rev"),
         )
         .filter(
             Payment.status == PaymentStatus.COMPLETED,
             Payment.paid_at >= window_30,
         )
-        .group_by(func.date(Payment.paid_at))
+        .group_by(func.date(func.timezone("UTC", Payment.paid_at)))
         .all()
     )
     revenue_by_day = _fill_revenue_days(rev_rows, 30, today)

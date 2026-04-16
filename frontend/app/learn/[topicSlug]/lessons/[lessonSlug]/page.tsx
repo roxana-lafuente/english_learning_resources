@@ -165,7 +165,8 @@ export default function LessonPage() {
       setMatchingMatches([]);
       setUserAnswer("");
     }
-  }, [currentIndex, exercises]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex, exercises[currentIndex]?.id]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -235,6 +236,13 @@ export default function LessonPage() {
   };
 
   useEffect(() => {
+    // If left was cleared while right is still selected (e.g. re-initialisation),
+    // clear the orphaned right selection immediately.
+    if (!matchingLeftSelected && matchingRightSelected) {
+      setMatchingRightSelected(null);
+      return;
+    }
+
     if (matchingLeftSelected && matchingRightSelected) {
       const ex = exercises[currentIndex];
       const pairs = (ex.options as { pairs: { left: string; right: string }[] }).pairs;
@@ -251,10 +259,11 @@ export default function LessonPage() {
         }
       } else {
         // Not a match, reset both
-        setTimeout(() => {
+        const timer = setTimeout(() => {
           setMatchingLeftSelected(null);
           setMatchingRightSelected(null);
         }, 300);
+        return () => clearTimeout(timer);
       }
     }
   }, [matchingLeftSelected, matchingRightSelected, matchingMatches, currentIndex, exercises]);
@@ -920,7 +929,10 @@ export default function LessonPage() {
               <div className="mb-8">
                 {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" || currentExercise.type === "reading" ? (
                   <div className="grid gap-3">
-                    {currentExercise.options?.options.map((opt: { key: string; text: string }) => {
+                    {(Array.isArray(currentExercise.options)
+                      ? (currentExercise.options as string[]).map((text, i) => ({ key: String(i), text }))
+                      : (currentExercise.options as { options: { key: string; text: string }[] })?.options ?? []
+                    ).map((opt: { key: string; text: string }) => {
                       const isReading = currentExercise.type === "reading";
                       const submitValue = currentExercise.type === "odd_one_out" ? opt.text : opt.key;
                       

@@ -162,7 +162,8 @@ def _validate_listen_and_fill_gap(user_answer: str, exercise: Exercise) -> bool:
     normalised = _strip(user_answer)
     if normalised == _strip(exercise.correct_answer):
         return True
-    if exercise.content and normalised == _strip(exercise.content):
+    content: str | None = getattr(exercise, "content", None)
+    if content and normalised == _strip(content):
         return True
     return False
 
