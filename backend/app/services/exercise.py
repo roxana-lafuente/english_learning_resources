@@ -148,11 +148,23 @@ def _validate_listen_and_reorder(user_answer: str, exercise: Exercise) -> bool:
 
 def _validate_listen_and_fill_gap(user_answer: str, exercise: Exercise) -> bool:
     """
-    User hears audio and types the missing word in the displayed sentence.
-    Same normalisation as fill_gap: exact match, case-insensitive, trimmed.
+    User hears audio and types the missing word (or the whole sentence).
+    Accepts either the isolated correct_answer word or the full content sentence,
+    both compared case-insensitively and punctuation-stripped.
     """
+    import re
+
     assert exercise.correct_answer is not None
-    return _normalise(user_answer) == _normalise(exercise.correct_answer)
+
+    def _strip(s: str) -> str:
+        return re.sub(r"[^\w\s]", "", _normalise(s))
+
+    normalised = _strip(user_answer)
+    if normalised == _strip(exercise.correct_answer):
+        return True
+    if exercise.content and normalised == _strip(exercise.content):
+        return True
+    return False
 
 
 def _validate_listen_and_repeat(user_answer: str, exercise: Exercise) -> bool:

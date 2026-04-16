@@ -151,7 +151,8 @@ def seed_exercises() -> None:
                     db.flush()
 
                     seen_ids: list = []
-                    for ex_data in exercises:
+                    for position, ex_data in enumerate(exercises, start=1):
+                        order_index = ex_data.get("order_index", position)
                         # --- Upsert exercise by (lesson_id, type, question) ---
                         ex = (
                             db.query(Exercise)
@@ -172,6 +173,7 @@ def seed_exercises() -> None:
                                 hint=ex_data.get("hint"),
                                 content=ex_data.get("content"),
                                 options=ex_data.get("options"),
+                                order_index=order_index,
                             )
                             db.add(ex)
                             new_exercises += 1
@@ -181,6 +183,7 @@ def seed_exercises() -> None:
                             ex.hint = ex_data.get("hint")
                             ex.content = ex_data.get("content")
                             ex.options = ex_data.get("options")
+                            ex.order_index = order_index
                         db.flush()
                         seen_ids.append(ex.id)
 

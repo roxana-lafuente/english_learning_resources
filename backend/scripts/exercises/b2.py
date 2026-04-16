@@ -6,6 +6,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Code review discussion": {
         "Leaving comments": [
             {
+                "order_index": 1,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which is NOT a good tone for a code review comment?",
                 "options": {
@@ -31,6 +32,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Requesting changes": [
             {
+                "order_index": 1,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a change request sentence:",
                 "options": {
@@ -50,6 +52,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Giving approvals": [
             {
+                "order_index": 1,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which phrase would NOT appear in an approval comment?",
                 "options": {
@@ -69,6 +72,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Handling disagreements": [
             {
+                "order_index": 1,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a diplomatic disagreement sentence:",
                 "options": {
@@ -91,6 +95,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Backlog grooming": {
         "Writing user stories": [
             {
+                "order_index": 1,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which is NOT part of the standard user story format?",
                 "options": {
@@ -107,6 +112,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Story pointing": [
             {
+                "order_index": 1,
                 "type": ExerciseType.READING,
                 "question": "Why does the engineer give a high estimate for this story?",
                 "content": "Engineer: 'I'm estimating this as an 8. The feature itself is simple, but we'll need to refactor the authentication module first, and we haven't touched that code in two years — there could be hidden dependencies.'",
@@ -116,6 +122,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Clarifying requirements": [
             {
+                "order_index": 1,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which is NOT a useful question to ask during requirements clarification?",
                 "options": {
@@ -144,6 +151,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Prioritising the backlog": [
             {
+                "order_index": 1,
                 "type": ExerciseType.READING,
                 "question": "Why does the PM deprioritise the reporting feature?",
                 "content": "PM: 'I'm moving the advanced reporting feature to the next quarter. It has high effort and only affects 5% of our users. The onboarding improvement, on the other hand, impacts every new user and is smaller in scope.'",
@@ -155,6 +163,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "1:1 with manager": {
         "Sharing your progress": [
             {
+                "order_index": 1,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which statement does NOT belong in a 1-1 progress update?",
                 "options": {
@@ -183,6 +192,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Asking for feedback": [
             {
+                "order_index": 1,
                 "type": ExerciseType.READING,
                 "question": "What specific area does the engineer ask for feedback on?",
                 "content": "Engineer: 'I've been leading more of our architecture discussions and I wanted your perspective — do you think I'm communicating the trade-offs clearly enough, or should I be providing more written context beforehand?'",
@@ -192,6 +202,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Discussing career goals": [
             {
+                "order_index": 1,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which is NOT appropriate when discussing career goals in a 1-1?",
                 "options": {
@@ -220,6 +231,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Raising concerns": [
             {
+                "order_index": 1,
                 "type": ExerciseType.READING,
                 "question": "What is the engineer's underlying concern?",
                 "content": "Engineer: 'I've been hesitant to bring this up, but I'm worried that the constant context-switching between three projects is making it hard for me to do any of them well. I'd like to discuss whether we can agree on a primary focus for each week.'",
@@ -231,6 +243,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Retrospective": {
         "What went well": [
             {
+                "order_index": 1,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which does NOT belong in the 'what went well' section?",
                 "options": {
@@ -259,6 +272,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "What could improve": [
             {
+                "order_index": 1,
                 "type": ExerciseType.READING,
                 "question": "What specific improvement does the team identify?",
                 "content": "The team agrees that handoffs between design and engineering have caused repeated rework. Going forward, we will require a design review sign-off before any engineering work begins on a new feature.",
@@ -268,6 +282,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Action items and follow-up": [
             {
+                "order_index": 1,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which is NOT a property of a well-formed action item?",
                 "options": {
@@ -290,6 +305,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Facilitating the retro": [
             {
+                "order_index": 1,
                 "type": ExerciseType.READING,
                 "question": "What technique is the facilitator using to manage the discussion?",
                 "content": "Facilitator: 'I'm going to put that topic on the parking lot — it's important but slightly out of scope for today. We can schedule a separate discussion for it. Does that work for everyone?'",
@@ -301,6 +317,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Technical writing": {
         "Writing a commit message": [
             {
+                "order_index": 1,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which of these is a poor commit message?",
                 "options": {
@@ -323,6 +340,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Writing a PR description": [
             {
+                "order_index": 1,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a PR summary sentence:",
                 "options": {
@@ -343,6 +361,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Documenting an API endpoint": [
             {
+                "order_index": 1,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which does NOT belong in an API endpoint description?",
                 "options": {
@@ -359,6 +378,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Writing a post-mortem": [
             {
+                "order_index": 1,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Form the key post-mortem question:",
                 "options": {

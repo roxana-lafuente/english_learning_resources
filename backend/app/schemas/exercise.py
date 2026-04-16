@@ -28,7 +28,7 @@ class ExerciseOut(BaseModel):
     type: ExerciseType
     question: str
     content: Optional[str] = None
-    options: Optional[Dict[str, Any]] = None
+    options: Optional[Any] = None
     hint: Optional[str] = None
     # Translated options for the user's native language (vocabulary/theory only)
     translation: Optional[Dict[str, Any]] = None

@@ -142,7 +142,11 @@ def list_exercises(
             status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found"
         )
 
-    stmt = select(Exercise).where(Exercise.lesson_id == lesson.id)
+    stmt = (
+        select(Exercise)
+        .where(Exercise.lesson_id == lesson.id)
+        .order_by(Exercise.order_index)
+    )
     all_exercises = list(db.execute(stmt).scalars().all())
     total = len(all_exercises)
 

@@ -57,6 +57,10 @@ class Exercise(Base, TimestampMixin):
     # For reorder: [{"index": 0, "text": "..."}]
     options: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSONB, nullable=True)
 
+    order_index: Mapped[int] = mapped_column(
+        nullable=False, default=0, server_default="0"
+    )
+
     explanation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     hint: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 

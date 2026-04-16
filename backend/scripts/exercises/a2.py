@@ -6,6 +6,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Daily standup": {
         "Yesterday's progress": [
             {
+                "order_index": 1,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which sentence best reports yesterday's progress in a standup?",
                 "options": {
@@ -24,6 +25,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Today's plan": [
             {
+                "order_index": 1,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which sentence best describes today's plan in a standup?",
                 "options": {
@@ -42,6 +44,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Flagging blockers": [
             {
+                "order_index": 1,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which is the clearest way to raise a blocker in a standup?",
                 "options": {
@@ -60,6 +63,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "The complete standup": [
             {
+                "order_index": 1,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "What is the correct order for a standup update?",
                 "options": {
@@ -77,6 +81,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Talking about your work": {
         "Describing your role": [
             {
+                "order_index": 1,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "present continuous of 'work'",
                 "question": "I am _____ on a bug in the authentication service.",

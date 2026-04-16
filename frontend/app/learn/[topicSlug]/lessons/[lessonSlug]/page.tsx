@@ -681,9 +681,10 @@ export default function LessonPage() {
                   : currentExercise.type === "vocabulary" ? "VOCABULARY"
                   : currentExercise.type === "write_synonym" ? "SYNONYMS"
                   : currentExercise.type === "write_opposite" ? "ANTONYMS"
+                  : currentExercise.type === "read_aloud" ? "SPEAKING"
                   : currentExercise.type.replaceAll("_", " ")}
               </span>
-              {currentExercise.type !== "vocabulary" && (
+              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && (
                 <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
                   {currentExercise.type === "fill_gap" || currentExercise.type === "multiple_choice"
                     ? currentExercise.question.split(/(_+)/).map((part, i) =>
@@ -871,6 +872,41 @@ export default function LessonPage() {
                   </svg>
                 </button>
                 <span className="text-xl font-semibold text-neutral-800">{currentExercise.content}</span>
+              </div>
+            )}
+
+            {currentExercise.type === "read_aloud" && currentExercise.content && (
+              <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200">
+                <span className="text-xl font-semibold text-neutral-800">{currentExercise.content}</span>
+              </div>
+            )}
+
+            {currentExercise.type === "listen_and_fill_gap" && currentExercise.content && (
+              <div className="mb-8 flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!);
+                    utterance.lang = "en-US";
+                    utterance.rate = 0.9;
+                    const voice = pickVoice(currentIndex);
+                    if (voice) utterance.voice = voice;
+                    speechSynthesis.cancel();
+                    speechSynthesis.speak(utterance);
+                  }}
+                  className="shrink-0 w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" width={24} height={24}>
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
+                  {currentExercise.question.split(/(_+)/).map((part, i) =>
+                    /^_+$/.test(part)
+                      ? <span key={i} className="inline-block border-b-2 border-neutral-700 min-w-[80px] mx-1 align-bottom" />
+                      : part
+                  )}
+                </h2>
               </div>
             )}
 
