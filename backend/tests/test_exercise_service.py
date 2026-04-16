@@ -14,8 +14,10 @@ from app.models.exercise import ExerciseType
 from app.services.exercise import validate_answer
 
 
-def _exercise(type: ExerciseType, correct_answer: str) -> SimpleNamespace:
-    return SimpleNamespace(type=type, correct_answer=correct_answer)
+def _exercise(
+    type: ExerciseType, correct_answer: str, content: str | None = None
+) -> SimpleNamespace:
+    return SimpleNamespace(type=type, correct_answer=correct_answer, content=content)
 
 
 # ---------------------------------------------------------------------------
@@ -27,28 +29,48 @@ class TestFillGap:
     TYPE = ExerciseType.FILL_GAP
 
     def test_exact_match(self):
-        ex = _exercise(self.TYPE, "going")
-        assert validate_answer("going", ex) is True
+        ex = _exercise(self.TYPE, "morning")
+        assert validate_answer("morning", ex) is True
 
     def test_case_insensitive(self):
-        ex = _exercise(self.TYPE, "going")
-        assert validate_answer("GOING", ex) is True
+        ex = _exercise(self.TYPE, "morning")
+        assert validate_answer("MORNING", ex) is True
 
     def test_strips_whitespace(self):
-        ex = _exercise(self.TYPE, "going")
-        assert validate_answer("  going  ", ex) is True
+        ex = _exercise(self.TYPE, "morning")
+        assert validate_answer("  morning  ", ex) is True
 
     def test_wrong_word(self):
-        ex = _exercise(self.TYPE, "going")
-        assert validate_answer("gone", ex) is False
+        ex = _exercise(self.TYPE, "morning")
+        assert validate_answer("afternoon", ex) is False
 
     def test_empty_answer(self):
-        ex = _exercise(self.TYPE, "going")
+        ex = _exercise(self.TYPE, "morning")
         assert validate_answer("", ex) is False
 
-    def test_partial_match_fails(self):
-        ex = _exercise(self.TYPE, "going")
-        assert validate_answer("go", ex) is False
+    def test_partial_word_fails(self):
+        ex = _exercise(self.TYPE, "morning")
+        assert validate_answer("morn", ex) is False
+
+    def test_full_sentence_accepted(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning.")
+        assert validate_answer("Good morning.", ex) is True
+
+    def test_leading_substring_accepted(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning everyone.")
+        assert validate_answer("Good morning", ex) is True
+
+    def test_trailing_substring_accepted(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning everyone.")
+        assert validate_answer("morning everyone", ex) is True
+
+    def test_substring_without_answer_rejected(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning everyone.")
+        assert validate_answer("Good everyone", ex) is False
+
+    def test_random_sentence_with_correct_word_rejected(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning.")
+        assert validate_answer("nice morning today", ex) is False
 
 
 # ---------------------------------------------------------------------------
@@ -359,24 +381,48 @@ class TestListenAndFillGap:
     TYPE = ExerciseType.LISTEN_AND_FILL_GAP
 
     def test_exact_match(self):
-        ex = _exercise(self.TYPE, "morning")
+        ex = _exercise(self.TYPE, "morning", content="Good morning.")
         assert validate_answer("morning", ex) is True
 
     def test_case_insensitive(self):
-        ex = _exercise(self.TYPE, "morning")
+        ex = _exercise(self.TYPE, "morning", content="Good morning.")
         assert validate_answer("Morning", ex) is True
 
     def test_strips_whitespace(self):
-        ex = _exercise(self.TYPE, "morning")
+        ex = _exercise(self.TYPE, "morning", content="Good morning.")
         assert validate_answer("  morning  ", ex) is True
 
     def test_wrong_word(self):
-        ex = _exercise(self.TYPE, "morning")
+        ex = _exercise(self.TYPE, "morning", content="Good morning.")
         assert validate_answer("afternoon", ex) is False
 
-    def test_partial_match_fails(self):
-        ex = _exercise(self.TYPE, "morning")
+    def test_partial_word_fails(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning.")
         assert validate_answer("morn", ex) is False
+
+    def test_full_sentence_accepted(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning.")
+        assert validate_answer("Good morning.", ex) is True
+
+    def test_full_sentence_case_insensitive(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning.")
+        assert validate_answer("good morning", ex) is True
+
+    def test_leading_substring_accepted(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning everyone.")
+        assert validate_answer("Good morning", ex) is True
+
+    def test_trailing_substring_accepted(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning everyone.")
+        assert validate_answer("morning everyone", ex) is True
+
+    def test_substring_without_answer_rejected(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning everyone.")
+        assert validate_answer("Good everyone", ex) is False
+
+    def test_random_sentence_with_correct_word_rejected(self):
+        ex = _exercise(self.TYPE, "morning", content="Good morning.")
+        assert validate_answer("nice morning today", ex) is False
 
 
 # ---------------------------------------------------------------------------

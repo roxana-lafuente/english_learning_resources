@@ -9,6 +9,8 @@ Normalisation rules applied to all types unless noted:
   - case-insensitive comparison
 """
 
+import re
+
 from app.models.exercise import Exercise, ExerciseType
 
 
@@ -16,10 +18,40 @@ def _normalise(text: str) -> str:
     return text.strip().lower()
 
 
+def _word_list(s: str) -> list[str]:
+    """Lowercase, strip punctuation, split into words."""
+    return re.sub(r"[^\w\s]", "", s.lower()).strip().split()
+
+
 def _validate_fill_gap(user_answer: str, exercise: Exercise) -> bool:
-    """Single blank: exact match after normalisation."""
+    """
+    Accepts the correct word alone, the full sentence, or any contiguous
+    word-level substring of the content sentence that contains the answer.
+    """
     assert exercise.correct_answer is not None
-    return _normalise(user_answer) == _normalise(exercise.correct_answer)
+
+    user_words = _word_list(user_answer)
+    correct_words = _word_list(exercise.correct_answer)
+
+    if not user_words or not correct_words:
+        return False
+
+    # User answer must contain the correct answer as consecutive words.
+    if " ".join(correct_words) not in " ".join(user_words):
+        return False
+
+    # If a full content sentence exists, user answer must also be a contiguous
+    # word-level substring of it (prevents accepting random sentences).
+    content: str | None = getattr(exercise, "content", None)
+    if content:
+        content_words = _word_list(content)
+        n = len(user_words)
+        return any(
+            content_words[i : i + n] == user_words
+            for i in range(len(content_words) - n + 1)
+        )
+
+    return True
 
 
 def _validate_multiple_choice(user_answer: str, exercise: Exercise) -> bool:
@@ -147,25 +179,8 @@ def _validate_listen_and_reorder(user_answer: str, exercise: Exercise) -> bool:
 
 
 def _validate_listen_and_fill_gap(user_answer: str, exercise: Exercise) -> bool:
-    """
-    User hears audio and types the missing word (or the whole sentence).
-    Accepts either the isolated correct_answer word or the full content sentence,
-    both compared case-insensitively and punctuation-stripped.
-    """
-    import re
-
-    assert exercise.correct_answer is not None
-
-    def _strip(s: str) -> str:
-        return re.sub(r"[^\w\s]", "", _normalise(s))
-
-    normalised = _strip(user_answer)
-    if normalised == _strip(exercise.correct_answer):
-        return True
-    content: str | None = getattr(exercise, "content", None)
-    if content and normalised == _strip(content):
-        return True
-    return False
+    """Same flexible matching as fill_gap."""
+    return _validate_fill_gap(user_answer, exercise)
 
 
 def _validate_listen_and_repeat(user_answer: str, exercise: Exercise) -> bool:
