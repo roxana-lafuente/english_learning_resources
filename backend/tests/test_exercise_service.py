@@ -491,6 +491,10 @@ class TestWriteOpposite:
         ex = _exercise(self.TYPE, "bye|bye bye|goodbye|good bye")
         assert validate_answer("  bye  ", ex) is True
 
+    def test_punctuation_stripped(self):
+        ex = _exercise(self.TYPE, "bye|bye bye|goodbye|good bye")
+        assert validate_answer("bye.", ex) is True
+
     def test_wrong_answer(self):
         ex = _exercise(self.TYPE, "bye|bye bye|goodbye|good bye")
         assert validate_answer("hello", ex) is False

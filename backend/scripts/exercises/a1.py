@@ -155,7 +155,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 12.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read the sentence out loud.",
                 "content": "Good evening.",
@@ -166,7 +166,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.0,
+                "order_index": 11.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "good night",
                 "options": {
@@ -348,7 +348,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 22.0,
+                "order_index": 14.2,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which word does NOT belong?",
                 "options": {
@@ -364,7 +364,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "¿Qué palabra NO pertenece?"}},
             },
             {
-                "order_index": 23.0,
+                "order_index": 21.5,
                 "type": ExerciseType.MATCHING,
                 "question": "Match the greeting with the correct situation.",
                 "options": {
@@ -377,14 +377,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 24.0,
+                "order_index": 12.8,
                 "type": ExerciseType.THEORY,
                 "question": "Greetings vs Farewells",
                 "content": "A ***greeting*** starts a conversation.\nA ***farewell*** ends a conversation.",
                 "options": {
                     "examples": [
-                        {"sentence": "Hello, I join the meeting."},
-                        {"sentence": "Goodbye, see you tomorrow."},
+                        {"sentence": "Hello, I join the meeting. (Greeting)"},
+                        {"sentence": "Goodbye, see you tomorrow. (Farewell)"},
                     ]
                 },
                 "explanation": "Use greetings at the start and farewells at the end.",
@@ -396,7 +396,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 25.0,
+                "order_index": 22.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["Good", "morning"]},
@@ -404,7 +404,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Ordena las palabras:"}},
             },
             {
-                "order_index": 26.0,
+                "order_index": 24.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "AM",
                 "options": {
@@ -423,7 +423,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 27.0,
+                "order_index": 25.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "PM",
                 "options": {
@@ -442,7 +442,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 28.0,
+                "order_index": 26.0,
                 "type": ExerciseType.MATCHING,
                 "question": "Match greeting with situation.",
                 "options": {
@@ -454,7 +454,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 29.0,
+                "order_index": 28.0,
                 "type": ExerciseType.THEORY,
                 "question": "Formal vs informal greetings",
                 "content": "***Good morning*** is more formal than ***hello***. Use it in meetings, emails, or with people you do not know well.",
@@ -473,7 +473,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 30.0,
+                "order_index": 23.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which one does NOT belong?",
                 "options": ["Good morning", "See you later", "Hi"],
@@ -531,7 +531,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.5,
+                "order_index": 11.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "question": "Listen and repeat: 'Good night.'",
                 "content": "Good night.",
@@ -542,7 +542,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13.7,
+                "order_index": 17.8,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "Bye ______",
                 "content": "Bye bye.",
@@ -564,7 +564,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.5,
+                "order_index": 14.5,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "______ evening",
                 "content": "Good evening.",
@@ -575,7 +575,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 25.5,
+                "order_index": 22.5,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the farewell words in order:",
                 "options": {"words": ["you", "later", "See"]},
@@ -585,7 +585,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 28.5,
+                "order_index": 27.0,
                 "type": ExerciseType.MATCHING,
                 "question": "Is it a greeting or a farewell?",
                 "options": {
@@ -599,7 +599,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "¿Es un saludo o una despedida?"}},
             },
             {
-                "order_index": 27.5,
+                "order_index": 25.5,
                 "type": ExerciseType.WRITE_OPPOSITE,
                 "hint": "",
                 "question": "What is the opposite of 'AM'?",
@@ -618,7 +618,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 8.5,
+                "order_index": 9.5,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "afternon",
                 "correct_answer": "afternoon",
@@ -626,7 +626,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 11.8,
+                "order_index": 14.8,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "evning",
                 "correct_answer": "evening",
@@ -642,7 +642,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 2.5,
+                "order_index": 8.5,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "helo",
                 "correct_answer": "hello",

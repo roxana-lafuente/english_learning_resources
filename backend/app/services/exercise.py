@@ -194,11 +194,14 @@ def _validate_write_opposite(user_answer: str, exercise: Exercise) -> bool:
     """
     User writes the opposite of the given word.
     correct_answer stores pipe-separated acceptable answers, e.g. "bye|bye bye|goodbye".
-    Any match (case-insensitive, trimmed) is accepted.
+    Any match (case-insensitive, punctuation-insensitive) is accepted.
     """
     assert exercise.correct_answer is not None
-    accepted = {_normalise(a) for a in exercise.correct_answer.split("|") if a.strip()}
-    return _normalise(user_answer) in accepted
+    normalised = " ".join(_word_list(user_answer))
+    accepted = {
+        " ".join(_word_list(a)) for a in exercise.correct_answer.split("|") if a.strip()
+    }
+    return normalised in accepted
 
 
 def _validate_write_synonym(user_answer: str, exercise: Exercise) -> bool:
