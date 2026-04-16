@@ -1,7 +1,7 @@
 import uuid
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import Boolean, Enum as SAEnum, Index, Integer, String, Text
+from sqlalchemy import Boolean, Enum as SAEnum, Float, Index, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -23,7 +23,7 @@ class Topic(Base, TimestampMixin):
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     description_es: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     # Controls display order in the topic browser
-    order_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    order_index: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
     # CEFR level this topic is designed for
     level: Mapped[Optional[CEFRLevel]] = mapped_column(
         SAEnum(CEFRLevel, name="cefr_level", create_type=False), nullable=True

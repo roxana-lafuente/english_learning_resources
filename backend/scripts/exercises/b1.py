@@ -6,7 +6,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Daily standup": {
         "Yesterday's progress": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order to form a progress update:",
                 "options": {
@@ -25,7 +25,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Today's plan": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a sentence describing today's plan:",
                 "options": {
@@ -45,7 +45,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Flagging blockers": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Arrange the words to report a blocker:",
                 "options": {
@@ -65,7 +65,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "The complete standup": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.READING,
                 "question": "What is Tom's blocker?",
                 "content": "Tom's standup: 'Yesterday I finished the search indexer. Today I'm going to integrate it with the frontend. I'm blocked on the design mock-ups — the design team hasn't shared them yet.'",
@@ -77,7 +77,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Sprint review": {
         "Presenting completed work": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a sentence presenting completed work:",
                 "options": {
@@ -97,7 +97,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Demoing features": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a sentence to start a demo:",
                 "options": {
@@ -118,7 +118,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Handling stakeholder questions": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a response to an out-of-scope question:",
                 "options": {
@@ -138,7 +138,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Sprint metrics and velocity": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a velocity update sentence:",
                 "options": {
@@ -161,7 +161,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Retrospective": {
         "What went well": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a 'what went well' retrospective item:",
                 "options": {
@@ -173,7 +173,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "What could improve": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build an improvement suggestion:",
                 "options": {
@@ -192,7 +192,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Action items and follow-up": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build an action item sentence:",
                 "options": {
@@ -212,7 +212,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Facilitating the retro": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a facilitator prompt:",
                 "options": {
@@ -237,7 +237,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "1:1 with manager": {
         "Sharing your progress": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a 1-1 progress update:",
                 "options": {
@@ -249,7 +249,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Asking for feedback": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a feedback request:",
                 "options": {
@@ -269,7 +269,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Discussing career goals": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a career goal sentence:",
                 "options": {
@@ -290,7 +290,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Raising concerns": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Build a sentence to introduce a concern:",
                 "options": {

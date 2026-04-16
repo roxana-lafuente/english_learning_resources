@@ -98,7 +98,7 @@ def _make_slug(text: str) -> str:
 def seed_exercises() -> None:
     db = SessionLocal()
     try:
-        order_index = 0
+        order_index = 0.0
         new_topics = new_lessons = new_exercises = 0
 
         for band, by_topic in EXERCISES_BY_LEVEL.items():

@@ -6,7 +6,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Greetings and Introductions": {
         "Greetings": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "hello",
                 "options": {
@@ -25,7 +25,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "question": "Listen and repeat.",
                 "content": "Hello.",
@@ -36,7 +36,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "hi",
                 "options": {
@@ -55,7 +55,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.WRITE_SYNONYM,
                 "hint": "",
                 "question": "Write a synonym for 'hi'.",
@@ -66,7 +66,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "good morning",
                 "options": {
@@ -85,7 +85,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "Good ______",
                 "content": "Good morning.",
@@ -96,7 +96,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "good afternoon",
                 "options": {
@@ -115,7 +115,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8,
+                "order_index": 8.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "Complete the greeting: Good ______",
                 "content": "Good afternoon.",
@@ -124,7 +124,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Completa el saludo: Good ______"}},
             },
             {
-                "order_index": 9,
+                "order_index": 9.0,
                 "type": ExerciseType.LISTEN_AND_REORDER,
                 "question": "Listen and put the words in the correct order.",
                 "content": "Good morning.",
@@ -136,7 +136,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "good evening",
                 "options": {
@@ -155,7 +155,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11,
+                "order_index": 11.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read the sentence out loud.",
                 "content": "Good evening.",
@@ -166,7 +166,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12,
+                "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "good night",
                 "options": {
@@ -185,7 +185,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13,
+                "order_index": 13.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "bye",
                 "options": {
@@ -204,7 +204,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14,
+                "order_index": 14.0,
                 "type": ExerciseType.WRITE_OPPOSITE,
                 "hint": "",
                 "question": "What is the opposite of 'hello'?",
@@ -215,7 +215,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15,
+                "order_index": 15.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "see",
                 "options": {
@@ -234,7 +234,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16,
+                "order_index": 16.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "you",
                 "options": {
@@ -253,7 +253,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17,
+                "order_index": 17.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "see you",
                 "options": {
@@ -272,7 +272,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 18,
+                "order_index": 18.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "later",
                 "options": {
@@ -291,7 +291,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 19,
+                "order_index": 19.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "see you later",
                 "options": {
@@ -310,7 +310,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 20,
+                "order_index": 20.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "tomorrow",
                 "options": {
@@ -329,7 +329,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 21,
+                "order_index": 21.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "see you tomorrow",
                 "options": {
@@ -348,7 +348,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 22,
+                "order_index": 22.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which word does NOT belong?",
                 "options": {
@@ -364,7 +364,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "¿Qué palabra NO pertenece?"}},
             },
             {
-                "order_index": 23,
+                "order_index": 23.0,
                 "type": ExerciseType.MATCHING,
                 "question": "Match the greeting with the correct situation.",
                 "options": {
@@ -377,7 +377,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 24,
+                "order_index": 24.0,
                 "type": ExerciseType.THEORY,
                 "question": "Greetings vs Farewells",
                 "content": "A ***greeting*** starts a conversation.\nA ***farewell*** ends a conversation.",
@@ -396,7 +396,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 25,
+                "order_index": 25.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["Good", "morning"]},
@@ -404,7 +404,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Ordena las palabras:"}},
             },
             {
-                "order_index": 26,
+                "order_index": 26.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "AM",
                 "options": {
@@ -423,7 +423,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 27,
+                "order_index": 27.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "PM",
                 "options": {
@@ -442,7 +442,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 28,
+                "order_index": 28.0,
                 "type": ExerciseType.MATCHING,
                 "question": "Match greeting with situation.",
                 "options": {
@@ -454,7 +454,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 29,
+                "order_index": 29.0,
                 "type": ExerciseType.THEORY,
                 "question": "Formal vs informal greetings",
                 "content": "***Good morning*** is more formal than ***hello***. Use it in meetings, emails, or with people you do not know well.",
@@ -473,7 +473,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 30,
+                "order_index": 30.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which one does NOT belong?",
                 "options": ["Good morning", "See you later", "Hi"],
@@ -489,7 +489,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Subject pronouns": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "I",
                 "options": {
@@ -508,7 +508,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "you",
                 "options": {
@@ -527,7 +527,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "he",
                 "options": {
@@ -546,7 +546,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "she",
                 "options": {
@@ -565,7 +565,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "it",
                 "options": {
@@ -584,7 +584,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "we",
                 "options": {
@@ -603,7 +603,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "they",
                 "options": {
@@ -622,7 +622,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10,
+                "order_index": 8.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "man",
                 "options": {
@@ -641,7 +641,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11,
+                "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "woman",
                 "options": {
@@ -660,42 +660,98 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12,
+                "order_index": 10.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match the description with the correct word.",
+                "options": {
+                    "pairs": [
+                        {"left": "Man", "right": "he"},
+                        {"left": "Woman", "right": "she"},
+                    ]
+                },
+            },
+            {
+                "order_index": 11.0,
                 "type": ExerciseType.VOCABULARY,
-                "question": "person",
+                "question": "thing",
                 "options": {
                     "word_type": "noun",
-                    "meaning": "A person is a human being. It can be a man, a woman, or any individual.",
-                    "example": "One person is in the meeting.",
+                    "meaning": "A thing is an object, idea, or anything you do not name specifically.",
+                    "example": "This thing is not working.",
+                },
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "cosa",
+                            "meaning": "Una cosa es un objeto, idea o algo que no nombras específicamente.",
+                            "example": "This thing is not working.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Which word do you use to talk about a thing?",
+                "options": ["it", "they", "we"],
+                "correct_answer": "it",
+                "explanation": "Use 'it' to talk about a thing or idea.",
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Which word do you use to talk about one man?",
+                "options": ["he", "she", "they"],
+                "correct_answer": "he",
+                "explanation": "Use 'he' to talk about one man.",
+                "translations": {
+                    "es": {
+                        "question": "¿Qué palabra usas para hablar de un hombre?",
+                    }
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which one does NOT belong?",
+                "options": ["he", "she", "it", "we"],
+                "correct_answer": "we",
+                "explanation": "'We' is used for a group that includes you. The others are for one person or thing.",
+            },
+        ],
+        "Your team": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "team",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A team is a group of people who work together.",
+                    "example": "Our team is working on a new feature.",
                 },
                 "translations": {
                     "es": {
                         "options": {
-                            "word": "persona",
-                            "meaning": "Una persona es un ser humano. Puede ser un hombre, una mujer o cualquier individuo.",
-                            "example": "One person is in the meeting.",
+                            "word": "equipo",
+                            "meaning": "Un team es un grupo de personas que trabajan juntas.",
+                            "example": "Our team is working on a new feature.",
                         }
                     },
                 },
             },
             {
-                "order_index": 13,
-                "type": ExerciseType.MATCHING,
-                "question": "Match the description with the correct word.",
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "colleague",
                 "options": {
-                    "pairs": [
-                        {"left": "One man", "right": "he"},
-                        {"left": "One woman", "right": "she"},
-                        {"left": "A thing", "right": "it"},
-                        {"left": "More than one person", "right": "they"},
-                        {"left": "You and your team", "right": "we"},
-                    ]
+                    "word_type": "noun",
+                    "meaning": "A colleague is a person you work with.",
+                    "example": "My colleague helps me with code.",
                 },
             },
-        ],
-        "Your team": [
             {
-                "order_index": 1,
+                "order_index": 3.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Your colleague is named Alex. He is a man. Which pronoun do you use?",
                 "options": {
@@ -714,7 +770,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 4.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Your colleague is named Sam. She is a woman. Which pronoun do you use?",
                 "options": {
@@ -733,7 +789,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 5.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Your colleagues are named Laura and Carlos. Which pronoun do you use for both of them together?",
                 "options": {
@@ -752,7 +808,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 6.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "You and your colleague are fixing the same bug together. Which pronoun do you use for both of you?",
                 "options": {
@@ -771,65 +827,17 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
-                "type": ExerciseType.MULTIPLE_CHOICE,
-                "question": "Which word do you use to talk about one man?",
-                "options": ["he", "she", "they"],
-                "correct_answer": "he",
-                "explanation": "Use 'he' to talk about one man.",
-                "translations": {
-                    "es": {
-                        "question": "¿Qué palabra usas para hablar de un hombre?",
-                    }
-                },
-            },
-            {
-                "order_index": 6,
-                "type": ExerciseType.MULTIPLE_CHOICE,
-                "question": "Which word do you use to talk about a thing?",
-                "options": ["it", "they", "we"],
-                "correct_answer": "it",
-                "explanation": "Use 'it' to talk about a thing or idea.",
-            },
-            {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "pronoun",
                 "question": "_____ are in a meeting. (Ana and Luis)",
                 "correct_answer": "They",
                 "explanation": "Use 'they' for more than one person.",
             },
-            {
-                "order_index": 8,
-                "type": ExerciseType.ODD_ONE_OUT,
-                "question": "Which one does NOT belong?",
-                "options": ["he", "she", "it", "we"],
-                "correct_answer": "we",
-                "explanation": "'We' is used for a group that includes you. The others are for one person or thing.",
-            },
-            {
-                "order_index": 9,
-                "type": ExerciseType.VOCABULARY,
-                "question": "team",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A team is a group of people who work together.",
-                    "example": "Our team is working on a new feature.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "equipo",
-                            "meaning": "Un team es un grupo de personas que trabajan juntas.",
-                            "example": "Our team is working on a new feature.",
-                        }
-                    },
-                },
-            },
         ],
         "Roles": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "software developer",
                 "options": {
@@ -848,7 +856,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "softwere developer",
                 "correct_answer": "software developer",
@@ -858,7 +866,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "frontend",
                 "options": {
@@ -868,7 +876,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "backend",
                 "options": {
@@ -878,7 +886,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "manager",
                 "options": {
@@ -888,7 +896,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "product manager",
                 "options": {
@@ -907,14 +915,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "produt manager",
                 "correct_answer": "product manager",
                 "explanation": "'Product' is spelled p-r-o-d-u-c-t.",
             },
             {
-                "order_index": 8,
+                "order_index": 8.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which one does NOT belong?",
                 "options": [
@@ -926,7 +934,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Frontend and backend developers write code. A product manager does not write code.",
             },
             {
-                "order_index": 9,
+                "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "design",
                 "options": {
@@ -936,7 +944,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "UX designer",
                 "options": {
@@ -955,14 +963,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11,
+                "order_index": 11.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "UX desiner",
                 "correct_answer": "UX designer",
                 "explanation": "'Designer' is spelled d-e-s-i-g-n-e-r.",
             },
             {
-                "order_index": 12,
+                "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "machine",
                 "options": {
@@ -972,7 +980,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13,
+                "order_index": 13.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "learn",
                 "options": {
@@ -982,7 +990,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14,
+                "order_index": 14.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "engineer",
                 "options": {
@@ -992,7 +1000,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15,
+                "order_index": 15.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "machine learning engineer",
                 "options": {
@@ -1002,7 +1010,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16,
+                "order_index": 16.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "data",
                 "options": {
@@ -1012,7 +1020,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17,
+                "order_index": 17.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "data scientist",
                 "options": {
@@ -1022,7 +1030,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 18,
+                "order_index": 18.0,
                 "type": ExerciseType.MATCHING,
                 "question": "Match the words to build roles.",
                 "options": {
@@ -1035,7 +1043,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 19,
+                "order_index": 19.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "quality",
                 "options": {
@@ -1045,7 +1053,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 20,
+                "order_index": 20.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "Quality Assurance",
                 "options": {
@@ -1064,14 +1072,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 21,
+                "order_index": 21.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "QA enginer",
                 "correct_answer": "QA engineer",
                 "explanation": "'Engineer' is spelled e-n-g-i-n-e-e-r.",
             },
             {
-                "order_index": 22,
+                "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "boss",
                 "options": {
@@ -1081,7 +1089,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 23,
+                "order_index": 23.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "engineering manager",
                 "options": {
@@ -1100,14 +1108,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 24,
+                "order_index": 24.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "engeneering manager",
                 "correct_answer": "engineering manager",
                 "explanation": "'Engineering' is spelled e-n-g-i-n-e-e-r-i-n-g.",
             },
             {
-                "order_index": 25,
+                "order_index": 25.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Who is NOT part of a development team?",
                 "options": {
@@ -1122,7 +1130,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "An accountant works in finance, not in software development teams.",
             },
             {
-                "order_index": 26,
+                "order_index": 26.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "employee",
                 "options": {
@@ -1141,17 +1149,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 27,
-                "type": ExerciseType.VOCABULARY,
-                "question": "colleague",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A colleague is a person you work with.",
-                    "example": "My colleague helps me with code.",
-                },
-            },
-            {
-                "order_index": 28,
+                "order_index": 28.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "coworker",
                 "options": {
@@ -1161,7 +1159,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 29,
+                "order_index": 29.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "workmate",
                 "options": {
@@ -1171,7 +1169,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 30,
+                "order_index": 30.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which word is similar to 'colleague'?",
                 "options": ["coworker", "boss", "machine", "manager"],
@@ -1181,7 +1179,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Introductions": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.THEORY,
                 "question": 'The verb "to be"',
                 "content": "To introduce yourself and others, we use the verb ***to be***.",
@@ -1217,7 +1215,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you introduce yourself?",
                 "options": {
@@ -1234,7 +1232,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you introduce a female coworker?",
                 "options": {
@@ -1251,7 +1249,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you introduce a male coworker?",
                 "options": {
@@ -1268,7 +1266,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you introduce other colleagues?",
                 "options": {
@@ -1285,7 +1283,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you introduce your group?",
                 "options": {
@@ -1302,7 +1300,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.THEORY,
                 "question": "Saying where you are from",
                 "content": "Use ***I am from*** + country to say where you are from.",
@@ -1338,7 +1336,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8,
+                "order_index": 8.0,
                 "type": ExerciseType.READING,
                 "question": "Where is Marco from?",
                 "content": "Hi, my name is Marco. I am from Italy. I am an engineer.",
@@ -1356,7 +1354,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 9,
+                "order_index": 9.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Rewrite the sentence using 'she'.",
                 "content": "I am a software engineer.",
@@ -1371,7 +1369,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Talking about your work": {
         "Developer work": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "code",
                 "options": {
@@ -1390,7 +1388,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "write",
                 "options": {
@@ -1409,7 +1407,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which sentence is correct for a software developer?",
                 "options": {
@@ -1428,7 +1426,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you say you code?",
                 "options": {
@@ -1445,7 +1443,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["She", "is", "a", "software", "developer"]},
@@ -1456,7 +1454,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["We", "work", "at", "a", "software", "company"]},
@@ -1469,7 +1467,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Talking to colleagues": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "colleague",
                 "options": {
@@ -1488,7 +1486,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "workmate",
                 "options": {
@@ -1507,7 +1505,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "I am a software engineer. Sarah is a UX designer, ____ is my colleague.",
@@ -1520,7 +1518,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["Sarah", "is", "She", "my", "workmate"]},
@@ -1531,7 +1529,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.READING,
                 "question": "What is Laura's job?",
                 "content": "Hello, I am Laura. I am a developer. I work in a small team. My manager is Tom.",
@@ -1551,7 +1549,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "The office": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "office",
                 "options": {
@@ -1570,7 +1568,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "desk",
                 "options": {
@@ -1589,7 +1587,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "computer",
                 "options": {
@@ -1608,7 +1606,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.THEORY,
                 "question": "Articles: A, An, The",
                 "content": "Articles are words that come before nouns to show if they are specific or general.",
@@ -1658,7 +1656,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "I write code in the _____________",
                 "options": {
@@ -1675,7 +1673,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["I", "at", "my", "work", "desk"]},
@@ -1686,7 +1684,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which one is NOT something you find in an office?",
                 "options": {
@@ -1705,7 +1703,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8,
+                "order_index": 8.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "I _____________ a software developer.",
@@ -1720,7 +1718,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Your working hours": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.THEORY,
                 "question": "Present simple: daily routines",
                 "content": "Use the ***present simple*** to talk about routines and habits — things you do regularly.\n\nThe verb changes depending on the subject. For ***he / she / it***, add ***-s*** or ***-es*** to the verb (e.g. start → starts, finish → finishes). For all other subjects, the verb stays the same.\n\nThere are more rules for other verbs — we will cover them in future lessons.",
@@ -1778,7 +1776,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "start",
                 "options": {
@@ -1797,7 +1795,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "at",
                 "options": {
@@ -1816,7 +1814,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "I start work ____ 9am.",
@@ -1827,7 +1825,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "finish",
                 "options": {
@@ -1846,7 +1844,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["I", "finish", "work", "at", "5pm"]},
@@ -1857,7 +1855,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "when",
                 "options": {
@@ -1876,7 +1874,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8,
+                "order_index": 8.0,
                 "type": ExerciseType.READING,
                 "question": "When does Mark finish work?",
                 "content": "Hi team, I am Mark. I come from Italy. I am the new backend developer. I start work at 9am and I finish work at 5pm. See you soon.",
@@ -1895,7 +1893,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "My routine": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.THEORY,
                 "question": "Present simple: verbs ending in -es and -ies",
                 "content": "In the present simple, ***he / she / it*** always adds ***-s*** to the verb. But some verbs need ***-es*** or change to ***-ies***.\n\n**Add -es** when the verb ends in: -sh, -ch, -x, -o, -ss (e.g. finish → finishes).\n\n**Change to -ies** when the verb ends in a consonant + -y: drop the -y and add ***-ies*** (e.g. study → studies).\n\nMore irregular verbs will be covered in future lessons.",
@@ -1945,7 +1943,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "Sarah starts work at 9am. She _____ work at 5pm.",
@@ -1958,7 +1956,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
                 "question": "Listen and type what you hear.",
                 "content": "I finish work at 5pm.",
@@ -1969,7 +1967,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "run",
                 "options": {
@@ -1988,7 +1986,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": 'Is this sentence correct?\n\n"She runs the E2E tests. She is the QA engineer."',
                 "options": {
@@ -2010,7 +2008,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Asking basic information": {
         "Onboarding": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "onboarding",
                 "options": {
@@ -2029,7 +2027,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "project",
                 "options": {
@@ -2048,7 +2046,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "_____ is the project about? The project we work on is about gaming.",
@@ -2061,7 +2059,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "where",
                 "options": {
@@ -2080,7 +2078,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Where is the code?",
                 "options": {
@@ -2097,7 +2095,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.READING,
                 "question": "What do we know about Tom?",
                 "content": "Tom is a game developer. He works at Electronic Arts. He writes code for the Madden game.",
@@ -2117,7 +2115,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Meeting the new colleague": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "what",
                 "options": {
@@ -2136,7 +2134,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.THEORY,
                 "question": 'Forming questions with the verb "to be"',
                 "content": "To form a yes/no or information question with ***to be***, swap the subject and the verb.",
@@ -2178,7 +2176,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["What", "your", "name", "is", "?"]},
@@ -2189,7 +2187,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "nice to meet you",
                 "options": {
@@ -2208,7 +2206,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "____ is your name? My name is Laura.",
@@ -2219,7 +2217,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "new",
                 "options": {
@@ -2238,7 +2236,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.READING,
                 "question": "What is true about Anna?",
                 "content": "Hi team, nice to meet you. I am Anna from Argentina.",
@@ -2258,7 +2256,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Talking about code": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "line",
                 "options": {
@@ -2277,7 +2275,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "function",
                 "options": {
@@ -2296,7 +2294,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "feature",
                 "options": {
@@ -2315,7 +2313,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Where is the code for the log in feature? It ___ in line 57.",
                 "options": {
@@ -2334,7 +2332,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "What does this function do? It prints ___ world.",
@@ -2345,7 +2343,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "file",
                 "options": {
@@ -2364,7 +2362,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "folder",
                 "options": {
@@ -2383,7 +2381,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8,
+                "order_index": 8.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "test",
                 "options": {
@@ -2402,7 +2400,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 9,
+                "order_index": 9.0,
                 "type": ExerciseType.READING,
                 "question": "What does the new file do?",
                 "content": "The code in this folder is related to the new game project. The new file will add tests for the game.",
@@ -2425,7 +2423,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Interacting with colleagues": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "new",
                 "options": {
@@ -2444,7 +2442,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "_____ you the new product manager? No, that's Sam. I'm the new frontend developer.",
@@ -2457,7 +2455,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {
@@ -2480,7 +2478,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "know",
                 "options": {
@@ -2499,7 +2497,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "yes",
                 "options": {
@@ -2518,7 +2516,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "no",
                 "options": {
@@ -2537,7 +2535,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.READING,
                 "question": "Does the new developer know where the documentation is?",
                 "content": "Hey, I am the new developer. I'm from Barcelona. Where is the documentation?",
@@ -2560,7 +2558,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
     "Daily standup": {
         "Blockers": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "blocker",
                 "options": {
@@ -2579,7 +2577,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which word does NOT describe an action?",
                 "options": {
@@ -2596,7 +2594,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.THEORY,
                 "question": "There is",
                 "content": 'Use ***there is*** to say that something exists or is present. It is used with ***singular*** nouns (one thing).\n\n"There is" can be shortened to ***there\'s*** in spoken English.',
@@ -2639,7 +2637,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "There ___ one blocker.",
                 "options": {
@@ -2656,7 +2654,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.THEORY,
                 "question": "Plurals: adding -s and -es",
                 "content": "To talk about more than one thing in English, add ***-s*** or ***-es*** to the noun.\n\n**Add -s** to most nouns (e.g. blocker → blockers).\n\n**Add -es** when the noun ends in -s, -sh, -ch, -x, or -o (e.g. branch → branches).\n\nMore irregular plurals will be covered in future lessons.",
@@ -2694,7 +2692,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "1 problem, 2 ______.",
@@ -2705,7 +2703,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.THEORY,
                 "question": "There are",
                 "content": "Use ***there are*** to say that more than one thing exists or is present. It is used with ***plural*** nouns.",
@@ -2752,7 +2750,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8,
+                "order_index": 8.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "somebody",
                 "options": {
@@ -2771,7 +2769,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 9,
+                "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "can",
                 "options": {
@@ -2790,7 +2788,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10,
+                "order_index": 10.0,
                 "type": ExerciseType.READING,
                 "question": "Does the team member need help?",
                 "content": "Hi team, there is one blocker. My code does not work. Can somebody help me?",
@@ -2809,7 +2807,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "No blockers": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.THEORY,
                 "question": 'Negative with "there is / there are"',
                 "content": "To make a negative sentence with ***there is*** or ***there are***, add ***no*** after the verb.\n\nYou can also use ***not any*** instead of ***no*** — both are correct.",
@@ -2848,7 +2846,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "There ___ no blockers.",
                 "options": {
@@ -2865,7 +2863,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "There are ___ blockers.",
@@ -2876,7 +2874,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["There", "are", "no", "blockers"]},
@@ -2887,7 +2885,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which word does NOT describe an obstacle or issue?",
                 "options": {
@@ -2906,7 +2904,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "everything",
                 "options": {
@@ -2925,7 +2923,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.READING,
                 "question": "Are there blockers?",
                 "content": "Hi team, everything works. There are no blockers.",
@@ -2944,7 +2942,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Help!": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "help",
                 "options": {
@@ -2963,7 +2961,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "problem",
                 "options": {
@@ -2982,7 +2980,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.THEORY,
                 "question": "Present simple questions with do / does",
                 "content": "To form a yes/no question in the present simple, use ***do*** or ***does*** before the subject.\n\nUse ***do*** with I, you, we, they.\nUse ***does*** with he, she, it — and the main verb has NO -s.\n\nThis is different from statements, where he/she/it adds -s to the verb.",
@@ -3030,7 +3028,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "___ you help me?",
                 "options": {
@@ -3047,7 +3045,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "I have a ___.",
                 "options": {
@@ -3064,7 +3062,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["Can", "you", "help", "me"]},
@@ -3075,7 +3073,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.READING,
                 "question": "Does the person ask for help?",
                 "content": "Hi, I have a problem with my project. Can you help me?",
@@ -3094,7 +3092,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Is there any blocker?": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "any",
                 "options": {
@@ -3113,7 +3111,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.THEORY,
                 "question": 'Questions with "there is / there are"',
                 "content": "To ask if something exists, swap the subject and verb: put ***is*** or ***are*** at the start.\n\nUse ***any*** in questions with plural nouns.",
@@ -3144,7 +3142,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "___ there any blockers?",
                 "options": {
@@ -3161,7 +3159,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Are there ___ blockers?",
                 "options": {
@@ -3178,7 +3176,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["Are", "there", "any", "blockers"]},
@@ -3189,7 +3187,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "question",
                 "options": {
@@ -3208,7 +3206,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which word is NOT a verb?",
                 "options": {
@@ -3225,7 +3223,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8,
+                "order_index": 8.0,
                 "type": ExerciseType.READING,
                 "question": "Does the person ask a question?",
                 "content": "Hi team, are there any blockers today?",
@@ -3244,7 +3242,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Asking for help": [
             {
-                "order_index": 1,
+                "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "need",
                 "options": {
@@ -3263,7 +3261,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2,
+                "order_index": 2.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "I ___ help.",
                 "options": {
@@ -3280,7 +3278,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3,
+                "order_index": 3.0,
                 "type": ExerciseType.FILL_GAP,
                 "hint": "",
                 "question": "She ___ help.",
@@ -3291,7 +3289,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4,
+                "order_index": 4.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Put the words in order:",
                 "options": {"words": ["I", "need", "help"]},
@@ -3302,7 +3300,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5,
+                "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "fix",
                 "options": {
@@ -3321,7 +3319,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6,
+                "order_index": 6.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which word is NOT about repairing or improving something?",
                 "options": {
@@ -3340,7 +3338,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7,
+                "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "bad",
                 "options": {
@@ -3359,7 +3357,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8,
+                "order_index": 8.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "how",
                 "options": {
@@ -3378,7 +3376,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 9,
+                "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "well",
                 "options": {
@@ -3397,7 +3395,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10,
+                "order_index": 10.0,
                 "type": ExerciseType.READING,
                 "question": "What is true?",
                 "content": 'Your colleague is at your desk and says:\n\n"The code in line 57 looks bad. Do you know how to fix it?"',

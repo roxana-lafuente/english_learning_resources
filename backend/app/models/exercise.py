@@ -2,7 +2,7 @@ import enum
 import uuid
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
-from sqlalchemy import ForeignKey, Index, String, Text
+from sqlalchemy import Float, ForeignKey, Index, String, Text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -57,8 +57,8 @@ class Exercise(Base, TimestampMixin):
     # For reorder: [{"index": 0, "text": "..."}]
     options: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSONB, nullable=True)
 
-    order_index: Mapped[int] = mapped_column(
-        nullable=False, default=0, server_default="0"
+    order_index: Mapped[float] = mapped_column(
+        Float, nullable=False, default=0.0, server_default="0"
     )
 
     explanation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
