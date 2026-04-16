@@ -1031,7 +1031,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which word do you use to talk about a thing?",
                 "options": ["it", "they", "we"],
-                "correct_answer": "it",
+                "correct_answer": "a",
                 "explanation": "Use 'it' to talk about a thing or idea.",
             },
             {
@@ -1039,7 +1039,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which word do you use to talk about one man?",
                 "options": ["he", "she", "they"],
-                "correct_answer": "he",
+                "correct_answer": "a",
                 "explanation": "Use 'he' to talk about one man.",
                 "translations": {
                     "es": {
@@ -1509,7 +1509,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which word is similar to 'colleague'?",
                 "options": ["coworker", "boss", "machine", "manager"],
-                "correct_answer": "coworker",
+                "correct_answer": "a",
                 "explanation": "'Coworker', 'colleague', and 'workmate' all mean a person you work with.",
             },
         ],
