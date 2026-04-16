@@ -1258,15 +1258,20 @@ export default function LessonPage() {
                     />
                   </div>
                 ) : (
-                  <input
-                    type="text"
-                    value={userAnswer}
-                    onChange={(e) => setUserAnswer(e.target.value)}
-                    disabled={!!feedback}
-                    placeholder={exT.instructionTypeAnswer}
-                    className="w-full p-4 rounded-xl border-2 border-neutral-100 focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
-                    autoFocus
-                  />
+                  <div className="flex flex-col gap-4">
+                    {currentExercise.type === "sentence_transformation" && currentExercise.content && (
+                      <p className="text-[17px] text-neutral-700 italic -mt-2">&ldquo;{currentExercise.content}&rdquo;</p>
+                    )}
+                    <input
+                      type="text"
+                      value={userAnswer}
+                      onChange={(e) => setUserAnswer(e.target.value)}
+                      disabled={!!feedback}
+                      placeholder={exT.instructionTypeAnswer}
+                      className="w-full p-4 rounded-xl border-2 border-neutral-100 focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
+                      autoFocus
+                    />
+                  </div>
                 )}
               </div>
 
