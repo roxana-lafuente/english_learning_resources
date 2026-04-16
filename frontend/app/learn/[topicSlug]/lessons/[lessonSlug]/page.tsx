@@ -6,7 +6,7 @@ import { useLang } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -92,6 +92,10 @@ export default function LessonPage() {
   const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [exerciseVoted, setExerciseVoted] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const recognitionRef = useRef<any>(null);
+  const recordingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const transcriptRef = useRef("");
 
   useEffect(() => {
     const load = () => {
@@ -202,8 +206,28 @@ export default function LessonPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, exercises, feedback, submitting, isFinished]);
 
+  const stopRecording = () => {
+    if (recordingTimerRef.current) {
+      clearTimeout(recordingTimerRef.current);
+      recordingTimerRef.current = null;
+    }
+    if (recognitionRef.current) {
+      recognitionRef.current.stop();
+      recognitionRef.current = null;
+    }
+    setIsRecording(false);
+  };
+
   const handleStartRecording = () => {
-    if (isRecording || !!feedback) return;
+    if (!!feedback) return;
+
+    // Second tap: stop recording. With continuous mode each speech segment is
+    // already committed, so stop() finalizes cleanly without losing the transcript.
+    if (isRecording) {
+      stopRecording();
+      return;
+    }
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const w = window as any;
     const SR = w.SpeechRecognition ?? w.webkitSpeechRecognition;
@@ -211,17 +235,39 @@ export default function LessonPage() {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const recognition: any = new SR();
     recognition.lang = "en-US";
+    recognition.continuous = true;   // keep listening across pauses
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
+    transcriptRef.current = "";
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     recognition.onresult = (event: any) => {
-      setUserAnswer(event.results[0][0].transcript as string);
+      // Accumulate finalized segments (continuous mode fires onresult per segment)
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results[i].isFinal) {
+          const segment = event.results[i][0].transcript as string;
+          transcriptRef.current = transcriptRef.current
+            ? `${transcriptRef.current} ${segment}`
+            : segment;
+        }
+      }
+      setUserAnswer(transcriptRef.current);
+    };
+    recognition.onend = () => {
+      recognitionRef.current = null;
       setIsRecording(false);
     };
-    recognition.onend = () => setIsRecording(false);
-    recognition.onerror = () => setIsRecording(false);
+    recognition.onerror = () => {
+      recognitionRef.current = null;
+      setIsRecording(false);
+    };
+    recognitionRef.current = recognition;
     recognition.start();
     setIsRecording(true);
+
+    // Auto-stop after 5 seconds if the user does not tap again
+    recordingTimerRef.current = setTimeout(() => {
+      stopRecording();
+    }, 5000);
   };
 
   const handleMatchingClick = (side: "left" | "right", value: string) => {
@@ -1072,7 +1118,7 @@ export default function LessonPage() {
                     <button
                       type="button"
                       onClick={handleStartRecording}
-                      disabled={!!feedback}
+                      disabled={!!feedback && !isRecording}
                       className={`w-full p-4 rounded-xl border-2 font-semibold text-[17px] flex items-center justify-center gap-3 transition-all ${
                         isRecording
                           ? "border-red-400 bg-red-50 text-red-600 animate-pulse"
