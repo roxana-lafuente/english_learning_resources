@@ -786,15 +786,20 @@ export default function LessonPage() {
                   : currentExercise.type === "sentence_transformation" ? exT.badgeSentenceTransformation
                   : (currentExercise.type as string).replaceAll("_", " ")}
               </span>
-              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && (
+              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && currentExercise.type !== "fill_gap" && (
                 <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
-                  {currentExercise.type === "fill_gap" || currentExercise.type === "multiple_choice"
+                  {currentExercise.type === "multiple_choice"
                     ? currentExercise.question.split(/(_+)/).map((part, i) =>
                         /^_+$/.test(part)
                           ? <span key={i} className="inline-block border-b-2 border-neutral-700 min-w-[80px] mx-1 align-bottom" />
                           : part
                       )
                     : currentExercise.question}
+                </h2>
+              )}
+              {currentExercise.type === "fill_gap" && (
+                <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
+                  {exT.instructionFillTheGap}
                 </h2>
               )}
               {currentExercise.type === "error_correction" && (
@@ -1031,13 +1036,7 @@ export default function LessonPage() {
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </button>
-                <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
-                  {currentExercise.question.split(/(_+)/).map((part, i) =>
-                    /^_+$/.test(part)
-                      ? <span key={i} className="inline-block border-b-2 border-neutral-700 min-w-[80px] mx-1 align-bottom" />
-                      : part
-                  )}
-                </h2>
+                <span className="text-2xl font-bold text-neutral-900">{exT.instructionFillTheGap}</span>
               </div>
             )}
 
@@ -1220,6 +1219,22 @@ export default function LessonPage() {
                       <p className="text-[15px] text-neutral-500">
                         Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
                       </p>
+                    )}
+                  </div>
+                ) : currentExercise.type === "fill_gap" || currentExercise.type === "listen_and_fill_gap" ? (
+                  <div className="p-5 rounded-xl border-2 border-neutral-100 bg-neutral-50 flex items-baseline flex-wrap gap-x-1">
+                    {currentExercise.question.split(/(_+)/).map((part, i) =>
+                      /^_+$/.test(part)
+                        ? <input
+                            key={i}
+                            type="text"
+                            value={userAnswer}
+                            onChange={(e) => setUserAnswer(e.target.value)}
+                            disabled={!!feedback}
+                            autoFocus
+                            className="border-b-2 border-[rgb(255,55,1)] bg-transparent outline-none min-w-[120px] px-1 text-[rgb(255,55,1)] font-bold text-2xl text-center disabled:text-neutral-400 disabled:border-neutral-300"
+                          />
+                        : <span key={i} className="text-2xl font-bold text-neutral-900">{part}</span>
                     )}
                   </div>
                 ) : (

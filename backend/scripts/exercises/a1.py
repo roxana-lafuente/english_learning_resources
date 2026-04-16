@@ -117,11 +117,11 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
-                "question": "Good ______",
+                "question": "Complete the greeting: Good ______",
                 "content": "Good afternoon.",
                 "correct_answer": "afternoon",
                 "explanation": "Used in the middle of the day.",
-                "translations": {"es": {"question": "Good ______"}},
+                "translations": {"es": {"question": "Completa el saludo: Good ______"}},
             },
             {
                 "order_index": 9,

@@ -1210,6 +1210,7 @@ const EXERCISE_STRINGS = {
     instructionSpeakAgain: "Speak again",
     instructionTapToSpeak: "Tap to speak",
     instructionTypeAnswer: "Type your answer here...",
+    instructionFillTheGap: "Complete the gap with the missing word.",
   },
   es: {
     // Type badges
@@ -1238,6 +1239,7 @@ const EXERCISE_STRINGS = {
     instructionSpeakAgain: "Hablar de nuevo",
     instructionTapToSpeak: "Toca para hablar",
     instructionTypeAnswer: "Escribe tu respuesta aquí...",
+    instructionFillTheGap: "Completa el hueco con la palabra que falta.",
   },
 } as const;
 
