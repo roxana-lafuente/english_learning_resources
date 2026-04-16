@@ -797,11 +797,6 @@ export default function LessonPage() {
                     : currentExercise.question}
                 </h2>
               )}
-              {currentExercise.type === "fill_gap" && (
-                <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
-                  {exT.instructionFillTheGap}
-                </h2>
-              )}
               {currentExercise.type === "error_correction" && (
                 <p className="text-[15px] text-neutral-500 mt-2">
                   {exT.instructionErrorCorrection}
@@ -1018,7 +1013,7 @@ export default function LessonPage() {
             )}
 
             {currentExercise.type === "listen_and_fill_gap" && currentExercise.content && (
-              <div className="mb-8 flex items-center gap-4">
+              <div className="flex items-center gap-4" style={{ marginBottom: "15px" }}>
                 <button
                   type="button"
                   onClick={() => {
@@ -1222,20 +1217,28 @@ export default function LessonPage() {
                     )}
                   </div>
                 ) : currentExercise.type === "fill_gap" || currentExercise.type === "listen_and_fill_gap" ? (
-                  <div className="p-5 rounded-xl border-2 border-neutral-100 bg-neutral-50 flex items-baseline flex-wrap gap-x-1">
-                    {currentExercise.question.split(/(_+)/).map((part, i) =>
-                      /^_+$/.test(part)
-                        ? <input
-                            key={i}
-                            type="text"
-                            value={userAnswer}
-                            onChange={(e) => setUserAnswer(e.target.value)}
-                            disabled={!!feedback}
-                            autoFocus
-                            className="border-b-2 border-[rgb(255,55,1)] bg-transparent outline-none min-w-[120px] px-1 text-[rgb(255,55,1)] font-bold text-2xl text-center disabled:text-neutral-400 disabled:border-neutral-300"
-                          />
-                        : <span key={i} className="text-2xl font-bold text-neutral-900">{part}</span>
+                  <div className="flex flex-col" style={{ gap: "15px" }}>
+                    {currentExercise.type === "fill_gap" && (
+                      <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
+                        {exT.instructionFillTheGap}
+                      </h2>
                     )}
+                    <p className="text-lg text-neutral-700" style={{ marginTop: "0" }}>
+                      {currentExercise.question.split(/(_+)/).map((part, i) =>
+                        /^_+$/.test(part)
+                          ? <span key={i} className="inline-block border-b border-neutral-500 min-w-[60px] mx-0.5 align-bottom" />
+                          : part
+                      )}
+                    </p>
+                    <input
+                      type="text"
+                      value={userAnswer}
+                      onChange={(e) => setUserAnswer(e.target.value)}
+                      disabled={!!feedback}
+                      placeholder={exT.instructionTypeAnswer}
+                      autoFocus
+                      className="w-full p-4 rounded-xl border-2 border-neutral-100 focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
+                    />
                   </div>
                 ) : (
                   <input
