@@ -3,7 +3,7 @@
 import FeedbackModal from "@/components/FeedbackModal";
 import Header from "@/components/layout/Header";
 import { CEFR_LEVELS } from "@/lib/cefr";
-import { useT } from "@/lib/i18n";
+import { useSkipListening, useT } from "@/lib/i18n";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -55,6 +55,7 @@ export default function AccountPage() {
   const [editingName, setEditingName] = useState(false);
   const [savingName, setSavingName] = useState(false);
   const [savingNotif, setSavingNotif] = useState(false);
+  const [skipListening, setSkipListening] = useSkipListening();
   const [savingLevel, setSavingLevel] = useState(false);
   const [levelSuccess, setLevelSuccess] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -156,6 +157,7 @@ export default function AccountPage() {
       setSavingNotif(false);
     }
   }
+
 
   async function changeLevel(level: string) {
     if (!profile || level === profile.level) return;
@@ -449,26 +451,45 @@ export default function AccountPage() {
             )}
           </section>
 
-          {/* Notifications */}
+          {/* Preferences */}
           <section className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8">
-            <h2 className="text-[18px] font-bold text-neutral-900 mb-2">Notifications</h2>
-            <p className="text-[15px] text-neutral-500 mb-6">
-              Receive emails about your progress, streaks, and new content.
-            </p>
-            <button
-              onClick={toggleNotifications}
-              disabled={savingNotif}
-              className="flex items-center justify-between w-full"
-            >
-              <span className="text-[16px] font-medium text-neutral-800">Email notifications</span>
-              <span className={`relative inline-flex h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ${
-                profile?.notifications_enabled ? "bg-[rgb(255,55,1)]" : "bg-neutral-200"
-              } ${savingNotif ? "opacity-60" : ""}`}>
-                <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ${
-                  profile?.notifications_enabled ? "translate-x-6" : "translate-x-1"
-                }`} />
-              </span>
-            </button>
+            <h2 className="text-[18px] font-bold text-neutral-900 mb-6">Preferences</h2>
+            <div className="space-y-6">
+              <button
+                onClick={toggleNotifications}
+                disabled={savingNotif}
+                className="flex items-center justify-between w-full"
+              >
+                <div>
+                  <span className="text-[16px] font-medium text-neutral-800 block text-left">Email notifications</span>
+                  <span className="text-[14px] text-neutral-400 block text-left">Receive emails about your progress, streaks, and new content.</span>
+                </div>
+                <span className={`relative inline-flex h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ml-4 ${
+                  profile?.notifications_enabled ? "bg-[rgb(255,55,1)]" : "bg-neutral-200"
+                } ${savingNotif ? "opacity-60" : ""}`}>
+                  <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ${
+                    profile?.notifications_enabled ? "translate-x-6" : "translate-x-1"
+                  }`} />
+                </span>
+              </button>
+              <div className="border-t border-neutral-100" />
+              <button
+                onClick={() => setSkipListening(!skipListening)}
+                className="flex items-center justify-between w-full"
+              >
+                <div>
+                  <span className="text-[16px] font-medium text-neutral-800 block text-left">Skip listening and speaking exercises</span>
+                  <span className="text-[14px] text-neutral-400 block text-left">Hide exercises that require a microphone or audio playback.</span>
+                </div>
+                <span className={`relative inline-flex h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ml-4 ${
+                  skipListening ? "bg-[rgb(255,55,1)]" : "bg-neutral-200"
+                }`}>
+                  <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ${
+                    skipListening ? "translate-x-6" : "translate-x-1"
+                  }`} />
+                </span>
+              </button>
+            </div>
           </section>
           {/* Delete account */}
           <section className="bg-white rounded-2xl border-2 border-red-100 p-8">

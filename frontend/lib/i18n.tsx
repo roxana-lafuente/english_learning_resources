@@ -1257,3 +1257,20 @@ export function useExerciseT(topicLevel: string | null) {
   const exerciseLang = useExerciseLang(topicLevel);
   return EXERCISE_STRINGS[exerciseLang];
 }
+
+const SKIP_LISTENING_KEY = "linguae:skip_listening_speaking";
+
+/** Persists the "skip listening/speaking exercises" preference in localStorage. */
+export function useSkipListening(): [boolean, (value: boolean) => void] {
+  const [skip, setSkip] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem(SKIP_LISTENING_KEY) === "true";
+  });
+
+  function toggle(value: boolean) {
+    localStorage.setItem(SKIP_LISTENING_KEY, String(value));
+    setSkip(value);
+  }
+
+  return [skip, toggle];
+}

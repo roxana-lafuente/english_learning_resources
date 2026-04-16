@@ -2,7 +2,7 @@
 
 import Header from "@/components/layout/Header";
 import LevelUpModal from "@/components/LevelUpModal";
-import { useLang, useExerciseT } from "@/lib/i18n";
+import { useLang, useExerciseT, useSkipListening } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -56,6 +56,14 @@ function uiString(key: string, language: string | null): string {
   return UI_STRINGS[key]?.[language] ?? "";
 }
 
+const LISTENING_SPEAKING_TYPES = new Set([
+  "listen_and_type",
+  "listen_and_repeat",
+  "listen_and_fill_gap",
+  "listen_and_reorder",
+  "read_aloud",
+]);
+
 // ---------------------------------------------------------------------------
 // Page
 // ---------------------------------------------------------------------------
@@ -63,6 +71,7 @@ function uiString(key: string, language: string | null): string {
 export default function LessonPage() {
   const { data: session, status } = useSession();
   const { lang } = useLang();
+  const [skipListening] = useSkipListening();
   const router = useRouter();
   // Resolved once the lesson loads; drives all bilingual exercise text.
   const [topicLevel, setTopicLevel] = useState<string | null>(null);
@@ -99,6 +108,9 @@ export default function LessonPage() {
   const recognitionRef = useRef<any>(null);
   const recordingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const transcriptRef = useRef("");
+  // Suppress keyboard shortcuts briefly after the window regains focus so that
+  // stray events fired during Cmd+Tab / Alt+Tab do not advance the exercise.
+  const justFocusedRef = useRef(false);
 
   useEffect(() => {
     const load = () => {
@@ -142,7 +154,10 @@ export default function LessonPage() {
         return r.json();
       })
       .then((data) => {
-        setExercises(data.exercises);
+        const filtered = skipListening
+          ? (data.exercises as Exercise[]).filter((e) => !LISTENING_SPEAKING_TYPES.has(e.type))
+          : data.exercises;
+        setExercises(filtered);
         setLanguage(data.language ?? null);
         setTopicLevel(data.level ?? null);
         setLessonTotal(data.total ?? data.exercises.length);
@@ -151,7 +166,7 @@ export default function LessonPage() {
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
-  }, [status, session, router, lessonSlug]);
+  }, [status, session?.accessToken, router, lessonSlug, skipListening]);
 
   useEffect(() => {
     if (!exercises[currentIndex]) return;
@@ -178,8 +193,19 @@ export default function LessonPage() {
   }, [currentIndex, exercises[currentIndex]?.id]);
 
   useEffect(() => {
+    const onFocus = () => {
+      justFocusedRef.current = true;
+      setTimeout(() => { justFocusedRef.current = false; }, 500);
+    };
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (isFinished) return;
+      if (justFocusedRef.current) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement).tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       const ex = exercises[currentIndex];
@@ -190,6 +216,8 @@ export default function LessonPage() {
           handleGotIt();
         } else if (feedback) {
           handleNext();
+        } else if (userAnswer && !submitting) {
+          submitAnswer(userAnswer);
         }
         return;
       }
@@ -211,7 +239,7 @@ export default function LessonPage() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentIndex, exercises, feedback, submitting, isFinished]);
+  }, [currentIndex, exercises, feedback, submitting, isFinished, userAnswer]);
 
   const stopRecording = () => {
     if (recordingTimerRef.current) {
@@ -598,7 +626,10 @@ export default function LessonPage() {
       })
         .then((r) => r.json())
         .then((data) => {
-          setExercises(data.exercises);
+          const filtered = skipListening
+            ? (data.exercises as Exercise[]).filter((e) => !LISTENING_SPEAKING_TYPES.has(e.type))
+            : data.exercises;
+          setExercises(filtered);
           setLanguage(data.language ?? null);
           setLessonTotal(data.total ?? data.exercises.length);
           setExercisesAttempted(data.exercises_attempted ?? 0);
@@ -947,12 +978,36 @@ export default function LessonPage() {
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </button>
-                <span className="text-xl font-semibold text-neutral-800">{currentExercise.content}</span>
+                <span className="flex-1 text-xl font-semibold text-neutral-800">{currentExercise.content}</span>
+                <button
+                  type="button"
+                  onClick={handleStartRecording}
+                  disabled={!!feedback}
+                  className={`ml-auto shrink-0 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${
+                    isRecording ? "bg-red-500 animate-pulse" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
+                  }`}
+                >
+                  <svg viewBox="0 0 24 24" fill="white" width={22} height={22}>
+                    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/>
+                  </svg>
+                </button>
               </div>
             )}
 
             {currentExercise.type === "read_aloud" && currentExercise.content && (
-              <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200">
+              <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={handleStartRecording}
+                  disabled={!!feedback}
+                  className={`shrink-0 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${
+                    isRecording ? "bg-red-500 animate-pulse" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
+                  }`}
+                >
+                  <svg viewBox="0 0 24 24" fill="white" width={22} height={22}>
+                    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/>
+                  </svg>
+                </button>
                 <span className="text-xl font-semibold text-neutral-800">{currentExercise.content}</span>
               </div>
             )}
@@ -1160,24 +1215,9 @@ export default function LessonPage() {
                     </div>
                   </div>
                 ) : currentExercise.type === "listen_and_repeat" || currentExercise.type === "read_aloud" ? (
-                  <div className="space-y-3">
-                    <button
-                      type="button"
-                      onClick={handleStartRecording}
-                      disabled={!!feedback && !isRecording}
-                      className={`w-full p-4 rounded-xl border-2 font-semibold text-[17px] flex items-center justify-center gap-3 transition-all ${
-                        isRecording
-                          ? "border-red-400 bg-red-50 text-red-600 animate-pulse"
-                          : "border-neutral-100 bg-neutral-50 text-neutral-600 hover:border-[rgb(255,55,1)]"
-                      }`}
-                    >
-                      <svg viewBox="0 0 24 24" fill="currentColor" width={22} height={22}>
-                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/>
-                      </svg>
-                      {isRecording ? exT.instructionListening : userAnswer ? exT.instructionSpeakAgain : exT.instructionTapToSpeak}
-                    </button>
+                  <div>
                     {userAnswer && (
-                      <p className="text-[15px] text-neutral-500 text-center">
+                      <p className="text-[15px] text-neutral-500">
                         Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
                       </p>
                     )}
@@ -1196,13 +1236,24 @@ export default function LessonPage() {
               </div>
 
               {!feedback ? (
-                <button
-                  type="submit"
-                  disabled={!userAnswer || submitting}
-                  className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50 disabled:hover:scale-100"
-                >
-                  {submitting ? "Checking..." : "Check answer"}
-                </button>
+                <>
+                  <button
+                    type="submit"
+                    disabled={!userAnswer || submitting}
+                    className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50 disabled:hover:scale-100"
+                  >
+                    {submitting ? "Checking..." : "Check answer"}
+                  </button>
+                  {LISTENING_SPEAKING_TYPES.has(currentExercise.type) && (
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      className="w-full rounded-xl border-2 border-neutral-200 px-6 py-3 text-[15px] font-semibold text-neutral-500 hover:border-neutral-300 hover:text-neutral-700 transition-all duration-200 mt-[5px]"
+                    >
+                      Skip
+                    </button>
+                  )}
+                </>
               ) : (
                 <>
                   <div className={`p-6 rounded-2xl mb-6 ${feedback.is_correct ? "bg-emerald-50 border-2 border-emerald-100" : "bg-red-50 border-2 border-red-100"}`}>
