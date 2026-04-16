@@ -882,6 +882,23 @@ export default function LessonPage() {
                   <div className="space-y-4">
                     <div className="rounded-2xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-6 py-6">
                       <div className="flex items-center gap-3 mb-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const utterance = new SpeechSynthesisUtterance(currentExercise.question);
+                            utterance.lang = "en-US";
+                            utterance.rate = 0.9;
+                            const voice = pickVoice(currentIndex);
+                            if (voice) utterance.voice = voice;
+                            speechSynthesis.cancel();
+                            speechSynthesis.speak(utterance);
+                          }}
+                          className="w-9 h-9 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200 shrink-0"
+                        >
+                          <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </button>
                         <span className="text-[32px] font-extrabold text-neutral-900">
                           {currentExercise.question.charAt(0).toUpperCase() + currentExercise.question.slice(1)}
                         </span>
