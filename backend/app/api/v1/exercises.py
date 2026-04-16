@@ -196,6 +196,7 @@ def list_exercises(
         exercises_attempted=exercises_attempted,
         lesson_complete=lesson_complete,
         language=lang.value if use_translations and lang else None,
+        level=topic_level.value if topic_level else None,
     )
 
 

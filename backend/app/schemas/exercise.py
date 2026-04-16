@@ -88,6 +88,7 @@ class ExerciseListOut(BaseModel):
     language: Optional[str] = (
         None  # native language code used for translations, e.g. "es", "it"
     )
+    level: Optional[str] = None  # CEFR level of the topic, e.g. "A1", "B2"
 
 
 # ---------------------------------------------------------------------------

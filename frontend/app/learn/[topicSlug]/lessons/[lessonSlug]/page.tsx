@@ -69,6 +69,7 @@ export default function LessonPage() {
 
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [language, setLanguage] = useState<string | null>(null);
+  const [topicLevel, setTopicLevel] = useState<string | null>(null);
   const [lessonTotal, setLessonTotal] = useState(0);
   const [exercisesAttempted, setExercisesAttempted] = useState(0);
   const [lessonComplete, setLessonComplete] = useState(false);
@@ -141,6 +142,7 @@ export default function LessonPage() {
       .then((data) => {
         setExercises(data.exercises);
         setLanguage(data.language ?? null);
+        setTopicLevel(data.level ?? null);
         setLessonTotal(data.total ?? data.exercises.length);
         setExercisesAttempted(data.exercises_attempted ?? 0);
         setLessonComplete(data.lesson_complete ?? false);
@@ -738,6 +740,7 @@ export default function LessonPage() {
                   : currentExercise.type === "write_synonym" ? "SYNONYMS"
                   : currentExercise.type === "write_opposite" ? "ANTONYMS"
                   : currentExercise.type === "read_aloud" ? "SPEAKING"
+                  : currentExercise.type === "error_correction" ? "FIND THE MISTAKE"
                   : currentExercise.type.replaceAll("_", " ")}
               </span>
               {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && (
@@ -750,6 +753,13 @@ export default function LessonPage() {
                       )
                     : currentExercise.question}
                 </h2>
+              )}
+              {currentExercise.type === "error_correction" && (
+                <p className="text-[15px] text-neutral-500 mt-2">
+                  {lang === "es" && (topicLevel === "A1" || topicLevel === "A2")
+                    ? "Encuentra el error en la siguiente oración y corrígelo."
+                    : "Find the mistake in the sentence below and correct it."}
+                </p>
               )}
               {currentExercise.type === "multiple_choice" && currentExercise.translation?.question && (
                 <p className="text-[15px] text-neutral-500 italic mt-2">
