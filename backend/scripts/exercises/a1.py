@@ -621,6 +621,77 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     },
                 },
             },
+            {
+                "order_index": 10,
+                "type": ExerciseType.VOCABULARY,
+                "question": "man",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A man is an adult male person.",
+                    "example": "The man is my manager.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "hombre",
+                            "meaning": "Un hombre es una persona adulta de sexo masculino.",
+                            "example": "The man is my manager.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 11,
+                "type": ExerciseType.VOCABULARY,
+                "question": "woman",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A woman is an adult female person.",
+                    "example": "The woman is a designer.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "mujer",
+                            "meaning": "Una mujer es una persona adulta de sexo femenino.",
+                            "example": "The woman is a designer.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 12,
+                "type": ExerciseType.VOCABULARY,
+                "question": "person",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A person is a human being. It can be a man, a woman, or any individual.",
+                    "example": "One person is in the meeting.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "persona",
+                            "meaning": "Una persona es un ser humano. Puede ser un hombre, una mujer o cualquier individuo.",
+                            "example": "One person is in the meeting.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13,
+                "type": ExerciseType.MATCHING,
+                "question": "Match the description with the correct word.",
+                "options": {
+                    "pairs": [
+                        {"left": "One man", "right": "he"},
+                        {"left": "One woman", "right": "she"},
+                        {"left": "A thing", "right": "it"},
+                        {"left": "More than one person", "right": "they"},
+                        {"left": "You and your team", "right": "we"},
+                    ]
+                },
+            },
         ],
         "Your team": [
             {
@@ -753,77 +824,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                             "example": "Our team is working on a new feature.",
                         }
                     },
-                },
-            },
-            {
-                "order_index": 10,
-                "type": ExerciseType.VOCABULARY,
-                "question": "man",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A man is an adult male person.",
-                    "example": "The man is my manager.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "hombre",
-                            "meaning": "Un hombre es una persona adulta de sexo masculino.",
-                            "example": "The man is my manager.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 11,
-                "type": ExerciseType.VOCABULARY,
-                "question": "woman",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A woman is an adult female person.",
-                    "example": "The woman is a designer.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "mujer",
-                            "meaning": "Una mujer es una persona adulta de sexo femenino.",
-                            "example": "The woman is a designer.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 12,
-                "type": ExerciseType.VOCABULARY,
-                "question": "person",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A person is a human being. It can be a man, a woman, or any individual.",
-                    "example": "One person is in the meeting.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "persona",
-                            "meaning": "Una persona es un ser humano. Puede ser un hombre, una mujer o cualquier individuo.",
-                            "example": "One person is in the meeting.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 13,
-                "type": ExerciseType.MATCHING,
-                "question": "Match the description with the correct word.",
-                "options": {
-                    "pairs": [
-                        {"left": "One man", "right": "he"},
-                        {"left": "One woman", "right": "she"},
-                        {"left": "A thing", "right": "it"},
-                        {"left": "More than one person", "right": "they"},
-                        {"left": "You and your team", "right": "we"},
-                    ]
                 },
             },
         ],
