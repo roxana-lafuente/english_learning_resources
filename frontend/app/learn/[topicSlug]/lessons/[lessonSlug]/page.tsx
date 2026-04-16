@@ -885,7 +885,7 @@ export default function LessonPage() {
                         <button
                           type="button"
                           onClick={() => {
-                            const utterance = new SpeechSynthesisUtterance(currentExercise.question);
+                            const utterance = new SpeechSynthesisUtterance(currentExercise.question.toLowerCase());
                             utterance.lang = "en-US";
                             utterance.rate = 0.9;
                             const voice = pickVoice(currentIndex);
@@ -958,7 +958,7 @@ export default function LessonPage() {
                   type="button"
                   onClick={() => {
                     if (!currentExercise.content) return;
-                    const utterance = new SpeechSynthesisUtterance(currentExercise.content);
+                    const utterance = new SpeechSynthesisUtterance(currentExercise.content.toLowerCase());
                     utterance.lang = "en-US";
                     utterance.rate = 0.9;
                     const voice = pickVoice(currentIndex);
@@ -981,7 +981,7 @@ export default function LessonPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!);
+                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!.toLowerCase());
                     utterance.lang = "en-US";
                     utterance.rate = 0.9;
                     const voice = pickVoice(currentIndex);
@@ -1034,7 +1034,7 @@ export default function LessonPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!);
+                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!.toLowerCase());
                     utterance.lang = "en-US";
                     utterance.rate = 0.9;
                     const voice = pickVoice(currentIndex);
@@ -1057,7 +1057,7 @@ export default function LessonPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!);
+                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!.toLowerCase());
                     utterance.lang = "en-US";
                     utterance.rate = 0.9;
                     const voice = pickVoice(currentIndex);
