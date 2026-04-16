@@ -486,6 +486,169 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     }
                 },
             },
+            {
+                "order_index": 13.5,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'Bye bye.'",
+                "content": "Bye bye.",
+                "correct_answer": "bye bye",
+                "explanation": '"Bye bye" is an informal farewell.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'Bye bye.'"},
+                },
+            },
+            {
+                "order_index": 17.5,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'See you.'",
+                "content": "See you.",
+                "correct_answer": "see you",
+                "explanation": '"See you" is a casual farewell.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'See you.'"},
+                },
+            },
+            {
+                "order_index": 19.5,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'See you later.'",
+                "content": "See you later.",
+                "correct_answer": "see you later",
+                "explanation": '"See you later" means you will meet again soon.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'See you later.'"},
+                },
+            },
+            {
+                "order_index": 10.5,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'Good evening.'",
+                "content": "Good evening.",
+                "correct_answer": "good evening",
+                "explanation": '"Good evening" is used to greet someone in the evening.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'Good evening.'"},
+                },
+            },
+            {
+                "order_index": 12.5,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Listen and repeat: 'Good night.'",
+                "content": "Good night.",
+                "correct_answer": "good night",
+                "explanation": '"Good night" is used to say goodbye at night.',
+                "translations": {
+                    "es": {"question": "Escucha y repite: 'Good night.'"},
+                },
+            },
+            {
+                "order_index": 13.7,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "Bye ______",
+                "content": "Bye bye.",
+                "correct_answer": "bye",
+                "explanation": '"Bye bye" is an informal farewell.',
+                "translations": {
+                    "es": {"question": "Bye ______"},
+                },
+            },
+            {
+                "order_index": 19.7,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "See you ______",
+                "content": "See you later.",
+                "correct_answer": "later",
+                "explanation": '"See you later" means you will meet again soon.',
+                "translations": {
+                    "es": {"question": "See you ______"},
+                },
+            },
+            {
+                "order_index": 11.5,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "______ evening",
+                "content": "Good evening.",
+                "correct_answer": "Good",
+                "explanation": '"Good evening" is used to greet someone in the evening.',
+                "translations": {
+                    "es": {"question": "______ evening"},
+                },
+            },
+            {
+                "order_index": 25.5,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Put the farewell words in order:",
+                "options": {"words": ["you", "later", "See"]},
+                "correct_answer": "See you later",
+                "translations": {
+                    "es": {"question": "Ordena las palabras de la despedida:"}
+                },
+            },
+            {
+                "order_index": 28.5,
+                "type": ExerciseType.MATCHING,
+                "question": "Is it a greeting or a farewell?",
+                "options": {
+                    "pairs": [
+                        {"left": "Good morning", "right": "Greeting"},
+                        {"left": "Good afternoon", "right": "Greeting"},
+                        {"left": "Bye bye", "right": "Farewell"},
+                        {"left": "See you", "right": "Farewell"},
+                    ]
+                },
+                "translations": {"es": {"question": "¿Es un saludo o una despedida?"}},
+            },
+            {
+                "order_index": 27.5,
+                "type": ExerciseType.WRITE_OPPOSITE,
+                "hint": "",
+                "question": "What is the opposite of 'AM'?",
+                "correct_answer": "PM",
+                "explanation": "AM is before midday. PM is after midday.",
+                "translations": {
+                    "es": {"question": "¿Cuál es el opuesto de 'AM'?"},
+                },
+            },
+            {
+                "order_index": 20.5,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "tomorow",
+                "correct_answer": "tomorrow",
+                "explanation": '"Tomorrow" has a double r: t-o-m-o-r-r-o-w.',
+                "translations": {},
+            },
+            {
+                "order_index": 8.5,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "afternon",
+                "correct_answer": "afternoon",
+                "explanation": '"Afternoon" is spelled a-f-t-e-r-n-o-o-n.',
+                "translations": {},
+            },
+            {
+                "order_index": 11.8,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "evning",
+                "correct_answer": "evening",
+                "explanation": '"Evening" is spelled e-v-e-n-i-n-g.',
+                "translations": {},
+            },
+            {
+                "order_index": 19.9,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "se you later",
+                "correct_answer": "see you later",
+                "explanation": '"See" is spelled with two e\'s: s-e-e.',
+                "translations": {},
+            },
+            {
+                "order_index": 2.5,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "helo",
+                "correct_answer": "hello",
+                "explanation": '"Hello" has a double l: h-e-l-l-o.',
+                "translations": {},
+            },
         ],
         "Subject pronouns": [
             {

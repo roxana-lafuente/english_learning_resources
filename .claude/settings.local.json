@@ -93,7 +93,8 @@
       "Bash(wc:*)",
       "Bash(alembic merge:*)",
       "Bash(npx tsc:*)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(.venv/bin/python3:*)"
     ]
   }
 }

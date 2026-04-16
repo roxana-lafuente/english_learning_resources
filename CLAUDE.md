@@ -138,6 +138,46 @@ npm run type-check  # tsc --noEmit
 
 ---
 
+## Generating exercises (seed files)
+
+Exercise data lives in `backend/scripts/exercises/<level>.py`. When adding exercises to a lesson:
+
+### Upsert key — avoid duplicates
+
+The seed upserts on `(lesson_id, type, question)`. If two exercises share the same type and question text, only the last one survives. This means:
+
+- Every exercise in a lesson must have a unique `(type, question)` pair.
+- Generic instruction questions like `"Listen and repeat."` or `"Put the words in order:"` will collide if used more than once per lesson. Make them unique by including the target phrase: `"Listen and repeat: 'Bye bye.'"`, or by varying the wording: `"Put the farewell words in order:"`.
+- `order_index` is a `float`. Use fractional values (e.g. `10.5`, `13.7`) to insert exercises between existing ones without renumbering everything.
+
+### Lesson structure and pacing
+
+- **Introduce, then practise immediately.** Put the active exercise (listen_and_repeat, listen_and_fill_gap, error_correction) right after the vocabulary card it targets — not all at the end.
+- **Mix exercise types throughout.** Never group all exercises of the same type together; it makes the lesson feel repetitive.
+- A good pattern for each new word: vocab card → listen_and_repeat → fill_gap or listen_and_fill_gap → error_correction (if there is a common spelling mistake for that word).
+- Save consolidation exercises (matching, odd_one_out, theory, reorder_words) for after several words have been introduced.
+
+### Zero-knowledge assumption
+
+For A1 lessons, the learner only knows the words explicitly listed in the lesson. Do not use any other content words in examples or exercises.
+
+### Translations
+
+- `translations.es` holds Spanish translations of `question`, `content`, and `options` fields.
+- The `options.examples[].sentence` field is always English — never translate it.
+- For `listen_and_fill_gap`, the `question` translation is the same gapped text as the English question.
+- For `error_correction`, `translations` is typically `{}` — the misspelled word is the same in any language.
+- For `matching`, include a translation for `question` but the pair values stay in English unless the exercise is explicitly about translation.
+
+### Running the seed
+
+```bash
+# From backend/
+.venv/bin/python3 -m scripts.seed_exercises
+```
+
+---
+
 ## Copy and content
 
 - Never use em dashes (—) in any user-facing text. Replace with a colon, comma, or reword the sentence.
