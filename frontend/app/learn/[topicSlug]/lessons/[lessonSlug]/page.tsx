@@ -152,8 +152,9 @@ export default function LessonPage() {
   useEffect(() => {
     if (!exercises[currentIndex]) return;
     const ex = exercises[currentIndex];
-    if (ex.type === "reorder_words") {
-      const words = (ex.options as { words: string[] } | undefined)?.words ?? [];
+    if (ex.type === "reorder_words" || ex.type === "listen_and_reorder") {
+      const fromOptions = (ex.options as { words?: string[] } | undefined)?.words;
+      const words = fromOptions ?? (ex.content ? ex.content.split(" ") : []);
       setReorderAvailable(process.env.NODE_ENV === "test" ? [...words] : [...words].sort(() => Math.random() - 0.5));
       setReorderSelected([]);
       setUserAnswer("");
@@ -739,7 +740,7 @@ export default function LessonPage() {
                   : currentExercise.type === "read_aloud" ? "SPEAKING"
                   : currentExercise.type.replaceAll("_", " ")}
               </span>
-              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && (
+              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && (
                 <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
                   {currentExercise.type === "fill_gap" || currentExercise.type === "multiple_choice"
                     ? currentExercise.question.split(/(_+)/).map((part, i) =>
@@ -965,6 +966,31 @@ export default function LessonPage() {
               </div>
             )}
 
+            {currentExercise.type === "listen_and_reorder" && currentExercise.content && (
+              <div className="mb-8 flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!);
+                    utterance.lang = "en-US";
+                    utterance.rate = 0.9;
+                    const voice = pickVoice(currentIndex);
+                    if (voice) utterance.voice = voice;
+                    speechSynthesis.cancel();
+                    speechSynthesis.speak(utterance);
+                  }}
+                  className="shrink-0 w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" width={24} height={24}>
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
+                  {currentExercise.question}
+                </h2>
+              </div>
+            )}
+
             {currentExercise.type === "reading" && (currentExercise.translation?.content || currentExercise.content) && (
               <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 text-[17px] text-neutral-800 leading-relaxed">
                 {renderFormattedText(String(currentExercise.translation?.content || currentExercise.content))}
@@ -1080,7 +1106,7 @@ export default function LessonPage() {
                       })}
                     </div>
                   </div>
-                ) : currentExercise.type === "reorder_words" ? (
+                ) : currentExercise.type === "reorder_words" || currentExercise.type === "listen_and_reorder" ? (
                   <div className="space-y-4">
                     {/* Available word tiles */}
                     <div className="flex flex-wrap gap-3">

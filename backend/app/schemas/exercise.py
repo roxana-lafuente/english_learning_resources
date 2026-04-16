@@ -60,7 +60,7 @@ def exercise_to_out(
 
     options = exercise.options
     if (
-        exercise.type == "reorder_words"
+        exercise.type in ("reorder_words", "listen_and_reorder")
         and isinstance(options, dict)
         and isinstance(options.get("words"), list)
     ):
