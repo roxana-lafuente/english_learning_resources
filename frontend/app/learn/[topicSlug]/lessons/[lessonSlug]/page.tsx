@@ -256,10 +256,10 @@ export default function LessonPage() {
   const handleStartRecording = () => {
     if (!!feedback) return;
 
-    // Second tap: stop recording. With continuous mode each speech segment is
-    // already committed, so stop() finalizes cleanly without losing the transcript.
+    // Second tap: stop recording. Wait 1 s before stopping so the engine has
+    // time to finalize the last speech segment before we call stop().
     if (isRecording) {
-      stopRecording();
+      setTimeout(() => stopRecording(), 1000);
       return;
     }
 

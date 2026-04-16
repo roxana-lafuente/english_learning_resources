@@ -933,7 +933,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "content": (
                             "Algunos pronombres son para una persona. Otros son para un grupo.\n\n"
                             "Una persona: I, you, he, she, it\n"
-                            "Grupo: we, they\n\n"
+                            "Grupo: we, you, they\n\n"
                             "Nota: 'you' puede referirse a una persona o un grupo en inglés."
                         ),
                     }
