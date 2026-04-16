@@ -1332,9 +1332,9 @@ export default function LessonPage() {
                   >
                     {currentIndex < exercises.length - 1 ? "Next" : "Finish"}
                   </button>
-                  <ExerciseThumbs />
                 </>
               )}
+              <ExerciseThumbs />
             </form>}
           </div>
         </div>
