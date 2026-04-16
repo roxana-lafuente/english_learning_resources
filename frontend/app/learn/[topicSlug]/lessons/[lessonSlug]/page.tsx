@@ -2,7 +2,7 @@
 
 import Header from "@/components/layout/Header";
 import LevelUpModal from "@/components/LevelUpModal";
-import { useLang } from "@/lib/i18n";
+import { useLang, useExerciseT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -64,12 +64,14 @@ export default function LessonPage() {
   const { data: session, status } = useSession();
   const { lang } = useLang();
   const router = useRouter();
+  // Resolved once the lesson loads; drives all bilingual exercise text.
+  const [topicLevel, setTopicLevel] = useState<string | null>(null);
+  const exT = useExerciseT(topicLevel);
   const params = useParams();
   const { topicSlug, lessonSlug } = params as { topicSlug: string; lessonSlug: string };
 
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [language, setLanguage] = useState<string | null>(null);
-  const [topicLevel, setTopicLevel] = useState<string | null>(null);
   const [lessonTotal, setLessonTotal] = useState(0);
   const [exercisesAttempted, setExercisesAttempted] = useState(0);
   const [lessonComplete, setLessonComplete] = useState(false);
@@ -195,8 +197,10 @@ export default function LessonPage() {
       // a/b/c shortcuts for multiple choice and odd one out
       if ((ex.type === "multiple_choice" || ex.type === "odd_one_out") && !feedback) {
         const pressed = e.key.toLowerCase();
-        const opts = (ex.options as { options: { key: string; text: string }[] } | null)?.options ?? [];
-        const match = opts.find((o) => o.key.toLowerCase() === pressed);
+        const rawOpts = Array.isArray(ex.options)
+          ? (ex.options as string[]).map((text, i) => ({ key: String.fromCharCode(97 + i), text }))
+          : (ex.options as { options: { key: string; text: string }[] } | null)?.options ?? [];
+        const match = rawOpts.find((o) => o.key.toLowerCase() === pressed);
         if (match) {
           const val = ex.type === "odd_one_out" ? match.text : match.key;
           setUserAnswer(val);
@@ -732,16 +736,24 @@ export default function LessonPage() {
                   ? "bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
                   : "bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
               }`}>
-                {currentExercise.type === "listen_and_type" ? "LISTENING COMPREHENSION"
-                  : currentExercise.type === "fill_gap" ? "FILL THE GAP"
-                  : currentExercise.type === "reading" ? "READING COMPREHENSION"
-                  : currentExercise.type === "theory" ? "GRAMMAR"
-                  : currentExercise.type === "vocabulary" ? "VOCABULARY"
-                  : currentExercise.type === "write_synonym" ? "SYNONYMS"
-                  : currentExercise.type === "write_opposite" ? "ANTONYMS"
-                  : currentExercise.type === "read_aloud" ? "SPEAKING"
-                  : currentExercise.type === "error_correction" ? "FIND THE MISTAKE"
-                  : currentExercise.type.replaceAll("_", " ")}
+                {currentExercise.type === "listen_and_type" ? exT.badgeListeningComprehension
+                  : currentExercise.type === "fill_gap" ? exT.badgeFillTheGap
+                  : currentExercise.type === "reading" ? exT.badgeReadingComprehension
+                  : currentExercise.type === "theory" ? exT.badgeGrammar
+                  : currentExercise.type === "vocabulary" ? exT.badgeVocabulary
+                  : currentExercise.type === "write_synonym" ? exT.badgeSynonyms
+                  : currentExercise.type === "write_opposite" ? exT.badgeAntonyms
+                  : currentExercise.type === "read_aloud" ? exT.badgeSpeaking
+                  : currentExercise.type === "error_correction" ? exT.badgeFindTheMistake
+                  : currentExercise.type === "multiple_choice" ? exT.badgeMultipleChoice
+                  : currentExercise.type === "reorder_words" ? exT.badgeReorderWords
+                  : currentExercise.type === "odd_one_out" ? exT.badgeOddOneOut
+                  : currentExercise.type === "matching" ? exT.badgeMatching
+                  : currentExercise.type === "listen_and_repeat" ? exT.badgeListenAndRepeat
+                  : currentExercise.type === "listen_and_fill_gap" ? exT.badgeListenAndFillGap
+                  : currentExercise.type === "listen_and_reorder" ? exT.badgeListenAndReorder
+                  : currentExercise.type === "sentence_transformation" ? exT.badgeSentenceTransformation
+                  : (currentExercise.type as string).replaceAll("_", " ")}
               </span>
               {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && (
                 <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
@@ -756,9 +768,7 @@ export default function LessonPage() {
               )}
               {currentExercise.type === "error_correction" && (
                 <p className="text-[15px] text-neutral-500 mt-2">
-                  {lang === "es" && (topicLevel === "A1" || topicLevel === "A2")
-                    ? "Encuentra el error en la siguiente oración y corrígelo."
-                    : "Find the mistake in the sentence below and correct it."}
+                  {exT.instructionErrorCorrection}
                 </p>
               )}
               {currentExercise.type === "multiple_choice" && currentExercise.translation?.question && (
@@ -914,7 +924,7 @@ export default function LessonPage() {
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </button>
-                <span className="text-sm font-medium text-neutral-500">Click to listen to the phrase</span>
+                <span className="text-sm font-medium text-neutral-500">{exT.instructionClickToListen}</span>
               </div>
             )}
 
@@ -1012,7 +1022,7 @@ export default function LessonPage() {
                 {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" || currentExercise.type === "reading" ? (
                   <div className="grid gap-3">
                     {(Array.isArray(currentExercise.options)
-                      ? (currentExercise.options as string[]).map((text, i) => ({ key: String(i), text }))
+                      ? (currentExercise.options as string[]).map((text, i) => ({ key: String.fromCharCode(97 + i), text }))
                       : (currentExercise.options as { options: { key: string; text: string }[] })?.options ?? []
                     ).map((opt: { key: string; text: string }) => {
                       const isReading = currentExercise.type === "reading";
@@ -1134,7 +1144,7 @@ export default function LessonPage() {
                     {/* Answer area */}
                     <div className="min-h-[72px] p-3 rounded-xl border-2 border-neutral-100 bg-neutral-50 flex flex-wrap gap-2 items-center">
                       {reorderSelected.length === 0 ? (
-                        <span className="text-neutral-400 text-sm">Tap words below to build the sentence…</span>
+                        <span className="text-neutral-400 text-sm">{exT.instructionTapToBuildSentence}</span>
                       ) : (
                         reorderSelected.map((word, idx) => (
                           <button
@@ -1164,7 +1174,7 @@ export default function LessonPage() {
                       <svg viewBox="0 0 24 24" fill="currentColor" width={22} height={22}>
                         <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/>
                       </svg>
-                      {isRecording ? "Listening…" : userAnswer ? "Speak again" : "Tap to speak"}
+                      {isRecording ? exT.instructionListening : userAnswer ? exT.instructionSpeakAgain : exT.instructionTapToSpeak}
                     </button>
                     {userAnswer && (
                       <p className="text-[15px] text-neutral-500 text-center">
@@ -1178,7 +1188,7 @@ export default function LessonPage() {
                     value={userAnswer}
                     onChange={(e) => setUserAnswer(e.target.value)}
                     disabled={!!feedback}
-                    placeholder="Type your answer here..."
+                    placeholder={exT.instructionTypeAnswer}
                     className="w-full p-4 rounded-xl border-2 border-neutral-100 focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
                     autoFocus
                   />

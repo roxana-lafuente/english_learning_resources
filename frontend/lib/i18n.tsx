@@ -1177,3 +1177,83 @@ export function useT() {
   const { lang } = useLang();
   return translations[lang];
 }
+
+// ---------------------------------------------------------------------------
+// Exercise instruction strings
+// ---------------------------------------------------------------------------
+
+const EXERCISE_STRINGS = {
+  en: {
+    // Type badges
+    badgeListeningComprehension: "LISTENING COMPREHENSION",
+    badgeFillTheGap: "FILL THE GAP",
+    badgeReadingComprehension: "READING COMPREHENSION",
+    badgeGrammar: "GRAMMAR",
+    badgeVocabulary: "VOCABULARY",
+    badgeSynonyms: "SYNONYMS",
+    badgeAntonyms: "ANTONYMS",
+    badgeSpeaking: "SPEAKING",
+    badgeFindTheMistake: "FIND THE MISTAKE",
+    badgeMultipleChoice: "MULTIPLE CHOICE",
+    badgeReorderWords: "REORDER WORDS",
+    badgeOddOneOut: "ODD ONE OUT",
+    badgeMatching: "MATCHING",
+    badgeListenAndRepeat: "LISTEN AND REPEAT",
+    badgeListenAndFillGap: "LISTEN AND FILL THE GAP",
+    badgeListenAndReorder: "LISTEN AND REORDER",
+    badgeSentenceTransformation: "SENTENCE TRANSFORMATION",
+    // Instructions
+    instructionErrorCorrection: "Find the mistake in the sentence below and correct it.",
+    instructionClickToListen: "Click to listen to the phrase",
+    instructionTapToBuildSentence: "Tap words below to build the sentence\u2026",
+    instructionListening: "Listening\u2026",
+    instructionSpeakAgain: "Speak again",
+    instructionTapToSpeak: "Tap to speak",
+    instructionTypeAnswer: "Type your answer here...",
+  },
+  es: {
+    // Type badges
+    badgeListeningComprehension: "COMPRENSIÓN AUDITIVA",
+    badgeFillTheGap: "RELLENA EL HUECO",
+    badgeReadingComprehension: "COMPRENSIÓN LECTORA",
+    badgeGrammar: "GRAMÁTICA",
+    badgeVocabulary: "VOCABULARIO",
+    badgeSynonyms: "SINÓNIMOS",
+    badgeAntonyms: "ANTÓNIMOS",
+    badgeSpeaking: "HABLAR",
+    badgeFindTheMistake: "ENCUENTRA EL ERROR",
+    badgeMultipleChoice: "OPCIÓN MÚLTIPLE",
+    badgeReorderWords: "ORDENA LAS PALABRAS",
+    badgeOddOneOut: "EL INTRUSO",
+    badgeMatching: "EMPAREJA",
+    badgeListenAndRepeat: "ESCUCHA Y REPITE",
+    badgeListenAndFillGap: "ESCUCHA Y RELLENA",
+    badgeListenAndReorder: "ESCUCHA Y ORDENA",
+    badgeSentenceTransformation: "TRANSFORMA LA ORACIÓN",
+    // Instructions
+    instructionErrorCorrection: "Encuentra el error en la siguiente oración y corrígelo.",
+    instructionClickToListen: "Haz clic para escuchar la frase",
+    instructionTapToBuildSentence: "Toca las palabras para construir la oración\u2026",
+    instructionListening: "Escuchando\u2026",
+    instructionSpeakAgain: "Hablar de nuevo",
+    instructionTapToSpeak: "Toca para hablar",
+    instructionTypeAnswer: "Escribe tu respuesta aquí...",
+  },
+} as const;
+
+/**
+ * Returns "es" when the user has chosen Spanish AND the topic level is A1 or A2.
+ * Returns "en" in all other cases.
+ * Single source of truth for exercise-level language logic.
+ */
+export function useExerciseLang(topicLevel: string | null): "en" | "es" {
+  const { lang } = useLang();
+  const isBasicLevel = topicLevel === "A1" || topicLevel === "A2";
+  return lang === "es" && isBasicLevel ? "es" : "en";
+}
+
+/** Returns the exercise instruction strings in the correct language. */
+export function useExerciseT(topicLevel: string | null) {
+  const exerciseLang = useExerciseLang(topicLevel);
+  return EXERCISE_STRINGS[exerciseLang];
+}
