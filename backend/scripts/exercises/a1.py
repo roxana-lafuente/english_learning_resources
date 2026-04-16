@@ -359,7 +359,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"key": "d", "text": "hey"},
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "bye",
                 "explanation": "'Bye' is a farewell.",
                 "translations": {"es": {"question": "¿Qué palabra NO pertenece?"}},
             },
@@ -1118,7 +1118,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"key": "d", "text": "Product manager"},
                     ]
                 },
-                "correct_answer": "b",
+                "correct_answer": "Accountant",
                 "explanation": "An accountant works in finance, not in software development teams.",
             },
             {
@@ -1696,7 +1696,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"key": "c", "text": "dog"},
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "dog",
                 "explanation": "A dog is an animal, not a typical piece of office equipment.",
                 "translations": {
                     "es": {
@@ -2589,7 +2589,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"key": "c", "text": "blocker"},
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "blocker",
                 "explanation": '"Finish" and "start" are verbs (actions). "Blocker" is a noun — it is a thing, not an action.',
                 "translations": {
                     "es": {"question": "¿Qué palabra NO describe una acción?"},
@@ -2897,7 +2897,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"key": "c", "text": "work"},
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "work",
                 "explanation": '"Blocker" and "problem" are both obstacles. "Work" is what you do — it is not an obstacle.',
                 "translations": {
                     "es": {
@@ -3218,7 +3218,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"key": "c", "text": "question"},
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "question",
                 "explanation": '"Is" and "are" are forms of the verb "to be". "Question" is a noun.',
                 "translations": {
                     "es": {"question": "¿Qué palabra NO es un verbo?"},
@@ -3331,7 +3331,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"key": "c", "text": "bug"},
                     ]
                 },
-                "correct_answer": "a",
+                "correct_answer": "fix",
                 "explanation": '"Problem" and "bug" are both issues. "Fix" is the action of solving them — it is not the issue itself.',
                 "translations": {
                     "es": {

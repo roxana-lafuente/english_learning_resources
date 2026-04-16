@@ -26,7 +26,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         },
                     ]
                 },
-                "correct_answer": "b",
+                "correct_answer": "This is terrible code. Rewrite it.",
                 "explanation": "Code review comments should be specific and respectful, never dismissive.",
             },
         ],
@@ -66,7 +66,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"key": "d", "text": "LGTM, approving."},
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "This needs to be redesigned before I can approve it.",
                 "explanation": "That sentence is a change request, not an approval.",
             },
         ],
@@ -106,7 +106,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         {"key": "d", "text": "So that [benefit]"},
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "Implemented with [technology]",
                 "explanation": "User stories describe what and why, not how — the implementation is the team's concern.",
             },
         ],
@@ -145,7 +145,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         },
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "What did you have for breakfast today?",
                 "explanation": "Requirements clarification questions should focus on the feature, its users, and edge cases.",
             },
         ],
@@ -186,7 +186,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         },
                     ]
                 },
-                "correct_answer": "d",
+                "correct_answer": "I think the company direction is wrong.",
                 "explanation": "A 1-1 progress update focuses on your own work — strategic opinions belong in a different conversation.",
             },
         ],
@@ -225,7 +225,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         },
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "I plan to leave the company in six months.",
                 "explanation": "Sharing plans to leave is a separate conversation — it should not be framed as a career goal.",
             },
         ],
@@ -266,7 +266,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         },
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "The deployment process was too slow and caused delays.",
                 "explanation": "Deployment slowness is a problem, not a win — it belongs in 'what could improve'.",
             },
         ],
@@ -299,7 +299,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         },
                     ]
                 },
-                "correct_answer": "c",
+                "correct_answer": "It is vague enough to be reinterpreted.",
                 "explanation": "Vagueness is the enemy of accountability — action items must be precise.",
             },
         ],
@@ -334,7 +334,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         },
                     ]
                 },
-                "correct_answer": "b",
+                "correct_answer": "WIP",
                 "explanation": "'WIP' (Work in Progress) gives no information about what changed.",
             },
         ],
