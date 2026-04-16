@@ -2,6 +2,7 @@
 
 import Header from "@/components/layout/Header";
 import LevelUpModal from "@/components/LevelUpModal";
+import { useLang } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -11,7 +12,7 @@ import { useEffect, useState } from "react";
 // Types
 // ---------------------------------------------------------------------------
 
-type ExerciseType = "fill_gap" | "multiple_choice" | "reading" | "listen_and_type" | "reorder_words" | "odd_one_out" | "theory" | "vocabulary" | "matching";
+type ExerciseType = "fill_gap" | "multiple_choice" | "reading" | "listen_and_type" | "reorder_words" | "odd_one_out" | "theory" | "vocabulary" | "matching" | "listen_and_repeat" | "listen_and_fill_gap" | "listen_and_reorder" | "read_aloud" | "write_opposite" | "write_synonym" | "error_correction" | "sentence_transformation";
 
 interface Exercise {
   id: string;
@@ -41,6 +42,9 @@ const UI_STRINGS: Record<string, Record<string, string>> = {
     es: "Selecciona todas las correctas",
     it: "Seleziona tutte le risposte corrette",
   },
+  synonym_hint: {
+    es: "Un sinónimo es una palabra que significa lo mismo, o casi lo mismo, que otra palabra.",
+  },
 };
 
 function uiString(key: string, language: string | null): string {
@@ -54,6 +58,7 @@ function uiString(key: string, language: string | null): string {
 
 export default function LessonPage() {
   const { data: session, status } = useSession();
+  const { lang } = useLang();
   const router = useRouter();
   const params = useParams();
   const { topicSlug, lessonSlug } = params as { topicSlug: string; lessonSlug: string };
@@ -82,6 +87,7 @@ export default function LessonPage() {
   const [newLevel, setNewLevel] = useState<string | null>(null);
   const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [exerciseVoted, setExerciseVoted] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
 
   useEffect(() => {
     const load = () => {
@@ -190,6 +196,28 @@ export default function LessonPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, exercises, feedback, submitting, isFinished]);
+
+  const handleStartRecording = () => {
+    if (isRecording || !!feedback) return;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const w = window as any;
+    const SR = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+    if (!SR) return;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const recognition: any = new SR();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    recognition.onresult = (event: any) => {
+      setUserAnswer(event.results[0][0].transcript as string);
+      setIsRecording(false);
+    };
+    recognition.onend = () => setIsRecording(false);
+    recognition.onerror = () => setIsRecording(false);
+    recognition.start();
+    setIsRecording(true);
+  };
 
   const handleMatchingClick = (side: "left" | "right", value: string) => {
     if (feedback) return;
@@ -647,6 +675,7 @@ export default function LessonPage() {
                   : currentExercise.type === "reading" ? "READING COMPREHENSION"
                   : currentExercise.type === "theory" ? "GRAMMAR"
                   : currentExercise.type === "vocabulary" ? "VOCABULARY"
+                  : currentExercise.type === "write_synonym" ? "SYNONYMS"
                   : currentExercise.type.replaceAll("_", " ")}
               </span>
               {currentExercise.type !== "vocabulary" && (
@@ -674,12 +703,14 @@ export default function LessonPage() {
                   {currentExercise.translation.question}
                 </p>
               )}
+              {currentExercise.type === "write_synonym" && (
+                <p className="text-sm text-neutral-500 mt-2">
+                  {(language !== null ? uiString("synonym_hint", lang) : "") || "A synonym is a word that means the same, or nearly the same, as another word."}
+                </p>
+              )}
               {currentExercise.type === "reading" && (
                 <p className="text-sm font-medium text-neutral-500 mt-2 italic">
-                  Select all that apply
-                  {uiString("select_all_that_apply", language) && (
-                    <> · {uiString("select_all_that_apply", language)}</>
-                  )}
+                  {(language !== null ? uiString("select_all_that_apply", lang) : "") || "Select all that apply"}
                 </p>
               )}
             </div>
@@ -807,6 +838,29 @@ export default function LessonPage() {
                   </svg>
                 </button>
                 <span className="text-sm font-medium text-neutral-500">Click to listen to the phrase</span>
+              </div>
+            )}
+
+            {currentExercise.type === "listen_and_repeat" && currentExercise.content && (
+              <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!);
+                    utterance.lang = "en-US";
+                    utterance.rate = 0.9;
+                    const voice = pickVoice(currentIndex);
+                    if (voice) utterance.voice = voice;
+                    speechSynthesis.cancel();
+                    speechSynthesis.speak(utterance);
+                  }}
+                  className="shrink-0 w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" width={24} height={24}>
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <span className="text-xl font-semibold text-neutral-800">{currentExercise.content}</span>
               </div>
             )}
 
@@ -954,6 +1008,29 @@ export default function LessonPage() {
                         ))
                       )}
                     </div>
+                  </div>
+                ) : currentExercise.type === "listen_and_repeat" || currentExercise.type === "read_aloud" ? (
+                  <div className="space-y-3">
+                    <button
+                      type="button"
+                      onClick={handleStartRecording}
+                      disabled={!!feedback}
+                      className={`w-full p-4 rounded-xl border-2 font-semibold text-[17px] flex items-center justify-center gap-3 transition-all ${
+                        isRecording
+                          ? "border-red-400 bg-red-50 text-red-600 animate-pulse"
+                          : "border-neutral-100 bg-neutral-50 text-neutral-600 hover:border-[rgb(255,55,1)]"
+                      }`}
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" width={22} height={22}>
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/>
+                      </svg>
+                      {isRecording ? "Listening…" : userAnswer ? "Speak again" : "Tap to speak"}
+                    </button>
+                    {userAnswer && (
+                      <p className="text-[15px] text-neutral-500 text-center">
+                        Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
+                      </p>
+                    )}
                   </div>
                 ) : (
                   <input

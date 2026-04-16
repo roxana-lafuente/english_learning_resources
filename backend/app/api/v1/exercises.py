@@ -175,8 +175,8 @@ def list_exercises(
 
     topic_level = lesson.topic.level
     lang = (
-        _LANG_MAP.get(current_user.native_language)
-        if current_user and current_user.native_language
+        _LANG_MAP.get(current_user.native_language or NativeLanguage.ES)
+        if current_user
         else None
     )
     use_translations = lang is not None and topic_level in _TRANSLATION_LEVELS
@@ -212,8 +212,8 @@ def get_exercise(
         )
 
     lang = (
-        _LANG_MAP.get(current_user.native_language)
-        if current_user and current_user.native_language
+        _LANG_MAP.get(current_user.native_language or NativeLanguage.ES)
+        if current_user
         else None
     )
     t_map = _translation_map(exercise_id, lang, db) if lang else None
