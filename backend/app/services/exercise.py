@@ -19,8 +19,9 @@ def _normalise(text: str) -> str:
 
 
 def _word_list(s: str) -> list[str]:
-    """Lowercase, strip punctuation, split into words."""
-    return re.sub(r"[^\w\s]", "", s.lower()).strip().split()
+    """Lowercase, strip punctuation, split into words. Hyphens count as spaces."""
+    s = re.sub(r"-", " ", s.lower())
+    return re.sub(r"[^\w\s]", "", s).strip().split()
 
 
 def _validate_fill_gap(user_answer: str, exercise: Exercise) -> bool:
@@ -151,16 +152,11 @@ def _validate_read_aloud(user_answer: str, exercise: Exercise) -> bool:
     """
     User reads the displayed sentence aloud; the frontend sends the speech-to-text
     transcription as the answer (read-only on the client).
-    Punctuation-insensitive, case-insensitive comparison.
+    Punctuation-insensitive, case-insensitive, whitespace-collapsed comparison.
     """
     assert exercise.correct_answer is not None
-    import re
-
-    def strip_punctuation(s: str) -> str:
-        return re.sub(r"[^\w\s]", "", s)
-
-    return strip_punctuation(_normalise(user_answer)) == strip_punctuation(
-        _normalise(exercise.correct_answer)
+    return " ".join(_word_list(user_answer)) == " ".join(
+        _word_list(exercise.correct_answer)
     )
 
 
@@ -186,16 +182,11 @@ def _validate_listen_and_fill_gap(user_answer: str, exercise: Exercise) -> bool:
 def _validate_listen_and_repeat(user_answer: str, exercise: Exercise) -> bool:
     """
     User speaks the phrase aloud; the frontend sends the speech-to-text transcription.
-    Same normalisation as listen_and_type: punctuation-insensitive, case-insensitive.
+    Punctuation-insensitive, case-insensitive, whitespace-collapsed comparison.
     """
     assert exercise.correct_answer is not None
-    import re
-
-    def strip_punctuation(s: str) -> str:
-        return re.sub(r"[^\w\s]", "", s)
-
-    return strip_punctuation(_normalise(user_answer)) == strip_punctuation(
-        _normalise(exercise.correct_answer)
+    return " ".join(_word_list(user_answer)) == " ".join(
+        _word_list(exercise.correct_answer)
     )
 
 

@@ -457,6 +457,11 @@ class TestListenAndRepeat:
         ex = _exercise(self.TYPE, "Good morning")
         assert validate_answer("good morning", ex) is True
 
+    def test_hyphenated_heard_matches_spaced_answer(self):
+        # Speech recognition may return "bye-bye"; expected answer is "bye bye".
+        ex = _exercise(self.TYPE, "bye bye")
+        assert validate_answer("bye-bye", ex) is True
+
 
 # ---------------------------------------------------------------------------
 # write_opposite

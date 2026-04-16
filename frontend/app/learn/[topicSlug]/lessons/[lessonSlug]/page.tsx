@@ -1274,7 +1274,7 @@ export default function LessonPage() {
                 </>
               ) : (
                 <>
-                  <div className={`p-6 rounded-2xl mb-6 ${feedback.is_correct ? "bg-emerald-50 border-2 border-emerald-100" : "bg-red-50 border-2 border-red-100"}`}>
+                  <div className={`p-6 rounded-2xl mb-2 ${feedback.is_correct ? "bg-emerald-50 border-2 border-emerald-100" : "bg-red-50 border-2 border-red-100"}`}>
                     <div className="flex items-start gap-4 mb-4">
                       <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${feedback.is_correct ? "bg-emerald-100 text-emerald-600" : "bg-red-100 text-red-600"}`}>
                         {feedback.is_correct ? (
@@ -1305,6 +1305,9 @@ export default function LessonPage() {
                       </div>
                     )}
                   </div>
+                  <p className="text-center text-sm text-neutral-400 mb-4">
+                    Exercise {currentIndex + 1} of {exercises.length}
+                  </p>
                   <button
                     type="button"
                     onClick={handleNext}
