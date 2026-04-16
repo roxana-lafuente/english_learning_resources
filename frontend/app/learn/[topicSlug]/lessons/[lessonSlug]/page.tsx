@@ -49,6 +49,9 @@ const UI_STRINGS: Record<string, Record<string, string>> = {
     en: "An antonym is a word that means the opposite of another word.",
     es: "Un antónimo es una palabra que significa lo contrario de otra palabra.",
   },
+  was_this_helpful: {
+    es: "¿Fue útil este ejercicio?",
+  },
 };
 
 function uiString(key: string, language: string | null): string {
@@ -498,7 +501,7 @@ export default function LessonPage() {
   const ExerciseThumbs = () =>
     exerciseVoted ? null : (
       <div className="flex items-center justify-center gap-2 mt-4">
-        <span className="text-[13px] text-neutral-800 font-medium mr-1">Was this helpful?</span>
+        <span className="text-[13px] text-neutral-800 font-medium mr-1">{uiString("was_this_helpful", lang) || "Was this helpful?"}</span>
         <button
           type="button"
           onClick={() => voteOnExercise(true)}

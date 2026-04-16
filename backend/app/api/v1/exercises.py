@@ -260,9 +260,19 @@ def submit_answer(
     award_exercise(current_user, db)
     db.commit()
 
+    lang = (
+        _LANG_MAP.get(current_user.native_language)
+        if current_user and current_user.native_language
+        else None
+    )
+    explanation = exercise.explanation
+    if lang:
+        t_map = _translation_map(exercise_id, lang, db)
+        explanation = t_map.get("explanation") or explanation
+
     return SubmitAnswerOut(
         is_correct=is_correct,
         correct_answer=exercise.correct_answer,
-        explanation=exercise.explanation,
+        explanation=explanation,
         hint=exercise.hint if not is_correct else None,
     )

@@ -1515,6 +1515,89 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Introductions": [
             {
+                "order_index": -3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "to be",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "Use to be to describe yourself or others.",
+                    "example": "I am a developer. She is my manager.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "ser / estar",
+                            "meaning": "Usa to be para describir a ti mismo o a otros.",
+                            "example": "I am a developer. She is my manager.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": -2.0,
+                "type": ExerciseType.THEORY,
+                "question": 'Why is "to be" special?',
+                "content": (
+                    "In English, most verbs have **one form** for all pronouns.\n\n"
+                    "For example: I work, you work, he works... only a small change at the end.\n\n"
+                    "But ***to be*** is an exception. It has **three completely different forms** "
+                    "in the present simple: ***am***, ***is***, and ***are***."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": '¿Por qué "to be" es especial?',
+                        "content": (
+                            "En inglés, la mayoría de los verbos tienen **una sola forma** para todos los pronombres.\n\n"
+                            "Por ejemplo: I work, you work, he works... solo cambia un poco al final.\n\n"
+                            "Pero ***to be*** es una excepción. Tiene **tres formas completamente diferentes** "
+                            "en el presente simple: ***am***, ***is*** y ***are***."
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": -1.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each pronoun with the correct form of 'to be'.",
+                "options": {
+                    "pairs": [
+                        {"left": "I", "right": "am"},
+                        {"left": "you", "right": "are"},
+                        {"left": "she", "right": "is"},
+                        {"left": "we", "right": "are"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Relaciona cada pronombre con la forma correcta de 'to be'.",
+                    }
+                },
+            },
+            {
+                "order_index": 0.5,
+                "type": ExerciseType.THEORY,
+                "question": "How to remember the forms of 'to be'",
+                "content": (
+                    "Here is a simple way to remember:\n\n"
+                    "***I*** is the only pronoun that uses ***am***. No other pronoun uses it.\n\n"
+                    "***He***, ***she*** and ***it*** always use ***is***.\n\n"
+                    "***You***, ***we*** and ***they*** all use ***are***."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "Cómo recordar las formas de 'to be'",
+                        "content": (
+                            "Una forma sencilla de recordarlo:\n\n"
+                            "***I*** es el único pronombre que usa ***am***. Ningún otro lo usa.\n\n"
+                            "***He***, ***she*** e ***it*** siempre usan ***is***.\n\n"
+                            "***You***, ***we*** y ***they*** usan todos ***are***."
+                        ),
+                    }
+                },
+            },
+            {
                 "order_index": 1.0,
                 "type": ExerciseType.THEORY,
                 "question": 'The verb "to be"',
