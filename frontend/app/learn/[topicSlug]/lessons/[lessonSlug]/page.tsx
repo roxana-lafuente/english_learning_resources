@@ -45,6 +45,10 @@ const UI_STRINGS: Record<string, Record<string, string>> = {
   synonym_hint: {
     es: "Un sinónimo es una palabra que significa lo mismo, o casi lo mismo, que otra palabra.",
   },
+  antonym_hint: {
+    en: "An antonym is a word that means the opposite of another word.",
+    es: "Un antónimo es una palabra que significa lo contrario de otra palabra.",
+  },
 };
 
 function uiString(key: string, language: string | null): string {
@@ -657,7 +661,7 @@ export default function LessonPage() {
               <div className="w-full h-1.5 bg-white rounded-full border border-[#f8d7cc] overflow-hidden">
                 <div
                   className="h-full bg-[rgb(255,55,1)] transition-all duration-500"
-                  style={{ width: `${((currentIndex + 1) / exercises.length) * 100}%` }}
+                  style={{ width: `${(currentIndex / exercises.length) * 100}%` }}
                 />
               </div>
             </div>
@@ -676,6 +680,7 @@ export default function LessonPage() {
                   : currentExercise.type === "theory" ? "GRAMMAR"
                   : currentExercise.type === "vocabulary" ? "VOCABULARY"
                   : currentExercise.type === "write_synonym" ? "SYNONYMS"
+                  : currentExercise.type === "write_opposite" ? "ANTONYMS"
                   : currentExercise.type.replaceAll("_", " ")}
               </span>
               {currentExercise.type !== "vocabulary" && (
@@ -706,6 +711,11 @@ export default function LessonPage() {
               {currentExercise.type === "write_synonym" && (
                 <p className="text-sm text-neutral-500 mt-2">
                   {(language !== null ? uiString("synonym_hint", lang) : "") || "A synonym is a word that means the same, or nearly the same, as another word."}
+                </p>
+              )}
+              {currentExercise.type === "write_opposite" && (
+                <p className="text-sm text-neutral-500 mt-2">
+                  {(language !== null ? uiString("antonym_hint", lang) : "") || uiString("antonym_hint", "en")}
                 </p>
               )}
               {currentExercise.type === "reading" && (
