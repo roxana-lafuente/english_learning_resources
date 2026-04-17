@@ -1665,6 +1665,166 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     }
                 },
             },
+            {
+                "order_index": 43.5,
+                "type": ExerciseType.VOCABULARY,
+                "question": "there",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "Use 'there' to say that something exists.",
+                    "example": "There is a developer on my team.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "there (hay)",
+                            "meaning": "Usa 'there' para decir que algo existe.",
+                            "example": "There is a developer on my team.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 44.0,
+                "type": ExerciseType.THEORY,
+                "question": "There is and there are",
+                "content": (
+                    "Use 'there is' for one thing (singular).\n"
+                    "Use 'there are' for more than one (plural).\n\n"
+                    "there is 1 developer\n"
+                    "there are 2 developers"
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "There is y there are",
+                        "content": (
+                            "Usa 'there is' para una cosa (singular).\n"
+                            "Usa 'there are' para más de una (plural).\n\n"
+                            "there is 1 developer\n"
+                            "there are 2 developers"
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 45.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each phrase with singular or plural.",
+                "options": {
+                    "pairs": [
+                        {"left": "there is", "right": "singular"},
+                        {"left": "there are", "right": "plural"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Relaciona cada frase con singular o plural.",
+                    }
+                },
+            },
+            {
+                "order_index": 46.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "there _______ 1 developer",
+                "correct_answer": "is",
+                "explanation": "Use 'there is' with singular (1 person or thing).",
+                "translations": {
+                    "es": {"question": "there _______ 1 developer"},
+                },
+            },
+            {
+                "order_index": 47.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "There _______ 2 developers in my team.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "is"},
+                        {"key": "b", "text": "are"},
+                        {"key": "c", "text": "am"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": "Use 'there are' with plural (2 or more).",
+                "translations": {
+                    "es": {
+                        "question": "There _______ 2 developers en mi equipo.",
+                    }
+                },
+            },
+            {
+                "order_index": 48.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Rewrite to singular.",
+                "content": "There are 2 developers in my team.",
+                "correct_answer": "There is 1 developer in my team.",
+                "explanation": "Change 'there are' to 'there is' and use the singular form.",
+                "translations": {
+                    "es": {"question": "Reescribe en singular."},
+                },
+            },
+            {
+                "order_index": 49.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match 'there is' or 'there are' to each phrase.",
+                "options": {
+                    "pairs": [
+                        {"left": "there is", "right": "1 product manager"},
+                        {"left": "there are", "right": "2 developers"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Relaciona 'there is' o 'there are' con cada frase.",
+                    }
+                },
+            },
+            {
+                "order_index": 50.0,
+                "type": ExerciseType.THEORY,
+                "question": "Showing ownership",
+                "content": (
+                    "Add 's to a name to show that something belongs to that person.\n\n"
+                    "Roxana's computer\n"
+                    "Carlos's team\n"
+                    "the manager's laptop"
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "Mostrar pertenencia",
+                        "content": (
+                            "Añade 's a un nombre para indicar que algo pertenece a esa persona.\n\n"
+                            "Roxana's computer\n"
+                            "Carlos's team\n"
+                            "the manager's laptop"
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 51.0,
+                "type": ExerciseType.READING,
+                "question": "True or false: There are 5 developers in Roxana's team.",
+                "content": (
+                    "Hello, I am Roxana. I am a software developer. "
+                    "There are 2 developers in my team: one frontend and one backend. "
+                    "I am the backend developer."
+                ),
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "True"},
+                        {"key": "b", "text": "False"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": "There are 2 developers in Roxana's team, not 5.",
+                "translations": {
+                    "es": {
+                        "question": "Verdadero o falso: Hay 5 desarrolladores en el equipo de Roxana.",
+                    }
+                },
+            },
         ],
         "Introductions": [
             {
