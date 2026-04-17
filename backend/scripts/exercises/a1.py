@@ -3398,13 +3398,10 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 18.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
-                "question": "Listen and type what you hear.",
                 "content": "There are 2 developers in the team.",
                 "correct_answer": "There are 2 developers in the team.",
                 "explanation": 'Use "There are" with a plural noun.',
-                "translations": {
-                    "es": {"question": "Escucha y escribe lo que oyes."},
-                },
+                "translations": {},
             },
             {
                 "order_index": 19.0,
@@ -4321,12 +4318,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 15.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
-                "question": "Listen and type what you hear.",
                 "content": "The timeline looks good.",
                 "correct_answer": "The timeline looks good.",
-                "translations": {
-                    "es": {"question": "Escucha y escribe lo que oyes."},
-                },
+                "translations": {},
             },
             {
                 "order_index": 16.0,
@@ -4514,14 +4508,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 27.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
-                "question": "Listen and type: 'There is a rollout at 5pm.'",
                 "content": "There is a rollout at 5pm.",
                 "correct_answer": "There is a rollout at 5pm.",
-                "translations": {
-                    "es": {
-                        "question": "Escucha y escribe: 'There is a rollout at 5pm.'"
-                    },
-                },
+                "translations": {},
             },
         ],
         "Talking to colleagues": [
@@ -5430,12 +5419,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
-                "question": "Listen and type what you hear.",
                 "content": "I code every day.",
                 "correct_answer": "I code every day.",
-                "translations": {
-                    "es": {"question": "Escucha y escribe lo que oyes."},
-                },
+                "translations": {},
             },
         ],
         "My routine": [
@@ -5505,13 +5491,10 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
-                "question": "Listen and type what you hear.",
                 "content": "I finish work at 5pm.",
                 "correct_answer": "I finish work at 5pm.",
                 "explanation": 'The sentence is: "I finish work at 5pm."',
-                "translations": {
-                    "es": {"question": "Escucha y escribe lo que oyes."},
-                },
+                "translations": {},
             },
             {
                 "order_index": 4.0,
@@ -5731,14 +5714,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
-                "question": "Listen and type: 'The QAs always find bugs before the release.'",
                 "content": "The QAs always find bugs before the release.",
                 "correct_answer": "The QAs always find bugs before the release.",
-                "translations": {
-                    "es": {
-                        "question": "Escucha y escribe: 'The QAs always find bugs before the release.'"
-                    },
-                },
+                "translations": {},
             },
         ],
     },
@@ -6559,6 +6537,37 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {"question": "¿El miembro del equipo necesita ayuda?"},
                 },
             },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "There is one blocker.",
+                "translations": {},
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "There are one blocker.",
+                "correct_answer": "There is one blocker.",
+                "explanation": '"One blocker" is singular, so use "there is", not "there are".',
+                "translations": {},
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "There _____ two blockers today.",
+                "correct_answer": "are",
+                "explanation": '"Two blockers" is plural, so use "there are".',
+                "translations": {
+                    "es": {"question": "There _____ two blockers hoy."},
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "content": "There are two blockers today.",
+                "correct_answer": "There are two blockers today.",
+                "translations": {},
+            },
         ],
         "No blockers": [
             {
@@ -6688,6 +6697,40 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'The message says "There are no blockers."',
                 "translations": {
                     "es": {"question": "¿Hay bloqueos?"},
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "There are no blockers.",
+                "translations": {},
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "There is no blockers.",
+                "correct_answer": "There are no blockers.",
+                "explanation": '"Blockers" is plural, so use "there are", not "there is".',
+                "translations": {},
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud.",
+                "content": "Everything is fine. There are no blockers today.",
+                "correct_answer": "Everything is fine. There are no blockers today.",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta."},
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Everything _____ fine. There are no blockers.",
+                "correct_answer": "is",
+                "explanation": '"Everything" is singular (it), so use "is".',
+                "translations": {
+                    "es": {"question": "Everything _____ bien. There are no blockers."},
                 },
             },
         ],
@@ -6836,6 +6879,37 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {"question": "¿La persona pide ayuda?"},
                 },
             },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Can somebody help me?",
+                "translations": {},
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud.",
+                "content": "I have a problem. Can you help me?",
+                "correct_answer": "I have a problem. Can you help me.",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta."},
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Do she need help?",
+                "correct_answer": "Does she need help?",
+                "explanation": 'Use "does" with he/she/it. The verb loses its -s: "need", not "needs".',
+                "translations": {},
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "content": "Do you have a problem with your code?",
+                "correct_answer": "Do you have a problem with your code?",
+                "translations": {},
+            },
         ],
         "Is there any blocker?": [
             {
@@ -6981,6 +7055,37 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {"question": "¿La persona hace una pregunta?"},
                 },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Are there any blockers today?",
+                "translations": {},
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud.",
+                "content": "Is there a problem with the build?",
+                "correct_answer": "Is there a problem with the build.",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta."},
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Are there some blockers?",
+                "correct_answer": "Are there any blockers?",
+                "explanation": 'In questions, use "any" with plural nouns, not "some".',
+                "translations": {},
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "content": "Are there any blockers today?",
+                "correct_answer": "Are there any blockers today?",
+                "translations": {},
             },
         ],
         "Asking for help": [
@@ -7149,6 +7254,37 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {"question": "¿Qué es verdad?"},
                 },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I need help with this bug.",
+                "translations": {},
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud.",
+                "content": "How bad is the problem? Can you fix it?",
+                "correct_answer": "How bad is the problem. Can you fix it.",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta."},
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I needs help with the deployment.",
+                "correct_answer": "I need help with the deployment.",
+                "explanation": '"I" does not take -s. Use "need", not "needs".',
+                "translations": {},
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "content": "She needs help with the tests.",
+                "correct_answer": "She needs help with the tests.",
+                "translations": {},
             },
         ],
     },

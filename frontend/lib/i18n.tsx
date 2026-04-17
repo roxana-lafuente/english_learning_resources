@@ -1213,6 +1213,7 @@ const EXERCISE_STRINGS = {
     instructionTypeAnswer: "Type your answer here...",
     instructionFillTheGap: "Complete the gap with the missing word.",
     instructionListenAndRepeat: "Listen and repeat what you hear.",
+    instructionListenAndType: "Listen and type what you hear.",
   },
   es: {
     // Type badges
@@ -1244,6 +1245,7 @@ const EXERCISE_STRINGS = {
     instructionTypeAnswer: "Escribe tu respuesta aquí...",
     instructionFillTheGap: "Completa el hueco con la palabra que falta.",
     instructionListenAndRepeat: "Escucha y repite lo que oyes.",
+    instructionListenAndType: "Escucha y escribe lo que oyes.",
   },
 } as const;
 

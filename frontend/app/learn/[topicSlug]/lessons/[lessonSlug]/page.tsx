@@ -811,7 +811,7 @@ export default function LessonPage() {
                   : currentExercise.type === "sentence_transformation" ? exT.badgeSentenceTransformation
                   : (currentExercise.type as string).replaceAll("_", " ")}
               </span>
-              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && currentExercise.type !== "fill_gap" && currentExercise.type !== "reorder_words" && currentExercise.type !== "listen_and_repeat" && (
+              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && currentExercise.type !== "fill_gap" && currentExercise.type !== "reorder_words" && currentExercise.type !== "listen_and_repeat" && currentExercise.type !== "listen_and_type" && (
                 <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
                   {currentExercise.type === "multiple_choice"
                     ? currentExercise.question.split(/(_+)/).map((part, i) =>
@@ -820,6 +820,11 @@ export default function LessonPage() {
                           : part
                       )
                     : currentExercise.question}
+                </h2>
+              )}
+              {currentExercise.type === "listen_and_type" && (
+                <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
+                  {exT.instructionListenAndType}
                 </h2>
               )}
               {currentExercise.type === "listen_and_repeat" && (
