@@ -811,7 +811,7 @@ export default function LessonPage() {
                   : currentExercise.type === "sentence_transformation" ? exT.badgeSentenceTransformation
                   : (currentExercise.type as string).replaceAll("_", " ")}
               </span>
-              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && currentExercise.type !== "fill_gap" && currentExercise.type !== "reorder_words" && (
+              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && currentExercise.type !== "fill_gap" && currentExercise.type !== "reorder_words" && currentExercise.type !== "listen_and_repeat" && (
                 <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
                   {currentExercise.type === "multiple_choice"
                     ? currentExercise.question.split(/(_+)/).map((part, i) =>
@@ -821,6 +821,31 @@ export default function LessonPage() {
                       )
                     : currentExercise.question}
                 </h2>
+              )}
+              {currentExercise.type === "listen_and_repeat" && (
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const text = (currentExercise.question ?? "").toLowerCase();
+                      const utterance = new SpeechSynthesisUtterance(text);
+                      utterance.lang = "en-US";
+                      utterance.rate = 0.9;
+                      const voice = pickVoice(currentIndex);
+                      if (voice) utterance.voice = voice;
+                      speechSynthesis.cancel();
+                      speechSynthesis.speak(utterance);
+                    }}
+                    className="shrink-0 w-14 h-14 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" width={24} height={24}>
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+                  <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
+                    {exT.instructionListenAndRepeat}
+                  </h2>
+                </div>
               )}
               {currentExercise.type === "error_correction" && (
                 <p className="text-[15px] text-neutral-500 mt-2">
@@ -1007,38 +1032,24 @@ export default function LessonPage() {
             )}
 
             {currentExercise.type === "listen_and_repeat" && (
-              <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const text = (currentExercise.question ?? currentExercise.content ?? "").toLowerCase();
-                    const utterance = new SpeechSynthesisUtterance(text);
-                    utterance.lang = "en-US";
-                    utterance.rate = 0.9;
-                    const voice = pickVoice(currentIndex);
-                    if (voice) utterance.voice = voice;
-                    speechSynthesis.cancel();
-                    speechSynthesis.speak(utterance);
-                  }}
-                  className="shrink-0 w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor" width={24} height={24}>
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </button>
-                <span className="flex-1 text-xl font-semibold text-neutral-800">{currentExercise.question ?? currentExercise.content}</span>
+              <div className="mb-8 flex flex-col items-center gap-3">
                 <button
                   type="button"
                   onClick={handleStartRecording}
                   disabled={!!feedback}
-                  className={`ml-auto shrink-0 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${
+                  className={`shrink-0 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${
                     isRecording ? "bg-red-500 animate-pulse" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
                   }`}
                 >
-                  <svg viewBox="0 0 24 24" fill="white" width={22} height={22}>
+                  <svg viewBox="0 0 24 24" fill="white" width={24} height={24}>
                     <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/>
                   </svg>
                 </button>
+                {userAnswer && (
+                  <p className="text-[15px] text-neutral-500">
+                    Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
+                  </p>
+                )}
               </div>
             )}
 
@@ -1263,13 +1274,10 @@ export default function LessonPage() {
                       )}
                     </div>
                   </div>
-                ) : currentExercise.type === "listen_and_repeat" || currentExercise.type === "read_aloud" ? (
+                ) : currentExercise.type === "listen_and_repeat" ? null
+                : currentExercise.type === "read_aloud" ? (
                   <div>
-                    {userAnswer && (
-                      <p className="text-[15px] text-neutral-500">
-                        Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
-                      </p>
-                    )}
+                    <p className="text-lg text-neutral-700">{currentExercise.content ?? currentExercise.question}</p>
                   </div>
                 ) : currentExercise.type === "fill_gap" || currentExercise.type === "listen_and_fill_gap" ? (
                   <div className="flex flex-col" style={{ gap: "15px" }}>

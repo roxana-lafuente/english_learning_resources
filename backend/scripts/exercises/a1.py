@@ -27,7 +27,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat.",
                 "content": "Hello.",
                 "correct_answer": "hello",
                 "explanation": '"Hello" is a standard greeting in English.',
@@ -486,7 +485,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'Bye bye.'",
                 "content": "Bye bye.",
                 "correct_answer": "bye bye",
                 "explanation": '"Bye bye" is an informal farewell.',
@@ -497,7 +495,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 17.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'See you.'",
                 "content": "See you.",
                 "correct_answer": "see you",
                 "explanation": '"See you" is a casual farewell.',
@@ -508,7 +505,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 19.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'See you later.'",
                 "content": "See you later.",
                 "correct_answer": "see you later",
                 "explanation": '"See you later" means you will meet again soon.',
@@ -519,7 +515,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 10.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'Good evening.'",
                 "content": "Good evening.",
                 "correct_answer": "good evening",
                 "explanation": '"Good evening" is used to greet someone in the evening.',
@@ -530,7 +525,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'Good night.'",
                 "content": "Good night.",
                 "correct_answer": "good night",
                 "explanation": '"Good night" is used to say goodbye at night.',
@@ -666,7 +660,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -29.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'I'.",
                 "content": "I",
                 "correct_answer": "I",
                 "explanation": '"I" is the first person singular pronoun.',
@@ -696,7 +689,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -28.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'You'.",
                 "content": "You",
                 "correct_answer": "you",
                 "explanation": '"You" is used to address one person or a group.',
@@ -737,7 +729,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -27.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'He'.",
                 "content": "He",
                 "correct_answer": "he",
                 "explanation": '"He" is used for one man.',
@@ -778,7 +769,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -26.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'She'.",
                 "content": "She",
                 "correct_answer": "she",
                 "explanation": '"She" is used for one woman.',
@@ -819,7 +809,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -25.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'It'.",
                 "content": "It",
                 "correct_answer": "it",
                 "explanation": '"It" is used for a thing or an idea.',
@@ -849,7 +838,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -24.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'We'.",
                 "content": "We",
                 "correct_answer": "we",
                 "explanation": '"We" is used for yourself and other people.',
@@ -890,7 +878,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -23.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Listen and repeat: 'They'.",
                 "content": "They",
                 "correct_answer": "they",
                 "explanation": '"They" is used for more than one person or thing.',
@@ -3239,7 +3226,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Welcome to the team!",
+                "correct_answer": "Welcome to the team!",
                 "translations": {},
             },
             {
@@ -3402,7 +3389,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "The onboarding is two weeks.",
+                "correct_answer": "The onboarding is two weeks.",
                 "translations": {},
             },
             {
@@ -3582,7 +3569,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 19.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
-                "question": "Where is the code documentation?",
+                "correct_answer": "Where is the code documentation?",
                 "translations": {},
             },
             {
