@@ -15,9 +15,14 @@ from app.services.exercise import validate_answer
 
 
 def _exercise(
-    type: ExerciseType, correct_answer: str, content: str | None = None
+    type: ExerciseType,
+    correct_answer: str,
+    content: str | None = None,
+    options: dict | None = None,
 ) -> SimpleNamespace:
-    return SimpleNamespace(type=type, correct_answer=correct_answer, content=content)
+    return SimpleNamespace(
+        type=type, correct_answer=correct_answer, content=content, options=options
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -173,6 +178,18 @@ class TestListenAndType:
         ex = _exercise(self.TYPE, "The pull request is ready for review")
         assert validate_answer("The pull request is ready for review now", ex) is False
 
+    def test_contraction_dont_accepted_for_do_not(self):
+        ex = _exercise(self.TYPE, "I do not know the answer.")
+        assert validate_answer("I don't know the answer.", ex) is True
+
+    def test_contraction_do_not_accepted_for_dont(self):
+        ex = _exercise(self.TYPE, "I don't know the answer.")
+        assert validate_answer("I do not know the answer.", ex) is True
+
+    def test_contraction_doesnt_accepted_for_does_not(self):
+        ex = _exercise(self.TYPE, "She does not work on weekends.")
+        assert validate_answer("She doesn't work on weekends.", ex) is True
+
 
 # ---------------------------------------------------------------------------
 # reorder_words
@@ -316,6 +333,18 @@ class TestErrorCorrection:
     def test_wrong_correction_fails(self):
         ex = _exercise(self.TYPE, "She says hello to her colleague.")
         assert validate_answer("She said hello to her colleague.", ex) is False
+
+    def test_contraction_dont_accepted(self):
+        ex = _exercise(self.TYPE, "I do not understand the ticket.")
+        assert validate_answer("I don't understand the ticket.", ex) is True
+
+    def test_contraction_isnt_accepted(self):
+        ex = _exercise(self.TYPE, "She is not the team lead.")
+        assert validate_answer("She isn't the team lead.", ex) is True
+
+    def test_contraction_im_accepted(self):
+        ex = _exercise(self.TYPE, "I am the new developer.")
+        assert validate_answer("I'm the new developer.", ex) is True
 
 
 # ---------------------------------------------------------------------------

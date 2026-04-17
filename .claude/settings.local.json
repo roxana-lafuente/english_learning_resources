@@ -101,7 +101,9 @@
       "Bash(awk 'NR>=1097' /Users/rlafuente/Code/linguae-v2/backend/scripts/exercises/a1.py)",
       "Bash(awk 'NR>=7 && NR<653 && /order_index/' /Users/rlafuente/Code/linguae-v2/backend/scripts/exercises/a1.py)",
       "Bash(awk 'NR>=7 && NR<653 && /\"question\":/' /Users/rlafuente/Code/linguae-v2/backend/scripts/exercises/a1.py)",
-      "Bash(awk:*)"
+      "Bash(awk:*)",
+      "Bash(git -C /Users/rlafuente/Code/linguae-v2/backend stash)",
+      "Bash(git -C /Users/rlafuente/Code/linguae-v2/backend stash pop)"
     ]
   }
 }

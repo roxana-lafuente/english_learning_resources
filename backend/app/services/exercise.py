@@ -63,7 +63,7 @@ def _normalise_speech(text: str) -> str:
       3. Apply compound-word fixes ("on boarding" → "onboarding").
     Applied symmetrically to both sides so the dict doesn't need to be exhaustive.
     """
-    s = re.sub(r"[^\w\s]", "", text.lower())
+    s = _expand_contractions(re.sub(r"[^\w\s]", "", text.lower()))
     s = re.sub(r"\s+", " ", s).strip()
     for split_form, compound in _SR_COMPOUNDS.items():
         s = s.replace(split_form, compound)
@@ -84,13 +84,74 @@ def _speech_match(user_answer: str, correct_answer: str) -> bool:
     return ratio >= _SIMILARITY_THRESHOLD
 
 
+# ---------------------------------------------------------------------------
+# Contraction expansion — applied symmetrically to both sides so that
+# "don't" and "do not" are always treated as equivalent.
+# ---------------------------------------------------------------------------
+
+_CONTRACTIONS: dict[str, str] = {
+    "don't": "do not",
+    "doesn't": "does not",
+    "didn't": "did not",
+    "isn't": "is not",
+    "aren't": "are not",
+    "wasn't": "was not",
+    "weren't": "were not",
+    "can't": "cannot",
+    "couldn't": "could not",
+    "won't": "will not",
+    "wouldn't": "would not",
+    "shouldn't": "should not",
+    "hasn't": "has not",
+    "haven't": "have not",
+    "hadn't": "had not",
+    "i'm": "i am",
+    "you're": "you are",
+    "he's": "he is",
+    "she's": "she is",
+    "it's": "it is",
+    "we're": "we are",
+    "they're": "they are",
+    "that's": "that is",
+    "there's": "there is",
+    "what's": "what is",
+    "who's": "who is",
+    "i've": "i have",
+    "you've": "you have",
+    "we've": "we have",
+    "they've": "they have",
+    "i'll": "i will",
+    "you'll": "you will",
+    "he'll": "he will",
+    "she'll": "she will",
+    "we'll": "we will",
+    "they'll": "they will",
+    "i'd": "i would",
+    "you'd": "you would",
+    "he'd": "he would",
+    "she'd": "she would",
+    "we'd": "we would",
+    "they'd": "they would",
+}
+
+# Build a single regex that matches any contraction at a word boundary.
+_CONTRACTION_RE = re.compile(
+    r"\b(" + "|".join(re.escape(k) for k in _CONTRACTIONS) + r")\b"
+)
+
+
+def _expand_contractions(text: str) -> str:
+    """Expand contractions in already-lowercased text."""
+    return _CONTRACTION_RE.sub(lambda m: _CONTRACTIONS[m.group(0)], text)
+
+
 def _normalise(text: str) -> str:
-    return text.strip().lower()
+    return _expand_contractions(text.strip().lower())
 
 
 def _word_list(s: str) -> list[str]:
-    """Lowercase, strip punctuation, split into words. Hyphens count as spaces."""
-    s = re.sub(r"-", " ", s.lower())
+    """Lowercase, expand contractions, strip punctuation, split into words."""
+    s = _expand_contractions(re.sub(r"-", " ", s.lower()))
     return re.sub(r"[^\w\s]", "", s).strip().split()
 
 

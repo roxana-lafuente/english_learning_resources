@@ -3655,25 +3655,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
         "Meeting the new colleague": [
             {
-                "order_index": 1.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "what",
-                "options": {
-                    "word_type": "pronoun",
-                    "meaning": "Use what to ask for information about a thing or a person.",
-                    "example": "What is your name?",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "qué",
-                            "meaning": "Usa what para pedir información sobre algo o alguien.",
-                            "example": "What is your name?",
-                        }
-                    },
-                },
-            },
-            {
                 "order_index": 2.0,
                 "type": ExerciseType.THEORY,
                 "question": 'Forming questions with the verb "to be"',
@@ -3789,6 +3770,271 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {"question": "¿Qué es verdad sobre Anna?"},
                 },
             },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "_____ are you from? I am from Spain.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Where"},
+                        {"key": "b", "text": "How long"},
+                        {"key": "c", "text": "How much"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Use "Where" to ask about a place or origin.',
+                "translations": {
+                    "es": {
+                        "question": "_____ eres? Soy de España.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "Where"},
+                                {"key": "b", "text": "How long"},
+                                {"key": "c", "text": "How much"},
+                            ]
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.THEORY,
+                "question": "This, that, these, those",
+                "content": "Use **this is** and **these are** for things that are close. Use **that is** and **those are** for things that are far away.\n\n**This** and **that** are singular. **These** and **those** are plural.",
+                "options": {
+                    "table": [
+                        ["", "Singular", "Plural"],
+                        ["Close", "This is my laptop.", "These are my files."],
+                        [
+                            "Far",
+                            "That is the server room.",
+                            "Those are the meeting rooms.",
+                        ],
+                    ],
+                    "examples": [
+                        {"sentence": "This is my desk.", "note": "close, singular"},
+                        {
+                            "sentence": "These are my colleagues.",
+                            "note": "close, plural",
+                        },
+                        {"sentence": "That is the manager.", "note": "far, singular"},
+                        {
+                            "sentence": "Those are the new developers.",
+                            "note": "far, plural",
+                        },
+                    ],
+                },
+                "translations": {
+                    "es": {
+                        "question": "This, that, these, those",
+                        "content": "Usa **this is** y **these are** para cosas cercanas. Usa **that is** y **those are** para cosas lejanas.\n\n**This** y **that** son singulares. **These** y **those** son plurales.",
+                        "options": {
+                            "table": [
+                                ["", "Singular", "Plural"],
+                                ["Cerca", "This is my laptop.", "These are my files."],
+                                [
+                                    "Lejos",
+                                    "That is the server room.",
+                                    "Those are the meeting rooms.",
+                                ],
+                            ],
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 9.5,
+                "type": ExerciseType.VOCABULARY,
+                "question": "close",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Near in distance. Use this and these for things that are close.",
+                    "example": "This is my desk. It is close.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "cerca / cercano",
+                            "meaning": "Próximo en distancia. Usa this y these para cosas cercanas.",
+                            "example": "This is my desk. It is close.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 9.6,
+                "type": ExerciseType.VOCABULARY,
+                "question": "far",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Not near in distance. Use that and those for things that are far.",
+                    "example": "That is the server room. It is far.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "lejos / lejano",
+                            "meaning": "No próximo en distancia. Usa that y those para cosas lejanas.",
+                            "example": "That is the server room. It is far.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "What is your name?",
+                "translations": {},
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each expression to the correct noun.",
+                "options": {
+                    "pairs": [
+                        {"left": "That is", "right": "the computer"},
+                        {"left": "Those are", "right": "the computers"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Relaciona cada expresión con el sustantivo correcto.",
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Welcome to the team! This _____ your desk.",
+                "correct_answer": "is",
+                "explanation": 'Use "is" with "this" — singular and close.',
+                "translations": {
+                    "es": {"question": "¡Bienvenido al equipo! This _____ your desk."},
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each word to close or far.",
+                "options": {
+                    "pairs": [
+                        {"left": "this", "right": "close"},
+                        {"left": "these", "right": "close"},
+                        {"left": "that", "right": "far"},
+                        {"left": "those", "right": "far"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Relaciona cada palabra con cerca o lejos.",
+                        "options": {
+                            "pairs": [
+                                {"left": "this", "right": "cerca"},
+                                {"left": "these", "right": "cerca"},
+                                {"left": "that", "right": "lejos"},
+                                {"left": "those", "right": "lejos"},
+                            ]
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each expression to its meaning.",
+                "options": {
+                    "pairs": [
+                        {"left": "There is", "right": "one thing exists"},
+                        {"left": "There are", "right": "multiple things exist"},
+                        {"left": "This is", "right": "one thing, close"},
+                        {"left": "These are", "right": "multiple things, close"},
+                        {"left": "That is", "right": "one thing, far"},
+                        {"left": "Those are", "right": "multiple things, far"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Relaciona cada expresión con su significado.",
+                        "options": {
+                            "pairs": [
+                                {"left": "There is", "right": "existe una cosa"},
+                                {"left": "There are", "right": "existen varias cosas"},
+                                {"left": "This is", "right": "una cosa, cerca"},
+                                {"left": "These are", "right": "varias cosas, cerca"},
+                                {"left": "That is", "right": "una cosa, lejos"},
+                                {"left": "Those are", "right": "varias cosas, lejos"},
+                            ]
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "know",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To have information about someone or something in your mind.",
+                    "example": "Do you know her? Yes, I know Anna.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "conocer / saber",
+                            "meaning": "Tener información sobre alguien o algo en tu mente.",
+                            "example": "Do you know her? Yes, I know Anna.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.READING,
+                "question": "Who is Anna?",
+                "content": "Look! That is Anna. She is the machine learning engineer of the team. Do you know her?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "The machine learning engineer"},
+                        {"key": "b", "text": "The data scientist"},
+                        {"key": "c", "text": "The data engineer"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The text says "She is the machine learning engineer of the team."',
+                "translations": {
+                    "es": {
+                        "question": "¿Quién es Anna?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "La machine learning engineer"},
+                                {"key": "b", "text": "La data scientist"},
+                                {"key": "c", "text": "La data engineer"},
+                            ]
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "question": "Listen and type what you hear.",
+                "content": "There are 2 developers in the team.",
+                "correct_answer": "There are 2 developers in the team.",
+                "explanation": 'Use "There are" with a plural noun.',
+                "translations": {
+                    "es": {"question": "Escucha y escribe lo que oyes."},
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud.",
+                "content": "I work as a machine learning engineer.",
+                "correct_answer": "I work as a machine learning engineer",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta."},
+                },
+            },
         ],
         "Present simple": [
             {
@@ -3827,7 +4073,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.FILL_GAP,
-                "question": "She _____ code every day.",
+                "question": "She _____ (write) code every day.",
                 "correct_answer": "writes",
                 "explanation": "He/she/it: add -s to the verb.",
                 "translations": {
@@ -4086,173 +4332,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {
                         "question": "Relaciona cada pregunta con su forma correcta."
                     },
-                },
-            },
-        ],
-        "Talking about code": [
-            {
-                "order_index": 1.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "line",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A single row of code in a file.",
-                    "example": "The bug is on line 42.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "línea",
-                            "meaning": "Una sola fila de código en un archivo.",
-                            "example": "The bug is on line 42.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 2.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "function",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A block of code that does a specific task.",
-                    "example": "This function calculates the score.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "función",
-                            "meaning": "Un bloque de código que realiza una tarea específica.",
-                            "example": "This function calculates the score.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 3.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "feature",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A piece of functionality in a product.",
-                    "example": "We are building a new login feature.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "funcionalidad",
-                            "meaning": "Una parte de la funcionalidad de un producto.",
-                            "example": "We are building a new login feature.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 4.0,
-                "type": ExerciseType.MULTIPLE_CHOICE,
-                "question": "Where is the code for the log in feature? It ___ in line 57.",
-                "options": {
-                    "options": [
-                        {"key": "a", "text": "is"},
-                        {"key": "b", "text": "are"},
-                        {"key": "c", "text": "am"},
-                    ]
-                },
-                "correct_answer": "a",
-                "explanation": 'Use "is" with "it" — the third person singular form of "to be".',
-                "translations": {
-                    "es": {
-                        "question": "¿Dónde está el código para la función de inicio de sesión? ___ en la línea 57."
-                    },
-                },
-            },
-            {
-                "order_index": 5.0,
-                "type": ExerciseType.FILL_GAP,
-                "hint": "",
-                "question": "What does this function do? It prints ___ world.",
-                "correct_answer": "Hello",
-                "explanation": '"Hello world" is the classic first program — it just prints a greeting.',
-                "translations": {
-                    "es": {"question": "¿Qué hace esta función? Imprime ___ world."},
-                },
-            },
-            {
-                "order_index": 6.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "file",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A document that stores code or data on a computer.",
-                    "example": "Open the file called index.js.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "archivo",
-                            "meaning": "Un documento que almacena código o datos en un ordenador.",
-                            "example": "Open the file called index.js.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 7.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "folder",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A directory that contains files or other folders.",
-                    "example": "All the tests are in the /tests folder.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "carpeta",
-                            "meaning": "Un directorio que contiene archivos u otras carpetas.",
-                            "example": "All the tests are in the /tests folder.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 8.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "test",
-                "options": {
-                    "word_type": "noun / verb",
-                    "meaning": "Code that checks other code works correctly.",
-                    "example": "I need to write a test for this function.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "prueba / probar",
-                            "meaning": "Código que verifica que otro código funciona correctamente.",
-                            "example": "I need to write a test for this function.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 9.0,
-                "type": ExerciseType.READING,
-                "question": "What does the new file do?",
-                "content": "The code in this folder is related to the new game project. The new file will add tests for the game.",
-                "options": {
-                    "options": [
-                        {"key": "a", "text": "It has the game code"},
-                        {"key": "b", "text": "It has the tests for the game"},
-                        {
-                            "key": "c",
-                            "text": "It has the documentation for the game",
-                        },
-                    ]
-                },
-                "correct_answer": "b",
-                "explanation": 'The text says "the new file will add tests for the game".',
-                "translations": {
-                    "es": {"question": "¿Qué hace el nuevo archivo?"},
                 },
             },
         ],
