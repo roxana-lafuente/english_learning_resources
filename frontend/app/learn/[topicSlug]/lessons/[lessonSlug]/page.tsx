@@ -114,6 +114,9 @@ export default function LessonPage() {
   // Suppress keyboard shortcuts briefly after the window regains focus so that
   // stray events fired during Cmd+Tab / Alt+Tab do not advance the exercise.
   const justFocusedRef = useRef(false);
+  // Track whether the window was blurred so we only suppress on focus-regain,
+  // not on the initial page-load focus event.
+  const wasBlurredRef = useRef(false);
 
   useEffect(() => {
     const load = () => {
@@ -196,12 +199,20 @@ export default function LessonPage() {
   }, [currentIndex, exercises[currentIndex]?.id]);
 
   useEffect(() => {
+    const onBlur = () => { wasBlurredRef.current = true; };
     const onFocus = () => {
-      justFocusedRef.current = true;
-      setTimeout(() => { justFocusedRef.current = false; }, 500);
+      if (wasBlurredRef.current) {
+        justFocusedRef.current = true;
+        setTimeout(() => { justFocusedRef.current = false; }, 500);
+      }
+      wasBlurredRef.current = false;
     };
+    window.addEventListener("blur", onBlur);
     window.addEventListener("focus", onFocus);
-    return () => window.removeEventListener("focus", onFocus);
+    return () => {
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("focus", onFocus);
+    };
   }, []);
 
   useEffect(() => {
@@ -1125,7 +1136,7 @@ export default function LessonPage() {
                           } ${feedback ? "opacity-60 cursor-default" : ""}`}
                         >
                           <div className="flex items-center gap-4">
-                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold ${
+                            <div aria-hidden="true" className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold ${
                               isSelected ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"
                             }`}>
                               {isReading ? (
