@@ -1054,20 +1054,27 @@ export default function LessonPage() {
             )}
 
             {currentExercise.type === "read_aloud" && currentExercise.content && (
-              <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={handleStartRecording}
-                  disabled={!!feedback}
-                  className={`shrink-0 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${
-                    isRecording ? "bg-red-500 animate-pulse" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" fill="white" width={22} height={22}>
-                    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/>
-                  </svg>
-                </button>
-                <span className="text-xl font-semibold text-neutral-800">{currentExercise.content}</span>
+              <div className="mb-8 flex flex-col gap-3">
+                <div className="p-5 bg-neutral-50 rounded-xl border border-neutral-200 flex items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={handleStartRecording}
+                    disabled={!!feedback}
+                    className={`shrink-0 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${
+                      isRecording ? "bg-red-500 animate-pulse" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
+                    }`}
+                  >
+                    <svg viewBox="0 0 24 24" fill="white" width={22} height={22}>
+                      <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/>
+                    </svg>
+                  </button>
+                  <span className="text-xl font-semibold text-neutral-800">{currentExercise.content}</span>
+                </div>
+                {userAnswer && (
+                  <p className="text-[15px] text-neutral-500">
+                    Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
+                  </p>
+                )}
               </div>
             )}
 
@@ -1275,11 +1282,8 @@ export default function LessonPage() {
                     </div>
                   </div>
                 ) : currentExercise.type === "listen_and_repeat" ? null
-                : currentExercise.type === "read_aloud" ? (
-                  <div>
-                    <p className="text-lg text-neutral-700">{currentExercise.content ?? currentExercise.question}</p>
-                  </div>
-                ) : currentExercise.type === "fill_gap" || currentExercise.type === "listen_and_fill_gap" ? (
+                : currentExercise.type === "read_aloud" ? null
+                : currentExercise.type === "fill_gap" || currentExercise.type === "listen_and_fill_gap" ? (
                   <div className="flex flex-col" style={{ gap: "15px" }}>
                     {currentExercise.type === "fill_gap" && (
                       <h2 className="text-2xl font-bold text-neutral-900 leading-tight">

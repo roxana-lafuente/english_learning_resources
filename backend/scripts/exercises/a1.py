@@ -4165,6 +4165,169 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "correct_answer": "We work at a software company",
                 "explanation": "Subject + Verb + Preposition + Noun phrase.",
             },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "manage",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To be responsible for a team or project.",
+                    "example": "She manages the backend team.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "gestionar / liderar",
+                            "meaning": "Ser responsable de un equipo o proyecto.",
+                            "example": "Ella gestiona el equipo de backend.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.READING,
+                "question": "Who do you contact?",
+                "content": (
+                    "Mark manages the infra team. "
+                    "Sarah manages the security team. "
+                    "There is a security threat."
+                ),
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Sarah"},
+                        {"key": "b", "text": "Mark"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": "Sarah manages the security team, so she is the right person to contact.",
+                "translations": {
+                    "es": {"question": "¿A quién contactas?"},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "timeline",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A schedule that shows when tasks or events will happen.",
+                    "example": "The timeline for this feature is two weeks.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "cronograma / timeline",
+                            "meaning": "Un calendario que muestra cuándo ocurrirán las tareas o eventos.",
+                            "example": "El cronograma para esta funcionalidad es de dos semanas.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "agree",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To have the same opinion as someone else.",
+                    "example": "I agree with your plan.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "estar de acuerdo",
+                            "meaning": "Tener la misma opinión que otra persona.",
+                            "example": "Estoy de acuerdo con tu plan.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": (
+                    "I don't agree with the timeline, "
+                    "this feature _____ important. Where is the product manager?"
+                ),
+                "correct_answer": "is not",
+                "explanation": (
+                    'Use "is not" (or "isn\'t") with third person singular (this feature): '
+                    '"This feature is not important."'
+                ),
+                "translations": {
+                    "es": {
+                        "question": (
+                            "No estoy de acuerdo con el timeline, "
+                            "esta funcionalidad _____ importante. ¿Dónde está el product manager?"
+                        )
+                    },
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "talk",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To say words; to have a conversation.",
+                    "example": "I talk to my manager every week.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "hablar",
+                            "meaning": "Decir palabras; tener una conversación.",
+                            "example": "Hablo con mi manager todas las semanas.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.THEORY,
+                "question": "talk to",
+                "content": (
+                    '"Talk to" means to have a conversation with someone.\n\n'
+                    "Use: talk to + person\n\n"
+                    "Talk to your manager.\n"
+                    "Talk to a colleague.\n"
+                    "Talk to the new engineer."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "talk to",
+                        "content": (
+                            '"Talk to" significa tener una conversación con alguien.\n\n'
+                            "Uso: talk to + persona\n\n"
+                            "Talk to your manager.\n"
+                            "Talk to a colleague.\n"
+                            "Talk to the new engineer."
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud.",
+                "content": "Talk to the new engineer about her onboarding.",
+                "correct_answer": "Talk to the new engineer about her onboarding",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta."},
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "question": "Listen and type what you hear.",
+                "content": "The timeline looks good.",
+                "correct_answer": "The timeline looks good.",
+                "translations": {
+                    "es": {"question": "Escucha y escribe lo que oyes."},
+                },
+            },
         ],
         "Talking to colleagues": [
             {
