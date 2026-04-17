@@ -2124,625 +2124,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
         ],
     },
-    "Talking about your work": {
-        "Developer work": [
-            {
-                "order_index": 1.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "code",
-                "options": {
-                    "word_type": "noun / verb",
-                    "meaning": "The instructions written in a programming language.",
-                    "example": "I write code to build web applications.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "código / programar",
-                            "meaning": "Las instrucciones escritas en un lenguaje de programación.",
-                            "example": "Escribo código para crear aplicaciones web.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 2.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "write",
-                "options": {
-                    "word_type": "verb",
-                    "meaning": "To create text or code.",
-                    "example": "We write documentation for our users.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "escribir",
-                            "meaning": "Crear texto o código.",
-                            "example": "Escribimos documentación para nuestros usuarios.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 3.0,
-                "type": ExerciseType.MULTIPLE_CHOICE,
-                "question": "Which sentence is correct for a software developer?",
-                "options": {
-                    "options": [
-                        {"key": "a", "text": "I am a software developer."},
-                        {"key": "b", "text": "I is a software developer."},
-                        {"key": "c", "text": "I be a software developer."},
-                    ]
-                },
-                "correct_answer": "a",
-                "explanation": 'Use "am" with the first person pronoun "I".',
-                "translations": {
-                    "es": {
-                        "question": "¿Qué frase es correcta para un desarrollador de software?"
-                    },
-                },
-            },
-            {
-                "order_index": 4.0,
-                "type": ExerciseType.MULTIPLE_CHOICE,
-                "question": "How do you say you code?",
-                "options": {
-                    "options": [
-                        {"key": "a", "text": "I writes code."},
-                        {"key": "b", "text": "I write code."},
-                        {"key": "c", "text": "I writing code."},
-                    ]
-                },
-                "correct_answer": "b",
-                "explanation": 'The present simple for "I" is "write".',
-                "translations": {
-                    "es": {"question": "¿Cómo dices que programas?"},
-                },
-            },
-            {
-                "order_index": 5.0,
-                "type": ExerciseType.REORDER_WORDS,
-                "options": {"words": ["She", "is", "a", "software", "developer"]},
-                "correct_answer": "She is a software developer",
-                "explanation": "Subject + Verb + Article + Noun phrase.",
-            },
-            {
-                "order_index": 6.0,
-                "type": ExerciseType.REORDER_WORDS,
-                "options": {"words": ["We", "work", "at", "a", "software", "company"]},
-                "correct_answer": "We work at a software company",
-                "explanation": "Subject + Verb + Preposition + Noun phrase.",
-            },
-        ],
-        "Talking to colleagues": [
-            {
-                "order_index": 1.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "colleague",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A person you work with.",
-                    "example": "Sarah is my colleague — we are on the same team.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "colega",
-                            "meaning": "Una persona con la que trabajas.",
-                            "example": "Sarah es mi colega, estamos en el mismo equipo.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 2.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "workmate",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "An informal word for a person you work with.",
-                    "example": "Tom is my workmate — we share the same desk area.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "compañero de trabajo",
-                            "meaning": "Una palabra informal para una persona con la que trabajas.",
-                            "example": "Tom es mi compañero de trabajo, compartimos la misma área de trabajo.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 3.0,
-                "type": ExerciseType.FILL_GAP,
-                "hint": "",
-                "question": "I am a software engineer. Sarah is a UX designer, ____ is my colleague.",
-                "correct_answer": "she",
-                "explanation": 'Use "she" to refer to a woman (Sarah) as the subject of a sentence.',
-                "translations": {
-                    "es": {
-                        "question": "Soy un ingeniero de software. Sarah es diseñadora UX, ____ es mi colega."
-                    },
-                },
-            },
-            {
-                "order_index": 4.0,
-                "type": ExerciseType.REORDER_WORDS,
-                "options": {"words": ["Sarah", "is", "She", "my", "workmate"]},
-                "correct_answer": "She is my workmate Sarah",
-                "explanation": "Subject + Verb + Possessive + Noun + Name.",
-            },
-            {
-                "order_index": 5.0,
-                "type": ExerciseType.READING,
-                "question": "What is Laura's job?",
-                "content": "Hello, I am Laura. I am a developer. I work in a small team. My manager is Tom.",
-                "options": {
-                    "options": [
-                        {"key": "a", "text": "She is a UX designer"},
-                        {"key": "b", "text": "She is a manager"},
-                        {"key": "c", "text": "She is a developer"},
-                    ]
-                },
-                "correct_answer": "c",
-                "explanation": 'Laura says "I am a developer" — that is her job.',
-                "translations": {
-                    "es": {"question": "¿Cuál es el trabajo de Laura?"},
-                },
-            },
-        ],
-        "The office": [
-            {
-                "order_index": 1.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "office",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A room or building where people work.",
-                    "example": "Our office is in the city center.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "oficina",
-                            "meaning": "Una habitación o edificio donde la gente trabaja.",
-                            "example": "Nuestra oficina está en el centro de la ciudad.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 2.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "desk",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "A piece of furniture that you sit at to work.",
-                    "example": "My desk is always clean.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "escritorio",
-                            "meaning": "Un mueble en el que te sientas para trabajar.",
-                            "example": "Mi escritorio siempre está limpio.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 3.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "computer",
-                "options": {
-                    "word_type": "noun",
-                    "meaning": "An electronic machine used for working and coding.",
-                    "example": "I use my computer to write software.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "computadora",
-                            "meaning": "Una máquina electrónica utilizada para trabajar y programar.",
-                            "example": "Uso mi computadora para escribir software.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 4.0,
-                "type": ExerciseType.THEORY,
-                "question": "Articles: A, An, The",
-                "content": "Articles are words that come before nouns to show if they are specific or general.",
-                "options": {
-                    "table": [
-                        [
-                            "A",
-                            "Use before words starting with a consonant (e.g., a desk).",
-                        ],
-                        [
-                            "An",
-                            "Use before words starting with a vowel (e.g., an office).",
-                        ],
-                        [
-                            "The",
-                            "Use for specific things known to everyone (e.g., the computer).",
-                        ],
-                    ],
-                    "examples": [
-                        {"sentence": "I work at a desk."},
-                        {"sentence": "She has an office."},
-                        {"sentence": "The computer is fast."},
-                    ],
-                },
-                "explanation": 'Use "a" or "an" for general things and "the" for specific ones.',
-                "translations": {
-                    "es": {
-                        "question": "Artículos: A, An, The",
-                        "content": "Los artículos son palabras que van antes de los sustantivos para mostrar si son específicos o generales.",
-                        "options": {
-                            "table": [
-                                [
-                                    "A",
-                                    "Usa antes de palabras que comienzan con consonante.",
-                                ],
-                                [
-                                    "An",
-                                    "Usa antes de palabras que comienzan con vocal.",
-                                ],
-                                [
-                                    "The",
-                                    "Usa para cosas específicas conocidas por todos.",
-                                ],
-                            ],
-                        },
-                    },
-                },
-            },
-            {
-                "order_index": 5.0,
-                "type": ExerciseType.MULTIPLE_CHOICE,
-                "question": "I write code in the _____________",
-                "options": {
-                    "options": [
-                        {"key": "a", "text": "developer"},
-                        {"key": "b", "text": "code"},
-                        {"key": "c", "text": "computer"},
-                    ]
-                },
-                "correct_answer": "c",
-                "explanation": "You use a computer to write code.",
-                "translations": {
-                    "es": {"question": "Escribo código en la _____________"},
-                },
-            },
-            {
-                "order_index": 6.0,
-                "type": ExerciseType.REORDER_WORDS,
-                "options": {"words": ["I", "at", "my", "work", "desk"]},
-                "correct_answer": "I work at my desk",
-                "explanation": 'In English, we usually say "at my desk".',
-            },
-            {
-                "order_index": 7.0,
-                "type": ExerciseType.ODD_ONE_OUT,
-                "question": "Which one is NOT something you find in an office?",
-                "options": {
-                    "options": [
-                        {"key": "a", "text": "desk"},
-                        {"key": "b", "text": "computer"},
-                        {"key": "c", "text": "dog"},
-                    ]
-                },
-                "correct_answer": "dog",
-                "explanation": "A dog is an animal, not a typical piece of office equipment.",
-                "translations": {
-                    "es": {
-                        "question": "¿Cuál NO es algo que encuentras en una oficina?"
-                    },
-                },
-            },
-            {
-                "order_index": 8.0,
-                "type": ExerciseType.FILL_GAP,
-                "hint": "",
-                "question": "I _____________ a software developer.",
-                "correct_answer": "am",
-                "explanation": 'Use "am" with the pronoun "I".',
-                "translations": {
-                    "es": {
-                        "question": "Yo _____________ un desarrollador de software."
-                    },
-                },
-            },
-        ],
-        "Your working hours": [
-            {
-                "order_index": 1.0,
-                "type": ExerciseType.THEORY,
-                "question": "Present simple: daily routines",
-                "content": "Use the ***present simple*** to talk about routines and habits — things you do regularly.\n\nThe verb changes depending on the subject. For ***he / she / it***, add ***-s*** or ***-es*** to the verb (e.g. start → starts, finish → finishes). For all other subjects, the verb stays the same.\n\nThere are more rules for other verbs — we will cover them in future lessons.",
-                "options": {
-                    "table": [
-                        ["Subject", "Verb form", "Example"],
-                        [
-                            "I / You / We / They",
-                            "start (no change)",
-                            "I start work at 9am.",
-                        ],
-                        [
-                            "He / She / It",
-                            "start + s → starts",
-                            "She starts work at 9am.",
-                        ],
-                        [
-                            "He / She / It",
-                            "finish + es → finishes",
-                            "He finishes work at 5pm.",
-                        ],
-                    ],
-                    "examples": [
-                        {"sentence": "I start work at 9am."},
-                        {"sentence": "She finishes work at 5pm."},
-                        {"sentence": "We work from home on Fridays."},
-                    ],
-                },
-                "explanation": "Add -s/-es to the verb for he/she/it in the present simple.",
-                "translations": {
-                    "es": {
-                        "question": "Presente simple: rutinas diarias",
-                        "content": "Usa el ***presente simple*** para hablar de rutinas y hábitos — cosas que haces regularmente.\n\nEl verbo cambia según el sujeto. Para ***he / she / it***, añade ***-s*** o ***-es*** al verbo (ej. start → starts, finish → finishes). Para los demás sujetos, el verbo no cambia.\n\nHay más reglas para otros verbos — las veremos en lecciones futuras.",
-                        "options": {
-                            "table": [
-                                ["Sujeto", "Forma del verbo", "Ejemplo"],
-                                [
-                                    "I / You / We / They",
-                                    "start (sin cambio)",
-                                    "I start work at 9am.",
-                                ],
-                                [
-                                    "He / She / It",
-                                    "start + s → starts",
-                                    "She starts work at 9am.",
-                                ],
-                                [
-                                    "He / She / It",
-                                    "finish + es → finishes",
-                                    "He finishes work at 5pm.",
-                                ],
-                            ],
-                        },
-                    },
-                },
-            },
-            {
-                "order_index": 2.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "start",
-                "options": {
-                    "word_type": "verb",
-                    "meaning": "To begin doing something.",
-                    "example": "I start work at 9am every day.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "empezar / comenzar",
-                            "meaning": "Comenzar a hacer algo.",
-                            "example": "I start work at 9am every day.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 3.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "at",
-                "options": {
-                    "word_type": "preposition",
-                    "meaning": "Used to say what time something happens.",
-                    "example": "The meeting starts at 10am.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "a las",
-                            "meaning": "Se usa para decir a qué hora ocurre algo.",
-                            "example": "The meeting starts at 10am.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 4.0,
-                "type": ExerciseType.FILL_GAP,
-                "hint": "",
-                "question": "I start work ____ 9am.",
-                "correct_answer": "at",
-                "explanation": 'Use "at" before a specific time.',
-                "translations": {
-                    "es": {"question": "Empiezo a trabajar ____ las 9am."},
-                },
-            },
-            {
-                "order_index": 5.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "finish",
-                "options": {
-                    "word_type": "verb",
-                    "meaning": "To stop or complete something.",
-                    "example": "I finish work at 5pm.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "terminar / acabar",
-                            "meaning": "Parar o completar algo.",
-                            "example": "I finish work at 5pm.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 6.0,
-                "type": ExerciseType.REORDER_WORDS,
-                "options": {"words": ["I", "finish", "work", "at", "5pm"]},
-                "correct_answer": "I finish work at 5pm",
-                "explanation": "Subject + verb + object + time expression.",
-            },
-            {
-                "order_index": 7.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "when",
-                "options": {
-                    "word_type": "adverb",
-                    "meaning": "Used to ask about or refer to a time.",
-                    "example": "When do you start work?",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "cuándo",
-                            "meaning": "Se usa para preguntar sobre una hora o momento.",
-                            "example": "When do you start work?",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 8.0,
-                "type": ExerciseType.READING,
-                "question": "When does Mark finish work?",
-                "content": "Hi team, I am Mark. I come from Italy. I am the new backend developer. I start work at 9am and I finish work at 5pm. See you soon.",
-                "options": {
-                    "options": [
-                        {"key": "a", "text": "Mark finishes work at 9am"},
-                        {"key": "b", "text": "Mark finishes work at 5pm"},
-                    ]
-                },
-                "correct_answer": "b",
-                "explanation": 'Mark says "I finish work at 5pm" in his message.',
-                "translations": {
-                    "es": {"question": "¿Cuándo termina de trabajar Mark?"},
-                },
-            },
-        ],
-        "My routine": [
-            {
-                "order_index": 1.0,
-                "type": ExerciseType.THEORY,
-                "question": "Present simple: verbs ending in -es and -ies",
-                "content": "In the present simple, ***he / she / it*** always adds ***-s*** to the verb. But some verbs need ***-es*** or change to ***-ies***.\n\n**Add -es** when the verb ends in: -sh, -ch, -x, -o, -ss (e.g. finish → finishes).\n\n**Change to -ies** when the verb ends in a consonant + -y: drop the -y and add ***-ies*** (e.g. study → studies).\n\nMore irregular verbs will be covered in future lessons.",
-                "options": {
-                    "table": [
-                        ["Rule", "Verb", "He / She / It"],
-                        ["Most verbs: add -s", "start", "starts"],
-                        [
-                            "Ends in -sh/-ch/-x/-o/-ss: add -es",
-                            "finish",
-                            "finishes",
-                        ],
-                        [
-                            "Ends in consonant + y: drop y, add -ies",
-                            "study",
-                            "studies",
-                        ],
-                    ],
-                    "examples": [
-                        {"sentence": "She finishes work at 5pm."},
-                        {"sentence": "He studies the error logs every morning."},
-                        {"sentence": "The script runs the tests automatically."},
-                    ],
-                },
-                "explanation": "Most verbs add -s, verbs ending in -sh/-ch/-x/-o/-ss add -es, and verbs ending in consonant + y change y to -ies.",
-                "translations": {
-                    "es": {
-                        "question": "Presente simple: verbos que añaden -es o -ies",
-                        "content": "En el presente simple, ***he / she / it*** siempre añade ***-s*** al verbo. Pero algunos verbos necesitan ***-es*** o cambian a ***-ies***.\n\n**Añade -es** cuando el verbo termina en: -sh, -ch, -x, -o, -ss (ej. finish → finishes).\n\n**Cambia a -ies** cuando el verbo termina en consonante + -y: quita la -y y añade ***-ies*** (ej. study → studies).\n\nMás verbos irregulares se verán en lecciones futuras.",
-                        "options": {
-                            "table": [
-                                ["Regla", "Verbo", "He / She / It"],
-                                ["La mayoría: añade -s", "start", "starts"],
-                                [
-                                    "Termina en -sh/-ch/-x/-o/-ss: añade -es",
-                                    "finish",
-                                    "finishes",
-                                ],
-                                [
-                                    "Termina en consonante + y: quita y, añade -ies",
-                                    "study",
-                                    "studies",
-                                ],
-                            ],
-                        },
-                    },
-                },
-            },
-            {
-                "order_index": 2.0,
-                "type": ExerciseType.FILL_GAP,
-                "hint": "",
-                "question": "Sarah starts work at 9am. She _____ work at 5pm.",
-                "correct_answer": "finishes",
-                "explanation": '"Finish" ends in -sh, so he/she/it adds -es → finishes.',
-                "translations": {
-                    "es": {
-                        "question": "Sarah empieza a trabajar a las 9am. Ella _____ a las 5pm."
-                    },
-                },
-            },
-            {
-                "order_index": 3.0,
-                "type": ExerciseType.LISTEN_AND_TYPE,
-                "question": "Listen and type what you hear.",
-                "content": "I finish work at 5pm.",
-                "correct_answer": "I finish work at 5pm.",
-                "explanation": 'The sentence is: "I finish work at 5pm."',
-                "translations": {
-                    "es": {"question": "Escucha y escribe lo que oyes."},
-                },
-            },
-            {
-                "order_index": 4.0,
-                "type": ExerciseType.VOCABULARY,
-                "question": "run",
-                "options": {
-                    "word_type": "verb",
-                    "meaning": "To execute a process, test, or script; also to manage or lead something.",
-                    "example": "She runs the E2E tests every morning.",
-                },
-                "translations": {
-                    "es": {
-                        "options": {
-                            "word": "ejecutar / correr",
-                            "meaning": "Ejecutar un proceso, prueba o script; también dirigir o gestionar algo.",
-                            "example": "She runs the E2E tests every morning.",
-                        }
-                    },
-                },
-            },
-            {
-                "order_index": 5.0,
-                "type": ExerciseType.MULTIPLE_CHOICE,
-                "question": 'Is this sentence correct?\n\n"She runs the E2E tests. She is the QA engineer."',
-                "options": {
-                    "options": [
-                        {"key": "a", "text": "Yes"},
-                        {"key": "b", "text": "No"},
-                    ]
-                },
-                "correct_answer": "a",
-                "explanation": '"Run" ends in a consonant, so he/she/it simply adds -s → runs. The sentence is grammatically correct.',
-                "translations": {
-                    "es": {
-                        "question": '¿Es correcta esta frase?\n\n"She runs the E2E tests. She is the QA engineer."'
-                    },
-                },
-            },
-        ],
-    },
     "Asking basic information": {
         "Question words": [
             {
@@ -4465,6 +3846,857 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
         ],
     },
+    "Talking about your work": {
+        "Developer work": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "code",
+                "options": {
+                    "word_type": "noun / verb",
+                    "meaning": "The instructions written in a programming language.",
+                    "example": "I write code to build web applications.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "código / programar",
+                            "meaning": "Las instrucciones escritas en un lenguaje de programación.",
+                            "example": "Escribo código para crear aplicaciones web.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "write",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To create text or code.",
+                    "example": "We write documentation for our users.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "escribir",
+                            "meaning": "Crear texto o código.",
+                            "example": "Escribimos documentación para nuestros usuarios.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Which sentence is correct for a software developer?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "I am a software developer."},
+                        {"key": "b", "text": "I is a software developer."},
+                        {"key": "c", "text": "I be a software developer."},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Use "am" with the first person pronoun "I".',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué frase es correcta para un desarrollador de software?"
+                    },
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "How do you say you code?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "I writes code."},
+                        {"key": "b", "text": "I write code."},
+                        {"key": "c", "text": "I writing code."},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'The present simple for "I" is "write".',
+                "translations": {
+                    "es": {"question": "¿Cómo dices que programas?"},
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "options": {"words": ["She", "is", "a", "software", "developer"]},
+                "correct_answer": "She is a software developer",
+                "explanation": "Subject + Verb + Article + Noun phrase.",
+            },
+            {
+                "order_index": 2.5,
+                "type": ExerciseType.THEORY,
+                "question": "Articles: a and an",
+                "content": (
+                    "Use 'a' before words that start with a consonant sound.\n"
+                    "Use 'an' before words that start with a vowel sound.\n\n"
+                    "a developer\n"
+                    "a company\n"
+                    "a bug\n\n"
+                    "an engineer\n"
+                    "an app\n"
+                    "an update"
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "Artículos: a y an",
+                        "content": (
+                            "Usa 'a' delante de palabras que empiezan con sonido consonante.\n"
+                            "Usa 'an' delante de palabras que empiezan con sonido vocálico.\n\n"
+                            "a developer\n"
+                            "a company\n"
+                            "a bug\n\n"
+                            "an engineer\n"
+                            "an app\n"
+                            "an update"
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 4.5,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": 'Rewrite using "he": "I write code."',
+                "content": "I write code.",
+                "correct_answer": "He writes code.",
+                "explanation": (
+                    "In the third person singular (he/she/it), add -s to the verb: "
+                    '"write" -> "writes".'
+                ),
+                "translations": {
+                    "es": {"question": 'Reescribe usando "he": "I write code."'},
+                },
+            },
+            {
+                "order_index": 5.1,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Artificial Intelligence _____ (write) code.",
+                "correct_answer": "writes",
+                "explanation": (
+                    "For third person singular (he/she/it/AI), add -s to the verb: "
+                    '"write" -> "writes".'
+                ),
+                "translations": {
+                    "es": {"question": "AI _____ (write) código."},
+                },
+            },
+            {
+                "order_index": 5.2,
+                "type": ExerciseType.VOCABULARY,
+                "question": "find",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To discover or locate something.",
+                    "example": "I find bugs in the code every day.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "encontrar",
+                            "meaning": "Descubrir o localizar algo.",
+                            "example": "Encuentro errores en el código todos los días.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 5.3,
+                "type": ExerciseType.VOCABULARY,
+                "question": "in",
+                "options": {
+                    "word_type": "preposition",
+                    "meaning": "Used to show that something is inside or part of something.",
+                    "example": "There is a bug in the code.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "en",
+                            "meaning": "Usado para mostrar que algo está dentro o forma parte de algo.",
+                            "example": "Hay un error en el código.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 5.4,
+                "type": ExerciseType.FILL_GAP,
+                "question": "A QA engineer _____ (find) bugs in the code.",
+                "correct_answer": "finds",
+                "explanation": (
+                    "For third person singular (he/she/it/a QA engineer), add -s to the verb: "
+                    '"find" -> "finds".'
+                ),
+                "translations": {
+                    "es": {
+                        "question": "Un QA engineer _____ (find) bugs en el código."
+                    },
+                },
+            },
+            {
+                "order_index": 5.5,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Look Sarah, there is a _____ in the code!",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "bug"},
+                        {"key": "b", "text": "solution"},
+                        {"key": "c", "text": "line"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"Bug" means an error in the code.',
+                "translations": {
+                    "es": {"question": "Mira Sarah, hay _____ en el código!"},
+                },
+            },
+            {
+                "order_index": 5.6,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I code _____ Python.",
+                "correct_answer": "in",
+                "hint": "Use a preposition.",
+                "explanation": (
+                    'Use "in" with programming languages: "I code in Python", '
+                    '"I code in JavaScript".'
+                ),
+                "translations": {
+                    "es": {"question": "Escribo código _____ Python."},
+                },
+            },
+            {
+                "order_index": 5.7,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I am _____ the Infra team.",
+                "correct_answer": "in",
+                "hint": "Use a preposition.",
+                "explanation": (
+                    'Use "in" to say which team you belong to: '
+                    '"I am in the Infra team", "I am in the backend team".'
+                ),
+                "translations": {
+                    "es": {"question": "Estoy _____ el equipo de Infra."},
+                },
+            },
+            {
+                "order_index": 5.8,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "_____ do you do?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "What"},
+                        {"key": "b", "text": "Where"},
+                        {"key": "c", "text": "When"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"What do you do?" is the standard question to ask about someone\'s job.',
+                "translations": {
+                    "es": {"question": "_____ haces?"},
+                },
+            },
+            {
+                "order_index": 5.9,
+                "type": ExerciseType.VOCABULARY,
+                "question": "add",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To include something or put something together.",
+                    "example": "I add a new feature to the app.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "añadir / agregar",
+                            "meaning": "Incluir algo o juntar cosas.",
+                            "example": "Añado una nueva funcionalidad a la aplicación.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 5.95,
+                "type": ExerciseType.READING,
+                "question": "What does the function do?",
+                "content": "This function adds 2 numbers. Isn't that cool?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "It adds 2 numbers."},
+                        {"key": "b", "text": "He adds 2 numbers."},
+                        {"key": "c", "text": "Those add 2 numbers."},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The text says "this function adds 2 numbers".',
+                "translations": {
+                    "es": {"question": "¿Qué hace la función?"},
+                },
+            },
+            {
+                "order_index": 5.98,
+                "type": ExerciseType.VOCABULARY,
+                "question": "at",
+                "options": {
+                    "word_type": "preposition",
+                    "meaning": "Used to indicate a location or place where someone works or is.",
+                    "example": "I work at a software company.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "en",
+                            "meaning": "Usado para indicar un lugar donde alguien trabaja o está.",
+                            "example": "Trabajo en una empresa de software.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "options": {"words": ["We", "work", "at", "a", "software", "company"]},
+                "correct_answer": "We work at a software company",
+                "explanation": "Subject + Verb + Preposition + Noun phrase.",
+            },
+        ],
+        "Talking to colleagues": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "colleague",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A person you work with.",
+                    "example": "Sarah is my colleague — we are on the same team.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "colega",
+                            "meaning": "Una persona con la que trabajas.",
+                            "example": "Sarah es mi colega, estamos en el mismo equipo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "workmate",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "An informal word for a person you work with.",
+                    "example": "Tom is my workmate — we share the same desk area.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "compañero de trabajo",
+                            "meaning": "Una palabra informal para una persona con la que trabajas.",
+                            "example": "Tom es mi compañero de trabajo, compartimos la misma área de trabajo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.FILL_GAP,
+                "hint": "",
+                "question": "I am a software engineer. Sarah is a UX designer, ____ is my colleague.",
+                "correct_answer": "she",
+                "explanation": 'Use "she" to refer to a woman (Sarah) as the subject of a sentence.',
+                "translations": {
+                    "es": {
+                        "question": "Soy un ingeniero de software. Sarah es diseñadora UX, ____ es mi colega."
+                    },
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "options": {"words": ["Sarah", "is", "She", "my", "workmate"]},
+                "correct_answer": "She is my workmate Sarah",
+                "explanation": "Subject + Verb + Possessive + Noun + Name.",
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.READING,
+                "question": "What is Laura's job?",
+                "content": "Hello, I am Laura. I am a developer. I work in a small team. My manager is Tom.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "She is a UX designer"},
+                        {"key": "b", "text": "She is a manager"},
+                        {"key": "c", "text": "She is a developer"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": 'Laura says "I am a developer" — that is her job.',
+                "translations": {
+                    "es": {"question": "¿Cuál es el trabajo de Laura?"},
+                },
+            },
+        ],
+        "The office": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "office",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A room or building where people work.",
+                    "example": "Our office is in the city center.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "oficina",
+                            "meaning": "Una habitación o edificio donde la gente trabaja.",
+                            "example": "Nuestra oficina está en el centro de la ciudad.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "desk",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A piece of furniture that you sit at to work.",
+                    "example": "My desk is always clean.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "escritorio",
+                            "meaning": "Un mueble en el que te sientas para trabajar.",
+                            "example": "Mi escritorio siempre está limpio.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "computer",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "An electronic machine used for working and coding.",
+                    "example": "I use my computer to write software.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "computadora",
+                            "meaning": "Una máquina electrónica utilizada para trabajar y programar.",
+                            "example": "Uso mi computadora para escribir software.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.THEORY,
+                "question": "Articles: A, An, The",
+                "content": "Articles are words that come before nouns to show if they are specific or general.",
+                "options": {
+                    "table": [
+                        [
+                            "A",
+                            "Use before words starting with a consonant (e.g., a desk).",
+                        ],
+                        [
+                            "An",
+                            "Use before words starting with a vowel (e.g., an office).",
+                        ],
+                        [
+                            "The",
+                            "Use for specific things known to everyone (e.g., the computer).",
+                        ],
+                    ],
+                    "examples": [
+                        {"sentence": "I work at a desk."},
+                        {"sentence": "She has an office."},
+                        {"sentence": "The computer is fast."},
+                    ],
+                },
+                "explanation": 'Use "a" or "an" for general things and "the" for specific ones.',
+                "translations": {
+                    "es": {
+                        "question": "Artículos: A, An, The",
+                        "content": "Los artículos son palabras que van antes de los sustantivos para mostrar si son específicos o generales.",
+                        "options": {
+                            "table": [
+                                [
+                                    "A",
+                                    "Usa antes de palabras que comienzan con consonante.",
+                                ],
+                                [
+                                    "An",
+                                    "Usa antes de palabras que comienzan con vocal.",
+                                ],
+                                [
+                                    "The",
+                                    "Usa para cosas específicas conocidas por todos.",
+                                ],
+                            ],
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I write code in the _____________",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "developer"},
+                        {"key": "b", "text": "code"},
+                        {"key": "c", "text": "computer"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": "You use a computer to write code.",
+                "translations": {
+                    "es": {"question": "Escribo código en la _____________"},
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "options": {"words": ["I", "at", "my", "work", "desk"]},
+                "correct_answer": "I work at my desk",
+                "explanation": 'In English, we usually say "at my desk".',
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which one is NOT something you find in an office?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "desk"},
+                        {"key": "b", "text": "computer"},
+                        {"key": "c", "text": "dog"},
+                    ]
+                },
+                "correct_answer": "dog",
+                "explanation": "A dog is an animal, not a typical piece of office equipment.",
+                "translations": {
+                    "es": {
+                        "question": "¿Cuál NO es algo que encuentras en una oficina?"
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.FILL_GAP,
+                "hint": "",
+                "question": "I _____________ a software developer.",
+                "correct_answer": "am",
+                "explanation": 'Use "am" with the pronoun "I".',
+                "translations": {
+                    "es": {
+                        "question": "Yo _____________ un desarrollador de software."
+                    },
+                },
+            },
+        ],
+        "Your working hours": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.THEORY,
+                "question": "Present simple: daily routines",
+                "content": "Use the ***present simple*** to talk about routines and habits — things you do regularly.\n\nThe verb changes depending on the subject. For ***he / she / it***, add ***-s*** or ***-es*** to the verb (e.g. start → starts, finish → finishes). For all other subjects, the verb stays the same.\n\nThere are more rules for other verbs — we will cover them in future lessons.",
+                "options": {
+                    "table": [
+                        ["Subject", "Verb form", "Example"],
+                        [
+                            "I / You / We / They",
+                            "start (no change)",
+                            "I start work at 9am.",
+                        ],
+                        [
+                            "He / She / It",
+                            "start + s → starts",
+                            "She starts work at 9am.",
+                        ],
+                        [
+                            "He / She / It",
+                            "finish + es → finishes",
+                            "He finishes work at 5pm.",
+                        ],
+                    ],
+                    "examples": [
+                        {"sentence": "I start work at 9am."},
+                        {"sentence": "She finishes work at 5pm."},
+                        {"sentence": "We work from home on Fridays."},
+                    ],
+                },
+                "explanation": "Add -s/-es to the verb for he/she/it in the present simple.",
+                "translations": {
+                    "es": {
+                        "question": "Presente simple: rutinas diarias",
+                        "content": "Usa el ***presente simple*** para hablar de rutinas y hábitos — cosas que haces regularmente.\n\nEl verbo cambia según el sujeto. Para ***he / she / it***, añade ***-s*** o ***-es*** al verbo (ej. start → starts, finish → finishes). Para los demás sujetos, el verbo no cambia.\n\nHay más reglas para otros verbos — las veremos en lecciones futuras.",
+                        "options": {
+                            "table": [
+                                ["Sujeto", "Forma del verbo", "Ejemplo"],
+                                [
+                                    "I / You / We / They",
+                                    "start (sin cambio)",
+                                    "I start work at 9am.",
+                                ],
+                                [
+                                    "He / She / It",
+                                    "start + s → starts",
+                                    "She starts work at 9am.",
+                                ],
+                                [
+                                    "He / She / It",
+                                    "finish + es → finishes",
+                                    "He finishes work at 5pm.",
+                                ],
+                            ],
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "start",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To begin doing something.",
+                    "example": "I start work at 9am every day.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "empezar / comenzar",
+                            "meaning": "Comenzar a hacer algo.",
+                            "example": "I start work at 9am every day.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "at",
+                "options": {
+                    "word_type": "preposition",
+                    "meaning": "Used to say what time something happens.",
+                    "example": "The meeting starts at 10am.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "a las",
+                            "meaning": "Se usa para decir a qué hora ocurre algo.",
+                            "example": "The meeting starts at 10am.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.FILL_GAP,
+                "hint": "",
+                "question": "I start work ____ 9am.",
+                "correct_answer": "at",
+                "explanation": 'Use "at" before a specific time.',
+                "translations": {
+                    "es": {"question": "Empiezo a trabajar ____ las 9am."},
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "finish",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To stop or complete something.",
+                    "example": "I finish work at 5pm.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "terminar / acabar",
+                            "meaning": "Parar o completar algo.",
+                            "example": "I finish work at 5pm.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "options": {"words": ["I", "finish", "work", "at", "5pm"]},
+                "correct_answer": "I finish work at 5pm",
+                "explanation": "Subject + verb + object + time expression.",
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "when",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "Used to ask about or refer to a time.",
+                    "example": "When do you start work?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "cuándo",
+                            "meaning": "Se usa para preguntar sobre una hora o momento.",
+                            "example": "When do you start work?",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.READING,
+                "question": "When does Mark finish work?",
+                "content": "Hi team, I am Mark. I come from Italy. I am the new backend developer. I start work at 9am and I finish work at 5pm. See you soon.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Mark finishes work at 9am"},
+                        {"key": "b", "text": "Mark finishes work at 5pm"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'Mark says "I finish work at 5pm" in his message.',
+                "translations": {
+                    "es": {"question": "¿Cuándo termina de trabajar Mark?"},
+                },
+            },
+        ],
+        "My routine": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.THEORY,
+                "question": "Present simple: verbs ending in -es and -ies",
+                "content": "In the present simple, ***he / she / it*** always adds ***-s*** to the verb. But some verbs need ***-es*** or change to ***-ies***.\n\n**Add -es** when the verb ends in: -sh, -ch, -x, -o, -ss (e.g. finish → finishes).\n\n**Change to -ies** when the verb ends in a consonant + -y: drop the -y and add ***-ies*** (e.g. study → studies).\n\nMore irregular verbs will be covered in future lessons.",
+                "options": {
+                    "table": [
+                        ["Rule", "Verb", "He / She / It"],
+                        ["Most verbs: add -s", "start", "starts"],
+                        [
+                            "Ends in -sh/-ch/-x/-o/-ss: add -es",
+                            "finish",
+                            "finishes",
+                        ],
+                        [
+                            "Ends in consonant + y: drop y, add -ies",
+                            "study",
+                            "studies",
+                        ],
+                    ],
+                    "examples": [
+                        {"sentence": "She finishes work at 5pm."},
+                        {"sentence": "He studies the error logs every morning."},
+                        {"sentence": "The script runs the tests automatically."},
+                    ],
+                },
+                "explanation": "Most verbs add -s, verbs ending in -sh/-ch/-x/-o/-ss add -es, and verbs ending in consonant + y change y to -ies.",
+                "translations": {
+                    "es": {
+                        "question": "Presente simple: verbos que añaden -es o -ies",
+                        "content": "En el presente simple, ***he / she / it*** siempre añade ***-s*** al verbo. Pero algunos verbos necesitan ***-es*** o cambian a ***-ies***.\n\n**Añade -es** cuando el verbo termina en: -sh, -ch, -x, -o, -ss (ej. finish → finishes).\n\n**Cambia a -ies** cuando el verbo termina en consonante + -y: quita la -y y añade ***-ies*** (ej. study → studies).\n\nMás verbos irregulares se verán en lecciones futuras.",
+                        "options": {
+                            "table": [
+                                ["Regla", "Verbo", "He / She / It"],
+                                ["La mayoría: añade -s", "start", "starts"],
+                                [
+                                    "Termina en -sh/-ch/-x/-o/-ss: añade -es",
+                                    "finish",
+                                    "finishes",
+                                ],
+                                [
+                                    "Termina en consonante + y: quita y, añade -ies",
+                                    "study",
+                                    "studies",
+                                ],
+                            ],
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.FILL_GAP,
+                "hint": "",
+                "question": "Sarah starts work at 9am. She _____ work at 5pm.",
+                "correct_answer": "finishes",
+                "explanation": '"Finish" ends in -sh, so he/she/it adds -es → finishes.',
+                "translations": {
+                    "es": {
+                        "question": "Sarah empieza a trabajar a las 9am. Ella _____ a las 5pm."
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "question": "Listen and type what you hear.",
+                "content": "I finish work at 5pm.",
+                "correct_answer": "I finish work at 5pm.",
+                "explanation": 'The sentence is: "I finish work at 5pm."',
+                "translations": {
+                    "es": {"question": "Escucha y escribe lo que oyes."},
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "run",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To execute a process, test, or script; also to manage or lead something.",
+                    "example": "She runs the E2E tests every morning.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "ejecutar / correr",
+                            "meaning": "Ejecutar un proceso, prueba o script; también dirigir o gestionar algo.",
+                            "example": "She runs the E2E tests every morning.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": 'Is this sentence correct?\n\n"She runs the E2E tests. She is the QA engineer."',
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Yes"},
+                        {"key": "b", "text": "No"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"Run" ends in a consonant, so he/she/it simply adds -s → runs. The sentence is grammatically correct.',
+                "translations": {
+                    "es": {
+                        "question": '¿Es correcta esta frase?\n\n"She runs the E2E tests. She is the QA engineer."'
+                    },
+                },
+            },
+        ],
+    },
+    "Talking about code": {
+        "Talking about code": [],
+    },
     "Daily standup": {
         "Blockers": [
             {
@@ -5306,5 +5538,8 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
         ],
+    },
+    "Sprint review": {
+        "Sprint review": [],
     },
 }
