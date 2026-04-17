@@ -152,7 +152,7 @@ def seed_exercises() -> None:
 
                     seen_ids: list = []
                     for position, ex_data in enumerate(exercises, start=1):
-                        order_index = ex_data.get("order_index", position)
+                        ex_order = ex_data.get("order_index", position)
                         question = ex_data.get("question") or ex_data.get(
                             "correct_answer", ""
                         )
@@ -176,7 +176,7 @@ def seed_exercises() -> None:
                                 hint=ex_data.get("hint"),
                                 content=ex_data.get("content"),
                                 options=ex_data.get("options"),
-                                order_index=order_index,
+                                order_index=ex_order,
                             )
                             db.add(ex)
                             new_exercises += 1
@@ -186,7 +186,7 @@ def seed_exercises() -> None:
                             ex.hint = ex_data.get("hint")
                             ex.content = ex_data.get("content")
                             ex.options = ex_data.get("options")
-                            ex.order_index = order_index
+                            ex.order_index = ex_order
                         db.flush()
                         seen_ids.append(ex.id)
 
