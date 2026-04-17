@@ -6287,6 +6287,325 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
         ],
+        "Frontend": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "screen",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A page or view in the app.",
+                    "example": "This is the login screen.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "pantalla / vista",
+                            "meaning": "Una página o vista en la app.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "content": "This is the login screen.",
+                "correct_answer": "This is the login screen.",
+                "translations": {},
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "broken",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Not working correctly.",
+                    "example": "This screen is broken.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "roto / no funciona",
+                            "meaning": "Que no funciona correctamente.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "This screen is broken. We need ____ fix it ASAP.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "to"},
+                        {"key": "b", "text": "-"},
+                        {"key": "c", "text": "about"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Use "need to" before a verb: "We need to fix it."',
+                "translations": {
+                    "es": {
+                        "question": "Esta pantalla está rota. Necesitamos ____ arreglarla ASAP.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "to"},
+                                {"key": "b", "text": "-"},
+                                {"key": "c", "text": "about"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "button",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "An element the user clicks.",
+                    "example": "This button sends the form.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "botón",
+                            "meaning": "Un elemento en el que el usuario hace clic.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "form",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A set of fields the user fills in.",
+                    "example": "This form has three fields.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "formulario",
+                            "meaning": "Un conjunto de campos que el usuario rellena.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "send",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To transmit data, a message, or a form.",
+                    "example": "This button sends the form.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "enviar",
+                            "meaning": "Transmitir datos, un mensaje o un formulario.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This button _____ the form.",
+                "correct_answer": "sends",
+                "explanation": 'Use "sends" (third person singular present) because the subject is "this button".',
+                "translations": {
+                    "es": {"question": "Este botón _____ el formulario."},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "flow",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A sequence of screens the user goes through.",
+                    "example": "This is the checkout flow.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "flujo",
+                            "meaning": "Una secuencia de pantallas por las que pasa el usuario.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "click",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To press a button or link on screen.",
+                    "example": "Click the button to continue.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "hacer clic / clickear",
+                            "meaning": "Pulsar un botón o enlace en pantalla.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "When you ____ the buy button, it starts the checkout flow.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "click"},
+                        {"key": "b", "text": "see"},
+                        {"key": "c", "text": "type"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'You "click" a button to trigger an action.',
+                "translations": {
+                    "es": {
+                        "question": "Cuando ____ el botón de compra, comienza el flujo de checkout.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "click"},
+                                {"key": "b", "text": "see"},
+                                {"key": "c", "text": "type"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "modal",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A window that appears on top of the screen.",
+                    "example": "This modal shows the user profile.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "modal",
+                            "meaning": "Una ventana que aparece encima de la pantalla.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This modal _____ the user profile.",
+                "correct_answer": "shows",
+                "explanation": 'Use "shows" (third person singular present) because the subject is "this modal".',
+                "translations": {
+                    "es": {"question": "Este modal _____ el perfil del usuario."},
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "navigation",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "Links that help users move between screens.",
+                    "example": "This is the main navigation.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "navegación",
+                            "meaning": "Vínculos que ayudan a los usuarios a moverse entre pantallas.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "mandatory",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Required. You must complete it.",
+                    "example": "Email is a mandatory field.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "obligatorio",
+                            "meaning": "Requerido. Debes completarlo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "optional",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Not required. You can leave it empty.",
+                    "example": "Phone number is an optional field.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "opcional",
+                            "meaning": "No requerido. Puedes dejarlo vacío.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.READING,
+                "question": "Do you always need to complete all fields in a form?",
+                "content": "In a form there are mandatory and optional fields. Mandatory fields need to be completed while optional fields can be incomplete.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Yes"},
+                        {"key": "b", "text": "No"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": "Optional fields can be left incomplete, so you do not always need to fill in every field.",
+                "translations": {
+                    "es": {
+                        "question": "¿Siempre necesitas completar todos los campos de un formulario?",
+                        "content": "En un formulario hay campos obligatorios y opcionales. Los campos obligatorios deben completarse, mientras que los campos opcionales pueden dejarse vacíos.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "Sí"},
+                                {"key": "b", "text": "No"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder the words to make a correct sentence:",
+                "options": {
+                    "words": ["shows", "this", "the", "button", "user", "profile"]
+                },
+                "correct_answer": "This button shows the user profile.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena las palabras para formar una oración correcta:"
+                    },
+                },
+            },
+        ],
     },
     "Daily standup": {
         "Blockers": [
