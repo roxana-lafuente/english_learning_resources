@@ -6887,6 +6887,41 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "correct_answer": "There are two blockers today.",
                 "translations": {},
             },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "backlog",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A list of tasks or features to be done.",
+                    "example": "I have three items in my backlog.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "backlog",
+                            "meaning": "Una lista de tareas o funcionalidades pendientes.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "content": "I have three items in my backlog.",
+                "correct_answer": "I have three items in my backlog.",
+                "translations": {},
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I have two items in my _____.",
+                "correct_answer": "backlog",
+                "explanation": 'A "backlog" is the list of pending tasks.',
+                "translations": {
+                    "es": {"question": "Tengo dos elementos en mi _____."},
+                },
+            },
         ],
         "No blockers": [
             {
@@ -7608,6 +7643,1633 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
     },
     "Sprint review": {
-        "Sprint review": [],
+        "The demo": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "sprint",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A fixed period of time to complete a set of tasks, usually two weeks.",
+                    "example": "We are in sprint 12.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "sprint",
+                            "meaning": "Un periodo de tiempo fijo para completar un conjunto de tareas, normalmente dos semanas.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "demo",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A presentation where you show your work.",
+                    "example": "This is the demo for sprint 12.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "demo",
+                            "meaning": "Una presentación donde muestras tu trabajo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud.",
+                "content": "This feature is complete and ready for the demo.",
+                "correct_answer": "This feature is complete and ready for the demo",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta."},
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "new",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Recently created or not seen before.",
+                    "example": "This is the new login screen.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "nuevo",
+                            "meaning": "Creado recientemente o no visto antes.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "This screen is _____.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "new"},
+                        {"key": "b", "text": "old"},
+                        {"key": "c", "text": "deprecated"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"New" means recently created. "Old" means the opposite. "Deprecated" means no longer supported.',
+                "translations": {
+                    "es": {
+                        "question": "Esta pantalla es _____.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "nueva"},
+                                {"key": "b", "text": "vieja"},
+                                {"key": "c", "text": "deprecated"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "There _____ two new screens in this flow.",
+                "correct_answer": "are",
+                "explanation": '"Two new screens" is plural, so use "there are".',
+                "translations": {
+                    "es": {"question": "Hay _____ dos nuevas pantallas en este flujo."},
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "handle",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To manage or process something.",
+                    "example": "This feature handles the login flow.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "gestionar / manejar",
+                            "meaning": "Gestionar o procesar algo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "This feature _____ the login flow.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "handles"},
+                        {"key": "b", "text": "handle"},
+                        {"key": "c", "text": "handling"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The subject "this feature" is singular, so use the third person singular form "handles".',
+                "translations": {
+                    "es": {
+                        "question": "Esta funcionalidad _____ el flujo de login.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "handles"},
+                                {"key": "b", "text": "handle"},
+                                {"key": "c", "text": "handling"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This button sends the form.",
+                "translations": {},
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "There _____ three new screens.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "is"},
+                        {"key": "b", "text": "are"},
+                        {"key": "c", "text": "am"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": '"Three new screens" is plural, so use "there are".',
+                "translations": {
+                    "es": {
+                        "question": "Hay _____ tres nuevas pantallas.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "is"},
+                                {"key": "b", "text": "are"},
+                                {"key": "c", "text": "am"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "This _____ is the new checkout screen.",
+                "content": "This screen is the new checkout screen.",
+                "correct_answer": "screen",
+                "explanation": 'You hear "This screen is the new checkout screen."',
+                "translations": {
+                    "es": {"question": "This _____ is the new checkout screen."},
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "fill in",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To write information in the fields of a form.",
+                    "example": "Fill in the form to create an account.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "rellenar / completar",
+                            "meaning": "Escribir información en los campos de un formulario.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "There are two new screens in this flow.",
+                "translations": {},
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each element with its action.",
+                "options": {
+                    "pairs": [
+                        {"left": "button", "right": "clicks"},
+                        {"left": "form", "right": "fills in"},
+                        {"left": "modal", "right": "appears on top"},
+                        {"left": "navigation", "right": "moves between screens"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Empareja cada elemento con su acción."},
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This is the navigation menu.",
+                "translations": {},
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: modal",
+                "content": "This modal shows the user profile.",
+                "correct_answer": "This modal shows the user profile",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta: modal"},
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "There is two new screens in this flow.",
+                "correct_answer": "There are two new screens in this flow.",
+                "explanation": '"Two new screens" is plural, so use "there are", not "there is".',
+                "translations": {},
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "release",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A new version of the product.",
+                    "example": "This is the sprint 12 release.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "release / versión",
+                            "meaning": "Una nueva versión del producto.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "There is new two features in this release.",
+                "correct_answer": "There are two new features in this release.",
+                "explanation": '"Two new features" is plural, so use "there are". The adjective "new" comes before the noun "features".',
+                "translations": {},
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.READING,
+                "question": "How many new screens are there?",
+                "content": "This is the demo for sprint 12. There are three new screens in this release. This is the login screen. It has a form with two fields. One is mandatory, the other one is optional. This button sends the form. There is also a new modal. This modal shows the user profile. The navigation is on the left.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "12"},
+                        {"key": "b", "text": "3"},
+                        {"key": "c", "text": "2"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'The text says "There are three new screens in this release."',
+                "translations": {
+                    "es": {
+                        "question": "¿Cuántas pantallas nuevas hay?",
+                        "content": "Esta es la demo del sprint 12. Hay tres pantallas nuevas en esta versión. Esta es la pantalla de login. Tiene un formulario con dos campos. Uno es obligatorio, el otro es opcional. Este botón envía el formulario. También hay un nuevo modal. Este modal muestra el perfil del usuario. La navegación está a la izquierda.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "12"},
+                                {"key": "b", "text": "3"},
+                                {"key": "c", "text": "2"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "The new features": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This is a new notification feature.",
+                "translations": {},
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "There _____ two new features in this release.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "is"},
+                        {"key": "b", "text": "are"},
+                        {"key": "c", "text": "am"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": '"Two new features" is plural, so use "there are".',
+                "translations": {
+                    "es": {
+                        "question": "Hay _____ dos nuevas funcionalidades en esta versión.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "is"},
+                                {"key": "b", "text": "are"},
+                                {"key": "c", "text": "am"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "update",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A change to an existing feature.",
+                    "example": "This update is for the payment flow.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "actualización",
+                            "meaning": "Un cambio en una funcionalidad existente.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "version",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A specific iteration of the product.",
+                    "example": "This is version 2.0.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "versión",
+                            "meaning": "Una iteración específica del producto.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "improvement",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A change that makes something better.",
+                    "example": "This is an improvement to the login screen.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "mejora",
+                            "meaning": "Un cambio que hace algo mejor.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "This update _____ the notification system.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "improves"},
+                        {"key": "b", "text": "improve"},
+                        {"key": "c", "text": "improving"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The subject "this update" is singular, so use "improves".',
+                "translations": {
+                    "es": {
+                        "question": "Esta actualización _____ el sistema de notificaciones.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "improves"},
+                                {"key": "b", "text": "improve"},
+                                {"key": "c", "text": "improving"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "There are two improvements in this release.",
+                "translations": {},
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "integration",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A connection between two systems.",
+                    "example": "There is a new Stripe integration.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "integración",
+                            "meaning": "Una conexión entre dos sistemas.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "There _____ a new Stripe integration.",
+                "correct_answer": "is",
+                "explanation": '"A new Stripe integration" is singular, so use "there is".',
+                "translations": {
+                    "es": {"question": "Hay _____ una nueva integración con Stripe."},
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence:",
+                "options": {
+                    "words": [
+                        "improves",
+                        "this",
+                        "the",
+                        "integration",
+                        "payment",
+                        "flow",
+                    ]
+                },
+                "correct_answer": "This integration improves the payment flow.",
+                "translations": {
+                    "es": {"question": "Reordena para formar una oración correcta:"},
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "admin",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A user with full access.",
+                    "example": "This screen is for the admin.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "admin / administrador",
+                            "meaning": "Un usuario con acceso completo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "notification",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A message that alerts the user.",
+                    "example": "This notification is for admin users.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "notificación",
+                            "meaning": "Un mensaje que avisa al usuario.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "permission",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "Access rights for a user role.",
+                    "example": "This permission is for admin users only.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "permiso",
+                            "meaning": "Derechos de acceso para un rol de usuario.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "These _____ the new admin permissions.",
+                "correct_answer": "are",
+                "explanation": '"These" refers to multiple permissions (plural), so use "are".',
+                "translations": {
+                    "es": {"question": "Estos _____ los nuevos permisos de admin."},
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This permission is for admin users only.",
+                "translations": {},
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.READING,
+                "question": "Who are the notifications for?",
+                "content": "This is the sprint 13 release notes. There are two new features in this version. This is a new notification system. It sends alerts to admin users. There is also a new Stripe integration. This integration improves the payment flow. There are three new permissions in this update. These permissions are for admin users only.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Admin users"},
+                        {"key": "b", "text": "Stripe users"},
+                        {"key": "c", "text": "All users"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The text says "It sends alerts to admin users."',
+                "translations": {
+                    "es": {
+                        "question": "¿Para quién son las notificaciones?",
+                        "content": "Estas son las notas de la versión del sprint 13. Hay dos nuevas funcionalidades en esta versión. Este es un nuevo sistema de notificaciones. Envía alertas a los usuarios admin. También hay una nueva integración con Stripe. Esta integración mejora el flujo de pago. Hay tres nuevos permisos en esta actualización. Estos permisos son solo para usuarios admin.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "Usuarios admin"},
+                                {"key": "b", "text": "Usuarios de Stripe"},
+                                {"key": "c", "text": "Todos los usuarios"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "What is ready and what is not": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "ready",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Complete and available.",
+                    "example": "This feature is ready.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "listo",
+                            "meaning": "Completo y disponible.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a negative sentence:",
+                "options": {"words": ["not", "this", "is", "feature", "ready"]},
+                "correct_answer": "This feature is not ready.",
+                "translations": {
+                    "es": {"question": "Reordena para formar una oración negativa:"},
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This feature _____ ready for the demo.",
+                "correct_answer": "is",
+                "explanation": '"This feature" is singular, so use "is".',
+                "translations": {
+                    "es": {"question": "Esta funcionalidad _____ lista para la demo."},
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "This story is _____ for review.",
+                "content": "This story is ready for review.",
+                "correct_answer": "ready",
+                "explanation": 'You hear "This story is ready for review."',
+                "translations": {
+                    "es": {"question": "This story is _____ for review."},
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "in progress",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "Currently being worked on.",
+                    "example": "This task is in progress.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "en progreso",
+                            "meaning": "Actualmente en desarrollo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: in progress",
+                "options": {
+                    "words": ["in", "there", "stories", "are", "progress", "two"]
+                },
+                "correct_answer": "There are two stories in progress.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: in progress"
+                    },
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "These two stories are in progress.",
+                "translations": {},
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "There _____ two stories still in progress.",
+                "correct_answer": "are",
+                "explanation": '"Two stories" is plural, so use "there are".',
+                "translations": {
+                    "es": {"question": "Hay _____ dos historias todavía en progreso."},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "blocked",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Cannot continue due to a problem.",
+                    "example": "This story is blocked.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "bloqueado",
+                            "meaning": "No puede continuar por un problema.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "There _____ one blocked task.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "is"},
+                        {"key": "b", "text": "are"},
+                        {"key": "c", "text": "be"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"One blocked task" is singular, so use "there is".',
+                "translations": {
+                    "es": {
+                        "question": "Hay _____ una tarea bloqueada.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "is"},
+                                {"key": "b", "text": "are"},
+                                {"key": "c", "text": "be"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This task is blocked.",
+                "translations": {},
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "pending",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Waiting to start or be approved.",
+                    "example": "This ticket is pending.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "pendiente",
+                            "meaning": "Esperando para empezar o ser aprobado.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "complete",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Finished.",
+                    "example": "This story is complete.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "completo / terminado",
+                            "meaning": "Finalizado.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "These stories _____ complete.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "is"},
+                        {"key": "b", "text": "are"},
+                        {"key": "c", "text": "am"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": '"These stories" is plural, so use "are".',
+                "translations": {
+                    "es": {
+                        "question": "Estas historias _____ completas.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "is"},
+                                {"key": "b", "text": "are"},
+                                {"key": "c", "text": "am"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "backlog",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "Tasks not yet in a sprint.",
+                    "example": "This ticket is in the backlog.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "backlog",
+                            "meaning": "Tareas que aún no están en un sprint.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "There is two stories in progress.",
+                "correct_answer": "There are two stories in progress.",
+                "explanation": '"Two stories" is plural, so use "there are", not "there is".',
+                "translations": {},
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each status with its meaning.",
+                "options": {
+                    "pairs": [
+                        {"left": "ready", "right": "complete"},
+                        {"left": "blocked", "right": "cannot continue"},
+                        {"left": "pending", "right": "waiting"},
+                        {"left": "in progress", "right": "being worked on"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Empareja cada estado con su significado."},
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.READING,
+                "question": "How many stories are complete?",
+                "content": "This is the sprint 14 review. There are eight stories in this sprint. Three stories are complete and ready for the demo. There are two stories still in progress. This task is blocked. There is a dependency on the payment team. Two tickets are not in this sprint. These tickets are in the backlog.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Three"},
+                        {"key": "b", "text": "Eight"},
+                        {"key": "c", "text": "Two"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The text says "Three stories are complete and ready for the demo."',
+                "translations": {
+                    "es": {
+                        "question": "¿Cuántas historias están completas?",
+                        "content": "Esta es la revisión del sprint 14. Hay ocho historias en este sprint. Tres historias están completas y listas para la demo. Hay dos historias todavía en progreso. Esta tarea está bloqueada. Hay una dependencia del equipo de pagos. Dos tickets no están en este sprint. Estos tickets están en el backlog.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "Tres"},
+                                {"key": "b", "text": "Ocho"},
+                                {"key": "c", "text": "Dos"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 18.5,
+                "type": ExerciseType.READING,
+                "question": "Why is the task blocked?",
+                "content": "This is the sprint 14 review. There are eight stories in this sprint. Three stories are complete and ready for the demo. There are two stories still in progress. This task is blocked. There is a dependency on the payment team. Two tickets are not in this sprint. These tickets are in the backlog.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "There is a missing field"},
+                        {
+                            "key": "b",
+                            "text": "There is a dependency on the payment team",
+                        },
+                        {"key": "c", "text": "The sprint is over"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'The text says "There is a dependency on the payment team."',
+                "translations": {
+                    "es": {
+                        "question": "¿Por qué está bloqueada la tarea?",
+                        "content": "Esta es la revisión del sprint 14. Hay ocho historias en este sprint. Tres historias están completas y listas para la demo. Hay dos historias todavía en progreso. Esta tarea está bloqueada. Hay una dependencia del equipo de pagos. Dos tickets no están en este sprint. Estos tickets están en el backlog.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "Hay un campo que falta"},
+                                {
+                                    "key": "b",
+                                    "text": "Hay una dependencia del equipo de pagos",
+                                },
+                                {"key": "c", "text": "El sprint ha terminado"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.READING,
+                "question": "Where are the two tickets that are not in this sprint?",
+                "content": "This is the sprint 14 review. There are eight stories in this sprint. Three stories are complete and ready for the demo. There are two stories still in progress. This task is blocked. There is a dependency on the payment team. Two tickets are not in this sprint. These tickets are in the backlog.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "In the backlog"},
+                        {"key": "b", "text": "In the next sprint"},
+                        {"key": "c", "text": "In progress"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The text says "These tickets are in the backlog."',
+                "translations": {
+                    "es": {
+                        "question": "¿Dónde están los dos tickets que no están en este sprint?",
+                        "content": "Esta es la revisión del sprint 14. Hay ocho historias en este sprint. Tres historias están completas y listas para la demo. Hay dos historias todavía en progreso. Esta tarea está bloqueada. Hay una dependencia del equipo de pagos. Dos tickets no están en este sprint. Estos tickets están en el backlog.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "En el backlog"},
+                                {"key": "b", "text": "En el siguiente sprint"},
+                                {"key": "c", "text": "En progreso"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "Talking about the user": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "user",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A person who uses the application.",
+                    "example": "This feature is for the user.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "usuario",
+                            "meaning": "Una persona que usa la aplicación.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This feature _____ for the admin user.",
+                "correct_answer": "is",
+                "explanation": '"This feature" is singular, so use "is".',
+                "translations": {
+                    "es": {
+                        "question": "Esta funcionalidad _____ para el usuario admin."
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "This feature is for users with _____ access.",
+                "content": "This feature is for users with admin access.",
+                "correct_answer": "admin",
+                "explanation": 'You hear "This feature is for users with admin access."',
+                "translations": {
+                    "es": {"question": "This feature is for users with _____ access."},
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: admin",
+                "options": {"words": ["for", "this", "is", "the", "feature", "admin"]},
+                "correct_answer": "This feature is for the admin.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: admin"
+                    },
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "account",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A user's profile and credentials.",
+                    "example": "This screen shows the user account.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "cuenta",
+                            "meaning": "El perfil y las credenciales de un usuario.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This screen _____ the user account settings.",
+                "correct_answer": "shows",
+                "explanation": '"This screen" is singular, so use "shows".',
+                "translations": {
+                    "es": {
+                        "question": "Esta pantalla _____ la configuración de la cuenta del usuario."
+                    },
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "access",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "The ability to use a feature.",
+                    "example": "This feature is for users with admin access.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "acceso",
+                            "meaning": "La capacidad de usar una funcionalidad.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This permission is not for guest users.",
+                "translations": {},
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each user role with its access level.",
+                "options": {
+                    "pairs": [
+                        {"left": "admin", "right": "full access"},
+                        {"left": "guest", "right": "limited access"},
+                        {"left": "editor", "right": "can edit"},
+                        {"left": "viewer", "right": "read only"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Empareja cada rol de usuario con su nivel de acceso."
+                    },
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "This feature are for the admin user.",
+                "correct_answer": "This feature is for the admin user.",
+                "explanation": '"This feature" is singular, so use "is", not "are".',
+                "translations": {},
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.READING,
+                "question": "How many user types are there?",
+                "content": "This application has three types of users. There is the admin, the editor, and the viewer. The admin has full access. This screen is for admin users only. The editor role has two permissions. There is a create permission and an edit permission. The viewer role has read-only access. This feature is not available for guest users.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "3"},
+                        {"key": "b", "text": "The admin, the editor and the viewer"},
+                        {"key": "c", "text": "4"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The text says "three types of users".',
+                "translations": {
+                    "es": {
+                        "question": "¿Cuántos tipos de usuario hay?",
+                        "content": "Esta aplicación tiene tres tipos de usuarios. Hay el admin, el editor y el viewer. El admin tiene acceso completo. Esta pantalla es solo para usuarios admin. El rol de editor tiene dos permisos. Hay un permiso de creación y un permiso de edición. El rol de viewer tiene acceso de solo lectura. Esta funcionalidad no está disponible para usuarios guest.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "3"},
+                                {"key": "b", "text": "El admin, el editor y el viewer"},
+                                {"key": "c", "text": "4"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "Questions during the demo": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Are there any questions about this flow?",
+                "translations": {},
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "feedback",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "Comments or reactions from the team.",
+                    "example": "This feedback is for the design team.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "feedback / comentarios",
+                            "meaning": "Comentarios o reacciones del equipo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Does this button send the form?",
+                "translations": {},
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "_____ this the correct behavior?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Is"},
+                        {"key": "b", "text": "Are"},
+                        {"key": "c", "text": "Do"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"This" is singular, so the yes/no question starts with "Is this".',
+                "translations": {
+                    "es": {
+                        "question": "_____ este el comportamiento correcto?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "Is"},
+                                {"key": "b", "text": "Are"},
+                                {"key": "c", "text": "Do"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "concern",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A worry about something.",
+                    "example": "There is a concern about this flow.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "preocupación / duda",
+                            "meaning": "Una preocupación sobre algo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a yes/no question:",
+                "options": {
+                    "words": [
+                        "there",
+                        "are",
+                        "any",
+                        "about",
+                        "concerns",
+                        "this",
+                        "feature",
+                    ]
+                },
+                "correct_answer": "Are there any concerns about this feature?",
+                "translations": {
+                    "es": {"question": "Reordena para formar una pregunta de si/no:"},
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "expectation",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "What someone thinks the result should be.",
+                    "example": "This feature meets the expectation.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "expectativa",
+                            "meaning": "Lo que alguien espera que sea el resultado.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "Is this _____ the expected behavior?",
+                "content": "Is this the expected behavior?",
+                "correct_answer": "the",
+                "explanation": 'You hear "Is this the expected behavior?"',
+                "translations": {
+                    "es": {"question": "Is this _____ the expected behavior?"},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "requirement",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "Something the product must do.",
+                    "example": "This is a new requirement.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "requisito",
+                            "meaning": "Algo que el producto debe hacer.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.THEORY,
+                "question": "Yes/no questions with 'is this' and 'are there'",
+                "content": "To ask a yes/no question, move the verb to the front of the sentence.",
+                "options": {
+                    "table": [
+                        ["Statement", "Question"],
+                        ["This is the final design.", "Is this the final design?"],
+                        ["There are more screens.", "Are there more screens?"],
+                        [
+                            "This button sends the form.",
+                            "Does this button send the form?",
+                        ],
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Preguntas de si/no con 'is this' y 'are there'",
+                        "content": "Para hacer una pregunta de si/no, mueve el verbo al principio de la oración.",
+                        "options": {
+                            "table": [
+                                ["Afirmación", "Pregunta"],
+                                [
+                                    "This is the final design.",
+                                    "Is this the final design?",
+                                ],
+                                ["There are more screens.", "Are there more screens?"],
+                                [
+                                    "This button sends the form.",
+                                    "Does this button send the form?",
+                                ],
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Is this _____ final design?",
+                "correct_answer": "the",
+                "explanation": 'Use "the" before a specific noun: "Is this the final design?"',
+                "translations": {
+                    "es": {"question": "Is this _____ final design?"},
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Are there _____ more screens in this flow?",
+                "correct_answer": "any",
+                "explanation": 'Use "any" in questions to ask about an unknown quantity: "Are there any more screens?"',
+                "translations": {
+                    "es": {"question": "Are there _____ more screens in this flow?"},
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Is this the final design?",
+                "translations": {},
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the question out loud.",
+                "content": "Is this feature ready for all users?",
+                "correct_answer": "Is this feature ready for all users",
+                "translations": {
+                    "es": {"question": "Lee la pregunta en voz alta."},
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Does this button _____ the form?",
+                "correct_answer": "send",
+                "explanation": 'After "does", use the base form of the verb: "Does this button send?"',
+                "translations": {
+                    "es": {"question": "Does this button _____ the form?"},
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Turn into a yes/no question.",
+                "content": "There are more screens in this flow.",
+                "correct_answer": "Are there more screens in this flow?",
+                "explanation": 'Move "are" to the front: "Are there more screens in this flow?"',
+                "translations": {
+                    "es": {"question": "Convierte en una pregunta de si/no."},
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Are this the final screen?",
+                "correct_answer": "Is this the final screen?",
+                "explanation": '"This" is singular, so use "Is this", not "Are this".',
+                "translations": {},
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.READING,
+                "question": "What is the stakeholder's question about?",
+                "content": "This is the sprint 15 demo. There are three new screens in this release. A stakeholder has a question about the checkout flow. Is this the final design? There is also a concern about the navigation. Are there more options in this menu? The product owner has feedback for the design team. This button does not meet the requirement. There is one more screen in this flow.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "The checkout flow"},
+                        {"key": "b", "text": "The navigation"},
+                        {"key": "c", "text": "The feedback"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The text says "A stakeholder has a question about the checkout flow."',
+                "translations": {
+                    "es": {
+                        "question": "¿Sobre qué es la pregunta del stakeholder?",
+                        "content": "Esta es la demo del sprint 15. Hay tres pantallas nuevas en esta versión. Un stakeholder tiene una pregunta sobre el flujo de checkout. ¿Es este el diseño final? También hay una preocupación sobre la navegación. ¿Hay más opciones en este menú? El product owner tiene feedback para el equipo de diseño. Este botón no cumple el requisito. Hay una pantalla más en este flujo.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "El flujo de checkout"},
+                                {"key": "b", "text": "La navegación"},
+                                {"key": "c", "text": "El feedback"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "Bugs and issues found in the review": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "behavior",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "How a feature acts.",
+                    "example": "This behavior is not correct.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "comportamiento",
+                            "meaning": "Cómo actúa una funcionalidad.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which word does NOT describe a problem?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "bug"},
+                        {"key": "b", "text": "error"},
+                        {"key": "c", "text": "behavior"},
+                        {"key": "d", "text": "issue"},
+                    ]
+                },
+                "correct_answer": "behavior",
+                "explanation": '"Bug", "error", and "issue" all describe problems. "Behavior" describes how a feature acts.',
+                "translations": {
+                    "es": {"question": "¿Qué palabra NO describe un problema?"},
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "crash",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "When the app stops working.",
+                    "example": "There is a crash in this flow.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "crash / caida",
+                            "meaning": "Cuando la app deja de funcionar.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "missing",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Not present when it should be.",
+                    "example": "This field is missing.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "faltante / que falta",
+                            "meaning": "No presente cuando debería estarlo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "broken",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Not working as expected.",
+                    "example": "This button is broken.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "roto / que no funciona",
+                            "meaning": "Que no funciona como se espera.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This button _____ not work.",
+                "correct_answer": "does",
+                "explanation": 'Use "does not" to say something is not working: "This button does not work."',
+                "translations": {
+                    "es": {"question": "Este botón _____ not work."},
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "This form _____ broken.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "is"},
+                        {"key": "b", "text": "are"},
+                        {"key": "c", "text": "be"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"This form" is singular, so use "is".',
+                "translations": {
+                    "es": {
+                        "question": "Este formulario _____ roto.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "is"},
+                                {"key": "b", "text": "are"},
+                                {"key": "c", "text": "be"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "There is a _____ in the payment flow.",
+                "content": "There is a bug in the payment flow.",
+                "correct_answer": "bug",
+                "explanation": 'You hear "There is a bug in the payment flow."',
+                "translations": {
+                    "es": {"question": "There is a _____ in the payment flow."},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "There _____ two missing fields.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "is"},
+                        {"key": "b", "text": "are"},
+                        {"key": "c", "text": "am"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": '"Two missing fields" is plural, so use "there are".',
+                "translations": {
+                    "es": {
+                        "question": "Hay _____ dos campos que faltan.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "is"},
+                                {"key": "b", "text": "are"},
+                                {"key": "c", "text": "am"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: broken",
+                "options": {"words": ["broken", "this", "is", "button"]},
+                "correct_answer": "This button is broken.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: broken"
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This button is broken.",
+                "translations": {},
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: bug",
+                "options": {
+                    "words": ["a", "there", "bug", "is", "in", "this", "screen"]
+                },
+                "correct_answer": "There is a bug in this screen.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: bug"
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: broken",
+                "content": "This button is broken and does not send the form.",
+                "correct_answer": "This button is broken and does not send the form",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta: broken"},
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which word is NOT a type of problem?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "bug"},
+                        {"key": "b", "text": "issue"},
+                        {"key": "c", "text": "crash"},
+                        {"key": "d", "text": "feature"},
+                    ]
+                },
+                "correct_answer": "feature",
+                "explanation": '"Bug", "issue", and "crash" all describe problems. "Feature" is a piece of functionality, not a problem.',
+                "translations": {
+                    "es": {"question": "¿Qué palabra NO es un tipo de problema?"},
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each word with its meaning.",
+                "options": {
+                    "pairs": [
+                        {"left": "bug", "right": "unexpected behavior"},
+                        {"left": "broken", "right": "not working"},
+                        {"left": "missing", "right": "not present"},
+                        {"left": "error", "right": "something went wrong"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Empareja cada palabra con su significado."},
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "There is three bugs in this screen.",
+                "correct_answer": "There are three bugs in this screen.",
+                "explanation": '"Three bugs" is plural, so use "there are", not "there is".',
+                "translations": {},
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.READING,
+                "question": "What is missing on the login screen?",
+                "content": "This is the sprint 16 review. There are four bugs in this release. This login screen has a missing field. The email field is not there. There is also a bug in the payment flow. This button is broken. It does not send the form. There is an error in the navigation. Those links are not correct. The team has two concerns about this release.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "The email field"},
+                        {"key": "b", "text": "An error message"},
+                        {"key": "c", "text": "All fields"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The text says "The email field is not there."',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué falta en la pantalla de login?",
+                        "content": "Esta es la revisión del sprint 16. Hay cuatro bugs en esta versión. Esta pantalla de login tiene un campo que falta. El campo de email no está. También hay un bug en el flujo de pago. Este botón está roto. No envía el formulario. Hay un error en la navegación. Esos enlaces no son correctos. El equipo tiene dos preocupaciones sobre esta versión.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "El campo de email"},
+                                {"key": "b", "text": "Un mensaje de error"},
+                                {"key": "c", "text": "Todos los campos"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
     },
 }
