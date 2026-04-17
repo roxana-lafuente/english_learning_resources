@@ -650,9 +650,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
         ],
-        "Subject pronouns": [
+        "Your team": [
             {
-                "order_index": 1.0,
+                "order_index": -30.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "I",
                 "options": {
@@ -671,7 +671,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 1.3,
+                "order_index": -29.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "question": "Listen and repeat: 'I'.",
                 "content": "I",
@@ -682,7 +682,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.0,
+                "order_index": -29.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "you",
                 "options": {
@@ -701,7 +701,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.3,
+                "order_index": -28.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "question": "Listen and repeat: 'You'.",
                 "content": "You",
@@ -712,7 +712,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.6,
+                "order_index": -28.4,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "Correct the spelling: 'yu'",
                 "content": "yu",
@@ -723,7 +723,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.0,
+                "order_index": -28.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "he",
                 "options": {
@@ -742,7 +742,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.3,
+                "order_index": -27.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "question": "Listen and repeat: 'He'.",
                 "content": "He",
@@ -753,7 +753,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.6,
+                "order_index": -27.4,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "Correct the spelling: 'hee'",
                 "content": "hee",
@@ -764,7 +764,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.0,
+                "order_index": -27.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "she",
                 "options": {
@@ -783,7 +783,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.3,
+                "order_index": -26.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "question": "Listen and repeat: 'She'.",
                 "content": "She",
@@ -794,7 +794,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.6,
+                "order_index": -26.4,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "Correct the spelling: 'shi'",
                 "content": "shi",
@@ -805,7 +805,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.0,
+                "order_index": -26.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "it",
                 "options": {
@@ -824,7 +824,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.3,
+                "order_index": -25.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "question": "Listen and repeat: 'It'.",
                 "content": "It",
@@ -835,7 +835,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.0,
+                "order_index": -25.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "we",
                 "options": {
@@ -854,7 +854,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.3,
+                "order_index": -24.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "question": "Listen and repeat: 'We'.",
                 "content": "We",
@@ -865,7 +865,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.6,
+                "order_index": -24.4,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "Correct the spelling: 'wi'",
                 "content": "wi",
@@ -876,7 +876,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.0,
+                "order_index": -24.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "they",
                 "options": {
@@ -895,7 +895,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.3,
+                "order_index": -23.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "question": "Listen and repeat: 'They'.",
                 "content": "They",
@@ -906,7 +906,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.6,
+                "order_index": -23.4,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "Correct the spelling: 'dey'",
                 "content": "dey",
@@ -917,7 +917,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.61,
+                "order_index": -23.39,
                 "type": ExerciseType.VOCABULARY,
                 "question": "person",
                 "options": {
@@ -936,7 +936,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.7,
+                "order_index": -23.3,
                 "type": ExerciseType.VOCABULARY,
                 "question": "group",
                 "options": {
@@ -955,7 +955,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.8,
+                "order_index": -23.2,
                 "type": ExerciseType.THEORY,
                 "question": "Person or group?",
                 "content": (
@@ -978,7 +978,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8.5,
+                "order_index": -22.5,
                 "type": ExerciseType.MATCHING,
                 "question": "Match each pronoun with person or group.",
                 "options": {
@@ -996,7 +996,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 9.0,
+                "order_index": -22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "man",
                 "options": {
@@ -1015,7 +1015,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10.0,
+                "order_index": -21.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "woman",
                 "options": {
@@ -1034,7 +1034,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": -20.0,
                 "type": ExerciseType.MATCHING,
                 "question": "Match the description with the correct word.",
                 "options": {
@@ -1045,7 +1045,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.0,
+                "order_index": -19.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "thing",
                 "options": {
@@ -1065,7 +1065,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13.0,
+                "order_index": -18.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which word do you use to talk about a thing?",
                 "options": ["it", "they", "we"],
@@ -1073,7 +1073,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Use 'it' to talk about a thing or idea.",
             },
             {
-                "order_index": 14.0,
+                "order_index": -17.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which word do you use to talk about one man?",
                 "options": ["he", "she", "they"],
@@ -1086,15 +1086,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15.0,
+                "order_index": -16.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which one does NOT belong?",
                 "options": ["he", "she", "it", "we"],
                 "correct_answer": "we",
                 "explanation": "'We' is used for a group that includes you. The others are for one person or thing.",
             },
-        ],
-        "Your team": [
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
@@ -1847,71 +1845,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": -2.0,
-                "type": ExerciseType.THEORY,
-                "question": 'Why is "to be" special?',
-                "content": (
-                    "In English, most verbs have **one form** for all pronouns.\n\n"
-                    "For example: I work, you work, he works... only a small change at the end.\n\n"
-                    "But ***to be*** is an exception. It has **three completely different forms** "
-                    "in the present simple: ***am***, ***is***, and ***are***."
-                ),
-                "correct_answer": "understood",
-                "translations": {
-                    "es": {
-                        "question": '¿Por qué "to be" es especial?',
-                        "content": (
-                            "En inglés, la mayoría de los verbos tienen **una sola forma** para todos los pronombres.\n\n"
-                            "Por ejemplo: I work, you work, he works... solo cambia un poco al final.\n\n"
-                            "Pero ***to be*** es una excepción. Tiene **tres formas completamente diferentes** "
-                            "en el presente simple: ***am***, ***is*** y ***are***."
-                        ),
-                    }
-                },
-            },
-            {
-                "order_index": -1.0,
-                "type": ExerciseType.MATCHING,
-                "question": "Match each pronoun with the correct form of 'to be'.",
-                "options": {
-                    "pairs": [
-                        {"left": "I", "right": "am"},
-                        {"left": "you", "right": "are"},
-                        {"left": "she", "right": "is"},
-                        {"left": "we", "right": "are"},
-                    ]
-                },
-                "translations": {
-                    "es": {
-                        "question": "Relaciona cada pronombre con la forma correcta de 'to be'.",
-                    }
-                },
-            },
-            {
-                "order_index": 0.5,
-                "type": ExerciseType.THEORY,
-                "question": "How to remember the forms of 'to be'",
-                "content": (
-                    "Here is a simple way to remember:\n\n"
-                    "***I*** is the only pronoun that uses ***am***. No other pronoun uses it.\n\n"
-                    "***He***, ***she*** and ***it*** always use ***is***.\n\n"
-                    "***You***, ***we*** and ***they*** all use ***are***."
-                ),
-                "correct_answer": "understood",
-                "translations": {
-                    "es": {
-                        "question": "Cómo recordar las formas de 'to be'",
-                        "content": (
-                            "Una forma sencilla de recordarlo:\n\n"
-                            "***I*** es el único pronombre que usa ***am***. Ningún otro lo usa.\n\n"
-                            "***He***, ***she*** e ***it*** siempre usan ***is***.\n\n"
-                            "***You***, ***we*** y ***they*** usan todos ***are***."
-                        ),
-                    }
-                },
-            },
-            {
-                "order_index": 1.0,
+                "order_index": -2.5,
                 "type": ExerciseType.THEORY,
                 "question": 'The verb "to be"',
                 "content": "To introduce yourself and others, we use the verb ***to be***.",
@@ -1947,7 +1881,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.0,
+                "order_index": -2.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you introduce yourself?",
                 "options": {
@@ -1964,7 +1898,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.0,
+                "order_index": -1.5,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you introduce a female coworker?",
                 "options": {
@@ -1981,7 +1915,71 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.0,
+                "order_index": -1.0,
+                "type": ExerciseType.THEORY,
+                "question": 'Why is "to be" special?',
+                "content": (
+                    "In English, most verbs have **one form** for all pronouns.\n\n"
+                    "For example: I work, you work, he works... only a small change at the end.\n\n"
+                    "But ***to be*** is an exception. It has **three completely different forms** "
+                    "in the present simple: ***am***, ***is***, and ***are***."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": '¿Por qué "to be" es especial?',
+                        "content": (
+                            "En inglés, la mayoría de los verbos tienen **una sola forma** para todos los pronombres.\n\n"
+                            "Por ejemplo: I work, you work, he works... solo cambia un poco al final.\n\n"
+                            "Pero ***to be*** es una excepción. Tiene **tres formas completamente diferentes** "
+                            "en el presente simple: ***am***, ***is*** y ***are***."
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": -0.5,
+                "type": ExerciseType.THEORY,
+                "question": "How to remember the forms of 'to be'",
+                "content": (
+                    "Here is a simple way to remember:\n\n"
+                    "***I*** is the only pronoun that uses ***am***. No other pronoun uses it.\n\n"
+                    "***He***, ***she*** and ***it*** always use ***is***.\n\n"
+                    "***You***, ***we*** and ***they*** all use ***are***."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "Cómo recordar las formas de 'to be'",
+                        "content": (
+                            "Una forma sencilla de recordarlo:\n\n"
+                            "***I*** es el único pronombre que usa ***am***. Ningún otro lo usa.\n\n"
+                            "***He***, ***she*** e ***it*** siempre usan ***is***.\n\n"
+                            "***You***, ***we*** y ***they*** usan todos ***are***."
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 0.5,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each pronoun with the correct form of 'to be'.",
+                "options": {
+                    "pairs": [
+                        {"left": "I", "right": "am"},
+                        {"left": "you", "right": "are"},
+                        {"left": "she", "right": "is"},
+                        {"left": "we", "right": "are"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Relaciona cada pronombre con la forma correcta de 'to be'.",
+                    }
+                },
+            },
+            {
+                "order_index": 1.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you introduce a male coworker?",
                 "options": {
@@ -1998,7 +1996,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.0,
+                "order_index": 2.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you introduce other colleagues?",
                 "options": {
@@ -2015,7 +2013,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.0,
+                "order_index": 3.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "How do you introduce your group?",
                 "options": {
@@ -2032,7 +2030,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.0,
+                "order_index": 4.0,
                 "type": ExerciseType.THEORY,
                 "question": "Saying where you are from",
                 "content": "Use ***I am from*** + country to say where you are from.",
@@ -2068,7 +2066,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8.0,
+                "order_index": 5.0,
                 "type": ExerciseType.READING,
                 "question": "Where is Marco from?",
                 "content": "Hi, my name is Marco. I am from Italy. I am an engineer.",
@@ -2086,7 +2084,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 9.0,
+                "order_index": 6.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Rewrite the sentence using 'she'.",
                 "content": "I am a software engineer.",
