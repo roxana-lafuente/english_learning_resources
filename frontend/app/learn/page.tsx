@@ -1,7 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -16,6 +16,7 @@ type Topic = {
   title: string;
   slug: string;
   description: string | null;
+  description_es: string | null;
   order_index: number;
   lesson_count: number;
   level: string | null;
@@ -254,6 +255,7 @@ function TopicCard({
   isPremiumUser: boolean;
 }) {
   const T = useT();
+  const { lang } = useLang();
   const locked = topic.is_premium && !isPremiumUser;
 
   if (locked) {
@@ -287,7 +289,7 @@ function TopicCard({
           </h2>
         </div>
         <p className="text-[16px] text-neutral-600 leading-relaxed mb-6 flex-1">
-          {topic.description}
+          {(lang === "es" && topic.description_es) ? topic.description_es : topic.description}
         </p>
 
         <div className="flex items-center justify-between text-[15px] text-neutral-500">
@@ -325,6 +327,7 @@ function TopicCard({
 // ---------------------------------------------------------------------------
 
 function PremiumLockedTopicCard({ topic }: { topic: Topic }) {
+  const { lang } = useLang();
   return (
     <Link href="/pricing">
       <div className="relative flex flex-col rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-yellow-50 p-8 cursor-pointer hover:shadow-lg hover:border-amber-400 hover:from-amber-100 hover:to-yellow-100 transition-all duration-200 group">
@@ -347,7 +350,7 @@ function PremiumLockedTopicCard({ topic }: { topic: Topic }) {
           </h2>
         </div>
         <p className="text-[16px] text-amber-800/70 leading-relaxed mb-6 flex-1">
-          {topic.description}
+          {(lang === "es" && topic.description_es) ? topic.description_es : topic.description}
         </p>
         <div className="flex items-center justify-between text-[15px]">
           <span className="text-[14px] text-amber-700 font-semibold">

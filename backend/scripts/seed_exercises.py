@@ -58,6 +58,7 @@ TOPIC_BASE_DESCRIPTIONS: dict[str, str] = {
     "Pair programming": "Collaborate effectively while writing code together with a colleague.",
     "Backlog grooming": "Clarify requirements, estimate effort, and align on scope before a sprint.",
     "Technical writing": "Write clear commit messages, PR descriptions, and technical documentation.",
+    "Talking about code": "Explain your code in English.",
 }
 
 TOPIC_DESCRIPTIONS_ES: dict[str, str] = {
@@ -74,6 +75,7 @@ TOPIC_DESCRIPTIONS_ES: dict[str, str] = {
     "Pair programming": "Colabora eficazmente mientras escribes código junto a un compañero.",
     "Backlog grooming": "Aclara requisitos, estima esfuerzo y alinea el alcance antes de un sprint.",
     "Technical writing": "Escribe mensajes de commit, descripciones de PR y documentación técnica clara.",
+    "Talking about code": "Explica tu código en inglés.",
 }
 
 EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {

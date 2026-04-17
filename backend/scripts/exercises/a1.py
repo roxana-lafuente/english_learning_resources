@@ -5743,7 +5743,572 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
     },
     "Talking about code": {
-        "Talking about code": [],
+        "Code structure": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "programming language",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A language used to write instructions for a computer.",
+                    "example": "Python is a programming language.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "lenguaje de programación",
+                            "meaning": "Un lenguaje usado para escribir instrucciones para una computadora.",
+                            "example": "Python es un lenguaje de programación.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.THEORY,
+                "question": "Data types",
+                "content": (
+                    "A data type tells you what kind of value a variable holds.\n\n"
+                    "boolean: True or False\n"
+                    "string: text\n"
+                    "integer: a whole number"
+                ),
+                "correct_answer": "understood",
+                "options": {
+                    "table": [
+                        ["Type", "Description", "Example"],
+                        ["boolean", "True or False", "is_logged_in = True"],
+                        ["string", "Text", 'name = "Alice"'],
+                        ["integer", "Whole number", "age = 25"],
+                    ],
+                    "examples": [
+                        {"sentence": 'name = "Alice"  # string'},
+                        {"sentence": "age = 25  # integer"},
+                        {"sentence": "is_logged_in = True  # boolean"},
+                    ],
+                },
+                "translations": {
+                    "es": {
+                        "question": "Tipos de datos",
+                        "content": (
+                            "Un tipo de dato indica qué tipo de valor tiene una variable.\n\n"
+                            "boolean: True o False\n"
+                            "string: texto\n"
+                            "integer: un número entero"
+                        ),
+                        "options": {
+                            "table": [
+                                ["Tipo", "Descripción", "Ejemplo"],
+                                ["boolean", "True o False", "is_logged_in = True"],
+                                ["string", "Texto", 'name = "Alice"'],
+                                ["integer", "Número entero", "age = 25"],
+                            ],
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "variable",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A name that stores a value in your code.",
+                    "example": "x = 5  # x is a variable",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "variable",
+                            "meaning": "Un nombre que almacena un valor en tu código.",
+                            "example": "x = 5  # x es una variable",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": 'name = "Alice". This variable _____ a string.',
+                "correct_answer": "is",
+                "explanation": (
+                    '"This variable" is third person singular, so use "is".'
+                ),
+                "translations": {
+                    "es": {
+                        "question": 'name = "Alice". Esta variable _____ un string.'
+                    },
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "x = 2. This variable is an _____.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "integer"},
+                        {"key": "b", "text": "string"},
+                        {"key": "c", "text": "list"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": "x = 2 is a whole number, so its type is integer.",
+                "translations": {
+                    "es": {"question": "x = 2. Esta variable es un _____."},
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "list",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A collection of items stored in order.",
+                    "example": "numbers = [1, 2, 3]  # a list of integers",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "lista",
+                            "meaning": "Una colección de elementos almacenados en orden.",
+                            "example": "numbers = [1, 2, 3]  # una lista de enteros",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "[1, 2, 3] is a list of _____.",
+                "correct_answer": "integers",
+                "explanation": "1, 2, and 3 are whole numbers, so they are integers.",
+                "translations": {
+                    "es": {"question": "[1, 2, 3] es una lista de _____."},
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "function",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A block of code that performs a specific task and can be reused.",
+                    "example": "def greet(): print('Hello!')",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "función",
+                            "meaning": "Un bloque de código que realiza una tarea específica y puede reutilizarse.",
+                            "example": "def greet(): print('Hello!')",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "keyword",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A reserved word in a programming language with a special meaning.",
+                    "example": "In Python, 'def', 'return', and 'if' are keywords.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "palabra clave",
+                            "meaning": "Una palabra reservada en un lenguaje de programación con un significado especial.",
+                            "example": "En Python, 'def', 'return' e 'if' son palabras clave.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": 'In Python, you define a function using the _____ "def".',
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "keyword"},
+                        {"key": "b", "text": "variable"},
+                        {"key": "c", "text": "constant"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"def" is a keyword: a reserved word with a special meaning in Python.',
+                "translations": {
+                    "es": {
+                        "question": 'En Python, defines una función usando la _____ "def".'
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "return value",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "The value a function sends back after it finishes running.",
+                    "example": "def add(a, b): return a + b  # the return value is a + b",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "valor de retorno",
+                            "meaning": "El valor que una función devuelve después de ejecutarse.",
+                            "example": "def add(a, b): return a + b  # el valor de retorno es a + b",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "The sum function receives two integers and _____ one integer.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "returns"},
+                        {"key": "b", "text": "return"},
+                        {"key": "c", "text": "rejects"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": (
+                    '"The sum function" is third person singular, so use "returns".'
+                ),
+                "translations": {
+                    "es": {
+                        "question": "La función sum recibe dos integers y _____ un integer."
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "options": {"words": ["This", "function", "returns", "an", "integer"]},
+                "correct_answer": "This function returns an integer",
+                "explanation": "Subject + verb + object.",
+            },
+        ],
+        "Code organization": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "class",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A blueprint for creating objects. It groups related data and functions together.",
+                    "example": "class User: ...",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "clase",
+                            "meaning": "Un blueprint para crear objetos. Agrupa datos y funciones relacionados.",
+                            "example": "class User: ...",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "method",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A function that belongs to a class.",
+                    "example": "user.get_name()  # get_name is a method",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "método",
+                            "meaning": "Una función que pertenece a una clase.",
+                            "example": "user.get_name()  # get_name es un método",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which one does NOT belong to the same group?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "class"},
+                        {"key": "b", "text": "method"},
+                        {"key": "c", "text": "function"},
+                    ]
+                },
+                "correct_answer": "class",
+                "explanation": (
+                    "Method and function are both callable routines. "
+                    "A class is a blueprint for objects, not a routine."
+                ),
+                "translations": {
+                    "es": {"question": "¿Cuál NO pertenece al mismo grupo?"},
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This class _____ three methods.",
+                "correct_answer": "has",
+                "explanation": ('"This class" is third person singular, so use "has".'),
+                "translations": {
+                    "es": {"question": "Esta clase _____ tres métodos."},
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "module",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A file containing related code, such as functions and classes.",
+                    "example": "The authentication module handles login and logout.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "módulo",
+                            "meaning": "Un archivo que contiene código relacionado, como funciones y clases.",
+                            "example": "El módulo de autenticación gestiona el login y el logout.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "refactor",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To restructure existing code without changing what it does.",
+                    "example": "We need to refactor this module — it is too complex.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "refactorizar",
+                            "meaning": "Reestructurar código existente sin cambiar lo que hace.",
+                            "example": "Necesitamos refactorizar este módulo, es demasiado complejo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Let's refactor this module.",
+                "translations": {},
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "options": {
+                    "words": ["This", "module", "handles", "the", "authentication"]
+                },
+                "correct_answer": "This module handles the authentication",
+                "explanation": "Subject + verb + object.",
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "library",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A collection of pre-written code you can use in your project.",
+                    "example": "We use the requests library to make HTTP calls.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "librería / biblioteca",
+                            "meaning": "Una colección de código ya escrito que puedes usar en tu proyecto.",
+                            "example": "Usamos la librería requests para hacer llamadas HTTP.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "options": {
+                    "words": [
+                        "This",
+                        "component",
+                        "depends",
+                        "on",
+                        "a",
+                        "third-party",
+                        "library",
+                    ]
+                },
+                "correct_answer": "This component depends on a third-party library",
+                "explanation": "Subject + verb + prepositional phrase.",
+            },
+        ],
+        "Code performance": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "query",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A request to get or modify data in a database.",
+                    "example": "This query takes 2 seconds — it is slow.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "consulta",
+                            "meaning": "Una solicitud para obtener o modificar datos en una base de datos.",
+                            "example": "Esta consulta tarda 2 segundos, es lenta.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "fast",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Taking very little time to complete.",
+                    "example": "This query is fast — it runs in 10ms.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "rápido",
+                            "meaning": "Que tarda muy poco tiempo en completarse.",
+                            "example": "Esta consulta es rápida, se ejecuta en 10ms.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "slow",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Taking a long time to complete.",
+                    "example": "This endpoint is slow — users are waiting.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "lento",
+                            "meaning": "Que tarda mucho tiempo en completarse.",
+                            "example": "Este endpoint es lento, los usuarios están esperando.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Query A _____ fast.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "is"},
+                        {"key": "b", "text": "are"},
+                        {"key": "c", "text": "am"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"Query A" is singular (it), so use "is".',
+                "translations": {
+                    "es": {"question": "Query A _____ rápida."},
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "memory",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "The space a program uses to store data while running.",
+                    "example": "This process uses too much memory.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "memoria",
+                            "meaning": "El espacio que usa un programa para almacenar datos mientras se ejecuta.",
+                            "example": "Este proceso usa demasiada memoria.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "timeout",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "An error that happens when a request takes too long to complete.",
+                    "example": "The query failed with a timeout error.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "timeout",
+                            "meaning": "Un error que ocurre cuando una solicitud tarda demasiado en completarse.",
+                            "example": "La consulta falló con un error de timeout.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "endpoint",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A URL in an API that accepts requests and returns data.",
+                    "example": "The /users endpoint returns the list of users.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "endpoint",
+                            "meaning": "Una URL en una API que acepta solicitudes y devuelve datos.",
+                            "example": "El endpoint /users devuelve la lista de usuarios.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "The endpoint is _____, it gives a timeout.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "slow"},
+                        {"key": "b", "text": "fast"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": "A timeout happens when something takes too long, so the endpoint is slow.",
+                "translations": {
+                    "es": {"question": "El endpoint es _____, da un timeout."},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "There _____ three slow queries in this module.",
+                "correct_answer": "are",
+                "explanation": ('"Three slow queries" is plural, so use "are".'),
+                "translations": {
+                    "es": {"question": "Hay _____ tres queries lentas en este módulo."},
+                },
+            },
+        ],
     },
     "Daily standup": {
         "Blockers": [

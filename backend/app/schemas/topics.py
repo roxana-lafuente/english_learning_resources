@@ -23,6 +23,7 @@ class TopicOut(BaseModel):
     title: str
     slug: str
     description: Optional[str]
+    description_es: Optional[str] = None
     order_index: float
     lesson_count: int
     level: Optional[str] = None
