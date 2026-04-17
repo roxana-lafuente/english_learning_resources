@@ -94,7 +94,13 @@ EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
 
 
 def _make_slug(text: str) -> str:
-    return text.lower().replace(" ", "-").replace(":", "").replace("'", "")
+    return (
+        text.lower()
+        .replace(" ", "-")
+        .replace(":", "")
+        .replace("'", "")
+        .replace("?", "")
+    )
 
 
 def seed_exercises() -> None:
