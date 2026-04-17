@@ -183,7 +183,7 @@ def list_exercises(
         if current_user and current_user.native_language
         else None
     )
-    use_translations = lang is not None and topic_level in _TRANSLATION_LEVELS
+    use_translations = lang is not None
     trans_maps = (
         _bulk_translation_maps([e.id for e in selected], lang, db)
         if use_translations and lang is not None

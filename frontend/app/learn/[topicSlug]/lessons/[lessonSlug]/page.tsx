@@ -805,7 +805,7 @@ export default function LessonPage() {
                   {exT.instructionErrorCorrection}
                 </p>
               )}
-              {currentExercise.type === "multiple_choice" && currentExercise.translation?.question && (
+              {currentExercise.type === "multiple_choice" && currentExercise.translation?.question && lang === "es" && (
                 <p className="text-[15px] text-neutral-500 italic mt-2">
                   {currentExercise.translation.question.split(/(_+)/).map((part: string, i: number) =>
                     /^_+$/.test(part)
@@ -814,7 +814,7 @@ export default function LessonPage() {
                   )}
                 </p>
               )}
-              {currentExercise.type === "reading" && currentExercise.translation?.question && (
+              {(currentExercise.type === "reading" || currentExercise.type === "theory") && currentExercise.translation?.question && lang === "es" && (
                 <p className="text-[15px] text-neutral-500 italic mt-2">
                   {currentExercise.translation.question}
                 </p>
@@ -840,17 +840,22 @@ export default function LessonPage() {
               <>
                 {currentExercise.type === "theory" ? (
                   <div className="space-y-6">
-                    {(currentExercise.translation?.content || currentExercise.content) && (
+                    {currentExercise.content && (
                       <div className="text-[17px] text-neutral-700 leading-relaxed">
-                        {renderFormattedText(String(currentExercise.translation?.content || currentExercise.content))}
+                        {renderFormattedText(currentExercise.content)}
+                      </div>
+                    )}
+                    {lang === "es" && currentExercise.translation?.content && (
+                      <div className="text-[15px] text-neutral-500 italic leading-relaxed mt-4 border-l-4 border-neutral-100 pl-4">
+                        {renderFormattedText(currentExercise.translation.content)}
                       </div>
                     )}
 
-                    {(currentExercise.translation?.table || currentExercise.options?.table) && (
+                    {(lang === "es" ? (currentExercise.translation?.table || currentExercise.options?.table) : currentExercise.options?.table) && (
                       <div className="overflow-hidden rounded-xl border border-[#f8d7cc] bg-white">
                         <table className="w-full text-left border-collapse">
                           <tbody className="divide-y divide-[#f8d7cc]">
-                            {(currentExercise.translation?.table || currentExercise.options?.table).map((row: string[], i: number) => (
+                            {(lang === "es" ? (currentExercise.translation?.table || currentExercise.options?.table) : currentExercise.options?.table).map((row: string[], i: number) => (
                               <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-[rgb(255,248,246)]"}>
                                 {row.map((cell: string, j: number) => (
                                   <td
@@ -867,10 +872,10 @@ export default function LessonPage() {
                       </div>
                     )}
 
-                    {currentExercise.options?.examples && (
+                    {(lang === "es" ? (currentExercise.translation?.examples || currentExercise.options?.examples) : currentExercise.options?.examples) && (
                       <div className="space-y-3">
                         <p className="text-sm font-bold text-neutral-500 uppercase tracking-wider">Examples</p>
-                        {currentExercise.options.examples.map((ex: { sentence: string; note?: string }, i: number) => (
+                        {(lang === "es" ? (currentExercise.translation?.examples || currentExercise.options?.examples) : currentExercise.options?.examples).map((ex: { sentence: string; note?: string }, i: number) => (
                           <div key={i} className="rounded-xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-5 py-4">
                             <p className="text-[16px] font-semibold text-neutral-900">
                               &ldquo;{ex.sentence}&rdquo;
@@ -909,12 +914,12 @@ export default function LessonPage() {
                           {(currentExercise.options as { word_type?: string } | null)?.word_type}
                         </span>
                       </div>
-                      {currentExercise.translation?.word && (
+                      {lang === "es" && currentExercise.translation?.word && (
                         <p className="text-[20px] font-semibold text-neutral-500 italic mb-4">
                           {currentExercise.translation.word.charAt(0).toUpperCase() + currentExercise.translation.word.slice(1).toLowerCase()}
                         </p>
                       )}
-                      {currentExercise.translation?.meaning ? (
+                      {lang === "es" && currentExercise.translation?.meaning ? (
                         <div className="mb-4">
                           <p className="text-[16px] text-neutral-900 font-medium leading-relaxed">
                             {currentExercise.translation.meaning

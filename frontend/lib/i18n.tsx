@@ -1250,8 +1250,7 @@ const EXERCISE_STRINGS = {
  */
 export function useExerciseLang(topicLevel: string | null): "en" | "es" {
   const { lang } = useLang();
-  const isBasicLevel = topicLevel === "A1" || topicLevel === "A2";
-  return lang === "es" && isBasicLevel ? "es" : "en";
+  return lang === "es" ? "es" : "en";
 }
 
 /** Returns the exercise instruction strings in the correct language. */

@@ -4,6 +4,56 @@ from app.models.exercise import ExerciseType
 
 DATA: dict[str, dict[str, list[dict]]] = {
     "Daily standup": {
+        "Theory": [
+            {
+                "order_index": 0.0,
+                "type": ExerciseType.THEORY,
+                "question": "The present continuous for current tasks",
+                "content": "Use the ***present continuous*** (am/is/are + -ing) to talk about what you are doing right now or this week.",
+                "options": {
+                    "table": [
+                        ["I", "am working"],
+                        ["You", "are working"],
+                        ["He/She", "is working"],
+                        ["We/They", "are working"],
+                    ],
+                    "examples": [
+                        {
+                            "sentence": "I am working on the auth module today.",
+                            "note": "Current task",
+                        },
+                        {
+                            "sentence": "We are refactoring the legacy code this week.",
+                            "note": "Ongoing task",
+                        },
+                    ],
+                },
+                "translations": {
+                    "es": {
+                        "question": "El presente continuo para tareas actuales",
+                        "content": "Usa el ***presente continuo*** (am/is/are + -ing) para hablar de lo que estás haciendo ahora mismo o esta semana.",
+                        "options": {
+                            "table": [
+                                ["I", "am working (estoy trabajando)"],
+                                ["You", "are working (estás trabajando)"],
+                                ["He/She", "is working (está trabajando)"],
+                                ["We/They", "are working (estamos/están trabajando)"],
+                            ],
+                            "examples": [
+                                {
+                                    "sentence": "I am working on the auth module today.",
+                                    "note": "Tarea actual",
+                                },
+                                {
+                                    "sentence": "We are refactoring the legacy code this week.",
+                                    "note": "Tarea en curso",
+                                },
+                            ],
+                        },
+                    }
+                },
+            }
+        ],
         "Yesterday's progress": [
             {
                 "order_index": 1.0,
