@@ -2094,6 +2094,58 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {"question": "Reescribe la oración usando 'she'."},
                 },
             },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "nice to meet you",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "A polite phrase you say when you meet someone for the first time.",
+                    "example": "Nice to meet you! I am the new engineering manager.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "mucho gusto",
+                            "meaning": "Una frase que dices cuando conoces a alguien por primera vez.",
+                            "example": "Nice to meet you! I am the new engineering manager.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Put the words in order",
+                "options": {"words": ["nice", "to", "meet", "you"]},
+                "correct_answer": "nice to meet you",
+                "explanation": "The fixed phrase is always: nice to meet you.",
+                "translations": {
+                    "es": {"question": "Ordena las palabras: 'Nice to meet you.'"},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.READING,
+                "question": "Who is the new team member?",
+                "content": (
+                    "Engineering manager: Nice to meet you! I am the new engineering manager.\n"
+                    "Product owner: Oh, nice to meet you. I am the product owner of the team."
+                ),
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "The engineering manager"},
+                        {"key": "b", "text": "The product owner"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The engineering manager says "I am the new engineering manager", so they are the new team member.',
+                "translations": {
+                    "es": {
+                        "question": "¿Quién es el nuevo miembro del equipo?",
+                    }
+                },
+            },
         ],
     },
     "Talking about your work": {
