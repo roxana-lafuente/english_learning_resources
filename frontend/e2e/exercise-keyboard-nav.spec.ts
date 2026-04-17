@@ -61,6 +61,7 @@ test.describe("Exercise keyboard navigation", () => {
     );
 
     await page.goto(`/learn/${TOPIC_SLUG}/lessons/${LESSON_SLUG}`);
+    await expect(page.getByText(EXERCISE_1.question)).toBeVisible();
     // Submit the answer so feedback is showing
     await page.keyboard.press("b");
     await expect(page.getByText(/correct!/i)).toBeVisible();

@@ -48,6 +48,7 @@ test.describe("Odd one out exercise", () => {
     );
 
     await page.goto(`/learn/${TOPIC_SLUG}/lessons/${LESSON_SLUG}`);
+    await expect(page.getByText(EXERCISE.question)).toBeVisible();
   });
 
   test("clicking an option submits the word text, not the key letter", async ({
