@@ -10,8 +10,78 @@ Normalisation rules applied to all types unless noted:
 """
 
 import re
+from difflib import SequenceMatcher
 
 from app.models.exercise import Exercise, ExerciseType
+
+# ---------------------------------------------------------------------------
+# Speech-recognition normalisation for listen_and_repeat / read_aloud
+# ---------------------------------------------------------------------------
+
+# Maps space-split forms that speech recognition commonly produces back to the
+# intended compound word. Applied to both sides before comparison so the dict
+# doesn't need to be exhaustive — it only needs to cover known problem words.
+_SR_COMPOUNDS: dict[str, str] = {
+    "on boarding": "onboarding",
+    "stand up": "standup",
+    "stand ups": "standups",
+    "back end": "backend",
+    "front end": "frontend",
+    "code base": "codebase",
+    "team mate": "teammate",
+    "team mates": "teammates",
+    "work flow": "workflow",
+    "work flows": "workflows",
+    "road map": "roadmap",
+    "road maps": "roadmaps",
+    "time line": "timeline",
+    "time lines": "timelines",
+    "dead line": "deadline",
+    "dead lines": "deadlines",
+    "pass word": "password",
+    "user name": "username",
+    "bug fix": "bugfix",
+    "pull request": "pullrequest",
+    "key board": "keyboard",
+    "data base": "database",
+    "over all": "overall",
+    "check in": "checkin",
+    "check out": "checkout",
+    "set up": "setup",
+    "log in": "login",
+    "log out": "logout",
+}
+
+_SIMILARITY_THRESHOLD = 0.85
+
+
+def _normalise_speech(text: str) -> str:
+    """
+    Normalise a speech-recognition transcript for fuzzy comparison:
+      1. Lowercase and strip punctuation.
+      2. Collapse whitespace.
+      3. Apply compound-word fixes ("on boarding" → "onboarding").
+    Applied symmetrically to both sides so the dict doesn't need to be exhaustive.
+    """
+    s = re.sub(r"[^\w\s]", "", text.lower())
+    s = re.sub(r"\s+", " ", s).strip()
+    for split_form, compound in _SR_COMPOUNDS.items():
+        s = s.replace(split_form, compound)
+    return s
+
+
+def _speech_match(user_answer: str, correct_answer: str) -> bool:
+    """
+    Return True if the speech transcript is close enough to the correct answer.
+    Step 1: exact match after normalisation.
+    Step 2: fuzzy match — accept if SequenceMatcher ratio >= threshold.
+    """
+    user_norm = _normalise_speech(user_answer)
+    correct_norm = _normalise_speech(correct_answer)
+    if user_norm == correct_norm:
+        return True
+    ratio = SequenceMatcher(None, user_norm, correct_norm).ratio()
+    return ratio >= _SIMILARITY_THRESHOLD
 
 
 def _normalise(text: str) -> str:
@@ -168,12 +238,10 @@ def _validate_read_aloud(user_answer: str, exercise: Exercise) -> bool:
     """
     User reads the displayed sentence aloud; the frontend sends the speech-to-text
     transcription as the answer (read-only on the client).
-    Punctuation-insensitive, case-insensitive, whitespace-collapsed comparison.
+    Uses normalisation + fuzzy matching, same as listen_and_repeat.
     """
     assert exercise.correct_answer is not None
-    return " ".join(_word_list(user_answer)) == " ".join(
-        _word_list(exercise.correct_answer)
-    )
+    return _speech_match(user_answer, exercise.correct_answer)
 
 
 def _validate_listen_and_reorder(user_answer: str, exercise: Exercise) -> bool:
@@ -198,12 +266,11 @@ def _validate_listen_and_fill_gap(user_answer: str, exercise: Exercise) -> bool:
 def _validate_listen_and_repeat(user_answer: str, exercise: Exercise) -> bool:
     """
     User speaks the phrase aloud; the frontend sends the speech-to-text transcription.
-    Punctuation-insensitive, case-insensitive, whitespace-collapsed comparison.
+    Uses normalisation (compound-word fixes) + fuzzy matching (≥85% similarity)
+    to handle common speech-recognition quirks such as "on boarding" vs "onboarding".
     """
     assert exercise.correct_answer is not None
-    return " ".join(_word_list(user_answer)) == " ".join(
-        _word_list(exercise.correct_answer)
-    )
+    return _speech_match(user_answer, exercise.correct_answer)
 
 
 def _validate_write_opposite(user_answer: str, exercise: Exercise) -> bool:

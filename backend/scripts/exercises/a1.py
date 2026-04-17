@@ -3438,7 +3438,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Con quién habla el nuevo miembro del equipo?",
-                        "content": "¡Bienvenido al equipo! Estamos felices de tenerte aquí. Eres el nuevo ingeniero de QA del equipo. Hay 3 desarrolladores de backend y 2 de frontend. Yo soy el engineering manager del equipo y ¡hey! Esa es Susan, la product manager. ¡Saludémosla!",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "Susan"},

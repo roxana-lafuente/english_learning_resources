@@ -350,6 +350,18 @@ class TestReadAloud:
         ex = _exercise(self.TYPE, "good evening")
         assert validate_answer("good", ex) is False
 
+    def test_sr_splits_compound_word(self):
+        ex = _exercise(self.TYPE, "The standup is at 9am.")
+        assert validate_answer("the stand up is at 9am", ex) is True
+
+    def test_fuzzy_minor_mishearing(self):
+        ex = _exercise(self.TYPE, "Where is the code documentation?")
+        assert validate_answer("where is the code documentaion", ex) is True
+
+    def test_fuzzy_completely_wrong(self):
+        ex = _exercise(self.TYPE, "Where is the code documentation?")
+        assert validate_answer("good morning everyone", ex) is False
+
 
 # ---------------------------------------------------------------------------
 # listen_and_reorder
@@ -473,6 +485,44 @@ class TestListenAndRepeat:
         # Speech recognition may return "bye-bye"; expected answer is "bye bye".
         ex = _exercise(self.TYPE, "bye bye")
         assert validate_answer("bye-bye", ex) is True
+
+    # --- compound-word normalisation ---
+
+    def test_sr_splits_onboarding(self):
+        ex = _exercise(self.TYPE, "onboarding")
+        assert validate_answer("on boarding", ex) is True
+
+    def test_sr_splits_standup(self):
+        ex = _exercise(self.TYPE, "standup")
+        assert validate_answer("stand up", ex) is True
+
+    def test_sr_splits_backend(self):
+        ex = _exercise(self.TYPE, "backend")
+        assert validate_answer("back end", ex) is True
+
+    def test_sr_splits_frontend(self):
+        ex = _exercise(self.TYPE, "frontend")
+        assert validate_answer("front end", ex) is True
+
+    def test_compound_in_sentence(self):
+        ex = _exercise(self.TYPE, "The onboarding is two weeks.")
+        assert validate_answer("the on boarding is two weeks", ex) is True
+
+    # --- fuzzy matching ---
+
+    def test_fuzzy_minor_mishearing(self):
+        # One word slightly misheard in a longer sentence — still above threshold.
+        ex = _exercise(self.TYPE, "Welcome to the team!")
+        assert validate_answer("welcome to the teem", ex) is True
+
+    def test_fuzzy_completely_wrong(self):
+        ex = _exercise(self.TYPE, "Welcome to the team!")
+        assert validate_answer("goodbye see you later", ex) is False
+
+    def test_fuzzy_partial_only_fails(self):
+        # Saying only half the sentence should not pass.
+        ex = _exercise(self.TYPE, "Where is the code documentation?")
+        assert validate_answer("where is the code", ex) is False
 
 
 # ---------------------------------------------------------------------------

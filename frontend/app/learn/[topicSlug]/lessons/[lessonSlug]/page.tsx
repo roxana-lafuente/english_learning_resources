@@ -1119,9 +1119,9 @@ export default function LessonPage() {
               </div>
             )}
 
-            {currentExercise.type === "reading" && (currentExercise.translation?.content || currentExercise.content) && (
+            {currentExercise.type === "reading" && currentExercise.content && (
               <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 text-[17px] text-neutral-800 leading-relaxed">
-                {renderFormattedText(String(currentExercise.translation?.content || currentExercise.content))}
+                {renderFormattedText(currentExercise.content)}
               </div>
             )}
 
