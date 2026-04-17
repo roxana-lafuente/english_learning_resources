@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.dependencies.auth import get_current_user, get_optional_user
 from app.models.attempt import Attempt
-from app.models.exercise import Exercise
+from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.referral import Referral
 from app.models.subscription import Subscription, SubscriptionStatusEnum
@@ -23,7 +23,7 @@ from app.schemas.exercise import (
     SubmitAnswerOut,
     exercise_to_out,
 )
-from app.services.exercise import validate_answer
+from app.services.exercise import multiple_choice_correct_text, validate_answer
 from app.services.scoring import award_exercise
 
 REFERRAL_REWARD_DAYS = 7
@@ -270,9 +270,15 @@ def submit_answer(
         t_map = _translation_map(exercise_id, lang, db)
         explanation = t_map.get("explanation") or explanation
 
+    correct_answer = (
+        multiple_choice_correct_text(exercise)
+        if exercise.type == ExerciseType.MULTIPLE_CHOICE
+        else exercise.correct_answer
+    )
+
     return SubmitAnswerOut(
         is_correct=is_correct,
-        correct_answer=exercise.correct_answer,
+        correct_answer=correct_answer,
         explanation=explanation,
         hint=exercise.hint if not is_correct else None,
     )

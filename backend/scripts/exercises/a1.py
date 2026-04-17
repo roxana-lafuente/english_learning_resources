@@ -917,13 +917,51 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
+                "order_index": 7.61,
+                "type": ExerciseType.VOCABULARY,
+                "question": "person",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A single human being — one, not more than one.",
+                    "example": "She is one person.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "persona",
+                            "meaning": "Un ser humano: uno, no más de uno.",
+                            "example": "She is one person.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 7.7,
+                "type": ExerciseType.VOCABULARY,
+                "question": "group",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "More than one person or thing together.",
+                    "example": "They are a group.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "grupo",
+                            "meaning": "Más de una persona o cosa juntas.",
+                            "example": "They are a group.",
+                        }
+                    }
+                },
+            },
+            {
                 "order_index": 7.8,
                 "type": ExerciseType.THEORY,
                 "question": "Person or group?",
                 "content": (
                     "Some pronouns are for one person. Others are for a group.\n\n"
                     "One person: I, you, he, she, it\n"
-                    "Group: we, they\n\n"
+                    "Group: we, you, they\n\n"
                     "Note: 'you' can mean one person or a group in English."
                 ),
                 "correct_answer": "understood",

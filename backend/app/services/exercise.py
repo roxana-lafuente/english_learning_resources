@@ -55,13 +55,27 @@ def _validate_fill_gap(user_answer: str, exercise: Exercise) -> bool:
     return True
 
 
+def multiple_choice_correct_text(exercise: Exercise) -> str:
+    """Return the text of the correct option by resolving the stored key."""
+    assert exercise.correct_answer is not None
+    opts = exercise.options or {}
+    if isinstance(opts, list):
+        idx = ord(exercise.correct_answer.lower()) - ord("a")
+        if 0 <= idx < len(opts):
+            return str(opts[idx])
+    elif isinstance(opts, dict):
+        for o in opts.get("options", []):
+            if o.get("key") == exercise.correct_answer:
+                return str(o["text"])
+    return exercise.correct_answer
+
+
 def _validate_multiple_choice(user_answer: str, exercise: Exercise) -> bool:
     """
-    User submits the option key (e.g. "b").
-    correct_answer stores the key of the right option.
+    User submits the option text (e.g. "Hello").
+    correct_answer stores the key; we resolve its text to compare.
     """
-    assert exercise.correct_answer is not None
-    return _normalise(user_answer) == _normalise(exercise.correct_answer)
+    return _normalise(user_answer) == _normalise(multiple_choice_correct_text(exercise))
 
 
 def _validate_reading(user_answer: str, exercise: Exercise) -> bool:

@@ -94,6 +94,7 @@ export default function LessonPage() {
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [reorderAvailable, setReorderAvailable] = useState<string[]>([]);
   const [reorderSelected, setReorderSelected] = useState<string[]>([]);
+  const [shuffledOptions, setShuffledOptions] = useState<{ key: string; text: string }[]>([]);
   const [matchingLeft, setMatchingLeft] = useState<string[]>([]);
   const [matchingRight, setMatchingRight] = useState<string[]>([]);
   const [matchingLeftSelected, setMatchingLeftSelected] = useState<string | null>(null);
@@ -183,6 +184,15 @@ export default function LessonPage() {
       setReorderAvailable(process.env.NODE_ENV === "test" ? [...words] : [...words].sort(() => Math.random() - 0.5));
       setReorderSelected([]);
       setUserAnswer("");
+    } else if (ex.type === "multiple_choice") {
+      const rawOpts = Array.isArray(ex.options)
+        ? (ex.options as string[]).map((text, i) => ({ key: String.fromCharCode(97 + i), text }))
+        : (ex.options as { options: { key: string; text: string }[] } | null)?.options ?? [];
+      const ordered =
+        process.env.NODE_ENV === "test"
+          ? [...rawOpts]
+          : [...rawOpts].sort(() => Math.random() - 0.5);
+      setShuffledOptions(ordered.map((opt, i) => ({ ...opt, key: String.fromCharCode(97 + i) })));
     } else if (ex.type === "matching") {
       const pairs = (ex.options as { pairs: { left: string; right: string }[] } | undefined)?.pairs ?? [];
       const leftItems = pairs.map((p) => p.left);
@@ -239,21 +249,22 @@ export default function LessonPage() {
       // a/b/c shortcuts for multiple choice and odd one out
       if ((ex.type === "multiple_choice" || ex.type === "odd_one_out") && !feedback) {
         const pressed = e.key.toLowerCase();
-        const rawOpts = Array.isArray(ex.options)
-          ? (ex.options as string[]).map((text, i) => ({ key: String.fromCharCode(97 + i), text }))
-          : (ex.options as { options: { key: string; text: string }[] } | null)?.options ?? [];
-        const match = rawOpts.find((o) => o.key.toLowerCase() === pressed);
+        const opts = ex.type === "multiple_choice"
+          ? shuffledOptions
+          : (Array.isArray(ex.options)
+              ? (ex.options as string[]).map((text, i) => ({ key: String.fromCharCode(97 + i), text }))
+              : (ex.options as { options: { key: string; text: string }[] } | null)?.options ?? []);
+        const match = opts.find((o) => o.key.toLowerCase() === pressed);
         if (match) {
-          const val = ex.type === "odd_one_out" ? match.text : match.key;
-          setUserAnswer(val);
-          submitAnswer(val);
+          setUserAnswer(match.text);
+          submitAnswer(match.text);
         }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentIndex, exercises, feedback, submitting, isFinished, userAnswer]);
+  }, [currentIndex, exercises, feedback, submitting, isFinished, userAnswer, shuffledOptions]);
 
   const stopRecording = () => {
     if (recordingTimerRef.current) {
@@ -1106,12 +1117,14 @@ export default function LessonPage() {
               <div className="mb-8">
                 {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" || currentExercise.type === "reading" ? (
                   <div className="grid gap-3">
-                    {(Array.isArray(currentExercise.options)
-                      ? (currentExercise.options as string[]).map((text, i) => ({ key: String.fromCharCode(97 + i), text }))
-                      : (currentExercise.options as { options: { key: string; text: string }[] })?.options ?? []
+                    {(currentExercise.type === "multiple_choice"
+                      ? shuffledOptions
+                      : Array.isArray(currentExercise.options)
+                        ? (currentExercise.options as string[]).map((text, i) => ({ key: String.fromCharCode(97 + i), text }))
+                        : (currentExercise.options as { options: { key: string; text: string }[] })?.options ?? []
                     ).map((opt: { key: string; text: string }) => {
                       const isReading = currentExercise.type === "reading";
-                      const submitValue = currentExercise.type === "odd_one_out" ? opt.text : opt.key;
+                      const submitValue = (currentExercise.type === "odd_one_out" || currentExercise.type === "multiple_choice") ? opt.text : opt.key;
                       
                       const isSelected = isReading 
                         ? (userAnswer ? userAnswer.split(",").includes(opt.key) : false)
