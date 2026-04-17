@@ -4328,6 +4328,201 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {"question": "Escucha y escribe lo que oyes."},
                 },
             },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "PR",
+                "options": {
+                    "word_type": "noun (abbreviation)",
+                    "meaning": "Pull Request. A request to merge code changes into the main codebase, usually reviewed by teammates.",
+                    "example": "I opened a PR for the new login feature.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "PR (Pull Request)",
+                            "meaning": "Pull Request. Una solicitud para fusionar cambios de código en la base de código principal, normalmente revisada por compañeros.",
+                            "example": "Abrí una PR para la nueva funcionalidad de login.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "review",
+                "options": {
+                    "word_type": "noun / verb",
+                    "meaning": "To check and evaluate code or work; the process of doing so.",
+                    "example": "I review code every day.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "revisar / revisión",
+                            "meaning": "Comprobar y evaluar código o trabajo; el proceso de hacerlo.",
+                            "example": "Reviso código todos los días.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Developers review PRs daily.",
+                "translations": {},
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "LGTM",
+                "options": {
+                    "word_type": "abbreviation",
+                    "meaning": "Looks good to me. Used in code reviews to approve a Pull Request.",
+                    "example": 'The developer left a comment on the PR: "LGTM!"',
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "LGTM",
+                            "meaning": "Looks good to me. Se usa en revisiones de código para aprobar una Pull Request.",
+                            "example": 'El desarrollador dejó un comentario en la PR: "LGTM!"',
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.READING,
+                "question": "What does LGTM mean?",
+                "content": (
+                    "There is a new message in the Pull Request. It says: LGTM."
+                ),
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Looks great to me"},
+                        {"key": "b", "text": "Looks good to me"},
+                        {"key": "c", "text": "Looks gross to me"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'LGTM stands for "Looks good to me". It is used to approve a Pull Request.',
+                "translations": {
+                    "es": {"question": "¿Qué significa LGTM?"},
+                },
+            },
+            {
+                "order_index": 21.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "approve",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To officially accept or agree that something is good enough.",
+                    "example": "She approved the Pull Request.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "aprobar",
+                            "meaning": "Aceptar oficialmente o estar de acuerdo con que algo es suficientemente bueno.",
+                            "example": "Ella aprobó la Pull Request.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 22.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "disapprove",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To reject or indicate that something is not acceptable.",
+                    "example": "The tech lead disapproved the PR because the tests were missing.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "desaprobar / rechazar",
+                            "meaning": "Rechazar o indicar que algo no es aceptable.",
+                            "example": "El tech lead rechazó la PR porque faltaban los tests.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 23.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "You have a new message in your Pull Request: LGTM. What does it mean?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "The PR is approved."},
+                        {"key": "b", "text": "The PR is not approved."},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'LGTM means "Looks good to me", so the reviewer approves the PR.',
+                "translations": {
+                    "es": {
+                        "question": "Tienes un nuevo mensaje en tu Pull Request: LGTM. ¿Qué significa?"
+                    },
+                },
+            },
+            {
+                "order_index": 24.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "rollout",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "The process of deploying a new version of software to users.",
+                    "example": "The rollout is scheduled for Friday at 5pm.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "despliegue / rollout",
+                            "meaning": "El proceso de desplegar una nueva versión del software a los usuarios.",
+                            "example": "El despliegue está programado para el viernes a las 5pm.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 25.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "ship it",
+                "options": {
+                    "word_type": "expression",
+                    "meaning": "An informal expression meaning: deploy or release the code now.",
+                    "example": '"The feature is ready. Ship it!"',
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "ship it",
+                            "meaning": "Una expresión informal que significa: despliega o lanza el código ahora.",
+                            "example": '"La funcionalidad está lista. Ship it!"',
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 26.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Ship it!",
+                "translations": {},
+            },
+            {
+                "order_index": 27.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "question": "Listen and type: 'There is a rollout at 5pm.'",
+                "content": "There is a rollout at 5pm.",
+                "correct_answer": "There is a rollout at 5pm.",
+                "translations": {
+                    "es": {
+                        "question": "Escucha y escribe: 'There is a rollout at 5pm.'"
+                    },
+                },
+            },
         ],
         "Talking to colleagues": [
             {
@@ -4384,8 +4579,8 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 4.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "options": {"words": ["Sarah", "is", "She", "my", "workmate"]},
-                "correct_answer": "She is my workmate Sarah",
+                "options": {"words": ["Sarah", "is", "my", "workmate"]},
+                "correct_answer": "Sarah is my workmate",
                 "explanation": "Subject + Verb + Possessive + Noun + Name.",
             },
             {
@@ -4404,6 +4599,268 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": 'Laura says "I am a developer" — that is her job.',
                 "translations": {
                     "es": {"question": "¿Cuál es el trabajo de Laura?"},
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each role to what they do.",
+                "options": {
+                    "pairs": [
+                        {"left": "backend developer", "right": "writes code"},
+                        {"left": "product manager", "right": "creates tasks in Trello"},
+                        {
+                            "left": "machine learning engineer",
+                            "right": "works with data",
+                        },
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Relaciona cada rol con lo que hace."},
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "think",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To believe or have an opinion about something.",
+                    "example": "I think there is a bug in the code.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "creer / pensar",
+                            "meaning": "Creer o tener una opinión sobre algo.",
+                            "example": "Creo que hay un error en el código.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.READING,
+                "question": "Is there a bug in the login code?",
+                "content": "I think there is a bug in the login function.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Yes"},
+                        {"key": "b", "text": "No"},
+                        {"key": "c", "text": "Maybe"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": (
+                    '"I think" means you are not sure. The answer is maybe.'
+                ),
+                "translations": {
+                    "es": {"question": "¿Hay un error en el código de login?"},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.THEORY,
+                "question": "The article: the",
+                "content": (
+                    "Use 'the' when you talk about something specific.\n\n"
+                    "the login function (a specific function we know)\n"
+                    "the team (our specific team)\n"
+                    "the bug (the specific bug we are talking about)\n\n"
+                    "Use 'a' when you mention something for the first time "
+                    "or it is not specific.\n\n"
+                    "a function (any function)\n"
+                    "a team (any team)\n"
+                    "a bug (any bug)"
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "El artículo: the",
+                        "content": (
+                            "Usa 'the' cuando hablas de algo específico.\n\n"
+                            "the login function (una función específica que conocemos)\n"
+                            "the team (nuestro equipo específico)\n"
+                            "the bug (el error específico del que estamos hablando)\n\n"
+                            "Usa 'a' cuando mencionas algo por primera vez "
+                            "o no es específico.\n\n"
+                            "a function (cualquier función)\n"
+                            "a team (cualquier equipo)\n"
+                            "a bug (cualquier error)"
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I think there is _____ bug in the login function.",
+                "correct_answer": "a",
+                "hint": 'Use "a" or "the".',
+                "explanation": (
+                    'Use "a" because it is the first time you mention the bug. '
+                    "It is not a specific bug yet."
+                ),
+                "translations": {
+                    "es": {
+                        "question": "Creo que hay _____ bug en la función de login."
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match the article to the phrase.",
+                "options": {
+                    "pairs": [
+                        {"left": "the", "right": "the login function"},
+                        {"left": "a", "right": "a function"},
+                    ]
+                },
+                "explanation": (
+                    'Use "the" for the specific function you already know. '
+                    'Use "a" for any function, not a specific one.'
+                ),
+                "translations": {
+                    "es": {"question": "Relaciona el artículo con la frase."},
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "fix",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To solve a problem or repair something.",
+                    "example": "I fix bugs in the code.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "arreglar / corregir",
+                            "meaning": "Resolver un problema o reparar algo.",
+                            "example": "Corrijo errores en el código.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.THEORY,
+                "question": "Present simple: spelling exceptions",
+                "content": (
+                    "For he/she/it, most verbs add -s.\n\n"
+                    "write -> writes\n"
+                    "find -> finds\n\n"
+                    "Verbs ending in -x, -ch, -sh, -ss, or -o add -es.\n\n"
+                    "fix -> fixes\n"
+                    "watch -> watches\n"
+                    "push -> pushes"
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "Presente simple: excepciones de ortografía",
+                        "content": (
+                            "Para he/she/it, la mayoría de verbos añaden -s.\n\n"
+                            "write -> writes\n"
+                            "find -> finds\n\n"
+                            "Los verbos que terminan en -x, -ch, -sh, -ss, o -o añaden -es.\n\n"
+                            "fix -> fixes\n"
+                            "watch -> watches\n"
+                            "push -> pushes"
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "The frontend developer fixes the bug.",
+                "translations": {},
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match the verb to the correct object.",
+                "options": {
+                    "pairs": [
+                        {"left": "talk to", "right": "a colleague"},
+                        {"left": "talk about", "right": "the bug"},
+                        {"left": "fix", "right": "the code"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Relaciona el verbo con el objeto correcto."},
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.THEORY,
+                "question": "the vs a: in context",
+                "content": (
+                    "First mention: use 'a'.\n"
+                    "Second mention (specific): use 'the'.\n\n"
+                    "There is a bug in the code.\n"
+                    "The bug is in the login function.\n\n"
+                    "I am on a team.\n"
+                    "The team meets on Monday."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "the vs a: en contexto",
+                        "content": (
+                            "Primera mención: usa 'a'.\n"
+                            "Segunda mención (específico): usa 'the'.\n\n"
+                            "There is a bug in the code.\n"
+                            "The bug is in the login function.\n\n"
+                            "I am on a team.\n"
+                            "The team meets on Monday."
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "decide",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To make a choice or reach a conclusion.",
+                    "example": "The product manager decides the priorities.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "decidir",
+                            "meaning": "Tomar una decisión o llegar a una conclusión.",
+                            "example": "El product manager decide las prioridades.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.READING,
+                "question": "Who decides when the solution is not clear?",
+                "content": (
+                    "The QA engineer finds a bug and the developers fix it. "
+                    "When the solution is not clear, the product manager decides what to do."
+                ),
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "The QA engineer"},
+                        {"key": "b", "text": "The developers"},
+                        {"key": "c", "text": "The product manager"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": 'The text says "the product manager decides what to do".',
+                "translations": {
+                    "es": {
+                        "question": "¿Quién decide cuando la solución no está clara?"
+                    },
                 },
             },
         ],
@@ -4570,6 +5027,185 @@ DATA: dict[str, dict[str, list[dict]]] = {
                         "question": "Yo _____________ un desarrollador de software."
                     },
                 },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "There is many desks in the office.",
+                "correct_answer": "There are many desks in the office.",
+                "explanation": (
+                    '"Many desks" is plural, so use "are": '
+                    '"There are many desks in the office."'
+                ),
+                "translations": {},
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": 'Rewrite in the singular: "There are many developers in the meeting room."',
+                "content": "There are many developers in the meeting room.",
+                "correct_answer": "There is one developer in the meeting room.",
+                "explanation": (
+                    'Change "are" to "is", "many" to "one", '
+                    'and use the singular noun: "developer".'
+                ),
+                "translations": {
+                    "es": {
+                        "question": (
+                            "Reescribe en singular: "
+                            '"There are many developers in the meeting room."'
+                        )
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "There is the developer in the office.",
+                "correct_answer": "There is a developer in the office.",
+                "explanation": (
+                    'Use "a" when you mention someone for the first time. '
+                    '"The" is for something specific already known.'
+                ),
+                "translations": {},
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "go",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To move or travel to a place.",
+                    "example": "I go to the office every day.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "ir",
+                            "meaning": "Moverse o desplazarse a un lugar.",
+                            "example": "Voy a la oficina todos los días.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "to",
+                "options": {
+                    "word_type": "preposition",
+                    "meaning": "Used to show direction or destination.",
+                    "example": "I go to the office.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "a",
+                            "meaning": "Usado para mostrar dirección o destino.",
+                            "example": "Voy a la oficina.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I go _____ the office every day.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "to"},
+                        {"key": "b", "text": "from"},
+                        {"key": "c", "text": "across"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Use "to" to show movement towards a destination: "go to the office".',
+                "translations": {
+                    "es": {"question": "Voy _____ la oficina todos los días."},
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.THEORY,
+                "question": "The verb: have",
+                "content": (
+                    '"Have" means to own or possess something.\n\n'
+                    "I have / You have / We have / They have\n"
+                    "He has / She has / It has\n\n"
+                    "I have a computer.\n"
+                    "She has two monitors.\n"
+                    "We have a meeting room."
+                ),
+                "correct_answer": "understood",
+                "options": {
+                    "table": [
+                        ["Subject", "Verb"],
+                        ["I / You / We / They", "have"],
+                        ["He / She / It", "has"],
+                    ],
+                    "examples": [
+                        {"sentence": "I have a computer."},
+                        {"sentence": "She has two monitors."},
+                        {"sentence": "We have a meeting room."},
+                    ],
+                },
+                "translations": {
+                    "es": {
+                        "question": "El verbo: have",
+                        "content": (
+                            '"Have" significa poseer o tener algo.\n\n'
+                            "I have / You have / We have / They have\n"
+                            "He has / She has / It has\n\n"
+                            "I have a computer.\n"
+                            "She has two monitors.\n"
+                            "We have a meeting room."
+                        ),
+                        "options": {
+                            "table": [
+                                ["Sujeto", "Verbo"],
+                                ["I / You / We / They", "have"],
+                                ["He / She / It", "has"],
+                            ],
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.READING,
+                "question": "Select all that are true.",
+                "content": (
+                    "I like going to the office because I have two monitors there. "
+                    "I only have one monitor at home."
+                ),
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "The person has no monitors at home."},
+                        {"key": "b", "text": "The person has 2 monitors at home."},
+                        {
+                            "key": "c",
+                            "text": "The person has 2 monitors in the office.",
+                        },
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": (
+                    'The text says "I have two monitors there" (office) '
+                    'and "I only have one monitor at home".'
+                ),
+                "translations": {
+                    "es": {"question": "Selecciona todo lo que es verdad."},
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Sarah go to the office every day.",
+                "correct_answer": "Sarah goes to the office every day.",
+                "explanation": (
+                    'Sarah is third person singular (she), so add -es: "go" -> "goes".'
+                ),
+                "translations": {},
             },
         ],
         "Your working hours": [
@@ -4742,6 +5378,65 @@ DATA: dict[str, dict[str, list[dict]]] = {
                     "es": {"question": "¿Cuándo termina de trabajar Mark?"},
                 },
             },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud.",
+                "content": "I work from 9am to 5pm.",
+                "correct_answer": "I work from 9am to 5pm",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta."},
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "leave",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To go away from a place.",
+                    "example": "I leave the office at 6pm.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "salir / marcharse",
+                            "meaning": "Irse de un lugar.",
+                            "example": "Salgo de la oficina a las 6pm.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I leave _____ office at 6pm.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "the"},
+                        {"key": "b", "text": "a"},
+                        {"key": "c", "text": "-"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": (
+                    'Use "the" because "the office" is a specific place you know. '
+                    'No article or "a" would be wrong here.'
+                ),
+                "translations": {
+                    "es": {"question": "Salgo _____ oficina a las 6pm."},
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "question": "Listen and type what you hear.",
+                "content": "I code every day.",
+                "correct_answer": "I code every day.",
+                "translations": {
+                    "es": {"question": "Escucha y escribe lo que oyes."},
+                },
+            },
         ],
         "My routine": [
             {
@@ -4852,6 +5547,196 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": '¿Es correcta esta frase?\n\n"She runs the E2E tests. She is the QA engineer."'
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.THEORY,
+                "question": "Frequency adverbs",
+                "content": (
+                    "Frequency adverbs say how often something happens.\n\n"
+                    "They go before the main verb but after 'to be'.\n\n"
+                    "I always check the code.\n"
+                    "She sometimes works from home.\n"
+                    "We never miss a standup."
+                ),
+                "correct_answer": "understood",
+                "options": {
+                    "table": [
+                        ["Adverb", "Frequency", "Example"],
+                        ["always", "100%", "I always test my code."],
+                        ["usually", "~80%", "I usually start at 9am."],
+                        ["sometimes", "~50%", "I sometimes work from home."],
+                        ["rarely", "~20%", "She rarely misses a meeting."],
+                        ["never", "0%", "We never skip the standup."],
+                    ],
+                    "examples": [
+                        {"sentence": "I always test my code."},
+                        {"sentence": "She sometimes works from home."},
+                        {"sentence": "We never miss a standup."},
+                    ],
+                },
+                "translations": {
+                    "es": {
+                        "question": "Adverbios de frecuencia",
+                        "content": (
+                            "Los adverbios de frecuencia indican con qué frecuencia ocurre algo.\n\n"
+                            "Van antes del verbo principal pero después del verbo 'to be'.\n\n"
+                            "I always check the code.\n"
+                            "She sometimes works from home.\n"
+                            "We never miss a standup."
+                        ),
+                        "options": {
+                            "table": [
+                                ["Adverbio", "Frecuencia", "Ejemplo"],
+                                ["always", "100%", "I always test my code."],
+                                ["usually", "~80%", "I usually start at 9am."],
+                                ["sometimes", "~50%", "I sometimes work from home."],
+                                ["rarely", "~20%", "She rarely misses a meeting."],
+                                ["never", "0%", "We never skip the standup."],
+                            ],
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud.",
+                "content": "I always test the code I write.",
+                "correct_answer": "I always test the code I write",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta."},
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each adverb to its frequency.",
+                "options": {
+                    "pairs": [
+                        {"left": "always", "right": "100%"},
+                        {"left": "sometimes", "right": "50%"},
+                        {"left": "never", "right": "0%"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Relaciona cada adverbio con su frecuencia."},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.THEORY,
+                "question": "Frequency expressions: once, twice, times",
+                "content": (
+                    "Use these expressions to say how many times something happens.\n\n"
+                    "once a week = one time every week\n"
+                    "twice a week = two times every week\n"
+                    "three times a week = three times every week\n\n"
+                    "I meet with my manager once a week.\n"
+                    "We deploy twice a week.\n"
+                    "The team has a retrospective once a month."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "Expresiones de frecuencia: once, twice, times",
+                        "content": (
+                            "Usa estas expresiones para decir cuántas veces ocurre algo.\n\n"
+                            "once a week = una vez a la semana\n"
+                            "twice a week = dos veces a la semana\n"
+                            "three times a week = tres veces a la semana\n\n"
+                            "I meet with my manager once a week.\n"
+                            "We deploy twice a week.\n"
+                            "The team has a retrospective once a month."
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": (
+                    "Once a week, I meet with my engineering manager. "
+                    "We talk _____ work."
+                ),
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "about"},
+                        {"key": "b", "text": "to"},
+                        {"key": "c", "text": "from"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": (
+                    '"Talk about" means to discuss a topic. '
+                    '"Talk to" is used with a person, not a topic.'
+                ),
+                "translations": {
+                    "es": {
+                        "question": (
+                            "Una vez a la semana, me reúno con mi engineering manager. "
+                            "Hablamos _____ trabajo."
+                        )
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": (
+                    "The team _____ a meeting every day. "
+                    "It is called a standup meeting."
+                ),
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "have"},
+                        {"key": "b", "text": "has"},
+                        {"key": "c", "text": "is"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": (
+                    '"The team" is third person singular (it), so use "has".'
+                ),
+                "translations": {
+                    "es": {
+                        "question": (
+                            "El equipo _____ una reunión todos los días. "
+                            "Se llama standup meeting."
+                        )
+                    },
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "release",
+                "options": {
+                    "word_type": "noun / verb",
+                    "meaning": "A new version of a product made available to users; to publish or deploy it.",
+                    "example": "We have a release every two weeks.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "lanzamiento / lanzar",
+                            "meaning": "Una nueva versión de un producto disponible para los usuarios; publicarla o desplegarla.",
+                            "example": "Tenemos un lanzamiento cada dos semanas.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.LISTEN_AND_TYPE,
+                "question": "Listen and type: 'The QAs always find bugs before the release.'",
+                "content": "The QAs always find bugs before the release.",
+                "correct_answer": "The QAs always find bugs before the release.",
+                "translations": {
+                    "es": {
+                        "question": "Escucha y escribe: 'The QAs always find bugs before the release.'"
                     },
                 },
             },
