@@ -1208,10 +1208,8 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "correct_answer": "They",
                 "explanation": "Use 'they' for more than one person.",
             },
-        ],
-        "Roles": [
             {
-                "order_index": 1.0,
+                "order_index": 8.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "software developer",
                 "options": {
@@ -1230,7 +1228,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.0,
+                "order_index": 9.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "softwere developer",
                 "correct_answer": "software developer",
@@ -1240,7 +1238,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.0,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "frontend",
                 "options": {
@@ -1250,7 +1248,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.0,
+                "order_index": 11.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "backend",
                 "options": {
@@ -1260,7 +1258,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.0,
+                "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "manager",
                 "options": {
@@ -1270,7 +1268,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.0,
+                "order_index": 13.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "product manager",
                 "options": {
@@ -1289,14 +1287,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.0,
+                "order_index": 14.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "produt manager",
                 "correct_answer": "product manager",
                 "explanation": "'Product' is spelled p-r-o-d-u-c-t.",
             },
             {
-                "order_index": 8.0,
+                "order_index": 15.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which one does NOT belong?",
                 "options": [
@@ -1308,7 +1306,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "Frontend and backend developers write code. A product manager does not write code.",
             },
             {
-                "order_index": 9.0,
+                "order_index": 16.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "design",
                 "options": {
@@ -1318,7 +1316,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10.0,
+                "order_index": 17.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "UX designer",
                 "options": {
@@ -1337,14 +1335,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 18.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "UX desiner",
                 "correct_answer": "UX designer",
                 "explanation": "'Designer' is spelled d-e-s-i-g-n-e-r.",
             },
             {
-                "order_index": 12.0,
+                "order_index": 19.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "machine",
                 "options": {
@@ -1354,7 +1352,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13.0,
+                "order_index": 20.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "learn",
                 "options": {
@@ -1364,7 +1362,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14.0,
+                "order_index": 21.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "engineer",
                 "options": {
@@ -1374,7 +1372,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15.0,
+                "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "machine learning engineer",
                 "options": {
@@ -1384,7 +1382,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16.0,
+                "order_index": 23.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "data",
                 "options": {
@@ -1394,7 +1392,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17.0,
+                "order_index": 24.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "data scientist",
                 "options": {
@@ -1404,7 +1402,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 18.0,
+                "order_index": 25.0,
                 "type": ExerciseType.MATCHING,
                 "question": "Match the words to build roles.",
                 "options": {
@@ -1417,7 +1415,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 19.0,
+                "order_index": 26.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "quality",
                 "options": {
@@ -1427,7 +1425,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 20.0,
+                "order_index": 27.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "Quality Assurance",
                 "options": {
@@ -1446,14 +1444,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 21.0,
+                "order_index": 28.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "QA enginer",
                 "correct_answer": "QA engineer",
                 "explanation": "'Engineer' is spelled e-n-g-i-n-e-e-r.",
             },
             {
-                "order_index": 22.0,
+                "order_index": 29.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "boss",
                 "options": {
@@ -1463,7 +1461,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 23.0,
+                "order_index": 30.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "engineering manager",
                 "options": {
@@ -1482,14 +1480,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 24.0,
+                "order_index": 31.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "engeneering manager",
                 "correct_answer": "engineering manager",
                 "explanation": "'Engineering' is spelled e-n-g-i-n-e-e-r-i-n-g.",
             },
             {
-                "order_index": 25.0,
+                "order_index": 32.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Who is NOT part of a development team?",
                 "options": {
@@ -1504,7 +1502,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "explanation": "An accountant works in finance, not in software development teams.",
             },
             {
-                "order_index": 26.0,
+                "order_index": 33.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "employee",
                 "options": {
@@ -1523,7 +1521,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 28.0,
+                "order_index": 34.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "coworker",
                 "options": {
@@ -1533,7 +1531,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 29.0,
+                "order_index": 35.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "workmate",
                 "options": {
@@ -1543,7 +1541,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 30.0,
+                "order_index": 36.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Which word is similar to 'colleague'?",
                 "options": ["coworker", "boss", "machine", "manager"],
