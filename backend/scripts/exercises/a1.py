@@ -3220,107 +3220,451 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
-                "question": "onboarding",
+                "question": "welcome",
                 "options": {
-                    "word_type": "noun",
-                    "meaning": "The process of introducing a new person to a team or project.",
-                    "example": "The onboarding takes two weeks at our company.",
+                    "word_type": "adjective / exclamation",
+                    "meaning": "Used to greet someone who has just arrived.",
+                    "example": "Welcome to the team!",
                 },
                 "translations": {
                     "es": {
                         "options": {
-                            "word": "incorporación",
-                            "meaning": "El proceso de introducir a una nueva persona en un equipo o proyecto.",
-                            "example": "The onboarding takes two weeks at our company.",
+                            "word": "bienvenido/a",
+                            "meaning": "Se usa para saludar a alguien que acaba de llegar.",
+                            "example": "Welcome to the team!",
                         }
                     },
                 },
             },
             {
                 "order_index": 2.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Welcome to the team!",
+                "translations": {},
+            },
+            {
+                "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
-                "question": "project",
+                "question": "happy",
                 "options": {
-                    "word_type": "noun",
-                    "meaning": "A planned piece of work with a goal and a deadline.",
-                    "example": "I am working on a new project this sprint.",
+                    "word_type": "adjective",
+                    "meaning": "Feeling or showing pleasure or satisfaction.",
+                    "example": "We are happy to have you here.",
                 },
                 "translations": {
                     "es": {
                         "options": {
-                            "word": "proyecto",
-                            "meaning": "Un trabajo planificado con un objetivo y una fecha límite.",
-                            "example": "I am working on a new project this sprint.",
+                            "word": "feliz / contento/a",
+                            "meaning": "Sentir o mostrar placer o satisfacción.",
+                            "example": "We are happy to have you here.",
                         }
-                    },
-                },
-            },
-            {
-                "order_index": 3.0,
-                "type": ExerciseType.FILL_GAP,
-                "hint": "",
-                "question": "_____ is the project about? The project we work on is about gaming.",
-                "correct_answer": "What",
-                "explanation": 'Use "What" to ask about the subject or topic of something.',
-                "translations": {
-                    "es": {
-                        "question": "_____ trata el proyecto? El proyecto en el que trabajamos es sobre videojuegos."
                     },
                 },
             },
             {
                 "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
-                "question": "where",
+                "question": "here",
                 "options": {
                     "word_type": "adverb",
-                    "meaning": "Use where to ask about a place or location.",
-                    "example": "Where is the code repository?",
+                    "meaning": "In or at this place.",
+                    "example": "I am happy to be here.",
                 },
                 "translations": {
                     "es": {
                         "options": {
-                            "word": "dónde",
-                            "meaning": "Usa where para preguntar sobre un lugar o ubicación.",
-                            "example": "Where is the code repository?",
+                            "word": "aquí",
+                            "meaning": "En este lugar.",
+                            "example": "I am happy to be here.",
                         }
                     },
                 },
             },
             {
                 "order_index": 5.0,
-                "type": ExerciseType.MULTIPLE_CHOICE,
-                "question": "Where is the code?",
+                "type": ExerciseType.THEORY,
+                "question": "The verb to be: affirmative",
+                "content": "Use **am**, **is**, or **are** to say what something is or where it is. Use **there is** for one thing and **there are** for more than one.",
                 "options": {
-                    "options": [
-                        {"key": "a", "text": "The code is in the desk"},
-                        {"key": "b", "text": "The code is in /src folder"},
-                        {"key": "c", "text": "The code is in the office"},
-                    ]
+                    "table": [
+                        ["Subject", "Verb", "Example"],
+                        ["I", "am", "I am the new developer."],
+                        ["You / We / They", "are", "We are happy to have you here."],
+                        ["He / She / It", "is", "She is the manager."],
+                        ["There + one", "is", "There is one manager."],
+                        ["There + many", "are", "There are 3 developers."],
+                    ],
+                    "examples": [
+                        {"sentence": "I am happy to be here.", "note": "I + am"},
+                        {"sentence": "They are a great team.", "note": "They + are"},
+                        {
+                            "sentence": "There are 5 developers.",
+                            "note": "there are + plural",
+                        },
+                    ],
                 },
-                "correct_answer": "b",
-                "explanation": "Source code lives in a folder like /src, not in a physical object.",
                 "translations": {
-                    "es": {"question": "¿Dónde está el código?"},
+                    "es": {
+                        "question": "El verbo to be: afirmativo",
+                        "content": "Usa **am**, **is** o **are** para decir qué es o dónde está algo. Usa **there is** para una cosa y **there are** para más de una.",
+                        "options": {
+                            "table": [
+                                ["Sujeto", "Verbo", "Ejemplo"],
+                                ["I", "am", "I am the new developer."],
+                                [
+                                    "You / We / They",
+                                    "are",
+                                    "We are happy to have you here.",
+                                ],
+                                ["He / She / It", "is", "She is the manager."],
+                                ["There + uno", "is", "There is one manager."],
+                                ["There + varios", "are", "There are 3 developers."],
+                            ],
+                        },
+                    },
                 },
             },
             {
                 "order_index": 6.0,
-                "type": ExerciseType.READING,
-                "question": "What do we know about Tom?",
-                "content": "Tom is a game developer. He works at Electronic Arts. He writes code for the Madden game.",
+                "type": ExerciseType.FILL_GAP,
+                "question": "I _____ happy to be here.",
+                "correct_answer": "am",
+                "explanation": 'Use "am" with the subject "I".',
+                "translations": {
+                    "es": {"question": "I _____ feliz de estar aquí."},
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "We _____ happy to have you here.",
                 "options": {
                     "options": [
-                        {"key": "a", "text": "Tom writes code"},
-                        {"key": "b", "text": "Tom works for Electronic Arts"},
-                        {"key": "c", "text": "Tom is a developer"},
+                        {"key": "a", "text": "am"},
+                        {"key": "b", "text": "is"},
+                        {"key": "c", "text": "are"},
                     ]
                 },
-                "correct_answer": "a,b,c",
-                "explanation": "The text confirms all three: Tom writes code, he works at Electronic Arts, and he is a game developer.",
+                "correct_answer": "c",
+                "explanation": 'Use "are" with "we".',
                 "translations": {
-                    "es": {"question": "¿Qué sabemos sobre Tom?"},
+                    "es": {"question": "We _____ felices de tenerte aquí."},
                 },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "There _____ 3 backend developers and 2 frontend developers.",
+                "correct_answer": "are",
+                "explanation": 'Use "are" after "there" when the noun is plural.',
+                "translations": {
+                    "es": {
+                        "question": "There _____ 3 desarrolladores de backend y 2 de frontend."
+                    },
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "There _____ one product manager.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "am"},
+                        {"key": "b", "text": "is"},
+                        {"key": "c", "text": "are"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'Use "is" after "there" with a singular noun.',
+                "translations": {
+                    "es": {"question": "There _____ un product manager."},
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "onboarding",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "The process of introducing a new person to a team or project.",
+                    "example": "The onboarding is two weeks.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "incorporación",
+                            "meaning": "El proceso de introducir a una nueva persona en un equipo o proyecto.",
+                            "example": "The onboarding is two weeks.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "The onboarding is two weeks.",
+                "translations": {},
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "project",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A planned piece of work with a goal.",
+                    "example": "There is a new project.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "proyecto",
+                            "meaning": "Un trabajo planificado con un objetivo.",
+                            "example": "There is a new project.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "There _____ a new project.",
+                "correct_answer": "is",
+                "explanation": 'Use "is" after "there" with one thing (singular).',
+                "translations": {
+                    "es": {"question": "There _____ un nuevo proyecto."},
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.READING,
+                "question": "Who is the new team member talking to?",
+                "content": "Welcome to the team! We are happy to have you here. You are the new QA engineer of the team. There are 3 backend developers and 2 frontend developers. I am the engineering manager of the team and hey! That is Susan, the product manager. Let's say hi!",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Susan"},
+                        {"key": "b", "text": "A developer"},
+                        {"key": "c", "text": "The engineering manager"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": 'The speaker says "I am the engineering manager of the team".',
+                "translations": {
+                    "es": {
+                        "question": "¿Con quién habla el nuevo miembro del equipo?",
+                        "content": "¡Bienvenido al equipo! Estamos felices de tenerte aquí. Eres el nuevo ingeniero de QA del equipo. Hay 3 desarrolladores de backend y 2 de frontend. Yo soy el engineering manager del equipo y ¡hey! Esa es Susan, la product manager. ¡Saludémosla!",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "Susan"},
+                                {"key": "b", "text": "Un desarrollador"},
+                                {"key": "c", "text": "El engineering manager"},
+                            ]
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.THEORY,
+                "question": "The verb to be: negative",
+                "content": "Add **not** after am/is/are to make a negative sentence.",
+                "options": {
+                    "table": [
+                        ["Subject", "Negative", "Example"],
+                        ["I", "am not", "I am not the manager."],
+                        ["You / We / They", "are not", "They are not developers."],
+                        ["He / She / It", "is not", "She is not here."],
+                    ],
+                    "examples": [
+                        {"sentence": "I am not the team lead.", "note": "am not"},
+                        {"sentence": "She is not here today.", "note": "is not"},
+                        {"sentence": "They are not developers.", "note": "are not"},
+                    ],
+                },
+                "translations": {
+                    "es": {
+                        "question": "El verbo to be: negativo",
+                        "content": "Añade **not** después de am/is/are para hacer una oración negativa.",
+                        "options": {
+                            "table": [
+                                ["Sujeto", "Negativo", "Ejemplo"],
+                                ["I", "am not", "I am not the manager."],
+                                [
+                                    "You / We / They",
+                                    "are not",
+                                    "They are not developers.",
+                                ],
+                                ["He / She / It", "is not", "She is not here."],
+                            ],
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I _____ not the engineering manager.",
+                "correct_answer": "am",
+                "explanation": 'Negative of "I am" is "I am not".',
+                "translations": {
+                    "es": {"question": "I _____ not el engineering manager."},
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "She _____ the QA engineer.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "is not"},
+                        {"key": "b", "text": "are not"},
+                        {"key": "c", "text": "am not"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Use "is not" with he/she/it.',
+                "translations": {
+                    "es": {"question": "She _____ la ingeniera de QA."},
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.THEORY,
+                "question": "The verb to be: questions",
+                "content": "To ask a question, put **am/is/are** before the subject. Add a question word at the start for information questions.",
+                "options": {
+                    "table": [
+                        ["Type", "Form", "Example"],
+                        ["Yes/No", "Are you...?", "Are you the new QA engineer?"],
+                        ["Yes/No", "Is she...?", "Is she the manager?"],
+                        ["Yes/No", "Is there...?", "Is there a project?"],
+                        ["Yes/No", "Are there...?", "Are there any developers?"],
+                        ["Information", "Who is...?", "Who is the team lead?"],
+                        ["Information", "Where is...?", "Where is the documentation?"],
+                    ],
+                    "examples": [
+                        {"sentence": "Are you a developer?", "note": "yes/no question"},
+                        {
+                            "sentence": "Is there a product manager?",
+                            "note": "is there + singular",
+                        },
+                        {
+                            "sentence": "Where is the code?",
+                            "note": "information question",
+                        },
+                    ],
+                },
+                "translations": {
+                    "es": {
+                        "question": "El verbo to be: preguntas",
+                        "content": "Para hacer una pregunta, coloca **am/is/are** antes del sujeto. Añade una palabra interrogativa al principio para preguntas de información.",
+                        "options": {
+                            "table": [
+                                ["Tipo", "Forma", "Ejemplo"],
+                                [
+                                    "Sí/No",
+                                    "Are you...?",
+                                    "Are you the new QA engineer?",
+                                ],
+                                ["Sí/No", "Is she...?", "Is she the manager?"],
+                                ["Sí/No", "Is there...?", "Is there a project?"],
+                                ["Sí/No", "Are there...?", "Are there any developers?"],
+                                ["Información", "Who is...?", "Who is the team lead?"],
+                                [
+                                    "Información",
+                                    "Where is...?",
+                                    "Where is the documentation?",
+                                ],
+                            ],
+                        },
+                    },
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "question": "Where is the code documentation?",
+                "translations": {},
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "_____ the new team member?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Who is"},
+                        {"key": "b", "text": "Who are"},
+                        {"key": "c", "text": "What is"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Use "Who is" to ask about a person (singular).',
+                "translations": {
+                    "es": {"question": "_____ el nuevo miembro del equipo?"},
+                },
+            },
+            {
+                "order_index": 21.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Who _____ the new team member?",
+                "correct_answer": "is",
+                "explanation": 'Use "is" with a singular subject in a who question.',
+                "translations": {
+                    "es": {"question": "Who _____ el nuevo miembro del equipo?"},
+                },
+            },
+            {
+                "order_index": 22.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "options": {
+                    "words": ["Who", "is", "the", "new", "team", "member", "?"]
+                },
+                "correct_answer": "Who is the new team member ?",
+                "explanation": "Question word + is + subject.",
+            },
+            {
+                "order_index": 23.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "There _____ 5 developers in the team.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "am"},
+                        {"key": "b", "text": "is"},
+                        {"key": "c", "text": "are"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": 'Use "are" after "there" with a plural noun.',
+                "translations": {
+                    "es": {"question": "There _____ 5 desarrolladores en el equipo."},
+                },
+            },
+            {
+                "order_index": 24.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "There _____ one engineering manager.",
+                "correct_answer": "is",
+                "explanation": 'Use "is" after "there" with a singular noun.',
+                "translations": {
+                    "es": {"question": "There _____ un engineering manager."},
+                },
+            },
+            {
+                "order_index": 25.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "options": {
+                    "words": [
+                        "There",
+                        "are",
+                        "5",
+                        "developers",
+                        "in",
+                        "the",
+                        "team",
+                        ".",
+                    ]
+                },
+                "correct_answer": "There are 5 developers in the team .",
+                "explanation": '"There are" + plural noun + location.',
             },
         ],
         "Meeting the new colleague": [

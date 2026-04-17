@@ -1006,12 +1006,13 @@ export default function LessonPage() {
               </div>
             )}
 
-            {currentExercise.type === "listen_and_repeat" && currentExercise.content && (
+            {currentExercise.type === "listen_and_repeat" && (
               <div className="mb-8 p-5 bg-neutral-50 rounded-xl border border-neutral-200 flex items-center gap-4">
                 <button
                   type="button"
                   onClick={() => {
-                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!.toLowerCase());
+                    const text = (currentExercise.question ?? currentExercise.content ?? "").toLowerCase();
+                    const utterance = new SpeechSynthesisUtterance(text);
                     utterance.lang = "en-US";
                     utterance.rate = 0.9;
                     const voice = pickVoice(currentIndex);
@@ -1025,7 +1026,7 @@ export default function LessonPage() {
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </button>
-                <span className="flex-1 text-xl font-semibold text-neutral-800">{currentExercise.content}</span>
+                <span className="flex-1 text-xl font-semibold text-neutral-800">{currentExercise.question ?? currentExercise.content}</span>
                 <button
                   type="button"
                   onClick={handleStartRecording}
