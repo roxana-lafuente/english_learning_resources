@@ -94,7 +94,11 @@
       "Bash(alembic merge:*)",
       "Bash(npx tsc:*)",
       "Bash(ls:*)",
-      "Bash(.venv/bin/python3:*)"
+      "Bash(.venv/bin/python3:*)",
+      "Read(//Users/rlafuente/Code/**)",
+      "Bash(psql:*)",
+      "Bash(awk 'NR>=1097 && /order_index/' /Users/rlafuente/Code/linguae-v2/backend/scripts/exercises/a1.py)",
+      "Bash(awk 'NR>=1097' /Users/rlafuente/Code/linguae-v2/backend/scripts/exercises/a1.py)"
     ]
   }
 }

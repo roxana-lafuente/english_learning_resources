@@ -1548,6 +1548,123 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "correct_answer": "a",
                 "explanation": "'Coworker', 'colleague', and 'workmate' all mean a person you work with.",
             },
+            {
+                "order_index": 37.0,
+                "type": ExerciseType.THEORY,
+                "question": "Singular and plural",
+                "content": (
+                    "In English, most nouns add -s to become plural.\n\n"
+                    "team -> teams\n"
+                    "developer -> developers\n"
+                    "colleague -> colleagues\n\n"
+                    "One is singular. More than one is plural."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "Singular y plural",
+                        "content": (
+                            "En inglés, la mayoría de los sustantivos añaden -s para formar el plural.\n\n"
+                            "team -> teams\n"
+                            "developer -> developers\n"
+                            "colleague -> colleagues\n\n"
+                            "Uno es singular. Más de uno es plural."
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 38.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "1 team, 2 _______",
+                "correct_answer": "teams",
+                "explanation": "Add -s to make 'team' plural: team -> teams.",
+                "translations": {
+                    "es": {"question": "1 team, 2 _______"},
+                },
+            },
+            {
+                "order_index": 39.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "2 things, 1 _______",
+                "correct_answer": "thing",
+                "explanation": "Remove -s to make 'things' singular: things -> thing.",
+                "translations": {
+                    "es": {"question": "2 things, 1 _______"},
+                },
+            },
+            {
+                "order_index": 40.0,
+                "type": ExerciseType.THEORY,
+                "question": "Plural for job titles",
+                "content": (
+                    "For job titles with more than one word, only the last word changes.\n\n"
+                    "software developer -> software developers\n"
+                    "frontend developer -> frontend developers\n"
+                    "product manager -> product managers\n\n"
+                    "The first word stays the same."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "Plural para títulos de trabajo",
+                        "content": (
+                            "Para los títulos de trabajo con más de una palabra, solo cambia la última palabra.\n\n"
+                            "software developer -> software developers\n"
+                            "frontend developer -> frontend developers\n"
+                            "product manager -> product managers\n\n"
+                            "La primera palabra no cambia."
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 41.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "1 frontend developer, 2 _______",
+                "correct_answer": "frontend developers",
+                "explanation": "Add -s to the last word: frontend developer -> frontend developers.",
+                "translations": {
+                    "es": {"question": "1 frontend developer, 2 _______"},
+                },
+            },
+            {
+                "order_index": 42.0,
+                "type": ExerciseType.THEORY,
+                "question": "Irregular plurals",
+                "content": (
+                    "Some words do not follow the -s rule. These are irregular plurals.\n\n"
+                    "person -> people\n\n"
+                    "You cannot say 'persons' in everyday English. Always use 'people'."
+                ),
+                "correct_answer": "understood",
+                "translations": {
+                    "es": {
+                        "question": "Plurales irregulares",
+                        "content": (
+                            "Algunas palabras no siguen la regla del -s. Estos son plurales irregulares.\n\n"
+                            "person -> people\n\n"
+                            "No se puede decir 'persons' en inglés cotidiano. Siempre usa 'people'."
+                        ),
+                    }
+                },
+            },
+            {
+                "order_index": 43.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each word with its plural.",
+                "options": {
+                    "pairs": [
+                        {"left": "person", "right": "people"},
+                        {"left": "group", "right": "groups"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Relaciona cada palabra con su plural.",
+                    }
+                },
+            },
         ],
         "Introductions": [
             {
