@@ -126,7 +126,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.LISTEN_AND_REORDER,
-                "question": "Listen and put the words in the correct order.",
                 "content": "Good morning.",
                 "options": {"words": ["morning", "Good"]},
                 "correct_answer": "Good morning",
@@ -398,10 +397,8 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 22.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["Good", "morning"]},
                 "correct_answer": "Good morning",
-                "translations": {"es": {"question": "Ordena las palabras:"}},
             },
             {
                 "order_index": 24.0,
@@ -577,12 +574,8 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 22.5,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the farewell words in order:",
                 "options": {"words": ["you", "later", "See"]},
                 "correct_answer": "See you later",
-                "translations": {
-                    "es": {"question": "Ordena las palabras de la despedida:"}
-                },
             },
             {
                 "order_index": 27.0,
@@ -2116,13 +2109,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order",
                 "options": {"words": ["nice", "to", "meet", "you"]},
                 "correct_answer": "nice to meet you",
                 "explanation": "The fixed phrase is always: nice to meet you.",
-                "translations": {
-                    "es": {"question": "Ordena las palabras: 'Nice to meet you.'"},
-                },
             },
             {
                 "order_index": 9.0,
@@ -2227,24 +2216,16 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["She", "is", "a", "software", "developer"]},
                 "correct_answer": "She is a software developer",
                 "explanation": "Subject + Verb + Article + Noun phrase.",
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
             {
                 "order_index": 6.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["We", "work", "at", "a", "software", "company"]},
                 "correct_answer": "We work at a software company",
                 "explanation": "Subject + Verb + Preposition + Noun phrase.",
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
         ],
         "Talking to colleagues": [
@@ -2302,13 +2283,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 4.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["Sarah", "is", "She", "my", "workmate"]},
                 "correct_answer": "She is my workmate Sarah",
                 "explanation": "Subject + Verb + Possessive + Noun + Name.",
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
             {
                 "order_index": 5.0,
@@ -2457,13 +2434,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["I", "at", "my", "work", "desk"]},
                 "correct_answer": "I work at my desk",
                 "explanation": 'In English, we usually say "at my desk".',
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
             {
                 "order_index": 7.0,
@@ -2628,13 +2601,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["I", "finish", "work", "at", "5pm"]},
                 "correct_answer": "I finish work at 5pm",
                 "explanation": "Subject + verb + object + time expression.",
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
             {
                 "order_index": 7.0,
@@ -2960,13 +2929,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["What", "your", "name", "is", "?"]},
                 "correct_answer": "What is your name ?",
                 "explanation": 'Question word + verb "to be" + subject.',
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
             {
                 "order_index": 4.0,
@@ -3239,7 +3204,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {
                     "words": [
                         "What's",
@@ -3255,9 +3219,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
                 "correct_answer": "What's the name of the new UX designer ?",
                 "explanation": "Question word + verb + subject for an information question.",
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
             {
                 "order_index": 4.0,
@@ -3658,13 +3619,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 4.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["There", "are", "no", "blockers"]},
                 "correct_answer": "There are no blockers",
                 "explanation": "The correct order is: There + are + no + blockers.",
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
             {
                 "order_index": 5.0,
@@ -3846,13 +3803,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["Can", "you", "help", "me"]},
                 "correct_answer": "Can you help me",
                 "explanation": '"Can you help me?" is a polite request for assistance.',
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
             {
                 "order_index": 7.0,
@@ -3960,13 +3913,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["Are", "there", "any", "blockers"]},
                 "correct_answer": "Are there any blockers",
                 "explanation": "The correct order is: Are + there + any + blockers.",
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
             {
                 "order_index": 6.0,
@@ -4073,13 +4022,9 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 4.0,
                 "type": ExerciseType.REORDER_WORDS,
-                "question": "Put the words in order:",
                 "options": {"words": ["I", "need", "help"]},
                 "correct_answer": "I need help",
                 "explanation": "Subject + verb + object: I need help.",
-                "translations": {
-                    "es": {"question": "Pon las palabras en orden:"},
-                },
             },
             {
                 "order_index": 5.0,

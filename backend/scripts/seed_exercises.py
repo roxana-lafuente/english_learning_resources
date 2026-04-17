@@ -153,13 +153,16 @@ def seed_exercises() -> None:
                     seen_ids: list = []
                     for position, ex_data in enumerate(exercises, start=1):
                         order_index = ex_data.get("order_index", position)
+                        question = ex_data.get("question") or ex_data.get(
+                            "correct_answer", ""
+                        )
                         # --- Upsert exercise by (lesson_id, type, question) ---
                         ex = (
                             db.query(Exercise)
                             .filter(
                                 Exercise.lesson_id == lesson.id,
                                 Exercise.type == ex_data["type"],
-                                Exercise.question == ex_data["question"],
+                                Exercise.question == question,
                             )
                             .first()
                         )
@@ -167,7 +170,7 @@ def seed_exercises() -> None:
                             ex = Exercise(
                                 lesson_id=lesson.id,
                                 type=ex_data["type"],
-                                question=ex_data["question"],
+                                question=question,
                                 correct_answer=ex_data.get("correct_answer"),
                                 explanation=ex_data.get("explanation"),
                                 hint=ex_data.get("hint"),

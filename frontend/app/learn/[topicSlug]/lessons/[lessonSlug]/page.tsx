@@ -811,7 +811,7 @@ export default function LessonPage() {
                   : currentExercise.type === "sentence_transformation" ? exT.badgeSentenceTransformation
                   : (currentExercise.type as string).replaceAll("_", " ")}
               </span>
-              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && currentExercise.type !== "fill_gap" && (
+              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && currentExercise.type !== "fill_gap" && currentExercise.type !== "reorder_words" && (
                 <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
                   {currentExercise.type === "multiple_choice"
                     ? currentExercise.question.split(/(_+)/).map((part, i) =>
@@ -1102,7 +1102,7 @@ export default function LessonPage() {
                   </svg>
                 </button>
                 <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
-                  {currentExercise.question}
+                  {exT.instructionPutWordsInOrder}
                 </h2>
               </div>
             )}
@@ -1226,6 +1226,11 @@ export default function LessonPage() {
                   </div>
                 ) : currentExercise.type === "reorder_words" || currentExercise.type === "listen_and_reorder" ? (
                   <div className="space-y-4">
+                    {currentExercise.type === "reorder_words" && (
+                      <h2 className="text-2xl font-bold text-neutral-900 leading-tight mb-2">
+                        {exT.instructionPutWordsInOrder}
+                      </h2>
+                    )}
                     {/* Available word tiles */}
                     <div className="flex flex-wrap gap-3">
                       {reorderAvailable.map((word, idx) => (

@@ -1205,6 +1205,7 @@ const EXERCISE_STRINGS = {
     // Instructions
     instructionErrorCorrection: "Find the mistake in the sentence below and correct it.",
     instructionClickToListen: "Click to listen to the phrase",
+    instructionPutWordsInOrder: "Put the words in order.",
     instructionTapToBuildSentence: "Tap words below to build the sentence\u2026",
     instructionListening: "Listening\u2026",
     instructionSpeakAgain: "Speak again",
@@ -1234,6 +1235,7 @@ const EXERCISE_STRINGS = {
     // Instructions
     instructionErrorCorrection: "Encuentra el error en la siguiente oración y corrígelo.",
     instructionClickToListen: "Haz clic para escuchar la frase",
+    instructionPutWordsInOrder: "Ordena las palabras.",
     instructionTapToBuildSentence: "Toca las palabras para construir la oración\u2026",
     instructionListening: "Escuchando\u2026",
     instructionSpeakAgain: "Hablar de nuevo",
