@@ -103,7 +103,8 @@
       "Bash(awk 'NR>=7 && NR<653 && /\"question\":/' /Users/rlafuente/Code/linguae-v2/backend/scripts/exercises/a1.py)",
       "Bash(awk:*)",
       "Bash(git -C /Users/rlafuente/Code/linguae-v2/backend stash)",
-      "Bash(git -C /Users/rlafuente/Code/linguae-v2/backend stash pop)"
+      "Bash(git -C /Users/rlafuente/Code/linguae-v2/backend stash pop)",
+      "Bash(git commit -m ':*')"
     ]
   }
 }

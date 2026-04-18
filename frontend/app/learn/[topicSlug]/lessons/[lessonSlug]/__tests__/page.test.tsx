@@ -235,14 +235,14 @@ describe("multiple_choice exercise", () => {
     expect(await screen.findByText(/not quite right/i)).toBeInTheDocument();
   });
 
-  it("submits the option key, not the option text", async () => {
+  it("submits the option text, not the option key", async () => {
     mockFetch(exercise, { is_correct: true, correct_answer: "b", explanation: null, hint: null });
     render(<LessonPage />);
     await userEvent.click(await screen.findByRole("button", { name: /patch/i }));
     await userEvent.click(screen.getByRole("button", { name: /check answer/i }));
     const submitCall = fetchMock.mock.calls[1];
     const body = JSON.parse(submitCall[1]?.body as string);
-    expect(body.user_answer).toBe("b");
+    expect(body.user_answer).toBe("patch");
   });
 });
 
