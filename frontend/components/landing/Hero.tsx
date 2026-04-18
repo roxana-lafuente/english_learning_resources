@@ -52,13 +52,13 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="text-[56px] leading-[1.1] font-extrabold text-[#1a1a1a] mb-8 tracking-tight">
+          <h1 className="text-[36px] sm:text-[48px] md:text-[56px] leading-[1.1] font-extrabold text-[#1a1a1a] mb-8 tracking-tight">
             {T.hero.headline1.before}<span className="text-[rgb(255,55,1)]">{T.hero.headline1.highlight}</span>
             <br />
-            {T.hero.headline2.before}<span className="italic underline decoration-[rgb(255,55,1)] decoration-[10px] underline-offset-4"><span className="text-[rgb(255,55,1)]">{T.hero.headline2.highlight.split(" ")[0]}</span>{" "}{T.hero.headline2.highlight.split(" ").slice(1).join(" ")}</span>
+            {T.hero.headline2.before}<span className="italic underline decoration-[rgb(255,55,1)] decoration-[6px] sm:decoration-[10px] underline-offset-4"><span className="text-[rgb(255,55,1)]">{T.hero.headline2.highlight.split(" ")[0]}</span>{" "}{T.hero.headline2.highlight.split(" ").slice(1).join(" ")}</span>
           </h1>
 
-          <p className="text-[22px] text-neutral-700 leading-relaxed max-w-2xl mx-auto mb-12">
+          <p className="text-lg sm:text-[22px] text-neutral-700 leading-relaxed max-w-2xl mx-auto mb-12">
             {T.hero.body}
           </p>
 
@@ -83,12 +83,12 @@ export default function Hero() {
         </div>
       </section>
 
-      <section className="bg-[rgb(255,55,1)] py-16 px-6">
-        <div className="mx-auto max-w-3xl grid grid-cols-3 gap-8 text-center">
+      <section className="bg-[rgb(255,55,1)] py-10 sm:py-16 px-6">
+        <div className="mx-auto max-w-3xl grid grid-cols-3 gap-4 sm:gap-8 text-center">
           {stats.map(({ key, value, label }) => (
             <div key={key}>
-              <div className="text-[40px] font-extrabold text-white">{value}</div>
-              <div className="text-[17px] text-white/80 mt-1">{label}</div>
+              <div className="text-[28px] sm:text-[40px] font-extrabold text-white leading-tight">{value}</div>
+              <div className="text-[13px] sm:text-[17px] text-white/80 mt-1">{label}</div>
             </div>
           ))}
         </div>
