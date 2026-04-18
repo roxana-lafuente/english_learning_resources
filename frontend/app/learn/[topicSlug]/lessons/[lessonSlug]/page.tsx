@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 // Types
 // ---------------------------------------------------------------------------
 
-type ExerciseType = "fill_gap" | "multiple_choice" | "reading" | "listen_and_type" | "reorder_words" | "odd_one_out" | "theory" | "vocabulary" | "matching" | "listen_and_repeat" | "listen_and_fill_gap" | "listen_and_reorder" | "read_aloud" | "write_opposite" | "write_synonym" | "error_correction" | "sentence_transformation";
+type ExerciseType = "fill_gap" | "multiple_choice" | "reading" | "listen_and_type" | "reorder_words" | "odd_one_out" | "theory" | "vocabulary" | "matching" | "listen_and_repeat" | "listen_and_fill_gap" | "listen_and_reorder" | "read_aloud" | "write_opposite" | "write_synonym" | "error_correction" | "sentence_transformation" | "dialog";
 
 interface Exercise {
   id: string;
@@ -246,8 +246,8 @@ export default function LessonPage() {
         return;
       }
 
-      // a/b/c shortcuts for multiple choice and odd one out
-      if ((ex.type === "multiple_choice" || ex.type === "odd_one_out") && !feedback) {
+      // a/b/c shortcuts for multiple choice, odd one out, and dialog
+      if ((ex.type === "multiple_choice" || ex.type === "odd_one_out" || ex.type === "dialog") && !feedback) {
         const pressed = e.key.toLowerCase();
         const opts = ex.type === "multiple_choice"
           ? shuffledOptions
@@ -809,9 +809,10 @@ export default function LessonPage() {
                   : currentExercise.type === "listen_and_fill_gap" ? exT.badgeListenAndFillGap
                   : currentExercise.type === "listen_and_reorder" ? exT.badgeListenAndReorder
                   : currentExercise.type === "sentence_transformation" ? exT.badgeSentenceTransformation
+                  : currentExercise.type === "dialog" ? exT.badgeDialog
                   : (currentExercise.type as string).replaceAll("_", " ")}
               </span>
-              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && currentExercise.type !== "fill_gap" && currentExercise.type !== "reorder_words" && currentExercise.type !== "listen_and_repeat" && currentExercise.type !== "listen_and_type" && (
+              {currentExercise.type !== "vocabulary" && currentExercise.type !== "listen_and_fill_gap" && currentExercise.type !== "listen_and_reorder" && currentExercise.type !== "fill_gap" && currentExercise.type !== "reorder_words" && currentExercise.type !== "listen_and_repeat" && currentExercise.type !== "listen_and_type" && currentExercise.type !== "dialog" && (
                 <h2 className="text-2xl font-bold text-neutral-900 leading-tight">
                   {currentExercise.type === "multiple_choice"
                     ? currentExercise.question.split(/(_+)/).map((part, i) =>
@@ -1137,9 +1138,62 @@ export default function LessonPage() {
               </div>
             )}
 
+            {currentExercise.type === "dialog" && (() => {
+              const dlg = currentExercise.options as {
+                speakers: string[];
+                lines: { speaker: string; text: string }[];
+                options: { key: string; text: string }[];
+              } | null;
+              if (!dlg) return null;
+              const SPEAKER_COLORS = [
+                { bg: "bg-indigo-50", border: "border-indigo-200", name: "text-indigo-600", bubble: "bg-indigo-100" },
+                { bg: "bg-emerald-50", border: "border-emerald-200", name: "text-emerald-600", bubble: "bg-emerald-100" },
+                { bg: "bg-violet-50", border: "border-violet-200", name: "text-violet-600", bubble: "bg-violet-100" },
+                { bg: "bg-amber-50", border: "border-amber-200", name: "text-amber-600", bubble: "bg-amber-100" },
+              ];
+              const speakerIndex = (speaker: string) =>
+                (dlg.speakers ?? []).indexOf(speaker) % SPEAKER_COLORS.length;
+              return (
+                <div className="mb-6">
+                  {/* Speaker legend */}
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {(dlg.speakers ?? []).map((s, i) => {
+                      const c = SPEAKER_COLORS[i % SPEAKER_COLORS.length];
+                      return (
+                        <span key={s} className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold ${c.bg} ${c.name} border ${c.border}`}>
+                          <span className={`w-2 h-2 rounded-full ${c.bubble}`} />
+                          {s}
+                        </span>
+                      );
+                    })}
+                  </div>
+                  {/* Dialog lines */}
+                  <div className="space-y-2 mb-6 p-4 bg-neutral-50 rounded-xl border border-neutral-200">
+                    {(dlg.lines ?? []).map((line, i) => {
+                      const idx = speakerIndex(line.speaker);
+                      const c = SPEAKER_COLORS[idx >= 0 ? idx : 0];
+                      return (
+                        <div key={i} className={`flex gap-3 p-3 rounded-xl border ${c.bg} ${c.border}`}>
+                          <span className={`text-[13px] font-bold shrink-0 w-20 pt-0.5 ${c.name}`}>{line.speaker}:</span>
+                          <span className="text-[16px] text-neutral-800">&ldquo;{line.text}&rdquo;</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  {/* Question */}
+                  <h2 className="text-2xl font-bold text-neutral-900 leading-tight mb-2">
+                    {currentExercise.question}
+                  </h2>
+                  {currentExercise.translation?.question && lang === "es" && (
+                    <p className="text-[15px] text-neutral-500 italic mb-4">{currentExercise.translation.question}</p>
+                  )}
+                </div>
+              );
+            })()}
+
             {currentExercise.type !== "theory" && currentExercise.type !== "vocabulary" && <form onSubmit={handleSubmit}>
               <div className="mb-8">
-                {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" || currentExercise.type === "reading" ? (
+                {currentExercise.type === "multiple_choice" || currentExercise.type === "odd_one_out" || currentExercise.type === "reading" || currentExercise.type === "dialog" ? (
                   <div className="grid gap-3">
                     {(currentExercise.type === "multiple_choice"
                       ? shuffledOptions
@@ -1148,9 +1202,10 @@ export default function LessonPage() {
                         : (currentExercise.options as { options: { key: string; text: string }[] })?.options ?? []
                     ).map((opt: { key: string; text: string }) => {
                       const isReading = currentExercise.type === "reading";
-                      const submitValue = (currentExercise.type === "odd_one_out" || currentExercise.type === "multiple_choice") ? opt.text : opt.key;
-                      
-                      const isSelected = isReading 
+                      const isDialog = currentExercise.type === "dialog";
+                      const submitValue = (currentExercise.type === "odd_one_out" || currentExercise.type === "multiple_choice" || isDialog) ? opt.text : opt.key;
+
+                      const isSelected = isReading
                         ? (userAnswer ? userAnswer.split(",").includes(opt.key) : false)
                         : userAnswer === submitValue;
 

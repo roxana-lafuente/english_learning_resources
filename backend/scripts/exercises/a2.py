@@ -3831,4 +3831,2315 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
         ],
     },
+    "Talking about code": {
+        "Modifying code": [
+            # ---------- vocab ----------
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "refactor",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To improve the structure of code without changing what it does.",
+                    "example": "I am refactoring the authentication module.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "refactorizar",
+                            "meaning": "Mejorar la estructura del código sin cambiar lo que hace.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "update",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To change something to a newer or better version.",
+                    "example": "I usually update the dependencies every sprint.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "actualizar",
+                            "meaning": "Cambiar algo a una versión más reciente o mejor.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "modify",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To make changes to existing code.",
+                    "example": "I am modifying the payment flow.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "modificar",
+                            "meaning": "Hacer cambios en el código existente.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "replace",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To swap one thing for another.",
+                    "example": "I am replacing the old API with a new one.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "reemplazar",
+                            "meaning": "Cambiar una cosa por otra.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "clean up",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "To remove unnecessary or messy code.",
+                    "example": "I usually clean up the code before a PR.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "limpiar",
+                            "meaning": "Eliminar código innecesario o desordenado.",
+                        }
+                    }
+                },
+            },
+            # ---------- first practice ----------
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I am refactoring the authentication module.",
+                "translations": {},
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I am _____ the authentication module.",
+                "correct_answer": "refactoring",
+                "translations": {
+                    "es": {"question": "I am _____ the authentication module."}
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I usually _____ the code before opening a PR.",
+                "correct_answer": "clean up",
+                "translations": {
+                    "es": {"question": "I usually _____ the code before opening a PR."}
+                },
+            },
+            # ---------- more vocab ----------
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "extend",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To add new functionality to existing code.",
+                    "example": "I am extending the user model.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "extender",
+                            "meaning": "Añadir nueva funcionalidad al código existente.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "remove",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To delete something from the code.",
+                    "example": "I am removing the deprecated endpoints.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "eliminar",
+                            "meaning": "Borrar algo del código.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "deprecated",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Old code that is no longer recommended.",
+                    "example": "This method is deprecated.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "obsoleto / deprecated",
+                            "meaning": "Código antiguo que ya no se recomienda usar.",
+                        }
+                    }
+                },
+            },
+            # ---------- practice round 2 ----------
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This sprint I am _____ the old API with a new one.",
+                "correct_answer": "replacing",
+                "translations": {
+                    "es": {
+                        "question": "This sprint I am _____ the old API with a new one."
+                    }
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I usually _____ dependencies every sprint.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "am updating"},
+                        {"key": "b", "text": "update"},
+                        {"key": "c", "text": "updated"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'Use present simple ("update") for routines.',
+                "translations": {
+                    "es": {
+                        "question": "I usually _____ dependencies every sprint.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "am updating"},
+                                {"key": "b", "text": "update"},
+                                {"key": "c", "text": "updated"},
+                            ]
+                        },
+                    }
+                },
+            },
+            # ---------- theory ----------
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.THEORY,
+                "question": "Present simple vs present continuous for code work",
+                "content": "Use present simple for what you normally do. Use present continuous for what you are doing right now or this sprint. Use 'but' to show contrast between your routine and what you are doing now.",
+                "options": {
+                    "examples": [
+                        {
+                            "sentence": "I usually refactor after a feature is complete.",
+                            "note": "present simple: routine",
+                        },
+                        {
+                            "sentence": "I always clean up the code before opening a PR.",
+                            "note": "present simple: habit",
+                        },
+                        {
+                            "sentence": "I am refactoring the authentication module.",
+                            "note": "present continuous: happening now",
+                        },
+                        {
+                            "sentence": "This sprint I am replacing the old API.",
+                            "note": "present continuous: this sprint",
+                        },
+                        {
+                            "sentence": "I usually work on the frontend, but this sprint I am modifying the backend API.",
+                            "note": "contrast: routine vs current work",
+                        },
+                        {
+                            "sentence": "I normally use REST, but right now I am working with GraphQL.",
+                            "note": "contrast: normal vs right now",
+                        },
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Presente simple vs presente continuo para hablar de trabajo",
+                        "content": "Usa el presente simple para lo que haces normalmente. Usa el presente continuo para lo que estás haciendo ahora mismo o en este sprint. Usa 'but' para mostrar contraste entre tu rutina y lo que estás haciendo ahora.",
+                    }
+                },
+            },
+            # ---------- post-theory practice ----------
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I normally work on the frontend, _____ this sprint I am modifying the backend.",
+                "correct_answer": "but",
+                "translations": {
+                    "es": {
+                        "question": "I normally work on the frontend, _____ this sprint I am modifying the backend."
+                    }
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This method is _____. I am removing it.",
+                "correct_answer": "deprecated",
+                "translations": {
+                    "es": {"question": "This method is _____. I am removing it."}
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I am _____ the user model to support new roles.",
+                "correct_answer": "extending",
+                "translations": {
+                    "es": {
+                        "question": "I am _____ the user model to support new roles."
+                    }
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "This sprint I _____ the payment flow.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "modify"},
+                        {"key": "b", "text": "am modifying"},
+                        {"key": "c", "text": "modified"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'Use present continuous ("am modifying") for actions happening this sprint.',
+                "translations": {
+                    "es": {
+                        "question": "This sprint I _____ the payment flow.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "modify"},
+                                {"key": "b", "text": "am modifying"},
+                                {"key": "c", "text": "modified"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I normally _____ REST, but right now I am working with GraphQL.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "use"},
+                        {"key": "b", "text": "am using"},
+                        {"key": "c", "text": "used"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Use present simple ("use") with "normally".',
+                "translations": {
+                    "es": {
+                        "question": "I normally _____ REST, but right now I am working with GraphQL.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "use"},
+                                {"key": "b", "text": "am using"},
+                                {"key": "c", "text": "used"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "I am _____ the deprecated endpoints.",
+                "correct_answer": "removing",
+                "translations": {
+                    "es": {"question": "I am _____ the deprecated endpoints."}
+                },
+            },
+            {
+                "order_index": 21.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "I usually _____ the code before a PR.",
+                "correct_answer": "clean up",
+                "translations": {
+                    "es": {"question": "I usually _____ the code before a PR."}
+                },
+            },
+            {
+                "order_index": 22.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I usually clean up the code before opening a PR.",
+                "translations": {},
+            },
+            {
+                "order_index": 23.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This sprint I am replacing the old API.",
+                "translations": {},
+            },
+            {
+                "order_index": 24.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I normally use REST, but right now I am working with GraphQL.",
+                "translations": {},
+            },
+            {
+                "order_index": 25.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: refactoring",
+                "options": {
+                    "words": [
+                        "refactoring",
+                        "I",
+                        "authentication",
+                        "am",
+                        "the",
+                        "module",
+                    ]
+                },
+                "correct_answer": "I am refactoring the authentication module.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: refactoring"
+                    }
+                },
+            },
+            {
+                "order_index": 26.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: clean up",
+                "options": {
+                    "words": [
+                        "usually",
+                        "I",
+                        "the",
+                        "clean",
+                        "before",
+                        "up",
+                        "code",
+                        "a",
+                        "PR",
+                    ]
+                },
+                "correct_answer": "I usually clean up the code before a PR.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: clean up"
+                    }
+                },
+            },
+            {
+                "order_index": 27.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: this sprint replacing",
+                "options": {
+                    "words": [
+                        "sprint",
+                        "this",
+                        "replacing",
+                        "I",
+                        "old",
+                        "the",
+                        "am",
+                        "API",
+                    ]
+                },
+                "correct_answer": "This sprint I am replacing the old API.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: this sprint replacing"
+                    }
+                },
+            },
+            {
+                "order_index": 28.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I am usually refactor after a feature.",
+                "correct_answer": "I usually refactor after a feature is complete.",
+                "explanation": 'After "usually" use present simple: "refactor", not "am refactor". Add "is complete" to finish the idea.',
+                "translations": {},
+            },
+            {
+                "order_index": 29.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "This sprint I modify the backend API.",
+                "correct_answer": "This sprint I am modifying the backend API.",
+                "explanation": '"This sprint" signals an action in progress, so use present continuous: "am modifying".',
+                "translations": {},
+            },
+            {
+                "order_index": 30.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I normally use REST but right now I working with GraphQL.",
+                "correct_answer": "I normally use REST, but right now I am working with GraphQL.",
+                "explanation": 'Missing "am" before "working". Present continuous needs: subject + am/is/are + verb-ing.',
+                "translations": {},
+            },
+            {
+                "order_index": 31.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: user model",
+                "content": "I am extending the user model. I usually do this when there is a new feature.",
+                "correct_answer": "i am extending the user model i usually do this when there is a new feature",
+                "translations": {"es": {"question": "Lee la oración en voz alta."}},
+            },
+            {
+                "order_index": 32.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: backend API",
+                "content": "I normally work on the frontend, but this sprint I am modifying the backend API.",
+                "correct_answer": "i normally work on the frontend but this sprint i am modifying the backend api",
+                "translations": {"es": {"question": "Lee la oración en voz alta."}},
+            },
+            {
+                "order_index": 33.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Transform using: this sprint",
+                "content": "I refactor the code.",
+                "correct_answer": "This sprint I am refactoring the code.",
+                "explanation": 'Change to present continuous and add "This sprint" at the start.',
+                "translations": {"es": {"question": "Transforma usando: this sprint"}},
+            },
+            {
+                "order_index": 34.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Add contrast: but this sprint",
+                "content": "I work on the frontend.",
+                "correct_answer": "I normally work on the frontend, but this sprint I am modifying the backend.",
+                "explanation": 'Add "normally" and use "but this sprint + present continuous" to show contrast.',
+                "translations": {
+                    "es": {"question": "Añade contraste: but this sprint"}
+                },
+            },
+            {
+                "order_index": 35.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which word does NOT belong?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "refactor"},
+                        {"key": "b", "text": "clean up"},
+                        {"key": "c", "text": "extend"},
+                        {"key": "d", "text": "deploy"},
+                    ]
+                },
+                "correct_answer": "deploy",
+                "explanation": "'Deploy' ships code to production; refactor, clean up, and extend all modify existing code.",
+                "translations": {
+                    "es": {
+                        "question": "¿Qué palabra NO pertenece?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "refactor"},
+                                {"key": "b", "text": "clean up"},
+                                {"key": "c", "text": "extend"},
+                                {"key": "d", "text": "deploy"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 36.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each word with its definition.",
+                "options": {
+                    "pairs": [
+                        {"left": "refactor", "right": "improve structure"},
+                        {"left": "replace", "right": "swap for something new"},
+                        {"left": "extend", "right": "add functionality"},
+                        {"left": "deprecated", "right": "no longer recommended"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Relaciona cada palabra con su definición."}
+                },
+            },
+            # correct: A and C — restructured so A is unambiguously correct
+            {
+                "order_index": 37.0,
+                "type": ExerciseType.READING,
+                "question": "What is true about Carlos this sprint?",
+                "content": "Carlos is a backend developer. He usually works on the authentication service. He normally uses REST APIs and he always cleans up his code before opening a PR. This sprint is different. He is replacing the old REST API with a GraphQL API. He is also refactoring the user model because there are new role requirements. He is removing three deprecated endpoints this week. He does not usually modify this part of the codebase, but the team needs it before the next release.",
+                "options": {
+                    "options": [
+                        {
+                            "key": "a",
+                            "text": "He is working on something different from his normal routine",
+                        },
+                        {"key": "b", "text": "He is adding new deprecated endpoints"},
+                        {"key": "c", "text": "He only works with REST APIs"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The text says "This sprint is different" and describes work he does not usually do.',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué es verdad sobre Carlos en este sprint?",
+                        "options": {
+                            "options": [
+                                {
+                                    "key": "a",
+                                    "text": "Está haciendo algo diferente a su rutina habitual",
+                                },
+                                {
+                                    "key": "b",
+                                    "text": "Está añadiendo nuevos endpoints obsoletos",
+                                },
+                                {"key": "c", "text": "Solo trabaja con REST APIs"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "Making suggestions": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "consider",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To think about an option.",
+                    "example": "Can we consider using a different approach here?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "considerar",
+                            "meaning": "Pensar en una opción.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "suggest",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To propose an idea.",
+                    "example": "I suggest we move this logic to a separate function.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {"word": "sugerir", "meaning": "Proponer una idea."}
+                    }
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "instead",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "As an alternative.",
+                    "example": "Can we use a constant instead?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "en su lugar / en cambio",
+                            "meaning": "Como alternativa.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "avoid",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To not do something on purpose.",
+                    "example": "We should avoid repeating this logic.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "evitar",
+                            "meaning": "No hacer algo deliberadamente.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "move",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To put code in a different place.",
+                    "example": "I think we should move this to a helper function.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "mover",
+                            "meaning": "Poner el código en un lugar diferente.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Can we consider using a constant here?",
+                "translations": {},
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Can we _____ using a constant here?",
+                "correct_answer": "consider",
+                "translations": {
+                    "es": {"question": "Can we _____ using a constant here?"}
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I suggest _____ this variable.",
+                "correct_answer": "renaming",
+                "translations": {"es": {"question": "I suggest _____ this variable."}},
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "extract",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To take a piece of code and put it somewhere else.",
+                    "example": "Can we extract this into a separate module?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "extraer",
+                            "meaning": "Tomar un fragmento de código y ponerlo en otro lugar.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "rename",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To give something a clearer name.",
+                    "example": "I suggest renaming this variable.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "renombrar",
+                            "meaning": "Dar a algo un nombre más claro.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "simplify",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To make code easier to read or understand.",
+                    "example": "Can we simplify this function?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "simplificar",
+                            "meaning": "Hacer el código más fácil de leer o entender.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "We should _____ repeating this logic.",
+                "correct_answer": "avoid",
+                "translations": {
+                    "es": {"question": "We should _____ repeating this logic."}
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Can we _____ this into a separate module?",
+                "correct_answer": "extract",
+                "translations": {
+                    "es": {"question": "Can we _____ this into a separate module?"}
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I suggest _____ this function.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "simplifying"},
+                        {"key": "b", "text": "simplify"},
+                        {"key": "c", "text": "simplified"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'After "suggest", use the -ing form: "suggest simplifying".',
+                "translations": {
+                    "es": {
+                        "question": "I suggest _____ this function.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "simplifying"},
+                                {"key": "b", "text": "simplify"},
+                                {"key": "c", "text": "simplified"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.THEORY,
+                "question": "Making suggestions in a PR",
+                "content": "There are different ways to make suggestions during a code review.",
+                "options": {
+                    "examples": [
+                        {
+                            "sentence": "Can we consider using a constant here?",
+                            "note": "soft suggestion",
+                        },
+                        {
+                            "sentence": "I think we should move this to a helper.",
+                            "note": "soft suggestion",
+                        },
+                        {
+                            "sentence": "What do you think about extracting this?",
+                            "note": "asking for opinion",
+                        },
+                        {
+                            "sentence": "I suggest renaming this variable.",
+                            "note": "direct suggestion",
+                        },
+                        {
+                            "sentence": "We should avoid repeating this logic.",
+                            "note": "direct suggestion",
+                        },
+                        {
+                            "sentence": "Can we use a constant instead?",
+                            "note": "offering an alternative",
+                        },
+                        {
+                            "sentence": "Instead of this approach, we can use a utility function.",
+                            "note": "offering an alternative",
+                        },
+                        {
+                            "sentence": "What do you think? Does this make sense?",
+                            "note": "asking for feedback",
+                        },
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Hacer sugerencias en una PR",
+                        "content": "Hay diferentes formas de hacer sugerencias durante una revisión de código.",
+                    }
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Can we use a helper function _____?",
+                "correct_answer": "instead",
+                "translations": {
+                    "es": {"question": "Can we use a helper function _____?"}
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I think we should _____ this to a utility function.",
+                "correct_answer": "move",
+                "translations": {
+                    "es": {
+                        "question": "I think we should _____ this to a utility function."
+                    }
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Can we _____ a constant instead?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "use"},
+                        {"key": "b", "text": "using"},
+                        {"key": "c", "text": "used"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'After "can we", use the base form: "use".',
+                "translations": {
+                    "es": {
+                        "question": "Can we _____ a constant instead?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "use"},
+                                {"key": "b", "text": "using"},
+                                {"key": "c", "text": "used"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "What do you _____ about this approach?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "say"},
+                        {"key": "b", "text": "think"},
+                        {"key": "c", "text": "feel"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": '"What do you think about...?" is the standard phrase to ask for an opinion.',
+                "translations": {
+                    "es": {
+                        "question": "What do you _____ about this approach?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "say"},
+                                {"key": "b", "text": "think"},
+                                {"key": "c", "text": "feel"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "I suggest _____ this variable.",
+                "correct_answer": "renaming",
+                "translations": {"es": {"question": "I suggest _____ this variable."}},
+            },
+            {
+                "order_index": 21.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "Can we _____ this logic into a helper?",
+                "correct_answer": "extract",
+                "translations": {
+                    "es": {"question": "Can we _____ this logic into a helper?"}
+                },
+            },
+            {
+                "order_index": 22.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I suggest renaming this variable.",
+                "translations": {},
+            },
+            {
+                "order_index": 23.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "We should avoid repeating this logic.",
+                "translations": {},
+            },
+            {
+                "order_index": 24.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "What do you think about this approach?",
+                "translations": {},
+            },
+            {
+                "order_index": 25.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: consider",
+                "options": {
+                    "words": ["consider", "can", "using", "we", "constant", "a", "here"]
+                },
+                "correct_answer": "Can we consider using a constant here?",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: consider"
+                    }
+                },
+            },
+            {
+                "order_index": 26.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: suggest renaming",
+                "options": {"words": ["suggest", "I", "this", "renaming", "variable"]},
+                "correct_answer": "I suggest renaming this variable.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: suggest renaming"
+                    }
+                },
+            },
+            {
+                "order_index": 27.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: avoid repeating",
+                "options": {
+                    "words": ["should", "we", "repeating", "avoid", "logic", "this"]
+                },
+                "correct_answer": "We should avoid repeating this logic.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: avoid repeating"
+                    }
+                },
+            },
+            {
+                "order_index": 28.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I suggest to rename this variable.",
+                "correct_answer": "I suggest renaming this variable.",
+                "explanation": 'After "suggest", use the -ing form: "suggest renaming", not "suggest to rename".',
+                "translations": {},
+            },
+            {
+                "order_index": 29.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Can we consider to use a constant?",
+                "correct_answer": "Can we consider using a constant?",
+                "explanation": 'After "consider", use the -ing form: "consider using", not "consider to use".',
+                "translations": {},
+            },
+            {
+                "order_index": 30.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "We should to avoid repeating this logic.",
+                "correct_answer": "We should avoid repeating this logic.",
+                "explanation": 'After "should", use the base form without "to": "should avoid", not "should to avoid".',
+                "translations": {},
+            },
+            {
+                "order_index": 31.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: helper function",
+                "content": "I think we should move this to a helper function. Can we extract this logic?",
+                "correct_answer": "i think we should move this to a helper function can we extract this logic",
+                "translations": {"es": {"question": "Lee la oración en voz alta."}},
+            },
+            {
+                "order_index": 32.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: simplify",
+                "content": "I suggest simplifying this function. It is too long. What do you think?",
+                "correct_answer": "i suggest simplifying this function it is too long what do you think",
+                "translations": {"es": {"question": "Lee la oración en voz alta."}},
+            },
+            {
+                "order_index": 33.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Transform into a suggestion.",
+                "content": "This function is too long.",
+                "correct_answer": "I think we should simplify this function.",
+                "explanation": 'Use "I think we should + base verb" to make a polite suggestion.',
+                "translations": {"es": {"question": "Transforma en una sugerencia."}},
+            },
+            {
+                "order_index": 34.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Transform into a suggestion with avoid.",
+                "content": "We repeat this logic in two places.",
+                "correct_answer": "We should avoid repeating this logic. Can we extract it into a helper?",
+                "explanation": 'Use "We should avoid + -ing" and follow with "Can we...?" to add a suggestion.',
+                "translations": {
+                    "es": {"question": "Transforma en una sugerencia usando avoid."}
+                },
+            },
+            {
+                "order_index": 35.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which word does NOT belong?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "suggest"},
+                        {"key": "b", "text": "consider"},
+                        {"key": "c", "text": "avoid"},
+                        {"key": "d", "text": "deploy"},
+                    ]
+                },
+                "correct_answer": "deploy",
+                "explanation": "'Deploy' ships code to production; suggest, consider, and avoid are all used when making suggestions.",
+                "translations": {
+                    "es": {
+                        "question": "¿Qué palabra NO pertenece?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "suggest"},
+                                {"key": "b", "text": "consider"},
+                                {"key": "c", "text": "avoid"},
+                                {"key": "d", "text": "deploy"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 36.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each word with its definition.",
+                "options": {
+                    "pairs": [
+                        {"left": "consider", "right": "think about an option"},
+                        {"left": "extract", "right": "move to a separate module"},
+                        {"left": "rename", "right": "give a clearer name"},
+                        {"left": "instead", "right": "as an alternative"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Relaciona cada palabra con su definición."}
+                },
+            },
+            # correct A and C — restructured: A covers both suggestions
+            {
+                "order_index": 37.0,
+                "type": ExerciseType.READING,
+                "question": "What is true about Ana's PR review?",
+                "content": "This is a PR review comment from Ana. 'I have a few suggestions. First, this function is too long. I think we should extract this logic into a helper function. Second, this variable name is not clear. I suggest renaming it to userAuthToken. Third, we are repeating this validation in three places. We should avoid that. Can we consider moving it to a utility module? What do you think? Does this make sense?'",
+                "options": {
+                    "options": [
+                        {
+                            "key": "a",
+                            "text": "She makes three suggestions about code quality",
+                        },
+                        {
+                            "key": "b",
+                            "text": "She wants to delete the function completely",
+                        },
+                        {
+                            "key": "c",
+                            "text": "She has no comments about variable names",
+                        },
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": "Ana makes three suggestions: extract logic into a helper, rename the variable, and move the validation.",
+                "translations": {
+                    "es": {
+                        "question": "¿Qué es verdad sobre la revisión de PR de Ana?",
+                        "options": {
+                            "options": [
+                                {
+                                    "key": "a",
+                                    "text": "Hace tres sugerencias sobre la calidad del código",
+                                },
+                                {
+                                    "key": "b",
+                                    "text": "Quiere eliminar la función por completo",
+                                },
+                                {
+                                    "key": "c",
+                                    "text": "No comenta nada sobre los nombres de las variables",
+                                },
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "Describing code in depth": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "receive",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To get data as input.",
+                    "example": "This function receives a user ID.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "recibir",
+                            "meaning": "Obtener datos como entrada.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "return",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To send data back as output.",
+                    "example": "This function returns a boolean.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "devolver / retornar",
+                            "meaning": "Enviar datos de vuelta como salida.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "call",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To execute another function.",
+                    "example": "This function calls the database.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "llamar",
+                            "meaning": "Ejecutar otra función.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "check",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To verify a condition.",
+                    "example": "This function checks if the user exists.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "comprobar / verificar",
+                            "meaning": "Verificar una condición.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "depend on",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "To need something else to work.",
+                    "example": "This module depends on the auth service.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "depender de",
+                            "meaning": "Necesitar algo más para funcionar.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This function receives a user ID and returns a boolean.",
+                "translations": {},
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This function _____ a user ID and returns a token.",
+                "correct_answer": "receives",
+                "translations": {
+                    "es": {
+                        "question": "This function _____ a user ID and returns a token."
+                    }
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This module _____ on the auth service.",
+                "correct_answer": "depends",
+                "translations": {
+                    "es": {"question": "This module _____ on the auth service."}
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "throw",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To produce an error intentionally.",
+                    "example": "This function throws an error if the token is invalid.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "lanzar (un error)",
+                            "meaning": "Producir un error de forma intencional.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "connect to",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "To establish a link with another system.",
+                    "example": "This service connects to the payment gateway.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "conectar con",
+                            "meaning": "Establecer un enlace con otro sistema.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "expose",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To make something available to other parts of the system.",
+                    "example": "This module exposes three endpoints.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "exponer",
+                            "meaning": "Hacer algo disponible para otras partes del sistema.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This function _____ an error if the token is invalid.",
+                "correct_answer": "throws",
+                "translations": {
+                    "es": {
+                        "question": "This function _____ an error if the token is invalid."
+                    }
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This service _____ to the payment gateway.",
+                "correct_answer": "connects",
+                "translations": {
+                    "es": {"question": "This service _____ to the payment gateway."}
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "This function receives the request and _____ the database.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "calls"},
+                        {"key": "b", "text": "is calling"},
+                        {"key": "c", "text": "called"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Use present simple ("calls") to describe what code does as a fact.',
+                "translations": {
+                    "es": {
+                        "question": "This function receives the request and _____ the database.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "calls"},
+                                {"key": "b", "text": "is calling"},
+                                {"key": "c", "text": "called"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.THEORY,
+                "question": "Describing what code does: present simple for facts",
+                "content": "Use present simple to describe what code does. It describes facts, not actions happening right now.",
+                "options": {
+                    "examples": [
+                        {
+                            "sentence": "This function receives a user ID and returns a boolean.",
+                            "note": "two actions linked with 'and'",
+                        },
+                        {
+                            "sentence": "This service connects to the payment gateway.",
+                            "note": "describing a connection",
+                        },
+                        {
+                            "sentence": "This module depends on the auth service.",
+                            "note": "describing a dependency",
+                        },
+                        {
+                            "sentence": "This function throws an error if the token is invalid.",
+                            "note": "condition with 'if'",
+                        },
+                        {
+                            "sentence": "This service returns false if the user does not exist.",
+                            "note": "condition with 'if'",
+                        },
+                        {
+                            "sentence": "This endpoint exposes the user data.",
+                            "note": "describing what is available",
+                        },
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Describir lo que hace el código: presente simple para hechos",
+                        "content": "Usa el presente simple para describir lo que hace el código. Describe hechos, no acciones que ocurren ahora mismo.",
+                    }
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This endpoint _____ the user data to the frontend.",
+                "correct_answer": "exposes",
+                "translations": {
+                    "es": {
+                        "question": "This endpoint _____ the user data to the frontend."
+                    }
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This function _____ if the user exists in the database.",
+                "correct_answer": "checks",
+                "translations": {
+                    "es": {
+                        "question": "This function _____ if the user exists in the database."
+                    }
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "This service _____ false if the user does not exist.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "returns"},
+                        {"key": "b", "text": "is returning"},
+                        {"key": "c", "text": "return"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Use present simple ("returns") to describe what a service does.',
+                "translations": {
+                    "es": {
+                        "question": "This service _____ false if the user does not exist.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "returns"},
+                                {"key": "b", "text": "is returning"},
+                                {"key": "c", "text": "return"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "This module _____ three endpoints.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "expose"},
+                        {"key": "b", "text": "exposes"},
+                        {"key": "c", "text": "is exposing"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": '"This module" is third person singular, so use "exposes" (with -s).',
+                "translations": {
+                    "es": {
+                        "question": "This module _____ three endpoints.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "expose"},
+                                {"key": "b", "text": "exposes"},
+                                {"key": "c", "text": "is exposing"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "This function _____ a boolean.",
+                "correct_answer": "returns",
+                "translations": {"es": {"question": "This function _____ a boolean."}},
+            },
+            {
+                "order_index": 21.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "This module _____ on the payment service.",
+                "correct_answer": "depends",
+                "translations": {
+                    "es": {"question": "This module _____ on the payment service."}
+                },
+            },
+            {
+                "order_index": 22.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This service connects to the payment gateway.",
+                "translations": {},
+            },
+            {
+                "order_index": 23.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This function throws an error if the token is invalid.",
+                "translations": {},
+            },
+            {
+                "order_index": 24.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This module exposes three endpoints.",
+                "translations": {},
+            },
+            {
+                "order_index": 25.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: receives and returns",
+                "options": {
+                    "words": [
+                        "receives",
+                        "this",
+                        "user",
+                        "function",
+                        "a",
+                        "ID",
+                        "and",
+                        "boolean",
+                        "returns",
+                        "a",
+                    ]
+                },
+                "correct_answer": "This function receives a user ID and returns a boolean.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: receives and returns"
+                    }
+                },
+            },
+            {
+                "order_index": 26.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: throws if",
+                "options": {
+                    "words": [
+                        "throws",
+                        "this",
+                        "error",
+                        "an",
+                        "function",
+                        "if",
+                        "token",
+                        "invalid",
+                        "is",
+                        "the",
+                    ]
+                },
+                "correct_answer": "This function throws an error if the token is invalid.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: throws if"
+                    }
+                },
+            },
+            {
+                "order_index": 27.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: depends on",
+                "options": {
+                    "words": [
+                        "depends",
+                        "this",
+                        "on",
+                        "module",
+                        "the",
+                        "auth",
+                        "service",
+                    ]
+                },
+                "correct_answer": "This module depends on the auth service.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: depends on"
+                    }
+                },
+            },
+            {
+                "order_index": 28.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "This function receive a user ID.",
+                "correct_answer": "This function receives a user ID.",
+                "explanation": '"This function" is third person singular, so use "receives" (with -s).',
+                "translations": {},
+            },
+            {
+                "order_index": 29.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "This module is depending on the auth service.",
+                "correct_answer": "This module depends on the auth service.",
+                "explanation": 'Use present simple ("depends on") to describe a dependency, not present continuous.',
+                "translations": {},
+            },
+            {
+                "order_index": 30.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: checks and returns",
+                "content": "This function checks if the user exists and returns a boolean.",
+                "correct_answer": "this function checks if the user exists and returns a boolean",
+                "translations": {"es": {"question": "Lee la oración en voz alta."}},
+            },
+            {
+                "order_index": 31.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: depends and connects",
+                "content": "This module depends on the auth service and connects to the database.",
+                "correct_answer": "this module depends on the auth service and connects to the database",
+                "translations": {"es": {"question": "Lee la oración en voz alta."}},
+            },
+            {
+                "order_index": 32.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Combine into one sentence.",
+                "content": "This function gets a token. It sends back a boolean.",
+                "correct_answer": "This function receives a token and returns a boolean.",
+                "explanation": 'Use "receives" (not "gets") and "returns" (not "sends back"), linked with "and".',
+                "translations": {"es": {"question": "Combina en una sola oración."}},
+            },
+            {
+                "order_index": 33.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Combine with if.",
+                "content": "The input is null. The function produces an error.",
+                "correct_answer": "This function throws an error if the input is null.",
+                "explanation": 'Use "throws an error if" to combine a condition and its result.',
+                "translations": {"es": {"question": "Combina con if."}},
+            },
+            {
+                "order_index": 34.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which word does NOT belong?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "receive"},
+                        {"key": "b", "text": "return"},
+                        {"key": "c", "text": "throw"},
+                        {"key": "d", "text": "rename"},
+                    ]
+                },
+                "correct_answer": "rename",
+                "explanation": "'Rename' modifies the name of code; receive, return, and throw describe what code does at runtime.",
+                "translations": {
+                    "es": {
+                        "question": "¿Qué palabra NO pertenece?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "receive"},
+                                {"key": "b", "text": "return"},
+                                {"key": "c", "text": "throw"},
+                                {"key": "d", "text": "rename"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 35.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each word with its definition.",
+                "options": {
+                    "pairs": [
+                        {"left": "receive", "right": "get input"},
+                        {"left": "return", "right": "send output"},
+                        {"left": "throw", "right": "produce an error"},
+                        {"left": "expose", "right": "make available"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Relaciona cada palabra con su definición."}
+                },
+            },
+            # correct A and B — restructured: A captures both facts
+            {
+                "order_index": 36.0,
+                "type": ExerciseType.READING,
+                "question": "What is true about the authentication service?",
+                "content": "This is the authentication service. It exposes two endpoints. The first endpoint receives an email and a password. It checks if the user exists in the database. If the user exists, it returns a token. If the user does not exist, it throws an error. The second endpoint receives a token. It checks if the token is valid and returns the user profile. This service depends on the database module and the encryption library.",
+                "options": {
+                    "options": [
+                        {
+                            "key": "a",
+                            "text": "It exposes two endpoints and returns a token when the user exists",
+                        },
+                        {"key": "b", "text": "It does not depend on any other module"},
+                        {"key": "c", "text": "It has only one endpoint"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'The text says "It exposes two endpoints" and "If the user exists, it returns a token."',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué es verdad sobre el servicio de autenticación?",
+                        "options": {
+                            "options": [
+                                {
+                                    "key": "a",
+                                    "text": "Expone dos endpoints y devuelve un token cuando el usuario existe",
+                                },
+                                {
+                                    "key": "b",
+                                    "text": "No depende de ningún otro módulo",
+                                },
+                                {"key": "c", "text": "Solo tiene un endpoint"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "Debugging": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "trace",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To follow the path of an error through the code.",
+                    "example": "I am tracing the error through the flow.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "rastrear / seguir",
+                            "meaning": "Seguir el camino de un error a través del código.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "reproduce",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To make the error happen again on purpose.",
+                    "example": "I am trying to reproduce the bug.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "reproducir",
+                            "meaning": "Hacer que el error ocurra de nuevo a propósito.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "log",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To print information to the console to understand what is happening.",
+                    "example": "I am logging the response to see what the API returns.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "loggear / registrar",
+                            "meaning": "Imprimir información en la consola para entender lo que ocurre.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "stack trace",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "The list of function calls that shows where an error happened.",
+                    "example": "The stack trace shows the error is in the auth module.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "stack trace",
+                            "meaning": "La lista de llamadas a funciones que muestra dónde ocurrió un error.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "breakpoint",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A marker in the code where execution stops so you can inspect it.",
+                    "example": "I am adding a breakpoint here.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "punto de interrupción / breakpoint",
+                            "meaning": "Una marca en el código donde la ejecución se detiene para inspeccionarlo.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I am trying to reproduce the bug.",
+                "translations": {},
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I am trying to _____ the bug.",
+                "correct_answer": "reproduce",
+                "translations": {"es": {"question": "I am trying to _____ the bug."}},
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "The stack trace _____ the error is in the auth module.",
+                "correct_answer": "shows",
+                "translations": {
+                    "es": {
+                        "question": "The stack trace _____ the error is in the auth module."
+                    }
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "narrow down",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "To reduce the possible causes of a problem.",
+                    "example": "I am trying to narrow down the cause.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "acotar / reducir",
+                            "meaning": "Reducir las posibles causas de un problema.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "isolate",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To find the exact part of the code causing the problem.",
+                    "example": "I need to isolate this function to test it.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "aislar",
+                            "meaning": "Encontrar la parte exacta del código que causa el problema.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "seem",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To appear to be something without being certain.",
+                    "example": "The problem seems to be in the middleware.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "parecer",
+                            "meaning": "Dar la impresión de ser algo sin estar seguro.",
+                        }
+                    }
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I am _____ the response to see what the API returns.",
+                "correct_answer": "logging",
+                "translations": {
+                    "es": {
+                        "question": "I am _____ the response to see what the API returns."
+                    }
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I am not sure _____ the problem is.",
+                "correct_answer": "where",
+                "translations": {
+                    "es": {"question": "I am not sure _____ the problem is."}
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "The error _____ to be in the middleware.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "seems"},
+                        {"key": "b", "text": "is"},
+                        {"key": "c", "text": "looks"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"Seems to be" expresses uncertainty; "is" states a fact you cannot confirm yet.',
+                "translations": {
+                    "es": {
+                        "question": "The error _____ to be in the middleware.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "seems"},
+                                {"key": "b", "text": "is"},
+                                {"key": "c", "text": "looks"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.THEORY,
+                "question": "Language for debugging",
+                "content": "Use different phrases depending on what stage of debugging you are in.",
+                "options": {
+                    "examples": [
+                        {
+                            "sentence": "The error message says the token is null.",
+                            "note": "reading the error",
+                        },
+                        {
+                            "sentence": "The stack trace shows the error is in the auth module.",
+                            "note": "reading the error",
+                        },
+                        {
+                            "sentence": "I am trying to reproduce the bug.",
+                            "note": "explaining what you are doing",
+                        },
+                        {
+                            "sentence": "I am logging the response to see what the API returns.",
+                            "note": "explaining what you are doing",
+                        },
+                        {
+                            "sentence": "I am not sure where the problem is. I am trying to narrow down the cause.",
+                            "note": "when you cannot find it",
+                        },
+                        {
+                            "sentence": "Can you take a look at this? I am stuck on this.",
+                            "note": "asking for help",
+                        },
+                        {
+                            "sentence": "I found the problem. The token is null.",
+                            "note": "when you find it",
+                        },
+                        {
+                            "sentence": "This function is returning undefined instead of an array.",
+                            "note": "describing the root cause",
+                        },
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Vocabulario para depurar errores",
+                        "content": "Usa frases diferentes según en qué etapa del debugging te encuentres.",
+                    }
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I am trying to _____ down the cause.",
+                "correct_answer": "narrow",
+                "translations": {
+                    "es": {"question": "I am trying to _____ down the cause."}
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Can you take a _____ at this?",
+                "correct_answer": "look",
+                "translations": {"es": {"question": "Can you take a _____ at this?"}},
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I _____ the problem. The token is null.",
+                "correct_answer": "found",
+                "translations": {
+                    "es": {"question": "I _____ the problem. The token is null."}
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This function is returning _____ instead of an array.",
+                "correct_answer": "undefined",
+                "translations": {
+                    "es": {
+                        "question": "This function is returning _____ instead of an array."
+                    }
+                },
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I cannot _____ it consistently.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "reproduce"},
+                        {"key": "b", "text": "reproducing"},
+                        {"key": "c", "text": "reproduced"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'After "cannot", use the base form: "reproduce".',
+                "translations": {
+                    "es": {
+                        "question": "I cannot _____ it consistently.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "reproduce"},
+                                {"key": "b", "text": "reproducing"},
+                                {"key": "c", "text": "reproduced"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 21.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I am _____ a breakpoint here.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "adding"},
+                        {"key": "b", "text": "add"},
+                        {"key": "c", "text": "added"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"I am _____ here" is present continuous: use the -ing form.',
+                "translations": {
+                    "es": {
+                        "question": "I am _____ a breakpoint here.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "adding"},
+                                {"key": "b", "text": "add"},
+                                {"key": "c", "text": "added"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 22.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "I am trying to _____ the bug.",
+                "correct_answer": "reproduce",
+                "translations": {"es": {"question": "I am trying to _____ the bug."}},
+            },
+            {
+                "order_index": 23.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "The problem _____ to be in the middleware.",
+                "correct_answer": "seems",
+                "translations": {
+                    "es": {"question": "The problem _____ to be in the middleware."}
+                },
+            },
+            {
+                "order_index": 24.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "I _____ the problem. The token is null.",
+                "correct_answer": "found",
+                "translations": {
+                    "es": {"question": "I _____ the problem. The token is null."}
+                },
+            },
+            {
+                "order_index": 25.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "The stack trace shows the error is in the auth module.",
+                "translations": {},
+            },
+            {
+                "order_index": 26.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I am not sure where the problem is.",
+                "translations": {},
+            },
+            {
+                "order_index": 27.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Can you take a look at this?",
+                "translations": {},
+            },
+            {
+                "order_index": 28.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I found the problem. The token is null.",
+                "translations": {},
+            },
+            {
+                "order_index": 29.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: reproduce",
+                "options": {
+                    "words": ["trying", "I", "reproduce", "am", "to", "bug", "the"]
+                },
+                "correct_answer": "I am trying to reproduce the bug.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: reproduce"
+                    }
+                },
+            },
+            {
+                "order_index": 30.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: stack trace",
+                "options": {
+                    "words": [
+                        "trace",
+                        "stack",
+                        "the",
+                        "shows",
+                        "error",
+                        "the",
+                        "auth",
+                        "in",
+                        "is",
+                        "the",
+                        "module",
+                    ]
+                },
+                "correct_answer": "The stack trace shows the error is in the auth module.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: stack trace"
+                    }
+                },
+            },
+            # original had 2-sentence answer; replaced with a single clean sentence
+            {
+                "order_index": 31.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: found",
+                "options": {
+                    "words": ["I", "found", "the", "problem", "in", "the", "middleware"]
+                },
+                "correct_answer": "I found the problem in the middleware.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: found"
+                    }
+                },
+            },
+            {
+                "order_index": 32.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I am try to reproduce the bug.",
+                "correct_answer": "I am trying to reproduce the bug.",
+                "explanation": 'Present continuous needs the -ing form: "am trying", not "am try".',
+                "translations": {},
+            },
+            {
+                "order_index": 33.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "The stack trace show the error is in the auth module.",
+                "correct_answer": "The stack trace shows the error is in the auth module.",
+                "explanation": '"Stack trace" is third person singular, so use "shows" (with -s).',
+                "translations": {},
+            },
+            {
+                "order_index": 34.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I founded the problem.",
+                "correct_answer": "I found the problem.",
+                "explanation": '"Find" is irregular. The past simple is "found", not "founded".',
+                "translations": {},
+            },
+            {
+                "order_index": 35.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: logging",
+                "content": "I am logging the response to see what the API returns.",
+                "correct_answer": "i am logging the response to see what the api returns",
+                "translations": {"es": {"question": "Lee la oración en voz alta."}},
+            },
+            {
+                "order_index": 36.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: narrow down",
+                "content": "The error does not appear every time. I am trying to narrow down the cause.",
+                "correct_answer": "the error does not appear every time i am trying to narrow down the cause",
+                "translations": {"es": {"question": "Lee la oración en voz alta."}},
+            },
+            {
+                "order_index": 37.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: found the issue",
+                "content": "I found the issue. This function is returning undefined instead of an array.",
+                "correct_answer": "i found the issue this function is returning undefined instead of an array",
+                "translations": {"es": {"question": "Lee la oración en voz alta."}},
+            },
+            {
+                "order_index": 38.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Ask for help.",
+                "content": "I do not know where the problem is.",
+                "correct_answer": "I am not sure where the problem is. Can you take a look at this?",
+                "explanation": 'Use "I am not sure" instead of "I do not know" and add "Can you take a look at this?" to ask for help.',
+                "translations": {"es": {"question": "Pide ayuda."}},
+            },
+            {
+                "order_index": 39.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Report the bug found.",
+                "content": "The function does not return an array.",
+                "correct_answer": "I found the issue. This function is returning undefined instead of an array.",
+                "explanation": 'Start with "I found the issue." and describe the root cause using present continuous.',
+                "translations": {"es": {"question": "Describe el bug encontrado."}},
+            },
+            {
+                "order_index": 40.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which word does NOT belong?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "reproduce"},
+                        {"key": "b", "text": "log"},
+                        {"key": "c", "text": "narrow down"},
+                        {"key": "d", "text": "deploy"},
+                    ]
+                },
+                "correct_answer": "deploy",
+                "explanation": "'Deploy' ships code to production; reproduce, log, and narrow down are all debugging actions.",
+                "translations": {
+                    "es": {
+                        "question": "¿Qué palabra NO pertenece?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "reproduce"},
+                                {"key": "b", "text": "log"},
+                                {"key": "c", "text": "narrow down"},
+                                {"key": "d", "text": "deploy"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 41.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each word with its definition.",
+                "options": {
+                    "pairs": [
+                        {"left": "reproduce", "right": "make the error happen again"},
+                        {"left": "log", "right": "print to console"},
+                        {"left": "stack trace", "right": "shows where error happened"},
+                        {"left": "isolate", "right": "find the exact cause"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Relaciona cada palabra con su definición."}
+                },
+            },
+            # correct A and B — restructured: A captures the collaboration aspect
+            {
+                "order_index": 42.0,
+                "type": ExerciseType.READING,
+                "question": "What is true about the debugging process?",
+                "content": "Carlos has a bug in the payment flow. The error message says the response is null. He is trying to reproduce the bug but it does not appear every time. He is logging the API response to see what it returns. The stack trace shows the error is somewhere in the middleware. He is not sure where exactly. He adds a breakpoint and traces the flow step by step. He cannot narrow it down. 'Can you take a look at this?' he asks Ana. Ana looks at the stack trace. 'I think I see it,' she says. 'This function is returning undefined instead of an object. The middleware is not handling it correctly.' Carlos finds the line. The function is missing a return statement.",
+                "options": {
+                    "options": [
+                        {
+                            "key": "a",
+                            "text": "Carlos and Ana work together to find the problem",
+                        },
+                        {"key": "b", "text": "Carlos reproduces the bug easily"},
+                        {"key": "c", "text": "The error is in the database connection"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": "Carlos asks Ana for help and she identifies the root cause. The bug does not appear consistently and is in the middleware, not the database.",
+                "translations": {
+                    "es": {
+                        "question": "¿Qué es verdad sobre el proceso de depuración?",
+                        "options": {
+                            "options": [
+                                {
+                                    "key": "a",
+                                    "text": "Carlos y Ana trabajan juntos para encontrar el problema",
+                                },
+                                {
+                                    "key": "b",
+                                    "text": "Carlos reproduce el bug fácilmente",
+                                },
+                                {
+                                    "key": "c",
+                                    "text": "El error está en la conexión a la base de datos",
+                                },
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+    },
 }

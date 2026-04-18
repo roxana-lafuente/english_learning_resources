@@ -362,6 +362,15 @@ def _validate_write_synonym(user_answer: str, exercise: Exercise) -> bool:
     return _normalise(user_answer) in accepted
 
 
+def _validate_dialog(user_answer: str, exercise: Exercise) -> bool:
+    """
+    Dialog reading comprehension with single-select multiple choice.
+    User submits the option text; correct_answer stores the key.
+    Same resolution logic as multiple_choice.
+    """
+    return _normalise(user_answer) == _normalise(multiple_choice_correct_text(exercise))
+
+
 def _validate_informational(user_answer: str, exercise: Exercise) -> bool:
     """
     Theory and vocabulary exercises are purely informational — always correct.
@@ -388,6 +397,7 @@ _VALIDATORS = {
     ExerciseType.READ_ALOUD: _validate_read_aloud,
     ExerciseType.ERROR_CORRECTION: _validate_error_correction,
     ExerciseType.SENTENCE_TRANSFORMATION: _validate_sentence_transformation,
+    ExerciseType.DIALOG: _validate_dialog,
 }
 
 

@@ -32,6 +32,7 @@ class ExerciseType(str, enum.Enum):
     READ_ALOUD = "read_aloud"
     ERROR_CORRECTION = "error_correction"
     SENTENCE_TRANSFORMATION = "sentence_transformation"
+    DIALOG = "dialog"
 
 
 class Exercise(Base, TimestampMixin):

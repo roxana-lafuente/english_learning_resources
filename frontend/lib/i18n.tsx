@@ -1202,6 +1202,7 @@ const EXERCISE_STRINGS = {
     badgeListenAndFillGap: "LISTEN AND FILL THE GAP",
     badgeListenAndReorder: "LISTEN AND REORDER",
     badgeSentenceTransformation: "SENTENCE TRANSFORMATION",
+    badgeDialog: "DIALOG",
     // Instructions
     instructionErrorCorrection: "Find the mistake in the sentence below and correct it.",
     instructionClickToListen: "Click to listen to the phrase",
@@ -1234,6 +1235,7 @@ const EXERCISE_STRINGS = {
     badgeListenAndFillGap: "ESCUCHA Y RELLENA",
     badgeListenAndReorder: "ESCUCHA Y ORDENA",
     badgeSentenceTransformation: "TRANSFORMA LA ORACIÓN",
+    badgeDialog: "DIÁLOGO",
     // Instructions
     instructionErrorCorrection: "Encuentra el error en la siguiente oración y corrígelo.",
     instructionClickToListen: "Haz clic para escuchar la frase",
