@@ -41,7 +41,7 @@ _SKILL_TYPES: dict[str, list[ExerciseType]] = {
         ExerciseType.LISTEN_AND_REPEAT,
         ExerciseType.READ_ALOUD,
     ],
-    "reading": [ExerciseType.READING, ExerciseType.VOCABULARY],
+    "reading": [ExerciseType.READING, ExerciseType.VOCABULARY, ExerciseType.DIALOG],
     "writing": [
         ExerciseType.FILL_GAP,
         ExerciseType.REORDER_WORDS,

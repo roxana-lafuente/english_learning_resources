@@ -6581,7 +6581,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Siempre necesitas completar todos los campos de un formulario?",
-                        "content": "En un formulario hay campos obligatorios y opcionales. Los campos obligatorios deben completarse, mientras que los campos opcionales pueden dejarse vacíos.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "Sí"},
@@ -7938,7 +7937,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Cuántas pantallas nuevas hay?",
-                        "content": "Esta es la demo del sprint 12. Hay tres pantallas nuevas en esta versión. Esta es la pantalla de login. Tiene un formulario con dos campos. Uno es obligatorio, el otro es opcional. Este botón envía el formulario. También hay un nuevo modal. Este modal muestra el perfil del usuario. La navegación está a la izquierda.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "12"},
@@ -8203,7 +8201,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Para quién son las notificaciones?",
-                        "content": "Estas son las notas de la versión del sprint 13. Hay dos nuevas funcionalidades en esta versión. Este es un nuevo sistema de notificaciones. Envía alertas a los usuarios admin. También hay una nueva integración con Stripe. Esta integración mejora el flujo de pago. Hay tres nuevos permisos en esta actualización. Estos permisos son solo para usuarios admin.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "Usuarios admin"},
@@ -8484,7 +8481,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Cuántas historias están completas?",
-                        "content": "Esta es la revisión del sprint 14. Hay ocho historias en este sprint. Tres historias están completas y listas para la demo. Hay dos historias todavía en progreso. Esta tarea está bloqueada. Hay una dependencia del equipo de pagos. Dos tickets no están en este sprint. Estos tickets están en el backlog.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "Tres"},
@@ -8515,7 +8511,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Por qué está bloqueada la tarea?",
-                        "content": "Esta es la revisión del sprint 14. Hay ocho historias en este sprint. Tres historias están completas y listas para la demo. Hay dos historias todavía en progreso. Esta tarea está bloqueada. Hay una dependencia del equipo de pagos. Dos tickets no están en este sprint. Estos tickets están en el backlog.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "Hay un campo que falta"},
@@ -8546,7 +8541,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Dónde están los dos tickets que no están en este sprint?",
-                        "content": "Esta es la revisión del sprint 14. Hay ocho historias en este sprint. Tres historias están completas y listas para la demo. Hay dos historias todavía en progreso. Esta tarea está bloqueada. Hay una dependencia del equipo de pagos. Dos tickets no están en este sprint. Estos tickets están en el backlog.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "En el backlog"},
@@ -8709,7 +8703,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Cuántos tipos de usuario hay?",
-                        "content": "Esta aplicación tiene tres tipos de usuarios. Hay el admin, el editor y el viewer. El admin tiene acceso completo. Esta pantalla es solo para usuarios admin. El rol de editor tiene dos permisos. Hay un permiso de creación y un permiso de edición. El rol de viewer tiene acceso de solo lectura. Esta funcionalidad no está disponible para usuarios guest.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "3"},
@@ -8982,7 +8975,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Sobre qué es la pregunta del stakeholder?",
-                        "content": "Esta es la demo del sprint 15. Hay tres pantallas nuevas en esta versión. Un stakeholder tiene una pregunta sobre el flujo de checkout. ¿Es este el diseño final? También hay una preocupación sobre la navegación. ¿Hay más opciones en este menú? El product owner tiene feedback para el equipo de diseño. Este botón no cumple el requisito. Hay una pantalla más en este flujo.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "El flujo de checkout"},
@@ -9259,7 +9251,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Qué falta en la pantalla de login?",
-                        "content": "Esta es la revisión del sprint 16. Hay cuatro bugs en esta versión. Esta pantalla de login tiene un campo que falta. El campo de email no está. También hay un bug en el flujo de pago. Este botón está roto. No envía el formulario. Hay un error en la navegación. Esos enlaces no son correctos. El equipo tiene dos preocupaciones sobre esta versión.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "El campo de email"},
@@ -9281,7 +9272,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
 DATA["Greetings and Introductions"]["Greetings"].append(
     {
         "order_index": 29.0,
-        "type": "dialog",
+        "type": ExerciseType.DIALOG,
         "question": "How does Jordan say goodbye?",
         "correct_answer": "See you tomorrow!",
         "options": {
@@ -9305,7 +9296,7 @@ DATA["Greetings and Introductions"]["Greetings"].append(
 DATA["Greetings and Introductions"]["Introductions"].append(
     {
         "order_index": 10.0,
-        "type": "dialog",
+        "type": ExerciseType.DIALOG,
         "question": "What is true about Jordan?",
         "correct_answer": "Jordan is from Spain.",
         "options": {
@@ -9331,7 +9322,7 @@ DATA["Greetings and Introductions"]["Introductions"].append(
 DATA["Daily standup"]["Blockers"].append(
     {
         "order_index": 18.0,
-        "type": "dialog",
+        "type": ExerciseType.DIALOG,
         "question": "What does Sam have today?",
         "correct_answer": "One blocker.",
         "options": {
@@ -9358,7 +9349,7 @@ DATA["Daily standup"]["Blockers"].append(
 DATA["Daily standup"]["No blockers"].append(
     {
         "order_index": 12.0,
-        "type": "dialog",
+        "type": ExerciseType.DIALOG,
         "question": "What is true about today's standup?",
         "correct_answer": "There are no blockers.",
         "options": {

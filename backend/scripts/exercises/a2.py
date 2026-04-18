@@ -8641,7 +8641,7 @@ DATA["Sprint Review"] = {
     "Explaining what changed and why": [
         {
             "order_index": 1.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "changed",
             "options": {
                 "word_type": "verb",
@@ -8660,7 +8660,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 2.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "moved",
             "options": {
                 "word_type": "verb",
@@ -8678,7 +8678,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 3.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "replaced",
             "options": {
                 "word_type": "verb",
@@ -8696,7 +8696,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 4.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "removed",
             "options": {
                 "word_type": "verb",
@@ -8714,7 +8714,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 5.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "because",
             "options": {
                 "word_type": "conjunction",
@@ -8732,7 +8732,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 6.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "confusing",
             "options": {
                 "word_type": "adjective",
@@ -8747,7 +8747,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 7.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "decision",
             "options": {
                 "word_type": "noun",
@@ -8765,7 +8765,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 8.0,
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Explaining what changed and why",
             "content": "Use the past simple and 'because' to explain changes and "
             "the reason behind them.",
@@ -8833,7 +8833,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 9.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We _____ this button because the old design was confusing.",
             "correct_answer": "changed",
             "explanation": 'Use the past simple of "change": changed.',
@@ -8847,14 +8847,14 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 10.0,
-            "type": "listen_and_repeat",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We changed this button because the old design was "
             "confusing.",
             "translations": {},
         },
         {
             "order_index": 11.0,
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "We _____ the sidebar because users did not use it.",
             "options": {
                 "options": [
@@ -8881,7 +8881,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 12.0,
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: moved navigation because",
             "options": {
                 "words": [
@@ -8912,7 +8912,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 13.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We replaced the old form _____ a new one.",
             "correct_answer": "with",
             "explanation": '"Replace X with Y" means swap X for Y.',
@@ -8922,7 +8922,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 14.0,
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We _____ the sidebar because the data showed nobody was "
             "clicking it.",
             "content": "We removed the sidebar because the data showed nobody was "
@@ -8940,7 +8940,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 15.0,
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: changed because confusing",
             "content": "We changed this button because the old design was confusing.",
             "correct_answer": "we changed this button because the old design was "
@@ -8951,7 +8951,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 16.0,
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "We moved the button to the top _____ users could not find it.",
             "options": {
                 "options": [
@@ -8979,7 +8979,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 17.0,
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: replaced old form",
             "options": {
                 "words": [
@@ -9005,7 +9005,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 18.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The old design was _____ for new users.",
             "correct_answer": "confusing",
             "explanation": '"Confusing" means difficult to understand.',
@@ -9015,13 +9015,13 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 19.0,
-            "type": "listen_and_repeat",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We removed the sidebar because users did not use it.",
             "translations": {},
         },
         {
             "order_index": 20.0,
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We change this button because the old design was confusing.",
             "correct_answer": "We changed this button because the old design was "
             "confusing.",
@@ -9030,7 +9030,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 21.0,
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: moved navigation to the top",
             "content": "We moved the navigation to the top because users could not "
             "find it.",
@@ -9042,7 +9042,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 22.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This was a design _____.",
             "correct_answer": "decision",
             "explanation": 'A "decision" is a choice the team made.',
@@ -9050,7 +9050,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 23.0,
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We _____ the old form with a new one.",
             "content": "We replaced the old form with a new one.",
             "correct_answer": "replaced",
@@ -9061,7 +9061,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 24.0,
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'because'.",
             "content": "The old design was confusing. We changed the button.",
             "correct_answer": "We changed the button because the old design was "
@@ -9073,7 +9073,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 25.0,
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: removed because too slow",
             "options": {
                 "words": [
@@ -9099,7 +9099,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 26.0,
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We moved the button because the old design is confusing.",
             "correct_answer": "We moved the button because the old design was "
             "confusing.",
@@ -9109,14 +9109,14 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 27.0,
-            "type": "listen_and_repeat",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We replaced the old form with a new one because it "
             "was too slow.",
             "translations": {},
         },
         {
             "order_index": 28.0,
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT belong?",
             "options": {
                 "options": [
@@ -9145,7 +9145,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 29.0,
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word with its meaning.",
             "options": {
                 "pairs": [
@@ -9161,7 +9161,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 30.0,
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about the changes in this sprint?",
             "content": "In this sprint review, the team presents three changes. "
             "First, they changed the navigation. The old navigation was "
@@ -9244,7 +9244,7 @@ DATA["Sprint Review"] = {
     "Presenting a feature with context": [
         {
             "order_index": 1.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "built",
             "options": {
                 "word_type": "verb",
@@ -9263,7 +9263,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 2.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "dropping off",
             "options": {
                 "word_type": "phrase",
@@ -9281,7 +9281,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 3.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "so that",
             "options": {
                 "word_type": "phrase",
@@ -9300,7 +9300,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 4.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "feedback",
             "options": {
                 "word_type": "noun",
@@ -9322,7 +9322,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 5.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "data",
             "options": {
                 "word_type": "noun",
@@ -9346,7 +9346,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 6.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "step",
             "options": {
                 "word_type": "noun",
@@ -9364,7 +9364,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 7.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "progress bar",
             "options": {
                 "word_type": "noun",
@@ -9391,7 +9391,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 8.0,
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Presenting a feature with context",
             "content": "Explain why you built the feature and what it does for "
             "the user.",
@@ -9500,7 +9500,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 9.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We _____ this feature because users were dropping off at "
             "checkout.",
             "correct_answer": "built",
@@ -9516,14 +9516,14 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 10.0,
-            "type": "listen_and_repeat",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We built this feature because users were dropping "
             "off at checkout.",
             "translations": {},
         },
         {
             "order_index": 11.0,
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "We added a progress bar _____ the user knows how many "
             "steps are left.",
             "options": {
@@ -9552,7 +9552,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 12.0,
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: built dropping off "
             "at checkout",
             "options": {
@@ -9582,7 +9582,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 13.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The data _____ that users were confused at this step.",
             "correct_answer": "showed",
             "explanation": '"Showed" is the past simple of "show".',
@@ -9594,7 +9594,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 14.0,
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We added a progress bar so that the user _____ how many "
             "steps are left.",
             "content": "We added a progress bar so that the user knows how many "
@@ -9612,7 +9612,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 15.0,
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: built based on user feedback",
             "content": "We built this based on user feedback.",
             "correct_answer": "we built this based on user feedback",
@@ -9622,7 +9622,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 16.0,
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "The old flow _____ five steps. The new flow has three.",
             "options": {
                 "options": [
@@ -9651,7 +9651,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 17.0,
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: dropping off so "
             "progress bar",
             "options": {
@@ -9679,7 +9679,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 18.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We built this _____ on user feedback.",
             "correct_answer": "based",
             "explanation": '"Based on" means using something as the foundation '
@@ -9690,13 +9690,13 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 19.0,
-            "type": "listen_and_repeat",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "The data showed that users were confused at this step.",
             "translations": {},
         },
         {
             "order_index": 20.0,
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We build this feature because users were dropping off.",
             "correct_answer": "We built this feature because users were dropping off.",
             "explanation": '"Built" is the past simple of "build". Use "built", '
@@ -9705,7 +9705,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 21.0,
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: old flow had five steps",
             "content": "The old flow had five steps. The new flow has three.",
             "correct_answer": "the old flow had five steps the new flow has three",
@@ -9715,7 +9715,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 22.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This feature shows the user where they _____ in the flow.",
             "correct_answer": "are",
             "explanation": '"Where they are" describes the user\'s current '
@@ -9730,7 +9730,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 23.0,
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "Users were dropping off at checkout, _____ we added a "
             "progress bar.",
             "content": "Users were dropping off at checkout, so we added a "
@@ -9748,7 +9748,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 24.0,
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'so'.",
             "content": "Users were dropping off. We added a progress bar.",
             "correct_answer": "Users were dropping off so we added a progress bar.",
@@ -9759,7 +9759,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 25.0,
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: data showed confused "
             "at this step",
             "options": {
@@ -9788,7 +9788,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 26.0,
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We added a progress bar so that the user know how many "
             "steps are left.",
             "correct_answer": "We added a progress bar so that the user knows how "
@@ -9799,14 +9799,14 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 27.0,
-            "type": "listen_and_repeat",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We built this based on user feedback. The data "
             "showed users were confused.",
             "translations": {},
         },
         {
             "order_index": 28.0,
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT belong?",
             "options": {
                 "options": [
@@ -9835,7 +9835,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 29.0,
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word with its meaning.",
             "options": {
                 "pairs": [
@@ -9851,7 +9851,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 30.0,
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about the new checkout flow?",
             "content": "The team is presenting the new checkout flow. 'We built "
             "this feature because the data showed users were dropping "
@@ -9925,7 +9925,7 @@ DATA["Sprint Review"] = {
     "Talking about what did not make it": [
         {
             "order_index": 1.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "did not make it",
             "options": {
                 "word_type": "phrase",
@@ -9943,7 +9943,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 2.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "dependency",
             "options": {
                 "word_type": "noun",
@@ -9966,7 +9966,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 3.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "pushed",
             "options": {
                 "word_type": "verb",
@@ -9984,7 +9984,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 4.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "scope",
             "options": {
                 "word_type": "noun",
@@ -10002,7 +10002,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 5.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "include",
             "options": {
                 "word_type": "verb",
@@ -10020,7 +10020,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 6.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "ran out of",
             "options": {
                 "word_type": "phrase",
@@ -10038,7 +10038,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 7.0,
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "out of scope",
             "options": {
                 "word_type": "phrase",
@@ -10056,7 +10056,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 8.0,
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Talking about what did not make it",
             "content": "Use the past simple to explain what happened and 'going "
             "to' to say what comes next.",
@@ -10142,7 +10142,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 9.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We did not _____ this story because there was a "
             "dependency on the backend team.",
             "correct_answer": "finish",
@@ -10158,14 +10158,14 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 10.0,
-            "type": "listen_and_repeat",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We did not finish this story because there was a "
             "dependency on the backend team.",
             "translations": {},
         },
         {
             "order_index": 11.0,
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "We _____ out of time for this feature.",
             "options": {
                 "options": [
@@ -10192,7 +10192,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 12.0,
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: going to include "
             "next sprint",
             "options": {
@@ -10220,7 +10220,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 13.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This feature is out of _____ for this sprint.",
             "correct_answer": "scope",
             "explanation": '"Out of scope" means not included in the current sprint.',
@@ -10230,7 +10230,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 14.0,
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We _____ this story to the next sprint.",
             "content": "We pushed this story to the next sprint.",
             "correct_answer": "pushed",
@@ -10241,7 +10241,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 15.0,
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: ran out of time pick it up",
             "content": "We ran out of time. We are going to pick it up in the "
             "next sprint.",
@@ -10253,7 +10253,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 16.0,
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "We are going to _____ it in the next sprint.",
             "options": {
                 "options": [
@@ -10279,7 +10279,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 17.0,
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: story did not make "
             "it into",
             "options": {
@@ -10306,7 +10306,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 18.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "There was a _____ on the backend team.",
             "correct_answer": "dependency",
             "explanation": 'A "dependency" is something another team must '
@@ -10317,13 +10317,13 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 19.0,
-            "type": "listen_and_repeat",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "This feature is out of scope for this sprint.",
             "translations": {},
         },
         {
             "order_index": 20.0,
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We did not finished this story because there was a "
             "dependency.",
             "correct_answer": "We did not finish this story because there was a "
@@ -10334,7 +10334,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 21.0,
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: dependency on the backend team",
             "content": "We did not finish this story because there was a "
             "dependency on the backend team.",
@@ -10346,7 +10346,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 22.0,
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We _____ it to sprint 13.",
             "correct_answer": "pushed",
             "explanation": '"Pushed" means moved to a later sprint.',
@@ -10354,7 +10354,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 23.0,
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We are going to _____ it after the release.",
             "content": "We are going to pick it up after the release.",
             "correct_answer": "pick up",
@@ -10365,7 +10365,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 24.0,
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'because'.",
             "content": "We did not finish this story. There was a dependency.",
             "correct_answer": "We did not finish this story because there was a "
@@ -10377,7 +10377,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 25.0,
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: out of scope for "
             "this sprint",
             "options": {
@@ -10404,7 +10404,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 26.0,
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We are going to included it in the next sprint.",
             "correct_answer": "We are going to include it in the next sprint.",
             "explanation": 'After "going to", use the base verb: "include", not '
@@ -10413,14 +10413,14 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 27.0,
-            "type": "listen_and_repeat",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We did not finish this story. We are going to "
             "include it in the next sprint.",
             "translations": {},
         },
         {
             "order_index": 28.0,
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT belong?",
             "options": {
                 "options": [
@@ -10449,7 +10449,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 29.0,
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each phrase with its meaning.",
             "options": {
                 "pairs": [
@@ -10465,7 +10465,7 @@ DATA["Sprint Review"] = {
         },
         {
             "order_index": 30.0,
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about the two stories that did not make it?",
             "content": "In the sprint 12 review, the team has eight stories. Six "
             "stories are complete. Two stories did not make it. The "
@@ -10538,7 +10538,7 @@ DATA["Sprint Review"] = {
     ],
     "Responding to stakeholder feedback": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "point",
             "content": "point",
             "correct_answer": "understood",
@@ -10567,7 +10567,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "look into",
             "content": "look into",
             "correct_answer": "understood",
@@ -10590,7 +10590,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "concern",
             "content": "concern",
             "correct_answer": "understood",
@@ -10619,7 +10619,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "note",
             "content": "note (something)",
             "correct_answer": "understood",
@@ -10642,7 +10642,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "expected",
             "content": "expected",
             "correct_answer": "understood",
@@ -10665,7 +10665,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "address",
             "content": "address (an issue)",
             "correct_answer": "understood",
@@ -10688,7 +10688,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "valid",
             "content": "valid",
             "correct_answer": "understood",
@@ -10711,7 +10711,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "How to respond to stakeholder feedback",
             "content": "When a stakeholder raises a concern, use these phrases "
             "to respond professionally.",
@@ -10747,8 +10747,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'That's a valid point.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "That's a valid point.",
             "correct_answer": "That's a valid point.",
             "order_index": 9,
@@ -10756,8 +10755,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'We will look into it.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "We will look into it.",
             "correct_answer": "We will look into it.",
             "order_index": 10,
@@ -10765,8 +10763,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'Thanks for raising that concern.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Thanks for raising that concern.",
             "correct_answer": "Thanks for raising that concern.",
             "order_index": 11,
@@ -10774,7 +10771,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "That's a ___ point. We should look into it.",
             "content": "That's a valid point. We should look into it.",
             "correct_answer": "valid",
@@ -10785,7 +10782,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We will ___ into that issue after the review.",
             "content": "We will look into that issue after the review.",
             "correct_answer": "look",
@@ -10796,7 +10793,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I'll ___ that for the next sprint.",
             "content": "I'll note that for the next sprint.",
             "correct_answer": "note",
@@ -10805,7 +10802,7 @@ DATA["Sprint Review"] = {
             "translations": {"es": {"question": "I'll ___ that for the next sprint."}},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We need to ___ the performance concern.",
             "content": "We need to address the performance concern.",
             "correct_answer": "address",
@@ -10816,7 +10813,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "A stakeholder says the loading time is too slow. What "
             "is the best response?",
             "content": None,
@@ -10852,7 +10849,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Which phrase means you will investigate the issue?",
             "content": None,
             "correct_answer": "a",
@@ -10878,7 +10875,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "Thanks for raising that ___.",
             "content": "Thanks for raising that concern.",
             "correct_answer": "concern",
@@ -10887,7 +10884,7 @@ DATA["Sprint Review"] = {
             "translations": {"es": {"question": "Thanks for raising that ___."}},
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "The behavior was not what we ___.",
             "content": "The behavior was not what we expected.",
             "correct_answer": "expected",
@@ -10896,7 +10893,7 @@ DATA["Sprint Review"] = {
             "translations": {"es": {"question": "The behavior was not what we ___."}},
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: valid concern",
             "content": None,
             "correct_answer": "That's a valid concern.",
@@ -10907,7 +10904,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: look into it",
             "content": None,
             "correct_answer": "We will look into it.",
@@ -10918,7 +10915,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: note that",
             "content": None,
             "correct_answer": "I'll note that for the next sprint.",
@@ -10931,7 +10928,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'We plan to address it.'",
             "content": "We plan to address it.",
             "correct_answer": "We plan to address it.",
@@ -10940,7 +10937,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'I'll note that for the next sprint.'",
             "content": "I'll note that for the next sprint.",
             "correct_answer": "I'll note that for the next sprint.",
@@ -10949,7 +10946,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "That's a vallid concern.",
             "content": "That's a valid concern.",
             "correct_answer": "That's a valid concern.",
@@ -10958,7 +10955,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We will look in it.",
             "content": "We will look into it.",
             "correct_answer": "We will look into it.",
@@ -10967,7 +10964,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'and': 'That's a valid "
             "point. We will look into it.'",
             "content": None,
@@ -10984,7 +10981,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to responding to feedback?",
             "content": "valid, concern, address, deploy",
             "correct_answer": "deploy",
@@ -11000,7 +10997,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each phrase to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -11018,7 +11015,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What does the team promise to do?",
             "content": "At the sprint review, a stakeholder says the export "
             "button is hard to find. The team responds: 'That's a "
@@ -11044,14 +11041,6 @@ DATA["Sprint Review"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué promete hacer el equipo?",
-                    "content": "En la sprint review, un "
-                    "stakeholder dice que el "
-                    "botón de exportar es "
-                    "difícil de encontrar. El "
-                    "equipo responde: 'That's a "
-                    "valid concern. We will "
-                    "look into it and address "
-                    "it in the next sprint.'",
                     "options": {
                         "options": [
                             {
@@ -11080,10 +11069,49 @@ DATA["Sprint Review"] = {
                 }
             },
         },
+        {
+            "order_index": 31.0,
+            "type": ExerciseType.DIALOG,
+            "question": "Why was the feature delayed?",
+            "correct_answer": "There was a performance issue.",
+            "options": {
+                "speakers": ["Stakeholder", "Dev"],
+                "lines": [
+                    {
+                        "speaker": "Stakeholder",
+                        "text": "Can you explain why this feature was delayed?",
+                    },
+                    {
+                        "speaker": "Dev",
+                        "text": "Yes. We found a performance "
+                        "issue at the end of the "
+                        "sprint. We fixed it, but it "
+                        "took more time than we "
+                        "estimated.",
+                    },
+                    {
+                        "speaker": "Stakeholder",
+                        "text": "I see. Will it be ready for production next week?",
+                    },
+                    {
+                        "speaker": "Dev",
+                        "text": "Yes. We are planning to deploy it on Thursday.",
+                    },
+                ],
+                "options": [
+                    {"key": "a", "text": "There was a performance issue."},
+                    {"key": "b", "text": "The stakeholder requested changes."},
+                    {"key": "c", "text": "The team ran out of time."},
+                ],
+            },
+            "translations": {
+                "es": {"question": "¿Por qué se retrasó la funcionalidad?"}
+            },
+        },
     ],
     "Explaining a bug found in the review": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "found",
             "content": "found (a bug)",
             "correct_answer": "understood",
@@ -11106,7 +11134,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "only happens",
             "content": "only happens",
             "correct_answer": "understood",
@@ -11133,7 +11161,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "reproduce",
             "content": "reproduce (a bug)",
             "correct_answer": "understood",
@@ -11162,7 +11190,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "impact",
             "content": "impact",
             "correct_answer": "understood",
@@ -11192,7 +11220,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "fix",
             "content": "fix (a bug)",
             "correct_answer": "understood",
@@ -11215,7 +11243,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "affects",
             "content": "affects",
             "correct_answer": "understood",
@@ -11238,7 +11266,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "workaround",
             "content": "workaround",
             "correct_answer": "understood",
@@ -11269,7 +11297,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "How to explain a bug in a sprint review",
             "content": "Use these phrases to describe a bug clearly during a review.",
             "correct_answer": "understood",
@@ -11307,8 +11335,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'We found a bug during the demo.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "We found a bug during the demo.",
             "correct_answer": "We found a bug during the demo.",
             "order_index": 9,
@@ -11316,8 +11343,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'The impact is low.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "The impact is low.",
             "correct_answer": "The impact is low.",
             "order_index": 10,
@@ -11325,8 +11351,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'There is a workaround for now.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "There is a workaround for now.",
             "correct_answer": "There is a workaround for now.",
             "order_index": 11,
@@ -11334,7 +11359,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We ___ a bug during the demo.",
             "content": "We found a bug during the demo.",
             "correct_answer": "found",
@@ -11343,7 +11368,7 @@ DATA["Sprint Review"] = {
             "translations": {"es": {"question": "We ___ a bug during the demo."}},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "It only ___ when the user is not logged in.",
             "content": "It only happens when the user is not logged in.",
             "correct_answer": "happens",
@@ -11354,7 +11379,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The ___ is low because very few users are affected.",
             "content": "The impact is low because very few users are affected.",
             "correct_answer": "impact",
@@ -11367,7 +11392,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "There is a ___ for now: use the old export button.",
             "content": "There is a workaround for now: use the old export button.",
             "correct_answer": "workaround",
@@ -11378,7 +11403,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "What does 'workaround' mean?",
             "content": None,
             "correct_answer": "b",
@@ -11421,7 +11446,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Which phrase describes who is affected by a bug?",
             "content": None,
             "correct_answer": "c",
@@ -11450,7 +11475,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We can ___ it every time on Safari.",
             "content": "We can reproduce it every time on Safari.",
             "correct_answer": "reproduce",
@@ -11459,7 +11484,7 @@ DATA["Sprint Review"] = {
             "translations": {"es": {"question": "We can ___ it every time on Safari."}},
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "It ___ users who export large files.",
             "content": "It affects users who export large files.",
             "correct_answer": "affects",
@@ -11470,7 +11495,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: found a bug",
             "content": None,
             "correct_answer": "We found a bug during the demo.",
@@ -11481,7 +11506,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: only happens",
             "content": None,
             "correct_answer": "It only happens when the user is not logged in.",
@@ -11505,7 +11530,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: workaround for now",
             "content": None,
             "correct_answer": "There is a workaround for now.",
@@ -11518,7 +11543,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'We will fix it in the next sprint.'",
             "content": "We will fix it in the next sprint.",
             "correct_answer": "We will fix it in the next sprint.",
@@ -11527,7 +11552,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'The impact is low, but we will fix it.'",
             "content": "The impact is low, but we will fix it.",
             "correct_answer": "The impact is low, but we will fix it.",
@@ -11536,7 +11561,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We finded a bug during the demo.",
             "content": "We found a bug during the demo.",
             "correct_answer": "We found a bug during the demo.",
@@ -11545,7 +11570,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "There is a workarond for now.",
             "content": "There is a workaround for now.",
             "correct_answer": "There is a workaround for now.",
@@ -11554,7 +11579,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'but': 'The impact is "
             "low. We will fix it next sprint.'",
             "content": None,
@@ -11572,7 +11597,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to describing a bug?",
             "content": "found, reproduce, workaround, deploy",
             "correct_answer": "deploy",
@@ -11588,7 +11613,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -11606,7 +11631,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What does the team offer while the fix is pending?",
             "content": "During the sprint review, the team explains: 'We found "
             "a bug. It only happens when the user is on a slow "
@@ -11625,17 +11650,6 @@ DATA["Sprint Review"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué ofrece el equipo mientras se espera el arreglo?",
-                    "content": "Durante la sprint "
-                    "review, el equipo "
-                    "explica: 'We found a "
-                    "bug. It only happens "
-                    "when the user is on a "
-                    "slow connection. The "
-                    "impact is low and we can "
-                    "reproduce it. We opened "
-                    "a ticket and there is a "
-                    "workaround: users can "
-                    "refresh the page.'",
                     "options": {
                         "options": [
                             {"key": "a", "text": "Ofrecen cerrar el ticket."},
@@ -11652,7 +11666,7 @@ DATA["Sprint Review"] = {
     ],
     "Talking about the next sprint": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "pick up",
             "content": "pick up",
             "correct_answer": "understood",
@@ -11675,7 +11689,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "carry over",
             "content": "carry over",
             "correct_answer": "understood",
@@ -11702,7 +11716,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "focus on",
             "content": "focus on",
             "correct_answer": "understood",
@@ -11725,7 +11739,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "goal",
             "content": "goal",
             "correct_answer": "understood",
@@ -11753,7 +11767,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "capacity",
             "content": "capacity",
             "correct_answer": "understood",
@@ -11783,7 +11797,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "tentative",
             "content": "tentative",
             "correct_answer": "understood",
@@ -11806,7 +11820,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "aim",
             "content": "aim to",
             "correct_answer": "understood",
@@ -11829,7 +11843,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Phrases for talking about the next sprint",
             "content": "Use these expressions to explain the team's plans for the "
             "upcoming sprint.",
@@ -11871,8 +11885,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'We will carry over two stories.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "We will carry over two stories.",
             "correct_answer": "We will carry over two stories.",
             "order_index": 9,
@@ -11880,9 +11893,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'Next sprint, we will focus on "
-            "performance.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Next sprint, we will focus on performance.",
             "correct_answer": "Next sprint, we will focus on performance.",
             "order_index": 10,
@@ -11890,9 +11901,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'We aim to ship the feature by end of "
-            "sprint.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "We aim to ship the feature by end of sprint.",
             "correct_answer": "We aim to ship the feature by end of sprint.",
             "order_index": 11,
@@ -11900,7 +11909,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We will ___ over two stories to the next sprint.",
             "content": "We will carry over two stories to the next sprint.",
             "correct_answer": "carry",
@@ -11911,7 +11920,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "Next sprint, we will ___ on the payment flow.",
             "content": "Next sprint, we will focus on the payment flow.",
             "correct_answer": "focus",
@@ -11922,7 +11931,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The ___ of the next sprint is to improve checkout.",
             "content": "The goal of the next sprint is to improve checkout.",
             "correct_answer": "goal",
@@ -11933,7 +11942,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "Our ___ is lower next sprint because of holidays.",
             "content": "Our capacity is lower next sprint because of holidays.",
             "correct_answer": "capacity",
@@ -11944,7 +11953,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Which phrase means to move unfinished work to the next "
             "sprint?",
             "content": None,
@@ -11973,7 +11982,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "What does 'tentative' mean in 'The release date is "
             "tentative'?",
             "content": None,
@@ -12002,7 +12011,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We will ___ up the payment flow next sprint.",
             "content": "We will pick up the payment flow next sprint.",
             "correct_answer": "pick",
@@ -12013,7 +12022,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We ___ to ship the feature by end of sprint.",
             "content": "We aim to ship the feature by end of sprint.",
             "correct_answer": "aim",
@@ -12024,7 +12033,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: carry over stories",
             "content": None,
             "correct_answer": "We will carry over two stories to the next sprint.",
@@ -12050,7 +12059,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: focus on payment flow",
             "content": None,
             "correct_answer": "Next sprint, we will focus on the payment flow.",
@@ -12077,7 +12086,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: goal of next sprint",
             "content": None,
             "correct_answer": "The goal of the next sprint is to improve checkout.",
@@ -12105,7 +12114,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'Our capacity is lower next sprint because of "
             "holidays.'",
             "content": "Our capacity is lower next sprint because of holidays.",
@@ -12115,7 +12124,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'The release date is tentative.'",
             "content": "The release date is tentative.",
             "correct_answer": "The release date is tentative.",
@@ -12124,7 +12133,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We will carry on two stories to the next sprint.",
             "content": "We will carry over two stories to the next sprint.",
             "correct_answer": "We will carry over two stories to the next sprint.",
@@ -12133,7 +12142,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We aim to ship the feature by end of sprint.",
             "content": "We aim to ship the feature by end of sprint.",
             "correct_answer": "We aim to ship the feature by end of sprint.",
@@ -12142,7 +12151,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'because': 'Our capacity is "
             "lower. We have holidays.'",
             "content": None,
@@ -12159,7 +12168,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to planning the next sprint?",
             "content": "goal, capacity, carry over, standup",
             "correct_answer": "standup",
@@ -12175,7 +12184,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each phrase to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -12193,7 +12202,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is the team's plan for the next sprint?",
             "content": "At the end of the sprint review, the team says: 'We will "
             "carry over two stories and focus on the payment flow. Our "
@@ -12220,15 +12229,6 @@ DATA["Sprint Review"] = {
             "translations": {
                 "es": {
                     "question": "¿Cuál es el plan del equipo para el próximo sprint?",
-                    "content": "Al final de la sprint review, "
-                    "el equipo dice: 'We will carry "
-                    "over two stories and focus on "
-                    "the payment flow. Our capacity "
-                    "is a bit lower next sprint "
-                    "because of a holiday, but we "
-                    "aim to ship the new checkout by "
-                    "end of sprint. The release date "
-                    "is tentative.'",
                     "options": {
                         "options": [
                             {
@@ -12267,7 +12267,7 @@ DATA["Sprint Review"] = {
     ],
     "Demoing with narration": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "clicking",
             "content": "clicking",
             "correct_answer": "understood",
@@ -12290,7 +12290,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "opening",
             "content": "opening",
             "correct_answer": "understood",
@@ -12313,7 +12313,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "loading",
             "content": "loading",
             "correct_answer": "understood",
@@ -12336,7 +12336,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "redirecting",
             "content": "redirecting",
             "correct_answer": "understood",
@@ -12364,7 +12364,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "entering",
             "content": "entering",
             "correct_answer": "understood",
@@ -12387,7 +12387,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "notice",
             "content": "notice",
             "correct_answer": "understood",
@@ -12412,7 +12412,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "walk through",
             "content": "walk through",
             "correct_answer": "understood",
@@ -12435,7 +12435,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "How to narrate a demo",
             "content": "When demoing a feature, narrate each action using the present "
             "continuous so stakeholders can follow along.",
@@ -12474,8 +12474,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I'm clicking the checkout button now.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I'm clicking the checkout button now.",
             "correct_answer": "I'm clicking the checkout button now.",
             "order_index": 9,
@@ -12483,8 +12482,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'Notice how the page is loading.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Notice how the page is loading.",
             "correct_answer": "Notice how the page is loading.",
             "order_index": 10,
@@ -12492,8 +12490,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I'm going to walk through the new flow.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I'm going to walk through the new flow.",
             "correct_answer": "I'm going to walk through the new flow.",
             "order_index": 11,
@@ -12501,7 +12498,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I'm going to ___ through the new checkout flow.",
             "content": "I'm going to walk through the new checkout flow.",
             "correct_answer": "walk",
@@ -12512,7 +12509,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "___ how the table updates automatically.",
             "content": "Notice how the table updates automatically.",
             "correct_answer": "Notice",
@@ -12523,7 +12520,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The app is ___ to the dashboard after login.",
             "content": "The app is redirecting to the dashboard after login.",
             "correct_answer": "redirecting",
@@ -12534,7 +12531,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I'm ___ my username in the field.",
             "content": "I'm entering my username in the field.",
             "correct_answer": "entering",
@@ -12543,7 +12540,7 @@ DATA["Sprint Review"] = {
             "translations": {"es": {"question": "I'm ___ my username in the field."}},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Which phrase introduces the start of a demo?",
             "content": None,
             "correct_answer": "c",
@@ -12572,7 +12569,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "A developer says 'Notice how the page is loading the data.' What is "
             "happening?",
             "content": None,
@@ -12615,7 +12612,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "I'm ___ the settings page now.",
             "content": "I'm opening the settings page now.",
             "correct_answer": "opening",
@@ -12624,7 +12621,7 @@ DATA["Sprint Review"] = {
             "translations": {"es": {"question": "I'm ___ the settings page now."}},
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "The data is ___ from the server.",
             "content": "The data is loading from the server.",
             "correct_answer": "loading",
@@ -12633,7 +12630,7 @@ DATA["Sprint Review"] = {
             "translations": {"es": {"question": "The data is ___ from the server."}},
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: walk through the flow",
             "content": None,
             "correct_answer": "I'm going to walk through the new flow.",
@@ -12658,7 +12655,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: clicking the button",
             "content": None,
             "correct_answer": "I'm clicking the checkout button now.",
@@ -12674,7 +12671,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: notice how it updates",
             "content": None,
             "correct_answer": "Notice how the table updates automatically.",
@@ -12690,7 +12687,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'After login, the app is redirecting to the dashboard.'",
             "content": "After login, the app is redirecting to the dashboard.",
             "correct_answer": "After login, the app is redirecting to the dashboard.",
@@ -12699,7 +12696,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'I'm entering the search term now.'",
             "content": "I'm entering the search term now.",
             "correct_answer": "I'm entering the search term now.",
@@ -12708,7 +12705,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I'm walk through the new checkout flow.",
             "content": "I'm walking through the new checkout flow.",
             "correct_answer": "I'm walking through the new checkout flow.",
@@ -12717,7 +12714,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "Notice how the page is load the data.",
             "content": "Notice how the page is loading the data.",
             "correct_answer": "Notice how the page is loading the data.",
@@ -12726,7 +12723,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'and': 'I'm clicking the button. "
             "The page is loading.'",
             "content": None,
@@ -12742,7 +12739,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT describe a live action during a demo?",
             "content": "clicking, loading, entering, planning",
             "correct_answer": "planning",
@@ -12757,7 +12754,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each action to what it describes.",
             "content": None,
             "correct_answer": "understood",
@@ -12775,7 +12772,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What does the developer do during the demo?",
             "content": "During the sprint review, a developer demos the new feature: 'I'm "
             "going to walk through the new onboarding flow. I'm clicking the Get "
@@ -12805,15 +12802,6 @@ DATA["Sprint Review"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué hace el desarrollador durante la demo?",
-                    "content": "Durante la sprint review, un "
-                    "desarrollador hace la demo de la nueva "
-                    "funcionalidad: 'I'm going to walk "
-                    "through the new onboarding flow. I'm "
-                    "clicking the Get Started button. "
-                    "Notice how the page is loading the "
-                    "user's data. Now the app is "
-                    "redirecting to the dashboard. I'm "
-                    "entering the team name in the field.'",
                     "options": {
                         "options": [
                             {
@@ -12866,7 +12854,7 @@ DATA["Sprint Review"] = {
 DATA["Sprint Planning"] = {
     "Estimating stories": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "estimate",
             "content": "estimate",
             "correct_answer": "understood",
@@ -12893,7 +12881,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "complexity",
             "content": "complexity",
             "correct_answer": "understood",
@@ -12916,7 +12904,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "story points",
             "content": "story points",
             "correct_answer": "understood",
@@ -12941,7 +12929,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "split",
             "content": "split",
             "correct_answer": "understood",
@@ -12966,7 +12954,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "bigger than",
             "content": "bigger than",
             "correct_answer": "understood",
@@ -12989,7 +12977,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "similar",
             "content": "similar",
             "correct_answer": "understood",
@@ -13012,7 +13000,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "agree",
             "content": "agree",
             "correct_answer": "understood",
@@ -13035,7 +13023,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "not sure",
             "content": "not sure",
             "correct_answer": "understood",
@@ -13058,7 +13046,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Estimating stories: giving and justifying your estimate",
             "content": "Use these phrases during sprint planning to give your estimate and "
             "explain your reasoning.",
@@ -13108,7 +13096,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I think this is _____ than a three.",
             "content": "I think this is bigger than a three.",
             "correct_answer": "bigger",
@@ -13117,8 +13105,7 @@ DATA["Sprint Planning"] = {
             "translations": {"es": {"question": "I think this is _____ than a three."}},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I think this is a three.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I think this is a three.",
             "correct_answer": "I think this is a three.",
             "order_index": 11,
@@ -13126,7 +13113,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Can we _____ this story? It is too big for one sprint.",
             "content": None,
             "correct_answer": "b",
@@ -13153,7 +13140,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: five story points",
             "content": None,
             "correct_answer": "I think this is five story points.",
@@ -13168,7 +13155,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I am not _____. I need more information.",
             "content": "I am not sure. I need more information.",
             "correct_answer": "sure",
@@ -13179,7 +13166,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "I _____ with Carlos. I think this is a five.",
             "content": "I agree with Carlos. I think this is a five.",
             "correct_answer": "agree",
@@ -13190,7 +13177,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'Did we do something similar before?'",
             "content": "Did we do something similar before?",
             "correct_answer": "Did we do something similar before?",
@@ -13199,7 +13186,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "I think this is bigger because there is a _____ on the backend.",
             "content": None,
             "correct_answer": "a",
@@ -13226,7 +13213,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: not sure, need more information",
             "content": None,
             "correct_answer": "I am not sure. I need more information.",
@@ -13251,7 +13238,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This is _____ to something we did in sprint 10.",
             "content": "This is similar to something we did in sprint 10.",
             "correct_answer": "similar",
@@ -13262,9 +13249,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I think this is bigger than that. There is a "
-            "dependency on the backend.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I think this is bigger than that. There is a dependency on the backend.",
             "correct_answer": "I think this is bigger than that. There is a dependency on the "
             "backend.",
@@ -13273,7 +13258,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I think this is more big than a three.",
             "content": "I think this is bigger than a three.",
             "correct_answer": "I think this is bigger than a three.",
@@ -13282,7 +13267,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'I agree with Carlos. I think this is a five.'",
             "content": "I agree with Carlos. I think this is a five.",
             "correct_answer": "I agree with Carlos. I think this is a five.",
@@ -13291,7 +13276,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The _____ of this story is high.",
             "content": "The complexity of this story is high.",
             "correct_answer": "complexity",
@@ -13300,7 +13285,7 @@ DATA["Sprint Planning"] = {
             "translations": {"es": {"question": "The _____ of this story is high."}},
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "Can we _____ this story? It is too big.",
             "content": "Can we split this story? It is too big.",
             "correct_answer": "split",
@@ -13311,7 +13296,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Justify the estimate. Combine: 'This story is a five. There is a "
             "dependency on the backend.'",
             "content": None,
@@ -13328,7 +13313,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: too big for one sprint",
             "content": None,
             "correct_answer": "This is too big for one sprint.",
@@ -13342,7 +13327,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I am agree with Carlos.",
             "content": "I agree with Carlos.",
             "correct_answer": "I agree with Carlos.",
@@ -13351,9 +13336,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'Can we split this story? It is too big for one "
-            "sprint.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Can we split this story? It is too big for one sprint.",
             "correct_answer": "Can we split this story? It is too big for one sprint.",
             "order_index": 28,
@@ -13361,7 +13344,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to estimating a story?",
             "content": "estimate, split, agree, deploy",
             "correct_answer": "deploy",
@@ -13376,7 +13359,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -13394,7 +13377,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about the estimation conversation?",
             "content": "The team is in sprint planning. The scrum master reads the first story. "
             "'This story is about adding a new filter to the dashboard.' Carlos "
@@ -13424,24 +13407,6 @@ DATA["Sprint Planning"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué es verdad sobre la conversación de estimación?",
-                    "content": "El equipo está en la sprint planning. El "
-                    "scrum master lee la primera historia. "
-                    "'Esta historia trata sobre agregar un "
-                    "nuevo filtro al dashboard.' Carlos piensa "
-                    "un momento. 'Creo que esto es un cinco. "
-                    "Hay una dependencia con el equipo de "
-                    "backend y no estoy seguro de que la API "
-                    "esté lista.' Ana no está de acuerdo. 'Creo "
-                    "que es un tres. Hicimos algo similar en el "
-                    "sprint 9. Eso fue un tres.' 'Estoy de "
-                    "acuerdo con Ana,' dice Maria. 'Pero "
-                    "necesito más información sobre la "
-                    "dependencia del backend antes de "
-                    "comprometerme.' El scrum master le "
-                    "pregunta al product manager. 'La API está "
-                    "lista,' dice el product manager. 'En ese "
-                    "caso, estoy de acuerdo con Ana,' dice "
-                    "Carlos. 'Esto es un tres.'",
                     "options": {
                         "options": [
                             {
@@ -13478,7 +13443,7 @@ DATA["Sprint Planning"] = {
     ],
     "Committing to scope": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "capacity",
             "content": "capacity",
             "correct_answer": "understood",
@@ -13503,7 +13468,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "commit",
             "content": "commit (to a scope)",
             "correct_answer": "understood",
@@ -13530,7 +13495,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "prioritize",
             "content": "prioritize",
             "correct_answer": "understood",
@@ -13553,7 +13518,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "comfortable",
             "content": "comfortable",
             "correct_answer": "understood",
@@ -13576,7 +13541,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "realistic",
             "content": "realistic",
             "correct_answer": "understood",
@@ -13601,7 +13566,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "push back",
             "content": "push back",
             "correct_answer": "understood",
@@ -13628,7 +13593,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "if",
             "content": "if",
             "correct_answer": "understood",
@@ -13656,7 +13621,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Committing to scope: negotiating what goes into the sprint",
             "content": "Use these phrases during sprint planning to discuss what the team can "
             "commit to.",
@@ -13705,7 +13670,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I think we have _____ for six story points.",
             "content": "I think we have capacity for six story points.",
             "correct_answer": "capacity",
@@ -13716,9 +13681,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I am comfortable committing to these three "
-            "stories.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I am comfortable committing to these three stories.",
             "correct_answer": "I am comfortable committing to these three stories.",
             "order_index": 10,
@@ -13726,7 +13689,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "I do not think this is _____ for one sprint.",
             "content": None,
             "correct_answer": "b",
@@ -13752,7 +13715,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: if we include this story",
             "content": None,
             "correct_answer": "If we include this story, we are not going to finish the payment "
@@ -13784,7 +13747,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I think we should _____ the login feature.",
             "content": "I think we should prioritize the login feature.",
             "correct_answer": "prioritize",
@@ -13795,7 +13758,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "I need to push _____ on this. We do not have capacity.",
             "content": "I need to push back on this. We do not have capacity.",
             "correct_answer": "back",
@@ -13808,7 +13771,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'I do not think we can finish this in one sprint.'",
             "content": "I do not think we can finish this in one sprint.",
             "correct_answer": "I do not think we can finish this in one sprint.",
@@ -13817,7 +13780,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "If we take this on, we are going to _____ more time.",
             "content": None,
             "correct_answer": "c",
@@ -13843,7 +13806,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: comfortable committing to these "
             "stories",
             "content": None,
@@ -13870,7 +13833,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "Can we _____ this to the next sprint?",
             "content": "Can we move this to the next sprint?",
             "correct_answer": "move",
@@ -13881,9 +13844,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'If we include this story, we are not going to "
-            "finish the payment flow.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "If we include this story, we are not going to finish the payment flow.",
             "correct_answer": "If we include this story, we are not going to finish the payment "
             "flow.",
@@ -13892,7 +13853,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I am comfortable to commit to these three stories.",
             "content": "I am comfortable committing to these three stories.",
             "correct_answer": "I am comfortable committing to these three stories.",
@@ -13901,7 +13862,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'I think we should prioritize the login feature. Can we "
             "move this to the next sprint?'",
             "content": "I think we should prioritize the login feature. Can we move this to the "
@@ -13913,7 +13874,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I do not think this is _____ for one sprint.",
             "content": "I do not think this is realistic for one sprint.",
             "correct_answer": "realistic",
@@ -13924,7 +13885,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "I think we have _____ for six story points.",
             "content": "I think we have capacity for six story points.",
             "correct_answer": "capacity",
@@ -13935,7 +13896,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'if': 'We include this story. We do "
             "not finish the payment flow.'",
             "content": None,
@@ -13952,7 +13913,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: push back on this",
             "content": None,
             "correct_answer": "I need to push back on this.",
@@ -13965,7 +13926,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I do not think we can to finish this in one sprint.",
             "content": "I do not think we can finish this in one sprint.",
             "correct_answer": "I do not think we can finish this in one sprint.",
@@ -13974,9 +13935,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I need to push back on this. We do not have "
-            "capacity for this story.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I need to push back on this. We do not have capacity for this story.",
             "correct_answer": "I need to push back on this. We do not have capacity for this "
             "story.",
@@ -13985,7 +13944,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to scope negotiation?",
             "content": "capacity, commit, prioritize, debugging",
             "correct_answer": "debugging",
@@ -14000,7 +13959,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each phrase to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -14018,7 +13977,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about the scope conversation?",
             "content": "The team is deciding what goes into sprint 13. The product manager "
             "wants to include eight stories. The team has capacity for six story "
@@ -14051,25 +14010,6 @@ DATA["Sprint Planning"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué es verdad sobre la conversación de alcance?",
-                    "content": "El equipo está decidiendo qué entra en el "
-                    "sprint 13. El product manager quiere "
-                    "incluir ocho historias. El equipo tiene "
-                    "capacidad para seis story points. "
-                    "'Necesito resistirme a esto,' dice "
-                    "Carlos. 'Si incluimos las ocho historias, "
-                    "no vamos a terminar el flujo de pago. Ese "
-                    "es nuestro objetivo principal este "
-                    "sprint.' 'Estoy de acuerdo,' dice Ana. "
-                    "'No creo que esto sea realista. Estoy "
-                    "cómoda comprometiéndome con estas cinco "
-                    "historias, pero no con las ocho.' "
-                    "'¿Podemos mover las últimas tres al "
-                    "siguiente sprint?' pregunta Maria. 'Creo "
-                    "que deberíamos priorizar el flujo de pago "
-                    "y la funcionalidad de login.' El product "
-                    "manager acepta. 'OK. Comprometámonos con "
-                    "las cinco historias y movamos el resto al "
-                    "sprint 14.'",
                     "options": {
                         "options": [
                             {
@@ -14114,7 +14054,7 @@ DATA["Sprint Planning"] = {
     ],
     "Asking about requirements before the sprint starts": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "acceptance criteria",
             "content": "acceptance criteria",
             "correct_answer": "understood",
@@ -14149,7 +14089,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "edge case",
             "content": "edge case",
             "correct_answer": "understood",
@@ -14180,7 +14120,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "permission",
             "content": "permission",
             "correct_answer": "understood",
@@ -14203,7 +14143,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "cover",
             "content": "cover",
             "correct_answer": "understood",
@@ -14235,7 +14175,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "before we start",
             "content": "before we start",
             "correct_answer": "understood",
@@ -14258,7 +14198,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "unclear",
             "content": "unclear",
             "correct_answer": "understood",
@@ -14281,7 +14221,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "assumption",
             "content": "assumption",
             "correct_answer": "understood",
@@ -14313,7 +14253,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Asking about requirements before the sprint starts",
             "content": "Use these questions to clarify a story "
             "before the team commits to it.",
@@ -14414,7 +14354,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "What is the acceptance _____ for this story?",
             "content": "What is the acceptance criteria for this story?",
             "correct_answer": "criteria",
@@ -14425,9 +14365,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'What is the "
-            "acceptance criteria for this story?'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "What is the acceptance criteria for this story?",
             "correct_answer": "What is the acceptance criteria for this story?",
             "order_index": 10,
@@ -14435,7 +14373,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Does this story _____ the backend or just the frontend?",
             "content": None,
             "correct_answer": "b",
@@ -14467,7 +14405,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: add "
             "acceptance criteria before the sprint",
             "content": None,
@@ -14503,7 +14441,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The requirements are _____. I need more information.",
             "content": "The requirements are unclear. I need more information.",
             "correct_answer": "unclear",
@@ -14516,7 +14454,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "What happens if the user does not have _____?",
             "content": "What happens if the user does not have permission?",
             "correct_answer": "permission",
@@ -14527,7 +14465,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'I cannot estimate this "
             "until I understand the requirements.'",
             "content": "I cannot estimate this until I understand the requirements.",
@@ -14538,7 +14476,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "I am making an _____ here. Can we confirm this?",
             "content": None,
             "correct_answer": "a",
@@ -14564,7 +14502,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: "
             "user does not have permission",
             "content": None,
@@ -14596,7 +14534,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I need more information _____ we start.",
             "content": "I need more information before we start.",
             "correct_answer": "before",
@@ -14607,10 +14545,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'The requirements "
-            "are unclear. I need more information "
-            "before we start.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "The requirements are unclear. I need "
             "more information before we start.",
             "correct_answer": "The requirements are unclear. I "
@@ -14621,7 +14556,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "What is the acceptance criteria's for this story?",
             "content": "What is the acceptance criteria for this story?",
             "correct_answer": "What is the acceptance criteria for this story?",
@@ -14630,7 +14565,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'Does this story cover the "
             "backend or just the frontend?'",
             "content": "Does this story cover the backend or just the frontend?",
@@ -14640,7 +14575,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I am making an _____ here. Can we confirm this?",
             "content": "I am making an assumption here. Can we confirm this?",
             "correct_answer": "assumption",
@@ -14651,7 +14586,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "I cannot _____ this until I understand the requirements.",
             "content": "I cannot estimate this until I understand the requirements.",
             "correct_answer": "estimate",
@@ -14670,7 +14605,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Rewrite using 'unclear' and add a "
             "follow-up question: 'The requirements "
             "are not clear.'",
@@ -14698,7 +14633,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: is the design ready?",
             "content": None,
             "correct_answer": "Is the design ready for this?",
@@ -14717,7 +14652,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "What happens if the user don't have permission?",
             "content": "What happens if the user does not have permission?",
             "correct_answer": "What happens if the user does not have permission?",
@@ -14726,10 +14661,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I am making an "
-            "assumption here. Can we confirm this "
-            "before we start?'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I am making an assumption here. Can we "
             "confirm this before we start?",
             "correct_answer": "I am making an assumption here. "
@@ -14740,7 +14672,7 @@ DATA["Sprint Planning"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to clarifying requirements?",
             "content": "acceptance criteria, edge case, assumption, standup",
             "correct_answer": "standup",
@@ -14762,7 +14694,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each term to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -14783,7 +14715,7 @@ DATA["Sprint Planning"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about Ana's questions?",
             "content": "The team is in sprint planning. The "
             "scrum master reads a story about a new "
@@ -14827,100 +14759,6 @@ DATA["Sprint Planning"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué es verdad sobre las preguntas de Ana?",
-                    "content": "El equipo "
-                    "está en la "
-                    "sprint "
-                    "planning. "
-                    "El scrum "
-                    "master lee "
-                    "una "
-                    "historia "
-                    "sobre un "
-                    "nuevo "
-                    "sistema de "
-                    "permisos. "
-                    "Ana lee la "
-                    "descripción. "
-                    "'Los "
-                    "requisitos "
-                    "no están "
-                    "claros,' "
-                    "dice. "
-                    "'Tengo "
-                    "algunas "
-                    "preguntas "
-                    "antes de "
-                    "empezar. "
-                    "Primero, "
-                    "¿esta "
-                    "historia "
-                    "cubre el "
-                    "backend o "
-                    "solo el "
-                    "frontend?' "
-                    "'Ambos,' "
-                    "dice el "
-                    "product "
-                    "manager. "
-                    "'OK. ¿Y "
-                    "qué pasa "
-                    "si el "
-                    "usuario no "
-                    "tiene "
-                    "permiso? "
-                    "¿Mostramos "
-                    "un error o "
-                    "lo "
-                    "redireccionamos?' "
-                    "'Mostrar "
-                    "un error,' "
-                    "dice él. "
-                    "'¿Está el "
-                    "diseño "
-                    "listo para "
-                    "esto?' "
-                    "'Todavía "
-                    "no. Llega "
-                    "mañana.' "
-                    "'No puedo "
-                    "estimar "
-                    "esto hasta "
-                    "que vea el "
-                    "diseño,' "
-                    "dice Ana. "
-                    "'También "
-                    "estoy "
-                    "haciendo "
-                    "una "
-                    "suposición "
-                    "de que la "
-                    "API está "
-                    "lista. "
-                    "¿Podemos "
-                    "confirmar "
-                    "eso?' 'La "
-                    "API está "
-                    "lista,' "
-                    "dice el "
-                    "tech lead. "
-                    "'Bien. "
-                    "¿Podemos "
-                    "agregar "
-                    "criterios "
-                    "de "
-                    "aceptación "
-                    "a este "
-                    "ticket "
-                    "antes de "
-                    "que "
-                    "empiece el "
-                    "sprint? "
-                    "Ahora "
-                    "mismo no "
-                    "está lo "
-                    "suficientemente "
-                    "claro para "
-                    "empezar.'",
                     "options": {
                         "options": [
                             {
@@ -14957,7 +14795,7 @@ DATA["Sprint Planning"] = {
 DATA["Sprint Retrospective"] = {
     "What went well": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "went well",
             "content": "went well",
             "correct_answer": "understood",
@@ -14980,7 +14818,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "collaboration",
             "content": "collaboration",
             "correct_answer": "understood",
@@ -15003,7 +14841,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "smooth",
             "content": "smooth",
             "correct_answer": "understood",
@@ -15026,7 +14864,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "improved",
             "content": "improved",
             "correct_answer": "understood",
@@ -15049,7 +14887,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "highlight",
             "content": "highlight",
             "correct_answer": "understood",
@@ -15074,7 +14912,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "proud of",
             "content": "proud of",
             "correct_answer": "understood",
@@ -15098,7 +14936,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "appreciated",
             "content": "appreciated",
             "correct_answer": "understood",
@@ -15121,7 +14959,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Talking about what went well: giving positive feedback politely",
             "content": "Use these phrases in a retrospective to describe successes and give credit "
             "to the team.",
@@ -15167,7 +15005,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The deployment _____ well this sprint.",
             "content": "The deployment went well this sprint.",
             "correct_answer": "went",
@@ -15178,8 +15016,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'The deployment went well this sprint.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "The deployment went well this sprint.",
             "correct_answer": "The deployment went well this sprint.",
             "order_index": 10,
@@ -15187,7 +15024,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "The collaboration with the backend team was _____.",
             "content": None,
             "correct_answer": "b",
@@ -15213,7 +15050,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: collaboration went well",
             "content": None,
             "correct_answer": "The collaboration went well this sprint.",
@@ -15229,7 +15066,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I am _____ of what we delivered this sprint.",
             "content": "I am proud of what we delivered this sprint.",
             "correct_answer": "proud",
@@ -15240,7 +15077,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "I _____ the support from the backend team.",
             "content": "I appreciated the support from the backend team.",
             "correct_answer": "appreciated",
@@ -15251,7 +15088,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'I think the team did a great job with the release.'",
             "content": "I think the team did a great job with the release.",
             "correct_answer": "I think the team did a great job with the release.",
@@ -15260,7 +15097,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Our communication _____ compared to last sprint.",
             "content": None,
             "correct_answer": "a",
@@ -15286,7 +15123,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: better than the last one",
             "content": None,
             "correct_answer": "This sprint was better than the last one.",
@@ -15311,7 +15148,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The release was _____. There were no problems.",
             "content": "The release was smooth. There were no problems.",
             "correct_answer": "smooth",
@@ -15322,8 +15159,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I appreciated the support from the backend team.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I appreciated the support from the backend team.",
             "correct_answer": "I appreciated the support from the backend team.",
             "order_index": 19,
@@ -15331,7 +15167,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "The deployment went good this sprint.",
             "content": "The deployment went well this sprint.",
             "correct_answer": "The deployment went well this sprint.",
@@ -15340,7 +15176,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'Our communication improved compared to last sprint.'",
             "content": "Our communication improved compared to last sprint.",
             "correct_answer": "Our communication improved compared to last sprint.",
@@ -15349,7 +15185,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The _____ of this sprint was the successful deployment.",
             "content": "The highlight of this sprint was the successful deployment.",
             "correct_answer": "highlight",
@@ -15363,7 +15199,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "This sprint was _____ than the last one.",
             "content": "This sprint was better than the last one.",
             "correct_answer": "better",
@@ -15374,7 +15210,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Give credit to the team. Rewrite: 'The deployment was successful.'",
             "content": None,
             "correct_answer": "I think the team did a great job with the deployment.",
@@ -15388,7 +15224,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: proud of what we delivered",
             "content": None,
             "correct_answer": "I am proud of what we delivered this sprint.",
@@ -15414,7 +15250,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I am pride of what we delivered.",
             "content": "I am proud of what we delivered.",
             "correct_answer": "I am proud of what we delivered.",
@@ -15423,9 +15259,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I am proud of what we delivered this sprint. The "
-            "collaboration was smooth.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I am proud of what we delivered this sprint. The collaboration was smooth.",
             "correct_answer": "I am proud of what we delivered this sprint. The collaboration was "
             "smooth.",
@@ -15434,7 +15268,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT describe a positive outcome?",
             "content": "smooth, improved, appreciated, blocked",
             "correct_answer": "blocked",
@@ -15448,7 +15282,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -15466,7 +15300,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about what went well in sprint 12?",
             "content": "The team is in the sprint 12 retrospective. The scrum master asks what went "
             "well. Carlos speaks first. 'I think the collaboration with the backend team "
@@ -15499,21 +15333,6 @@ DATA["Sprint Retrospective"] = {
                 "es": {
                     "question": "¿Qué es verdad sobre lo que salió bien en el "
                     "sprint 12?",
-                    "content": "El equipo está en la retrospectiva del sprint "
-                    "12. El scrum master pregunta qué salió bien. "
-                    "Carlos habla primero. 'Creo que la "
-                    "colaboración con el equipo de backend fue bien "
-                    "este sprint. Nos comunicamos mejor que antes y "
-                    "no hubo bloqueos.' Ana está de acuerdo. 'El "
-                    "deployment fue fluido. En el sprint 11 tuvimos "
-                    "tres problemas de deployment. Este sprint "
-                    "tuvimos cero. Estoy orgullosa de eso.' Maria "
-                    "agrega: 'Aprecié el apoyo del equipo de QA. "
-                    "Revisaron nuestros PRs rápidamente y eso nos "
-                    "ayudó a entregar a tiempo. Creo que lo mejor "
-                    "de este sprint fue el lanzamiento exitoso. "
-                    "Este sprint fue mejor que el anterior.' El "
-                    "scrum master anota todo.",
                     "options": {
                         "options": [
                             {
@@ -15546,7 +15365,7 @@ DATA["Sprint Retrospective"] = {
     ],
     "What did not go well": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "issue",
             "content": "issue",
             "correct_answer": "understood",
@@ -15569,7 +15388,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "underestimated",
             "content": "underestimated",
             "correct_answer": "understood",
@@ -15594,7 +15413,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "overloaded",
             "content": "overloaded",
             "correct_answer": "understood",
@@ -15617,7 +15436,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "unclear",
             "content": "unclear",
             "correct_answer": "understood",
@@ -15643,7 +15462,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "communication breakdown",
             "content": "communication breakdown",
             "correct_answer": "understood",
@@ -15670,7 +15489,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "missed",
             "content": "missed (a deadline)",
             "correct_answer": "understood",
@@ -15693,7 +15512,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "could have",
             "content": "could have",
             "correct_answer": "understood",
@@ -15716,7 +15535,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Talking about what did not go well: critiquing politely",
             "content": "Use these phrases in a retrospective to describe problems without "
             "blaming individuals.",
@@ -15763,7 +15582,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We _____ the deadline for the payment feature.",
             "content": "We missed the deadline for the payment feature.",
             "correct_answer": "missed",
@@ -15774,8 +15593,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'There was an issue with the deployment process.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "There was an issue with the deployment process.",
             "correct_answer": "There was an issue with the deployment process.",
             "order_index": 10,
@@ -15783,7 +15601,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "I think we _____ this story. It was more complex than we thought.",
             "content": None,
             "correct_answer": "a",
@@ -15810,7 +15628,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: issue with the deployment process",
             "content": None,
             "correct_answer": "There was an issue with the deployment process.",
@@ -15835,7 +15653,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The requirements were _____ at the beginning of the sprint.",
             "content": "The requirements were unclear at the beginning of the sprint.",
             "correct_answer": "unclear",
@@ -15849,7 +15667,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We _____ have communicated better.",
             "content": "We could have communicated better.",
             "correct_answer": "could",
@@ -15858,7 +15676,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {"es": {"question": "We _____ have communicated better."}},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'In my opinion we took on too much this sprint.'",
             "content": "In my opinion we took on too much this sprint.",
             "correct_answer": "In my opinion we took on too much this sprint.",
@@ -15867,7 +15685,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "I feel like the communication _____ as clear as it could have been.",
             "content": None,
             "correct_answer": "b",
@@ -15894,7 +15712,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: I think we underestimated this "
             "story",
             "content": None,
@@ -15911,7 +15729,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "There was a communication _____ with the design team.",
             "content": "There was a communication breakdown with the design team.",
             "correct_answer": "breakdown",
@@ -15924,8 +15742,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I think we had some issues with the process.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I think we had some issues with the process.",
             "correct_answer": "I think we had some issues with the process.",
             "order_index": 19,
@@ -15933,7 +15750,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "We missed the deadline because we underestimate the story.",
             "content": "We missed the deadline because we underestimated the story.",
             "correct_answer": "We missed the deadline because we underestimated the story.",
@@ -15942,7 +15759,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'The requirements were unclear at the beginning of the "
             "sprint.'",
             "content": "The requirements were unclear at the beginning of the sprint.",
@@ -15952,7 +15769,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The team was _____ this sprint. We had too many stories.",
             "content": "The team was overloaded this sprint. We had too many stories.",
             "correct_answer": "overloaded",
@@ -15966,7 +15783,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "I feel like the communication _____ not as clear as it could have "
             "been.",
             "content": "I feel like the communication was not as clear as it could have been.",
@@ -15981,7 +15798,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Soften the criticism. Rewrite: 'The communication was bad.'",
             "content": None,
             "correct_answer": "I feel like the communication was not as clear as it could have "
@@ -15996,7 +15813,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: could have communicated better",
             "content": None,
             "correct_answer": "We could have communicated better.",
@@ -16010,7 +15827,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "The requirements were unclear at the begin of the sprint.",
             "content": "The requirements were unclear at the beginning of the sprint.",
             "correct_answer": "The requirements were unclear at the beginning of the sprint.",
@@ -16019,9 +15836,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'We underestimated this story. It was more complex "
-            "than we thought.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "We underestimated this story. It was more complex than we thought.",
             "correct_answer": "We underestimated this story. It was more complex than we "
             "thought.",
@@ -16030,7 +15845,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT describe a problem?",
             "content": "underestimated, missed, overloaded, smooth",
             "correct_answer": "smooth",
@@ -16044,7 +15859,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -16065,7 +15880,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about what did not go well?",
             "content": "The scrum master asks what did not go well in sprint 12. Maria speaks "
             "first. 'I think we underestimated two stories. The payment flow was "
@@ -16101,25 +15916,6 @@ DATA["Sprint Retrospective"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué es verdad sobre lo que no salió bien?",
-                    "content": "El scrum master pregunta qué no salió "
-                    "bien en el sprint 12. Maria habla "
-                    "primero. 'Creo que subestimamos dos "
-                    "historias. El flujo de pago fue más "
-                    "complejo de lo que pensábamos y no "
-                    "cumplimos con la fecha límite.' Carlos "
-                    "está de acuerdo. 'También hubo una falla "
-                    "de comunicación con el equipo de diseño. "
-                    "Los requisitos no estaban claros al "
-                    "comienzo del sprint y perdimos dos días "
-                    "esperando aclaraciones.' Ana agrega: 'En "
-                    "mi opinión el equipo estaba sobrecargado "
-                    "este sprint. Nos comprometimos con diez "
-                    "story points pero solo tenemos capacidad "
-                    "para ocho. Podríamos haber resistido eso "
-                    "en la planning. Siento que la "
-                    "comunicación con el product manager no "
-                    "fue tan clara como podría haber sido.' "
-                    "El scrum master anota todo.",
                     "options": {
                         "options": [
                             {
@@ -16158,7 +15954,7 @@ DATA["Sprint Retrospective"] = {
     ],
     "What the team is going to change next sprint": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "action item",
             "content": "action item",
             "correct_answer": "understood",
@@ -16207,7 +16003,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "improve",
             "content": "improve",
             "correct_answer": "understood",
@@ -16230,7 +16026,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "introduce",
             "content": "introduce",
             "correct_answer": "understood",
@@ -16253,7 +16049,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "avoid",
             "content": "avoid",
             "correct_answer": "understood",
@@ -16286,7 +16082,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "make sure",
             "content": "make sure",
             "correct_answer": "understood",
@@ -16323,7 +16119,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "going forward",
             "content": "going forward",
             "correct_answer": "understood",
@@ -16346,7 +16142,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "propose",
             "content": "propose",
             "correct_answer": "understood",
@@ -16369,7 +16165,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Proposing changes: giving opinions and suggestions politely",
             "content": "Use these phrases in a retrospective to "
             "propose concrete changes for the next sprint.",
@@ -16443,7 +16239,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We are going to _____ our estimation process.",
             "content": "We are going to improve our estimation process.",
             "correct_answer": "improve",
@@ -16454,10 +16250,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'Going forward we are "
-            "going to avoid taking on more than our "
-            "capacity.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Going forward we are going to avoid taking on "
             "more than our capacity.",
             "correct_answer": "Going forward we are going to avoid "
@@ -16467,7 +16260,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "I _____ we add a mid-sprint check-in.",
             "content": None,
             "correct_answer": "b",
@@ -16493,7 +16286,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: make sure "
             "requirements are clear",
             "content": None,
@@ -16529,7 +16322,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The action _____ is to add acceptance "
             "criteria before the sprint starts.",
             "content": "The action item is to add acceptance criteria "
@@ -16549,7 +16342,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "_____ forward we are going to communicate earlier.",
             "content": "Going forward we are going to communicate earlier.",
             "correct_answer": "Going",
@@ -16560,7 +16353,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'I think we should improve our "
             "estimation process.'",
             "content": "I think we should improve our estimation process.",
@@ -16570,7 +16363,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Does everyone _____ with this action item?",
             "content": None,
             "correct_answer": "a",
@@ -16596,7 +16389,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: introduce "
             "a daily check-in",
             "content": None,
@@ -16626,7 +16419,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We are going to _____ taking on more than our capacity.",
             "content": "We are going to avoid taking on more than our capacity.",
             "correct_answer": "avoid",
@@ -16642,10 +16435,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'The action item is to add "
-            "acceptance criteria before the sprint "
-            "starts.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "The action item is to add acceptance criteria "
             "before the sprint starts.",
             "correct_answer": "The action item is to add acceptance "
@@ -16655,7 +16445,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I propose to add a mid-sprint check-in.",
             "content": "I propose we add a mid-sprint check-in.",
             "correct_answer": "I propose we add a mid-sprint check-in.",
@@ -16664,7 +16454,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'Is this realistic for next sprint?'",
             "content": "Is this realistic for next sprint?",
             "correct_answer": "Is this realistic for next sprint?",
@@ -16673,7 +16463,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I _____ we communicate earlier with the design team.",
             "content": "I suggest we communicate earlier with the design team.",
             "correct_answer": "suggest",
@@ -16686,7 +16476,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We are going to _____ a daily check-in.",
             "content": "We are going to introduce a daily check-in.",
             "correct_answer": "introduce",
@@ -16697,7 +16487,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Turn this into a going-forward action item: "
             "'We communicate late with the design team.'",
             "content": None,
@@ -16719,7 +16509,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: action "
             "item for next sprint",
             "content": None,
@@ -16751,7 +16541,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "Going forward we are going to avoided taking on too much.",
             "content": "Going forward we are going to avoid taking on too much.",
             "correct_answer": "Going forward we are going to avoid taking on too much.",
@@ -16760,10 +16550,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I propose we add a "
-            "mid-sprint check-in. What do you think about "
-            "this?'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I propose we add a mid-sprint check-in. What "
             "do you think about this?",
             "correct_answer": "I propose we add a mid-sprint check-in. "
@@ -16773,7 +16560,7 @@ DATA["Sprint Retrospective"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT describe a process change?",
             "content": "improve, introduce, avoid, estimate",
             "correct_answer": "estimate",
@@ -16787,7 +16574,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each phrase to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -16805,7 +16592,7 @@ DATA["Sprint Retrospective"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about the team's action items?",
             "content": "The scrum master asks the team what they are "
             "going to change next sprint. Carlos goes "
@@ -16855,67 +16642,6 @@ DATA["Sprint Retrospective"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué es verdad sobre los puntos de acción del equipo?",
-                    "content": "El scrum master "
-                    "pregunta al "
-                    "equipo qué van a "
-                    "cambiar el "
-                    "próximo sprint. "
-                    "Carlos va "
-                    "primero. "
-                    "'Propongo que "
-                    "agreguemos una "
-                    "definición de "
-                    "listo para cada "
-                    "historia. De "
-                    "ahora en "
-                    "adelante vamos a "
-                    "asegurarnos de "
-                    "que los "
-                    "requisitos estén "
-                    "claros antes de "
-                    "que empiece el "
-                    "sprint. Este es "
-                    "nuestro punto de "
-                    "acción para el "
-                    "sprint 13.' Ana "
-                    "está de acuerdo. "
-                    "'También creo "
-                    "que deberíamos "
-                    "mejorar nuestro "
-                    "proceso de "
-                    "estimación. "
-                    "Subestimamos dos "
-                    "historias este "
-                    "sprint. Sugiero "
-                    "que hagamos una "
-                    "revisión rápida "
-                    "de las historias "
-                    "complejas antes "
-                    "de "
-                    "comprometernos.' "
-                    "Maria agrega: "
-                    "'Vamos a evitar "
-                    "asumir más de "
-                    "nuestra "
-                    "capacidad. Creo "
-                    "que ocho story "
-                    "points es "
-                    "nuestro límite. "
-                    "¿Todos están de "
-                    "acuerdo con "
-                    "esto?' Todos "
-                    "asienten. 'Una "
-                    "cosa más,' dice "
-                    "el scrum master. "
-                    "'Vamos a "
-                    "introducir un "
-                    "check-in a mitad "
-                    "de sprint los "
-                    "miércoles. ¿Es "
-                    "esto realista "
-                    "para el próximo "
-                    "sprint?' 'Sí,' "
-                    "dice el equipo.",
                     "options": {
                         "options": [
                             {
@@ -16972,7 +16698,7 @@ DATA["Sprint Retrospective"] = {
 DATA["Backlog Refinement"] = {
     "Reading and clarifying tickets": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "ticket",
             "content": "ticket",
             "correct_answer": "understood",
@@ -16999,7 +16725,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "description",
             "content": "description",
             "correct_answer": "understood",
@@ -17022,7 +16748,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "clarify",
             "content": "clarify",
             "correct_answer": "understood",
@@ -17049,7 +16775,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "vague",
             "content": "vague",
             "correct_answer": "understood",
@@ -17076,7 +16802,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "missing",
             "content": "missing",
             "correct_answer": "understood",
@@ -17099,7 +16825,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "ready",
             "content": "ready",
             "correct_answer": "understood",
@@ -17126,7 +16852,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "context",
             "content": "context",
             "correct_answer": "understood",
@@ -17153,7 +16879,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Reading and clarifying tickets: what to look for and what "
             "to ask",
             "content": "Use these phrases in backlog refinement to flag unclear "
@@ -17201,7 +16927,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This ticket is not _____ enough to start.",
             "content": "This ticket is not clear enough to start.",
             "correct_answer": "clear",
@@ -17212,9 +16938,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'This ticket is not clear enough to "
-            "start.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "This ticket is not clear enough to start.",
             "correct_answer": "This ticket is not clear enough to start.",
             "order_index": 10,
@@ -17222,7 +16946,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "The description is _____. I do not know where to start.",
             "content": None,
             "correct_answer": "c",
@@ -17249,7 +16973,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: clarify this before it "
             "enters the sprint",
             "content": None,
@@ -17277,7 +17001,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The acceptance criteria are _____.",
             "content": "The acceptance criteria are missing.",
             "correct_answer": "missing",
@@ -17286,7 +17010,7 @@ DATA["Backlog Refinement"] = {
             "translations": {"es": {"question": "The acceptance criteria are _____."}},
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "I need more _____ before I can work on this.",
             "content": "I need more context before I can work on this.",
             "correct_answer": "context",
@@ -17297,7 +17021,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'This ticket is not ready for the sprint.'",
             "content": "This ticket is not ready for the sprint.",
             "correct_answer": "This ticket is not ready for the sprint.",
@@ -17306,7 +17030,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "I think this ticket _____ acceptance criteria.",
             "content": None,
             "correct_answer": "b",
@@ -17332,7 +17056,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: description is vague, "
             "do not know where to start",
             "content": None,
@@ -17363,7 +17087,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "Can we add more _____ to this ticket?",
             "content": "Can we add more context to this ticket?",
             "correct_answer": "context",
@@ -17374,9 +17098,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'The acceptance criteria are missing. "
-            "Can we add them before the sprint?'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "The acceptance criteria are missing. Can we add them before "
             "the sprint?",
             "correct_answer": "The acceptance criteria are missing. Can we add them "
@@ -17386,7 +17108,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "This ticket is not ready to the sprint.",
             "content": "This ticket is not ready for the sprint.",
             "correct_answer": "This ticket is not ready for the sprint.",
@@ -17395,7 +17117,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'Can we add a description to this ticket? It is "
             "too vague.'",
             "content": "Can we add a description to this ticket? It is too vague.",
@@ -17406,7 +17128,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "What is the expected _____ of this ticket?",
             "content": "What is the expected outcome of this ticket?",
             "correct_answer": "outcome",
@@ -17417,7 +17139,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "The _____ of this ticket is too short.",
             "content": "The description of this ticket is too short.",
             "correct_answer": "description",
@@ -17428,7 +17150,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Flag the problem and suggest a fix: 'The ticket has no "
             "acceptance criteria.'",
             "content": None,
@@ -17445,7 +17167,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: ticket needs acceptance "
             "criteria",
             "content": None,
@@ -17471,7 +17193,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "Can we clarify this ticket before it enter the sprint?",
             "content": "Can we clarify this ticket before it enters the sprint?",
             "correct_answer": "Can we clarify this ticket before it enters the sprint?",
@@ -17480,9 +17202,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'The description is vague. I need more "
-            "context before I can work on this.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "The description is vague. I need more context before I can "
             "work on this.",
             "correct_answer": "The description is vague. I need more context before "
@@ -17492,7 +17212,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT describe a ticket problem?",
             "content": "vague, missing, ready, smooth",
             "correct_answer": "smooth",
@@ -17506,7 +17226,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -17524,7 +17244,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about the ticket?",
             "content": "The team is in backlog refinement. The scrum master opens "
             "the first ticket. The title is 'Improve the dashboard.' "
@@ -17557,32 +17277,6 @@ DATA["Backlog Refinement"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué es verdad sobre el ticket?",
-                    "content": "El equipo está en el backlog "
-                    "refinement. El scrum master "
-                    "abre el primer ticket. El "
-                    "título es 'Mejorar el "
-                    "dashboard.' No hay descripción "
-                    "ni criterios de aceptación. "
-                    "'Este ticket no está listo "
-                    "para el sprint,' dice Ana. 'La "
-                    "descripción es vaga. No sé por "
-                    "dónde empezar. ¿Qué significa "
-                    "mejorar exactamente? ¿Estamos "
-                    "hablando de rendimiento, "
-                    "diseño o nuevas "
-                    "funcionalidades?' El product "
-                    "manager mira el ticket. "
-                    "'Tienes razón. Necesito "
-                    "agregar más contexto.' "
-                    "'¿Podemos también agregar "
-                    "criterios de aceptación?' "
-                    "pregunta Carlos. 'Necesito "
-                    "saber cómo se ve el done para "
-                    "este ticket.' 'De acuerdo,' "
-                    "dice Maria. 'A este ticket le "
-                    "falta mucha información. "
-                    "¿Podemos aclararlo antes de "
-                    "que entre al sprint?'",
                     "options": {
                         "options": [
                             {
@@ -17622,7 +17316,7 @@ DATA["Backlog Refinement"] = {
     ],
     "Asking about acceptance criteria": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "acceptance criteria",
             "content": "acceptance criteria",
             "correct_answer": "understood",
@@ -17654,7 +17348,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "condition",
             "content": "condition",
             "correct_answer": "understood",
@@ -17682,7 +17376,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "scenario",
             "content": "scenario",
             "correct_answer": "understood",
@@ -17715,7 +17409,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "pass",
             "content": "pass (a story)",
             "correct_answer": "understood",
@@ -17744,7 +17438,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "fail",
             "content": "fail (a story)",
             "correct_answer": "understood",
@@ -17771,7 +17465,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "cover",
             "content": "cover",
             "correct_answer": "understood",
@@ -17805,7 +17499,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "edge case",
             "content": "edge case",
             "correct_answer": "understood",
@@ -17843,7 +17537,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Asking about acceptance criteria: making sure the story "
             "is well defined",
             "content": "Use these phrases to ask about acceptance criteria and "
@@ -17902,7 +17596,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "What are the acceptance _____ for this story?",
             "content": "What are the acceptance criteria for this story?",
             "correct_answer": "criteria",
@@ -17913,9 +17607,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'What are the acceptance criteria for "
-            "this story?'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "What are the acceptance criteria for this story?",
             "correct_answer": "What are the acceptance criteria for this story?",
             "order_index": 10,
@@ -17923,7 +17615,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "How do we know when this story is _____?",
             "content": None,
             "correct_answer": "b",
@@ -17949,7 +17641,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: does the acceptance "
             "criteria cover the mobile view",
             "content": None,
@@ -17977,7 +17669,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This story _____ when the user sees the confirmation screen.",
             "content": "This story passes when the user sees the confirmation screen.",
             "correct_answer": "passes",
@@ -17992,7 +17684,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "What is the _____ when the user is not logged in?",
             "content": "What is the scenario when the user is not logged in?",
             "correct_answer": "scenario",
@@ -18003,7 +17695,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'What does done look like for this ticket?'",
             "content": "What does done look like for this ticket?",
             "correct_answer": "What does done look like for this ticket?",
@@ -18012,7 +17704,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "This story _____ if the form submits without validation.",
             "content": None,
             "correct_answer": "b",
@@ -18040,7 +17732,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: what happens if the "
             "form is empty",
             "content": None,
@@ -18058,7 +17750,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "Is the error state _____ in the acceptance criteria?",
             "content": "Is the error state included in the acceptance criteria?",
             "correct_answer": "included",
@@ -18071,9 +17763,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'This story fails if the form submits "
-            "without validation.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "This story fails if the form submits without validation.",
             "correct_answer": "This story fails if the form submits without "
             "validation.",
@@ -18082,7 +17772,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "What are the acceptance criteria's for this story?",
             "content": "What are the acceptance criteria for this story?",
             "correct_answer": "What are the acceptance criteria for this story?",
@@ -18091,7 +17781,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'Does the acceptance criteria cover the "
             "mobile view?'",
             "content": "Does the acceptance criteria cover the mobile view?",
@@ -18101,7 +17791,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "What is the _____ case when the user has no internet "
             "connection?",
             "content": "What is the edge case when the user has no internet "
@@ -18118,7 +17808,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "This story _____ when the user sees the confirmation screen.",
             "content": "This story passes when the user sees the confirmation screen.",
             "correct_answer": "passes",
@@ -18133,7 +17823,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Turn the statement into a question: 'The acceptance "
             "criteria do not cover the mobile view.'",
             "content": None,
@@ -18150,7 +17840,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: is the error state "
             "included in the acceptance criteria",
             "content": None,
@@ -18179,7 +17869,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "How we know when this story is complete?",
             "content": "How do we know when this story is complete?",
             "correct_answer": "How do we know when this story is complete?",
@@ -18188,9 +17878,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'What is the edge case when the user "
-            "has no internet connection?'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "What is the edge case when the user has no internet "
             "connection?",
             "correct_answer": "What is the edge case when the user has no internet "
@@ -18200,7 +17888,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to acceptance criteria?",
             "content": "passes, fails, covers, estimates",
             "correct_answer": "estimates",
@@ -18216,7 +17904,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -18234,7 +17922,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about the acceptance criteria for the login "
             "story?",
             "content": "The team is reviewing a story about a new login form. "
@@ -18280,39 +17968,6 @@ DATA["Backlog Refinement"] = {
                     "question": "¿Qué es verdad sobre los "
                     "criterios de aceptación de "
                     "la historia de login?",
-                    "content": "El equipo está revisando una "
-                    "historia sobre un nuevo "
-                    "formulario de login. "
-                    "'¿Cuáles son los criterios "
-                    "de aceptación para esta "
-                    "historia?' pregunta Ana. El "
-                    "product manager los lee. 'El "
-                    "usuario puede iniciar sesión "
-                    "con un email y contraseña. "
-                    "El usuario ve un error si la "
-                    "contraseña es incorrecta.' "
-                    "'¿Los criterios de "
-                    "aceptación cubren la vista "
-                    "móvil?' pregunta Carlos. "
-                    "'Todavía no,' dice el "
-                    "product manager. '¿Podemos "
-                    "agregar eso? Esta historia "
-                    "falla si la vista móvil está "
-                    "rota.' '¿Cuál es el caso "
-                    "borde cuando el usuario no "
-                    "tiene conexión a internet?' "
-                    "pregunta Maria. 'Buen "
-                    "punto,' dice el product "
-                    "manager. 'También "
-                    "necesitamos agregar eso. ¿Y "
-                    "cuál es el escenario cuando "
-                    "el usuario ya está "
-                    "autenticado? ¿Los criterios "
-                    "de aceptación cubren eso?' "
-                    "'No,' dice el product "
-                    "manager. 'Voy a actualizar "
-                    "el ticket antes de que "
-                    "empiece el sprint.'",
                     "options": {
                         "options": [
                             {
@@ -18366,7 +18021,7 @@ DATA["Backlog Refinement"] = {
     ],
     "Splitting stories": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "split",
             "content": "split (a story)",
             "correct_answer": "understood",
@@ -18391,7 +18046,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "chunk",
             "content": "chunk",
             "correct_answer": "understood",
@@ -18415,7 +18070,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "independent",
             "content": "independent",
             "correct_answer": "understood",
@@ -18440,7 +18095,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "deliverable",
             "content": "deliverable",
             "correct_answer": "understood",
@@ -18463,7 +18118,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "vertical slice",
             "content": "vertical slice",
             "correct_answer": "understood",
@@ -18489,7 +18144,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "too broad",
             "content": "too broad",
             "correct_answer": "understood",
@@ -18514,7 +18169,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "scope",
             "content": "scope",
             "correct_answer": "understood",
@@ -18537,7 +18192,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Splitting stories: when and how to divide large stories",
             "content": "Use these phrases in backlog refinement to identify stories that need "
             "splitting and describe how to split them.",
@@ -18585,7 +18240,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This story is too _____. We need to split it.",
             "content": "This story is too broad. We need to split it.",
             "correct_answer": "broad",
@@ -18596,8 +18251,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'This story is too broad. We need to split it.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "This story is too broad. We need to split it.",
             "correct_answer": "This story is too broad. We need to split it.",
             "order_index": 10,
@@ -18605,7 +18259,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "I think this is _____ one story.",
             "content": None,
             "correct_answer": "b",
@@ -18631,7 +18285,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: split this into the frontend and the "
             "backend",
             "content": None,
@@ -18659,7 +18313,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "The _____ of this story is too large for one sprint.",
             "content": "The scope of this story is too large for one sprint.",
             "correct_answer": "scope",
@@ -18672,7 +18326,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "Each story should be _____.",
             "content": "Each story should be independent.",
             "correct_answer": "independent",
@@ -18681,7 +18335,7 @@ DATA["Backlog Refinement"] = {
             "translations": {"es": {"question": "Each story should be _____."}},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'Can we deliver the first story without the second?'",
             "content": "Can we deliver the first story without the second?",
             "correct_answer": "Can we deliver the first story without the second?",
@@ -18690,7 +18344,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "The first chunk is a _____ on its own.",
             "content": None,
             "correct_answer": "c",
@@ -18716,7 +18370,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: does this split make sense",
             "content": None,
             "correct_answer": "Does this split make sense?",
@@ -18730,7 +18384,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "We can deliver this in two _____.",
             "content": "We can deliver this in two chunks.",
             "correct_answer": "chunks",
@@ -18739,9 +18393,7 @@ DATA["Backlog Refinement"] = {
             "translations": {"es": {"question": "We can deliver this in two _____."}},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'The first story covers the UI. The second story "
-            "covers the API.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "The first story covers the UI. The second story covers the API.",
             "correct_answer": "The first story covers the UI. The second story covers the API.",
             "order_index": 19,
@@ -18749,7 +18401,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I think we should to split this story into two.",
             "content": "I think we should split this story into two.",
             "correct_answer": "I think we should split this story into two.",
@@ -18758,7 +18410,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'The scope of this story is too large for one sprint.'",
             "content": "The scope of this story is too large for one sprint.",
             "correct_answer": "The scope of this story is too large for one sprint.",
@@ -18767,7 +18419,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I think we should split this into two vertical _____.",
             "content": "I think we should split this into two vertical slices.",
             "correct_answer": "slices",
@@ -18780,7 +18432,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "The first _____ is a deliverable on its own.",
             "content": "The first chunk is a deliverable on its own.",
             "correct_answer": "chunk",
@@ -18791,7 +18443,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Suggest a split: 'This story is large. It covers the frontend and the "
             "backend.'",
             "content": None,
@@ -18808,7 +18460,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: each story should be independent",
             "content": None,
             "correct_answer": "Each story should be independent.",
@@ -18822,7 +18474,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "The scope of this stories is too large for one sprint.",
             "content": "The scope of this story is too large for one sprint.",
             "correct_answer": "The scope of this story is too large for one sprint.",
@@ -18831,9 +18483,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I think we should split this into two vertical "
-            "slices. Does this split make sense?'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I think we should split this into two vertical slices. Does this split "
             "make sense?",
             "correct_answer": "I think we should split this into two vertical slices. Does this "
@@ -18843,7 +18493,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to splitting stories?",
             "content": "split, chunk, deliverable, retrospective",
             "correct_answer": "retrospective",
@@ -18858,7 +18508,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -18876,7 +18526,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about the story splitting conversation?",
             "content": "The team is reviewing a large story about a new user profile page. 'The "
             "scope of this story is too large for one sprint,' Carlos says. 'It covers "
@@ -18909,26 +18559,6 @@ DATA["Backlog Refinement"] = {
                 "es": {
                     "question": "¿Qué es verdad sobre la conversación de "
                     "división de historias?",
-                    "content": "El equipo está revisando una historia "
-                    "grande sobre una nueva página de perfil de "
-                    "usuario. 'El alcance de esta historia es "
-                    "demasiado grande para un sprint,' dice "
-                    "Carlos. 'Cubre la UI, la API y los cambios "
-                    "en la base de datos. Creo que esto es más "
-                    "de una historia.' 'De acuerdo,' dice Ana. "
-                    "'Creo que deberíamos dividirla en tres "
-                    "cortes verticales. La primera historia "
-                    "cubre la UI. La segunda cubre la API. La "
-                    "tercera cubre los cambios en la base de "
-                    "datos.' '¿Tiene sentido esta división?' "
-                    "pregunta el scrum master. 'Sí,' dice Maria. "
-                    "'Cada historia es independiente. Podemos "
-                    "entregar la primera historia sin la "
-                    "segunda. La historia de UI es un entregable "
-                    "por sí sola, podemos mostrársela a los "
-                    "stakeholders con datos de prueba.' 'De "
-                    "acuerdo,' dice Carlos. 'Y podemos entregar "
-                    "los trozos en sprints separados.'",
                     "options": {
                         "options": [
                             {
@@ -18961,7 +18591,7 @@ DATA["Backlog Refinement"] = {
     ],
     "Estimating complexity": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "straightforward",
             "content": "straightforward",
             "correct_answer": "understood",
@@ -18986,7 +18616,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "complex",
             "content": "complex",
             "correct_answer": "understood",
@@ -19009,7 +18639,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "effort",
             "content": "effort",
             "correct_answer": "understood",
@@ -19034,7 +18664,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "risky",
             "content": "risky",
             "correct_answer": "understood",
@@ -19059,7 +18689,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "comparable",
             "content": "comparable",
             "correct_answer": "understood",
@@ -19084,7 +18714,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "trivial",
             "content": "trivial",
             "correct_answer": "understood",
@@ -19107,7 +18737,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "uncertain",
             "content": "uncertain",
             "correct_answer": "understood",
@@ -19130,7 +18760,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Comparatives and superlatives for estimation",
             "content": "Use comparatives to compare two stories and superlatives to compare "
             "one story to all others.",
@@ -19193,7 +18823,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This story is more _____ than the last one.",
             "content": "This story is more complex than the last one.",
             "correct_answer": "complex",
@@ -19204,8 +18834,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'This is the most complex story in the backlog.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "This is the most complex story in the backlog.",
             "correct_answer": "This is the most complex story in the backlog.",
             "order_index": 10,
@@ -19213,7 +18842,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "This story is _____ than it looks.",
             "content": None,
             "correct_answer": "b",
@@ -19239,7 +18868,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: most straightforward ticket we "
             "have",
             "content": None,
@@ -19265,7 +18894,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This story requires more _____ than we thought.",
             "content": "This story requires more effort than we thought.",
             "correct_answer": "effort",
@@ -19276,7 +18905,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "This story is _____ to the one we did in sprint 9.",
             "content": "This story is comparable to the one we did in sprint 9.",
             "correct_answer": "comparable",
@@ -19287,7 +18916,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'This is the least risky story this sprint.'",
             "content": "This is the least risky story this sprint.",
             "correct_answer": "This is the least risky story this sprint.",
@@ -19296,7 +18925,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "This story is _____ than the payment feature.",
             "content": None,
             "correct_answer": "b",
@@ -19322,7 +18951,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: more complex than the last one",
             "content": None,
             "correct_answer": "This story is more complex than the last one.",
@@ -19348,7 +18977,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This is the most _____ story in the sprint.",
             "content": "This is the most uncertain story in the sprint.",
             "correct_answer": "uncertain",
@@ -19359,9 +18988,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'This story is more straightforward than the "
-            "login feature.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "This story is more straightforward than the login feature.",
             "correct_answer": "This story is more straightforward than the login feature.",
             "order_index": 19,
@@ -19369,7 +18996,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "This is the most riskiest story in the backlog.",
             "content": "This is the riskiest story in the backlog.",
             "correct_answer": "This is the riskiest story in the backlog.",
@@ -19378,7 +19005,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'This story requires more effort than we thought.'",
             "content": "This story requires more effort than we thought.",
             "correct_answer": "This story requires more effort than we thought.",
@@ -19387,7 +19014,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This is the _____ story in the sprint. It is a one.",
             "content": "This is the simplest story in the sprint. It is a one.",
             "correct_answer": "simplest",
@@ -19400,7 +19027,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "This story is _____ than it looks.",
             "content": "This story is riskier than it looks.",
             "correct_answer": "riskier",
@@ -19409,7 +19036,7 @@ DATA["Backlog Refinement"] = {
             "translations": {"es": {"question": "This story is _____ than it looks."}},
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Use a superlative: 'This story is complex. The payment story is more "
             "complex.'",
             "content": None,
@@ -19425,7 +19052,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: comparable to the story we did "
             "in sprint 9",
             "content": None,
@@ -19455,7 +19082,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "This story is more straightforwarder than the last one.",
             "content": "This story is more straightforward than the last one.",
             "correct_answer": "This story is more straightforward than the last one.",
@@ -19464,9 +19091,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'This is the most complex story in the backlog. "
-            "It is riskier than it looks.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "This is the most complex story in the backlog. It is riskier than it "
             "looks.",
             "correct_answer": "This is the most complex story in the backlog. It is riskier "
@@ -19476,7 +19101,7 @@ DATA["Backlog Refinement"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT describe complexity?",
             "content": "complex, straightforward, risky, blocked",
             "correct_answer": "blocked",
@@ -19490,7 +19115,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -19508,7 +19133,7 @@ DATA["Backlog Refinement"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about the estimation session?",
             "content": "The team is estimating four stories in backlog refinement. The first "
             "story is about adding a tooltip to the dashboard. 'This is the most "
@@ -19544,27 +19169,6 @@ DATA["Backlog Refinement"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué es verdad sobre la sesión de estimación?",
-                    "content": "El equipo está estimando cuatro "
-                    "historias en el backlog refinement. La "
-                    "primera historia es sobre agregar un "
-                    "tooltip al dashboard. 'Este es el "
-                    "ticket más sencillo que tenemos,' dice "
-                    "Carlos. 'Creo que es un uno.' La "
-                    "segunda historia es sobre integrar un "
-                    "nuevo proveedor de pagos. 'Esta es la "
-                    "historia más compleja del backlog,' "
-                    "dice Ana. 'Es más arriesgada de lo que "
-                    "parece. Hay muchos casos borde. Creo "
-                    "que es un ocho.' La tercera historia es "
-                    "comparable a algo que el equipo hizo en "
-                    "el sprint 9. 'Esta requiere menos "
-                    "esfuerzo que la historia de pagos,' "
-                    "dice Maria. 'Es más sencilla. Creo que "
-                    "es un tres.' La cuarta historia tiene "
-                    "requisitos poco claros. 'Esta es la "
-                    "historia más incierta de este sprint,' "
-                    "dice Carlos. 'Creo que necesitamos más "
-                    "información antes de estimarla.'",
                     "options": {
                         "options": [
                             {
@@ -19616,7 +19220,7 @@ DATA["Backlog Refinement"] = {
 DATA["Feedback"] = {
     "Giving feedback on a PR": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "extract",
             "content": "extract",
             "correct_answer": "understood",
@@ -19639,7 +19243,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "rename",
             "content": "rename",
             "correct_answer": "understood",
@@ -19662,7 +19266,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "cleaner",
             "content": "cleaner",
             "correct_answer": "understood",
@@ -19685,7 +19289,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "though",
             "content": "though",
             "correct_answer": "understood",
@@ -19713,7 +19317,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "unit test",
             "content": "unit test",
             "correct_answer": "understood",
@@ -19739,7 +19343,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "redundant",
             "content": "redundant",
             "correct_answer": "understood",
@@ -19762,7 +19366,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "consistent",
             "content": "consistent",
             "correct_answer": "understood",
@@ -19791,7 +19395,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Giving feedback on a PR: should, could, have to, can",
             "content": "Use different modal verbs to signal how important your feedback is.",
             "correct_answer": "understood",
@@ -19833,7 +19437,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "You _____ extract this into a helper function.",
             "content": "You should extract this into a helper function.",
             "correct_answer": "should",
@@ -19844,9 +19448,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'You should extract this into a helper "
-            "function.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "You should extract this into a helper function.",
             "correct_answer": "You should extract this into a helper function.",
             "order_index": 10,
@@ -19854,7 +19456,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "This _____ be cleaner. Can you refactor it?",
             "content": None,
             "correct_answer": "b",
@@ -19880,7 +19482,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: can you rename this variable, "
             "it is not clear",
             "content": None,
@@ -19908,7 +19510,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "You have to add a _____ test for this.",
             "content": "You have to add a unit test for this.",
             "correct_answer": "unit",
@@ -19919,7 +19521,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "This looks good. You _____ simplify this part though.",
             "content": "This looks good. You could simplify this part though.",
             "correct_answer": "could",
@@ -19932,7 +19534,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'You have to fix this before we merge.'",
             "content": "You have to fix this before we merge.",
             "correct_answer": "You have to fix this before we merge.",
@@ -19941,7 +19543,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "You _____ remove this function. It is redundant.",
             "content": None,
             "correct_answer": "b",
@@ -19967,7 +19569,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: this looks good, you could "
             "simplify this part though",
             "content": None,
@@ -19995,7 +19597,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This naming is not _____ with the rest of the codebase.",
             "content": "This naming is not consistent with the rest of the codebase.",
             "correct_answer": "consistent",
@@ -20009,8 +19611,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'You have to add a unit test for this.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "You have to add a unit test for this.",
             "correct_answer": "You have to add a unit test for this.",
             "order_index": 19,
@@ -20018,7 +19619,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "You should to extract this into a helper function.",
             "content": "You should extract this into a helper function.",
             "correct_answer": "You should extract this into a helper function.",
@@ -20027,7 +19628,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'This could be cleaner. You should rename this "
             "variable.'",
             "content": "This could be cleaner. You should rename this variable.",
@@ -20037,7 +19638,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "Great work overall. You _____ add a unit test though.",
             "content": "Great work overall. You should add a unit test though.",
             "correct_answer": "should",
@@ -20050,7 +19651,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "You have to _____ this before we merge.",
             "content": "You have to fix this before we merge.",
             "correct_answer": "fix",
@@ -20061,7 +19662,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Write this as PR feedback: 'This function is redundant.'",
             "content": None,
             "correct_answer": "You should remove this function. It is redundant.",
@@ -20075,7 +19676,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: you have to fix this before we "
             "merge",
             "content": None,
@@ -20093,7 +19694,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "This could to be cleaner.",
             "content": "This could be cleaner.",
             "correct_answer": "This could be cleaner.",
@@ -20102,9 +19703,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'Great work overall. You should add a unit test "
-            "though.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Great work overall. You should add a unit test though.",
             "correct_answer": "Great work overall. You should add a unit test though.",
             "order_index": 27,
@@ -20112,7 +19711,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to PR feedback actions?",
             "content": "extract, rename, simplify, deploy",
             "correct_answer": "deploy",
@@ -20127,7 +19726,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each modal verb to its strength.",
             "content": None,
             "correct_answer": "understood",
@@ -20145,7 +19744,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about Ana's PR review?",
             "content": "Ana is reviewing Carlos's PR. She writes four comments. First: "
             "'This function is too long. You should extract this logic into a "
@@ -20176,24 +19775,6 @@ DATA["Feedback"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué es verdad sobre la revisión de PR de Ana?",
-                    "content": "Ana está revisando la PR de Carlos. "
-                    "Escribe cuatro comentarios. Primero: "
-                    "'Esta función es demasiado larga. "
-                    "Deberías extraer esta lógica en una "
-                    "función auxiliar.' Segundo: '¿Puedes "
-                    "renombrar esta variable? userX no es "
-                    "claro. Deberías usar algo más "
-                    "descriptivo.' Tercero: 'Esto se ve "
-                    "bien en general. Podrías simplificar "
-                    "esta parte, aunque hay tres líneas "
-                    "que hacen lo mismo.' Cuarto: 'Tienes "
-                    "que agregar una prueba unitaria para "
-                    "esta función antes de hacer el merge. "
-                    "Este es un requisito para todas las "
-                    "funciones nuevas.' Carlos lee los "
-                    "comentarios. Está de acuerdo con tres "
-                    "de ellos. Tiene una pregunta sobre el "
-                    "cuarto.",
                     "options": {
                         "options": [
                             {
@@ -20227,10 +19808,46 @@ DATA["Feedback"] = {
                 }
             },
         },
+        {
+            "order_index": 31.0,
+            "type": ExerciseType.DIALOG,
+            "question": "What does Alex say Jordan has to do?",
+            "correct_answer": "Add a unit test.",
+            "options": {
+                "speakers": ["Alex", "Jordan"],
+                "lines": [
+                    {
+                        "speaker": "Alex",
+                        "text": "I reviewed your PR. The logic looks "
+                        "good. You should extract this into a "
+                        "helper function though.",
+                    },
+                    {"speaker": "Jordan", "text": "OK. Should I do that now?"},
+                    {
+                        "speaker": "Alex",
+                        "text": "Yes. You also have to add a unit test "
+                        "for this function. That is a "
+                        "requirement.",
+                    },
+                    {
+                        "speaker": "Jordan",
+                        "text": "I am going to address that in the next commit.",
+                    },
+                ],
+                "options": [
+                    {"key": "a", "text": "Add a unit test."},
+                    {"key": "b", "text": "Rename a variable."},
+                    {"key": "c", "text": "Rewrite the function."},
+                ],
+            },
+            "translations": {
+                "es": {"question": "¿Qué dice Alex que Jordan tiene que hacer?"}
+            },
+        },
     ],
     "Receiving feedback without shutting down": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "acknowledge",
             "content": "acknowledge",
             "correct_answer": "understood",
@@ -20259,7 +19876,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "clarify",
             "content": "clarify",
             "correct_answer": "understood",
@@ -20282,7 +19899,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "rewrite",
             "content": "rewrite",
             "correct_answer": "understood",
@@ -20305,7 +19922,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "defensive",
             "content": "defensive",
             "correct_answer": "understood",
@@ -20338,7 +19955,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "priority",
             "content": "priority",
             "correct_answer": "understood",
@@ -20361,7 +19978,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "follow up",
             "content": "follow up",
             "correct_answer": "understood",
@@ -20384,7 +20001,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "address",
             "content": "address (feedback)",
             "correct_answer": "understood",
@@ -20407,7 +20024,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Receiving feedback: acknowledging, clarifying, and responding",
             "content": "Use these phrases to respond to feedback "
             "professionally without getting defensive.",
@@ -20454,7 +20071,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I _____. Thank you for the feedback.",
             "content": "I understand. Thank you for the feedback.",
             "correct_answer": "understand",
@@ -20465,9 +20082,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I understand. Thank you for "
-            "the feedback.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I understand. Thank you for the feedback.",
             "correct_answer": "I understand. Thank you for the feedback.",
             "order_index": 10,
@@ -20475,7 +20090,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Could you _____ what you mean by cleaner?",
             "content": None,
             "correct_answer": "a",
@@ -20501,7 +20116,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: could you "
             "give me an example of what you mean",
             "content": None,
@@ -20532,7 +20147,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "Should I fix this _____ or after the PR is approved?",
             "content": "Should I fix this now or after the PR is approved?",
             "correct_answer": "now",
@@ -20545,7 +20160,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "Do I have to _____ the whole function or just this part?",
             "content": "Do I have to rewrite the whole function or just this part?",
             "correct_answer": "rewrite",
@@ -20561,7 +20176,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'I see what you mean. I am going to fix that.'",
             "content": "I see what you mean. I am going to fix that.",
             "correct_answer": "I see what you mean. I am going to fix that.",
@@ -20570,7 +20185,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Should I _____ a new ticket for this?",
             "content": None,
             "correct_answer": "c",
@@ -20596,7 +20211,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: I am going to "
             "address this in the next commit",
             "content": None,
@@ -20627,7 +20242,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I am not sure I _____. Could you explain that?",
             "content": "I am not sure I understand. Could you explain that?",
             "correct_answer": "understand",
@@ -20638,9 +20253,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'Could you give me an example "
-            "of what you mean?'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Could you give me an example of what you mean?",
             "correct_answer": "Could you give me an example of what you mean?",
             "order_index": 19,
@@ -20648,7 +20261,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "Could you to clarify what you mean?",
             "content": "Could you clarify what you mean?",
             "correct_answer": "Could you clarify what you mean?",
@@ -20657,7 +20270,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'Should I fix this now or is it low priority?'",
             "content": "Should I fix this now or is it low priority?",
             "correct_answer": "Should I fix this now or is it low priority?",
@@ -20666,7 +20279,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "That makes _____. I am going to fix that.",
             "content": "That makes sense. I am going to fix that.",
             "correct_answer": "sense",
@@ -20677,7 +20290,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "Should I _____ a ticket to follow up on this?",
             "content": "Should I open a ticket to follow up on this?",
             "correct_answer": "open",
@@ -20688,7 +20301,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Ask for clarification politely: 'I do not "
             "understand the feedback.'",
             "content": None,
@@ -20706,7 +20319,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: do I have to "
             "rewrite the whole function",
             "content": None,
@@ -20735,7 +20348,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I am going to address this on the next commit.",
             "content": "I am going to address this in the next commit.",
             "correct_answer": "I am going to address this in the next commit.",
@@ -20744,9 +20357,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'Do I have to rewrite the "
-            "whole function or just this part?'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Do I have to rewrite the whole function or just this part?",
             "correct_answer": "Do I have to rewrite the whole function or "
             "just this part?",
@@ -20755,7 +20366,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to responding to feedback?",
             "content": "acknowledge, clarify, address, estimate",
             "correct_answer": "estimate",
@@ -20772,7 +20383,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -20793,7 +20404,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about Carlos's response to the feedback?",
             "content": "Carlos is in a code review meeting with his tech "
             "lead. The tech lead says the authentication "
@@ -20832,51 +20443,6 @@ DATA["Feedback"] = {
                     "sobre la respuesta "
                     "de Carlos al "
                     "feedback?",
-                    "content": "Carlos está en una "
-                    "reunión de revisión "
-                    "de código con su "
-                    "tech lead. El tech "
-                    "lead dice que la "
-                    "función de "
-                    "autenticación es "
-                    "demasiado compleja y "
-                    "no es consistente "
-                    "con el resto del "
-                    "código. Carlos "
-                    "escucha. 'Entiendo "
-                    "lo que quieres "
-                    "decir,' dice. "
-                    "'¿Podrías darme un "
-                    "ejemplo de lo que "
-                    "quieres decir con "
-                    "consistente? Quiero "
-                    "asegurarme de "
-                    "entender.' El tech "
-                    "lead le muestra un "
-                    "ejemplo. 'Tiene "
-                    "sentido,' dice "
-                    "Carlos. '¿Debo "
-                    "arreglarlo ahora o "
-                    "después de que se "
-                    "apruebe la PR?' "
-                    "'Arréglalo antes del "
-                    "merge,' dice el tech "
-                    "lead. '¿Tengo que "
-                    "reescribir toda la "
-                    "función o solo la "
-                    "parte de "
-                    "validación?' 'Solo "
-                    "la parte de "
-                    "validación,' dice el "
-                    "tech lead. 'OK. Voy "
-                    "a atender esto en el "
-                    "próximo commit. "
-                    "¿Debo abrir un "
-                    "ticket para hacer "
-                    "seguimiento?' 'No, "
-                    "solo arréglalo en "
-                    "esta PR,' dice el "
-                    "tech lead.",
                     "options": {
                         "options": [
                             {
@@ -20909,10 +20475,61 @@ DATA["Feedback"] = {
                 }
             },
         },
+        {
+            "order_index": 31.0,
+            "type": ExerciseType.DIALOG,
+            "question": "What does Jordan do when they receive the feedback?",
+            "correct_answer": "They ask for clarification.",
+            "options": {
+                "speakers": ["Alex", "Jordan"],
+                "lines": [
+                    {
+                        "speaker": "Alex",
+                        "text": "Your authentication "
+                        "function is not "
+                        "consistent with the "
+                        "rest of the "
+                        "codebase.",
+                    },
+                    {
+                        "speaker": "Jordan",
+                        "text": "I see. Could you clarify what you mean by consistent?",
+                    },
+                    {
+                        "speaker": "Alex",
+                        "text": "Sure. The function "
+                        "should follow the "
+                        "same pattern as the "
+                        "user module.",
+                    },
+                    {
+                        "speaker": "Jordan",
+                        "text": "That makes sense. Do "
+                        "I have to rewrite the "
+                        "whole function?",
+                    },
+                    {
+                        "speaker": "Alex",
+                        "text": "No, just this part. "
+                        "You can address it in "
+                        "the next commit.",
+                    },
+                    {"speaker": "Jordan", "text": "OK. I am going to fix that today."},
+                ],
+                "options": [
+                    {"key": "a", "text": "They ask for clarification."},
+                    {"key": "b", "text": "They get defensive and disagree."},
+                    {"key": "c", "text": "They ignore the feedback."},
+                ],
+            },
+            "translations": {
+                "es": {"question": "¿Qué hace Jordan cuando recibe el feedback?"}
+            },
+        },
     ],
     "Giving feedback in a 1-1": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "struggle with",
             "content": "struggle with",
             "correct_answer": "understood",
@@ -20935,7 +20552,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "work on",
             "content": "work on",
             "correct_answer": "understood",
@@ -20958,7 +20575,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "could have",
             "content": "could have",
             "correct_answer": "understood",
@@ -20984,7 +20601,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "get better at",
             "content": "get better at",
             "correct_answer": "understood",
@@ -21007,7 +20624,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "request",
             "content": "request",
             "correct_answer": "understood",
@@ -21030,7 +20647,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "honest",
             "content": "honest",
             "correct_answer": "understood",
@@ -21053,7 +20670,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "goal",
             "content": "goal",
             "correct_answer": "understood",
@@ -21076,7 +20693,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Giving feedback in a 1-1: talking about your own work honestly",
             "content": "Use these phrases in a 1-1 to reflect on your own performance and "
             "ask for support.",
@@ -21118,7 +20735,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I think I _____ with estimation.",
             "content": "I think I struggle with estimation.",
             "correct_answer": "struggle",
@@ -21127,9 +20744,7 @@ DATA["Feedback"] = {
             "translations": {"es": {"question": "I think I _____ with estimation."}},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I think I should work on my estimation "
-            "skills.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I think I should work on my estimation skills.",
             "correct_answer": "I think I should work on my estimation skills.",
             "order_index": 10,
@@ -21137,7 +20752,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "I _____ have communicated better with the design team.",
             "content": None,
             "correct_answer": "b",
@@ -21164,7 +20779,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: my goal is to improve my code "
             "review skills",
             "content": None,
@@ -21192,7 +20807,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I think I have to get _____ at writing tests.",
             "content": "I think I have to get better at writing tests.",
             "correct_answer": "better",
@@ -21203,7 +20818,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "_____ you give me more feedback on my PRs?",
             "content": "Could you give me more feedback on my PRs?",
             "correct_answer": "Could",
@@ -21214,7 +20829,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'I could have communicated better with the design "
             "team.'",
             "content": "I could have communicated better with the design team.",
@@ -21224,7 +20839,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Should I take on more _____ stories to improve?",
             "content": None,
             "correct_answer": "c",
@@ -21250,7 +20865,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: I think I should work on my "
             "estimation skills",
             "content": None,
@@ -21278,7 +20893,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I want to be _____ about what I find difficult.",
             "content": "I want to be honest about what I find difficult.",
             "correct_answer": "honest",
@@ -21289,9 +20904,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I could have communicated better with the "
-            "design team.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I could have communicated better with the design team.",
             "correct_answer": "I could have communicated better with the design team.",
             "order_index": 19,
@@ -21299,7 +20912,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I think I have to got better at writing tests.",
             "content": "I think I have to get better at writing tests.",
             "correct_answer": "I think I have to get better at writing tests.",
@@ -21308,7 +20921,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'Could you give me more feedback on my PRs?'",
             "content": "Could you give me more feedback on my PRs?",
             "correct_answer": "Could you give me more feedback on my PRs?",
@@ -21317,7 +20930,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I am _____ of how I handled the deployment.",
             "content": "I am proud of how I handled the deployment.",
             "correct_answer": "proud",
@@ -21328,7 +20941,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "I think I _____ well in the sprint review.",
             "content": "I think I did well in the sprint review.",
             "correct_answer": "did",
@@ -21339,7 +20952,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Give honest 1-1 feedback and ask for help: 'My tests are not good "
             "enough.'",
             "content": None,
@@ -21356,7 +20969,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: could you help me with my "
             "estimation skills",
             "content": None,
@@ -21383,7 +20996,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I could have communicate better with the design team.",
             "content": "I could have communicated better with the design team.",
             "correct_answer": "I could have communicated better with the design team.",
@@ -21392,9 +21005,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'My goal is to improve my code review skills. "
-            "Could you give me more feedback on my PRs?'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "My goal is to improve my code review skills. Could you give me "
             "more feedback on my PRs?",
             "correct_answer": "My goal is to improve my code review skills. Could you give "
@@ -21404,7 +21015,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which phrase does NOT relate to personal development?",
             "content": "struggle with, get better at, work on, split",
             "correct_answer": "split",
@@ -21421,7 +21032,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each phrase to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -21442,7 +21053,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about Maria's 1-1?",
             "content": "Maria is in her monthly 1-1 with her engineering manager. 'How do "
             "you think the sprint went?' he asks. 'I think I did well in the "
@@ -21474,29 +21085,6 @@ DATA["Feedback"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué es verdad sobre la 1-1 de Maria?",
-                    "content": "Maria está en su 1-1 mensual con su "
-                    "manager de ingeniería. '¿Cómo crees "
-                    "que fue el sprint?' pregunta él. "
-                    "'Creo que lo hice bien en la sprint "
-                    "review,' dice Maria. 'Estoy "
-                    "orgullosa de cómo presenté la nueva "
-                    "funcionalidad. Pero quiero ser "
-                    "honesta: creo que tengo dificultades "
-                    "con la estimación. Subestimé dos "
-                    "historias este sprint. Podría haber "
-                    "pedido ayuda antes.' '¿Qué crees que "
-                    "deberías hacer al respecto?' "
-                    "pregunta su manager. 'Creo que "
-                    "debería trabajar en desglosar "
-                    "historias complejas antes de "
-                    "estimarlas. Mi objetivo es mejorar "
-                    "mis habilidades de estimación antes "
-                    "de que termine el trimestre. "
-                    "¿Podrías darme más feedback sobre "
-                    "mis estimaciones en la planning? ¿Y "
-                    "debería tomar más historias "
-                    "complejas para mejorar?' 'Sí,' dice "
-                    "él. 'Ese es un buen plan.'",
                     "options": {
                         "options": [
                             {"key": "a", "text": "Solo habla de lo que salió bien."},
@@ -21523,7 +21111,7 @@ DATA["Feedback"] = {
     ],
     "Giving feedback to a colleague politely": [
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "raise",
             "content": "raise (a concern)",
             "correct_answer": "understood",
@@ -21553,7 +21141,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "agree on",
             "content": "agree on",
             "correct_answer": "understood",
@@ -21576,7 +21164,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "causing",
             "content": "causing",
             "correct_answer": "understood",
@@ -21599,7 +21187,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "earlier",
             "content": "earlier",
             "correct_answer": "understood",
@@ -21633,7 +21221,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "available",
             "content": "available",
             "correct_answer": "understood",
@@ -21664,7 +21252,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "impact",
             "content": "impact",
             "correct_answer": "understood",
@@ -21697,7 +21285,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "vocabulary",
+            "type": ExerciseType.VOCABULARY,
             "question": "going forward",
             "content": "going forward",
             "correct_answer": "understood",
@@ -21727,7 +21315,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "theory",
+            "type": ExerciseType.THEORY,
             "question": "Giving feedback to a colleague: politely and "
             "without damaging the relationship",
             "content": "Use these phrases to raise concerns with a "
@@ -21787,7 +21375,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "I want to _____ something about our branching strategy.",
             "content": "I want to raise something about our branching strategy.",
             "correct_answer": "raise",
@@ -21803,9 +21391,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I think you should talk to the "
-            "product manager before starting this.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I think you should talk to the product manager "
             "before starting this.",
             "correct_answer": "I think you should talk to the product "
@@ -21815,7 +21401,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "Could we _____ on a branching strategy? It is "
             "causing conflicts.",
             "content": None,
@@ -21845,7 +21431,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: going forward "
             "I think we should communicate earlier",
             "content": None,
@@ -21875,7 +21461,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "This is _____ conflicts in the main branch.",
             "content": "This is causing conflicts in the main branch.",
             "correct_answer": "causing",
@@ -21886,7 +21472,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "You could ask for help _____. I am always available.",
             "content": "You could ask for help earlier. I am always available.",
             "correct_answer": "earlier",
@@ -21899,7 +21485,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'This is having an impact on the rest "
             "of the team.'",
             "content": "This is having an impact on the rest of the team.",
@@ -21909,7 +21495,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "multiple_choice",
+            "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "I think we _____ to communicate earlier when there "
             "is a blocker.",
             "content": None,
@@ -21939,7 +21525,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: I want to "
             "raise something about our branching strategy",
             "content": None,
@@ -21970,7 +21556,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "Going _____ I think we should agree on this as a team.",
             "content": "Going forward I think we should agree on this as a team.",
             "correct_answer": "forward",
@@ -21983,9 +21569,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'Could we agree on a branching "
-            "strategy? It is causing conflicts.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Could we agree on a branching strategy? It is "
             "causing conflicts.",
             "correct_answer": "Could we agree on a branching strategy? It "
@@ -21995,7 +21579,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "I think you should to talk to the product manager "
             "before starting this.",
             "content": "I think you should talk to the product manager "
@@ -22007,7 +21591,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "read_aloud",
+            "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: 'You could ask for help earlier. I am "
             "always available.'",
             "content": "You could ask for help earlier. I am always available.",
@@ -22017,7 +21601,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "fill_gap",
+            "type": ExerciseType.FILL_GAP,
             "question": "When this happens it _____ everyone down.",
             "content": "When this happens it slows everyone down.",
             "correct_answer": "slows",
@@ -22028,7 +21612,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "listen_and_fill_gap",
+            "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "This is having an _____ on the rest of the team.",
             "content": "This is having an impact on the rest of the team.",
             "correct_answer": "impact",
@@ -22039,7 +21623,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "sentence_transformation",
+            "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Give polite colleague feedback: 'We do not "
             "communicate blockers early enough.'",
             "content": None,
@@ -22059,7 +21643,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reorder_words",
+            "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: this is having "
             "an impact on the rest of the team",
             "content": None,
@@ -22091,7 +21675,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "error_correction",
+            "type": ExerciseType.ERROR_CORRECTION,
             "question": "Could we to agree on a branching strategy?",
             "content": "Could we agree on a branching strategy?",
             "correct_answer": "Could we agree on a branching strategy?",
@@ -22100,10 +21684,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "listen_and_repeat",
-            "question": "Listen and repeat: 'I want to raise something. I "
-            "think we have to communicate earlier when there is "
-            "a blocker.'",
+            "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I want to raise something. I think we have to "
             "communicate earlier when there is a blocker.",
             "correct_answer": "I want to raise something. I think we have "
@@ -22114,7 +21695,7 @@ DATA["Feedback"] = {
             "translations": {},
         },
         {
-            "type": "odd_one_out",
+            "type": ExerciseType.ODD_ONE_OUT,
             "question": "Which word does NOT relate to giving feedback to a colleague?",
             "content": "raise, agree on, causing, estimate",
             "correct_answer": "estimate",
@@ -22131,7 +21712,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "matching",
+            "type": ExerciseType.MATCHING,
             "question": "Match each word to its meaning.",
             "content": None,
             "correct_answer": "understood",
@@ -22149,7 +21730,7 @@ DATA["Feedback"] = {
             },
         },
         {
-            "type": "reading",
+            "type": ExerciseType.READING,
             "question": "What is true about Ana's feedback to Carlos?",
             "content": "Ana wants to give Carlos some feedback. She finds a "
             "moment after the standup. 'I want to raise "
@@ -22185,58 +21766,6 @@ DATA["Feedback"] = {
             "translations": {
                 "es": {
                     "question": "¿Qué es verdad sobre el feedback de Ana a Carlos?",
-                    "content": "Ana quiere darle "
-                    "feedback a Carlos. "
-                    "Encuentra un momento "
-                    "después del standup. "
-                    "'Quiero plantear "
-                    "algo,' dice. 'Creo "
-                    "que tenemos que "
-                    "hablar sobre nuestra "
-                    "estrategia de "
-                    "branching. En los "
-                    "últimos dos sprints "
-                    "hubo muchos "
-                    "conflictos de merge. "
-                    "Creo que esto está "
-                    "causando problemas a "
-                    "todo el equipo.' "
-                    "Carlos escucha. "
-                    "'Estoy de acuerdo,' "
-                    "dice. '¿Qué "
-                    "sugieres?' "
-                    "'¿Podríamos ponernos "
-                    "de acuerdo en una "
-                    "estrategia antes de "
-                    "que empiece el "
-                    "próximo sprint?' dice "
-                    "Ana. 'De ahora en "
-                    "adelante creo que "
-                    "todos deberíamos "
-                    "hacer branch desde la "
-                    "misma base y "
-                    "comunicar cuando "
-                    "estamos trabajando en "
-                    "los mismos archivos.' "
-                    "'Tiene sentido,' dice "
-                    "Carlos. 'También "
-                    "quiero mencionar algo "
-                    "más. Cuando tienes un "
-                    "bloqueo, ¿podrías "
-                    "plantearlo antes? "
-                    "Creo que tenemos que "
-                    "comunicar los "
-                    "bloqueos tan pronto "
-                    "como aparecen. "
-                    "Podrías pedirme "
-                    "ayuda, siempre estoy "
-                    "disponible. Cuando "
-                    "comunicamos tarde "
-                    "tiene un impacto en "
-                    "todo el equipo.' "
-                    "'Tienes razón,' dice "
-                    "Carlos. 'Lo haré de "
-                    "ahora en adelante.'",
                     "options": {
                         "options": [
                             {
@@ -22278,18 +21807,15 @@ DATA["Feedback"] = {
     ],
 }
 
+
 # ---------------------------------------------------------------------------
 # Dialog exercises appended
 # ---------------------------------------------------------------------------
 
 DATA["Daily standup"]["Current tasks"].append(
     {
-        "order_index": 22.0,
-        "type": "dialog",
-        "question": "What is Jordan going to do after the review?",
         "correct_answer": "Start the new feature.",
         "options": {
-            "speakers": ["Alex", "Jordan"],
             "lines": [
                 {
                     "speaker": "Alex",
@@ -22307,127 +21833,13 @@ DATA["Daily standup"]["Current tasks"].append(
                 {"key": "b", "text": "Work on the login page."},
                 {"key": "c", "text": "Fix a blocker."},
             ],
+            "speakers": ["Alex", "Jordan"],
         },
+        "order_index": 22.0,
+        "question": "What is Jordan going to do after the review?",
         "translations": {
             "es": {"question": "¿Qué va a hacer Jordan después de la revisión?"}
         },
-    }
-)
-
-DATA["Sprint Review"]["Responding to stakeholder feedback"].append(
-    {
-        "order_index": 31.0,
-        "type": "dialog",
-        "question": "Why was the feature delayed?",
-        "correct_answer": "There was a performance issue.",
-        "options": {
-            "speakers": ["Stakeholder", "Dev"],
-            "lines": [
-                {
-                    "speaker": "Stakeholder",
-                    "text": "Can you explain why this feature was delayed?",
-                },
-                {
-                    "speaker": "Dev",
-                    "text": "Yes. We found a performance issue at the end of the sprint. We fixed it, "
-                    "but it took more time than we estimated.",
-                },
-                {
-                    "speaker": "Stakeholder",
-                    "text": "I see. Will it be ready for production next week?",
-                },
-                {
-                    "speaker": "Dev",
-                    "text": "Yes. We are planning to deploy it on Thursday.",
-                },
-            ],
-            "options": [
-                {"key": "a", "text": "There was a performance issue."},
-                {"key": "b", "text": "The stakeholder requested changes."},
-                {"key": "c", "text": "The team ran out of time."},
-            ],
-        },
-        "translations": {"es": {"question": "¿Por qué se retrasó la funcionalidad?"}},
-    }
-)
-
-DATA["Feedback"]["Giving feedback on a PR"].append(
-    {
-        "order_index": 31.0,
-        "type": "dialog",
-        "question": "What does Alex say Jordan has to do?",
-        "correct_answer": "Add a unit test.",
-        "options": {
-            "speakers": ["Alex", "Jordan"],
-            "lines": [
-                {
-                    "speaker": "Alex",
-                    "text": "I reviewed your PR. The logic looks good. You should extract this into a "
-                    "helper function though.",
-                },
-                {"speaker": "Jordan", "text": "OK. Should I do that now?"},
-                {
-                    "speaker": "Alex",
-                    "text": "Yes. You also have to add a unit test for this function. That is a "
-                    "requirement.",
-                },
-                {
-                    "speaker": "Jordan",
-                    "text": "I am going to address that in the next commit.",
-                },
-            ],
-            "options": [
-                {"key": "a", "text": "Add a unit test."},
-                {"key": "b", "text": "Rename a variable."},
-                {"key": "c", "text": "Rewrite the function."},
-            ],
-        },
-        "translations": {
-            "es": {"question": "¿Qué dice Alex que Jordan tiene que hacer?"}
-        },
-    }
-)
-
-DATA["Feedback"]["Receiving feedback without shutting down"].append(
-    {
-        "order_index": 31.0,
-        "type": "dialog",
-        "question": "What does Jordan do when they receive the feedback?",
-        "correct_answer": "They ask for clarification.",
-        "options": {
-            "speakers": ["Alex", "Jordan"],
-            "lines": [
-                {
-                    "speaker": "Alex",
-                    "text": "Your authentication function is not consistent with the rest of the "
-                    "codebase.",
-                },
-                {
-                    "speaker": "Jordan",
-                    "text": "I see. Could you clarify what you mean by consistent?",
-                },
-                {
-                    "speaker": "Alex",
-                    "text": "Sure. The function should follow the same pattern as the user module.",
-                },
-                {
-                    "speaker": "Jordan",
-                    "text": "That makes sense. Do I have to rewrite the whole function?",
-                },
-                {
-                    "speaker": "Alex",
-                    "text": "No, just this part. You can address it in the next commit.",
-                },
-                {"speaker": "Jordan", "text": "OK. I am going to fix that today."},
-            ],
-            "options": [
-                {"key": "a", "text": "They ask for clarification."},
-                {"key": "b", "text": "They get defensive and disagree."},
-                {"key": "c", "text": "They ignore the feedback."},
-            ],
-        },
-        "translations": {
-            "es": {"question": "¿Qué hace Jordan cuando recibe el feedback?"}
-        },
+        "type": ExerciseType.DIALOG,
     }
 )
