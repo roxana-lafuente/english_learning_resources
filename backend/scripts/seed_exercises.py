@@ -51,14 +51,19 @@ TOPIC_BASE_DESCRIPTIONS: dict[str, str] = {
     "Daily standup": "Report your progress, plans, and blockers clearly.",
     "Making suggestions": "Propose ideas and offer suggestions politely and effectively.",
     "Sprint review": "Present sprint results and gather feedback from stakeholders.",
+    "Sprint Review": "Present completed work, explain decisions, and respond to stakeholder feedback confidently.",
     "Sprint planning": "Discuss goals, estimates, and priorities to kick off a sprint.",
+    "Sprint Planning": "Estimate stories, commit to scope, and clarify requirements before the sprint starts.",
     "Retrospective": "Reflect on what went well, what didn't, and what to improve next sprint.",
+    "Sprint Retrospective": "Reflect on what went well, what did not go well, and what the team will change next sprint.",
     "1:1 with manager": "Have productive one-on-ones: share updates, ask for feedback, and grow.",
     "Code review discussion": "Give and receive code review feedback professionally and constructively.",
     "Pair programming": "Collaborate effectively while writing code together with a colleague.",
     "Backlog grooming": "Clarify requirements, estimate effort, and align on scope before a sprint.",
+    "Backlog Refinement": "Clarify tickets, ask about acceptance criteria, split large stories, and estimate complexity.",
     "Technical writing": "Write clear commit messages, PR descriptions, and technical documentation.",
     "Talking about code": "Explain your code in English.",
+    "Feedback": "Give and receive feedback professionally in PRs, 1-1s, and with colleagues.",
 }
 
 TOPIC_DESCRIPTIONS_ES: dict[str, str] = {
@@ -68,14 +73,19 @@ TOPIC_DESCRIPTIONS_ES: dict[str, str] = {
     "Daily standup": "Comunica tu progreso, planes y bloqueos de forma clara.",
     "Making suggestions": "Propón ideas y haz sugerencias de manera educada y efectiva.",
     "Sprint review": "Presenta los resultados del sprint y recoge feedback de los stakeholders.",
+    "Sprint Review": "Presenta el trabajo completado, explica decisiones y responde al feedback de los stakeholders con confianza.",
     "Sprint planning": "Habla sobre objetivos, estimaciones y prioridades para iniciar un sprint.",
+    "Sprint Planning": "Estima historias, comprométete con el alcance y aclara los requisitos antes de que empiece el sprint.",
     "Retrospective": "Reflexiona sobre qué fue bien, qué no, y qué mejorar en el próximo sprint.",
+    "Sprint Retrospective": "Reflexiona sobre lo que salió bien, lo que no salió bien, y qué va a cambiar el equipo el próximo sprint.",
     "1:1 with manager": "Ten reuniones individuales productivas: comparte avances, pide feedback y crece.",
     "Code review discussion": "Da y recibe feedback de revisión de código de forma profesional y constructiva.",
     "Pair programming": "Colabora eficazmente mientras escribes código junto a un compañero.",
     "Backlog grooming": "Aclara requisitos, estima esfuerzo y alinea el alcance antes de un sprint.",
+    "Backlog Refinement": "Aclara tickets, pregunta sobre criterios de aceptación, divide historias grandes y estima la complejidad.",
     "Technical writing": "Escribe mensajes de commit, descripciones de PR y documentación técnica clara.",
     "Talking about code": "Explica tu código en inglés.",
+    "Feedback": "Da y recibe feedback de forma profesional en PRs, reuniones 1-1 y con tus compañeros.",
 }
 
 EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
