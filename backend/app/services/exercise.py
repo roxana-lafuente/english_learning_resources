@@ -241,15 +241,17 @@ def _validate_listen_and_type(user_answer: str, exercise: Exercise) -> bool:
 def _validate_reorder_words(user_answer: str, exercise: Exercise) -> bool:
     """
     User submits the sentence with words in the correct order as a plain string.
-    Collapse multiple spaces before comparing.
+    Collapse multiple spaces and strip trailing punctuation before comparing so
+    that word tiles without punctuation still match a correct_answer that ends
+    with a period or question mark.
     """
     assert exercise.correct_answer is not None
-    import re
 
-    def normalise_spaces(s: str) -> str:
-        return re.sub(r"\s+", " ", _normalise(s))
+    def normalise_reorder(s: str) -> str:
+        s = re.sub(r"\s+", " ", _normalise(s)).strip()
+        return re.sub(r"[.?!,;]+$", "", s).strip()
 
-    return normalise_spaces(user_answer) == normalise_spaces(exercise.correct_answer)
+    return normalise_reorder(user_answer) == normalise_reorder(exercise.correct_answer)
 
 
 def _validate_odd_one_out(user_answer: str, exercise: Exercise) -> bool:
@@ -308,15 +310,16 @@ def _validate_read_aloud(user_answer: str, exercise: Exercise) -> bool:
 def _validate_listen_and_reorder(user_answer: str, exercise: Exercise) -> bool:
     """
     User hears audio and reorders the displayed scrambled words.
-    Same normalisation as reorder_words: space-collapsed, case-insensitive.
+    Same normalisation as reorder_words: space-collapsed, case-insensitive,
+    trailing punctuation stripped.
     """
     assert exercise.correct_answer is not None
-    import re
 
-    def normalise_spaces(s: str) -> str:
-        return re.sub(r"\s+", " ", _normalise(s))
+    def normalise_reorder(s: str) -> str:
+        s = re.sub(r"\s+", " ", _normalise(s)).strip()
+        return re.sub(r"[.?!,;]+$", "", s).strip()
 
-    return normalise_spaces(user_answer) == normalise_spaces(exercise.correct_answer)
+    return normalise_reorder(user_answer) == normalise_reorder(exercise.correct_answer)
 
 
 def _validate_listen_and_fill_gap(user_answer: str, exercise: Exercise) -> bool:

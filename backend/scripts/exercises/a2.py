@@ -327,7 +327,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿En qué está trabajando Maria?",
-                        "content": "Buenos días. Este es un resumen del daily standup del equipo de checkout. Maria está trabajando en la nueva pantalla de pago. Está corrigiendo un bug en el formulario. Carlos está revisando dos pull requests. También está probando el nuevo modal. Ana no está trabajando en una nueva funcionalidad hoy. Está depurando un problema en el flujo de autenticación. Hay un bloqueo. Carlos está esperando una revisión del equipo de backend.",
                         "options": {
                             "options": [
                                 {
@@ -654,7 +653,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Qué va a abrir Maria?",
-                        "content": "Este es el standup del equipo de frontend. Hoy Maria va a terminar la pantalla de pago. También va a abrir un ticket para un nuevo bug. Carlos va a tomar dos nuevas historias del backlog. Va a empezar por la funcionalidad de búsqueda. Ana va a mover tres tickets a in review. El equipo va a hacer el deploy de la nueva versión el viernes. No hay bloqueos hoy.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "Un ticket para un nuevo bug"},
@@ -682,7 +680,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Con qué va a empezar Carlos?",
-                        "content": "Este es el standup del equipo de frontend. Hoy Maria va a terminar la pantalla de pago. También va a abrir un ticket para un nuevo bug. Carlos va a tomar dos nuevas historias del backlog. Va a empezar por la funcionalidad de búsqueda. Ana va a mover tres tickets a in review. El equipo va a hacer el deploy de la nueva versión el viernes. No hay bloqueos hoy.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "La funcionalidad de búsqueda"},
@@ -710,7 +707,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Cuándo va a hacer el deploy el equipo?",
-                        "content": "Este es el standup del equipo de frontend. Hoy Maria va a terminar la pantalla de pago. También va a abrir un ticket para un nuevo bug. Carlos va a tomar dos nuevas historias del backlog. Va a empezar por la funcionalidad de búsqueda. Ana va a mover tres tickets a in review. El equipo va a hacer el deploy de la nueva versión el viernes. No hay bloqueos hoy.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "El viernes"},
@@ -1107,7 +1103,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Por qué Ana no hizo el deploy a producción?",
-                        "content": "Ayer fue un día ocupado para el equipo. Maria terminó la nueva pantalla de pago. También corrigió dos bugs en el flujo de checkout. Carlos revisó tres pull requests y hizo merge de una. Encontró un bug en la navegación y abrió un ticket para ello. Ana desplegó la nueva funcionalidad de notificaciones en staging. No desplegó en producción. Hubo un problema. El script de deploy no funcionó. Ana lo arregló por la tarde.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "El script de deploy no funcionó"},
@@ -1608,7 +1603,6 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {
                     "es": {
                         "question": "¿Cuál es el problema al que se enfrenta Maria?",
-                        "content": "Buenos días. Este es el standup del equipo de backend. Carlos está trabajando en el ticket 54. Hay un bug en el código de autenticación y está trabajando en una solución. Maria está esperando una revisión del equipo de frontend. Está trabajando en la integración de la API. Hay un problema con la conexión a la base de datos. Ana está en una reunión con el equipo de producto ahora mismo. Va a unirse al standup en cinco minutos. Hay dos bloqueos en este sprint.",
                         "options": {
                             "options": [
                                 {"key": "a", "text": "Un problema con el ticket 54"},
@@ -1620,6 +1614,2216 @@ DATA: dict[str, dict[str, list[dict]]] = {
                                     "key": "c",
                                     "text": "Va a una reunión con el equipo de producto",
                                 },
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+    },
+    "Talking about your work": {
+        "Current project": [
+            {
+                "order_index": 0.5,
+                "type": ExerciseType.THEORY,
+                "question": "Was and were (past simple of 'to be')",
+                "content": "Use 'was' and 'were' to describe things that happened in the past.",
+                "options": {
+                    "table": [
+                        ["Subject", "Form", "Negative"],
+                        ["I", "was", "was not / wasn't"],
+                        ["You / We / They", "were", "were not / weren't"],
+                        ["He / She / It", "was", "was not / wasn't"],
+                    ],
+                    "examples": [
+                        {"sentence": "I was the developer on that project."},
+                        {"sentence": "We were a team of five."},
+                        {"sentence": "She was responsible for the backend."},
+                        {"sentence": "They were not ready for the release."},
+                        {"sentence": "Was the client happy with the result?"},
+                        {"sentence": "Were you on that project last year?"},
+                    ],
+                },
+                "translations": {
+                    "es": {
+                        "question": "Was y were (pasado simple de 'to be')",
+                        "content": "Usa 'was' y 'were' para describir cosas que ocurrieron en el pasado.",
+                        "options": {
+                            "table": [
+                                ["Sujeto", "Forma", "Negativo"],
+                                ["I", "was", "was not / wasn't"],
+                                ["You / We / They", "were", "were not / weren't"],
+                                ["He / She / It", "was", "was not / wasn't"],
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "platform",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "The system or product the team builds.",
+                    "example": "This platform is for e-commerce companies.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "plataforma",
+                            "meaning": "El sistema o producto que construye el equipo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "client",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "The company or person who uses the product.",
+                    "example": "Our client is a US fintech company.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "cliente",
+                            "meaning": "La empresa o persona que usa el producto.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I am working on a payment platform.",
+                "translations": {},
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I am working _____ a payment platform.",
+                "correct_answer": "on",
+                "explanation": 'Use "on" for projects and tasks: "working on a platform".',
+                "translations": {
+                    "es": {
+                        "question": "Estoy trabajando _____ una plataforma de pagos."
+                    },
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "stack",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "The technologies a team uses.",
+                    "example": "Our stack is React and Node.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "stack / tecnologías",
+                            "meaning": "Las tecnologías que usa un equipo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Our stack _____ React and Node.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "am"},
+                        {"key": "b", "text": "is"},
+                        {"key": "c", "text": "are"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": '"Stack" is a singular noun, so use "is".',
+                "translations": {
+                    "es": {
+                        "question": "Nuestro stack _____ React y Node.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "am"},
+                                {"key": "b", "text": "is"},
+                                {"key": "c", "text": "are"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "responsible for",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "What you own or manage.",
+                    "example": "I am responsible for the frontend.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "responsable de",
+                            "meaning": "Lo que posees o gestionas.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I am responsible _____ the frontend.",
+                "correct_answer": "for",
+                "explanation": 'The phrase is always "responsible for", not "responsible of".',
+                "translations": {
+                    "es": {"question": "Soy responsable _____ el frontend."},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "I am responsible _____ the frontend.",
+                "content": "I am responsible for the frontend.",
+                "correct_answer": "for",
+                "explanation": 'You hear "I am responsible for the frontend."',
+                "translations": {
+                    "es": {"question": "I am responsible _____ the frontend."},
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "My team _____ five developers.",
+                "correct_answer": "has",
+                "explanation": 'Use "has" with "my team" (singular subject) to describe its size.',
+                "translations": {
+                    "es": {"question": "Mi equipo _____ cinco desarrolladores."},
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "My team has five developers.",
+                "translations": {},
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "in charge of",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "Who leads or owns something.",
+                    "example": "She is in charge of the backend team.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "a cargo de / responsable de",
+                            "meaning": "Quién lidera o es responsable de algo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "She is in charge _____ the backend team.",
+                "correct_answer": "of",
+                "explanation": 'The phrase is always "in charge of".',
+                "translations": {
+                    "es": {"question": "Ella está a cargo _____ el equipo de backend."},
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "My team _____ on a fintech platform right now.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "worked"},
+                        {"key": "b", "text": "works"},
+                        {"key": "c", "text": "is working"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": '"Right now" signals present continuous. Use "is working" for what the team is doing at this moment.',
+                "translations": {
+                    "es": {
+                        "question": "Mi equipo _____ en una plataforma fintech ahora mismo.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "worked"},
+                                {"key": "b", "text": "works"},
+                                {"key": "c", "text": "is working"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "previously",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "Before the current project.",
+                    "example": "I previously worked on a logistics platform.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "anteriormente / antes",
+                            "meaning": "Antes del proyecto actual.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I previously _____ on a logistics platform.",
+                "correct_answer": "worked",
+                "explanation": '"Previously" signals the past, so use the past simple "worked".',
+                "translations": {
+                    "es": {
+                        "question": "Anteriormente _____ en una plataforma logística."
+                    },
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "I previously worked _____ a logistics platform.",
+                "content": "I previously worked on a logistics platform.",
+                "correct_answer": "on",
+                "explanation": 'You hear "I previously worked on a logistics platform."',
+                "translations": {
+                    "es": {
+                        "question": "I previously worked _____ a logistics platform."
+                    },
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "It _____ a platform for e-commerce companies.",
+                "correct_answer": "was",
+                "explanation": 'Use "was" (past of "is") to describe something that existed before.',
+                "translations": {
+                    "es": {
+                        "question": "Era _____ una plataforma para empresas de e-commerce."
+                    },
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I was responsible for the API.",
+                "translations": {},
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "It was a platform for e-commerce companies.",
+                "translations": {},
+            },
+            {
+                "order_index": 21.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I _____ responsible for the API in my previous project.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "am"},
+                        {"key": "b", "text": "was"},
+                        {"key": "c", "text": "is"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": '"My previous project" is in the past, so use "was".',
+                "translations": {
+                    "es": {
+                        "question": "Yo _____ responsable de la API en mi proyecto anterior.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "am"},
+                                {"key": "b", "text": "was"},
+                                {"key": "c", "text": "is"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 22.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: platform",
+                "options": {
+                    "words": ["working", "I", "a", "on", "am", "payment", "platform"]
+                },
+                "correct_answer": "I am working on a payment platform.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: platform"
+                    },
+                },
+            },
+            {
+                "order_index": 23.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: responsible",
+                "options": {
+                    "words": ["responsible", "I", "the", "am", "for", "frontend"]
+                },
+                "correct_answer": "I am responsible for the frontend.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: responsible"
+                    },
+                },
+            },
+            {
+                "order_index": 24.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: previously",
+                "options": {
+                    "words": [
+                        "worked",
+                        "I",
+                        "logistics",
+                        "previously",
+                        "a",
+                        "on",
+                        "platform",
+                    ]
+                },
+                "correct_answer": "I previously worked on a logistics platform.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: previously"
+                    },
+                },
+            },
+            {
+                "order_index": 25.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I am responsible of the frontend.",
+                "correct_answer": "I am responsible for the frontend.",
+                "explanation": 'The correct phrase is "responsible for", not "responsible of".',
+                "translations": {},
+            },
+            {
+                "order_index": 26.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "My team are five developers.",
+                "correct_answer": "My team has five developers.",
+                "explanation": 'Use "has" to describe the size of a team. "Are" is not used here.',
+                "translations": {},
+            },
+            {
+                "order_index": 27.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I previously work on a logistics platform.",
+                "correct_answer": "I previously worked on a logistics platform.",
+                "explanation": '"Previously" signals the past. Use the past simple "worked".',
+                "translations": {},
+            },
+            {
+                "order_index": 28.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Rewrite in the past simple.",
+                "content": "I work on the frontend.",
+                "correct_answer": "I worked on the frontend.",
+                "explanation": 'Change "work" to "worked" (past simple) to talk about a previous project.',
+                "translations": {
+                    "es": {"question": "Reescribe en pasado simple."},
+                },
+            },
+            {
+                "order_index": 29.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Rewrite in the past simple: in charge of",
+                "content": "I am in charge of the backend.",
+                "correct_answer": "I was in charge of the backend.",
+                "explanation": 'Change "am" to "was" (past of "am") to talk about a previous role.',
+                "translations": {
+                    "es": {"question": "Reescribe en pasado simple: in charge of"},
+                },
+            },
+            {
+                "order_index": 30.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentences out loud.",
+                "content": "I am working on a fintech platform. I am responsible for the frontend. My team has four developers.",
+                "correct_answer": "I am working on a fintech platform I am responsible for the frontend My team has four developers",
+                "translations": {
+                    "es": {"question": "Lee las oraciones en voz alta."},
+                },
+            },
+            {
+                "order_index": 31.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentences out loud: previously",
+                "content": "I previously worked on a logistics platform. I was in charge of the backend.",
+                "correct_answer": "I previously worked on a logistics platform I was in charge of the backend",
+                "translations": {
+                    "es": {"question": "Lee las oraciones en voz alta: previously"},
+                },
+            },
+            {
+                "order_index": 32.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which word is NOT used to describe a work context?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "project"},
+                        {"key": "b", "text": "platform"},
+                        {"key": "c", "text": "client"},
+                        {"key": "d", "text": "sprint"},
+                    ]
+                },
+                "correct_answer": "sprint",
+                "explanation": '"Project", "platform", and "client" describe the external work context. "Sprint" is an internal agile planning unit.',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué palabra NO se usa para describir un contexto de trabajo?"
+                    },
+                },
+            },
+            {
+                "order_index": 33.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each word with its meaning.",
+                "options": {
+                    "pairs": [
+                        {"left": "project", "right": "a piece of work"},
+                        {"left": "stack", "right": "technologies used"},
+                        {"left": "client", "right": "who uses the product"},
+                        {"left": "responsible for", "right": "what you own"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Empareja cada palabra con su significado."},
+                },
+            },
+            {
+                "order_index": 34.0,
+                "type": ExerciseType.READING,
+                "question": "What is Carlos working on right now?",
+                "content": "Hi, my name is Carlos. I am a frontend developer. I am working on a payment platform for a US fintech company. My team has six developers. I am responsible for the checkout flow. We use React and TypeScript. Previously I worked on a logistics platform. It was a project for a large retail company in Argentina. I was in charge of the mobile interface. That project had three frontend developers and two backend developers. Now I work with a bigger team and the stack is more complex.",
+                "options": {
+                    "options": [
+                        {
+                            "key": "a",
+                            "text": "A payment platform for a US fintech company",
+                        },
+                        {
+                            "key": "b",
+                            "text": "A logistics platform for a retail company in Argentina",
+                        },
+                        {"key": "c", "text": "The checkout flow"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Carlos says "I am working on a payment platform for a US fintech company."',
+                "translations": {
+                    "es": {
+                        "question": "¿En qué está trabajando Carlos ahora mismo?",
+                        "options": {
+                            "options": [
+                                {
+                                    "key": "a",
+                                    "text": "Una plataforma de pagos para una empresa fintech de EE. UU.",
+                                },
+                                {
+                                    "key": "b",
+                                    "text": "Una plataforma logística para una empresa de retail en Argentina",
+                                },
+                                {"key": "c", "text": "El flujo de checkout"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "Talking to colleagues": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "own",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To be responsible for a part of the system.",
+                    "example": "My team owns the payment service.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "ser dueño de / ser responsable de",
+                            "meaning": "Ser responsable de una parte del sistema.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "handle",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To manage or take care of something.",
+                    "example": "We handle all the API integrations.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "gestionar / encargarse de",
+                            "meaning": "Gestionar o encargarse de algo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "What does your team do?",
+                "translations": {},
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "We _____ the payment service.",
+                "correct_answer": "own",
+                "explanation": '"Own" means your team is responsible for that service.',
+                "translations": {
+                    "es": {"question": "Nosotros _____ el servicio de pagos."},
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "support",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To help or maintain something.",
+                    "example": "My team supports the mobile app.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "dar soporte / mantener",
+                            "meaning": "Ayudar o mantener algo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "maintain",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To keep something working correctly.",
+                    "example": "I maintain the authentication service.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "mantener",
+                            "meaning": "Mantener algo funcionando correctamente.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "We _____ all the API integrations.",
+                "correct_answer": "handle",
+                "explanation": '"Handle" means to manage or take care of something.',
+                "translations": {
+                    "es": {
+                        "question": "Nosotros _____ todas las integraciones de API."
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "We own the payment service.",
+                "translations": {},
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "collaborate",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To work together with another team.",
+                    "example": "We collaborate with the backend team.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "colaborar",
+                            "meaning": "Trabajar junto a otro equipo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Do you _____ with the frontend team?",
+                "correct_answer": "collaborate",
+                "explanation": '"Collaborate with" means to work together with someone.',
+                "translations": {
+                    "es": {"question": "¿_____ con el equipo de frontend?"},
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "report to",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "Who your manager is.",
+                    "example": "I report to the engineering manager.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "reportar a / tener como manager a",
+                            "meaning": "Quién es tu manager.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I report _____ the engineering manager.",
+                "correct_answer": "to",
+                "explanation": 'The phrase is always "report to". Do not use "at" or "for".',
+                "translations": {
+                    "es": {"question": "Reporto _____ el engineering manager."},
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I report to the engineering manager.",
+                "translations": {},
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "focus on",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "The main area of your work.",
+                    "example": "My team focuses on performance.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "enfocarse en",
+                            "meaning": "El área principal de tu trabajo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "My team _____ on performance.",
+                "correct_answer": "focuses",
+                "explanation": '"My team" is singular. Use "focuses" (third person singular) not "focus".',
+                "translations": {
+                    "es": {"question": "Mi equipo _____ en el rendimiento."},
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "My team focuses on performance.",
+                "translations": {},
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.THEORY,
+                "question": "Asking what teams do",
+                "content": "Use these question forms to ask about your colleagues' work.",
+                "options": {
+                    "table": [
+                        ["Question", "Example answer"],
+                        ["What does your team do?", "We own the payment service."],
+                        [
+                            "What does your team own?",
+                            "We own the authentication service.",
+                        ],
+                        ["What do you work on?", "I work on the API integrations."],
+                        [
+                            "Who do you report to?",
+                            "I report to the engineering manager.",
+                        ],
+                        [
+                            "What is your team responsible for?",
+                            "Performance and scalability.",
+                        ],
+                        [
+                            "Do you collaborate with the frontend team?",
+                            "Yes, every sprint.",
+                        ],
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Preguntar qué hacen los equipos",
+                        "content": "Usa estas formas de pregunta para preguntar sobre el trabajo de tus compañeros.",
+                        "options": {
+                            "table": [
+                                ["Pregunta", "Ejemplo de respuesta"],
+                                [
+                                    "What does your team do?",
+                                    "We own the payment service.",
+                                ],
+                                [
+                                    "What does your team own?",
+                                    "We own the authentication service.",
+                                ],
+                                [
+                                    "What do you work on?",
+                                    "I work on the API integrations.",
+                                ],
+                                [
+                                    "Who do you report to?",
+                                    "I report to the engineering manager.",
+                                ],
+                                [
+                                    "What is your team responsible for?",
+                                    "Performance and scalability.",
+                                ],
+                                [
+                                    "Do you collaborate with the frontend team?",
+                                    "Yes, every sprint.",
+                                ],
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "What does your team _____?",
+                "correct_answer": "do",
+                "explanation": '"What does your team do?" is the most common way to ask about a team\'s work.',
+                "translations": {
+                    "es": {"question": "¿Qué _____ tu equipo?"},
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "What _____ your team own?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "do"},
+                        {"key": "b", "text": "does"},
+                        {"key": "c", "text": "is"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": '"Team" is third person singular, so use "does" in the question.',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué _____ tu equipo?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "do"},
+                                {"key": "b", "text": "does"},
+                                {"key": "c", "text": "is"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Who _____ you report to?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "does"},
+                        {"key": "b", "text": "is"},
+                        {"key": "c", "text": "do"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": '"You" is second person, so use "do" in the question: "Who do you report to?"',
+                "translations": {
+                    "es": {
+                        "question": "¿A quién _____ reportas?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "does"},
+                                {"key": "b", "text": "is"},
+                                {"key": "c", "text": "do"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 21.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "My team _____ the authentication service.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "own"},
+                        {"key": "b", "text": "owns"},
+                        {"key": "c", "text": "maintains"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": '"Maintain" means to keep something working correctly. The context is about keeping the service running.',
+                "translations": {
+                    "es": {
+                        "question": "Mi equipo _____ el servicio de autenticación.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "own"},
+                                {"key": "b", "text": "owns"},
+                                {"key": "c", "text": "maintains"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 22.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "What does your team _____?",
+                "content": "What does your team own?",
+                "correct_answer": "own",
+                "explanation": 'You hear "What does your team own?"',
+                "translations": {
+                    "es": {"question": "What does your team _____?"},
+                },
+            },
+            {
+                "order_index": 23.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "We _____ with the data team.",
+                "content": "We collaborate with the data team.",
+                "correct_answer": "collaborate",
+                "explanation": 'You hear "We collaborate with the data team."',
+                "translations": {
+                    "es": {"question": "We _____ with the data team."},
+                },
+            },
+            {
+                "order_index": 24.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a question: own",
+                "options": {"words": ["your", "does", "what", "team", "own"]},
+                "correct_answer": "What does your team own?",
+                "translations": {
+                    "es": {"question": "Reordena para formar una pregunta: own"},
+                },
+            },
+            {
+                "order_index": 25.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: payment service",
+                "options": {"words": ["the", "we", "payment", "own", "service"]},
+                "correct_answer": "We own the payment service.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: payment service"
+                    },
+                },
+            },
+            {
+                "order_index": 26.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: report to",
+                "options": {
+                    "words": ["report", "I", "the", "to", "engineering", "manager"]
+                },
+                "correct_answer": "I report to the engineering manager.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: report to"
+                    },
+                },
+            },
+            {
+                "order_index": 27.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "What does your team owns?",
+                "correct_answer": "What does your team own?",
+                "explanation": 'After "does", use the base form of the verb: "own", not "owns".',
+                "translations": {},
+            },
+            {
+                "order_index": 28.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I report at the engineering manager.",
+                "correct_answer": "I report to the engineering manager.",
+                "explanation": 'The phrase is always "report to". Do not use "at".',
+                "translations": {},
+            },
+            {
+                "order_index": 29.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "My team focus on performance.",
+                "correct_answer": "My team focuses on performance.",
+                "explanation": '"My team" is singular. Use "focuses" (with -es) not "focus".',
+                "translations": {},
+            },
+            {
+                "order_index": 30.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Turn into a question.",
+                "content": "My team owns the payment service.",
+                "correct_answer": "What does your team own?",
+                "explanation": 'Use "What does" + subject + base verb to ask about ownership.',
+                "translations": {
+                    "es": {"question": "Convierte en una pregunta."},
+                },
+            },
+            {
+                "order_index": 31.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Turn into a question: report to",
+                "content": "I report to the engineering manager.",
+                "correct_answer": "Who do you report to?",
+                "explanation": 'Use "Who do you" + verb to ask about who someone reports to.',
+                "translations": {
+                    "es": {"question": "Convierte en una pregunta: report to"},
+                },
+            },
+            {
+                "order_index": 32.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the question out loud.",
+                "content": "What is your team responsible for?",
+                "correct_answer": "What is your team responsible for",
+                "translations": {
+                    "es": {"question": "Lee la pregunta en voz alta."},
+                },
+            },
+            {
+                "order_index": 33.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: collaborate",
+                "content": "We handle all the API integrations and we collaborate with the frontend team.",
+                "correct_answer": "We handle all the API integrations and we collaborate with the frontend team",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta: collaborate"},
+                },
+            },
+            {
+                "order_index": 34.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which verb is NOT used to describe an ongoing responsibility?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "own"},
+                        {"key": "b", "text": "handle"},
+                        {"key": "c", "text": "maintain"},
+                        {"key": "d", "text": "deploy"},
+                    ]
+                },
+                "correct_answer": "deploy",
+                "explanation": '"Own", "handle", and "maintain" describe ongoing responsibilities. "Deploy" is a specific one-time technical action.',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué verbo NO se usa para describir una responsabilidad continua?"
+                    },
+                },
+            },
+            {
+                "order_index": 35.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each verb with its meaning.",
+                "options": {
+                    "pairs": [
+                        {"left": "own", "right": "responsible for a system"},
+                        {"left": "handle", "right": "manage integrations"},
+                        {"left": "support", "right": "help maintain"},
+                        {"left": "report to", "right": "your manager"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Empareja cada verbo con su significado."},
+                },
+            },
+            {
+                "order_index": 36.0,
+                "type": ExerciseType.READING,
+                "question": "What does Ana's team own?",
+                "content": "Hi, I am Ana. I am a backend developer. My team owns the authentication service. We also handle the API integrations for three external clients. I report to the backend engineering manager. We collaborate with the frontend team every sprint. My colleague Carlos is a DevOps engineer. His team maintains the infrastructure and supports the deployment pipeline. He reports to the CTO. Our teams focus on different things but we work together on every release.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "The authentication service"},
+                        {
+                            "key": "b",
+                            "text": "The API integrations for external clients",
+                        },
+                        {"key": "c", "text": "The deployment pipeline"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Ana says "My team owns the authentication service." They handle (not own) the API integrations.',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué tiene el equipo de Ana?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "El servicio de autenticación"},
+                                {
+                                    "key": "b",
+                                    "text": "Las integraciones de API para clientes externos",
+                                },
+                                {"key": "c", "text": "El pipeline de despliegue"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "The office": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "help",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To assist someone with a task.",
+                    "example": "Can you help me with this bug?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "ayudar",
+                            "meaning": "Asistir a alguien con una tarea.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "show",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To demonstrate or explain something.",
+                    "example": "Can you show me how this works?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "mostrar / enseñar",
+                            "meaning": "Demostrar o explicar algo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Can you help me with this bug?",
+                "translations": {},
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Can you _____ me with this bug?",
+                "correct_answer": "help",
+                "explanation": '"Can you help me with...?" is the standard way to ask for help.',
+                "translations": {
+                    "es": {"question": "¿Can you _____ me with this bug?"},
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "share",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To give access to something.",
+                    "example": "Can you share the documentation?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "compartir",
+                            "meaning": "Dar acceso a algo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Can you _____ the documentation?",
+                "correct_answer": "share",
+                "explanation": '"Can you share...?" means to ask someone to give you access to something.',
+                "translations": {
+                    "es": {"question": "¿Can you _____ the documentation?"},
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "explain",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To make something clear.",
+                    "example": "Can you explain this error?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "explicar",
+                            "meaning": "Aclarar algo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Can you _____ this error to me?",
+                "correct_answer": "explain",
+                "explanation": '"Can you explain...?" is used to ask someone to make something clear.',
+                "translations": {
+                    "es": {"question": "¿Can you _____ this error to me?"},
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "join",
+                "options": {
+                    "word_type": "verb",
+                    "meaning": "To participate in a meeting or call.",
+                    "example": "Can you join the call at 3pm?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "unirse / conectarse",
+                            "meaning": "Participar en una reunión o llamada.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "available",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Free to help or talk.",
+                    "example": "Are you available this afternoon?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "disponible",
+                            "meaning": "Libre para ayudar o hablar.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "Are you _____ this afternoon?",
+                "correct_answer": "available",
+                "explanation": '"Are you available?" is the standard way to check if someone is free to talk.',
+                "translations": {
+                    "es": {"question": "¿Estás _____ esta tarde?"},
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "Are you available this afternoon?",
+                "translations": {},
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "busy",
+                "options": {
+                    "word_type": "adjective",
+                    "meaning": "Not free, currently working on something.",
+                    "example": "I am busy right now. Can we talk later?",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "ocupado",
+                            "meaning": "No libre, actualmente trabajando en algo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I cannot join the call right now. I am _____.",
+                "correct_answer": "busy",
+                "explanation": '"I am busy" is the standard way to say you are not free.',
+                "translations": {
+                    "es": {
+                        "question": "No puedo unirme a la llamada ahora mismo. Estoy _____."
+                    },
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "meeting room",
+                "options": {
+                    "word_type": "noun",
+                    "meaning": "A room for calls and discussions.",
+                    "example": "The meeting room is on the second floor.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "sala de reuniones",
+                            "meaning": "Una sala para llamadas y reuniones.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.THEORY,
+                "question": "Can / Can you: asking for help",
+                "content": "Use ***can*** to say what you are able to do.\nUse ***can you*** to ask someone for help or a favour.",
+                "options": {
+                    "table": [
+                        ["Expression", "Use"],
+                        ["Can you help me?", "asking for help"],
+                        ["Can you show me?", "asking for a demonstration"],
+                        ["Can you share this?", "asking for access"],
+                        ["I can help you.", "offering help"],
+                        ["I cannot help right now.", "declining politely"],
+                    ],
+                    "examples": [
+                        {"sentence": "Can you help me with this bug?"},
+                        {"sentence": "Can you explain this error to me?"},
+                        {"sentence": "I can show you after the standup."},
+                        {"sentence": "I cannot join the call right now. I am busy."},
+                        {"sentence": "Are you available this afternoon?"},
+                    ],
+                },
+                "translations": {
+                    "es": {
+                        "question": "Can / Can you: pedir ayuda",
+                        "content": "Usa ***can*** para decir lo que puedes hacer.\nUsa ***can you*** para pedir ayuda a alguien.",
+                        "options": {
+                            "table": [
+                                ["Expresión", "Uso"],
+                                ["Can you help me?", "pedir ayuda"],
+                                ["Can you show me?", "pedir una demostración"],
+                                ["Can you share this?", "pedir acceso"],
+                                ["I can help you.", "ofrecer ayuda"],
+                                ["I cannot help right now.", "declinar educadamente"],
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I _____ show you after the standup.",
+                "correct_answer": "can",
+                "explanation": 'Use "can" to say what you are able to do: "I can show you."',
+                "translations": {
+                    "es": {"question": "Yo _____ mostrarte después del standup."},
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Can you _____ me how this works?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "show"},
+                        {"key": "b", "text": "shows"},
+                        {"key": "c", "text": "showing"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'After "can you", use the base form of the verb: "show".',
+                "translations": {
+                    "es": {
+                        "question": "¿Can you _____ me how this works?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "show"},
+                                {"key": "b", "text": "shows"},
+                                {"key": "c", "text": "showing"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I _____ help you right now. I am in a meeting.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "can"},
+                        {"key": "b", "text": "cannot"},
+                        {"key": "c", "text": "do not"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'Use "cannot" to say you are not able to do something: "I cannot help right now."',
+                "translations": {
+                    "es": {
+                        "question": "Yo _____ ayudarte ahora mismo. Estoy en una reunión.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "can"},
+                                {"key": "b", "text": "cannot"},
+                                {"key": "c", "text": "do not"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "_____ you available this afternoon?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Do"},
+                        {"key": "b", "text": "Can"},
+                        {"key": "c", "text": "Are"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": '"Available" is an adjective. Use "Are you available?" not "Do you available?"',
+                "translations": {
+                    "es": {
+                        "question": "¿_____ disponible esta tarde?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "Do"},
+                                {"key": "b", "text": "Can"},
+                                {"key": "c", "text": "Are"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 21.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "Can you _____ me with this?",
+                "content": "Can you help me with this?",
+                "correct_answer": "help",
+                "explanation": 'You hear "Can you help me with this?"',
+                "translations": {
+                    "es": {"question": "Can you _____ me with this?"},
+                },
+            },
+            {
+                "order_index": 22.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "I _____ join the call right now.",
+                "content": "I cannot join the call right now.",
+                "correct_answer": "cannot",
+                "explanation": 'You hear "I cannot join the call right now."',
+                "translations": {
+                    "es": {"question": "I _____ join the call right now."},
+                },
+            },
+            {
+                "order_index": 23.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I can show you after the standup.",
+                "translations": {},
+            },
+            {
+                "order_index": 24.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I cannot help right now. I am busy.",
+                "translations": {},
+            },
+            {
+                "order_index": 25.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a question: help",
+                "options": {
+                    "words": ["help", "can", "me", "you", "this", "bug", "with"]
+                },
+                "correct_answer": "Can you help me with this bug?",
+                "translations": {
+                    "es": {"question": "Reordena para formar una pregunta: help"},
+                },
+            },
+            {
+                "order_index": 26.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: show",
+                "options": {
+                    "words": ["show", "I", "you", "after", "can", "standup", "the"]
+                },
+                "correct_answer": "I can show you after the standup.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: show"
+                    },
+                },
+            },
+            {
+                "order_index": 27.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a question: available",
+                "options": {"words": ["available", "you", "this", "are", "afternoon"]},
+                "correct_answer": "Are you available this afternoon?",
+                "translations": {
+                    "es": {"question": "Reordena para formar una pregunta: available"},
+                },
+            },
+            {
+                "order_index": 28.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Can you to help me with this?",
+                "correct_answer": "Can you help me with this?",
+                "explanation": 'After "can you", use the base form directly. Do not add "to".',
+                "translations": {},
+            },
+            {
+                "order_index": 29.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I can't to join the call.",
+                "correct_answer": "I cannot join the call.",
+                "explanation": 'Use "cannot" (or "can\'t") followed directly by the base verb. Do not add "to".',
+                "translations": {},
+            },
+            {
+                "order_index": 30.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "Are you available for help me?",
+                "correct_answer": "Are you available to help me?",
+                "explanation": 'Use "to" + base verb after "available": "available to help", not "for help me".',
+                "translations": {},
+            },
+            {
+                "order_index": 31.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Turn into a polite request.",
+                "content": "I help you.",
+                "correct_answer": "Can you help me?",
+                "explanation": 'Flip the perspective: "Can you help me?" asks someone else for help.',
+                "translations": {
+                    "es": {"question": "Convierte en una petición educada."},
+                },
+            },
+            {
+                "order_index": 32.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Respond politely to a request for help.",
+                "content": "I am not available.",
+                "correct_answer": "I cannot help right now. I am busy.",
+                "explanation": 'A polite refusal explains why you cannot help and uses "cannot".',
+                "translations": {
+                    "es": {
+                        "question": "Responde educadamente a una petición de ayuda."
+                    },
+                },
+            },
+            {
+                "order_index": 33.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: stack trace",
+                "content": "Can you explain this error? I do not understand the stack trace.",
+                "correct_answer": "Can you explain this error I do not understand the stack trace",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta: stack trace"},
+                },
+            },
+            {
+                "order_index": 34.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: after the meeting",
+                "content": "I can help you after the meeting. Are you available at 3pm?",
+                "correct_answer": "I can help you after the meeting Are you available at 3pm",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta: after the meeting"},
+                },
+            },
+            {
+                "order_index": 35.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which verb is NOT used in an office conversation asking for help?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "help"},
+                        {"key": "b", "text": "show"},
+                        {"key": "c", "text": "explain"},
+                        {"key": "d", "text": "deploy"},
+                    ]
+                },
+                "correct_answer": "deploy",
+                "explanation": '"Help", "show", and "explain" are used when asking a colleague for assistance. "Deploy" is a technical action, not an office interaction.',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué verbo NO se usa en una conversación de oficina para pedir ayuda?"
+                    },
+                },
+            },
+            {
+                "order_index": 36.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each expression with its use.",
+                "options": {
+                    "pairs": [
+                        {"left": "can you help", "right": "asking for help"},
+                        {"left": "can you show", "right": "asking for demo"},
+                        {"left": "are you available", "right": "checking schedule"},
+                        {"left": "I cannot", "right": "polite refusal"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Empareja cada expresión con su uso."},
+                },
+            },
+            {
+                "order_index": 37.0,
+                "type": ExerciseType.READING,
+                "question": "What does Ana ask Carlos to share?",
+                "content": "Carlos is at his desk. He has a problem with a bug in the authentication flow. He does not understand the error. He goes to Ana's desk. 'Are you available?' he asks. 'I am a little busy right now,' Ana says. 'I am in the middle of a PR review. Can you wait ten minutes?' Carlos says yes. Ten minutes later Ana comes to his desk. 'Can you show me the error?' she asks. Carlos shows her the stack trace. 'I can explain this,' Ana says. 'This is a timeout error. Can you share the logs with me?' Carlos shares the logs and Ana helps him fix the bug.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "The bug"},
+                        {"key": "b", "text": "The logs"},
+                        {"key": "c", "text": "The Trello ticket"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'Ana says "Can you share the logs with me?"',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué le pide Ana a Carlos que comparta?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "El bug"},
+                                {"key": "b", "text": "Los logs"},
+                                {"key": "c", "text": "El ticket de Trello"},
+                            ]
+                        },
+                    }
+                },
+            },
+        ],
+        "My routine": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "usually",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "What you do most of the time.",
+                    "example": "I usually start work at 9am.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "normalmente / generalmente",
+                            "meaning": "Lo que haces la mayor parte del tiempo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "always",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "What you do every time.",
+                    "example": "I always check Slack first.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "siempre",
+                            "meaning": "Lo que haces cada vez.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I usually start work at 9am.",
+                "translations": {},
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I usually _____ work at 9am.",
+                "correct_answer": "start",
+                "explanation": 'Use the present simple base form after "usually": "I usually start".',
+                "translations": {
+                    "es": {"question": "Normalmente _____ a trabajar a las 9."},
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "sometimes",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "What you do occasionally.",
+                    "example": "I sometimes work from the office.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "a veces",
+                            "meaning": "Lo que haces de vez en cuando.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I sometimes _____ from the office.",
+                "correct_answer": "work",
+                "explanation": 'Use the present simple base form after "sometimes": "I sometimes work".',
+                "translations": {
+                    "es": {"question": "A veces _____ desde la oficina."},
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "never",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "What you do not do.",
+                    "example": "I never work on weekends.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "nunca",
+                            "meaning": "Lo que no haces.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "currently",
+                "options": {
+                    "word_type": "adverb",
+                    "meaning": "What is happening right now or this period.",
+                    "example": "I am currently working on a new feature.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "actualmente / ahora mismo",
+                            "meaning": "Lo que está ocurriendo ahora mismo o en este periodo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 9.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I am currently _____ on a new feature.",
+                "correct_answer": "working",
+                "explanation": '"Currently" signals present continuous. Use "am working".',
+                "translations": {
+                    "es": {"question": "Actualmente _____ en una nueva funcionalidad."},
+                },
+            },
+            {
+                "order_index": 10.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "This week I am working on a spike.",
+                "translations": {},
+            },
+            {
+                "order_index": 11.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "but",
+                "options": {
+                    "word_type": "conjunction",
+                    "meaning": "To introduce a contrast.",
+                    "example": "I usually work from home, but today I am in the office.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "pero",
+                            "meaning": "Para introducir un contraste.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 12.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "My team usually deploys on Fridays, _____ this week we are deploying on Wednesday.",
+                "correct_answer": "but",
+                "explanation": 'Use "but" to show a contrast between the usual routine and the current situation.',
+                "translations": {
+                    "es": {
+                        "question": "Mi equipo normalmente despliega los viernes, _____ esta semana lo haremos el miércoles."
+                    },
+                },
+            },
+            {
+                "order_index": 13.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "this week",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "A time reference used with present continuous.",
+                    "example": "This week I am working on a spike.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "esta semana",
+                            "meaning": "Una referencia de tiempo usada con el presente continuo.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 14.0,
+                "type": ExerciseType.VOCABULARY,
+                "question": "every day",
+                "options": {
+                    "word_type": "phrase",
+                    "meaning": "A time reference used with present simple.",
+                    "example": "I check my tickets every day.",
+                },
+                "translations": {
+                    "es": {
+                        "options": {
+                            "word": "todos los días",
+                            "meaning": "Una referencia de tiempo usada con el presente simple.",
+                        }
+                    },
+                },
+            },
+            {
+                "order_index": 15.0,
+                "type": ExerciseType.THEORY,
+                "question": "Present simple vs present continuous",
+                "content": "Use ***present simple*** for routines and habits.\nUse ***present continuous*** for what is happening now or this period.\nUse ***but*** to contrast a routine with a current exception.",
+                "options": {
+                    "table": [
+                        ["Tense", "Use", "Example"],
+                        [
+                            "Present simple",
+                            "routines and habits",
+                            "I usually start work at 9am.",
+                        ],
+                        [
+                            "Present continuous",
+                            "what is happening now",
+                            "I am currently working on a spike.",
+                        ],
+                        [
+                            "But + contrast",
+                            "routine vs current exception",
+                            "I usually work from home, but today I am in the office.",
+                        ],
+                    ],
+                    "examples": [
+                        {"sentence": "I usually start work at 9am."},
+                        {"sentence": "This week I am working on a spike."},
+                        {
+                            "sentence": "I usually work from home, but today I am in the office."
+                        },
+                        {
+                            "sentence": "I always use React, but this sprint I am working with Vue."
+                        },
+                        {
+                            "sentence": "My team usually deploys on Fridays, but this week we are deploying on Wednesday."
+                        },
+                    ],
+                },
+                "translations": {
+                    "es": {
+                        "question": "Presente simple vs presente continuo",
+                        "content": "Usa el ***presente simple*** para rutinas y hábitos.\nUsa el ***presente continuo*** para lo que está ocurriendo ahora o en este periodo.\nUsa ***but*** para contrastar una rutina con una excepción actual.",
+                        "options": {
+                            "table": [
+                                ["Tiempo verbal", "Uso", "Ejemplo"],
+                                [
+                                    "Presente simple",
+                                    "rutinas y hábitos",
+                                    "I usually start work at 9am.",
+                                ],
+                                [
+                                    "Presente continuo",
+                                    "lo que ocurre ahora",
+                                    "I am currently working on a spike.",
+                                ],
+                                [
+                                    "But + contraste",
+                                    "rutina vs excepción actual",
+                                    "I usually work from home, but today I am in the office.",
+                                ],
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 16.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "This week I am _____ on a spike.",
+                "correct_answer": "working",
+                "explanation": '"This week" signals present continuous: "I am working".',
+                "translations": {
+                    "es": {"question": "Esta semana _____ en un spike."},
+                },
+            },
+            {
+                "order_index": 17.0,
+                "type": ExerciseType.FILL_GAP,
+                "question": "I always check Slack _____, but today I am in a meeting.",
+                "correct_answer": "first",
+                "explanation": '"I always check Slack first" means Slack is always the first thing you check.',
+                "translations": {
+                    "es": {
+                        "question": "Siempre compruebo Slack _____, pero hoy estoy en una reunión."
+                    },
+                },
+            },
+            {
+                "order_index": 18.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I usually _____ React, but this sprint I am working with Vue.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "use"},
+                        {"key": "b", "text": "am using"},
+                        {"key": "c", "text": "used"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": '"Usually" goes with present simple: "I usually use".',
+                "translations": {
+                    "es": {
+                        "question": "Normalmente _____ React, pero este sprint estoy trabajando con Vue.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "use"},
+                                {"key": "b", "text": "am using"},
+                                {"key": "c", "text": "used"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 19.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "This week we _____ standups every day.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "do"},
+                        {"key": "b", "text": "does"},
+                        {"key": "c", "text": "are doing"},
+                    ]
+                },
+                "correct_answer": "c",
+                "explanation": '"This week" signals present continuous: "we are doing".',
+                "translations": {
+                    "es": {
+                        "question": "Esta semana _____ standups todos los días.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "do"},
+                                {"key": "b", "text": "does"},
+                                {"key": "c", "text": "are doing"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 20.0,
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "I _____ never work on weekends.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "am"},
+                        {"key": "b", "text": "do"},
+                        {"key": "c", "text": "is"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": 'For habits with "never", use present simple with "do": "I do never work" — though in natural English "I never work" is more common. The auxiliary "do" is needed here for emphasis.',
+                "translations": {
+                    "es": {
+                        "question": "Yo _____ never work on weekends.",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "am"},
+                                {"key": "b", "text": "do"},
+                                {"key": "c", "text": "is"},
+                            ]
+                        },
+                    }
+                },
+            },
+            {
+                "order_index": 21.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "I usually start work at _____, but today I am starting at 10.",
+                "content": "I usually start work at 9am, but today I am starting at 10.",
+                "correct_answer": "9am",
+                "explanation": 'You hear "I usually start work at 9am, but today I am starting at 10."',
+                "translations": {
+                    "es": {
+                        "question": "Normalmente empiezo a trabajar a las _____, pero hoy empiezo a las 10."
+                    },
+                },
+            },
+            {
+                "order_index": 22.0,
+                "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "question": "I am currently working on a _____, but I usually do frontend work.",
+                "content": "I am currently working on a spike, but I usually do frontend work.",
+                "correct_answer": "spike",
+                "explanation": 'You hear "I am currently working on a spike, but I usually do frontend work."',
+                "translations": {
+                    "es": {
+                        "question": "Actualmente estoy trabajando en un _____, pero normalmente hago trabajo de frontend."
+                    },
+                },
+            },
+            {
+                "order_index": 23.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I usually work from home, but today I am in the office.",
+                "translations": {},
+            },
+            {
+                "order_index": 24.0,
+                "type": ExerciseType.LISTEN_AND_REPEAT,
+                "correct_answer": "I always check Slack first.",
+                "translations": {},
+            },
+            {
+                "order_index": 25.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: usually",
+                "options": {"words": ["usually", "I", "at", "start", "9am", "work"]},
+                "correct_answer": "I usually start work at 9am.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: usually"
+                    },
+                },
+            },
+            {
+                "order_index": 26.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: this week",
+                "options": {
+                    "words": ["working", "this", "I", "week", "am", "a", "on", "spike"]
+                },
+                "correct_answer": "This week I am working on a spike.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: this week"
+                    },
+                },
+            },
+            {
+                "order_index": 27.0,
+                "type": ExerciseType.REORDER_WORDS,
+                "question": "Reorder to make a correct sentence: but today",
+                "options": {
+                    "words": [
+                        "home",
+                        "I",
+                        "work",
+                        "usually",
+                        "from",
+                        "but",
+                        "today",
+                        "in",
+                        "am",
+                        "the",
+                        "I",
+                        "office",
+                    ]
+                },
+                "correct_answer": "I usually work from home, but today I am in the office.",
+                "translations": {
+                    "es": {
+                        "question": "Reordena para formar una oración correcta: but today"
+                    },
+                },
+            },
+            {
+                "order_index": 28.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I am usually start work at 9am.",
+                "correct_answer": "I usually start work at 9am.",
+                "explanation": '"Usually" goes with present simple, not present continuous. Remove "am".',
+                "translations": {},
+            },
+            {
+                "order_index": 29.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "This week I work on a spike.",
+                "correct_answer": "This week I am working on a spike.",
+                "explanation": '"This week" signals present continuous: "I am working", not "I work".',
+                "translations": {},
+            },
+            {
+                "order_index": 30.0,
+                "type": ExerciseType.ERROR_CORRECTION,
+                "question": "I usually work from home but today I working in the office.",
+                "correct_answer": "I usually work from home, but today I am working in the office.",
+                "explanation": 'Present continuous needs "am": "I am working". Also add a comma before "but".',
+                "translations": {},
+            },
+            {
+                "order_index": 31.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Add 'usually' and contrast with 'but today'.",
+                "content": "I start work at 9am.",
+                "correct_answer": "I usually start work at 9am, but today I am starting at 10.",
+                "explanation": '"Usually" + present simple for the habit. "But today" + present continuous for the exception.',
+                "translations": {
+                    "es": {
+                        "question": "Añade 'usually' y un contraste con 'but today'."
+                    },
+                },
+            },
+            {
+                "order_index": 32.0,
+                "type": ExerciseType.SENTENCE_TRANSFORMATION,
+                "question": "Add 'usually' and contrast with 'but this week'.",
+                "content": "My team deploys on Fridays.",
+                "correct_answer": "My team usually deploys on Fridays, but this week we are deploying on Wednesday.",
+                "explanation": '"Usually" + present simple for the routine. "But this week" + present continuous for the exception.',
+                "translations": {
+                    "es": {
+                        "question": "Añade 'usually' y un contraste con 'but this week'."
+                    },
+                },
+            },
+            {
+                "order_index": 33.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: morning routine",
+                "content": "I usually do a code review in the morning, but today I am working on a bug.",
+                "correct_answer": "I usually do a code review in the morning but today I am working on a bug",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta: morning routine"},
+                },
+            },
+            {
+                "order_index": 34.0,
+                "type": ExerciseType.READ_ALOUD,
+                "question": "Read the sentence out loud: standup",
+                "content": "My team always does a standup at 10am, but this week we are doing it at 9.",
+                "correct_answer": "My team always does a standup at 10am but this week we are doing it at 9",
+                "translations": {
+                    "es": {"question": "Lee la oración en voz alta: standup"},
+                },
+            },
+            {
+                "order_index": 35.0,
+                "type": ExerciseType.ODD_ONE_OUT,
+                "question": "Which word does NOT signal a present simple habit?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "usually"},
+                        {"key": "b", "text": "always"},
+                        {"key": "c", "text": "sometimes"},
+                        {"key": "d", "text": "currently"},
+                    ]
+                },
+                "correct_answer": "currently",
+                "explanation": '"Usually", "always", and "sometimes" signal present simple routines. "Currently" signals present continuous.',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué palabra NO indica un hábito en presente simple?"
+                    },
+                },
+            },
+            {
+                "order_index": 36.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each word with its use.",
+                "options": {
+                    "pairs": [
+                        {"left": "usually", "right": "present simple habit"},
+                        {"left": "currently", "right": "present continuous"},
+                        {"left": "but", "right": "contrast"},
+                        {
+                            "left": "this week",
+                            "right": "present continuous time reference",
+                        },
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Empareja cada palabra con su uso."},
+                },
+            },
+            {
+                "order_index": 37.0,
+                "type": ExerciseType.READING,
+                "question": "What does Maria always do first?",
+                "content": "My name is Maria. I am a full stack developer. I usually start work at 9am. I always check Slack and my tickets first. My team does a standup every morning at 10am. I usually work from home, but this week I am in the office. We are working on a big release. I usually focus on the frontend, but this sprint I am working on the backend API. It is a new area for me. I sometimes work late when there is a deadline, but I never work on weekends. This week is different: there is a big deployment on Saturday and I am going to be there.",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "Check Slack and her tickets"},
+                        {"key": "b", "text": "Write code"},
+                        {"key": "c", "text": "Attend the standup meeting"},
+                    ]
+                },
+                "correct_answer": "a",
+                "explanation": 'Maria says "I always check Slack and my tickets first."',
+                "translations": {
+                    "es": {
+                        "question": "¿Qué hace Maria siempre en primer lugar?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "Comprobar Slack y sus tickets"},
+                                {"key": "b", "text": "Escribir código"},
+                                {"key": "c", "text": "Asistir al standup"},
                             ]
                         },
                     }
