@@ -131,19 +131,19 @@ class TestSubmitAnswer:
     def test_multiple_choice_correct(
         self, client: TestClient, multiple_choice_exercise: Exercise
     ):
-        resp = self._submit(client, multiple_choice_exercise, "b")
+        resp = self._submit(client, multiple_choice_exercise, "patch")
         assert resp.json()["is_correct"] is True
 
     def test_multiple_choice_correct_case_insensitive(
         self, client: TestClient, multiple_choice_exercise: Exercise
     ):
-        resp = self._submit(client, multiple_choice_exercise, "B")
+        resp = self._submit(client, multiple_choice_exercise, "PATCH")
         assert resp.json()["is_correct"] is True
 
     def test_multiple_choice_incorrect(
         self, client: TestClient, multiple_choice_exercise: Exercise
     ):
-        resp = self._submit(client, multiple_choice_exercise, "a")
+        resp = self._submit(client, multiple_choice_exercise, "deploy")
         assert resp.json()["is_correct"] is False
 
     # --- reading ---

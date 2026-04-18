@@ -268,11 +268,13 @@ def multiple_choice_exercise(db: Session, lesson: Lesson) -> Exercise:
         type=ExerciseType.MULTIPLE_CHOICE,
         question="Which word means 'to fix a bug'?",
         correct_answer="b",
-        options=[
-            {"key": "a", "text": "deploy"},
-            {"key": "b", "text": "patch"},
-            {"key": "c", "text": "merge"},
-        ],
+        options={
+            "options": [
+                {"key": "a", "text": "deploy"},
+                {"key": "b", "text": "patch"},
+                {"key": "c", "text": "merge"},
+            ]
+        },
         explanation="'Patch' is the correct term for fixing a bug.",
     )
 
