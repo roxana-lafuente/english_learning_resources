@@ -9273,3 +9273,110 @@ DATA: dict[str, dict[str, list[dict]]] = {
         ],
     },
 }
+
+# ---------------------------------------------------------------------------
+# Dialog exercises appended
+# ---------------------------------------------------------------------------
+
+DATA["Greetings and Introductions"]["Greetings"].append(
+    {
+        "order_index": 29.0,
+        "type": "dialog",
+        "question": "How does Jordan say goodbye?",
+        "correct_answer": "See you tomorrow!",
+        "options": {
+            "speakers": ["Alex", "Jordan"],
+            "lines": [
+                {"speaker": "Alex", "text": "Good morning!"},
+                {"speaker": "Jordan", "text": "Hi! Good morning."},
+                {"speaker": "Alex", "text": "See you later."},
+                {"speaker": "Jordan", "text": "See you tomorrow!"},
+            ],
+            "options": [
+                {"key": "a", "text": "See you tomorrow!"},
+                {"key": "b", "text": "See you later."},
+                {"key": "c", "text": "Good morning."},
+            ],
+        },
+        "translations": {"es": {"question": "¿Cómo se despide Jordan?"}},
+    }
+)
+
+DATA["Greetings and Introductions"]["Introductions"].append(
+    {
+        "order_index": 10.0,
+        "type": "dialog",
+        "question": "What is true about Jordan?",
+        "correct_answer": "Jordan is from Spain.",
+        "options": {
+            "speakers": ["Alex", "Jordan"],
+            "lines": [
+                {"speaker": "Alex", "text": "Hi! I am Alex. I am a developer."},
+                {
+                    "speaker": "Jordan",
+                    "text": "Hi! Nice to meet you, Alex. I am Jordan. I am from Spain.",
+                },
+                {"speaker": "Alex", "text": "Nice to meet you too!"},
+            ],
+            "options": [
+                {"key": "a", "text": "Jordan is from Spain."},
+                {"key": "b", "text": "Alex is from Spain."},
+                {"key": "c", "text": "Alex and Jordan are not developers."},
+            ],
+        },
+        "translations": {"es": {"question": "¿Qué es verdad sobre Jordan?"}},
+    }
+)
+
+DATA["Daily standup"]["Blockers"].append(
+    {
+        "order_index": 18.0,
+        "type": "dialog",
+        "question": "What does Sam have today?",
+        "correct_answer": "One blocker.",
+        "options": {
+            "speakers": ["Sam", "Alex", "Jordan"],
+            "lines": [
+                {"speaker": "Sam", "text": "I have one blocker. Can somebody help?"},
+                {"speaker": "Alex", "text": "I can help."},
+                {
+                    "speaker": "Sam",
+                    "text": "Thank you. I have two items in my backlog.",
+                },
+                {"speaker": "Jordan", "text": "There are no blockers on my side."},
+            ],
+            "options": [
+                {"key": "a", "text": "One blocker."},
+                {"key": "b", "text": "Two blockers."},
+                {"key": "c", "text": "No blockers."},
+            ],
+        },
+        "translations": {"es": {"question": "¿Qué tiene Sam hoy?"}},
+    }
+)
+
+DATA["Daily standup"]["No blockers"].append(
+    {
+        "order_index": 12.0,
+        "type": "dialog",
+        "question": "What is true about today's standup?",
+        "correct_answer": "There are no blockers.",
+        "options": {
+            "speakers": ["Alex", "Jordan"],
+            "lines": [
+                {
+                    "speaker": "Alex",
+                    "text": "Good morning! Everything is fine. There are no blockers.",
+                },
+                {"speaker": "Jordan", "text": "There are no blockers on my side too."},
+                {"speaker": "Alex", "text": "Great. Everything is good today."},
+            ],
+            "options": [
+                {"key": "a", "text": "There are no blockers."},
+                {"key": "b", "text": "Alex has one blocker."},
+                {"key": "c", "text": "Jordan has two blockers."},
+            ],
+        },
+        "translations": {"es": {"question": "¿Qué es verdad sobre el standup de hoy?"}},
+    }
+)

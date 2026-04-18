@@ -22277,3 +22277,157 @@ DATA["Feedback"] = {
         },
     ],
 }
+
+# ---------------------------------------------------------------------------
+# Dialog exercises appended
+# ---------------------------------------------------------------------------
+
+DATA["Daily standup"]["Current tasks"].append(
+    {
+        "order_index": 22.0,
+        "type": "dialog",
+        "question": "What is Jordan going to do after the review?",
+        "correct_answer": "Start the new feature.",
+        "options": {
+            "speakers": ["Alex", "Jordan"],
+            "lines": [
+                {
+                    "speaker": "Alex",
+                    "text": "Good morning. I am currently working on the login page.",
+                },
+                {"speaker": "Jordan", "text": "I am reviewing a PR right now."},
+                {
+                    "speaker": "Alex",
+                    "text": "What are you going to work on after that?",
+                },
+                {"speaker": "Jordan", "text": "I am going to start the new feature."},
+            ],
+            "options": [
+                {"key": "a", "text": "Start the new feature."},
+                {"key": "b", "text": "Work on the login page."},
+                {"key": "c", "text": "Fix a blocker."},
+            ],
+        },
+        "translations": {
+            "es": {"question": "¿Qué va a hacer Jordan después de la revisión?"}
+        },
+    }
+)
+
+DATA["Sprint Review"]["Responding to stakeholder feedback"].append(
+    {
+        "order_index": 31.0,
+        "type": "dialog",
+        "question": "Why was the feature delayed?",
+        "correct_answer": "There was a performance issue.",
+        "options": {
+            "speakers": ["Stakeholder", "Dev"],
+            "lines": [
+                {
+                    "speaker": "Stakeholder",
+                    "text": "Can you explain why this feature was delayed?",
+                },
+                {
+                    "speaker": "Dev",
+                    "text": "Yes. We found a performance issue at the end of the sprint. We fixed it, "
+                    "but it took more time than we estimated.",
+                },
+                {
+                    "speaker": "Stakeholder",
+                    "text": "I see. Will it be ready for production next week?",
+                },
+                {
+                    "speaker": "Dev",
+                    "text": "Yes. We are planning to deploy it on Thursday.",
+                },
+            ],
+            "options": [
+                {"key": "a", "text": "There was a performance issue."},
+                {"key": "b", "text": "The stakeholder requested changes."},
+                {"key": "c", "text": "The team ran out of time."},
+            ],
+        },
+        "translations": {"es": {"question": "¿Por qué se retrasó la funcionalidad?"}},
+    }
+)
+
+DATA["Feedback"]["Giving feedback on a PR"].append(
+    {
+        "order_index": 31.0,
+        "type": "dialog",
+        "question": "What does Alex say Jordan has to do?",
+        "correct_answer": "Add a unit test.",
+        "options": {
+            "speakers": ["Alex", "Jordan"],
+            "lines": [
+                {
+                    "speaker": "Alex",
+                    "text": "I reviewed your PR. The logic looks good. You should extract this into a "
+                    "helper function though.",
+                },
+                {"speaker": "Jordan", "text": "OK. Should I do that now?"},
+                {
+                    "speaker": "Alex",
+                    "text": "Yes. You also have to add a unit test for this function. That is a "
+                    "requirement.",
+                },
+                {
+                    "speaker": "Jordan",
+                    "text": "I am going to address that in the next commit.",
+                },
+            ],
+            "options": [
+                {"key": "a", "text": "Add a unit test."},
+                {"key": "b", "text": "Rename a variable."},
+                {"key": "c", "text": "Rewrite the function."},
+            ],
+        },
+        "translations": {
+            "es": {"question": "¿Qué dice Alex que Jordan tiene que hacer?"}
+        },
+    }
+)
+
+DATA["Feedback"]["Receiving feedback without shutting down"].append(
+    {
+        "order_index": 31.0,
+        "type": "dialog",
+        "question": "What does Jordan do when they receive the feedback?",
+        "correct_answer": "They ask for clarification.",
+        "options": {
+            "speakers": ["Alex", "Jordan"],
+            "lines": [
+                {
+                    "speaker": "Alex",
+                    "text": "Your authentication function is not consistent with the rest of the "
+                    "codebase.",
+                },
+                {
+                    "speaker": "Jordan",
+                    "text": "I see. Could you clarify what you mean by consistent?",
+                },
+                {
+                    "speaker": "Alex",
+                    "text": "Sure. The function should follow the same pattern as the user module.",
+                },
+                {
+                    "speaker": "Jordan",
+                    "text": "That makes sense. Do I have to rewrite the whole function?",
+                },
+                {
+                    "speaker": "Alex",
+                    "text": "No, just this part. You can address it in the next commit.",
+                },
+                {"speaker": "Jordan", "text": "OK. I am going to fix that today."},
+            ],
+            "options": [
+                {"key": "a", "text": "They ask for clarification."},
+                {"key": "b", "text": "They get defensive and disagree."},
+                {"key": "c", "text": "They ignore the feedback."},
+            ],
+        },
+        "translations": {
+            "es": {"question": "¿Qué hace Jordan cuando recibe el feedback?"}
+        },
+    }
+)
