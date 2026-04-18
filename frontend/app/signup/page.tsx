@@ -1,5 +1,6 @@
 "use client";
 
+import { signInWithGoogle, signInWithMicrosoft } from "@/app/auth-actions";
 import { useT } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
@@ -140,24 +141,26 @@ function SignupPageContent() {
 
         {/* OAuth buttons */}
         <div className="flex flex-col gap-3 mb-6">
-          <button
-            type="button"
-            onClick={() => signIn("google", { callbackUrl: oauthCallbackUrl })}
-            className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
-          >
-            <GoogleIcon />
-            {T.auth.continueGoogle}
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              signIn("microsoft-entra-id", { callbackUrl: oauthCallbackUrl })
-            }
-            className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
-          >
-            <MicrosoftIcon />
-            {T.auth.continueMicrosoft}
-          </button>
+          <form action={signInWithGoogle}>
+            <input type="hidden" name="redirectTo" value={oauthCallbackUrl} />
+            <button
+              type="submit"
+              className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 active:scale-[0.98] transition-all duration-200"
+            >
+              <GoogleIcon />
+              {T.auth.continueGoogle}
+            </button>
+          </form>
+          <form action={signInWithMicrosoft}>
+            <input type="hidden" name="redirectTo" value={oauthCallbackUrl} />
+            <button
+              type="submit"
+              className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 active:scale-[0.98] transition-all duration-200"
+            >
+              <MicrosoftIcon />
+              {T.auth.continueMicrosoft}
+            </button>
+          </form>
         </div>
 
         {/* Divider */}

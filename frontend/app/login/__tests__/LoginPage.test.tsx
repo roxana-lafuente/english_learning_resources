@@ -9,6 +9,8 @@ import LoginPage from "../page";
 
 const mockSignIn = vi.hoisted(() => vi.fn());
 const mockPush = vi.hoisted(() => vi.fn());
+const mockSignInWithGoogle = vi.hoisted(() => vi.fn());
+const mockSignInWithMicrosoft = vi.hoisted(() => vi.fn());
 
 vi.mock("next-auth/react", () => ({
   signIn: mockSignIn,
@@ -16,6 +18,11 @@ vi.mock("next-auth/react", () => ({
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mockPush }),
+}));
+
+vi.mock("@/app/auth-actions", () => ({
+  signInWithGoogle: mockSignInWithGoogle,
+  signInWithMicrosoft: mockSignInWithMicrosoft,
 }));
 
 // ---------------------------------------------------------------------------
@@ -165,27 +172,23 @@ describe("LoginPage", () => {
   });
 
   describe("OAuth buttons", () => {
-    it("calls signIn with google provider", async () => {
+    it("calls signInWithGoogle when clicking Google button", async () => {
       const { user } = setup();
-
       await user.click(
         screen.getByRole("button", { name: /continue with google/i })
       );
-
-      expect(mockSignIn).toHaveBeenCalledWith("google", {
-        callbackUrl: "/onboarding",
+      await waitFor(() => {
+        expect(mockSignInWithGoogle).toHaveBeenCalled();
       });
     });
 
-    it("calls signIn with microsoft-entra-id provider", async () => {
+    it("calls signInWithMicrosoft when clicking Microsoft button", async () => {
       const { user } = setup();
-
       await user.click(
         screen.getByRole("button", { name: /continue with microsoft/i })
       );
-
-      expect(mockSignIn).toHaveBeenCalledWith("microsoft-entra-id", {
-        callbackUrl: "/onboarding",
+      await waitFor(() => {
+        expect(mockSignInWithMicrosoft).toHaveBeenCalled();
       });
     });
   });
