@@ -230,7 +230,15 @@ export default function TopicsPage() {
                   {T.learn.comingUpNextDesc}
                 </p>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {/* Mobile: horizontal scroll carousel; desktop: grid */}
+              <div className="md:hidden -mx-6 px-6 overflow-x-auto flex gap-4 pt-5 pb-4 snap-x snap-mandatory scrollbar-none">
+                {upcomingTopics.map((topic) => (
+                  <div key={topic.id} className="snap-start shrink-0 w-[72vw] max-w-[260px]">
+                    <LockedTopicCard topic={topic} />
+                  </div>
+                ))}
+              </div>
+              <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {upcomingTopics.map((topic) => (
                   <LockedTopicCard key={topic.id} topic={topic} />
                 ))}
