@@ -89,12 +89,17 @@ export default function LeaderboardPage() {
               {entries.map((entry) => (
                 <div
                   key={entry.rank}
-                  className={`relative flex items-center gap-5 rounded-2xl border-2 px-6 py-4 ${
+                  className={`relative flex items-center gap-3 md:gap-5 rounded-2xl border-2 px-4 md:px-6 py-4 ${
                     entry.is_me
                       ? "border-[rgb(255,55,1)] bg-[#fff5f2]"
                       : "border-[#f8d7cc] bg-white"
                   }`}
                 >
+                  {entry.is_me && (
+                    <span className="md:hidden absolute -top-[11px] left-1/2 -translate-x-1/2 text-[11px] font-bold text-[rgb(255,55,1)] bg-[#fff5f2] px-2 py-0.5 rounded-full uppercase tracking-wide border border-[rgb(255,55,1)]">
+                      You
+                    </span>
+                  )}
                   {entry.rank === 1 && (
                     <span className="absolute -top-4 -left-4 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm">
                       <svg viewBox="0 0 24 24" fill="currentColor" width={18} height={18} className="text-amber-400">
@@ -128,7 +133,7 @@ export default function LeaderboardPage() {
                         {entry.display_name}
                       </p>
                       {entry.is_me && (
-                        <span className="shrink-0 text-[11px] font-bold text-[rgb(255,55,1)] bg-[#ffe8e0] px-2 py-0.5 rounded-full uppercase tracking-wide">
+                        <span className="hidden md:inline shrink-0 text-[11px] font-bold text-[rgb(255,55,1)] bg-[#ffe8e0] px-2 py-0.5 rounded-full uppercase tracking-wide">
                           You
                         </span>
                       )}
@@ -136,7 +141,7 @@ export default function LeaderboardPage() {
                   </div>
 
                   {/* Level */}
-                  <div className="w-28 shrink-0">
+                  <div className="w-16 md:w-28 shrink-0">
                     {entry.level ? (
                       <>
                         <p className="text-[15px] font-extrabold text-neutral-700">{entry.level}</p>
@@ -150,7 +155,7 @@ export default function LeaderboardPage() {
                   </div>
 
                   {/* FL score */}
-                  <div className="w-24 shrink-0 text-right">
+                  <div className="w-16 md:w-24 shrink-0 text-right">
                     <p className="font-extrabold text-[rgb(255,55,1)] text-[17px]">
                       {formatScore(entry.fl_score)}
                     </p>

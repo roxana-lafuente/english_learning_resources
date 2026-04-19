@@ -374,11 +374,11 @@ export default function AccountPage() {
               <>
                 <div className="mb-5">
                   <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">{T.referral.yourLink}</p>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     <input
                       readOnly
                       value={referralStats.referral_link}
-                      className="flex-1 rounded-xl border border-neutral-200 px-4 py-2.5 text-[14px] text-neutral-700 bg-neutral-50 select-all"
+                      className="flex-1 min-w-0 rounded-xl border border-neutral-200 px-4 py-2.5 text-[14px] text-neutral-700 bg-neutral-50 select-all overflow-hidden text-ellipsis"
                       onClick={(e) => (e.target as HTMLInputElement).select()}
                     />
                     <button

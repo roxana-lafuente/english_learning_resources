@@ -15,7 +15,6 @@ const LANG_OPTIONS = [
 function LangDropdown() {
   const { lang, setLang } = useLang();
   const [open, setOpen] = useState(false);
-  // close on outside click
   useEffect(() => {
     if (!open) return;
     function handle(e: MouseEvent) {
@@ -72,6 +71,28 @@ function LangDropdown() {
   );
 }
 
+function LangToggle({ onClose }: { onClose: () => void }) {
+  const { lang, setLang } = useLang();
+  return (
+    <div className="flex gap-3">
+      {LANG_OPTIONS.map((opt) => (
+        <button
+          key={opt.value}
+          type="button"
+          onClick={() => { setLang(opt.value); onClose(); }}
+          className={`px-5 py-2 rounded-xl border text-[15px] font-semibold transition-all ${
+            lang === opt.value
+              ? "border-[rgb(255,55,1)] bg-[rgb(255,55,1)] text-white"
+              : "border-neutral-200 text-neutral-600"
+          }`}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 const WEEK_DAYS = ["M", "T", "W", "T", "F", "S", "S"];
 const WEEK_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -106,170 +127,330 @@ export default function Header() {
   );
   const pathname = usePathname();
   const [showStreakPopover, setShowStreakPopover] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const T = useT();
 
+  // Lock body scroll when menu is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
+  // Close menu on route change
+  useEffect(() => {
+    if (menuOpen) setMenuOpen(false);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
-      <div className="mx-auto max-w-6xl px-6 flex h-20 items-center justify-between">
-        <Link href="/" className="flex items-center shrink-0">
-          <Image
-            src="/logo.svg"
-            alt="Lingua-e"
-            width={0}
-            height={0}
-            sizes="100vw"
-            style={{ width: "auto", height: "52px" }}
-            priority
-          />
-        </Link>
+    <>
+      <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
+        <div className="mx-auto max-w-6xl px-6 flex h-20 items-center justify-between">
+          <Link href="/" className="flex items-center shrink-0">
+            <Image
+              src="/logo.svg"
+              alt="Lingua-e"
+              width={0}
+              height={0}
+              sizes="100vw"
+              style={{ width: "auto", height: "52px" }}
+              priority
+            />
+          </Link>
 
-        <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700">
-          {status === "authenticated" ? (
-            <>
-              <Link href="/learn" className="relative rounded-xl bg-[rgb(255,55,1)] px-5 py-2 text-white font-bold hover:scale-105 active:scale-95 transition-all duration-200">
-                {pathname.startsWith("/learn") && (
-                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
-                )}
-                {T.nav.learn}
-              </Link>
-              <Link href="/progress" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                {pathname.startsWith("/progress") && (
-                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
-                )}
-                {T.nav.progress}
-              </Link>
-              <Link href="/leaderboard" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                {pathname.startsWith("/leaderboard") && (
-                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
-                )}
-                {T.nav.leaderboard}
-              </Link>
-              <Link href="/account" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                {pathname.startsWith("/account") && (
-                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
-                )}
-                {T.nav.account}
-              </Link>
-              <LangDropdown />
-            </>
-          ) : (
-            <>
-              <Link href="/" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                {pathname === "/" && (
-                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
-                )}
-                {T.nav.home}
-              </Link>
-              <Link href="/about" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                {pathname === "/about" && (
-                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
-                )}
-                {T.nav.about}
-              </Link>
-              <Link href="/pricing" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
-                {pathname === "/pricing" && (
-                  <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
-                )}
-                {T.nav.pricing}
-              </Link>
-              <LangDropdown />
-            </>
-          )}
-        </nav>
-
-        <div className="flex items-center gap-4">
-          {status === "authenticated" ? (
-            <>
-              {streak !== null && (
-                <div
-                  className="relative"
-                  onMouseEnter={() => setShowStreakPopover(true)}
-                  onMouseLeave={() => setShowStreakPopover(false)}
-                >
-                  <div
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[15px] font-bold border cursor-default select-none ${
-                      practicedToday
-                        ? "bg-orange-50 border-orange-200 text-orange-600"
-                        : "bg-neutral-50 border-neutral-200 text-neutral-400"
-                    }`}
-                  >
-                    <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
-                      <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
-                    </svg>
-                    {streak}
-                  </div>
-
-                  {showStreakPopover && (
-                    <div className="absolute right-0 top-full mt-2 bg-white rounded-2xl shadow-lg border border-[#f8d7cc] p-5 z-50" style={{ minWidth: "300px" }}>
-                      <p className="text-[12px] font-bold text-neutral-400 uppercase tracking-wider mb-4">
-                        {T.progress.thisWeek}
-                      </p>
-                      <div className="flex gap-2">
-                        {WEEK_LABELS.map((label, i) => {
-                          const practiced = weekPracticed[i] ?? false;
-                          const todayIdx = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
-                          const isToday = i === todayIdx;
-                          const isFuture = i > todayIdx;
-                          return (
-                            <div key={label} className="flex flex-col items-center gap-1">
-                              <div className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-bold ${
-                                practiced
-                                  ? "bg-orange-500 text-white"
-                                  : isFuture
-                                  ? "bg-neutral-100 text-neutral-300"
-                                  : isToday
-                                  ? "border-2 border-orange-400 text-orange-400"
-                                  : "bg-neutral-100 text-neutral-400"
-                              }`}>
-                                {practiced ? (
-                                  <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
-                                    <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
-                                  </svg>
-                                ) : (
-                                  WEEK_DAYS[i]
-                                )}
-                              </div>
-                              <span className={`text-[10px] font-semibold ${isToday ? "text-orange-500" : "text-neutral-400"}`}>
-                                {label}
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                      <p className="text-[13px] text-neutral-500 mt-4 text-center">
-                        {streak === 0
-                          ? T.progress.startStreak
-                          : T.progress.streakMsg(streak, practicedToday)}
-                      </p>
-                    </div>
+          {/* Desktop nav */}
+          <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700">
+            {status === "authenticated" ? (
+              <>
+                <Link href="/learn" className="relative rounded-xl bg-[rgb(255,55,1)] px-5 py-2 text-white font-bold hover:scale-105 active:scale-95 transition-all duration-200">
+                  {pathname.startsWith("/learn") && (
+                    <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                   )}
-                </div>
-              )}
-              <button
-                onClick={() => signOut({ callbackUrl: "/" })}
-                className="text-[17px] font-semibold text-[rgb(255,55,1)] hover:underline"
-              >
-                {T.nav.logOut}
-              </button>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className="text-[17px] font-semibold text-[rgb(255,55,1)] hover:underline"
-              >
-                {T.nav.logIn}
-              </Link>
-              <Link
-                href="/signup"
-                className="rounded-xl bg-[rgb(255,55,1)] px-6 py-3 text-[17px] font-bold text-white shadow-sm hover:scale-105 active:scale-95 transition-all duration-200"
-              >
-                {T.nav.signUpFree}
-              </Link>
-            </>
-          )}
+                  {T.nav.learn}
+                </Link>
+                <Link href="/progress" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                  {pathname.startsWith("/progress") && (
+                    <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  )}
+                  {T.nav.progress}
+                </Link>
+                <Link href="/leaderboard" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                  {pathname.startsWith("/leaderboard") && (
+                    <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  )}
+                  {T.nav.leaderboard}
+                </Link>
+                <Link href="/account" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                  {pathname.startsWith("/account") && (
+                    <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  )}
+                  {T.nav.account}
+                </Link>
+                <LangDropdown />
+              </>
+            ) : (
+              <>
+                <Link href="/" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                  {pathname === "/" && (
+                    <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  )}
+                  {T.nav.home}
+                </Link>
+                <Link href="/about" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                  {pathname === "/about" && (
+                    <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  )}
+                  {T.nav.about}
+                </Link>
+                <Link href="/pricing" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                  {pathname === "/pricing" && (
+                    <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  )}
+                  {T.nav.pricing}
+                </Link>
+                <LangDropdown />
+              </>
+            )}
+          </nav>
+
+          {/* Desktop right side */}
+          <div className="hidden md:flex items-center gap-4">
+            {status === "authenticated" ? (
+              <>
+                {streak !== null && (
+                  <div
+                    className="relative"
+                    onMouseEnter={() => setShowStreakPopover(true)}
+                    onMouseLeave={() => setShowStreakPopover(false)}
+                  >
+                    <div
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[15px] font-bold border cursor-default select-none ${
+                        practicedToday
+                          ? "bg-orange-50 border-orange-200 text-orange-600"
+                          : "bg-neutral-50 border-neutral-200 text-neutral-400"
+                      }`}
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                        <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+                      </svg>
+                      {streak}
+                    </div>
+
+                    {showStreakPopover && (
+                      <div className="absolute right-0 top-full mt-2 bg-white rounded-2xl shadow-lg border border-[#f8d7cc] p-5 z-50" style={{ minWidth: "300px" }}>
+                        <p className="text-[12px] font-bold text-neutral-400 uppercase tracking-wider mb-4">
+                          {T.progress.thisWeek}
+                        </p>
+                        <div className="flex gap-2">
+                          {WEEK_LABELS.map((label, i) => {
+                            const practiced = weekPracticed[i] ?? false;
+                            const todayIdx = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
+                            const isToday = i === todayIdx;
+                            const isFuture = i > todayIdx;
+                            return (
+                              <div key={label} className="flex flex-col items-center gap-1">
+                                <div className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-bold ${
+                                  practiced
+                                    ? "bg-orange-500 text-white"
+                                    : isFuture
+                                    ? "bg-neutral-100 text-neutral-300"
+                                    : isToday
+                                    ? "border-2 border-orange-400 text-orange-400"
+                                    : "bg-neutral-100 text-neutral-400"
+                                }`}>
+                                  {practiced ? (
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                                      <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+                                    </svg>
+                                  ) : (
+                                    WEEK_DAYS[i]
+                                  )}
+                                </div>
+                                <span className={`text-[10px] font-semibold ${isToday ? "text-orange-500" : "text-neutral-400"}`}>
+                                  {label}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <p className="text-[13px] text-neutral-500 mt-4 text-center">
+                          {streak === 0
+                            ? T.progress.startStreak
+                            : T.progress.streakMsg(streak, practicedToday)}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+                <button
+                  onClick={() => signOut({ callbackUrl: "/" })}
+                  className="text-[17px] font-semibold text-[rgb(255,55,1)] hover:underline"
+                >
+                  {T.nav.logOut}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="text-[17px] font-semibold text-[rgb(255,55,1)] hover:underline"
+                >
+                  {T.nav.logIn}
+                </Link>
+                <Link
+                  href="/signup"
+                  className="rounded-xl bg-[rgb(255,55,1)] px-6 py-3 text-[17px] font-bold text-white shadow-sm hover:scale-105 active:scale-95 transition-all duration-200"
+                >
+                  {T.nav.signUpFree}
+                </Link>
+              </>
+            )}
+          </div>
+
+          {/* Mobile right side: streak badge + burger */}
+          <div className="flex md:hidden items-center gap-3">
+            {status === "authenticated" && streak !== null && (
+              <div className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[13px] font-bold border ${
+                practicedToday
+                  ? "bg-orange-50 border-orange-200 text-orange-600"
+                  : "bg-neutral-50 border-neutral-200 text-neutral-400"
+              }`}>
+                <svg viewBox="0 0 24 24" fill="currentColor" width={13} height={13}>
+                  <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+                </svg>
+                {streak}
+              </div>
+            )}
+            <button
+              type="button"
+              aria-label="Open menu"
+              onClick={() => setMenuOpen(true)}
+              className="flex flex-col justify-center items-center gap-[5px] w-10 h-10 rounded-lg"
+            >
+              <span className="w-6 h-0.5 bg-neutral-700 rounded-full" />
+              <span className="w-6 h-0.5 bg-neutral-700 rounded-full" />
+              <span className="w-6 h-0.5 bg-neutral-700 rounded-full" />
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Full-screen mobile menu */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-[100] bg-white flex flex-col">
+          {/* Top bar */}
+          <div className="flex items-center justify-between px-6 py-5 border-b border-neutral-100">
+            <Link href="/" onClick={closeMenu}>
+              <Image
+                src="/logo.svg"
+                alt="Lingua-e"
+                width={0}
+                height={0}
+                sizes="100vw"
+                style={{ width: "auto", height: "44px" }}
+                priority
+              />
+            </Link>
+            <button
+              type="button"
+              aria-label="Close menu"
+              onClick={closeMenu}
+              className="w-10 h-10 flex items-center justify-center rounded-lg text-neutral-500"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" width={24} height={24}>
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Nav links */}
+          <nav className="flex-1 flex flex-col justify-center px-8 gap-2">
+            {status === "authenticated" ? (
+              <>
+                <MobileNavLink href="/learn" active={true} onClick={closeMenu}>
+                  {T.nav.learn}
+                </MobileNavLink>
+                <MobileNavLink href="/progress" active={false} onClick={closeMenu}>
+                  {T.nav.progress}
+                </MobileNavLink>
+                <MobileNavLink href="/leaderboard" active={false} onClick={closeMenu}>
+                  {T.nav.leaderboard}
+                </MobileNavLink>
+                <MobileNavLink href="/account" active={false} onClick={closeMenu}>
+                  {T.nav.account}
+                </MobileNavLink>
+                <button
+                  onClick={() => { closeMenu(); signOut({ callbackUrl: "/" }); }}
+                  className="py-4 text-[28px] font-bold text-neutral-800 border-b border-neutral-100 text-left"
+                >
+                  {T.nav.logOut}
+                </button>
+              </>
+            ) : (
+              <>
+                <MobileNavLink href="/" active={pathname === "/"} onClick={closeMenu}>
+                  {T.nav.home}
+                </MobileNavLink>
+                <MobileNavLink href="/about" active={pathname === "/about"} onClick={closeMenu}>
+                  {T.nav.about}
+                </MobileNavLink>
+                <MobileNavLink href="/pricing" active={pathname === "/pricing"} onClick={closeMenu}>
+                  {T.nav.pricing}
+                </MobileNavLink>
+              </>
+            )}
+          </nav>
+
+          {/* Footer: lang + auth */}
+          <div className="px-8 pb-12 flex flex-col items-start gap-6 border-t border-neutral-100 pt-8">
+            <LangToggle onClose={closeMenu} />
+            {status !== "authenticated" && (
+              <div className="flex gap-4 items-center">
+                <Link
+                  href="/login"
+                  onClick={closeMenu}
+                  className="text-[17px] font-semibold text-[rgb(255,55,1)]"
+                >
+                  {T.nav.logIn}
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={closeMenu}
+                  className="rounded-xl bg-[rgb(255,55,1)] px-6 py-3 text-[17px] font-bold text-white"
+                >
+                  {T.nav.signUpFree}
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function MobileNavLink({
+  href,
+  active,
+  onClick,
+  children,
+}: {
+  href: string;
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      className={`py-4 text-[28px] font-bold transition-colors border-b border-neutral-100 ${
+        active ? "text-[rgb(255,55,1)]" : "text-neutral-800"
+      }`}
+    >
+      {children}
+    </Link>
   );
 }

@@ -108,10 +108,16 @@ export default function LessonPage() {
   const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [exerciseVoted, setExerciseVoted] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
+  const [audioLevels, setAudioLevels] = useState<number[]>(new Array(24).fill(0));
+  const [micError, setMicError] = useState<string | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognitionRef = useRef<any>(null);
   const recordingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const transcriptRef = useRef("");
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const animFrameRef = useRef<number | null>(null);
   // Suppress keyboard shortcuts briefly after the window regains focus so that
   // stray events fired during Cmd+Tab / Alt+Tab do not advance the exercise.
   const justFocusedRef = useRef(false);
@@ -275,6 +281,20 @@ export default function LessonPage() {
       recognitionRef.current.stop();
       recognitionRef.current = null;
     }
+    if (animFrameRef.current) {
+      cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
+    }
+    if (mediaStreamRef.current) {
+      mediaStreamRef.current.getTracks().forEach((t) => t.stop());
+      mediaStreamRef.current = null;
+    }
+    if (audioCtxRef.current) {
+      audioCtxRef.current.close();
+      audioCtxRef.current = null;
+    }
+    analyserRef.current = null;
+    setAudioLevels(new Array(24).fill(0));
     setIsRecording(false);
   };
 
@@ -288,10 +308,15 @@ export default function LessonPage() {
       return;
     }
 
+    setMicError(null);
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const w = window as any;
     const SR = w.SpeechRecognition ?? w.webkitSpeechRecognition;
-    if (!SR) return;
+    if (!SR) {
+      setMicError("Speech recognition is not supported in this browser. Try Chrome.");
+      return;
+    }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const recognition: any = new SR();
     recognition.lang = "en-US";
@@ -316,13 +341,42 @@ export default function LessonPage() {
       recognitionRef.current = null;
       setIsRecording(false);
     };
-    recognition.onerror = () => {
+    recognition.onerror = (e: { error: string }) => {
       recognitionRef.current = null;
       setIsRecording(false);
+      if (e.error === "not-allowed") {
+        setMicError("Microphone access was denied. Please allow it in your browser settings.");
+      } else if (e.error === "network") {
+        setMicError("Speech recognition requires an internet connection.");
+      }
     };
     recognitionRef.current = recognition;
     recognition.start();
     setIsRecording(true);
+
+    // Start audio visualization
+    navigator.mediaDevices?.getUserMedia({ audio: true }).then((stream) => {
+      mediaStreamRef.current = stream;
+      const ctx = new AudioContext();
+      audioCtxRef.current = ctx;
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 64;
+      source.connect(analyser);
+      analyserRef.current = analyser;
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      const BARS = 24;
+      const step = Math.max(1, Math.floor(data.length / BARS));
+      const tick = () => {
+        analyser.getByteFrequencyData(data);
+        const levels = Array.from({ length: BARS }, (_, i) => data[i * step] / 255);
+        setAudioLevels(levels);
+        animFrameRef.current = requestAnimationFrame(tick);
+      };
+      tick();
+    }).catch(() => {
+      // Visualization unavailable; recording via SpeechRecognition still works
+    });
 
     // Auto-stop after 5 seconds if the user does not tap again
     recordingTimerRef.current = setTimeout(() => {
@@ -667,8 +721,8 @@ export default function LessonPage() {
     return (
       <>
         <Header />
-        <main className="min-h-screen flex items-center justify-center bg-[#f8f5f0] px-6">
-          <div className="max-w-md w-full bg-white rounded-3xl p-10 border-2 border-[#f8d7cc] text-center">
+        <main className="bg-[#f8f5f0] px-6 py-10 md:min-h-screen md:flex md:items-center md:justify-center">
+          <div className="max-w-md w-full mx-auto bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] text-center">
             <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${nowComplete ? "bg-emerald-100" : "bg-[rgb(255,239,234)]"}`}>
               {nowComplete ? (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-10 h-10 text-emerald-600">
@@ -767,10 +821,10 @@ export default function LessonPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-[#f8f5f0] py-14 px-6">
+      <main className="min-h-screen bg-[#f8f5f0] py-6 md:py-14 px-6">
         <div className="mx-auto max-w-2xl">
           {/* Progress bars */}
-          <div className="mb-10 flex flex-col gap-3 w-3/4 mx-auto">
+          <div className="mb-6 md:mb-10 flex flex-col gap-3 w-3/4 mx-auto">
             {/* Session progress */}
             <div>
               <div className="flex justify-between items-center mb-1.5 text-sm font-semibold text-neutral-400">
@@ -785,8 +839,8 @@ export default function LessonPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm">
-            <div className="mb-8">
+          <div className="bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] shadow-sm">
+            <div className="mb-4 md:mb-8">
               <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 ${
                 currentExercise.type === "theory" || currentExercise.type === "vocabulary"
                   ? "bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
@@ -960,7 +1014,7 @@ export default function LessonPage() {
                             <path d="M8 5v14l11-7z" />
                           </svg>
                         </button>
-                        <span className="text-[32px] font-extrabold text-neutral-900">
+                        <span className="text-[26px] md:text-[32px] font-extrabold text-neutral-900 leading-tight">
                           {currentExercise.question.charAt(0).toUpperCase() + currentExercise.question.slice(1)}
                         </span>
                         <span className="text-[13px] font-semibold text-[rgb(255,55,1)] bg-[rgb(255,239,234)] px-2.5 py-1 rounded-full">
@@ -1044,14 +1098,18 @@ export default function LessonPage() {
                   onClick={handleStartRecording}
                   disabled={!!feedback}
                   className={`shrink-0 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${
-                    isRecording ? "bg-red-500 animate-pulse" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
+                    isRecording ? "bg-red-500" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
                   }`}
                 >
                   <svg viewBox="0 0 24 24" fill="white" width={24} height={24}>
                     <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/>
                   </svg>
                 </button>
-                {userAnswer && (
+                {isRecording && <RecordingBanner audioLevels={audioLevels} />}
+                {micError && (
+                  <p className="text-sm text-red-500 text-center">{micError}</p>
+                )}
+                {userAnswer && !isRecording && (
                   <p className="text-[15px] text-neutral-500">
                     Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
                   </p>
@@ -1067,7 +1125,7 @@ export default function LessonPage() {
                     onClick={handleStartRecording}
                     disabled={!!feedback}
                     className={`shrink-0 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${
-                      isRecording ? "bg-red-500 animate-pulse" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
+                      isRecording ? "bg-red-500" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
                     }`}
                   >
                     <svg viewBox="0 0 24 24" fill="white" width={22} height={22}>
@@ -1076,7 +1134,11 @@ export default function LessonPage() {
                   </button>
                   <span className="text-xl font-semibold text-neutral-800">{currentExercise.content}</span>
                 </div>
-                {userAnswer && (
+                {isRecording && <RecordingBanner audioLevels={audioLevels} />}
+                {micError && (
+                  <p className="text-sm text-red-500">{micError}</p>
+                )}
+                {userAnswer && !isRecording && (
                   <p className="text-[15px] text-neutral-500">
                     Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
                   </p>
@@ -1455,5 +1517,25 @@ export default function LessonPage() {
         </div>
       </main>
     </>
+  );
+}
+
+function RecordingBanner({ audioLevels }: { audioLevels: number[] }) {
+  return (
+    <div className="flex flex-col items-center gap-2 w-full">
+      <div className="flex items-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+        <span className="text-sm font-medium text-red-500">Recording...</span>
+      </div>
+      <div className="flex items-end gap-[3px] h-10">
+        {audioLevels.map((level, i) => (
+          <div
+            key={i}
+            className="w-[3px] bg-red-400 rounded-full transition-all duration-75"
+            style={{ height: `${Math.max(4, Math.round(level * 40))}px` }}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
