@@ -18,18 +18,17 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    op.drop_index("ix_users_streak_count", table_name="users")
-    op.drop_column("users", "streak_count")
-    # Re-add last_practice_date and main_goal which were mistakenly dropped
-    op.add_column(
-        "users",
-        sa.Column("last_practice_date", sa.DateTime(timezone=True), nullable=True),
+    op.execute("DROP INDEX IF EXISTS ix_users_streak_count")
+    op.execute("ALTER TABLE users DROP COLUMN IF EXISTS streak_count")
+    op.execute(
+        "ALTER TABLE users ADD COLUMN IF NOT EXISTS last_practice_date"
+        " TIMESTAMP WITH TIME ZONE"
     )
-    op.add_column(
-        "users",
-        sa.Column("main_goal", sa.Text(), nullable=True),
+    op.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS main_goal TEXT")
+    op.execute(
+        "CREATE INDEX IF NOT EXISTS ix_users_last_practice_date"
+        " ON users (last_practice_date)"
     )
-    op.create_index("ix_users_last_practice_date", "users", ["last_practice_date"])
 
 
 def downgrade() -> None:
