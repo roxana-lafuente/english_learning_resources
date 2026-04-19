@@ -1,7 +1,10 @@
+import logging
 import os
+import traceback
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.v1.admin import router as admin_router
 from app.api.v1.auth import router as auth_router
@@ -52,6 +55,17 @@ app.include_router(leaderboard_router)
 app.include_router(progress_router)
 app.include_router(stats_router)
 app.include_router(testimonials_router)
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    logging.error(
+        "Unhandled error on %s %s:\n%s",
+        request.method,
+        request.url,
+        traceback.format_exc(),
+    )
+    return JSONResponse(status_code=500, content={"detail": str(exc)})
 
 
 @app.get("/")
