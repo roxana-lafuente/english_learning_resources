@@ -136,11 +136,6 @@ export default function Header() {
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
-  // Close menu on route change
-  useEffect(() => {
-    if (menuOpen) setMenuOpen(false);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
 
   const closeMenu = () => setMenuOpen(false);
 

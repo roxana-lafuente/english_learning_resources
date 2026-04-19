@@ -215,7 +215,7 @@ test.describe("Learn flow", () => {
     await expect(page.locator('div[style*="width: 20%"]')).toBeVisible();
 
     // Streak badge is now orange and shows 1
-    const updatedBadge = page.locator(".text-orange-600");
+    const updatedBadge = page.getByTestId("streak-badge");
     await expect(updatedBadge).toBeVisible();
     await expect(updatedBadge).toContainText("1");
   });

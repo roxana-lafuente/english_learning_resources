@@ -1256,7 +1256,8 @@ const EXERCISE_STRINGS = {
  * Returns "en" in all other cases.
  * Single source of truth for exercise-level language logic.
  */
-export function useExerciseLang(topicLevel: string | null): "en" | "es" {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function useExerciseLang(_topicLevel: string | null): "en" | "es" {
   const { lang } = useLang();
   return lang === "es" ? "es" : "en";
 }
