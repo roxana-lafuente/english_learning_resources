@@ -177,7 +177,7 @@ test.describe("Learn flow", () => {
     await expect(page.locator('div[style*="width: 20%"]')).toBeVisible();
 
     // Streak badge is orange (practiced_today=true) and shows 4
-    const streakBadge = page.locator(".text-orange-600");
+    const streakBadge = page.getByTestId("streak-badge");
     await expect(streakBadge).toBeVisible();
     await expect(streakBadge).toContainText("4");
   });
@@ -200,7 +200,7 @@ test.describe("Learn flow", () => {
 
     // Before the lesson the streak badge is gray (not practiced today) and shows 0
     await page.goto("/learn");
-    const streakBadge = page.locator(".text-neutral-400").filter({ hasText: /^\d+$/ });
+    const streakBadge = page.getByTestId("streak-badge");
     await expect(streakBadge).toContainText("0");
 
     await page.getByRole("link", { name: /daily standup/i }).click();

@@ -148,6 +148,7 @@ export default function Header() {
     <>
       <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
         <div className="mx-auto max-w-6xl px-6 flex h-20 items-center justify-between">
+          <div className="flex-1 flex items-center">
           <Link href="/" className="flex items-center shrink-0">
             <Image
               src="/logo.svg"
@@ -160,7 +161,9 @@ export default function Header() {
             />
           </Link>
 
-          {/* Desktop nav */}
+          </div>
+
+          {/* Desktop nav — centered between equal-width left/right sides */}
           <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700">
             {status === "authenticated" ? (
               <>
@@ -216,7 +219,7 @@ export default function Header() {
           </nav>
 
           {/* Desktop right side */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="flex-1 hidden md:flex items-center justify-end gap-4">
             {status === "authenticated" ? (
               <>
                 {streak !== null && (
@@ -226,6 +229,7 @@ export default function Header() {
                     onMouseLeave={() => setShowStreakPopover(false)}
                   >
                     <div
+                      data-testid="streak-badge"
                       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[15px] font-bold border cursor-default select-none ${
                         practicedToday
                           ? "bg-orange-50 border-orange-200 text-orange-600"

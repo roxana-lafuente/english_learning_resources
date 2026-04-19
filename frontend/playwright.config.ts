@@ -29,6 +29,7 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       env: {
         NEXT_PUBLIC_API_URL: "http://localhost:9999",
+        API_URL: "http://localhost:9999",
         AUTH_SECRET: "playwright-test-secret",
         AUTH_URL: "http://localhost:3001",
         // Dummy OAuth credentials so NextAuth registers the providers.
