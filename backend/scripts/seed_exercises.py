@@ -88,6 +88,12 @@ TOPIC_DESCRIPTIONS_ES: dict[str, str] = {
     "Feedback": "Da y recibe feedback de forma profesional en PRs, reuniones 1-1 y con tus compañeros.",
 }
 
+# Topics accessible on the free plan. Everything else requires Premium.
+FREE_TOPICS: set[str] = {
+    "Greetings and Introductions",
+    "Asking basic information",
+}
+
 EXERCISES_BY_LEVEL: dict[str, dict[str, dict[str, list[dict]]]] = {
     "a1": _a1.DATA,
     "a2": _a2.DATA,
@@ -127,6 +133,7 @@ def seed_exercises() -> None:
                 desc_es = TOPIC_DESCRIPTIONS_ES.get(topic_title) or None
                 topic_slug = f"{_make_slug(topic_title)}-{band}"
                 topic = db.query(Topic).filter(Topic.slug == topic_slug).first()
+                is_premium = topic_title not in FREE_TOPICS
                 if topic is None:
                     topic = Topic(
                         title=topic_title,
@@ -135,6 +142,7 @@ def seed_exercises() -> None:
                         description_es=desc_es,
                         level=LEVEL_TO_CEFR[band],
                         order_index=order_index,
+                        is_premium=is_premium,
                     )
                     db.add(topic)
                     new_topics += 1
@@ -144,6 +152,7 @@ def seed_exercises() -> None:
                     topic.description_es = desc_es
                     topic.order_index = order_index
                     topic.level = LEVEL_TO_CEFR[band]
+                    topic.is_premium = is_premium
                 db.flush()
                 order_index += 1
 
