@@ -356,6 +356,84 @@ alembic downgrade base
 alembic upgrade head
 ```
 
+---
+
+## Production deployment (Railway)
+
+The app runs as two services on [Railway](https://railway.app): **Frontend** (Next.js) and **Backend** (FastAPI), plus a managed **Postgres** database.
+
+### Railway service setup
+
+1. Create a new Railway project
+2. Add three services: GitHub repo (root dir `frontend`), GitHub repo (root dir `backend`), and a Postgres database
+3. Link the Postgres service to the Backend service so `DATABASE_URL` is auto-injected
+
+### Environment variables
+
+**Backend service:**
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | Auto-set by Railway Postgres |
+| `SECRET_KEY` | Random string (`openssl rand -base64 32`) |
+| `ALLOWED_ORIGINS` | `https://www.lingua-e.com,https://lingua-e.com` |
+| `PAYPAL_CLIENT_ID` | Live PayPal client ID |
+| `PAYPAL_CLIENT_SECRET` | Live PayPal client secret |
+| `PAYPAL_SANDBOX` | `false` |
+
+**Frontend service:**
+
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Backend public Railway URL, e.g. `https://backend-production-xxxx.up.railway.app` |
+| `API_URL` | Same as `NEXT_PUBLIC_API_URL` (used server-side by NextAuth) |
+| `AUTH_SECRET` | Random string (`openssl rand -base64 32`) |
+| `AUTH_URL` | `https://www.lingua-e.com` |
+| `GOOGLE_CLIENT_ID` | Live Google OAuth client ID |
+| `GOOGLE_CLIENT_SECRET` | Live Google OAuth client secret |
+| `MICROSOFT_CLIENT_ID` | Microsoft app client ID |
+| `MICROSOFT_CLIENT_SECRET` | Microsoft app client secret |
+| `MICROSOFT_TENANT_ID` | `common` |
+| `NEXT_PUBLIC_PAYPAL_CLIENT_ID` | Live PayPal client ID |
+| `NEXT_PUBLIC_PAYPAL_PLAN_ID_MONTHLY` | Live PayPal monthly plan ID |
+| `NEXT_PUBLIC_PAYPAL_PLAN_ID_YEARLY` | Live PayPal yearly plan ID |
+
+### OAuth redirect URIs
+
+Add these to your Google Cloud Console and Azure app registrations:
+
+```
+https://www.lingua-e.com/api/auth/callback/google
+https://lingua-e.com/api/auth/callback/google
+https://www.lingua-e.com/api/auth/callback/microsoft-entra-id
+https://lingua-e.com/api/auth/callback/microsoft-entra-id
+```
+
+### Migrations
+
+Migrations run automatically on every backend deploy via the start command in `backend/railway.toml`. No manual step needed.
+
+### Seeding exercises in production
+
+Exercises are seeded by temporarily adding the seed script to the backend start command:
+
+1. Edit `backend/railway.toml`:
+   ```toml
+   [deploy]
+   startCommand = "alembic upgrade head && python -m scripts.seed_exercises && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+   ```
+2. Commit and push — Railway will redeploy and run the seed
+3. Watch logs: `railway logs --service <service-id> --tail`
+4. Once uvicorn starts, the seed is complete
+5. Revert the start command back to:
+   ```toml
+   [deploy]
+   startCommand = "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+   ```
+6. Commit and push
+
+---
+
 # OAuth Instructions
 
 ## Google
