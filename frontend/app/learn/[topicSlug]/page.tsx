@@ -75,11 +75,16 @@ export default function TopicDetailPage() {
     })
       .then((r) => {
         if (r.status === 404) throw new Error("not_found");
+        if (r.status === 403) throw new Error("premium_required");
         if (!r.ok) throw new Error("fetch_failed");
         return r.json();
       })
       .then(setDetail)
       .catch((e) => {
+        if (e.message === "premium_required") {
+          router.replace("/pricing");
+          return;
+        }
         setError(
           e.message === "not_found"
             ? "Topic not found."

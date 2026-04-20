@@ -143,6 +143,19 @@ def list_lessons(
             status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
         )
 
+    if topic.is_premium:
+        from app.models.user import SubscriptionStatus
+
+        is_paid = current_user is not None and current_user.subscription_status in (
+            SubscriptionStatus.PAID,
+            SubscriptionStatus.TRIAL,
+        )
+        if not is_paid:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Premium subscription required",
+            )
+
     rows = (
         db.query(Lesson, func.count(Exercise.id).label("exercise_count"))
         .outerjoin(Exercise, Lesson.id == Exercise.lesson_id)
