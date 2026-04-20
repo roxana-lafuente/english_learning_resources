@@ -228,6 +228,9 @@ const en = {
     comingSoon: "Coming soon",
     comingSoonNotice:
       "C1 and C2 levels are not available yet. We'll email you as soon as they launch!",
+    premiumOnly: "Premium",
+    premiumOnlyNotice:
+      "A2 and above require a Premium plan. Upgrade to unlock all levels.",
     saving: "Saving…",
     confirmLevel: "Confirm my level",
     error: "Something went wrong. Please try again.",
@@ -795,6 +798,9 @@ const es: Translations = {
     comingSoon: "Próximamente",
     comingSoonNotice:
       "Los niveles C1 y C2 aún no están disponibles. ¡Te avisaremos por correo cuando se lancen!",
+    premiumOnly: "Premium",
+    premiumOnlyNotice:
+      "A2 y superiores requieren un plan Premium. Mejora tu plan para desbloquear todos los niveles.",
     saving: "Guardando…",
     confirmLevel: "Confirmar mi nivel",
     error: "Algo salió mal. Por favor, inténtalo de nuevo.",

@@ -17,6 +17,7 @@ type Level = {
   label: string;
   description: string;
   comingSoon?: boolean;
+  premiumOnly?: boolean;
 };
 
 // ---------------------------------------------------------------------------
@@ -30,6 +31,8 @@ export default function OnboardingPage() {
   const [screen, setScreen] = useState<Screen>("loading");
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
   const [comingSoonShown, setComingSoonShown] = useState(false);
+  const [premiumNoticeShown, setPremiumNoticeShown] = useState(false);
+  const [isFree, setIsFree] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,7 +40,7 @@ export default function OnboardingPage() {
 
   const LEVELS: Level[] = [
     { code: "A1", label: `A1 — ${T.onboarding.cefrLabels.A1}`, description: T.onboarding.levelDescriptions.A1 },
-    { code: "A2", label: `A2 — ${T.onboarding.cefrLabels.A2}`, description: T.onboarding.levelDescriptions.A2 },
+    { code: "A2", label: `A2 — ${T.onboarding.cefrLabels.A2}`, description: T.onboarding.levelDescriptions.A2, premiumOnly: isFree },
     { code: "B1", label: `B1 — ${T.onboarding.cefrLabels.B1}`, description: T.onboarding.levelDescriptions.B1, comingSoon: true },
     { code: "B2", label: `B2 — ${T.onboarding.cefrLabels.B2}`, description: T.onboarding.levelDescriptions.B2, comingSoon: true },
     { code: "C1", label: `C1 — ${T.onboarding.cefrLabels.C1}`, description: T.onboarding.levelDescriptions.C1, comingSoon: true },
@@ -60,6 +63,7 @@ export default function OnboardingPage() {
         if (user.level) {
           router.replace("/learn");
         } else {
+          setIsFree(user.subscription_status === "free");
           setScreen("choose");
         }
       })
@@ -200,14 +204,20 @@ export default function OnboardingPage() {
               onClick={() => {
                 if (lvl.comingSoon) {
                   setComingSoonShown(true);
+                  setPremiumNoticeShown(false);
+                  setSelectedLevel(null);
+                } else if (lvl.premiumOnly) {
+                  setPremiumNoticeShown(true);
+                  setComingSoonShown(false);
                   setSelectedLevel(null);
                 } else {
                   setComingSoonShown(false);
+                  setPremiumNoticeShown(false);
                   setSelectedLevel(lvl.code);
                 }
               }}
               className={`flex flex-col items-start gap-1 rounded-2xl border-2 p-5 text-left transition-all ${
-                lvl.comingSoon
+                lvl.comingSoon || lvl.premiumOnly
                   ? "border-neutral-200 bg-neutral-50 opacity-60 cursor-default"
                   : selectedLevel === lvl.code
                   ? "border-[rgb(255,55,1)] bg-orange-50"
@@ -217,7 +227,7 @@ export default function OnboardingPage() {
               <div className="flex items-center gap-2">
                 <span
                   className={`text-lg font-bold ${
-                    lvl.comingSoon
+                    lvl.comingSoon || lvl.premiumOnly
                       ? "text-neutral-400"
                       : selectedLevel === lvl.code
                       ? "text-[rgb(255,55,1)]"
@@ -231,6 +241,11 @@ export default function OnboardingPage() {
                     {T.onboarding.comingSoon}
                   </span>
                 )}
+                {lvl.premiumOnly && (
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-700 uppercase tracking-wide">
+                    {T.onboarding.premiumOnly}
+                  </span>
+                )}
               </div>
               <span className="text-sm text-neutral-500">{lvl.description}</span>
             </button>
@@ -240,6 +255,15 @@ export default function OnboardingPage() {
         {comingSoonShown && (
           <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-800">
             {T.onboarding.comingSoonNotice}
+          </div>
+        )}
+
+        {premiumNoticeShown && (
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-800">
+            {T.onboarding.premiumOnlyNotice}{" "}
+            <a href="/pricing" className="font-semibold underline hover:no-underline">
+              Upgrade
+            </a>
           </div>
         )}
 
