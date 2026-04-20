@@ -259,6 +259,9 @@ const en = {
     comingUpNext: "When you advance to the next level",
     comingUpNextDesc:
       "Keep practising to learn about these topics on the next level.",
+    premiumTopics: "Unlock with Premium",
+    premiumTopicsDesc:
+      "Upgrade to access these topics and continue growing your work English.",
     start: "Start",
     completed: "Completed",
     lessons: (n: number) => `${n} lesson${n !== 1 ? "s" : ""}`,
@@ -829,6 +832,9 @@ const es: Translations = {
     comingUpNext: "Cuando avances al siguiente nivel",
     comingUpNextDesc:
       "Sigue practicando para aprender sobre estos temas en el siguiente nivel.",
+    premiumTopics: "Desbloquea con Premium",
+    premiumTopicsDesc:
+      "Mejora tu plan para acceder a estos temas y seguir desarrollando tu inglés profesional.",
     start: "Comenzar",
     completed: "Completado",
     lessons: (n: number) => `${n} lección${n !== 1 ? "es" : ""}`,

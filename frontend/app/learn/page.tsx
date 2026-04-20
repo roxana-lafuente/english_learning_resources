@@ -209,15 +209,47 @@ export default function TopicsPage() {
           )}
 
           {/* Topic grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {topics.map((topic) => (
-              <TopicCard
-                key={topic.id}
-                topic={topic}
-                isPremiumUser={subscriptionStatus === "paid" || subscriptionStatus === "trial"}
-              />
-            ))}
-          </div>
+          {(() => {
+            const isPremiumUser = subscriptionStatus === "paid" || subscriptionStatus === "trial";
+            const accessibleTopics = topics.filter((t) => !t.is_premium || isPremiumUser);
+            const premiumLockedTopics = topics.filter((t) => t.is_premium && !isPremiumUser);
+            return (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {accessibleTopics.map((topic) => (
+                    <TopicCard key={topic.id} topic={topic} isPremiumUser={isPremiumUser} />
+                  ))}
+                </div>
+
+                {premiumLockedTopics.length > 0 && (
+                  <div className="mt-16">
+                    <div className="mb-8">
+                      <h2 className="text-[28px] font-extrabold text-neutral-900 mb-2">
+                        {T.learn.premiumTopics}
+                      </h2>
+                      <p className="text-[16px] text-neutral-500">
+                        {T.learn.premiumTopicsDesc}
+                      </p>
+                    </div>
+                    <div className="md:hidden -mx-6 px-6 overflow-x-auto flex gap-4 pt-5 pb-4 snap-x snap-mandatory scrollbar-none">
+                      {premiumLockedTopics.map((topic) => (
+                        <Link key={topic.id} href="/pricing" className="snap-start shrink-0 w-[72vw] max-w-[260px]">
+                          <LockedTopicCard topic={topic} />
+                        </Link>
+                      ))}
+                    </div>
+                    <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+                      {premiumLockedTopics.map((topic) => (
+                        <Link key={topic.id} href="/pricing">
+                          <LockedTopicCard topic={topic} />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            );
+          })()}
 
           {/* Upcoming level section */}
           {upcomingTopics.length > 0 && (
