@@ -320,7 +320,7 @@ export default function LessonPage() {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const recognition: any = new SR();
     recognition.lang = "en-US";
-    recognition.continuous = true;   // keep listening across pauses
+    recognition.continuous = false;
     recognition.interimResults = true;
     recognition.maxAlternatives = 1;
     transcriptRef.current = "";
@@ -351,6 +351,8 @@ export default function LessonPage() {
         setMicError("Microphone access was denied. Please allow it in your browser settings.");
       } else if (e.error === "network") {
         setMicError("Speech recognition requires an internet connection.");
+      } else if (e.error === "no-speech") {
+        setMicError("No speech detected. Please try again.");
       }
     };
     recognitionRef.current = recognition;
