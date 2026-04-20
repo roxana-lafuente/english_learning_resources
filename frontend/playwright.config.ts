@@ -10,6 +10,21 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:3001",
     trace: "on-first-retry",
+    // Pre-seed cookie consent so the banner never blocks test interactions.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: "http://localhost:3001",
+          localStorage: [
+            {
+              name: "lingua-e-cookie-consent",
+              value: JSON.stringify({ version: 1, essential: true, analytics: false }),
+            },
+          ],
+        },
+      ],
+    },
   },
   projects: [
     {
