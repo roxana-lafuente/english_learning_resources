@@ -38,8 +38,8 @@ export default function OnboardingPage() {
   const LEVELS: Level[] = [
     { code: "A1", label: `A1 — ${T.onboarding.cefrLabels.A1}`, description: T.onboarding.levelDescriptions.A1 },
     { code: "A2", label: `A2 — ${T.onboarding.cefrLabels.A2}`, description: T.onboarding.levelDescriptions.A2 },
-    { code: "B1", label: `B1 — ${T.onboarding.cefrLabels.B1}`, description: T.onboarding.levelDescriptions.B1 },
-    { code: "B2", label: `B2 — ${T.onboarding.cefrLabels.B2}`, description: T.onboarding.levelDescriptions.B2 },
+    { code: "B1", label: `B1 — ${T.onboarding.cefrLabels.B1}`, description: T.onboarding.levelDescriptions.B1, comingSoon: true },
+    { code: "B2", label: `B2 — ${T.onboarding.cefrLabels.B2}`, description: T.onboarding.levelDescriptions.B2, comingSoon: true },
     { code: "C1", label: `C1 — ${T.onboarding.cefrLabels.C1}`, description: T.onboarding.levelDescriptions.C1, comingSoon: true },
     { code: "C2", label: `C2 — ${T.onboarding.cefrLabels.C2}`, description: T.onboarding.levelDescriptions.C2, comingSoon: true },
   ];
