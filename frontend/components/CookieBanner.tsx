@@ -50,9 +50,9 @@ export default function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-label="Cookie preferences"
-      className="fixed bottom-0 left-0 right-0 z-[200] px-4 pb-4 md:px-6 md:pb-6"
+      className="fixed bottom-4 right-4 z-[200] w-[50vw] max-w-[calc(100vw-2rem)] min-w-[320px]"
     >
-      <div className="mx-auto max-w-3xl bg-white rounded-2xl border-2 border-[#f8d7cc] shadow-2xl p-6">
+      <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] shadow-2xl p-6">
         {!showDetails ? (
           // ── Simple view ──────────────────────────────────────────────────
           <>
