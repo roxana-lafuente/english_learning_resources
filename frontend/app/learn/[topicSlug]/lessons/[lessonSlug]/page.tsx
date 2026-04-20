@@ -359,29 +359,32 @@ export default function LessonPage() {
     recognition.start();
     setIsRecording(true);
 
-    // Start audio visualization
-    navigator.mediaDevices?.getUserMedia({ audio: true }).then((stream) => {
-      mediaStreamRef.current = stream;
-      const ctx = new AudioContext();
-      audioCtxRef.current = ctx;
-      const source = ctx.createMediaStreamSource(stream);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 64;
-      source.connect(analyser);
-      analyserRef.current = analyser;
-      const data = new Uint8Array(analyser.frequencyBinCount);
-      const BARS = 24;
-      const step = Math.max(1, Math.floor(data.length / BARS));
-      const tick = () => {
-        analyser.getByteFrequencyData(data);
-        const levels = Array.from({ length: BARS }, (_, i) => data[i * step] / 255);
-        setAudioLevels(levels);
-        animFrameRef.current = requestAnimationFrame(tick);
-      };
-      tick();
-    }).catch(() => {
-      // Visualization unavailable; recording via SpeechRecognition still works
-    });
+    // Start audio visualization — skip on mobile to avoid mic contention with SpeechRecognition
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (!isMobile) {
+      navigator.mediaDevices?.getUserMedia({ audio: true }).then((stream) => {
+        mediaStreamRef.current = stream;
+        const ctx = new AudioContext();
+        audioCtxRef.current = ctx;
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 64;
+        source.connect(analyser);
+        analyserRef.current = analyser;
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const BARS = 24;
+        const step = Math.max(1, Math.floor(data.length / BARS));
+        const tick = () => {
+          analyser.getByteFrequencyData(data);
+          const levels = Array.from({ length: BARS }, (_, i) => data[i * step] / 255);
+          setAudioLevels(levels);
+          animFrameRef.current = requestAnimationFrame(tick);
+        };
+        tick();
+      }).catch(() => {
+        // Visualization unavailable; recording via SpeechRecognition still works
+      });
+    }
 
     // Auto-stop after 5 seconds if the user does not tap again
     recordingTimerRef.current = setTimeout(() => {
