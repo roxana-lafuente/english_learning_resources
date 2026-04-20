@@ -1,10 +1,13 @@
 "use client";
 
+import AnalyticsScripts from "@/components/AnalyticsScripts";
+import CookieBanner from "@/components/CookieBanner";
 import FeedbackModal from "@/components/FeedbackModal";
 import Footer from "@/components/layout/Footer";
 import TestimonialBanner from "@/components/testimonial/TestimonialBanner";
 import { useT } from "@/lib/i18n";
 import { LanguageProvider } from "@/lib/i18n";
+import { CookieConsentProvider } from "@/lib/cookie-consent";
 import { SessionProvider, useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -56,7 +59,11 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <SessionProvider>
       <LanguageProvider>
-        <AppShell>{children}</AppShell>
+        <CookieConsentProvider>
+          <AppShell>{children}</AppShell>
+          <CookieBanner />
+          <AnalyticsScripts />
+        </CookieConsentProvider>
       </LanguageProvider>
     </SessionProvider>
   );
