@@ -44,10 +44,9 @@ export default function TermsPage() {
             <section>
               <h2 className="text-xl font-bold text-neutral-900 mb-3">3. Eligibility</h2>
               <p>
-                You must be at least 13 years old to use the Service. By using the Service, you
-                represent and warrant that you meet this requirement. If you are under 18, you
-                represent that your parent or guardian has reviewed and agreed to these Terms on
-                your behalf.
+                You must be at least 18 years old to use the Service. By using the Service, you
+                represent and warrant that you are 18 years of age or older. If you are under 18,
+                you are not permitted to use the Service.
               </p>
             </section>
 
