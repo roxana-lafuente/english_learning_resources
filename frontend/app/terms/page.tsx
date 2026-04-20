@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const EFFECTIVE_DATE = "April 20, 2026";
-const CONTACT_EMAIL = "hello@lingua-e.com";
+const CONTACT_EMAIL = "info@roxanalafuente.com";
 const COMPANY_NAME = "Lingua-e";
 
 export default function TermsPage() {
