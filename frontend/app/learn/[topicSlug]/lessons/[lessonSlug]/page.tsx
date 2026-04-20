@@ -321,21 +321,24 @@ export default function LessonPage() {
     const recognition: any = new SR();
     recognition.lang = "en-US";
     recognition.continuous = true;   // keep listening across pauses
-    recognition.interimResults = false;
+    recognition.interimResults = true;
     recognition.maxAlternatives = 1;
     transcriptRef.current = "";
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     recognition.onresult = (event: any) => {
-      // Accumulate finalized segments (continuous mode fires onresult per segment)
+      let interim = "";
       for (let i = event.resultIndex; i < event.results.length; i++) {
+        const segment = event.results[i][0].transcript as string;
         if (event.results[i].isFinal) {
-          const segment = event.results[i][0].transcript as string;
           transcriptRef.current = transcriptRef.current
             ? `${transcriptRef.current} ${segment}`
             : segment;
+        } else {
+          interim += segment;
         }
       }
-      setUserAnswer(transcriptRef.current);
+      // Show final transcript + any in-progress interim text
+      setUserAnswer(transcriptRef.current ? `${transcriptRef.current} ${interim}`.trim() : interim);
     };
     recognition.onend = () => {
       recognitionRef.current = null;
@@ -1109,7 +1112,7 @@ export default function LessonPage() {
                 {micError && (
                   <p className="text-sm text-red-500 text-center">{micError}</p>
                 )}
-                {userAnswer && !isRecording && (
+                {userAnswer && (
                   <p className="text-[15px] text-neutral-500">
                     Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
                   </p>
@@ -1138,7 +1141,7 @@ export default function LessonPage() {
                 {micError && (
                   <p className="text-sm text-red-500">{micError}</p>
                 )}
-                {userAnswer && !isRecording && (
+                {userAnswer && (
                   <p className="text-[15px] text-neutral-500">
                     Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
                   </p>
