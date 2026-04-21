@@ -3,9 +3,11 @@
 import uuid
 from datetime import datetime, timedelta, timezone
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from app.api.v1.leaderboard import clear_cache
 from app.database import get_db
 from app.dependencies.auth import get_current_user, get_optional_user
 from app.main import app
@@ -15,6 +17,11 @@ from app.models.lesson import Lesson
 from app.models.topic import Topic
 from app.models.user import CEFRLevel, SubscriptionStatus, User
 from app.services.scoring import _LEVEL_BASE
+
+
+@pytest.fixture(autouse=True)
+def reset_leaderboard_cache() -> None:
+    clear_cache()
 
 
 # ---------------------------------------------------------------------------
@@ -109,7 +116,7 @@ class TestAllTimeLeaderboard:
         assert ids.index("high") < ids.index("mid") < ids.index("low")
         app.dependency_overrides.clear()
 
-    def test_rank_numbers_are_sequential(self, auth_db: Session) -> None:
+    def test_rank_numbers_are_sequential_within_top10(self, auth_db: Session) -> None:
         _user(auth_db, email="a@x.com", fl_score=30)
         _user(auth_db, email="b@x.com", fl_score=20)
         _user(auth_db, email="c@x.com", fl_score=10)
@@ -119,6 +126,54 @@ class TestAllTimeLeaderboard:
 
         ranks = [e["rank"] for e in resp.json()["entries"]]
         assert ranks == list(range(1, len(ranks) + 1))
+        app.dependency_overrides.clear()
+
+    def test_top10_plus_neighborhood_when_user_outside_top10(
+        self, auth_db: Session
+    ) -> None:
+        # Create 15 users with scores 1500, 1400, ..., 200, 100
+        for i in range(14):
+            _user(auth_db, email=f"u{i}@x.com", fl_score=(15 - i) * 100)
+        me = _user(auth_db, email="me@x.com", fl_score=50)  # rank 15
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/leaderboard?period=all_time")
+
+        entries = resp.json()["entries"]
+        ranks = [e["rank"] for e in entries]
+        names = [e["display_name"] for e in entries]
+
+        # Top 10 must be present
+        assert ranks[:10] == list(range(1, 11))
+        # Me must be present
+        assert "me" in names
+        # There should be a gap marker before the neighborhood section
+        assert any(e["gap_before"] for e in entries)
+        # No duplicates
+        assert len(ranks) == len(set(ranks))
+        app.dependency_overrides.clear()
+
+    def test_no_gap_when_user_is_in_top10(self, auth_db: Session) -> None:
+        me = _user(auth_db, email="me@x.com", fl_score=999)
+        for i in range(5):
+            _user(auth_db, email=f"other{i}@x.com", fl_score=i * 10)
+        client = _client(auth_db, me)
+
+        resp = client.get("/api/v1/leaderboard?period=all_time")
+
+        assert not any(e["gap_before"] for e in resp.json()["entries"])
+        app.dependency_overrides.clear()
+
+    def test_no_neighborhood_when_unauthenticated(self, auth_db: Session) -> None:
+        for i in range(15):
+            _user(auth_db, email=f"u{i}@x.com", fl_score=(15 - i) * 100)
+        client = _client(auth_db, current_user=None)
+
+        resp = client.get("/api/v1/leaderboard?period=all_time")
+
+        entries = resp.json()["entries"]
+        assert len(entries) == 10
+        assert not any(e["gap_before"] for e in entries)
         app.dependency_overrides.clear()
 
     def test_is_me_flag_set_for_current_user(self, auth_db: Session) -> None:
