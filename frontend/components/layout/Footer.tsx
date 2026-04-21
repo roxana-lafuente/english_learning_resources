@@ -56,6 +56,9 @@ export default function Footer() {
           <ul className="space-y-3 text-[16px] text-neutral-400">
             <li><Link href="/cefr" className="hover:text-white transition-colors">{T.footer.cefrLevels}</Link></li>
             <li><Link href="/scrum" className="hover:text-white transition-colors">{T.footer.scrumGuide}</Link></li>
+            <li><a href="https://www.udemy.com/course/daily-standup-de-0-a-master-ingles-para-programadores/?referralCode=F5C8C6115499A3825A1F" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.udemyCourse}</a></li>
+            <li><a href="https://freebie.lingua-e.com/listening-challenge" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.listeningChallenge}</a></li>
+            <li><a href="https://freebie.lingua-e.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.standupGuide}</a></li>
             {status === "authenticated" && (
               <li>
                 <button
