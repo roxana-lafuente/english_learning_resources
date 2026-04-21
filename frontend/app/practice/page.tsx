@@ -1,19 +1,19 @@
-import PracticeContent from "./PracticeContent";
+import PracticeIndexContent from "./PracticeIndexContent";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free English Verb Tenses Practice",
+  title: "Free English Practice",
   description:
-    "Practice English verb tenses with free interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more.",
+    "Free interactive exercises to practise the English you need at work. Verb tenses, vocabulary, and more — all with developer context.",
   alternates: { canonical: "/practice" },
   openGraph: {
-    title: "Free English Verb Tenses Practice — Lingua-e",
+    title: "Free English Practice — Lingua-e",
     description:
-      "Practice English verb tenses with free interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more.",
+      "Free interactive exercises to practise the English you need at work. Verb tenses, vocabulary, and more — all with developer context.",
     url: "/practice",
   },
 };
 
 export default function PracticePage() {
-  return <PracticeContent />;
+  return <PracticeIndexContent />;
 }

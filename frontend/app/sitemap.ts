@@ -35,6 +35,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/practice/verb-tenses`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...([
+      "present-simple", "present-continuous", "present-perfect",
+      "past-simple", "past-continuous", "past-perfect",
+      "future-simple", "future-continuous", "future-perfect",
+    ] as const).map((tense) => ({
+      url: `${baseUrl}/practice/verb-tenses/${tense}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    {
       url: `${baseUrl}/cefr`,
       changeFrequency: "monthly",
       priority: 0.7,

@@ -90,7 +90,7 @@ const content = {
     intro:
       "Understanding verb tenses is the difference between sounding fluent and sounding hesitant. These are the nine essential English tenses with real examples from standups, code reviews, and retrospectives.",
     practiceLabel: "Practice these tenses",
-    practiceLink: "/practice",
+    practiceLink: "/practice/verb-tenses",
     practiceDesc: "Free interactive exercises to test what you've learned.",
     labelWhenToUse: "When to use it",
     labelExamples: "Developer examples",
@@ -149,7 +149,7 @@ const content = {
     intro:
       "Entender los tiempos verbales es la diferencia entre sonar fluido y sonar inseguro. Estos son los nueve tiempos esenciales del inglés con ejemplos reales de standups, code reviews y retrospectivas.",
     practiceLabel: "Practica estos tiempos",
-    practiceLink: "/practice",
+    practiceLink: "/practice/verb-tenses",
     practiceDesc: "Ejercicios interactivos gratuitos para poner a prueba lo que aprendiste.",
     labelWhenToUse: "Cuándo usarlo",
     labelExamples: "Ejemplos de developers",
