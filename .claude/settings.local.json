@@ -104,7 +104,14 @@
       "Bash(awk:*)",
       "Bash(git -C /Users/rlafuente/Code/linguae-v2/backend stash)",
       "Bash(git -C /Users/rlafuente/Code/linguae-v2/backend stash pop)",
-      "Bash(git commit -m ':*')"
+      "Bash(cat .eslintrc*)",
+      "Bash(git commit:*)",
+      "Bash(.venv/bin/locust -f tests/load/locustfile.py --help)",
+      "Bash(curl -s http://localhost:8000/api/v1/topics)",
+      "Bash(.venv/bin/locust:*)",
+      "Bash(curl -s http://localhost:8000/api/v1/topics/talking-about-your-work-a2/lessons)",
+      "Bash(curl -s http://localhost:8000/api/v1/topics/greetings-and-introductions-a1/lessons)",
+      "Bash(curl -s http://localhost:8000/api/v1/topics/asking-basic-information-a1/lessons)"
     ]
   }
 }
