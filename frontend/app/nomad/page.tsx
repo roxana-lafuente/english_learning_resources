@@ -850,24 +850,19 @@ export default function AdminAnalyticsPage() {
               />
             </div>
             {/* Users by CEFR level */}
-            <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6 mb-4">
-              <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">
-                Users by CEFR level
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {["A1", "A2", "B1", "B2", "C1", "C2", "unknown"].map((lvl) => {
-                  const count = data.users_by_level[lvl] ?? 0;
-                  return (
-                    <div key={lvl} className="flex flex-col items-center min-w-[60px]">
-                      <span className="text-2xl font-bold text-gray-800">{count}</span>
-                      <span className="text-xs text-gray-400 mt-0.5">{lvl === "unknown" ? "Not set" : lvl}</span>
-                      {data.total_users > 0 && (
-                        <span className="text-xs text-gray-300">{Math.round(count / data.total_users * 100)}%</span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="grid grid-cols-2 md:grid-cols-7 gap-4 mb-4">
+              {["A1", "A2", "B1", "B2", "C1", "C2", "unknown"].map((lvl) => {
+                const count = data.users_by_level[lvl] ?? 0;
+                const pct = data.total_users > 0 ? `${Math.round(count / data.total_users * 100)}%` : "0%";
+                return (
+                  <StatCard
+                    key={lvl}
+                    label={lvl === "unknown" ? "Not set" : lvl}
+                    value={count}
+                    pctLabel={pct}
+                  />
+                );
+              })}
             </div>
             {/* Charts */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
