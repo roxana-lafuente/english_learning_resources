@@ -567,9 +567,9 @@ describe("finish screen", () => {
     expect(await screen.findByText(/lesson complete!/i)).toBeInTheDocument();
   });
 
-  it("shows the score report in 'N / M correct in this session' format", async () => {
+  it("shows the score report as accuracy percentage", async () => {
     await playThroughLesson(3, 5);
-    expect(await screen.findByText(/3 \/ 5 correct in this session/i)).toBeInTheDocument();
+    expect(await screen.findByText(/60% accuracy this session/i)).toBeInTheDocument();
   });
 
   it("shows 'Continue learning' link when passed", async () => {

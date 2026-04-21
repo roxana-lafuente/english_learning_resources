@@ -132,9 +132,9 @@ export default function ProgressPage() {
                         key={skill}
                         className="relative bg-white rounded-2xl border-2 border-[#f8d7cc] px-6 py-4"
                       >
-                        {hasData && accuracy !== null && (
+                        {pct > 0 && (
                           <span className="absolute -top-3.5 right-4 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#f8d7cc] text-[12px] font-bold text-neutral-500">
-                            {accuracy}% accuracy
+                            {pct}% accuracy
                           </span>
                         )}
                         <div className="flex items-center justify-between mb-3">
@@ -146,24 +146,19 @@ export default function ProgressPage() {
                               {SKILL_LABELS[skill] ?? skill}
                             </span>
                           </div>
-                          <span className="text-[13px] text-neutral-400">
-                            {!hasData ? (
-                              "No exercises yet"
-                            ) : (
-                              <span className="font-bold text-neutral-700">
-                                <span>{correct}</span>/{total} correct
-                              </span>
-                            )}
-                          </span>
+                          {!hasData && (
+                            <span className="text-[13px] text-neutral-400">No exercises yet</span>
+                          )}
                         </div>
-                        {hasData && (
-                          <div className="h-2 rounded-full bg-neutral-100 overflow-hidden">
+                        <div className="flex items-center gap-3">
+                          <div className="flex-1 h-2 rounded-full bg-neutral-100 overflow-hidden">
                             <div
                               className="h-full rounded-full bg-[rgb(255,55,1)] transition-all duration-500"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
-                        )}
+                          <span className="text-[13px] font-semibold text-neutral-500 w-10 text-right">{pct}%</span>
+                        </div>
                       </div>
                     );
                   })}

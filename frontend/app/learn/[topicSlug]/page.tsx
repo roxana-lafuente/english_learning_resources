@@ -187,24 +187,24 @@ export default function TopicDetailPage() {
                       <p className="text-[17px] font-semibold text-neutral-900">
                         {lesson.title ?? `Lesson ${i + 1}`}
                       </p>
-                      {lesson.exercise_count > 0 && (
-                        <div className="mt-1.5 w-3/4 min-w-[140px]">
-                          <div className="flex items-center justify-between mb-1">
-                            <span className="text-[12px] text-neutral-400">
-                              {lesson.exercises_attempted} / {lesson.exercise_count} exercises
-                            </span>
-                            <span className="text-[12px] font-medium text-neutral-500">
-                              {Math.round((lesson.exercises_attempted / lesson.exercise_count) * 100)}%
-                            </span>
+                      {(() => {
+                        const pct = lesson.exercise_count > 0
+                          ? Math.round((lesson.exercises_attempted / lesson.exercise_count) * 100)
+                          : 0;
+                        return (
+                          <div className="mt-1.5 w-3/4 min-w-[140px]">
+                            <div className="flex items-center justify-end mb-1">
+                              <span className="text-[12px] font-medium text-neutral-500">{pct}%</span>
+                            </div>
+                            <div className="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+                              <div
+                                className={`h-full rounded-full transition-all duration-300 ${lesson.completed ? "bg-emerald-500" : "bg-[rgb(255,55,1)]"}`}
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
                           </div>
-                          <div className="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
-                            <div
-                              className={`h-full rounded-full transition-all duration-300 ${lesson.completed ? "bg-emerald-500" : "bg-[rgb(255,55,1)]"}`}
-                              style={{ width: `${Math.round((lesson.exercises_attempted / lesson.exercise_count) * 100)}%` }}
-                            />
-                          </div>
-                        </div>
-                      )}
+                        );
+                      })()}
                     </div>
                   </div>
 

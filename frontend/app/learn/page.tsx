@@ -174,11 +174,7 @@ export default function TopicsPage() {
                     <span className="text-[14px] font-bold text-neutral-700 uppercase tracking-wide">
                       {T.learn.levelProgress(currentLevel)}
                     </span>
-                    <span className="text-[13px] font-semibold text-neutral-400">
-                      {process.env.NODE_ENV === "development"
-                        ? `${doneEx} / ${totalEx} exercises`
-                        : `${pct}%`}
-                    </span>
+                    <span className="text-[13px] font-semibold text-neutral-400">{pct}%</span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-neutral-200 overflow-hidden">
                     <div
@@ -332,15 +328,27 @@ function TopicCard({
           {(lang === "es" && topic.description_es) ? topic.description_es : topic.description}
         </p>
 
+        {(() => {
+          const pct = topic.total_exercises > 0
+            ? Math.round((topic.completed_exercises / topic.total_exercises) * 100)
+            : 0;
+          return (
+            <div className="mb-4">
+              <div className="flex justify-between text-[13px] text-neutral-400 mb-1">
+                <span>{pct}%</span>
+              </div>
+              <div className="w-full h-2 rounded-full bg-neutral-100 overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all ${topic.completed ? "bg-emerald-500" : "bg-[rgb(255,55,1)]"}`}
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
+            </div>
+          );
+        })()}
+
         <div className="flex items-center justify-between text-[15px] text-neutral-500">
-          {process.env.NODE_ENV === "development" ? (
-            <span>{topic.completed_exercises}/{topic.total_exercises}</span>
-          ) : (() => {
-            const pct = topic.total_exercises > 0
-              ? Math.round((topic.completed_exercises / topic.total_exercises) * 100)
-              : 0;
-            return pct > 0 ? <span>{pct}%</span> : <span />;
-          })()}
+          <span />
           {topic.completed ? (
             <span className="flex items-center gap-1 text-emerald-700 font-semibold">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" width={16} height={16}>

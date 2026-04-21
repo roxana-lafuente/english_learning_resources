@@ -770,7 +770,7 @@ export default function LessonPage() {
             </div>
 
             <p className="text-neutral-500 mb-6">
-              {correctCount} / {batchSize} correct in this session
+              {batchSize > 0 ? Math.round((correctCount / batchSize) * 100) : 0}% accuracy this session
             </p>
 
             {/* Overall lesson progress */}
@@ -786,11 +786,6 @@ export default function LessonPage() {
                     style={{ width: `${overallPct}%` }}
                   />
                 </div>
-                {!nowComplete && (
-                  <p className="text-[13px] text-neutral-400 mt-1.5">
-                    {newAttempted} / {lessonTotal} exercises done
-                  </p>
-                )}
               </div>
             )}
 
