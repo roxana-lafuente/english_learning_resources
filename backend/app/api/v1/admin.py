@@ -9,12 +9,14 @@ from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
-from sqlalchemy import extract, func
+from sqlalchemy import case, extract, func
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.dependencies.auth import get_admin_user
 from app.models.attempt import Attempt
+from app.models.exercise import Exercise
+from app.models.feedback import Feedback
 from app.models.payment import Payment, PaymentStatus
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.testimonial import Testimonial
@@ -553,3 +555,65 @@ def unpublish_testimonial(
         is_published=t.is_published,
         created_at=t.created_at.isoformat(),
     )
+
+
+# ---------------------------------------------------------------------------
+# Exercise feedback (thumbs up / down)
+# ---------------------------------------------------------------------------
+
+
+class ExerciseFeedbackStat(BaseModel):
+    exercise_id: str
+    exercise_type: str
+    question: str
+    thumbs_up: int
+    thumbs_down: int
+
+
+class ExerciseFeedbackOut(BaseModel):
+    top_liked: list[ExerciseFeedbackStat]
+    top_disliked: list[ExerciseFeedbackStat]
+
+
+@router.get("/exercise-feedback", response_model=ExerciseFeedbackOut)
+def get_exercise_feedback(
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> ExerciseFeedbackOut:
+    """Return the top-10 most liked and top-10 most disliked exercises.
+
+    Likes are feedback rows with rating=5 and source='exercise'.
+    Dislikes are feedback rows with rating=1 and source='exercise'.
+    """
+    thumbs_up_count = func.count(case((Feedback.rating == 5, 1))).label("thumbs_up")
+    thumbs_down_count = func.count(case((Feedback.rating == 1, 1))).label("thumbs_down")
+
+    rows = (
+        db.query(
+            Exercise.id,
+            Exercise.type,
+            Exercise.question,
+            thumbs_up_count,
+            thumbs_down_count,
+        )
+        .join(Feedback, Feedback.exercise_id == Exercise.id)
+        .filter(Feedback.source == "exercise", Feedback.exercise_id.isnot(None))
+        .group_by(Exercise.id, Exercise.type, Exercise.question)
+        .all()
+    )
+
+    stats = [
+        ExerciseFeedbackStat(
+            exercise_id=str(row[0]),
+            exercise_type=str(row[1]),
+            question=row[2],
+            thumbs_up=int(row[3] or 0),
+            thumbs_down=int(row[4] or 0),
+        )
+        for row in rows
+    ]
+
+    top_liked = sorted(stats, key=lambda s: s.thumbs_up, reverse=True)[:10]
+    top_disliked = sorted(stats, key=lambda s: s.thumbs_down, reverse=True)[:10]
+
+    return ExerciseFeedbackOut(top_liked=top_liked, top_disliked=top_disliked)

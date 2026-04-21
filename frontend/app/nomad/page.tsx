@@ -46,6 +46,19 @@ type TestimonialAdmin = {
   created_at: string;
 };
 
+type ExerciseFeedbackStat = {
+  exercise_id: string;
+  exercise_type: string;
+  question: string;
+  thumbs_up: number;
+  thumbs_down: number;
+};
+
+type ExerciseFeedbackData = {
+  top_liked: ExerciseFeedbackStat[];
+  top_disliked: ExerciseFeedbackStat[];
+};
+
 type ChurnData = {
   generated_at: string;
   churn: {
@@ -565,7 +578,7 @@ export default function AdminAnalyticsPage() {
   const router = useRouter();
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-  const [activeTab, setActiveTab] = useState<"usage" | "conversion" | "actions" | "churn">("usage");
+  const [activeTab, setActiveTab] = useState<"usage" | "conversion" | "actions" | "churn" | "content">("usage");
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -574,6 +587,8 @@ export default function AdminAnalyticsPage() {
   const [churnError, setChurnError] = useState<string | null>(null);
   const [testimonials, setTestimonials] = useState<TestimonialAdmin[] | null>(null);
   const [testimonialsLoading, setTestimonialsLoading] = useState(false);
+  const [exerciseFeedback, setExerciseFeedback] = useState<ExerciseFeedbackData | null>(null);
+  const [exerciseFeedbackLoading, setExerciseFeedbackLoading] = useState(false);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -658,6 +673,27 @@ export default function AdminAnalyticsPage() {
     fetchTestimonials();
   }, [status, session, apiUrl, activeTab, testimonials, testimonialsLoading]);
 
+  useEffect(() => {
+    if (status !== "authenticated" || activeTab !== "content" || exerciseFeedback || exerciseFeedbackLoading) return;
+
+    setExerciseFeedbackLoading(true);
+    async function fetchExerciseFeedback() {
+      try {
+        const res = await fetch(`${apiUrl}/api/v1/admin/exercise-feedback`, {
+          headers: {
+            Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}`,
+          },
+        });
+        if (res.ok) {
+          setExerciseFeedback(await res.json());
+        }
+      } finally {
+        setExerciseFeedbackLoading(false);
+      }
+    }
+    fetchExerciseFeedback();
+  }, [status, session, apiUrl, activeTab, exerciseFeedback, exerciseFeedbackLoading]);
+
   if (status === "loading" || (status === "authenticated" && loading)) {
     return (
       <div className="min-h-screen bg-[#f8f5f0] flex items-center justify-center">
@@ -703,6 +739,7 @@ export default function AdminAnalyticsPage() {
     { id: "usage", label: "Lingua-e usage" },
     { id: "conversion", label: "Conversion" },
     { id: "churn", label: "Churn" },
+    { id: "content", label: "Content" },
     { id: "actions", label: "Actions" },
   ] as const;
 
@@ -1078,6 +1115,102 @@ export default function AdminAnalyticsPage() {
               </>
             )}
           </>
+        )}
+
+        {/* Tab: Content */}
+        {activeTab === "content" && (
+          <div className="flex flex-col gap-8">
+            {exerciseFeedbackLoading && (
+              <div className="flex items-center justify-center py-10">
+                <div className="w-6 h-6 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
+              </div>
+            )}
+            {exerciseFeedback && (
+              <>
+                <section>
+                  <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                    Top 10 most liked exercises
+                  </h2>
+                  {exerciseFeedback.top_liked.length === 0 ? (
+                    <p className="text-sm text-gray-400">No feedback collected yet.</p>
+                  ) : (
+                    <div className="flex flex-col gap-3">
+                      {exerciseFeedback.top_liked.map((ex) => (
+                        <div
+                          key={ex.exercise_id}
+                          className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-4 flex items-center gap-4"
+                        >
+                          <div className="flex-1 min-w-0">
+                            <span className="inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-[#f8d7cc] text-[rgb(255,55,1)] mb-1">
+                              {ex.exercise_type.replace(/_/g, " ")}
+                            </span>
+                            <p className="text-sm text-gray-700 truncate" title={ex.question}>
+                              {ex.question}
+                            </p>
+                          </div>
+                          <div className="shrink-0 flex items-center gap-3">
+                            <span className="flex items-center gap-1 text-sm font-semibold text-emerald-600">
+                              <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                                <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" />
+                              </svg>
+                              {ex.thumbs_up}
+                            </span>
+                            <span className="flex items-center gap-1 text-sm font-semibold text-red-400">
+                              <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                                <path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z" />
+                              </svg>
+                              {ex.thumbs_down}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+
+                <section>
+                  <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                    Top 10 most disliked exercises
+                  </h2>
+                  {exerciseFeedback.top_disliked.length === 0 ? (
+                    <p className="text-sm text-gray-400">No feedback collected yet.</p>
+                  ) : (
+                    <div className="flex flex-col gap-3">
+                      {exerciseFeedback.top_disliked.map((ex) => (
+                        <div
+                          key={ex.exercise_id}
+                          className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-4 flex items-center gap-4"
+                        >
+                          <div className="flex-1 min-w-0">
+                            <span className="inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-[#f8d7cc] text-[rgb(255,55,1)] mb-1">
+                              {ex.exercise_type.replace(/_/g, " ")}
+                            </span>
+                            <p className="text-sm text-gray-700 truncate" title={ex.question}>
+                              {ex.question}
+                            </p>
+                          </div>
+                          <div className="shrink-0 flex items-center gap-3">
+                            <span className="flex items-center gap-1 text-sm font-semibold text-emerald-600">
+                              <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                                <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" />
+                              </svg>
+                              {ex.thumbs_up}
+                            </span>
+                            <span className="flex items-center gap-1 text-sm font-semibold text-red-400">
+                              <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                                <path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z" />
+                              </svg>
+                              {ex.thumbs_down}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              </>
+            )}
+          </div>
         )}
 
         {/* Tab: Actions */}
