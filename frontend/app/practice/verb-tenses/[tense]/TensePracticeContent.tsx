@@ -110,7 +110,7 @@ export default function TensePracticeContent({ tenseId }: { tenseId: string }) {
                       ? isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-600"
                       : "bg-neutral-100 text-neutral-400"
                   }`}>
-                    {answered ? ex.options[selected] : "___"}
+                    {answered ? ex.options[selected] : <span style={{ letterSpacing: "-0.05em" }}>______</span>}
                   </span>
                   {after}
                 </p>

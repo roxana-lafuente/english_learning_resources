@@ -18,6 +18,13 @@ const content = {
         tag: "Grammar",
         count: "9 tenses · 27 exercises",
       },
+      {
+        slug: "/practice/developer-vocabulary",
+        title: "Developer Vocabulary",
+        description: "Put 30 essential developer words in context. Learn the language of code reviews, sprints, git, and architecture.",
+        tag: "Vocabulary",
+        count: "30 words · 30 exercises",
+      },
     ],
   },
   es: {
@@ -31,6 +38,13 @@ const content = {
         description: "Domina los 9 tiempos verbales esenciales del inglés con ejercicios basados en conversaciones reales de developers: standups, code reviews y más.",
         tag: "Gramática",
         count: "9 tiempos · 27 ejercicios",
+      },
+      {
+        slug: "/practice/developer-vocabulary",
+        title: "Vocabulario para Developers",
+        description: "Practica 30 palabras esenciales del mundo del desarrollo. Aprende el lenguaje de los code reviews, sprints, git y arquitectura.",
+        tag: "Vocabulario",
+        count: "30 palabras · 30 ejercicios",
       },
     ],
   },
