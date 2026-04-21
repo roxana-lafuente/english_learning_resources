@@ -37,7 +37,7 @@ function FeedbackButton() {
 }
 
 // Pages that already render their own Footer (public pages)
-const PUBLIC_FOOTER_PATHS = ["/", "/about", "/pricing", "/cefr", "/privacy", "/terms"];
+const PUBLIC_FOOTER_PATHS = ["/", "/about", "/pricing", "/cefr", "/scrum", "/blog", "/privacy", "/terms"];
 
 function AppShell({ children }: { children: React.ReactNode }) {
   const { status } = useSession();

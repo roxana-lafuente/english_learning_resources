@@ -14,7 +14,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#1a1a1a] text-white">
-      <div className="mx-auto max-w-6xl px-6 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div className={`mx-auto max-w-6xl px-6 py-16 grid grid-cols-1 gap-12 ${status !== "authenticated" ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
         <div>
           <div className="mb-4">
             <Image
@@ -48,29 +48,35 @@ export default function Footer() {
             <li><Link href="/about" className="hover:text-white transition-colors">{T.footer.about}</Link></li>
             <li><Link href="/privacy" className="hover:text-white transition-colors">{T.footer.privacy}</Link></li>
             <li><Link href="/terms" className="hover:text-white transition-colors">{T.footer.terms}</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-[17px] font-semibold mb-4">{T.footer.resources}</h4>
-          <ul className="space-y-3 text-[16px] text-neutral-400">
-            <li><Link href="/cefr" className="hover:text-white transition-colors">{T.footer.cefrLevels}</Link></li>
-            <li><Link href="/scrum" className="hover:text-white transition-colors">{T.footer.scrumGuide}</Link></li>
-            <li><a href="https://www.udemy.com/course/daily-standup-de-0-a-master-ingles-para-programadores/?referralCode=F5C8C6115499A3825A1F" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.udemyCourse}</a></li>
-            <li><a href="https://freebie.lingua-e.com/listening-challenge" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.listeningChallenge}</a></li>
-            <li><a href="https://freebie.lingua-e.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.standupGuide}</a></li>
             {status === "authenticated" && (
               <li>
                 <button
                   onClick={() => setFeedbackOpen(true)}
                   className="hover:text-white transition-colors"
                 >
-                  {T.feedback.footerLink}
+                  {T.footer.sendFeedback}
                 </button>
               </li>
             )}
           </ul>
         </div>
+
+        <div>
+          <h4 className="text-[17px] font-semibold mb-4">{T.footer.resources}</h4>
+          <ul className="space-y-3 text-[16px] text-neutral-400">
+            <li><a href="https://www.udemy.com/course/daily-standup-de-0-a-master-ingles-para-programadores/?referralCode=F5C8C6115499A3825A1F" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.udemyCourse}</a></li>
+            <li><Link href="/blog" className="hover:text-white transition-colors">{T.footer.blog}</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-[17px] font-semibold mb-4">{T.footer.freeResources}</h4>
+          <ul className="space-y-3 text-[16px] text-neutral-400">
+            <li><a href="https://freebie.lingua-e.com/listening-challenge" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.listeningChallenge}</a></li>
+            <li><a href="https://freebie.lingua-e.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.standupGuide}</a></li>
+          </ul>
+        </div>
+
         <FeedbackModal isOpen={feedbackOpen} onClose={() => setFeedbackOpen(false)} source="voluntary" />
       </div>
 
