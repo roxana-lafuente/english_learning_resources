@@ -15,7 +15,8 @@ from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.topic import Topic
 from app.models.user import CEFRLevel, User
-from app.services.scoring import _LEVEL_BASE, get_current_streak
+from app.services.scoring import get_current_streak
+from app.api.v1.leaderboard import _ranked_rows
 from app.api.v1.streaks import StreakOut
 
 router = APIRouter(prefix="/api/v1/progress", tags=["progress"])
@@ -158,38 +159,15 @@ def _skill_stats(user: User, db: Session) -> list[SkillStat]:
 
 
 def _leaderboard_ranks(user: User, db: Session) -> LeaderboardRanks:
-    """Compute the user's rank in both the all-time and weekly leaderboards."""
-    all_users = db.query(User).all()
-
-    sorted_all = sorted(all_users, key=lambda u: u.fl_score, reverse=True)
+    """Return the user's rank in both leaderboards, reading from the shared cache."""
+    all_time_rows = _ranked_rows("all_time", db)
     all_time_rank = next(
-        (i + 1 for i, u in enumerate(sorted_all) if u.id == user.id), None
+        (i + 1 for i, r in enumerate(all_time_rows) if r.user_id == user.id), None
     )
 
-    from datetime import datetime, timezone
-
-    since = datetime.now(timezone.utc) - timedelta(days=7)
-    rows = (
-        db.query(Attempt.user_id, func.count(Attempt.id))
-        .filter(Attempt.is_correct.is_(True), Attempt.attempted_at >= since)
-        .group_by(Attempt.user_id)
-        .all()
-    )
-    default_base = 5
-    base_for = {
-        u.id: _LEVEL_BASE.get(u.level, default_base)
-        if u.level is not None
-        else default_base
-        for u in all_users
-    }
-    correct_counts = {uid: count for uid, count in rows}
-    weekly_scores = {
-        u.id: correct_counts.get(u.id, 0) * base_for.get(u.id, default_base)
-        for u in all_users
-    }
-    sorted_weekly = sorted(all_users, key=lambda u: weekly_scores[u.id], reverse=True)
+    weekly_rows = _ranked_rows("weekly", db)
     weekly_rank = next(
-        (i + 1 for i, u in enumerate(sorted_weekly) if u.id == user.id), None
+        (i + 1 for i, r in enumerate(weekly_rows) if r.user_id == user.id), None
     )
 
     return LeaderboardRanks(all_time_rank=all_time_rank, weekly_rank=weekly_rank)

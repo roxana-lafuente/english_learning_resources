@@ -7,6 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from app.api.v1.leaderboard import clear_cache
 from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.main import app
@@ -15,6 +16,13 @@ from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.topic import Topic
 from app.models.user import CEFRLevel, SubscriptionStatus, User
+
+
+@pytest.fixture(autouse=True)
+def reset_state():  # type: ignore[return]
+    clear_cache()
+    yield
+    app.dependency_overrides.clear()
 
 
 # ---------------------------------------------------------------------------
