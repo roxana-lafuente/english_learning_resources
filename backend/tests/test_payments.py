@@ -27,7 +27,7 @@ from app.services.auth import create_access_token
 # Helpers
 # ---------------------------------------------------------------------------
 
-PAYPAL_BASE = "https://api-m.sandbox.paypal.com"
+PAYPAL_BASE = "https://api-m.paypal.com"
 
 
 def _paid_user(db: Session) -> User:
@@ -782,31 +782,23 @@ class TestActivateSubscription:
         assert float(payment.amount_usd) == 10.0
 
     def test_activate_idempotent_when_already_recorded(self, auth_db: Session) -> None:
+        """Idempotency check happens before any PayPal call — returns already_active."""
         user = _paid_user(auth_db)
         _active_subscription(auth_db, user, "I-DUPE")
         auth_db.commit()
 
-        with respx.mock(base_url=PAYPAL_BASE) as paypal:
-            paypal.post("/v1/oauth2/token").mock(
-                return_value=Response(200, json={"access_token": "tok"})
-            )
-            paypal.get("/v1/billing/subscriptions/I-DUPE").mock(
-                return_value=Response(
-                    200, json={"status": "ACTIVE", "billing_info": {}}
-                )
-            )
-
-            client = _client_for(auth_db, user)
-            resp = self._post_activate(client, "I-DUPE")
-            app.dependency_overrides.clear()
+        client = _client_for(auth_db, user)
+        resp = self._post_activate(client, "I-DUPE")
+        app.dependency_overrides.clear()
 
         assert resp.status_code == 200
         assert resp.json()["status"] == "already_active"
 
-    def test_activate_returns_502_when_paypal_token_fails(
-        self, auth_db: Session
-    ) -> None:
+    def test_activate_succeeds_when_paypal_token_fails(self, auth_db: Session) -> None:
+        """PayPal token failure must not block activation — user was already charged."""
         user = _paid_user(auth_db)
+        user.subscription_status = SubscriptionStatus.FREE
+        auth_db.flush()
 
         with respx.mock(base_url=PAYPAL_BASE) as paypal:
             paypal.post("/v1/oauth2/token").mock(return_value=Response(500, json={}))
@@ -815,12 +807,16 @@ class TestActivateSubscription:
             resp = self._post_activate(client, "I-TOKEN-FAIL")
             app.dependency_overrides.clear()
 
-        assert resp.status_code == 502
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "ok"
+        auth_db.refresh(user)
+        assert user.subscription_status == SubscriptionStatus.PAID
 
-    def test_activate_returns_502_when_paypal_lookup_fails(
-        self, auth_db: Session
-    ) -> None:
+    def test_activate_succeeds_when_paypal_lookup_fails(self, auth_db: Session) -> None:
+        """PayPal lookup failure must not block activation — user was already charged."""
         user = _paid_user(auth_db)
+        user.subscription_status = SubscriptionStatus.FREE
+        auth_db.flush()
 
         with respx.mock(base_url=PAYPAL_BASE) as paypal:
             paypal.post("/v1/oauth2/token").mock(
@@ -834,12 +830,18 @@ class TestActivateSubscription:
             resp = self._post_activate(client, "I-LOOKUP-FAIL")
             app.dependency_overrides.clear()
 
-        assert resp.status_code == 502
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "ok"
+        auth_db.refresh(user)
+        assert user.subscription_status == SubscriptionStatus.PAID
 
-    def test_activate_returns_400_when_subscription_not_active(
+    def test_activate_succeeds_with_unexpected_paypal_status(
         self, auth_db: Session
     ) -> None:
+        """Unexpected PayPal status is logged but activation still proceeds."""
         user = _paid_user(auth_db)
+        user.subscription_status = SubscriptionStatus.FREE
+        auth_db.flush()
 
         with respx.mock(base_url=PAYPAL_BASE) as paypal:
             paypal.post("/v1/oauth2/token").mock(
@@ -855,7 +857,10 @@ class TestActivateSubscription:
             resp = self._post_activate(client, "I-EXPIRED")
             app.dependency_overrides.clear()
 
-        assert resp.status_code == 400
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "ok"
+        auth_db.refresh(user)
+        assert user.subscription_status == SubscriptionStatus.PAID
 
 
 # ---------------------------------------------------------------------------

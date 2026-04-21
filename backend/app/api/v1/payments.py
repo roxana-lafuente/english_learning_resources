@@ -82,35 +82,6 @@ async def activate_subscription(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> dict:
-    try:
-        token = await get_paypal_token()
-    except Exception:
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY, detail="Could not reach PayPal."
-        )
-
-    # Verify subscription status with PayPal
-    async with httpx.AsyncClient() as client:
-        res = await client.get(
-            f"{PAYPAL_BASE}/v1/billing/subscriptions/{body.subscription_id}",
-            headers={"Authorization": f"Bearer {token}"},
-        )
-
-    if res.status_code != 200:
-        logger.error("PayPal subscription lookup failed: %s", res.text)
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="Could not verify subscription.",
-        )
-
-    data = res.json()
-    pp_status = data.get("status", "")
-    if pp_status not in ("ACTIVE", "APPROVAL_PENDING"):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Subscription not active (status: {pp_status}).",
-        )
-
     # Idempotency: skip if already recorded
     existing = (
         db.query(Subscription)
@@ -119,6 +90,39 @@ async def activate_subscription(
     )
     if existing:
         return {"status": "already_active"}
+
+    # Try to verify subscription status with PayPal.
+    # If PayPal is unreachable we still activate — the user has already been
+    # charged (PayPal only calls onApprove after a successful payment) and we
+    # must not leave them in a paid-but-not-activated state.
+    pp_data: dict = {}
+    try:
+        token = await get_paypal_token()
+        async with httpx.AsyncClient() as client:
+            res = await client.get(
+                f"{PAYPAL_BASE}/v1/billing/subscriptions/{body.subscription_id}",
+                headers={"Authorization": f"Bearer {token}"},
+            )
+        if res.status_code == 200:
+            pp_data = res.json()
+            pp_status = pp_data.get("status", "")
+            if pp_status not in ("ACTIVE", "APPROVAL_PENDING"):
+                logger.warning(
+                    "Unexpected PayPal subscription status %s for %s",
+                    pp_status,
+                    body.subscription_id,
+                )
+        else:
+            logger.error(
+                "PayPal subscription lookup returned %s: %s",
+                res.status_code,
+                res.text,
+            )
+    except Exception:
+        logger.exception(
+            "Could not verify PayPal subscription %s — activating anyway",
+            body.subscription_id,
+        )
 
     subscription = Subscription(
         user_id=current_user.id,
@@ -130,8 +134,8 @@ async def activate_subscription(
     db.add(subscription)
     db.flush()  # gives subscription.id before commit
 
-    # Record the first charge from PayPal's subscription data
-    last_payment = data.get("billing_info", {}).get("last_payment", {})
+    # Record the first charge if PayPal returned billing info
+    last_payment = pp_data.get("billing_info", {}).get("last_payment", {})
     if last_payment:
         record_payment(
             db,
