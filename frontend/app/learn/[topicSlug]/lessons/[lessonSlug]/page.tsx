@@ -280,6 +280,7 @@ export default function LessonPage() {
     if (recognitionRef.current) {
       recognitionRef.current.stop();
       recognitionRef.current = null;
+      transcriptRef.current = "";
     }
     if (animFrameRef.current) {
       cancelAnimationFrame(animFrameRef.current);
@@ -326,6 +327,10 @@ export default function LessonPage() {
     transcriptRef.current = "";
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     recognition.onresult = (event: any) => {
+      // Guard: if this recognition instance was stopped (e.g. user advanced to
+      // the next exercise), discard the result so it doesn't bleed into the
+      // next exercise's answer field.
+      if (recognitionRef.current !== recognition) return;
       let interim = "";
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const segment = event.results[i][0].transcript as string;
@@ -341,7 +346,7 @@ export default function LessonPage() {
       setUserAnswer(transcriptRef.current ? `${transcriptRef.current} ${interim}`.trim() : interim);
     };
     recognition.onend = () => {
-      recognitionRef.current = null;
+      if (recognitionRef.current === recognition) recognitionRef.current = null;
       setIsRecording(false);
     };
     recognition.onerror = (e: { error: string }) => {
