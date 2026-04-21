@@ -7,7 +7,7 @@ import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 
-type Billing = "monthly" | "yearly";
+type Billing = "monthly" | "yearly" | "test";
 
 function resolveBilling(
   planParam: string | null,
@@ -15,6 +15,7 @@ function resolveBilling(
 ): Billing | null {
   if (planParam === "pro_yearly" || billingParam === "yearly") return "yearly";
   if (planParam === "pro_monthly" || billingParam === "monthly") return "monthly";
+  if (planParam === "test" || billingParam === "test") return "test";
   return null;
 }
 
@@ -33,10 +34,14 @@ function CheckoutContent() {
 
   useEffect(() => {
     if (urlBilling) {
-      localStorage.setItem(
-        "pending_plan",
-        urlBilling === "yearly" ? "pro_yearly" : "pro_monthly",
-      );
+      if (urlBilling === "test") {
+        localStorage.setItem("pending_plan", "test");
+      } else {
+        localStorage.setItem(
+          "pending_plan",
+          urlBilling === "yearly" ? "pro_yearly" : "pro_monthly",
+        );
+      }
       return;
     }
     if (!storedBilling) {
@@ -46,7 +51,8 @@ function CheckoutContent() {
 
   useEffect(() => {
     if (status === "unauthenticated" && billing) {
-      const planId = billing === "yearly" ? "pro_yearly" : "pro_monthly";
+      const planId =
+        billing === "yearly" ? "pro_yearly" : billing === "test" ? "test" : "pro_monthly";
       router.replace(`/login?callbackUrl=/checkout?plan=${planId}`);
     }
   }, [status, billing, router]);
@@ -75,7 +81,9 @@ function CheckoutContent() {
   const planId =
     billing === "yearly"
       ? process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_YEARLY ?? ""
-      : process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_MONTHLY ?? "";
+      : billing === "test"
+        ? process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_TEST ?? ""
+        : process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_MONTHLY ?? "";
 
   async function onApprove(data: { subscriptionID?: string | null }) {
     const res = await fetch(
@@ -121,6 +129,11 @@ function CheckoutContent() {
                   <>
                     <p className="text-[32px] font-extrabold text-neutral-900">$120</p>
                     <p className="text-[13px] text-neutral-400">$10 / month</p>
+                  </>
+                ) : billing === "test" ? (
+                  <>
+                    <p className="text-[32px] font-extrabold text-neutral-900">$1</p>
+                    <p className="text-[13px] text-neutral-400">/ month</p>
                   </>
                 ) : (
                   <>
