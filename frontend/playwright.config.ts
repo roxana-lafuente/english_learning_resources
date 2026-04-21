@@ -6,7 +6,6 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : undefined,
-  timeout: 15_000,
   reporter: "list",
   use: {
     baseURL: "http://localhost:3001",
@@ -40,7 +39,9 @@ export default defineConfig({
       reuseExistingServer: true,
     },
     {
-      command: "npx next build && npx next start -p 3001",
+      command: process.env.CI
+        ? "npx next build && npx next start -p 3001"
+        : "npx next dev -p 3001",
       port: 3001,
       reuseExistingServer: !process.env.CI,
       env: {

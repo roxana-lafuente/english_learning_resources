@@ -10,7 +10,7 @@ const SESSION_COOKIE =
     ? "__Secure-authjs.session-token"
     : "authjs.session-token";
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const token = await getToken({
     req,
     secret: process.env.AUTH_SECRET ?? "changeme",
