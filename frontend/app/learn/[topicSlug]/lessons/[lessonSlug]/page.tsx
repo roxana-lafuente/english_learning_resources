@@ -273,7 +273,7 @@ export default function LessonPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, exercises, feedback, submitting, isFinished, userAnswer, shuffledOptions]);
 
-  const stopRecording = () => {
+  const stopRecording = ({ clearText = true }: { clearText?: boolean } = {}) => {
     if (recordingTimerRef.current) {
       clearTimeout(recordingTimerRef.current);
       recordingTimerRef.current = null;
@@ -281,8 +281,10 @@ export default function LessonPage() {
     if (recognitionRef.current) {
       recognitionRef.current.stop();
       recognitionRef.current = null;
-      transcriptRef.current = "";
-      setHeardText("");
+      if (clearText) {
+        transcriptRef.current = "";
+        setHeardText("");
+      }
     }
     if (animFrameRef.current) {
       cancelAnimationFrame(animFrameRef.current);
@@ -307,7 +309,7 @@ export default function LessonPage() {
     // Second tap: stop recording. Wait 1 s before stopping so the engine has
     // time to finalize the last speech segment before we call stop().
     if (isRecording) {
-      setTimeout(() => stopRecording(), 1000);
+      setTimeout(() => stopRecording({ clearText: false }), 1000);
       return;
     }
 
@@ -393,9 +395,10 @@ export default function LessonPage() {
       });
     }
 
-    // Auto-stop after 5 seconds if the user does not tap again
+    // Auto-stop after 5 seconds if the user does not tap again.
+    // Don't clear the transcript — the user should still see what was heard.
     recordingTimerRef.current = setTimeout(() => {
-      stopRecording();
+      stopRecording({ clearText: false });
     }, 5000);
   };
 

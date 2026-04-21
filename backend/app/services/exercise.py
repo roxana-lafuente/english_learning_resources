@@ -266,18 +266,16 @@ def _validate_odd_one_out(user_answer: str, exercise: Exercise) -> bool:
 def _validate_sentence_transformation(user_answer: str, exercise: Exercise) -> bool:
     """
     User rewrites a given sentence according to a transformation cue.
-    Accepts any contiguous word-level substring of the correct answer
-    (same logic as fill_gap condition 2 — no new words allowed).
+    Punctuation-insensitive, case-insensitive comparison — the same approach
+    used by error_correction so that a missing trailing dot never causes failure.
     """
     assert exercise.correct_answer is not None
-    user_words = _word_list(user_answer)
-    correct_words = _word_list(exercise.correct_answer)
-    if not user_words or not correct_words:
-        return False
-    n = len(user_words)
-    return any(
-        correct_words[i : i + n] == user_words
-        for i in range(len(correct_words) - n + 1)
+
+    def strip_punctuation(s: str) -> str:
+        return re.sub(r"[^\w\s]", "", s)
+
+    return strip_punctuation(_normalise(user_answer)) == strip_punctuation(
+        _normalise(exercise.correct_answer)
     )
 
 

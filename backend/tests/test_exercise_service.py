@@ -277,13 +277,13 @@ class TestSentenceTransformation:
         ex = _exercise(self.TYPE, "She is a software engineer.")
         assert validate_answer("  She is a software engineer.  ", ex) is True
 
-    def test_partial_subset_accepted(self):
+    def test_partial_answer_rejected(self):
         ex = _exercise(self.TYPE, "She is a software engineer.")
-        assert validate_answer("she is", ex) is True
+        assert validate_answer("she is", ex) is False
 
-    def test_middle_subset_accepted(self):
+    def test_middle_subset_rejected(self):
         ex = _exercise(self.TYPE, "She is a software engineer.")
-        assert validate_answer("is a software", ex) is True
+        assert validate_answer("is a software", ex) is False
 
     def test_new_words_not_accepted(self):
         ex = _exercise(self.TYPE, "She is a software engineer.")

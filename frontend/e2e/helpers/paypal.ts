@@ -35,6 +35,7 @@ export async function mockPayPalSDK(page: Page): Promise<void> {
                 ? document.querySelector(container)
                 : container;
             if (!el) return Promise.resolve();
+            (el as HTMLElement).innerHTML = "";
             const btn = document.createElement("button");
             btn.textContent = "Pay with PayPal";
             btn.setAttribute("data-testid", "paypal-mock-btn");
@@ -102,6 +103,7 @@ export async function mockPayPalSDKFail(page: Page): Promise<void> {
                 ? document.querySelector(container)
                 : container;
             if (!el) return Promise.resolve();
+            (el as HTMLElement).innerHTML = "";
             const btn = document.createElement("button");
             btn.textContent = "Pay with PayPal";
             btn.setAttribute("data-testid", "paypal-mock-btn");
