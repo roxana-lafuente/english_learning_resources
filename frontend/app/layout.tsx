@@ -15,9 +15,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lingua-e — English for Software Developers",
+  metadataBase: new URL(process.env.NEXTAUTH_URL ?? "https://lingua-e.com"),
+  title: {
+    default: "Lingua-e — English for Software Developers",
+    template: "%s — Lingua-e",
+  },
   description:
-    "Learn the English you actually need at work: code reviews, standups, technical writing, and more. Built for Spanish and Italian-speaking developers.",
+    "Learn the English you actually need at work: code reviews, standups, technical writing, and more. Built for Spanish-speaking software developers.",
+  openGraph: {
+    siteName: "Lingua-e",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

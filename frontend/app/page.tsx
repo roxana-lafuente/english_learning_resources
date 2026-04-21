@@ -8,7 +8,21 @@ import Testimonials from "@/components/landing/Testimonials";
 import Topics from "@/components/landing/Topics";
 import WhoItsFor from "@/components/landing/WhoItsFor";
 import { auth } from "@/lib/auth";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+
+export const metadata: Metadata = {
+  title: "Lingua-e — English for Software Developers",
+  description:
+    "Practice the English you actually use at work: code reviews, standups, technical writing, and one-on-ones. Designed for Spanish-speaking software developers.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Lingua-e — English for Software Developers",
+    description:
+      "Practice the English you actually use at work: code reviews, standups, technical writing, and one-on-ones. Designed for Spanish-speaking software developers.",
+    url: "/",
+  },
+};
 
 export default async function HomePage() {
   const session = await auth();
