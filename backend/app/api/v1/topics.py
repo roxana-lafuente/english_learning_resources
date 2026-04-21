@@ -57,7 +57,7 @@ def _topics_for_level(
     correct_map: dict[uuid.UUID, int] = {}
     if user and rows:
         topic_ids = [topic.id for topic, _ in rows]
-        # For each topic: count total exercises and correctly-answered ones.
+        # Per-topic totals (for progress bar).
         total_rows = (
             db.query(
                 Lesson.topic_id,
@@ -85,10 +85,54 @@ def _topics_for_level(
         )
         total_map = {r.topic_id: r.total for r in total_rows}
         correct_map = {r.topic_id: r.correct for r in correct_rows}
+
+        # Per-lesson totals and correct counts (for topic completion check).
+        lesson_total_rows = (
+            db.query(
+                Lesson.id,
+                Lesson.topic_id,
+                func.count(Exercise.id).label("total"),
+            )
+            .join(Exercise, Exercise.lesson_id == Lesson.id)
+            .filter(Lesson.topic_id.in_(topic_ids))
+            .group_by(Lesson.id, Lesson.topic_id)
+            .all()
+        )
+        lesson_correct_rows = (
+            db.query(
+                Lesson.id,
+                Lesson.topic_id,
+                func.count(func.distinct(Attempt.exercise_id)).label("correct"),
+            )
+            .join(Exercise, Exercise.lesson_id == Lesson.id)
+            .join(Attempt, Attempt.exercise_id == Exercise.id)
+            .filter(
+                Attempt.user_id == user.id,
+                Attempt.is_correct.is_(True),
+                Lesson.topic_id.in_(topic_ids),
+            )
+            .group_by(Lesson.id, Lesson.topic_id)
+            .all()
+        )
+        lesson_total_map: dict[uuid.UUID, int] = {
+            r.id: r.total for r in lesson_total_rows
+        }
+        lesson_correct_map: dict[uuid.UUID, int] = {
+            r.id: r.correct for r in lesson_correct_rows
+        }
+        # Group lesson IDs by topic.
+        topic_lesson_ids: dict[uuid.UUID, list[uuid.UUID]] = {}
+        for r in lesson_total_rows:
+            topic_lesson_ids.setdefault(r.topic_id, []).append(r.id)
+
         for topic, _ in rows:
-            total = total_map.get(topic.id, 0)
-            correct = correct_map.get(topic.id, 0)
-            if total > 0 and correct >= math.ceil(total * 0.6):
+            lesson_ids = topic_lesson_ids.get(topic.id, [])
+            non_empty = [lid for lid in lesson_ids if lesson_total_map.get(lid, 0) > 0]
+            if non_empty and all(
+                lesson_correct_map.get(lid, 0)
+                >= max(1, math.ceil(lesson_total_map[lid] * 0.6))
+                for lid in non_empty
+            ):
                 completed_topic_ids.add(topic.id)
 
     return [
