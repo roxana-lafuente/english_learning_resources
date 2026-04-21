@@ -194,6 +194,8 @@ function FunnelBar({
 // Page
 // ---------------------------------------------------------------------------
 
+type Tab = "overview" | "feedback";
+
 export default function AdminAnalyticsPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
@@ -203,6 +205,7 @@ export default function AdminAnalyticsPage() {
   const [feedback, setFeedback] = useState<UserFeedbackItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<Tab>("overview");
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -288,7 +291,7 @@ export default function AdminAnalyticsPage() {
     <div className="min-h-screen bg-[#f8f5f0]">
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900">
             Admin analytics
           </h1>
@@ -297,164 +300,183 @@ export default function AdminAnalyticsPage() {
           </p>
         </div>
 
-        {/* Row 1: counts */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-          <StatCard label="Total users" value={total_users} />
-          <StatCard label="DAU" value={dau} sub="Today" />
-          <StatCard label="WAU" value={wau} sub="Last 7 days" />
-          <StatCard label="MAU" value={mau} sub="Last 30 days" />
-          <StatCard
-            label="Active users"
-            value={active_users_count}
-            sub={`${active_users_pct.toFixed(1)}% of total`}
-          />
-          <StatCard
-            label="Free users"
-            value={free}
-            sub={pct(free, total_users)}
-          />
-          <StatCard
-            label="Trial users"
-            value={trial}
-            sub={pct(trial, total_users)}
-          />
-          <StatCard
-            label="Premium users"
-            value={paid}
-            sub={pct(paid, total_users)}
-          />
+        {/* Tabs */}
+        <div className="flex gap-1 mb-8 border-b-2 border-[#f8d7cc]">
+          {(["overview", "feedback"] as Tab[]).map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-4 py-2 text-sm font-semibold capitalize rounded-t-lg transition-colors ${
+                activeTab === tab
+                  ? "bg-white border-2 border-b-0 border-[#f8d7cc] text-gray-900"
+                  : "text-gray-500 hover:text-gray-700"
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
         </div>
 
-        {/* Row 2: engagement ratios */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
-          <StatCard
-            label="Active users"
-            value={`${active_users_pct.toFixed(1)}%`}
-            sub="ever attempted"
-          />
-          <StatCard
-            label="DAU / MAU"
-            value={pct(dau, mau)}
-            sub="stickiness"
-          />
-          <StatCard
-            label="WAU / MAU"
-            value={pct(wau, mau)}
-            sub="weekly engagement"
-          />
-          <StatCard
-            label="MAU / Total"
-            value={pct(mau, total_users)}
-            sub="monthly reach"
-          />
-          <StatCard
-            label="D7 retention"
-            value={`${d7_retention_pct.toFixed(1)}%`}
-            sub="cohort: 14-7 days ago"
-          />
-        </div>
-
-        {/* Charts row */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <BarChart
-            data={data.signups_by_day}
-            getValue={(d) => (d as DailyCount).count}
-            label="Daily signups (30d)"
-          />
-          <BarChart
-            data={data.attempts_by_day}
-            getValue={(d) => (d as DailyCount).count}
-            label="Daily attempts (30d)"
-          />
-        </section>
-
-        {/* Conversion */}
-        <section className="mb-8">
-          <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
-            Conversion
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-            <StatCard
-              label="Revenue (30d)"
-              value={`$${data.revenue_last_30d_usd.toFixed(2)}`}
-            />
-            <StatCard label="Payments (30d)" value={data.payments_last_30d} />
-            <StatCard
-              label="Trial to paid"
-              value={`${data.trial_to_paid_pct}%`}
-            />
-            <StatCard
-              label="Intent, not paid"
-              value={data.intent_not_paid}
-              sub="buyer_intent_at set"
-            />
-            <StatCard
-              label="Almost buyer, not paid"
-              value={data.almost_buyer_not_paid}
-              sub="almost_buyer_at set"
-            />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="md:col-span-2">
-              <BarChart
-                data={data.revenue_by_day}
-                getValue={(d) => (d as DailyRevenue).revenue_usd}
-                formatValue={(v) => `$${v.toFixed(2)}`}
-                label="Daily revenue (30d)"
+        {/* Overview tab */}
+        {activeTab === "overview" && (
+          <>
+            {/* Row 1: counts */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+              <StatCard label="Total users" value={total_users} />
+              <StatCard label="DAU" value={dau} sub="Today" />
+              <StatCard label="WAU" value={wau} sub="Last 7 days" />
+              <StatCard label="MAU" value={mau} sub="Last 30 days" />
+              <StatCard
+                label="Active users"
+                value={active_users_count}
+                sub={`${active_users_pct.toFixed(1)}% of total`}
+              />
+              <StatCard
+                label="Free users"
+                value={free}
+                sub={pct(free, total_users)}
+              />
+              <StatCard
+                label="Trial users"
+                value={trial}
+                sub={pct(trial, total_users)}
+              />
+              <StatCard
+                label="Premium users"
+                value={paid}
+                sub={pct(paid, total_users)}
               />
             </div>
-          </div>
-        </section>
 
-        {/* Subscription breakdown */}
-        <section className="mb-8">
-          <FunnelBar
-            free={free}
-            trial={trial}
-            paid={paid}
-          />
-        </section>
-
-        {/* User feedback */}
-        {feedback.length > 0 && (
-          <section>
-            <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
-              Recent feedback
-            </h2>
-            <div className="flex flex-col gap-3">
-              {feedback.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-4"
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium text-gray-700">
-                      {item.user_email ?? "Anonymous"}
-                    </span>
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm font-bold" style={{ color: "rgb(255,55,1)" }}>
-                        {item.rating}/5
-                      </span>
-                      <span className="text-xs text-gray-400">
-                        {new Date(item.created_at).toLocaleDateString()}
-                      </span>
-                    </div>
-                  </div>
-                  {item.missing_features && (
-                    <div className="mb-1">
-                      <span className="text-xs font-semibold text-gray-400 uppercase">Missing: </span>
-                      <span className="text-sm text-gray-700">{item.missing_features}</span>
-                    </div>
-                  )}
-                  {item.what_didnt_work && (
-                    <div>
-                      <span className="text-xs font-semibold text-gray-400 uppercase">What didn&apos;t work: </span>
-                      <span className="text-sm text-gray-700">{item.what_didnt_work}</span>
-                    </div>
-                  )}
-                </div>
-              ))}
+            {/* Row 2: engagement ratios */}
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+              <StatCard
+                label="Active users"
+                value={`${active_users_pct.toFixed(1)}%`}
+                sub="ever attempted"
+              />
+              <StatCard
+                label="DAU / MAU"
+                value={pct(dau, mau)}
+                sub="stickiness"
+              />
+              <StatCard
+                label="WAU / MAU"
+                value={pct(wau, mau)}
+                sub="weekly engagement"
+              />
+              <StatCard
+                label="MAU / Total"
+                value={pct(mau, total_users)}
+                sub="monthly reach"
+              />
+              <StatCard
+                label="D7 retention"
+                value={`${d7_retention_pct.toFixed(1)}%`}
+                sub="cohort: 14-7 days ago"
+              />
             </div>
+
+            {/* Charts row */}
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+              <BarChart
+                data={data.signups_by_day}
+                getValue={(d) => (d as DailyCount).count}
+                label="Daily signups (30d)"
+              />
+              <BarChart
+                data={data.attempts_by_day}
+                getValue={(d) => (d as DailyCount).count}
+                label="Daily attempts (30d)"
+              />
+            </section>
+
+            {/* Conversion */}
+            <section className="mb-8">
+              <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                Conversion
+              </h2>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                <StatCard
+                  label="Revenue (30d)"
+                  value={`$${data.revenue_last_30d_usd.toFixed(2)}`}
+                />
+                <StatCard label="Payments (30d)" value={data.payments_last_30d} />
+                <StatCard
+                  label="Trial to paid"
+                  value={`${data.trial_to_paid_pct}%`}
+                />
+                <StatCard
+                  label="Intent, not paid"
+                  value={data.intent_not_paid}
+                  sub="buyer_intent_at set"
+                />
+                <StatCard
+                  label="Almost buyer, not paid"
+                  value={data.almost_buyer_not_paid}
+                  sub="almost_buyer_at set"
+                />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="md:col-span-2">
+                  <BarChart
+                    data={data.revenue_by_day}
+                    getValue={(d) => (d as DailyRevenue).revenue_usd}
+                    formatValue={(v) => `$${v.toFixed(2)}`}
+                    label="Daily revenue (30d)"
+                  />
+                </div>
+              </div>
+            </section>
+
+            {/* Subscription breakdown */}
+            <section className="mb-8">
+              <FunnelBar free={free} trial={trial} paid={paid} />
+            </section>
+          </>
+        )}
+
+        {/* Feedback tab */}
+        {activeTab === "feedback" && (
+          <section>
+            {feedback.length === 0 ? (
+              <p className="text-sm text-gray-500">No feedback yet.</p>
+            ) : (
+              <div className="flex flex-col gap-3">
+                {feedback.map((item) => (
+                  <div
+                    key={item.id}
+                    className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-4"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-medium text-gray-700">
+                        {item.user_email ?? "Anonymous"}
+                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-sm font-bold" style={{ color: "rgb(255,55,1)" }}>
+                          {item.rating}/5
+                        </span>
+                        <span className="text-xs text-gray-400">
+                          {new Date(item.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </div>
+                    {item.missing_features && (
+                      <div className="mb-1">
+                        <span className="text-xs font-semibold text-gray-400 uppercase">Missing: </span>
+                        <span className="text-sm text-gray-700">{item.missing_features}</span>
+                      </div>
+                    )}
+                    {item.what_didnt_work && (
+                      <div>
+                        <span className="text-xs font-semibold text-gray-400 uppercase">What didn&apos;t work: </span>
+                        <span className="text-sm text-gray-700">{item.what_didnt_work}</span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         )}
       </div>

@@ -59,6 +59,16 @@ type ExerciseFeedbackData = {
   top_disliked: ExerciseFeedbackStat[];
 };
 
+type UserFeedbackItem = {
+  id: string;
+  user_email: string | null;
+  rating: number;
+  missing_features: string | null;
+  what_didnt_work: string | null;
+  source: string;
+  created_at: string;
+};
+
 type ChurnData = {
   generated_at: string;
   churn: {
@@ -579,7 +589,7 @@ export default function AdminAnalyticsPage() {
   const router = useRouter();
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-  const [activeTab, setActiveTab] = useState<"usage" | "conversion" | "actions" | "churn" | "content">("usage");
+  const [activeTab, setActiveTab] = useState<"usage" | "conversion" | "actions" | "churn" | "content" | "feedback">("usage");
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -590,6 +600,8 @@ export default function AdminAnalyticsPage() {
   const [testimonialsLoading, setTestimonialsLoading] = useState(false);
   const [exerciseFeedback, setExerciseFeedback] = useState<ExerciseFeedbackData | null>(null);
   const [exerciseFeedbackLoading, setExerciseFeedbackLoading] = useState(false);
+  const [userFeedback, setUserFeedback] = useState<UserFeedbackItem[] | null>(null);
+  const [userFeedbackLoading, setUserFeedbackLoading] = useState(false);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -695,6 +707,28 @@ export default function AdminAnalyticsPage() {
     fetchExerciseFeedback();
   }, [status, session, apiUrl, activeTab, exerciseFeedback, exerciseFeedbackLoading]);
 
+  useEffect(() => {
+    if (status !== "authenticated" || activeTab !== "feedback" || userFeedback || userFeedbackLoading) return;
+
+    setUserFeedbackLoading(true);
+    async function fetchUserFeedback() {
+      try {
+        const res = await fetch(`${apiUrl}/api/v1/admin/user-feedback`, {
+          headers: {
+            Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}`,
+          },
+        });
+        if (res.ok) {
+          const json = await res.json();
+          setUserFeedback(json.items ?? []);
+        }
+      } finally {
+        setUserFeedbackLoading(false);
+      }
+    }
+    fetchUserFeedback();
+  }, [status, session, apiUrl, activeTab, userFeedback, userFeedbackLoading]);
+
   if (status === "loading" || (status === "authenticated" && loading)) {
     return (
       <div className="min-h-screen bg-[#f8f5f0] flex items-center justify-center">
@@ -742,6 +776,7 @@ export default function AdminAnalyticsPage() {
     { id: "churn", label: "Churn" },
     { id: "content", label: "Content" },
     { id: "actions", label: "Actions" },
+    { id: "feedback", label: "Feedback" },
   ] as const;
 
   return (
@@ -1211,6 +1246,56 @@ export default function AdminAnalyticsPage() {
               </>
             )}
           </div>
+        )}
+
+        {/* Tab: Feedback */}
+        {activeTab === "feedback" && (
+          <section>
+            {userFeedbackLoading && (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
+              </div>
+            )}
+            {userFeedback && userFeedback.length === 0 && (
+              <p className="text-sm text-gray-400">No feedback yet.</p>
+            )}
+            {userFeedback && userFeedback.length > 0 && (
+              <div className="flex flex-col gap-3">
+                {userFeedback.map((item) => (
+                  <div
+                    key={item.id}
+                    className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-4"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-medium text-gray-700">
+                        {item.user_email ?? "Anonymous"}
+                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-sm font-bold" style={{ color: "rgb(255,55,1)" }}>
+                          {item.rating}/5
+                        </span>
+                        <span className="text-xs text-gray-400">
+                          {new Date(item.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </div>
+                    {item.missing_features && (
+                      <div className="mb-1">
+                        <span className="text-xs font-semibold text-gray-400 uppercase">Missing: </span>
+                        <span className="text-sm text-gray-700">{item.missing_features}</span>
+                      </div>
+                    )}
+                    {item.what_didnt_work && (
+                      <div>
+                        <span className="text-xs font-semibold text-gray-400 uppercase">What didn&apos;t work: </span>
+                        <span className="text-sm text-gray-700">{item.what_didnt_work}</span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
         )}
 
         {/* Tab: Actions */}
