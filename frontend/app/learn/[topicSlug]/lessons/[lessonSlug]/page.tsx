@@ -107,6 +107,7 @@ export default function LessonPage() {
   const [newLevel, setNewLevel] = useState<string | null>(null);
   const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [exerciseVoted, setExerciseVoted] = useState(false);
+  const [heardText, setHeardText] = useState("");
   const [isRecording, setIsRecording] = useState(false);
   const [audioLevels, setAudioLevels] = useState<number[]>(new Array(24).fill(0));
   const [micError, setMicError] = useState<string | null>(null);
@@ -281,6 +282,7 @@ export default function LessonPage() {
       recognitionRef.current.stop();
       recognitionRef.current = null;
       transcriptRef.current = "";
+      setHeardText("");
     }
     if (animFrameRef.current) {
       cancelAnimationFrame(animFrameRef.current);
@@ -343,7 +345,7 @@ export default function LessonPage() {
         }
       }
       // Show final transcript + any in-progress interim text
-      setUserAnswer(transcriptRef.current ? `${transcriptRef.current} ${interim}`.trim() : interim);
+      setHeardText(transcriptRef.current ? `${transcriptRef.current} ${interim}`.trim() : interim);
     };
     recognition.onend = () => {
       if (recognitionRef.current === recognition) recognitionRef.current = null;
@@ -480,6 +482,7 @@ export default function LessonPage() {
     setCorrectCount((n) => n + 1);
     setFeedback(null);
     setUserAnswer("");
+    setHeardText("");
     setReorderAvailable([]);
     setReorderSelected([]);
     setMatchingLeftSelected(null);
@@ -529,7 +532,9 @@ export default function LessonPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await submitAnswer(userAnswer);
+    const ex = exercises[currentIndex];
+    const isMic = ex?.type === "listen_and_repeat" || ex?.type === "read_aloud";
+    await submitAnswer(isMic ? heardText : userAnswer);
   };
 
   const completeLesson = async () => {
@@ -555,6 +560,7 @@ export default function LessonPage() {
     if (feedback?.is_correct) setCorrectCount((n) => n + 1);
     setFeedback(null);
     setUserAnswer("");
+    setHeardText("");
     setReorderAvailable([]);
     setReorderSelected([]);
     setMatchingLeftSelected(null);
@@ -1117,9 +1123,9 @@ export default function LessonPage() {
                 {micError && (
                   <p className="text-sm text-red-500 text-center">{micError}</p>
                 )}
-                {userAnswer && (
+                {heardText && (
                   <p className="text-[15px] text-neutral-500">
-                    Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
+                    Heard: <span className="font-medium text-neutral-800">{heardText}</span>
                   </p>
                 )}
               </div>
@@ -1146,9 +1152,9 @@ export default function LessonPage() {
                 {micError && (
                   <p className="text-sm text-red-500">{micError}</p>
                 )}
-                {userAnswer && (
+                {heardText && (
                   <p className="text-[15px] text-neutral-500">
-                    Heard: <span className="font-medium text-neutral-800">{userAnswer}</span>
+                    Heard: <span className="font-medium text-neutral-800">{heardText}</span>
                   </p>
                 )}
               </div>
@@ -1216,29 +1222,17 @@ export default function LessonPage() {
               } | null;
               if (!dlg) return null;
               const SPEAKER_COLORS = [
-                { bg: "bg-indigo-50", border: "border-indigo-200", name: "text-indigo-600", bubble: "bg-indigo-100" },
-                { bg: "bg-emerald-50", border: "border-emerald-200", name: "text-emerald-600", bubble: "bg-emerald-100" },
-                { bg: "bg-violet-50", border: "border-violet-200", name: "text-violet-600", bubble: "bg-violet-100" },
-                { bg: "bg-amber-50", border: "border-amber-200", name: "text-amber-600", bubble: "bg-amber-100" },
+                { bg: "bg-[#fff3ef]", border: "border-[#f8d7cc]", name: "text-[rgb(255,55,1)]", bubble: "bg-[#f8d7cc]" },
+                { bg: "bg-yellow-50", border: "border-yellow-200", name: "text-yellow-700", bubble: "bg-yellow-200" },
+                { bg: "bg-orange-50", border: "border-orange-200", name: "text-orange-700", bubble: "bg-orange-200" },
+                { bg: "bg-stone-50", border: "border-stone-200", name: "text-stone-600", bubble: "bg-stone-200" },
               ];
               const speakerIndex = (speaker: string) =>
                 (dlg.speakers ?? []).indexOf(speaker) % SPEAKER_COLORS.length;
               return (
                 <div className="mb-6">
-                  {/* Speaker legend */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {(dlg.speakers ?? []).map((s, i) => {
-                      const c = SPEAKER_COLORS[i % SPEAKER_COLORS.length];
-                      return (
-                        <span key={s} className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold ${c.bg} ${c.name} border ${c.border}`}>
-                          <span className={`w-2 h-2 rounded-full ${c.bubble}`} />
-                          {s}
-                        </span>
-                      );
-                    })}
-                  </div>
                   {/* Dialog lines */}
-                  <div className="space-y-2 mb-6 p-4 bg-neutral-50 rounded-xl border border-neutral-200">
+                  <div className="space-y-2 mb-6 p-4 bg-[#f8f5f0] rounded-xl border border-[#f8d7cc]">
                     {(dlg.lines ?? []).map((line, i) => {
                       const idx = speakerIndex(line.speaker);
                       const c = SPEAKER_COLORS[idx >= 0 ? idx : 0];
@@ -1459,7 +1453,7 @@ export default function LessonPage() {
                 <>
                   <button
                     type="submit"
-                    disabled={!userAnswer || submitting}
+                    disabled={!((currentExercise.type === "listen_and_repeat" || currentExercise.type === "read_aloud") ? heardText : userAnswer) || submitting}
                     className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50 disabled:hover:scale-100"
                   >
                     {submitting ? "Checking..." : "Check answer"}
