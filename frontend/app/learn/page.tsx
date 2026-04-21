@@ -212,8 +212,8 @@ export default function TopicsPage() {
             return (
               <>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {accessibleTopics.map((topic) => (
-                    <TopicCard key={topic.id} topic={topic} isPremiumUser={isPremiumUser} />
+                  {accessibleTopics.map((topic, i) => (
+                    <TopicCard key={topic.id} topic={topic} isPremiumUser={isPremiumUser} index={i + 1} />
                   ))}
                 </div>
 
@@ -286,9 +286,11 @@ export default function TopicsPage() {
 function TopicCard({
   topic,
   isPremiumUser,
+  index,
 }: {
   topic: Topic;
   isPremiumUser: boolean;
+  index: number;
 }) {
   const T = useT();
   const { lang } = useLang();
@@ -305,6 +307,11 @@ function TopicCard({
           ? "border-emerald-300 bg-emerald-50 hover:border-emerald-400"
           : "border-[#f8d7cc] bg-white hover:border-[rgb(255,55,1)]"
       }`}>
+        <span className={`absolute -top-4 left-6 w-8 h-8 rounded-full flex items-center justify-center shadow-sm text-[13px] font-extrabold text-white ${
+          topic.completed ? "bg-emerald-700" : "bg-[rgb(255,55,1)]"
+        }`}>
+          {index}
+        </span>
         {topic.level && (
           <span className={`absolute -top-4 right-6 px-3 py-1 rounded-full shadow-sm text-[13px] font-extrabold text-white tracking-wide ${
             topic.completed ? "bg-emerald-700" : "bg-[rgb(255,55,1)]"
