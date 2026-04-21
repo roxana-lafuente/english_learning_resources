@@ -73,7 +73,7 @@ async def get_paypal_token() -> str:
 
 class ActivateSubscriptionRequest(BaseModel):
     subscription_id: str
-    billing: str  # "monthly" | "yearly"
+    billing: str  # "monthly" | "yearly" | "test"
 
 
 @router.post("/paypal/subscription/activate")
