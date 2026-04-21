@@ -429,22 +429,34 @@ export default function AccountPage() {
                 : "Upgrade to Premium to change your level at any time."}
             </p>
             <div className="grid grid-cols-2 gap-3">
-              {AVAILABLE_LEVELS.map((lvl) => (
-                <button
-                  key={lvl.code}
-                  disabled={!isPaid || savingLevel}
-                  onClick={() => changeLevel(lvl.code)}
-                  className={`rounded-xl border-2 px-4 py-3 text-left text-[15px] font-semibold transition-all ${
-                    profile?.level === lvl.code
-                      ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
-                      : isPaid
-                      ? "border-neutral-200 text-neutral-700 hover:border-[rgb(255,55,1)]"
-                      : "border-neutral-100 text-neutral-400 cursor-not-allowed"
-                  }`}
-                >
-                  {lvl.label}
-                </button>
-              ))}
+              {AVAILABLE_LEVELS.map((lvl) => {
+                const isComingSoon = lvl.code === "B1" || lvl.code === "B2";
+                const isSelected = profile?.level === lvl.code;
+                const isClickable = isPaid && !savingLevel && !isComingSoon;
+                return (
+                  <button
+                    key={lvl.code}
+                    disabled={!isClickable}
+                    onClick={() => changeLevel(lvl.code)}
+                    className={`rounded-xl border-2 px-4 py-3 text-left text-[15px] font-semibold transition-all ${
+                      isSelected
+                        ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
+                        : isComingSoon
+                        ? "border-neutral-100 text-neutral-400 cursor-not-allowed"
+                        : isPaid
+                        ? "border-neutral-200 text-neutral-700 hover:border-[rgb(255,55,1)]"
+                        : "border-neutral-100 text-neutral-400 cursor-not-allowed"
+                    }`}
+                  >
+                    <span className="block">{lvl.label}</span>
+                    {isComingSoon && (
+                      <span className="block text-[11px] font-medium text-neutral-400 mt-0.5">
+                        Coming soon
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
             {levelSuccess && (
               <p className="mt-4 text-sm text-emerald-600 font-medium">Level updated!</p>
