@@ -20,6 +20,7 @@ interface LeaderboardEntry {
   level: string | null;
   fl_score: number;
   is_me: boolean;
+  gap_before: boolean;
 }
 
 export default function LeaderboardPage() {
@@ -87,14 +88,19 @@ export default function LeaderboardPage() {
                 <span className="w-24 shrink-0 text-right text-[13px] font-normal text-neutral-400 uppercase tracking-wide whitespace-nowrap">Fluency Score</span>
               </div>
               {entries.map((entry) => (
-                <div
-                  key={entry.rank}
-                  className={`relative flex items-center gap-3 md:gap-5 rounded-2xl border-2 px-4 md:px-6 py-4 ${
-                    entry.is_me
-                      ? "border-[rgb(255,55,1)] bg-[#fff5f2]"
-                      : "border-[#f8d7cc] bg-white"
-                  }`}
-                >
+                <div key={entry.rank}>
+                  {entry.gap_before && (
+                    <div className="text-center text-neutral-400 text-lg tracking-widest py-1 select-none">
+                      • • •
+                    </div>
+                  )}
+                  <div
+                    className={`relative flex items-center gap-3 md:gap-5 rounded-2xl border-2 px-4 md:px-6 py-4 ${
+                      entry.is_me
+                        ? "border-[rgb(255,55,1)] bg-[#fff5f2]"
+                        : "border-[#f8d7cc] bg-white"
+                    }`}
+                  >
                   {entry.is_me && (
                     <span className="md:hidden absolute -top-[11px] left-1/2 -translate-x-1/2 text-[11px] font-bold text-[rgb(255,55,1)] bg-[#fff5f2] px-2 py-0.5 rounded-full uppercase tracking-wide border border-[rgb(255,55,1)]">
                       You
@@ -159,6 +165,7 @@ export default function LeaderboardPage() {
                     <p className="font-extrabold text-[rgb(255,55,1)] text-[17px]">
                       {formatScore(entry.fl_score)}
                     </p>
+                  </div>
                   </div>
                 </div>
               ))}

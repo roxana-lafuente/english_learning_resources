@@ -31,14 +31,16 @@ export default function Footer() {
           </p>
         </div>
 
-        <div>
-          <h4 className="text-[17px] font-semibold mb-4">{T.footer.product}</h4>
-          <ul className="space-y-3 text-[16px] text-neutral-400">
-            <li><Link href="#how-it-works" className="hover:text-white transition-colors">{T.footer.howItWorks}</Link></li>
-            <li><Link href="#topics" className="hover:text-white transition-colors">{T.footer.topics}</Link></li>
-            <li><Link href="#pricing" className="hover:text-white transition-colors">{T.footer.pricing}</Link></li>
-          </ul>
-        </div>
+        {status !== "authenticated" && (
+          <div>
+            <h4 className="text-[17px] font-semibold mb-4">{T.footer.product}</h4>
+            <ul className="space-y-3 text-[16px] text-neutral-400">
+              <li><Link href="/#how-it-works" className="hover:text-white transition-colors">{T.footer.howItWorks}</Link></li>
+              <li><Link href="/#topics" className="hover:text-white transition-colors">{T.footer.topics}</Link></li>
+              <li><Link href="/#pricing" className="hover:text-white transition-colors">{T.footer.pricing}</Link></li>
+            </ul>
+          </div>
+        )}
 
         <div>
           <h4 className="text-[17px] font-semibold mb-4">{T.footer.company}</h4>
