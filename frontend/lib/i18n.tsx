@@ -197,6 +197,21 @@ const en = {
     verbTensesTitle: "English Verb Tenses for Developers",
     verbTensesDescription:
       "The seven most important English verb tenses explained with real developer examples: standups, code reviews, retrospectives, and more.",
+    codingAcronymsTitle: "Coding Acronyms Every Developer Should Know",
+    codingAcronymsDescription:
+      "A practical reference of the most common acronyms used in software teams: WIP, LGTM, AFK, ASAP, TBD, and many more. Meanings and usage examples.",
+    phrasalVerbsTitle: "Phrasal Verbs for Developers",
+    phrasalVerbsDescription:
+      "The most common phrasal verbs in tech work: set up, roll back, hand off, kick off, and more. Real examples from standups, code reviews, and project conversations.",
+    idiomsTitle: "English Idioms Used in Tech Teams",
+    idiomsDescription:
+      "Boil the ocean, low hanging fruit, wear many hats, move the needle: the most common idioms in software teams explained with real developer examples.",
+    aiVocabularyTitle: "AI Vocabulary Every Developer Should Know",
+    aiVocabularyDescription:
+      "A practical glossary of AI terms used in software teams: LLM, token, context window, RAG, hallucination, fine-tuning, and more. Clear definitions with real developer examples.",
+    talkingAboutCodeTitle: "How to Talk About Code in English",
+    talkingAboutCodeDescription:
+      "The verbs, sentence patterns, and phrases you need to explain code clearly in English: code reviews, walkthroughs, pair programming, and technical discussions.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -794,6 +809,21 @@ const es: Translations = {
     verbTensesTitle: "Los tiempos verbales en inglés para developers",
     verbTensesDescription:
       "Los siete tiempos verbales más importantes del inglés explicados con ejemplos reales de developers: standups, code reviews, retrospectivas y más.",
+    codingAcronymsTitle: "Siglas de programación que todo developer debería conocer",
+    codingAcronymsDescription:
+      "Una referencia práctica de las siglas más usadas en equipos de software: WIP, LGTM, AFK, ASAP, TBD y muchas más. Significados y ejemplos de uso.",
+    phrasalVerbsTitle: "Phrasal verbs para developers",
+    phrasalVerbsDescription:
+      "Los phrasal verbs más comunes en el trabajo técnico: set up, roll back, hand off, kick off y más. Ejemplos reales de standups, code reviews y conversaciones de proyecto.",
+    idiomsTitle: "Expresiones idiomáticas en equipos de tech",
+    idiomsDescription:
+      "Boil the ocean, low hanging fruit, wear many hats, move the needle: los idioms más comunes en equipos de software explicados con ejemplos reales de developers.",
+    aiVocabularyTitle: "Vocabulario de IA que todo developer debería conocer",
+    aiVocabularyDescription:
+      "Un glosario práctico de términos de IA usados en equipos de software: LLM, token, context window, RAG, hallucination, fine-tuning y más. Definiciones claras con ejemplos reales.",
+    talkingAboutCodeTitle: "Cómo hablar sobre código en inglés",
+    talkingAboutCodeDescription:
+      "Los verbos, patrones de frases y expresiones que necesitas para explicar código con claridad en inglés: code reviews, walkthroughs, pair programming y discusiones técnicas.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

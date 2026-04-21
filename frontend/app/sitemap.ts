@@ -39,6 +39,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/practice/developer-vocabulary`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...([
       "present-simple", "present-continuous", "present-perfect",
       "past-simple", "past-continuous", "past-perfect",
@@ -55,6 +60,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/scrum`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/coding-acronyms`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/phrasal-verbs`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/idioms`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/ai-vocabulary`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/talking-about-code`,
       changeFrequency: "monthly",
       priority: 0.8,
     },

@@ -1,0 +1,317 @@
+"use client";
+
+import BlogCTA from "@/components/blog/BlogCTA";
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import { useLang } from "@/lib/i18n";
+import Link from "next/link";
+
+type Acronym = {
+  acronym: string;
+  expansion: string;
+  example: string;
+};
+
+type Category = {
+  id: string;
+  acronyms: Acronym[];
+};
+
+// Acronym expansions and examples are always in English.
+const CATEGORIES: Category[] = [
+  {
+    id: "code-review",
+    acronyms: [
+      {
+        acronym: "LGTM",
+        expansion: "Looks Good To Me",
+        example: "The logic is solid and tests pass. LGTM, merging.",
+      },
+      {
+        acronym: "WIP",
+        expansion: "Work In Progress",
+        example: "WIP: don't merge yet, I'm still refactoring the auth flow.",
+      },
+      {
+        acronym: "NIT",
+        expansion: "Nitpick",
+        example: "NIT: rename this variable to something more descriptive.",
+      },
+      {
+        acronym: "RFC",
+        expansion: "Request For Comments",
+        example: "RFC: I'm proposing we move to a monorepo. Feedback welcome.",
+      },
+      {
+        acronym: "ACK",
+        expansion: "Acknowledged",
+        example: "ACK. I'll address those comments before re-requesting review.",
+      },
+      {
+        acronym: "NACK",
+        expansion: "Negative Acknowledgement",
+        example: "NACK. This approach will break backward compatibility.",
+      },
+    ],
+  },
+  {
+    id: "chat-communication",
+    acronyms: [
+      {
+        acronym: "AFK",
+        expansion: "Away From Keyboard",
+        example: "AFK for 30 minutes, grabbing lunch. Back at 2pm.",
+      },
+      {
+        acronym: "OOO",
+        expansion: "Out Of Office",
+        example: "I'm OOO next Friday. Ping Carlos if anything is urgent.",
+      },
+      {
+        acronym: "BRB",
+        expansion: "Be Right Back",
+        example: "BRB, joining the standup.",
+      },
+      {
+        acronym: "FYI",
+        expansion: "For Your Information",
+        example: "FYI: the staging deployment is currently down for maintenance.",
+      },
+      {
+        acronym: "BTW",
+        expansion: "By The Way",
+        example: "BTW, the API endpoint changed. Make sure to update your .env.",
+      },
+      {
+        acronym: "ASAP",
+        expansion: "As Soon As Possible",
+        example: "Can you review this PR ASAP? We need to deploy before EOD.",
+      },
+      {
+        acronym: "TBH",
+        expansion: "To Be Honest",
+        example: "TBH, I think this solution adds more complexity than it removes.",
+      },
+      {
+        acronym: "IMO",
+        expansion: "In My Opinion",
+        example: "IMO we should start with a simple REST endpoint before adding GraphQL.",
+      },
+      {
+        acronym: "IMHO",
+        expansion: "In My Humble Opinion",
+        example: "IMHO the current architecture is already hard to reason about.",
+      },
+      {
+        acronym: "AFAIK",
+        expansion: "As Far As I Know",
+        example: "AFAIK the rate limit is 100 requests per minute, but double-check the docs.",
+      },
+      {
+        acronym: "IIRC",
+        expansion: "If I Recall Correctly",
+        example: "IIRC we disabled that feature flag in production last quarter.",
+      },
+      {
+        acronym: "FWIW",
+        expansion: "For What It's Worth",
+        example: "FWIW, I tried that approach last year and it caused flaky tests.",
+      },
+      {
+        acronym: "TL;DR",
+        expansion: "Too Long; Didn't Read",
+        example: "TL;DR: the migration failed because of a missing index on the users table.",
+      },
+      {
+        acronym: "YMMV",
+        expansion: "Your Mileage May Vary",
+        example: "This config works for me locally, but YMMV depending on your OS.",
+      },
+      {
+        acronym: "DM",
+        expansion: "Direct Message",
+        example: "DM me the credentials — don't post them in the channel.",
+      },
+    ],
+  },
+  {
+    id: "project-planning",
+    acronyms: [
+      {
+        acronym: "ETA",
+        expansion: "Estimated Time of Arrival",
+        example: "What's the ETA on the hotfix? The client is waiting.",
+      },
+      {
+        acronym: "TBD",
+        expansion: "To Be Determined",
+        example: "The release date is TBD — we're waiting on QA sign-off.",
+      },
+      {
+        acronym: "POC",
+        expansion: "Proof Of Concept",
+        example: "Let's build a POC before we commit to this architecture.",
+      },
+      {
+        acronym: "MVP",
+        expansion: "Minimum Viable Product",
+        example: "The MVP just needs login, a dashboard, and export. No notifications yet.",
+      },
+      {
+        acronym: "EOD",
+        expansion: "End Of Day",
+        example: "Can you push the fix to staging by EOD?",
+      },
+      {
+        acronym: "EOW",
+        expansion: "End Of Week",
+        example: "The design review needs to be done by EOW.",
+      },
+    ],
+  },
+];
+
+const content = {
+  en: {
+    back: "← Back",
+    eyebrow: "Developer English guide",
+    title: "Coding Acronyms Every Developer Should Know",
+    subtitle:
+      "A practical reference of the most common acronyms used in software teams, from code reviews to standups. Learn what they mean and how to use them naturally in English.",
+    categories: [
+      {
+        id: "code-review",
+        name: "Code reviews",
+        description:
+          "These acronyms appear constantly in pull request comments, commit messages, and review tools like GitHub and GitLab.",
+        labelExpansion: "Expansion",
+        labelExample: "Example",
+      },
+      {
+        id: "chat-communication",
+        name: "Chat and communication",
+        description:
+          "You'll see these in Slack, Teams, and any async written communication within a software team.",
+        labelExpansion: "Expansion",
+        labelExample: "Example",
+      },
+      {
+        id: "project-planning",
+        name: "Project and planning",
+        description:
+          "Common in standups, tickets, and project management conversations.",
+        labelExpansion: "Expansion",
+        labelExample: "Example",
+      },
+    ],
+    labelExpansion: "Stands for",
+    labelExample: "Example",
+  },
+  es: {
+    back: "← Volver",
+    eyebrow: "Guía de inglés para developers",
+    title: "Siglas de programación que todo developer debería conocer",
+    subtitle:
+      "Una referencia práctica de las siglas más usadas en equipos de software, desde code reviews hasta standups. Aprende qué significan y cómo usarlas con naturalidad en inglés.",
+    categories: [
+      {
+        id: "code-review",
+        name: "Code reviews",
+        description:
+          "Estas siglas aparecen constantemente en comentarios de pull requests, mensajes de commit y herramientas de revisión como GitHub y GitLab.",
+        labelExpansion: "Significado",
+        labelExample: "Ejemplo",
+      },
+      {
+        id: "chat-communication",
+        name: "Chat y comunicación",
+        description:
+          "Las verás en Slack, Teams y cualquier comunicación escrita asíncrona dentro de un equipo de software.",
+        labelExpansion: "Significado",
+        labelExample: "Ejemplo",
+      },
+      {
+        id: "project-planning",
+        name: "Proyecto y planificación",
+        description:
+          "Comunes en standups, tickets y conversaciones de gestión de proyectos.",
+        labelExpansion: "Significado",
+        labelExample: "Ejemplo",
+      },
+    ],
+    labelExpansion: "Significa",
+    labelExample: "Ejemplo",
+  },
+} as const;
+
+export default function CodingAcronymsContent() {
+  const { lang } = useLang();
+  const C = content[lang];
+
+  return (
+    <>
+      <Header />
+      <main className="flex-1 bg-white">
+        <div className="bg-[#1a1a1a] py-24 px-6">
+          <div className="mx-auto max-w-3xl">
+            <Link
+              href="/blog"
+              className="inline-block text-[rgb(255,55,1)] text-[15px] font-semibold mb-6 hover:underline"
+            >
+              {C.back}
+            </Link>
+            <p className="text-[rgb(255,55,1)] text-[15px] font-semibold uppercase tracking-widest mb-6">
+              {C.eyebrow}
+            </p>
+            <h1 className="text-[40px] md:text-[52px] font-extrabold text-white leading-tight mb-6">
+              {C.title}
+            </h1>
+            <p className="text-[18px] text-neutral-400 leading-relaxed max-w-2xl">
+              {C.subtitle}
+            </p>
+          </div>
+        </div>
+
+        <div className="mx-auto max-w-3xl px-6 py-20 space-y-24">
+          {C.categories.map((cat, i) => {
+            const shared = CATEGORIES[i];
+            return (
+              <section key={cat.id} id={cat.id}>
+                <h2 className="text-[32px] font-extrabold text-[#1a1a1a] mb-3">
+                  {cat.name}
+                </h2>
+                <p className="text-[17px] text-neutral-500 leading-relaxed mb-10">
+                  {cat.description}
+                </p>
+
+                <div className="space-y-6">
+                  {shared.acronyms.map((item) => (
+                    <div
+                      key={item.acronym}
+                      className="border border-gray-100 rounded-2xl p-6"
+                    >
+                      <div className="flex flex-wrap items-baseline gap-3 mb-3">
+                        <span className="text-[22px] font-extrabold text-[#1a1a1a]">
+                          {item.acronym}
+                        </span>
+                        <span className="text-[15px] font-semibold text-[rgb(255,55,1)]">
+                          {item.expansion}
+                        </span>
+                      </div>
+                      <p className="text-[15px] text-neutral-500 italic">
+                        &ldquo;{item.example}&rdquo;
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+
+          <BlogCTA />
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

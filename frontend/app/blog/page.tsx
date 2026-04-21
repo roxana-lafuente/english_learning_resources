@@ -27,6 +27,36 @@ export default function BlogPage() {
       description: T.blog.verbTensesDescription,
       tag: T.blog.tagGrammar,
     },
+    {
+      slug: "/coding-acronyms",
+      title: T.blog.codingAcronymsTitle,
+      description: T.blog.codingAcronymsDescription,
+      tag: T.blog.tagVocabulary,
+    },
+    {
+      slug: "/phrasal-verbs",
+      title: T.blog.phrasalVerbsTitle,
+      description: T.blog.phrasalVerbsDescription,
+      tag: T.blog.tagVocabulary,
+    },
+    {
+      slug: "/idioms",
+      title: T.blog.idiomsTitle,
+      description: T.blog.idiomsDescription,
+      tag: T.blog.tagVocabulary,
+    },
+    {
+      slug: "/ai-vocabulary",
+      title: T.blog.aiVocabularyTitle,
+      description: T.blog.aiVocabularyDescription,
+      tag: T.blog.tagVocabulary,
+    },
+    {
+      slug: "/talking-about-code",
+      title: T.blog.talkingAboutCodeTitle,
+      description: T.blog.talkingAboutCodeDescription,
+      tag: T.blog.tagGuide,
+    },
   ];
 
   return (
