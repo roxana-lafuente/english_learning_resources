@@ -57,11 +57,11 @@ const TENSES = [
     ],
   },
   {
-    id: "second-conditional",
+    id: "past-continuous",
     examples: [
-      "If I had more time, I would write better tests.",
-      "If the build were passing, we would deploy to staging today.",
-      "I would add more documentation if it were my responsibility.",
+      "I was reviewing a PR when the server went down.",
+      "The team was deploying the new release when the alert triggered.",
+      "She was debugging the issue while the client was waiting on the call.",
     ],
   },
 ];
@@ -109,10 +109,10 @@ const content = {
         whenToUse:
           "Use it for planned intentions and evidence-based predictions. In a dev context: sprint goals you've already committed to, or predictions based on logs or data you can see right now.",
       },
-      "second-conditional": {
-        name: "Second Conditional",
+      "past-continuous": {
+        name: "Past Continuous",
         whenToUse:
-          "Use it for hypothetical or unreal present situations. In a dev context: imagining different technical decisions, discussing tradeoffs, or politely suggesting alternatives to a colleague.",
+          "Use it for actions that were in progress at a specific moment in the past, or two actions happening simultaneously. In a dev context: describing what you were working on when an incident happened, or what was running during an outage.",
       },
     },
   },
@@ -158,10 +158,10 @@ const content = {
         whenToUse:
           "Úsalo para intenciones planificadas y predicciones basadas en evidencia. En un contexto dev: objetivos de sprint ya comprometidos o predicciones basadas en logs o datos que puedes ver en este momento.",
       },
-      "second-conditional": {
-        name: "Segundo Condicional",
+      "past-continuous": {
+        name: "Pasado Continuo",
         whenToUse:
-          "Úsalo para situaciones hipotéticas o irreales en el presente. En un contexto dev: imaginar diferentes decisiones técnicas, discutir tradeoffs o sugerir alternativas a un colega de forma cortés.",
+          "Úsalo para acciones que estaban en progreso en un momento específico del pasado, o dos acciones que ocurrían al mismo tiempo. En un contexto dev: describir en qué estabas trabajando cuando ocurrió un incidente, o qué estaba corriendo durante una caída del sistema.",
       },
     },
   },

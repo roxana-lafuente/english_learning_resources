@@ -160,24 +160,24 @@ const TENSE_GROUPS: TenseGroup[] = [
     ],
   },
   {
-    id: "second-conditional",
+    id: "past-continuous",
     exercises: [
       {
-        id: "sc-1",
-        sentence: "If I ___ more time, I would write better tests.",
-        options: ["had", "have", "would have", "will have"],
+        id: "pc2-1",
+        sentence: "I ___ the authentication module when the production alert fired.",
+        options: ["was refactoring", "refactored", "am refactoring", "have refactored"],
         correct: 0,
       },
       {
-        id: "sc-2",
-        sentence: "If the build ___ passing, we would deploy to staging today.",
-        options: ["were", "is", "would be", "will be"],
+        id: "pc2-2",
+        sentence: "The server ___ correctly when we noticed the memory leak.",
+        options: ["was not responding", "did not respond", "is not responding", "has not responded"],
         correct: 0,
       },
       {
-        id: "sc-3",
-        sentence: "I would add more documentation if it ___ my responsibility.",
-        options: ["were", "is", "would be", "will be"],
+        id: "pc2-3",
+        sentence: "While she ___ the code review, the CI pipeline failed.",
+        options: ["was doing", "did", "is doing", "has done"],
         correct: 0,
       },
     ],
@@ -203,7 +203,7 @@ const content = {
       "present-perfect": "Present Perfect",
       will: "Will",
       "going-to": "Going To",
-      "second-conditional": "Second Conditional",
+      "past-continuous": "Past Continuous",
     },
   },
   es: {
@@ -224,7 +224,7 @@ const content = {
       "present-perfect": "Presente Perfecto",
       will: "Will (futuro)",
       "going-to": "Going To (futuro planeado)",
-      "second-conditional": "Segundo Condicional",
+      "past-continuous": "Pasado Continuo",
     },
   },
 } as const;
