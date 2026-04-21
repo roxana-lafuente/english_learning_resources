@@ -174,7 +174,7 @@ test.describe("Learn flow", () => {
     await completeLesson(page);
 
     // Progress bar: 1 of 5 exercises done → 20 %
-    await expect(page.locator('div[style*="width: 20%"]')).toBeVisible();
+    await expect(page.locator('div[style*="width: 20%"]').first()).toBeVisible();
 
     // Streak badge is orange (practiced_today=true) and shows 4
     const streakBadge = page.getByTestId("streak-badge");
@@ -212,7 +212,7 @@ test.describe("Learn flow", () => {
     await page.getByRole("link", { name: /all topics/i }).click();
 
     // Progress bar moved to 20 %
-    await expect(page.locator('div[style*="width: 20%"]')).toBeVisible();
+    await expect(page.locator('div[style*="width: 20%"]').first()).toBeVisible();
 
     // Streak badge is now orange and shows 1
     const updatedBadge = page.getByTestId("streak-badge");

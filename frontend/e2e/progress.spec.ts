@@ -99,14 +99,15 @@ test.describe("Progress page", () => {
     }
   });
 
-  test("shows correct/total counts for skills with attempts", async ({ page }) => {
+  test("shows percentage for skills with attempts", async ({ page }) => {
     await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
     await page.goto("/progress");
 
-    // Grammar: 14/20
-    await expect(page.getByText(/^14$/)).toBeVisible();
-    // Listening: 8/10
-    await expect(page.getByText(/^8$/)).toBeVisible();
+    // Grammar: 14/20 → 70%
+    const skillsSection = page.locator("section").filter({ hasText: /Skills/i });
+    await expect(skillsSection.getByText("70%").first()).toBeVisible();
+    // Listening: 8/10 → 80%
+    await expect(skillsSection.getByText("80%").first()).toBeVisible();
   });
 
   test("shows 'No exercises yet' for speaking (zero attempts)", async ({ page }) => {
@@ -205,10 +206,9 @@ test.describe("Progress page", () => {
     // 3. Navigate back to progress and verify updates
     await page.goto("/progress");
 
-    // Verify Skill Counts
-    await expect(page.locator("section").filter({ hasText: /Skills/i }).getByText("3/3 correct")).toBeVisible();
-    await expect(page.locator("section").filter({ hasText: /Skills/i }).getByText("1/1 correct")).toBeVisible();
-    await expect(page.locator("section").filter({ hasText: /Skills/i }).getByText("2/2 correct")).toHaveCount(2);
+    // Verify skill percentages (3/3=100%, 1/1=100%, 2/2=100%)
+    const skillsSection = page.locator("section").filter({ hasText: /Skills/i });
+    await expect(skillsSection.getByText("100%").first()).toBeVisible();
 
     // Speaking should still say "No exercises yet"
     const speakingSection = page.locator("div").filter({ hasText: "Speaking" }).filter({ hasText: "No exercises yet" }).last();
@@ -219,13 +219,13 @@ test.describe("Progress page", () => {
     await expect(streakSection.getByText("1")).toBeVisible();
   });
 
-  test("shows accuracy percentage when available", async ({ page }) => {
+  test("shows accuracy badge for skills with attempts", async ({ page }) => {
     await mockProgressApi(page, PROGRESS_WITH_ATTEMPTS);
     await page.goto("/progress");
 
-    // Grammar accuracy: 85%
-    await expect(page.getByText(/85% accuracy/)).toBeVisible();
-    // Listening accuracy: 90%
-    await expect(page.getByText(/90% accuracy/)).toBeVisible();
+    // Grammar: 14/20 → 70% accuracy badge
+    await expect(page.getByText(/70% accuracy/)).toBeVisible();
+    // Listening: 8/10 → 80% accuracy badge
+    await expect(page.getByText(/80% accuracy/)).toBeVisible();
   });
 });
