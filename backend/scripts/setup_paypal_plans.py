@@ -88,7 +88,36 @@ async def main() -> None:
         monthly_plan_id = res.json()["id"]
         print(f"  Monthly Plan ID: {monthly_plan_id}")
 
-        # 3. Create yearly plan
+        # 3. Create test plan ($1/month)
+        print("Creating test plan...")
+        res = await client.post(
+            f"{BASE}/v1/billing/plans",
+            json={
+                "product_id": product_id,
+                "name": "Lingua-e Pro Test",
+                "billing_cycles": [
+                    {
+                        "frequency": {"interval_unit": "MONTH", "interval_count": 1},
+                        "tenure_type": "REGULAR",
+                        "sequence": 1,
+                        "total_cycles": 0,
+                        "pricing_scheme": {
+                            "fixed_price": {"value": "1", "currency_code": "USD"}
+                        },
+                    }
+                ],
+                "payment_preferences": {
+                    "auto_bill_outstanding": True,
+                    "payment_failure_threshold": 3,
+                },
+            },
+            headers=headers,
+        )
+        res.raise_for_status()
+        test_plan_id = res.json()["id"]
+        print(f"  Test Plan ID: {test_plan_id}")
+
+        # 4. Create yearly plan
         print("Creating yearly plan...")
         res = await client.post(
             f"{BASE}/v1/billing/plans",
@@ -120,8 +149,10 @@ async def main() -> None:
     print("\nAdd these to your .env and frontend/.env.local:\n")
     print(f"PAYPAL_PLAN_ID_MONTHLY={monthly_plan_id}")
     print(f"PAYPAL_PLAN_ID_YEARLY={yearly_plan_id}")
+    print(f"PAYPAL_PLAN_ID_TEST={test_plan_id}")
     print(f"NEXT_PUBLIC_PAYPAL_PLAN_ID_MONTHLY={monthly_plan_id}")
     print(f"NEXT_PUBLIC_PAYPAL_PLAN_ID_YEARLY={yearly_plan_id}")
+    print(f"NEXT_PUBLIC_PAYPAL_PLAN_ID_TEST={test_plan_id}")
 
 
 if __name__ == "__main__":

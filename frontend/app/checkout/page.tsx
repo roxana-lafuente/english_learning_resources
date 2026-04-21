@@ -34,14 +34,13 @@ function CheckoutContent() {
 
   useEffect(() => {
     if (urlBilling) {
-      if (urlBilling === "test") {
-        localStorage.setItem("pending_plan", "test");
-      } else {
-        localStorage.setItem(
-          "pending_plan",
-          urlBilling === "yearly" ? "pro_yearly" : "pro_monthly",
-        );
-      }
+      const planKey =
+        urlBilling === "yearly"
+          ? "pro_yearly"
+          : urlBilling === "test"
+            ? "test"
+            : "pro_monthly";
+      localStorage.setItem("pending_plan", planKey);
       return;
     }
     if (!storedBilling) {
