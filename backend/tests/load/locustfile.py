@@ -55,9 +55,8 @@ TOPIC_SLUGS = [
 # ---------------------------------------------------------------------------
 
 TEST_USERS = [
-    {"email": "loadtest1@example.com", "password": "Loadtest1!"},
-    {"email": "loadtest2@example.com", "password": "Loadtest2!"},
-    {"email": "loadtest3@example.com", "password": "Loadtest3!"},
+    {"email": f"loadtest{i}@example.com", "password": f"Loadtest{i}!"}
+    for i in range(1, 101)
 ]
 
 
