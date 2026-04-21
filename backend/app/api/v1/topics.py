@@ -3,7 +3,7 @@ import uuid
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import func
+from sqlalchemy import case, func
 from sqlalchemy.orm import Session
 
 from app.constants.cefr import next_cefr_level
@@ -167,26 +167,15 @@ def list_lessons(
 
     if current_user and rows:
         lesson_ids = [lesson.id for lesson, _ in rows]
-        correct_rows = (
-            db.query(
-                Exercise.lesson_id,
-                func.count(func.distinct(Attempt.exercise_id)).label("correct"),
-            )
-            .join(Attempt, Attempt.exercise_id == Exercise.id)
-            .filter(
-                Attempt.user_id == current_user.id,
-                Attempt.is_correct.is_(True),
-                Exercise.lesson_id.in_(lesson_ids),
-            )
-            .group_by(Exercise.lesson_id)
-            .all()
-        )
-        correct_map = {row.lesson_id: row.correct for row in correct_rows}
-
-        attempted_rows = (
+        attempt_rows = (
             db.query(
                 Exercise.lesson_id,
                 func.count(func.distinct(Attempt.exercise_id)).label("attempted"),
+                func.count(
+                    func.distinct(
+                        case((Attempt.is_correct.is_(True), Attempt.exercise_id))
+                    )
+                ).label("correct"),
             )
             .join(Attempt, Attempt.exercise_id == Exercise.id)
             .filter(
@@ -196,7 +185,8 @@ def list_lessons(
             .group_by(Exercise.lesson_id)
             .all()
         )
-        attempted_map = {row.lesson_id: row.attempted for row in attempted_rows}
+        correct_map = {row.lesson_id: row.correct for row in attempt_rows}
+        attempted_map = {row.lesson_id: row.attempted for row in attempt_rows}
     else:
         correct_map = {}
         attempted_map = {}

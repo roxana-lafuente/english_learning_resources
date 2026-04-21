@@ -40,8 +40,7 @@ class Lesson(Base, TimestampMixin):
     )
 
     __table_args__ = (
-        Index("ix_lessons_topic_id", "topic_id"),
-        Index("ix_lessons_difficulty_level", "difficulty_level"),
+        Index("ix_lessons_topic_id_difficulty_level", "topic_id", "difficulty_level"),
     )
 
     def __repr__(self) -> str:
