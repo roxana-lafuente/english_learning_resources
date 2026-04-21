@@ -95,7 +95,7 @@ test.describe("Progress page", () => {
     await page.goto("/progress");
 
     for (const skill of ["Grammar", "Listening", "Speaking", "Reading", "Writing"]) {
-      await expect(page.getByText(skill)).toBeVisible();
+      await expect(page.getByText(skill, { exact: true }).first()).toBeVisible();
     }
   });
 
