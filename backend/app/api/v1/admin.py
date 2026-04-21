@@ -630,3 +630,53 @@ def get_exercise_feedback(
     top_disliked = sorted(stats, key=lambda s: s.thumbs_down, reverse=True)[:10]
 
     return ExerciseFeedbackOut(top_liked=top_liked, top_disliked=top_disliked)
+
+
+# ---------------------------------------------------------------------------
+# User feedback (voluntary form submissions)
+# ---------------------------------------------------------------------------
+
+
+class UserFeedbackItem(BaseModel):
+    id: str
+    user_email: str | None
+    rating: int
+    missing_features: str | None
+    what_didnt_work: str | None
+    source: str
+    created_at: str
+
+
+class UserFeedbackOut(BaseModel):
+    items: list[UserFeedbackItem]
+
+
+@router.get("/user-feedback", response_model=UserFeedbackOut)
+def get_user_feedback(
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> UserFeedbackOut:
+    """Return the 10 most recent voluntary feedback submissions."""
+    rows = (
+        db.query(Feedback, User.email)
+        .outerjoin(User, User.id == Feedback.user_id)
+        .filter(Feedback.source != "exercise")
+        .order_by(Feedback.created_at.desc())
+        .limit(10)
+        .all()
+    )
+
+    return UserFeedbackOut(
+        items=[
+            UserFeedbackItem(
+                id=str(fb.id),
+                user_email=email,
+                rating=fb.rating,
+                missing_features=fb.missing_features,
+                what_didnt_work=fb.what_didnt_work,
+                source=fb.source,
+                created_at=fb.created_at.isoformat(),
+            )
+            for fb, email in rows
+        ]
+    )

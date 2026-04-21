@@ -11,6 +11,16 @@ import { useEffect, useState } from "react";
 type DailyCount = { date: string; count: number };
 type DailyRevenue = { date: string; revenue_usd: number };
 
+type UserFeedbackItem = {
+  id: string;
+  user_email: string | null;
+  rating: number;
+  missing_features: string | null;
+  what_didnt_work: string | null;
+  source: string;
+  created_at: string;
+};
+
 type AnalyticsData = {
   generated_at: string;
   total_users: number;
@@ -190,6 +200,7 @@ export default function AdminAnalyticsPage() {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
   const [data, setData] = useState<AnalyticsData | null>(null);
+  const [feedback, setFeedback] = useState<UserFeedbackItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -203,22 +214,28 @@ export default function AdminAnalyticsPage() {
     if (status !== "authenticated") return;
 
     async function fetchAnalytics() {
+      const headers = {
+        Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}`,
+      };
       try {
-        const res = await fetch(`${apiUrl}/api/v1/admin/analytics`, {
-          headers: {
-            Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}`,
-          },
-        });
-        if (res.status === 403) {
+        const [analyticsRes, feedbackRes] = await Promise.all([
+          fetch(`${apiUrl}/api/v1/admin/analytics`, { headers }),
+          fetch(`${apiUrl}/api/v1/admin/user-feedback`, { headers }),
+        ]);
+        if (analyticsRes.status === 403) {
           setError("not_authorized");
           return;
         }
-        if (!res.ok) {
+        if (!analyticsRes.ok) {
           setError("fetch_failed");
           return;
         }
-        const json: AnalyticsData = await res.json();
+        const json: AnalyticsData = await analyticsRes.json();
         setData(json);
+        if (feedbackRes.ok) {
+          const fb = await feedbackRes.json();
+          setFeedback(fb.items ?? []);
+        }
       } catch {
         setError("fetch_failed");
       } finally {
@@ -390,13 +407,56 @@ export default function AdminAnalyticsPage() {
         </section>
 
         {/* Subscription breakdown */}
-        <section>
+        <section className="mb-8">
           <FunnelBar
             free={free}
             trial={trial}
             paid={paid}
           />
         </section>
+
+        {/* User feedback */}
+        {feedback.length > 0 && (
+          <section>
+            <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+              Recent feedback
+            </h2>
+            <div className="flex flex-col gap-3">
+              {feedback.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-4"
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm font-medium text-gray-700">
+                      {item.user_email ?? "Anonymous"}
+                    </span>
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm font-bold" style={{ color: "rgb(255,55,1)" }}>
+                        {item.rating}/5
+                      </span>
+                      <span className="text-xs text-gray-400">
+                        {new Date(item.created_at).toLocaleDateString()}
+                      </span>
+                    </div>
+                  </div>
+                  {item.missing_features && (
+                    <div className="mb-1">
+                      <span className="text-xs font-semibold text-gray-400 uppercase">Missing: </span>
+                      <span className="text-sm text-gray-700">{item.missing_features}</span>
+                    </div>
+                  )}
+                  {item.what_didnt_work && (
+                    <div>
+                      <span className="text-xs font-semibold text-gray-400 uppercase">What didn&apos;t work: </span>
+                      <span className="text-sm text-gray-700">{item.what_didnt_work}</span>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
