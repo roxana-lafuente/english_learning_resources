@@ -20,7 +20,7 @@ from app.models.feedback import Feedback
 from app.models.payment import Payment, PaymentStatus
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.testimonial import Testimonial
-from app.models.user import SubscriptionStatus, User
+from app.models.user import CEFRLevel, SubscriptionStatus, User
 
 router = APIRouter(prefix="/api/v1/admin", tags=["admin"])
 
@@ -86,6 +86,9 @@ class AdminAnalyticsOut(BaseModel):
 
     active_users_count: int  # users with at least one attempt ever
     active_users_pct: float  # users with at least one attempt ever / total_users
+    users_by_level: dict[
+        str, int
+    ]  # CEFR level → count (null level stored as "unknown")
 
 
 # ---------------------------------------------------------------------------
@@ -431,6 +434,15 @@ def get_analytics(
     )
     active_users_pct = round(ever_active / total_users * 100, 1) if total_users else 0.0
 
+    # ---- Users by CEFR level -----------------------------------------------
+    level_rows = db.query(User.level, func.count(User.id)).group_by(User.level).all()
+    all_levels = {lvl.value: 0 for lvl in CEFRLevel}
+    all_levels["unknown"] = 0
+    for lvl, cnt in level_rows:
+        key = lvl.value if lvl is not None else "unknown"
+        all_levels[key] = cnt
+    users_by_level = {k: v for k, v in all_levels.items() if k == "unknown" or v > 0}
+
     return AdminAnalyticsOut(
         generated_at=now.isoformat(),
         total_users=total_users,
@@ -462,6 +474,7 @@ def get_analytics(
         payments_last_30d=payments_last_30d,
         revenue_by_day=revenue_by_day,
         active_users_pct=active_users_pct,
+        users_by_level=users_by_level,
     )
 
 
