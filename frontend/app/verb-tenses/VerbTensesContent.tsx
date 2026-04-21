@@ -25,14 +25,6 @@ const TENSES = [
     ],
   },
   {
-    id: "past-simple",
-    examples: [
-      "She opened a pull request two hours ago.",
-      "The team shipped the feature last sprint.",
-      "We fixed the outage before any users noticed.",
-    ],
-  },
-  {
     id: "present-perfect",
     examples: [
       "I've added the ticket to the backlog.",
@@ -41,19 +33,11 @@ const TENSES = [
     ],
   },
   {
-    id: "will",
+    id: "past-simple",
     examples: [
-      "Don't worry, I'll fix that bug for you.",
-      "I think this will cause performance issues later.",
-      "If you share your screen, I'll help you debug it.",
-    ],
-  },
-  {
-    id: "going-to",
-    examples: [
-      "I'm going to refactor this component next sprint — it's on the roadmap.",
-      "Look at those memory logs — the server is going to crash.",
-      "We're going to migrate to the new database this quarter.",
+      "She opened a pull request two hours ago.",
+      "The team shipped the feature last sprint.",
+      "We fixed the outage before any users noticed.",
     ],
   },
   {
@@ -64,6 +48,38 @@ const TENSES = [
       "She was debugging the issue while the client was waiting on the call.",
     ],
   },
+  {
+    id: "past-perfect",
+    examples: [
+      "She had already merged the PR before the review was finished.",
+      "The server had crashed twice before we identified the root cause.",
+      "I had pushed the fix to staging before the standup started.",
+    ],
+  },
+  {
+    id: "future-simple",
+    examples: [
+      "Don't worry, I'll fix that bug for you.",
+      "I think this approach will cause performance issues later.",
+      "If you share your screen, I'll help you debug it.",
+    ],
+  },
+  {
+    id: "future-continuous",
+    examples: [
+      "This time next week, we will be deploying the new release.",
+      "At the standup tomorrow, I will be presenting the new architecture.",
+      "By 3pm, the pipeline will be running the full regression suite.",
+    ],
+  },
+  {
+    id: "future-perfect",
+    examples: [
+      "By Friday, we will have shipped all the features in the milestone.",
+      "By the time you review this PR, I will have addressed all the comments.",
+      "We will have migrated to the new database before the quarter ends.",
+    ],
+  },
 ];
 
 const content = {
@@ -72,7 +88,7 @@ const content = {
     eyebrow: "Grammar guide",
     title: "English Verb Tenses for Developers",
     intro:
-      "Understanding verb tenses is the difference between sounding fluent and sounding hesitant. These are the seven tenses you will use most in a tech workplace, with real examples from standups, code reviews, and retrospectives.",
+      "Understanding verb tenses is the difference between sounding fluent and sounding hesitant. These are the nine essential English tenses with real examples from standups, code reviews, and retrospectives.",
     practiceLabel: "Practice these tenses",
     practiceLink: "/practice",
     practiceDesc: "Free interactive exercises to test what you've learned.",
@@ -87,32 +103,42 @@ const content = {
       "present-continuous": {
         name: "Present Continuous",
         whenToUse:
-          "Use it for actions happening right now or temporarily. In a dev context: what you're currently working on, what's running at this moment, or a project that is in progress this sprint.",
-      },
-      "past-simple": {
-        name: "Past Simple",
-        whenToUse:
-          "Use it for completed actions at a specific point in the past. In a dev context: standup updates about yesterday, what happened in the last sprint, or what caused a bug.",
+          "Use it for actions happening right now or temporarily. In a dev context: what you're currently working on, what's running at this moment, or a project in progress this sprint.",
       },
       "present-perfect": {
         name: "Present Perfect",
         whenToUse:
           "Use it to connect the past to the present: recent actions, experience, or something that happened but the exact time doesn't matter. In a dev context: things you've done today, your experience with a technology, or the current state of a task.",
       },
-      will: {
-        name: "Will",
+      "past-simple": {
+        name: "Past Simple",
         whenToUse:
-          "Use it for spontaneous decisions, offers, predictions, and promises. In a dev context: committing to help someone on the spot, making predictions about how code will behave, or promising a deliverable.",
-      },
-      "going-to": {
-        name: "Going To",
-        whenToUse:
-          "Use it for planned intentions and evidence-based predictions. In a dev context: sprint goals you've already committed to, or predictions based on logs or data you can see right now.",
+          "Use it for completed actions at a specific point in the past. In a dev context: standup updates about yesterday, what happened in the last sprint, or what caused a bug.",
       },
       "past-continuous": {
         name: "Past Continuous",
         whenToUse:
           "Use it for actions that were in progress at a specific moment in the past, or two actions happening simultaneously. In a dev context: describing what you were working on when an incident happened, or what was running during an outage.",
+      },
+      "past-perfect": {
+        name: "Past Perfect",
+        whenToUse:
+          "Use it for an action that was completed before another past action. In a dev context: explaining the sequence of events in a post-mortem, or clarifying what had already happened before a problem occurred.",
+      },
+      "future-simple": {
+        name: "Future Simple (will)",
+        whenToUse:
+          "Use it for spontaneous decisions, offers, predictions, and promises. In a dev context: committing to help someone on the spot, making predictions about how code will behave, or promising a deliverable.",
+      },
+      "future-continuous": {
+        name: "Future Continuous",
+        whenToUse:
+          "Use it for an action that will be in progress at a specific point in the future. In a dev context: describing what will be happening during a meeting, a deployment window, or a future sprint.",
+      },
+      "future-perfect": {
+        name: "Future Perfect",
+        whenToUse:
+          "Use it for an action that will be completed before a specific point in the future. In a dev context: committing to deadlines, sprint goals, or milestone deliverables.",
       },
     },
   },
@@ -121,7 +147,7 @@ const content = {
     eyebrow: "Guía de gramática",
     title: "Los tiempos verbales en inglés para developers",
     intro:
-      "Entender los tiempos verbales es la diferencia entre sonar fluido y sonar inseguro. Estos son los siete tiempos que más usarás en un entorno tech, con ejemplos reales de standups, code reviews y retrospectivas.",
+      "Entender los tiempos verbales es la diferencia entre sonar fluido y sonar inseguro. Estos son los nueve tiempos esenciales del inglés con ejemplos reales de standups, code reviews y retrospectivas.",
     practiceLabel: "Practica estos tiempos",
     practiceLink: "/practice",
     practiceDesc: "Ejercicios interactivos gratuitos para poner a prueba lo que aprendiste.",
@@ -136,32 +162,42 @@ const content = {
       "present-continuous": {
         name: "Presente Continuo",
         whenToUse:
-          "Úsalo para acciones que ocurren ahora mismo o de forma temporal. En un contexto dev: en qué estás trabajando en este momento, qué está corriendo ahora o un proyecto que está en progreso este sprint.",
-      },
-      "past-simple": {
-        name: "Pasado Simple",
-        whenToUse:
-          "Úsalo para acciones completadas en un momento específico del pasado. En un contexto dev: actualizaciones del standup sobre ayer, qué pasó en el último sprint o qué causó un bug.",
+          "Úsalo para acciones que ocurren ahora mismo o de forma temporal. En un contexto dev: en qué estás trabajando en este momento, qué está corriendo ahora o un proyecto en progreso este sprint.",
       },
       "present-perfect": {
         name: "Presente Perfecto",
         whenToUse:
           "Úsalo para conectar el pasado con el presente: acciones recientes, experiencia o algo que ocurrió pero el momento exacto no importa. En un contexto dev: cosas que hiciste hoy, tu experiencia con una tecnología o el estado actual de una tarea.",
       },
-      will: {
-        name: "Will (futuro)",
+      "past-simple": {
+        name: "Pasado Simple",
         whenToUse:
-          "Úsalo para decisiones espontáneas, ofrecimientos, predicciones y promesas. En un contexto dev: comprometerte a ayudar a alguien en el momento, hacer predicciones sobre cómo se comportará el código o prometer una entrega.",
-      },
-      "going-to": {
-        name: "Going To (futuro planeado)",
-        whenToUse:
-          "Úsalo para intenciones planificadas y predicciones basadas en evidencia. En un contexto dev: objetivos de sprint ya comprometidos o predicciones basadas en logs o datos que puedes ver en este momento.",
+          "Úsalo para acciones completadas en un momento específico del pasado. En un contexto dev: actualizaciones del standup sobre ayer, qué pasó en el último sprint o qué causó un bug.",
       },
       "past-continuous": {
         name: "Pasado Continuo",
         whenToUse:
-          "Úsalo para acciones que estaban en progreso en un momento específico del pasado, o dos acciones que ocurrían al mismo tiempo. En un contexto dev: describir en qué estabas trabajando cuando ocurrió un incidente, o qué estaba corriendo durante una caída del sistema.",
+          "Úsalo para acciones que estaban en progreso en un momento específico del pasado, o dos acciones que ocurrían al mismo tiempo. En un contexto dev: describir en qué estabas trabajando cuando ocurrió un incidente o qué estaba corriendo durante una caída.",
+      },
+      "past-perfect": {
+        name: "Pasado Perfecto",
+        whenToUse:
+          "Úsalo para una acción que se completó antes de otra acción pasada. En un contexto dev: explicar la secuencia de eventos en un post-mortem o aclarar qué había ocurrido antes de que surgiera un problema.",
+      },
+      "future-simple": {
+        name: "Futuro Simple (will)",
+        whenToUse:
+          "Úsalo para decisiones espontáneas, ofrecimientos, predicciones y promesas. En un contexto dev: comprometerte a ayudar a alguien en el momento, hacer predicciones sobre cómo se comportará el código o prometer una entrega.",
+      },
+      "future-continuous": {
+        name: "Futuro Continuo",
+        whenToUse:
+          "Úsalo para una acción que estará en progreso en un momento específico del futuro. En un contexto dev: describir qué estará ocurriendo durante una reunión, una ventana de deployment o un sprint futuro.",
+      },
+      "future-perfect": {
+        name: "Futuro Perfecto",
+        whenToUse:
+          "Úsalo para una acción que se habrá completado antes de un momento específico del futuro. En un contexto dev: comprometerse con fechas límite, objetivos de sprint o entregables de milestone.",
       },
     },
   },

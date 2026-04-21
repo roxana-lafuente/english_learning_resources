@@ -68,29 +68,6 @@ const TENSE_GROUPS: TenseGroup[] = [
     ],
   },
   {
-    id: "past-simple",
-    exercises: [
-      {
-        id: "past-1",
-        sentence: "The team ___ the feature last sprint.",
-        options: ["shipped", "ships", "is shipping", "has shipped"],
-        correct: 0,
-      },
-      {
-        id: "past-2",
-        sentence: "She ___ a pull request two hours ago.",
-        options: ["opened", "opens", "is opening", "has opened"],
-        correct: 0,
-      },
-      {
-        id: "past-3",
-        sentence: "We ___ the outage before any users noticed.",
-        options: ["fixed", "fix", "are fixing", "have fixed"],
-        correct: 0,
-      },
-    ],
-  },
-  {
     id: "present-perfect",
     exercises: [
       {
@@ -114,47 +91,24 @@ const TENSE_GROUPS: TenseGroup[] = [
     ],
   },
   {
-    id: "will",
+    id: "past-simple",
     exercises: [
       {
-        id: "will-1",
-        sentence: "Don't worry, I ___ fix that bug for you.",
-        options: ["will", "am going to", "would", "should"],
+        id: "past-1",
+        sentence: "The team ___ the feature last sprint.",
+        options: ["shipped", "ships", "is shipping", "has shipped"],
         correct: 0,
       },
       {
-        id: "will-2",
-        sentence: "I think this approach ___ cause performance issues later.",
-        options: ["will", "is going to", "would", "shall"],
+        id: "past-2",
+        sentence: "She ___ a pull request two hours ago.",
+        options: ["opened", "opens", "is opening", "has opened"],
         correct: 0,
       },
       {
-        id: "will-3",
-        sentence: "If you share your screen, I ___ help you debug it.",
-        options: ["will", "am going to", "would", "should"],
-        correct: 0,
-      },
-    ],
-  },
-  {
-    id: "going-to",
-    exercises: [
-      {
-        id: "gt-1",
-        sentence: "I ___ refactor this component next sprint — it's already on the roadmap.",
-        options: ["am going to", "will", "would", "should"],
-        correct: 0,
-      },
-      {
-        id: "gt-2",
-        sentence: "Look at those memory logs — the server ___ crash.",
-        options: ["is going to", "will", "would", "shall"],
-        correct: 0,
-      },
-      {
-        id: "gt-3",
-        sentence: "We ___ migrate to the new database this quarter, as agreed in planning.",
-        options: ["are going to", "will", "would", "should"],
+        id: "past-3",
+        sentence: "We ___ the outage before any users noticed.",
+        options: ["fixed", "fix", "are fixing", "have fixed"],
         correct: 0,
       },
     ],
@@ -163,21 +117,113 @@ const TENSE_GROUPS: TenseGroup[] = [
     id: "past-continuous",
     exercises: [
       {
-        id: "pc2-1",
+        id: "pcont-1",
         sentence: "I ___ the authentication module when the production alert fired.",
         options: ["was refactoring", "refactored", "am refactoring", "have refactored"],
         correct: 0,
       },
       {
-        id: "pc2-2",
+        id: "pcont-2",
         sentence: "The server ___ correctly when we noticed the memory leak.",
         options: ["was not responding", "did not respond", "is not responding", "has not responded"],
         correct: 0,
       },
       {
-        id: "pc2-3",
+        id: "pcont-3",
         sentence: "While she ___ the code review, the CI pipeline failed.",
         options: ["was doing", "did", "is doing", "has done"],
+        correct: 0,
+      },
+    ],
+  },
+  {
+    id: "past-perfect",
+    exercises: [
+      {
+        id: "pperf-1",
+        sentence: "She ___ the PR before the code review was even scheduled.",
+        options: ["had already merged", "already merged", "has already merged", "was already merging"],
+        correct: 0,
+      },
+      {
+        id: "pperf-2",
+        sentence: "The server ___ twice before we identified the root cause.",
+        options: ["had crashed", "crashed", "has crashed", "was crashing"],
+        correct: 0,
+      },
+      {
+        id: "pperf-3",
+        sentence: "I ___ the fix to staging before the standup started.",
+        options: ["had pushed", "pushed", "have pushed", "was pushing"],
+        correct: 0,
+      },
+    ],
+  },
+  {
+    id: "future-simple",
+    exercises: [
+      {
+        id: "fs-1",
+        sentence: "Don't worry, I ___ fix that bug for you.",
+        options: ["will", "am going to", "would", "should"],
+        correct: 0,
+      },
+      {
+        id: "fs-2",
+        sentence: "I think this approach ___ cause performance issues later.",
+        options: ["will", "is going to", "would", "shall"],
+        correct: 0,
+      },
+      {
+        id: "fs-3",
+        sentence: "If you share your screen, I ___ help you debug it.",
+        options: ["will", "am going to", "would", "should"],
+        correct: 0,
+      },
+    ],
+  },
+  {
+    id: "future-continuous",
+    exercises: [
+      {
+        id: "fc-1",
+        sentence: "This time next week, we ___ the new release.",
+        options: ["will be deploying", "will deploy", "are deploying", "deploy"],
+        correct: 0,
+      },
+      {
+        id: "fc-2",
+        sentence: "At the standup tomorrow, I ___ the new architecture.",
+        options: ["will be presenting", "will present", "am presenting", "present"],
+        correct: 0,
+      },
+      {
+        id: "fc-3",
+        sentence: "By 3pm, the pipeline ___ the full regression suite.",
+        options: ["will be running", "will run", "is running", "runs"],
+        correct: 0,
+      },
+    ],
+  },
+  {
+    id: "future-perfect",
+    exercises: [
+      {
+        id: "fp-1",
+        sentence: "By Friday, we ___ all the features in the milestone.",
+        options: ["will have shipped", "will ship", "are shipping", "have shipped"],
+        correct: 0,
+      },
+      {
+        id: "fp-2",
+        sentence: "By the time you review this PR, I ___ all the comments.",
+        options: ["will have addressed", "will address", "am addressing", "have addressed"],
+        correct: 0,
+      },
+      {
+        id: "fp-3",
+        sentence: "We ___ to the new database before the quarter ends.",
+        options: ["will have migrated", "will migrate", "are migrating", "have migrated"],
         correct: 0,
       },
     ],
@@ -199,11 +245,13 @@ const content = {
     tenseNames: {
       "present-simple": "Present Simple",
       "present-continuous": "Present Continuous",
-      "past-simple": "Past Simple",
       "present-perfect": "Present Perfect",
-      will: "Will",
-      "going-to": "Going To",
+      "past-simple": "Past Simple",
       "past-continuous": "Past Continuous",
+      "past-perfect": "Past Perfect",
+      "future-simple": "Future Simple",
+      "future-continuous": "Future Continuous",
+      "future-perfect": "Future Perfect",
     },
   },
   es: {
@@ -220,11 +268,13 @@ const content = {
     tenseNames: {
       "present-simple": "Presente Simple",
       "present-continuous": "Presente Continuo",
-      "past-simple": "Pasado Simple",
       "present-perfect": "Presente Perfecto",
-      will: "Will (futuro)",
-      "going-to": "Going To (futuro planeado)",
+      "past-simple": "Pasado Simple",
       "past-continuous": "Pasado Continuo",
+      "past-perfect": "Pasado Perfecto",
+      "future-simple": "Futuro Simple",
+      "future-continuous": "Futuro Continuo",
+      "future-perfect": "Futuro Perfecto",
     },
   },
 } as const;
