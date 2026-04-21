@@ -21,6 +21,12 @@ export default function BlogPage() {
       description: T.blog.scrumDescription,
       tag: T.blog.tagVocabulary,
     },
+    {
+      slug: "/verb-tenses",
+      title: T.blog.verbTensesTitle,
+      description: T.blog.verbTensesDescription,
+      tag: T.blog.tagGrammar,
+    },
   ];
 
   return (

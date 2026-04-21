@@ -178,6 +178,7 @@ const en = {
     udemyCourse: "Udemy course",
     cefrLevels: "CEFR levels",
     scrumGuide: "Scrum meetings",
+    englishPractice: "English Practice",
     listeningChallenge: "Free listening challenge",
     standupGuide: "Free standup guide",
     allRights: "All rights reserved.",
@@ -192,6 +193,10 @@ const en = {
       "A practical guide to every Scrum ceremony: daily standup, sprint planning, sprint review, retrospective, and backlog refinement. Phrases and vocabulary for developers.",
     tagGuide: "Guide",
     tagVocabulary: "Vocabulary",
+    tagGrammar: "Grammar",
+    verbTensesTitle: "English Verb Tenses for Developers",
+    verbTensesDescription:
+      "The seven most important English verb tenses explained with real developer examples: standups, code reviews, retrospectives, and more.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -770,6 +775,7 @@ const es: Translations = {
     udemyCourse: "Curso en Udemy",
     cefrLevels: "Niveles CEFR",
     scrumGuide: "Reuniones Scrum",
+    englishPractice: "Práctica de inglés",
     listeningChallenge: "Challenge de listening gratis",
     standupGuide: "Guia standup gratis",
     allRights: "Todos los derechos reservados.",
@@ -784,6 +790,10 @@ const es: Translations = {
       "Una guía práctica de cada ceremonia Scrum: standup diario, planificación de sprint, revisión de sprint, retrospectiva y refinamiento del backlog. Frases y vocabulario para developers.",
     tagGuide: "Guía",
     tagVocabulary: "Vocabulario",
+    tagGrammar: "Gramática",
+    verbTensesTitle: "Los tiempos verbales en inglés para developers",
+    verbTensesDescription:
+      "Los siete tiempos verbales más importantes del inglés explicados con ejemplos reales de developers: standups, code reviews, retrospectivas y más.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",
