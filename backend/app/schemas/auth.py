@@ -10,6 +10,7 @@ class RegisterRequest(BaseModel):
     password: str
     name: str
     referred_by: Optional[str] = None
+    utm_source: Optional[str] = None
 
     @field_validator("password")
     @classmethod
@@ -32,6 +33,7 @@ class OAuthSignInRequest(BaseModel):
     email: EmailStr
     name: Optional[str] = None
     referred_by: Optional[str] = None
+    utm_source: Optional[str] = None
 
 
 class UserOut(BaseModel):

@@ -99,6 +99,7 @@ def register(request: RegisterRequest, db: Session = Depends(get_db)) -> TokenRe
         level=CEFRLevel.A1,
         fl_score=_LEVEL_BASE[CEFRLevel.A1],
         referral_code=_generate_referral_code(db),
+        utm_source=request.utm_source,
     )
     db.add(user)
     db.flush()
@@ -169,6 +170,7 @@ def oauth_signin(
                 level=CEFRLevel.A1,
                 fl_score=_LEVEL_BASE[CEFRLevel.A1],
                 referral_code=_generate_referral_code(db),
+                utm_source=request.utm_source,
             )
             db.add(user)
             db.flush()

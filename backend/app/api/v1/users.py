@@ -19,6 +19,7 @@ class UpdateProfileRequest(BaseModel):
     level: Optional[CEFRLevel] = None
     native_language: Optional[NativeLanguage] = None
     notifications_enabled: Optional[bool] = None
+    utm_source: Optional[str] = None
 
 
 @router.patch("/me", response_model=UserOut)
@@ -51,6 +52,8 @@ def update_profile(
         current_user.native_language = request.native_language
     if request.notifications_enabled is not None:
         current_user.notifications_enabled = request.notifications_enabled
+    if request.utm_source is not None and current_user.utm_source is None:
+        current_user.utm_source = request.utm_source
     db.commit()
     db.refresh(current_user)
     return UserOut.model_validate(current_user)

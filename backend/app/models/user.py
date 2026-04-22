@@ -103,6 +103,9 @@ class User(Base, TimestampMixin):
         String(255), nullable=True
     )
 
+    # Acquisition tracking
+    utm_source: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+
     # Referral programme
     referral_code: Mapped[Optional[str]] = mapped_column(
         String(20), unique=True, nullable=True

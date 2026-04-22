@@ -5,12 +5,13 @@ import CookieBanner from "@/components/CookieBanner";
 import FeedbackModal from "@/components/FeedbackModal";
 import Footer from "@/components/layout/Footer";
 import TestimonialBanner from "@/components/testimonial/TestimonialBanner";
+import UtmCapture from "@/components/UtmCapture";
 import { useT } from "@/lib/i18n";
 import { LanguageProvider } from "@/lib/i18n";
 import { CookieConsentProvider } from "@/lib/cookie-consent";
 import { SessionProvider, useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function FeedbackButton() {
   const T = useT();
@@ -40,6 +41,27 @@ function FeedbackButton() {
 const PUBLIC_FOOTER_PATHS = ["/", "/about", "/pricing", "/cefr", "/scrum", "/blog", "/verb-tenses", "/practice", "/privacy", "/terms"];
 const PUBLIC_FOOTER_PREFIXES = ["/practice/"];
 
+function UtmSync() {
+  const { data: session, status } = useSession();
+  useEffect(() => {
+    if (status !== "authenticated") return;
+    const utm = localStorage.getItem("pending_utm_source");
+    if (!utm) return;
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+    fetch(`${apiUrl}/api/v1/users/me`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session?.accessToken}`,
+      },
+      body: JSON.stringify({ utm_source: utm }),
+    })
+      .then((res) => { if (res.ok) localStorage.removeItem("pending_utm_source"); })
+      .catch(() => {});
+  }, [status, session?.accessToken]);
+  return null;
+}
+
 function AppShell({ children }: { children: React.ReactNode }) {
   const { status } = useSession();
   const pathname = usePathname();
@@ -50,6 +72,8 @@ function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <UtmCapture />
+      <UtmSync />
       {children}
       {showFooter && <Footer />}
       <FeedbackButton />

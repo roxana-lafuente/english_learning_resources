@@ -65,6 +65,7 @@ function SignupPageContent() {
 
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const referredBy = localStorage.getItem("pending_ref");
+    const utmSource = localStorage.getItem("pending_utm_source");
     const res = await fetch(`${apiUrl}/api/v1/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -73,6 +74,7 @@ function SignupPageContent() {
         password,
         name: name.trim(),
         ...(referredBy ? { referred_by: referredBy } : {}),
+        ...(utmSource ? { utm_source: utmSource } : {}),
       }),
     });
 
@@ -105,6 +107,7 @@ function SignupPageContent() {
       const storedPlan = localStorage.getItem("pending_plan");
       localStorage.removeItem("pending_ref");
       localStorage.removeItem("pending_plan");
+      localStorage.removeItem("pending_utm_source");
       router.push(storedPlan ? `/checkout?plan=${storedPlan}` : "/learn");
     }
   }

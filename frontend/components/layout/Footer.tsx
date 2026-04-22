@@ -46,8 +46,6 @@ export default function Footer() {
           <h4 className="text-[17px] font-semibold mb-4">{T.footer.company}</h4>
           <ul className="space-y-3 text-[16px] text-neutral-400">
             <li><Link href="/about" className="hover:text-white transition-colors">{T.footer.about}</Link></li>
-            <li><Link href="/privacy" className="hover:text-white transition-colors">{T.footer.privacy}</Link></li>
-            <li><Link href="/terms" className="hover:text-white transition-colors">{T.footer.terms}</Link></li>
             {status === "authenticated" && (
               <li>
                 <button
@@ -58,6 +56,8 @@ export default function Footer() {
                 </button>
               </li>
             )}
+            <li><Link href="/privacy" className="hover:text-white transition-colors">{T.footer.privacy}</Link></li>
+            <li><Link href="/terms" className="hover:text-white transition-colors">{T.footer.terms}</Link></li>
           </ul>
         </div>
 
