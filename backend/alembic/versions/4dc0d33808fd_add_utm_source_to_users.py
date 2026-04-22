@@ -1,6 +1,6 @@
 """add utm_source to users
 
-Revision ID: a1b2c3d4e5f6
+Revision ID: 4dc0d33808fd
 Revises: eea5e50a955c
 Create Date: 2026-04-22 00:00:00.000000
 
@@ -11,7 +11,7 @@ from collections.abc import Sequence
 import sqlalchemy as sa
 from alembic import op
 
-revision: str = "a1b2c3d4e5f6"
+revision: str = "4dc0d33808fd"
 down_revision: str | None = "eea5e50a955c"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
