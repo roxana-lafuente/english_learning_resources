@@ -1,15 +1,21 @@
 "use client";
 
 import FeedbackModal from "@/components/FeedbackModal";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
+const LANG_OPTIONS = [
+  { value: "en", label: "English" },
+  { value: "es", label: "Español" },
+] as const;
+
 export default function Footer() {
   const T = useT();
   const { status } = useSession();
+  const { lang, setLang } = useLang();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   return (
@@ -29,6 +35,22 @@ export default function Footer() {
           <p className="text-[16px] text-neutral-400 leading-relaxed">
             {T.footer.tagline}
           </p>
+          <div className="flex gap-2 mt-4">
+            {LANG_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setLang(opt.value)}
+                className={`px-3.5 py-1.5 rounded-lg border text-[13px] font-semibold transition-all ${
+                  lang === opt.value
+                    ? "border-[rgb(255,55,1)] bg-[rgb(255,55,1)] text-white"
+                    : "border-neutral-600 text-neutral-400 hover:border-neutral-400 hover:text-neutral-200"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {status !== "authenticated" && (
