@@ -143,8 +143,8 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
-        <div className="mx-auto max-w-6xl px-6 relative flex h-20 items-center justify-between">
-          <div className="flex items-center">
+        <div className="w-full relative flex h-20 items-center justify-between px-[25px]">
+          <div className="flex items-center h-full">
           <Link href="/" className="flex items-center shrink-0">
             <Image
               src="/logo.svg"
@@ -160,7 +160,7 @@ export default function Header() {
           </div>
 
           {/* Desktop nav — centered between equal-width left/right sides */}
-          <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700 absolute left-1/2 -translate-x-1/2">
+          <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700 ml-[50px]">
             {status === "authenticated" ? (
               <>
                 <Link href="/learn" className="relative rounded-xl bg-[rgb(255,55,1)] px-5 py-2 text-white font-bold hover:scale-105 active:scale-95 transition-all duration-200">
@@ -215,7 +215,7 @@ export default function Header() {
           </nav>
 
           {/* Desktop right side */}
-          <div className="hidden md:flex items-center justify-end gap-4">
+          <div className="flex-1 hidden md:flex items-center justify-end gap-4">
             {status === "authenticated" ? (
               <>
                 {streak !== null && (
