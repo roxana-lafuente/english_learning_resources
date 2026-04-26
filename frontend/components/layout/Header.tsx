@@ -143,8 +143,8 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
-        <div className="mx-auto max-w-6xl px-6 flex h-20 items-center justify-between">
-          <div className="flex-1 flex items-center">
+        <div className="mx-auto max-w-6xl px-6 grid grid-cols-[1fr_auto_1fr] h-20 items-center">
+          <div className="flex items-center">
           <Link href="/" className="flex items-center shrink-0">
             <Image
               src="/logo.svg"
@@ -215,7 +215,7 @@ export default function Header() {
           </nav>
 
           {/* Desktop right side */}
-          <div className="flex-1 hidden md:flex items-center justify-end gap-4 ml-8">
+          <div className="hidden md:flex items-center justify-end gap-4">
             {status === "authenticated" ? (
               <>
                 {streak !== null && (
