@@ -26,7 +26,7 @@ function LangDropdown() {
   }, [open]);
 
   return (
-    <div className="relative ml-2" data-lang-dropdown="">
+    <div className="relative ml-2 mr-6" data-lang-dropdown="">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
