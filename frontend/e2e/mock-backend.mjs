@@ -143,6 +143,60 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // GET /api/v1/a1/topics — returns sample A1 topic list
+  if (req.method === "GET" && req.url === "/api/v1/a1/topics") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(
+      JSON.stringify({
+        topics: [
+          {
+            slug: "greetings-and-introductions-a1",
+            title: "Greetings and Introductions",
+            description: "Introduce yourself and greet colleagues.",
+            description_es: "Preséntate y saluda a tus colegas.",
+          },
+        ],
+      })
+    );
+    return;
+  }
+
+  // GET /api/v1/a1/topics/:slug/exercises — returns exercises for a specific topic
+  if (req.method === "GET" && req.url?.match(/^\/api\/v1\/a1\/topics\/[^/]+\/exercises$/)) {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(
+      JSON.stringify({
+        exercises: [
+          {
+            id: "a1000000-0000-0000-0000-000000000001",
+            type: "vocabulary",
+            question: "to debug",
+            options: {
+              word_type: "verb",
+              meaning: "To find and fix errors in code.",
+              example: "She spent the morning debugging the authentication flow.",
+            },
+            translation: { word: "depurar" },
+          },
+          {
+            id: "a1000000-0000-0000-0000-000000000002",
+            type: "fill_gap",
+            question: "She is ___ the bug.",
+            correct_answer: "fixing",
+            hint: "Think present continuous.",
+            explanation: "Present continuous for actions happening now.",
+          },
+        ],
+        total: 2,
+        exercises_attempted: 0,
+        lesson_complete: false,
+        language: "es",
+        level: "A1",
+      })
+    );
+    return;
+  }
+
   // GET /api/v1/a1/exercises — returns 2 sample A1 exercises (vocabulary + fill_gap)
   if (req.method === "GET" && req.url === "/api/v1/a1/exercises") {
     res.writeHead(200, { "Content-Type": "application/json" });

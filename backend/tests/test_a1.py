@@ -98,6 +98,86 @@ SESSION_ID = str(uuid.uuid4())
 
 
 # ---------------------------------------------------------------------------
+# GET /api/v1/a1/topics
+# ---------------------------------------------------------------------------
+
+
+class TestListA1Topics:
+    def test_returns_200_with_topic_list(
+        self, client: TestClient, a1_exercise: Exercise
+    ) -> None:
+        resp = client.get("/api/v1/a1/topics")
+        assert resp.status_code == 200
+        data = resp.json()
+        assert "topics" in data
+        slugs = [t["slug"] for t in data["topics"]]
+        assert "a1-test-topic" in slugs
+
+    def test_includes_title_and_description(
+        self, client: TestClient, a1_topic: Topic
+    ) -> None:
+        resp = client.get("/api/v1/a1/topics")
+        assert resp.status_code == 200
+        topic = next(t for t in resp.json()["topics"] if t["slug"] == a1_topic.slug)
+        assert topic["title"] == a1_topic.title
+
+    def test_excludes_premium_topics(
+        self, client: TestClient, db: Session, a1_exercise: Exercise
+    ) -> None:
+        prem = _make_topic(
+            db, slug="a1-topics-premium", order_index=99, is_premium=True
+        )
+        resp = client.get("/api/v1/a1/topics")
+        slugs = [t["slug"] for t in resp.json()["topics"]]
+        assert prem.slug not in slugs
+
+    def test_excludes_non_a1_topics(
+        self, client: TestClient, db: Session, a1_exercise: Exercise
+    ) -> None:
+        a2 = _make_topic(db, slug="a2-topics-test", level=CEFRLevel.A2, order_index=99)
+        resp = client.get("/api/v1/a1/topics")
+        slugs = [t["slug"] for t in resp.json()["topics"]]
+        assert a2.slug not in slugs
+
+
+# ---------------------------------------------------------------------------
+# GET /api/v1/a1/topics/{topic_slug}/exercises
+# ---------------------------------------------------------------------------
+
+
+class TestListA1TopicExercises:
+    def test_returns_exercises_for_topic(
+        self, client: TestClient, a1_topic: Topic, a1_exercise: Exercise
+    ) -> None:
+        resp = client.get(f"/api/v1/a1/topics/{a1_topic.slug}/exercises")
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["level"] == "A1"
+        assert data["language"] == "es"
+        ids = [e["id"] for e in data["exercises"]]
+        assert str(a1_exercise.id) in ids
+
+    def test_unknown_topic_returns_404(self, client: TestClient) -> None:
+        resp = client.get("/api/v1/a1/topics/does-not-exist/exercises")
+        assert resp.status_code == 404
+
+    def test_premium_topic_returns_404(self, client: TestClient, db: Session) -> None:
+        prem = _make_topic(
+            db, slug="a1-topic-ex-premium", order_index=99, is_premium=True
+        )
+        _make_lesson(db, prem, slug="a1-topic-ex-premium-lesson")
+        resp = client.get(f"/api/v1/a1/topics/{prem.slug}/exercises")
+        assert resp.status_code == 404
+
+    def test_non_a1_topic_returns_404(self, client: TestClient, db: Session) -> None:
+        a2 = _make_topic(
+            db, slug="a2-topic-ex-test", level=CEFRLevel.A2, order_index=99
+        )
+        resp = client.get(f"/api/v1/a1/topics/{a2.slug}/exercises")
+        assert resp.status_code == 404
+
+
+# ---------------------------------------------------------------------------
 # GET /api/v1/a1/exercises
 # ---------------------------------------------------------------------------
 

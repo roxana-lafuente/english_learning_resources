@@ -45,16 +45,51 @@ class A1SubmitIn(BaseModel):
     session_id: str
 
 
-def _get_a1_exercises(db: Session) -> list[Exercise]:
-    """Return a deterministic sample of A1 exercises (max MAX_EXERCISES).
+class A1TopicOut(BaseModel):
+    slug: str
+    title: str
+    description: Optional[str]
+    description_es: Optional[str]
 
-    Strategy:
-    - Fetch non-premium A1 topics ordered by order_index ASC.
-    - For each topic, take the first lesson (difficulty_level ASC, id ASC).
-    - For each lesson, take the first EXERCISES_PER_LESSON exercises
-      (order_index ASC).
-    - Stop once MAX_EXERCISES is accumulated.
+
+class A1TopicListOut(BaseModel):
+    topics: list[A1TopicOut]
+
+
+def _exercises_for_topic(topic: Topic, db: Session) -> list[Exercise]:
+    """Return up to MAX_EXERCISES exercises from a single A1 topic.
+
+    Takes the first lesson per topic (difficulty_level ASC, id ASC) and
+    picks up to EXERCISES_PER_LESSON exercises ordered by order_index ASC.
     """
+    lesson = (
+        db.execute(
+            select(Lesson)
+            .where(Lesson.topic_id == topic.id)
+            .order_by(Lesson.difficulty_level, Lesson.id)
+            .limit(1)
+        )
+        .scalars()
+        .first()
+    )
+    if lesson is None:
+        return []
+
+    exercises = (
+        db.execute(
+            select(Exercise)
+            .where(Exercise.lesson_id == lesson.id)
+            .order_by(Exercise.order_index)
+            .limit(EXERCISES_PER_LESSON)
+        )
+        .scalars()
+        .all()
+    )
+    return list(exercises)
+
+
+def _get_a1_exercises(db: Session) -> list[Exercise]:
+    """Return a deterministic sample of A1 exercises across all topics (max MAX_EXERCISES)."""
     topics = (
         db.execute(
             select(Topic)
@@ -69,36 +104,68 @@ def _get_a1_exercises(db: Session) -> list[Exercise]:
     for topic in topics:
         if len(result) >= MAX_EXERCISES:
             break
-
-        # First lesson for this topic
-        lesson = (
-            db.execute(
-                select(Lesson)
-                .where(Lesson.topic_id == topic.id)
-                .order_by(Lesson.difficulty_level, Lesson.id)
-                .limit(1)
-            )
-            .scalars()
-            .first()
-        )
-        if lesson is None:
-            continue
-
-        # First EXERCISES_PER_LESSON exercises in that lesson
-        exercises = (
-            db.execute(
-                select(Exercise)
-                .where(Exercise.lesson_id == lesson.id)
-                .order_by(Exercise.order_index)
-                .limit(EXERCISES_PER_LESSON)
-            )
-            .scalars()
-            .all()
-        )
+        exercises = _exercises_for_topic(topic, db)
         remaining = MAX_EXERCISES - len(result)
         result.extend(exercises[:remaining])
 
     return result
+
+
+@router.get("/topics", response_model=A1TopicListOut)
+def list_a1_topics(db: Session = Depends(get_db)) -> A1TopicListOut:
+    topics = (
+        db.execute(
+            select(Topic)
+            .where(Topic.level == CEFRLevel.A1, Topic.is_premium.is_(False))
+            .order_by(Topic.order_index)
+        )
+        .scalars()
+        .all()
+    )
+    return A1TopicListOut(
+        topics=[
+            A1TopicOut(
+                slug=t.slug,
+                title=t.title,
+                description=t.description,
+                description_es=t.description_es,
+            )
+            for t in topics
+        ]
+    )
+
+
+@router.get("/topics/{topic_slug}/exercises", response_model=ExerciseListOut)
+def list_a1_topic_exercises(
+    topic_slug: str, db: Session = Depends(get_db)
+) -> ExerciseListOut:
+    topic = (
+        db.execute(
+            select(Topic).where(
+                Topic.slug == topic_slug,
+                Topic.level == CEFRLevel.A1,
+                Topic.is_premium.is_(False),
+            )
+        )
+        .scalars()
+        .first()
+    )
+    if topic is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
+        )
+
+    exercises = _exercises_for_topic(topic, db)
+    trans_maps = _bulk_translation_maps([e.id for e in exercises], A1_LANGUAGE, db)
+
+    return ExerciseListOut(
+        exercises=[exercise_to_out(e, trans_maps.get(e.id)) for e in exercises],
+        total=len(exercises),
+        exercises_attempted=0,
+        lesson_complete=False,
+        language=A1_LANGUAGE.value,
+        level=CEFRLevel.A1.value,
+    )
 
 
 @router.get("/exercises", response_model=ExerciseListOut)
