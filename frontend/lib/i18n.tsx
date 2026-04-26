@@ -1256,7 +1256,7 @@ const es: Translations = {
     indexHeadline: { before: "Inglés para developers, ", highlight: "sin cuenta" },
     indexBody:
       "Practica ejercicios de nivel A1 organizados por tema. Elige lo que más te interesa y empieza a practicar ahora.",
-    indexCta: "Regístrate gratis para desbloquear todos los niveles",
+    indexCta: "Regístrate gratis para desbloquear más ejercicios",
     indexStart: "Empezar ejercicios",
     indexEmpty: "No hay temas disponibles todavía.",
   },
