@@ -17,10 +17,12 @@ const TOPIC_URL = `/a1/${TOPIC_SLUG}`;
 // ---------------------------------------------------------------------------
 
 test.describe("/a1 index page", () => {
-  test("loads and shows topic cards", async ({ page }) => {
+  test("loads and shows all topic cards", async ({ page }) => {
     await page.goto("/a1");
     await expect(page).toHaveURL(/\/a1$/);
-    await expect(page.getByText("Talking About Code")).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText("Greetings and Introductions")).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText("Talking About Code")).toBeVisible();
+    await expect(page.getByText("Daily Standup")).toBeVisible();
   });
 
   test("topic card links to the correct topic URL", async ({ page }) => {

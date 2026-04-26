@@ -4,6 +4,7 @@ import uuid
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.anonymous_attempt import AnonymousAttempt
@@ -70,34 +71,16 @@ def _make_exercise(db: Session, lesson: Lesson, **kwargs) -> Exercise:
 # Fixtures
 # ---------------------------------------------------------------------------
 
-# Use the exact slugs from FREE_A1_TOPICS so tests exercise the whitelist logic.
-FREE_SLUG_CODE = "talking-about-code-a1"
-FREE_SLUG_STANDUP = "daily-standup-a1"
-FREE_SLUG_SPRINT = "sprint-review-a1"
-
-
-@pytest.fixture
-def code_topic(db: Session) -> Topic:
-    """Whitelisted topic: all exercises (no cap)."""
-    return _make_topic(db, slug=FREE_SLUG_CODE, order_index=10, is_premium=True)
-
-
-@pytest.fixture
-def standup_topic(db: Session) -> Topic:
-    """Whitelisted topic: capped at 10 exercises."""
-    return _make_topic(db, slug=FREE_SLUG_STANDUP, order_index=20, is_premium=True)
-
-
-@pytest.fixture
-def sprint_topic(db: Session) -> Topic:
-    """Whitelisted topic: capped at 10 exercises."""
-    return _make_topic(db, slug=FREE_SLUG_SPRINT, order_index=30, is_premium=True)
-
 
 @pytest.fixture
 def a1_topic(db: Session) -> Topic:
-    """Non-whitelisted A1 topic — used only for submit endpoint tests."""
-    return _make_topic(db, slug="a1-test-topic", order_index=99)
+    return _make_topic(db, slug="a1-test-topic", order_index=10)
+
+
+@pytest.fixture
+def a1_topic_premium(db: Session) -> Topic:
+    """Premium A1 topic — should still be served since all A1 is free."""
+    return _make_topic(db, slug="a1-premium-topic", order_index=20, is_premium=True)
 
 
 @pytest.fixture
@@ -117,22 +100,6 @@ def a1_exercise(db: Session, a1_lesson: Lesson) -> Exercise:
     )
 
 
-@pytest.fixture
-def code_exercise(db: Session, code_topic: Topic) -> Exercise:
-    lesson = _make_lesson(db, code_topic, slug="code-lesson-1")
-    return _make_exercise(
-        db, lesson, question="The function ___ a value.", correct_answer="returns"
-    )
-
-
-@pytest.fixture
-def standup_exercise(db: Session, standup_topic: Topic) -> Exercise:
-    lesson = _make_lesson(db, standup_topic, slug="standup-lesson-1")
-    return _make_exercise(
-        db, lesson, question="I am ___ on the bug.", correct_answer="working"
-    )
-
-
 # Reuse a single session ID for submit tests that don't care about uniqueness.
 SESSION_ID = str(uuid.uuid4())
 
@@ -144,40 +111,46 @@ SESSION_ID = str(uuid.uuid4())
 
 class TestListA1Topics:
     def test_returns_200_with_topic_list(
-        self, client: TestClient, code_exercise: Exercise
+        self, client: TestClient, a1_topic: Topic
     ) -> None:
         resp = client.get("/api/v1/a1/topics")
         assert resp.status_code == 200
         data = resp.json()
         assert "topics" in data
         slugs = [t["slug"] for t in data["topics"]]
-        assert FREE_SLUG_CODE in slugs
+        assert a1_topic.slug in slugs
 
-    def test_includes_title_and_description(
-        self, client: TestClient, code_topic: Topic, code_exercise: Exercise
+    def test_includes_premium_topics(
+        self, client: TestClient, a1_topic_premium: Topic
     ) -> None:
         resp = client.get("/api/v1/a1/topics")
         assert resp.status_code == 200
-        topic = next(t for t in resp.json()["topics"] if t["slug"] == FREE_SLUG_CODE)
-        assert topic["title"] == code_topic.title
+        slugs = [t["slug"] for t in resp.json()["topics"]]
+        assert a1_topic_premium.slug in slugs
 
-    def test_preserves_config_order(
-        self,
-        client: TestClient,
-        code_exercise: Exercise,
-        standup_exercise: Exercise,
+    def test_includes_title_and_description(
+        self, client: TestClient, a1_topic: Topic
     ) -> None:
         resp = client.get("/api/v1/a1/topics")
-        slugs = [t["slug"] for t in resp.json()["topics"]]
-        assert slugs.index(FREE_SLUG_CODE) < slugs.index(FREE_SLUG_STANDUP)
+        assert resp.status_code == 200
+        topic = next(t for t in resp.json()["topics"] if t["slug"] == a1_topic.slug)
+        assert topic["title"] == a1_topic.title
 
-    def test_excludes_non_whitelisted_topics(
-        self, client: TestClient, db: Session
+    def test_excludes_non_a1_topics(
+        self, client: TestClient, db: Session, a1_topic: Topic
     ) -> None:
-        other = _make_topic(db, slug="a1-not-in-whitelist", order_index=5)
+        a2_topic = _make_topic(db, slug="a2-should-not-appear", level=CEFRLevel.A2)
         resp = client.get("/api/v1/a1/topics")
         slugs = [t["slug"] for t in resp.json()["topics"]]
-        assert other.slug not in slugs
+        assert a2_topic.slug not in slugs
+        assert a1_topic.slug in slugs
+
+    def test_ordered_by_order_index(self, client: TestClient, db: Session) -> None:
+        t1 = _make_topic(db, slug="a1-first-topic", order_index=5)
+        t2 = _make_topic(db, slug="a1-second-topic", order_index=15)
+        resp = client.get("/api/v1/a1/topics")
+        slugs = [t["slug"] for t in resp.json()["topics"]]
+        assert slugs.index(t1.slug) < slugs.index(t2.slug)
 
 
 # ---------------------------------------------------------------------------
@@ -186,52 +159,61 @@ class TestListA1Topics:
 
 
 class TestListA1TopicExercises:
-    def test_returns_exercises_for_whitelisted_topic(
-        self, client: TestClient, code_exercise: Exercise
+    def test_returns_exercises_for_a1_topic(
+        self, client: TestClient, a1_exercise: Exercise, a1_topic: Topic
     ) -> None:
-        resp = client.get(f"/api/v1/a1/topics/{FREE_SLUG_CODE}/exercises")
+        resp = client.get(f"/api/v1/a1/topics/{a1_topic.slug}/exercises")
         assert resp.status_code == 200
         data = resp.json()
         assert data["level"] == "A1"
         assert data["language"] == "es"
         ids = [e["id"] for e in data["exercises"]]
-        assert str(code_exercise.id) in ids
+        assert str(a1_exercise.id) in ids
 
-    def test_respects_max_exercises_cap(
-        self, client: TestClient, db: Session, standup_topic: Topic
+    def test_returns_exercises_for_premium_a1_topic(
+        self, client: TestClient, db: Session, a1_topic_premium: Topic
     ) -> None:
-        lesson = _make_lesson(db, standup_topic, slug="standup-cap-lesson")
-        for i in range(15):
-            _make_exercise(db, lesson, question=f"Cap Q {i}?", order_index=float(i))
-        resp = client.get(f"/api/v1/a1/topics/{FREE_SLUG_STANDUP}/exercises")
+        lesson = _make_lesson(db, a1_topic_premium, slug="premium-lesson-1")
+        ex = _make_exercise(db, lesson, question="Premium Q?", order_index=1.0)
+        resp = client.get(f"/api/v1/a1/topics/{a1_topic_premium.slug}/exercises")
         assert resp.status_code == 200
-        assert len(resp.json()["exercises"]) <= 10
+        ids = [e["id"] for e in resp.json()["exercises"]]
+        assert str(ex.id) in ids
 
     def test_unknown_topic_returns_404(self, client: TestClient) -> None:
         resp = client.get("/api/v1/a1/topics/does-not-exist/exercises")
         assert resp.status_code == 404
 
-    def test_non_whitelisted_topic_returns_404(
-        self, client: TestClient, db: Session
-    ) -> None:
-        other = _make_topic(db, slug="a1-not-whitelisted", order_index=5)
-        _make_lesson(db, other, slug="other-lesson")
-        resp = client.get(f"/api/v1/a1/topics/{other.slug}/exercises")
+    def test_non_a1_topic_returns_404(self, client: TestClient, db: Session) -> None:
+        a2_topic = _make_topic(db, slug="a2-topic-slug", level=CEFRLevel.A2)
+        _make_lesson(db, a2_topic, slug="a2-lesson")
+        resp = client.get(f"/api/v1/a1/topics/{a2_topic.slug}/exercises")
         assert resp.status_code == 404
 
     def test_collects_across_multiple_lessons(
-        self, client: TestClient, db: Session, code_topic: Topic
+        self, client: TestClient, db: Session, a1_topic: Topic
     ) -> None:
-        lesson1 = _make_lesson(db, code_topic, slug="code-multi-1", difficulty_level=1)
-        lesson2 = _make_lesson(db, code_topic, slug="code-multi-2", difficulty_level=2)
+        lesson1 = _make_lesson(db, a1_topic, slug="multi-1", difficulty_level=1)
+        lesson2 = _make_lesson(db, a1_topic, slug="multi-2", difficulty_level=2)
         ex1 = _make_exercise(db, lesson1, question="Multi L1 Q?", order_index=1.0)
         ex2 = _make_exercise(db, lesson2, question="Multi L2 Q?", order_index=1.0)
 
-        resp = client.get(f"/api/v1/a1/topics/{FREE_SLUG_CODE}/exercises")
+        resp = client.get(f"/api/v1/a1/topics/{a1_topic.slug}/exercises")
         assert resp.status_code == 200
         ids = [e["id"] for e in resp.json()["exercises"]]
         assert str(ex1.id) in ids
         assert str(ex2.id) in ids
+
+    def test_returns_all_exercises_no_cap(
+        self, client: TestClient, db: Session
+    ) -> None:
+        topic = _make_topic(db, slug="a1-no-cap-topic", order_index=50)
+        lesson = _make_lesson(db, topic, slug="no-cap-lesson")
+        for i in range(15):
+            _make_exercise(db, lesson, question=f"No cap Q {i}?", order_index=float(i))
+        resp = client.get(f"/api/v1/a1/topics/{topic.slug}/exercises")
+        assert resp.status_code == 200
+        assert len(resp.json()["exercises"]) == 15
 
 
 # ---------------------------------------------------------------------------
@@ -241,7 +223,7 @@ class TestListA1TopicExercises:
 
 class TestListA1Exercises:
     def test_returns_200_with_correct_shape(
-        self, client: TestClient, code_exercise: Exercise
+        self, client: TestClient, a1_exercise: Exercise
     ) -> None:
         resp = client.get("/api/v1/a1/exercises")
         assert resp.status_code == 200
@@ -254,42 +236,47 @@ class TestListA1Exercises:
         assert data["lesson_complete"] is False
         assert data["total"] == len(data["exercises"])
 
-    def test_includes_whitelisted_topic_exercises(
-        self, client: TestClient, code_exercise: Exercise
+    def test_includes_all_a1_topic_exercises(
+        self, client: TestClient, a1_exercise: Exercise
     ) -> None:
         resp = client.get("/api/v1/a1/exercises")
         assert resp.status_code == 200
         ids = [e["id"] for e in resp.json()["exercises"]]
-        assert str(code_exercise.id) in ids
+        assert str(a1_exercise.id) in ids
 
-    def test_excludes_non_whitelisted_topics(
+    def test_includes_premium_topic_exercises(
+        self, client: TestClient, db: Session, a1_topic_premium: Topic
+    ) -> None:
+        lesson = _make_lesson(db, a1_topic_premium, slug="premium-ex-lesson")
+        ex = _make_exercise(db, lesson, question="Premium exercise Q?")
+        resp = client.get("/api/v1/a1/exercises")
+        ids = [e["id"] for e in resp.json()["exercises"]]
+        assert str(ex.id) in ids
+
+    def test_excludes_non_a1_topics(self, client: TestClient, db: Session) -> None:
+        a2_topic = _make_topic(db, slug="a2-excluded", level=CEFRLevel.A2)
+        lesson = _make_lesson(db, a2_topic, slug="a2-ex-lesson")
+        a2_ex = _make_exercise(db, lesson, question="A2 Q?")
+
+        resp = client.get("/api/v1/a1/exercises")
+        ids = [e["id"] for e in resp.json()["exercises"]]
+        assert str(a2_ex.id) not in ids
+
+    def test_returns_all_exercises_no_cap(
         self, client: TestClient, db: Session
     ) -> None:
-        other = _make_topic(db, slug="a1-not-whitelisted-ex", order_index=5)
-        lesson = _make_lesson(db, other, slug="other-ex-lesson")
-        other_ex = _make_exercise(db, lesson, question="Not whitelisted Q?")
-
-        resp = client.get("/api/v1/a1/exercises")
-        assert resp.status_code == 200
-        ids = [e["id"] for e in resp.json()["exercises"]]
-        assert str(other_ex.id) not in ids
-
-    def test_respects_per_topic_cap(
-        self, client: TestClient, db: Session, standup_topic: Topic
-    ) -> None:
-        lesson = _make_lesson(db, standup_topic, slug="standup-cap2-lesson")
+        topic = _make_topic(db, slug="a1-all-ex-topic", order_index=60)
+        lesson = _make_lesson(db, topic, slug="all-ex-lesson")
         for i in range(15):
-            _make_exercise(db, lesson, question=f"Standup Q {i}?", order_index=float(i))
-
+            _make_exercise(db, lesson, question=f"All Q {i}?", order_index=float(i))
         resp = client.get("/api/v1/a1/exercises")
-        standup_exs = [
-            e
-            for e in resp.json()["exercises"]
-            # exercises don't carry topic info — count via process of elimination:
-            # we know code_topic has 0 exercises in this test, so all come from standup
-        ]
-        # At most 10 from standup
-        assert len(standup_exs) <= 10
+        all_ids = {e["id"] for e in resp.json()["exercises"]}
+        lesson_exs = (
+            db.execute(select(Exercise).where(Exercise.lesson_id == lesson.id))
+            .scalars()
+            .all()
+        )
+        assert all(str(e.id) in all_ids for e in lesson_exs)
 
 
 # ---------------------------------------------------------------------------

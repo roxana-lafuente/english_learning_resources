@@ -1,8 +1,8 @@
 """Free /a1 page endpoints.
 
-Provides a curated sample of A1 exercises for unauthenticated users,
-and accepts answer submissions tracked by a client-generated session ID.
-No auth required on either endpoint.
+All A1-level exercises are available to unauthenticated users.
+Answer submissions are tracked by a client-generated session ID.
+No auth required on any endpoint.
 """
 
 import uuid
@@ -34,17 +34,6 @@ from app.models.translation import TranslationLanguage
 # A1 free page always uses Spanish translations (target audience)
 A1_LANGUAGE = TranslationLanguage.ES
 
-# Curated list of free A1 topics: (slug, max_exercises).
-# None means all exercises across all lessons.
-# Topics are served regardless of their is_premium flag.
-FREE_A1_TOPICS: list[tuple[str, Optional[int]]] = [
-    ("talking-about-code-a1", None),
-    ("daily-standup-a1", 10),
-    ("sprint-review-a1", 10),
-]
-
-FREE_A1_SLUGS: set[str] = {slug for slug, _ in FREE_A1_TOPICS}
-
 router = APIRouter(prefix="/api/v1/a1", tags=["a1"])
 
 
@@ -65,13 +54,19 @@ class A1TopicListOut(BaseModel):
     topics: list[A1TopicOut]
 
 
-def _exercises_for_topic(
-    topic: Topic, db: Session, max_exercises: Optional[int] = None
-) -> list[Exercise]:
-    """Return exercises from a topic across all lessons (difficulty_level ASC).
+def _get_all_a1_topics(db: Session) -> list[Topic]:
+    """Return all A1 topics ordered by order_index."""
+    return list(
+        db.execute(
+            select(Topic).where(Topic.level == CEFRLevel.A1).order_by(Topic.order_index)
+        )
+        .scalars()
+        .all()
+    )
 
-    If max_exercises is given, stops once that many are collected.
-    """
+
+def _exercises_for_topic(topic: Topic, db: Session) -> list[Exercise]:
+    """Return all exercises from a topic across all lessons (difficulty_level ASC)."""
     lessons = (
         db.execute(
             select(Lesson)
@@ -84,8 +79,6 @@ def _exercises_for_topic(
 
     result: list[Exercise] = []
     for lesson in lessons:
-        if max_exercises is not None and len(result) >= max_exercises:
-            break
         exercises = (
             db.execute(
                 select(Exercise)
@@ -95,46 +88,22 @@ def _exercises_for_topic(
             .scalars()
             .all()
         )
-        if max_exercises is not None:
-            remaining = max_exercises - len(result)
-            result.extend(exercises[:remaining])
-        else:
-            result.extend(exercises)
+        result.extend(exercises)
 
     return result
 
 
-def _get_free_topics(db: Session) -> list[tuple[Topic, Optional[int]]]:
-    """Return (topic, max_exercises) pairs for FREE_A1_TOPICS in config order."""
-    topics_by_slug: dict[str, Topic] = {
-        t.slug: t
-        for t in db.execute(
-            select(Topic).where(
-                Topic.slug.in_(FREE_A1_SLUGS),
-                Topic.level == CEFRLevel.A1,
-            )
-        )
-        .scalars()
-        .all()
-    }
-    return [
-        (topics_by_slug[slug], max_ex)
-        for slug, max_ex in FREE_A1_TOPICS
-        if slug in topics_by_slug
-    ]
-
-
-def _get_a1_exercises(db: Session) -> list[Exercise]:
-    """Return all free A1 exercises across curated topics in config order."""
+def _get_all_a1_exercises(db: Session) -> list[Exercise]:
+    """Return all A1 exercises across all topics in order_index order."""
     result: list[Exercise] = []
-    for topic, max_ex in _get_free_topics(db):
-        result.extend(_exercises_for_topic(topic, db, max_ex))
+    for topic in _get_all_a1_topics(db):
+        result.extend(_exercises_for_topic(topic, db))
     return result
 
 
 @router.get("/topics", response_model=A1TopicListOut)
 def list_a1_topics(db: Session = Depends(get_db)) -> A1TopicListOut:
-    pairs = _get_free_topics(db)
+    topics = _get_all_a1_topics(db)
     return A1TopicListOut(
         topics=[
             A1TopicOut(
@@ -143,7 +112,7 @@ def list_a1_topics(db: Session = Depends(get_db)) -> A1TopicListOut:
                 description=t.description,
                 description_es=t.description_es,
             )
-            for t, _ in pairs
+            for t in topics
         ]
     )
 
@@ -152,10 +121,6 @@ def list_a1_topics(db: Session = Depends(get_db)) -> A1TopicListOut:
 def list_a1_topic_exercises(
     topic_slug: str, db: Session = Depends(get_db)
 ) -> ExerciseListOut:
-    if topic_slug not in FREE_A1_SLUGS:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
-        )
     topic = (
         db.execute(
             select(Topic).where(
@@ -171,8 +136,7 @@ def list_a1_topic_exercises(
             status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
         )
 
-    max_ex = dict(FREE_A1_TOPICS).get(topic_slug)
-    exercises = _exercises_for_topic(topic, db, max_ex)
+    exercises = _exercises_for_topic(topic, db)
     trans_maps = _bulk_translation_maps([e.id for e in exercises], A1_LANGUAGE, db)
 
     return ExerciseListOut(
@@ -187,8 +151,7 @@ def list_a1_topic_exercises(
 
 @router.get("/exercises", response_model=ExerciseListOut)
 def list_a1_exercises(db: Session = Depends(get_db)) -> ExerciseListOut:
-    exercises = _get_a1_exercises(db)
-
+    exercises = _get_all_a1_exercises(db)
     trans_maps = _bulk_translation_maps([e.id for e in exercises], A1_LANGUAGE, db)
 
     return ExerciseListOut(

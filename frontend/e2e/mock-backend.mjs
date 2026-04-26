@@ -143,12 +143,30 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // GET /api/v1/a1/topics — returns sample A1 topic list
+  // GET /api/v1/a1/topics — returns all A1 topics (mirrors real DB)
   if (req.method === "GET" && req.url === "/api/v1/a1/topics") {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(
       JSON.stringify({
         topics: [
+          {
+            slug: "greetings-and-introductions-a1",
+            title: "Greetings and Introductions",
+            description: "Introduce yourself and greet colleagues.",
+            description_es: "Preséntate y saluda a tus colegas.",
+          },
+          {
+            slug: "asking-basic-information-a1",
+            title: "Asking Basic Information",
+            description: "Ask and answer basic questions.",
+            description_es: "Haz y responde preguntas básicas.",
+          },
+          {
+            slug: "talking-about-your-work-a1",
+            title: "Talking About Your Work",
+            description: "Describe your role and daily tasks.",
+            description_es: "Describe tu rol y tareas diarias.",
+          },
           {
             slug: "talking-about-code-a1",
             title: "Talking About Code",
