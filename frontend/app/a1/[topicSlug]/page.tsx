@@ -101,6 +101,7 @@ export default function A1TopicPage() {
   const [submitting, setSubmitting] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
+  const [showSignupNudge, setShowSignupNudge] = useState(false);
   const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [heardText, setHeardText] = useState("");
   const [isRecording, setIsRecording] = useState(false);
@@ -442,6 +443,16 @@ export default function A1TopicPage() {
     setMatchingMatches([]);
   };
 
+  const advanceOrNudge = (nextIndex: number) => {
+    if (!session && nextIndex > 0 && nextIndex % 10 === 0 && nextIndex < exercises.length) {
+      setShowSignupNudge(true);
+    } else if (nextIndex >= exercises.length) {
+      setIsFinished(true);
+    } else {
+      setCurrentIndex(nextIndex);
+    }
+  };
+
   const handleGotIt = async () => {
     if (submitting) return;
     setSubmitting(true);
@@ -464,11 +475,7 @@ export default function A1TopicPage() {
     }
     setCorrectCount((n) => n + 1);
     resetExerciseState();
-    if (currentIndex < exercises.length - 1) {
-      setCurrentIndex(currentIndex + 1);
-    } else {
-      setIsFinished(true);
-    }
+    advanceOrNudge(currentIndex + 1);
   };
 
   const toggleReadingOption = (key: string) => {
@@ -517,17 +524,14 @@ export default function A1TopicPage() {
   const handleNext = () => {
     if (feedback?.is_correct) setCorrectCount((n) => n + 1);
     resetExerciseState();
-    if (currentIndex < exercises.length - 1) {
-      setCurrentIndex(currentIndex + 1);
-    } else {
-      setIsFinished(true);
-    }
+    advanceOrNudge(currentIndex + 1);
   };
 
   const handleRestart = () => {
     setIsFinished(false);
     setCurrentIndex(0);
     setCorrectCount(0);
+    setShowSignupNudge(false);
     resetExerciseState();
     fetchExercises();
   };
@@ -680,6 +684,56 @@ export default function A1TopicPage() {
                 className="w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
               >
                 {T.a1.finishedContinue}
+              </button>
+            </div>
+          </div>
+        </main>
+      </>
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Signup nudge (shown every 10 exercises for unauthenticated users)
+  // ---------------------------------------------------------------------------
+
+  if (showSignupNudge) {
+    return (
+      <>
+        <SignupBanner />
+        <Header />
+        <main className="min-h-screen bg-[#f8f5f0] flex items-center justify-center px-6 py-10">
+          <div className="max-w-md w-full mx-auto bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm text-center">
+            <div className="w-16 h-16 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center mx-auto mb-6">
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-[rgb(255,55,1)]">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z" />
+              </svg>
+            </div>
+            <h2 className="text-2xl font-extrabold text-neutral-900 mb-3">
+              {lang === "es"
+                ? "¡Vas muy bien!"
+                : "You're on a roll!"}
+            </h2>
+            <p className="text-[16px] text-neutral-600 leading-relaxed mb-8">
+              {lang === "es"
+                ? "Regístrate para guardar tu progreso, competir en el ranking y acceder a más ejercicios."
+                : "Sign up to save your progress, compete in the leaderboard and access more exercises."}
+            </p>
+            <div className="flex flex-col gap-3">
+              <Link
+                href="/signup"
+                className="block w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 text-center"
+              >
+                {lang === "es" ? "Crear cuenta gratis" : "Create free account"}
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowSignupNudge(false);
+                  setCurrentIndex((i) => i);
+                }}
+                className="w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
+              >
+                {lang === "es" ? "Seguir practicando" : "Continue anyway"}
               </button>
             </div>
           </div>
