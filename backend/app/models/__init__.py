@@ -1,3 +1,4 @@
+from .anonymous_attempt import AnonymousAttempt
 from .attempt import Attempt
 from .base import Base
 from .feedback import Feedback
@@ -32,6 +33,7 @@ __all__ = [
     "TranslationLanguage",
     "TranslationField",
     "UserProgress",
+    "AnonymousAttempt",
     "Attempt",
     "Feedback",
     "Referral",

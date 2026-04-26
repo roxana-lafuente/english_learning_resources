@@ -611,6 +611,16 @@ const en = {
       },
     ],
   },
+  a1: {
+    signupBannerTitle: "Sign up free to track your progress and unlock A2",
+    signupBannerCta: "Create free account",
+    goToLessons: "Go to your lessons",
+    finishedTitle: "Session complete!",
+    finishedSubtitle: "Sign up to save your progress and keep going.",
+    finishedCta: "Create free account",
+    finishedContinue: "Keep practising",
+    loadingError: "Could not load exercises. Please try again.",
+  },
 };
 
 type Translations = typeof en;
@@ -1225,6 +1235,16 @@ const es: Translations = {
         a: "La mayoría de las apps enseñan inglés genérico. Frases de viaje, vocabulario aleatorio, ejercicios gamificados. Pero como desarrollador, no necesitas eso. Necesitas explicar tu código, hablar sobre bugs, responder preguntas de entrevistas y hablar en reuniones. Lingua-e está construido alrededor de esas situaciones exactas: standups, revisiones de PR, discusiones técnicas y entrevistas de trabajo. En lugar de \"aprender inglés\", estás practicando cómo usarlo en el trabajo.",
       },
     ],
+  },
+  a1: {
+    signupBannerTitle: "Regístrate gratis para seguir tu progreso y desbloquear A2",
+    signupBannerCta: "Crear cuenta gratis",
+    goToLessons: "Ir a tus lecciones",
+    finishedTitle: "Sesión completada",
+    finishedSubtitle: "Regístrate para guardar tu progreso y seguir adelante.",
+    finishedCta: "Crear cuenta gratis",
+    finishedContinue: "Seguir practicando",
+    loadingError: "No se pudieron cargar los ejercicios. Por favor, inténtalo de nuevo.",
   },
 };
 

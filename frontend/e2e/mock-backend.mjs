@@ -143,6 +143,75 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // GET /api/v1/a1/exercises — returns 2 sample A1 exercises (vocabulary + fill_gap)
+  if (req.method === "GET" && req.url === "/api/v1/a1/exercises") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(
+      JSON.stringify({
+        exercises: [
+          {
+            id: "a1000000-0000-0000-0000-000000000001",
+            type: "vocabulary",
+            question: "to debug",
+            options: {
+              word_type: "verb",
+              meaning: "To find and fix errors in code.",
+              example: "She spent the morning debugging the authentication flow.",
+            },
+            translation: { word: "depurar" },
+          },
+          {
+            id: "a1000000-0000-0000-0000-000000000002",
+            type: "fill_gap",
+            question: "She is ___ the bug.",
+            correct_answer: "fixing",
+            hint: "Think present continuous.",
+            explanation: "Present continuous for actions happening now.",
+          },
+        ],
+        total: 2,
+        exercises_attempted: 0,
+        lesson_complete: false,
+        language: "es",
+        level: "A1",
+      })
+    );
+    return;
+  }
+
+  // POST /api/v1/a1/submit — validates user_answer against correct_answer
+  if (req.method === "POST" && req.url === "/api/v1/a1/submit") {
+    const body = JSON.parse(await readBody(req));
+    const { exercise_id, user_answer } = body;
+
+    // Vocabulary exercises are always correct
+    if (exercise_id === "a1000000-0000-0000-0000-000000000001") {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ is_correct: true, correct_answer: null, explanation: null, hint: null }));
+      return;
+    }
+
+    // Fill-gap exercise: correct answer is "fixing"
+    if (exercise_id === "a1000000-0000-0000-0000-000000000002") {
+      const isCorrect = user_answer.trim().toLowerCase() === "fixing";
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(
+        JSON.stringify({
+          is_correct: isCorrect,
+          correct_answer: isCorrect ? null : "fixing",
+          explanation: "Present continuous for actions happening now.",
+          hint: isCorrect ? null : "Think present continuous.",
+        })
+      );
+      return;
+    }
+
+    // Unknown exercise
+    res.writeHead(404, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ detail: "Exercise not found" }));
+    return;
+  }
+
   // All other endpoints: return empty 200 so pages don't hard-error.
   res.writeHead(200, { "Content-Type": "application/json" });
   res.end(JSON.stringify({}));
