@@ -150,10 +150,22 @@ const server = http.createServer(async (req, res) => {
       JSON.stringify({
         topics: [
           {
-            slug: "greetings-and-introductions-a1",
-            title: "Greetings and Introductions",
-            description: "Introduce yourself and greet colleagues.",
-            description_es: "Preséntate y saluda a tus colegas.",
+            slug: "talking-about-code-a1",
+            title: "Talking About Code",
+            description: "Discuss code, bugs, and technical concepts.",
+            description_es: "Habla sobre código, errores y conceptos técnicos.",
+          },
+          {
+            slug: "daily-standup-a1",
+            title: "Daily Standup",
+            description: "Participate in daily standup meetings.",
+            description_es: "Participa en reuniones de standup diario.",
+          },
+          {
+            slug: "sprint-review-a1",
+            title: "Sprint Review",
+            description: "Present and discuss sprint results.",
+            description_es: "Presenta y discute los resultados del sprint.",
           },
         ],
       })

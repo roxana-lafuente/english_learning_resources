@@ -9,7 +9,7 @@ import { expect, test } from "@playwright/test";
 
 const ANON_KEY = "lingua-e-anon-id";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const TOPIC_SLUG = "greetings-and-introductions-a1";
+const TOPIC_SLUG = "talking-about-code-a1";
 const TOPIC_URL = `/a1/${TOPIC_SLUG}`;
 
 // ---------------------------------------------------------------------------
@@ -20,12 +20,12 @@ test.describe("/a1 index page", () => {
   test("loads and shows topic cards", async ({ page }) => {
     await page.goto("/a1");
     await expect(page).toHaveURL(/\/a1$/);
-    await expect(page.getByText("Greetings and Introductions")).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText("Talking About Code")).toBeVisible({ timeout: 5000 });
   });
 
   test("topic card links to the correct topic URL", async ({ page }) => {
     await page.goto("/a1");
-    const link = page.getByRole("link", { name: "Greetings and Introductions" });
+    const link = page.getByRole("link", { name: "Talking About Code" });
     await expect(link).toHaveAttribute("href", TOPIC_URL);
   });
 
