@@ -620,6 +620,13 @@ const en = {
     finishedCta: "Create free account",
     finishedContinue: "Keep practising",
     loadingError: "Could not load exercises. Please try again.",
+    indexBadge: "Free A1 exercises",
+    indexHeadline: { before: "English for developers, ", highlight: "no account needed" },
+    indexBody:
+      "Try A1-level exercises organised by topic. Pick what matters to you and start practising right now.",
+    indexCta: "Sign up free to unlock all levels",
+    indexStart: "Start exercises",
+    indexEmpty: "No topics available yet.",
   },
 };
 
@@ -1245,6 +1252,13 @@ const es: Translations = {
     finishedCta: "Crear cuenta gratis",
     finishedContinue: "Seguir practicando",
     loadingError: "No se pudieron cargar los ejercicios. Por favor, inténtalo de nuevo.",
+    indexBadge: "Ejercicios A1 gratuitos",
+    indexHeadline: { before: "Inglés para developers, ", highlight: "sin cuenta" },
+    indexBody:
+      "Practica ejercicios de nivel A1 organizados por tema. Elige lo que más te interesa y empieza a practicar ahora.",
+    indexCta: "Regístrate gratis para desbloquear todos los niveles",
+    indexStart: "Empezar ejercicios",
+    indexEmpty: "No hay temas disponibles todavía.",
   },
 };
 
