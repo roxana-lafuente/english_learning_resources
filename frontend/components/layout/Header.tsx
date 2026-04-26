@@ -143,7 +143,7 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
-        <div className="mx-auto max-w-6xl px-6 grid grid-cols-[1fr_auto_1fr] h-20 items-center">
+        <div className="mx-auto max-w-6xl px-6 grid grid-cols-3 h-20 items-center">
           <div className="flex items-center">
           <Link href="/" className="flex items-center shrink-0">
             <Image
@@ -160,7 +160,7 @@ export default function Header() {
           </div>
 
           {/* Desktop nav — centered between equal-width left/right sides */}
-          <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700">
+          <nav className="hidden md:flex items-center justify-center gap-10 text-[17px] font-medium text-neutral-700">
             {status === "authenticated" ? (
               <>
                 <Link href="/learn" className="relative rounded-xl bg-[rgb(255,55,1)] px-5 py-2 text-white font-bold hover:scale-105 active:scale-95 transition-all duration-200">
