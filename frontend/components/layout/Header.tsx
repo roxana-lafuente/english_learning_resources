@@ -215,7 +215,7 @@ export default function Header() {
           </nav>
 
           {/* Desktop right side */}
-          <div className="flex-1 hidden md:flex items-center justify-end gap-4 border-l border-[#f8d7cc] ml-8 pl-8">
+          <div className="flex-1 hidden md:flex items-center justify-end gap-4 ml-8">
             {status === "authenticated" ? (
               <>
                 {streak !== null && (
