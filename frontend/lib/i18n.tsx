@@ -624,7 +624,7 @@ const en = {
     indexHeadline: { before: "English for developers, ", highlight: "no account needed" },
     indexBody:
       "Try A1-level exercises organised by topic. Pick what matters to you and start practising right now.",
-    indexCta: "Sign up free to unlock all levels",
+    indexCta: "Sign up free to unlock more exercises",
     indexStart: "Start exercises",
     indexEmpty: "No topics available yet.",
   },
