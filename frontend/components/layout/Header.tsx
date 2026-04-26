@@ -143,7 +143,7 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
-        <div className="w-full relative flex h-20 items-center justify-between px-[25px]">
+        <div className="w-full relative flex h-20 items-center justify-between px-[100px]">
           <div className="flex items-center h-full">
           <Link href="/" className="flex items-center shrink-0">
             <Image
