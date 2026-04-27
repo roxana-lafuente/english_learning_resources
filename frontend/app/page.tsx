@@ -1,6 +1,7 @@
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import CTA from "@/components/landing/CTA";
+import ExerciseCarousel from "@/components/landing/ExerciseCarousel";
 import Features from "@/components/landing/Features";
 import Hero from "@/components/landing/Hero";
 import HowItWorks from "@/components/landing/HowItWorks";
@@ -36,6 +37,7 @@ export default async function HomePage() {
         <WhoItsFor />
         <HowItWorks />
         <Topics />
+        <ExerciseCarousel />
         <Testimonials />
         <CTA />
       </main>

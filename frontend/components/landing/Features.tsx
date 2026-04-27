@@ -23,8 +23,36 @@ export default function Features() {
   const features = T.features.items;
 
   return (
-    <section className="bg-white py-28 px-6">
-      <div className="mx-auto max-w-6xl">
+    <section className="relative bg-white py-28 px-6 overflow-hidden">
+      {/* Dot grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, rgba(255,55,1,0.2) 1.5px, transparent 1.5px)",
+          backgroundSize: "28px 28px",
+        }}
+      />
+      {/* Diffused glow — fades dots out toward the centre */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 75% 65% at 50% 50%, rgba(255,255,255,0.92), transparent 80%)",
+        }}
+      />
+      {/* Brand colour bloom — upper right */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 50% 40% at 90% 10%, rgba(255,55,1,0.1), transparent 70%)",
+        }}
+      />
+      <div className="mx-auto max-w-6xl relative">
         <div className="text-center mb-18">
           <h2 className="text-[44px] font-extrabold text-[#1a1a1a] mb-5">
             {T.features.heading.before}<span className="text-[rgb(255,55,1)] italic">{T.features.heading.highlight}</span>{T.features.heading.after}
@@ -38,7 +66,7 @@ export default function Features() {
           {features.map((f, i) => (
             <div
               key={f.title}
-              className="rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
               <div className="flex items-center gap-3 mb-3">
                 <IconBadge>{FEATURE_ICONS[i]}</IconBadge>
