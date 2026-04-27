@@ -1,25 +1,58 @@
-import { getToken } from "next-auth/jwt";
-import { type NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function proxy(req: NextRequest) {
-  // secureCookie derives the correct cookie name based on the connection:
-  // true  → "__Secure-authjs.session-token" (HTTPS production)
-  // false → "authjs.session-token" (HTTP dev/CI)
-  // Using NODE_ENV for this is wrong: CI sets NODE_ENV=production but runs on
-  // plain HTTP, which causes a cookie name mismatch with test-injected cookies.
-  const token = await getToken({
-    req,
-    secret: process.env.AUTH_SECRET ?? "changeme",
-    secureCookie: req.nextUrl.protocol === "https:",
-  });
+type Locale = "en" | "es";
+const DEFAULT_LOCALE: Locale = "en";
+const COOKIE_NAME = "lingua-e-locale";
 
-  if (!token) {
-    const loginUrl = new URL("/login", req.nextUrl.origin);
-    loginUrl.searchParams.set("callbackUrl", req.nextUrl.pathname);
-    return NextResponse.redirect(loginUrl);
+function getPreferredLocale(req: NextRequest): Locale {
+  const cookie = req.cookies.get(COOKIE_NAME)?.value;
+  if (cookie === "en" || cookie === "es") return cookie;
+
+  const accept = req.headers.get("Accept-Language") ?? "";
+  if (/\bes\b/i.test(accept)) return "es";
+
+  return DEFAULT_LOCALE;
+}
+
+export function proxy(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+
+  // Check if path starts with a locale prefix: /en, /en/, /en/anything, /es, etc.
+  const localeMatch = pathname.match(/^\/(en|es)(\/.*)?$/);
+
+  if (localeMatch) {
+    const locale = localeMatch[1] as Locale;
+    const rest = localeMatch[2] ?? "/";
+
+    // Rewrite to path without locale prefix (browser URL keeps /en/ or /es/)
+    const rewriteUrl = req.nextUrl.clone();
+    rewriteUrl.pathname = rest;
+
+    const response = NextResponse.rewrite(rewriteUrl);
+    response.cookies.set(COOKIE_NAME, locale, {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: "lax",
+    });
+    return response;
   }
+
+  // No locale prefix — redirect to locale-prefixed URL
+  const locale = getPreferredLocale(req);
+  const redirectUrl = req.nextUrl.clone();
+  redirectUrl.pathname = `/${locale}${pathname}`;
+  return NextResponse.redirect(redirectUrl);
 }
 
 export const config = {
-  matcher: ["/leaderboard/:path*", "/progress/:path*", "/account/:path*"],
+  matcher: [
+    /*
+     * Match all paths except:
+     * - _next/  (all Next.js internals: static, image, data, etc.)
+     * - api/    (NextAuth and any other Next.js API routes)
+     * - public files (favicon, og-image, images, etc.)
+     */
+    "/((?!_next/|api/|favicon\\.ico|og-image\\.png|.*\\.svg|.*\\.png|.*\\.ico|.*\\.jpg|.*\\.jpeg|.*\\.webp|.*\\.gif).*)",
+  ],
 };
+

@@ -64,7 +64,9 @@ function UtmSync() {
 
 function AppShell({ children }: { children: React.ReactNode }) {
   const { status } = useSession();
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  // Strip locale prefix (/en, /es) so footer logic matches plain paths.
+  const pathname = rawPathname.replace(/^\/(en|es)/, "") || "/";
   const showFooter =
     status === "authenticated" &&
     !PUBLIC_FOOTER_PATHS.includes(pathname) &&

@@ -35,7 +35,7 @@ function logoutTests(
       await getSession(context, page);
       await page.goto("/account");
       await page.getByRole("button", { name: /log out/i }).click();
-      await expect(page).toHaveURL("/");
+      await expect(page).toHaveURL(/\/(en\/?)?$/);
     });
 
     test("after logout the header shows Log in instead of Log out", async ({
@@ -45,7 +45,7 @@ function logoutTests(
       await getSession(context, page);
       await page.goto("/account");
       await page.getByRole("button", { name: /log out/i }).click();
-      await expect(page).toHaveURL("/");
+      await expect(page).toHaveURL(/\/(en\/?)?$/);
       await expect(page.getByRole("link", { name: /log in/i })).toBeVisible();
     });
   });

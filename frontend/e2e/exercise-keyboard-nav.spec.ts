@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext } from "@playwright/test";
 import { sessionCookie } from "./helpers/session";
 
-const TOPIC_SLUG = "greetings-and-introductions-a1";
+const TOPIC_SLUG = "greetings-and-introductions";
 const LESSON_SLUG = "keyboard-nav-lesson";
 
 const EXERCISE_1 = {
@@ -44,7 +44,7 @@ test.describe("Exercise keyboard navigation", () => {
   test.beforeEach(async ({ context, page }) => {
     await injectSession(context);
 
-    await page.route(`**/api/v1/lessons/${LESSON_SLUG}/exercises`, (route) =>
+    await page.route(`**/api/v1/topics/${TOPIC_SLUG}/lessons/${LESSON_SLUG}/exercises`, (route) =>
       route.fulfill({
         json: { total: 2, exercises: [EXERCISE_1, EXERCISE_2] },
       })

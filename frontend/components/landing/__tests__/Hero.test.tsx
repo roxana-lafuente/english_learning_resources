@@ -4,6 +4,14 @@ import { useEffect } from "react";
 import { LanguageProvider, useLang, type Lang } from "@/lib/i18n";
 import Hero from "../Hero";
 
+vi.mock("next/navigation", () => {
+  const stableRouter = { push: vi.fn(), replace: vi.fn() };
+  return {
+    useRouter: () => stableRouter,
+    usePathname: () => "/",
+  };
+});
+
 // Renders Hero inside LanguageProvider, optionally forcing a specific lang
 // via an inner component that calls setLang on mount.
 function renderHero(lang?: Lang) {

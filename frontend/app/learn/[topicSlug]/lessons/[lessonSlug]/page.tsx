@@ -126,6 +126,24 @@ export default function LessonPage() {
   // not on the initial page-load focus event.
   const wasBlurredRef = useRef(false);
 
+  // Redirect old full slugs to clean display slugs.
+  useEffect(() => {
+    const cleanTopic = topicSlug.replace(/-[abc][12]$/i, "");
+    const levelSuffixes = ["a1", "a2", "b1", "b2", "c1", "c2"];
+    let cleanLesson = lessonSlug;
+    for (const lvl of levelSuffixes) {
+      const prefix = `${cleanTopic}-${lvl}-`;
+      if (lessonSlug.startsWith(prefix)) {
+        cleanLesson = lessonSlug.slice(prefix.length);
+        break;
+      }
+    }
+    if (cleanTopic !== topicSlug || cleanLesson !== lessonSlug) {
+      router.replace(`/learn/${cleanTopic}/lessons/${cleanLesson}`);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     const load = () => {
       const all = speechSynthesis.getVoices();
@@ -160,7 +178,7 @@ export default function LessonPage() {
     if (status !== "authenticated") return;
 
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-    fetch(`${apiUrl}/api/v1/lessons/${lessonSlug}/exercises`, {
+    fetch(`${apiUrl}/api/v1/topics/${topicSlug}/lessons/${lessonSlug}/exercises`, {
       headers: { Authorization: `Bearer ${session.accessToken}` },
     })
       .then((r) => {
@@ -722,7 +740,7 @@ export default function LessonPage() {
       setReorderSelected([]);
       setLoading(true);
       const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-      fetch(`${apiUrl}/api/v1/lessons/${lessonSlug}/exercises`, {
+      fetch(`${apiUrl}/api/v1/topics/${topicSlug}/lessons/${lessonSlug}/exercises`, {
         headers: { Authorization: `Bearer ${session?.accessToken}` },
       })
         .then((r) => r.json())

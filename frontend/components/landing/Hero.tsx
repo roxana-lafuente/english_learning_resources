@@ -36,7 +36,7 @@ export default function Hero() {
   return (
     <>
       <section className="bg-[rgb(255,239,234)] pt-16 pb-20 px-6 sm:pt-20 sm:pb-24 md:pt-28 md:pb-32 lg:pt-36 lg:pb-40">
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="mx-auto max-w-6xl text-center">
           <div className="flex items-center justify-center gap-2 mb-6">
             <div style={{ width: 32, height: 2, background: "rgb(255,55,1)" }} />
             <span
@@ -79,6 +79,15 @@ export default function Hero() {
 
           <p className="mt-6 text-[15px] text-neutral-500">
             {T.hero.disclaimer}
+          </p>
+
+          <p className="mt-4 text-[14px]">
+            <Link
+              href="/a1"
+              className="text-[rgb(255,55,1)] font-medium hover:underline underline-offset-2"
+            >
+              {T.hero.tryFree} →
+            </Link>
           </p>
         </div>
       </section>

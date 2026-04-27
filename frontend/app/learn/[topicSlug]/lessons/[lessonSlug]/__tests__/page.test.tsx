@@ -23,7 +23,7 @@ vi.mock("next/navigation", () => {
   // Stable reference so useEffect([..., router, ...]) does not re-run every render
   const stableRouter = { replace: vi.fn() };
   return {
-    useParams: () => ({ topicSlug: "topic-1", lessonId: "lesson-1" }),
+    useParams: () => ({ topicSlug: "topic-1", lessonSlug: "lesson-1" }),
     useRouter: () => stableRouter,
   };
 });

@@ -53,7 +53,7 @@ describe("Header", () => {
 
     it("renders the Sign up link pointing to /signup", () => {
       setup();
-      const link = screen.getByRole("link", { name: /sign up free/i });
+      const link = screen.getByRole("link", { name: /sign up/i });
       expect(link).toHaveAttribute("href", "/signup");
     });
 

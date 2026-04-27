@@ -103,7 +103,7 @@ async function mockLearnApi(
   );
 
   // Exercises for the lesson
-  await page.route(`**/api/v1/lessons/${LESSON_SLUG}/exercises`, (route) =>
+  await page.route(`**/api/v1/topics/${TOPIC_SLUG}/lessons/${LESSON_SLUG}/exercises`, (route) =>
     route.fulfill({ json: { total: 1, exercises: [EXERCISE] } })
   );
 

@@ -28,7 +28,7 @@ async function injectSession(context: BrowserContext) {
 }
 
 async function mockMatchingApi(page: Page) {
-  await page.route(`**/api/v1/lessons/${LESSON_SLUG}/exercises`, (route) =>
+  await page.route(`**/api/v1/topics/${TOPIC_SLUG}/lessons/${LESSON_SLUG}/exercises`, (route) =>
     route.fulfill({ json: { total: 1, exercises: [MATCHING_EXERCISE] } })
   );
 

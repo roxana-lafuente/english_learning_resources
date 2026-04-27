@@ -25,16 +25,17 @@ function LangDropdown() {
     return () => document.removeEventListener("mousedown", handle);
   }, [open]);
 
-  const current = LANG_OPTIONS.find((o) => o.value === lang)!;
-
   return (
     <div className="relative ml-2" data-lang-dropdown="">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-neutral-600 transition-all duration-150 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] focus:outline-none"
+        aria-label="Select language"
+        className="flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-neutral-500 transition-all duration-150 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] focus:outline-none"
       >
-        {current.label}
+        <svg viewBox="0 0 24 24" fill="currentColor" width={18} height={18}>
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+        </svg>
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
@@ -125,7 +126,9 @@ export default function Header() {
   const { streak, practicedToday, weekPracticed } = useStreak(
     status === "authenticated" ? session?.accessToken : undefined
   );
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  // Strip locale prefix so active-state checks work regardless of /en/ or /es/ prefix.
+  const pathname = rawPathname.replace(/^\/(en|es)/, "") || "/";
   const [showStreakPopover, setShowStreakPopover] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const T = useT();
@@ -142,8 +145,8 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
-        <div className="mx-auto max-w-6xl px-6 flex h-20 items-center justify-between">
-          <div className="flex-1 flex items-center">
+        <div className="w-full relative flex h-20 items-center justify-between px-[100px]">
+          <div className="flex items-center h-full">
           <Link href="/" className="flex items-center shrink-0">
             <Image
               src="/logo.svg"
@@ -159,7 +162,7 @@ export default function Header() {
           </div>
 
           {/* Desktop nav — centered between equal-width left/right sides */}
-          <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700">
+          <nav className="hidden md:flex items-center gap-10 text-[17px] font-medium text-neutral-700 ml-[50px]">
             {status === "authenticated" ? (
               <>
                 <Link href="/learn" className="relative rounded-xl bg-[rgb(255,55,1)] px-5 py-2 text-white font-bold hover:scale-105 active:scale-95 transition-all duration-200">
@@ -201,6 +204,12 @@ export default function Header() {
                     <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                   )}
                   {T.nav.about}
+                </Link>
+                <Link href="/a1" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                  {pathname.startsWith("/a1") && (
+                    <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  )}
+                  {T.nav.freeLessons}
                 </Link>
                 <Link href="/pricing" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
                   {pathname === "/pricing" && (
@@ -395,6 +404,9 @@ export default function Header() {
                 <MobileNavLink href="/about" active={pathname === "/about"} onClick={closeMenu}>
                   {T.nav.about}
                 </MobileNavLink>
+                <MobileNavLink href="/a1" active={pathname.startsWith("/a1")} onClick={closeMenu}>
+                  {T.nav.freeLessons}
+                </MobileNavLink>
                 <MobileNavLink href="/pricing" active={pathname === "/pricing"} onClick={closeMenu}>
                   {T.nav.pricing}
                 </MobileNavLink>
@@ -402,9 +414,8 @@ export default function Header() {
             )}
           </nav>
 
-          {/* Footer: lang + auth */}
+          {/* Footer: auth */}
           <div className="px-8 pb-12 flex flex-col items-start gap-6 border-t border-neutral-100 pt-8">
-            <LangToggle onClose={closeMenu} />
             {status !== "authenticated" && (
               <div className="flex gap-4 items-center">
                 <Link

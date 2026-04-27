@@ -152,7 +152,7 @@ test.describe("Account page", () => {
 
     await page.getByRole("button", { name: /yes, delete everything/i }).click();
 
-    await expect(page).toHaveURL("/", { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/(en\/?)?$/, { timeout: 10_000 });
   });
 
   test("cancel delete keeps user on the account page", async ({ page }) => {
@@ -165,7 +165,7 @@ test.describe("Account page", () => {
     await page.getByRole("button", { name: /^cancel$/i }).click();
 
     await expect(page.getByText(/are you sure/i)).not.toBeVisible();
-    await expect(page).toHaveURL("/account");
+    await expect(page).toHaveURL(/\/account$/);
   });
 
   // -------------------------------------------------------------------------

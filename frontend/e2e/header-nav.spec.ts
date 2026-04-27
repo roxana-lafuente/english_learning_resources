@@ -80,9 +80,9 @@ async function mockLoggedInApis(page: Page) {
 
 test.describe("Header navigation - logged out", () => {
   const navItems = [
-    { label: /home/i, href: "/" },
-    { label: /about/i, href: "/about" },
-    { label: /pricing/i, href: "/pricing" },
+    { label: /home/i, href: /\/(en\/?)?$/ },
+    { label: /about/i, href: /\/about$/ },
+    { label: /pricing/i, href: /\/pricing$/ },
   ];
 
   for (const { label, href } of navItems) {
@@ -101,7 +101,7 @@ test.describe("Header navigation - logged out", () => {
   test("clicking the logo navigates to home and the logo has no triangle", async ({ page }) => {
     await page.goto("/about");
     await page.locator("header").getByRole("link", { name: "Lingua-e" }).click();
-    await expect(page).toHaveURL("/");
+    await expect(page).toHaveURL(/\/(en\/?)?$/);
     await expect(
       page.locator("header").getByRole("link", { name: "Lingua-e" }).getByTestId("nav-active-indicator")
     ).not.toBeVisible();
@@ -118,10 +118,10 @@ test.describe("Header navigation - logged in", () => {
   });
 
   const navItems = [
-    { label: /^learn$/i, href: "/learn" },
-    { label: /^progress$/i, href: "/progress" },
-    { label: /^leaderboard$/i, href: "/leaderboard" },
-    { label: /^account$/i, href: "/account" },
+    { label: /^learn$/i, href: /\/learn$/ },
+    { label: /^progress$/i, href: /\/progress$/ },
+    { label: /^leaderboard$/i, href: /\/leaderboard$/ },
+    { label: /^account$/i, href: /\/account$/ },
   ];
 
   for (const { label, href } of navItems) {
@@ -142,7 +142,7 @@ test.describe("Header navigation - logged in", () => {
     await mockLoggedInApis(page);
     await page.goto("/account");
     await page.locator("header").getByRole("link", { name: "Lingua-e" }).click();
-    await expect(page).toHaveURL("/learn");
+    await expect(page).toHaveURL(/\/learn$/);
     await expect(
       page.locator("header").getByRole("link", { name: "Lingua-e" }).getByTestId("nav-active-indicator")
     ).not.toBeVisible();
