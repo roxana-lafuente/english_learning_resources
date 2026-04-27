@@ -37,7 +37,7 @@ const en = {
     ],
   },
   features: {
-    heading: { before: "Developers need very ", highlight: "specific", after: " language" },
+    heading: { brand: "Developers", middle: " need very ", highlight: "specific English" },
     subheading:
       "Knowing how to order coffee won't get you hired by a US company. Lingua-e teaches you the English you actually use: standups, code reviews, offer negotiations, and more.",
     items: [
@@ -59,8 +59,8 @@ const en = {
     ],
   },
   whoItsFor: {
-    heading: "Who this is for",
-    intro: "Developers who:",
+    heading: { before: "This is for ", highlight: "developers", after: " who" },
+    intro: "",
     items: [
       "Already understand some English",
       "Learn on their own",
@@ -120,7 +120,7 @@ const en = {
     ],
   },
   topicsSection: {
-    heading: "Learning paths built for your work",
+    heading: { before: "Learning paths built for your ", highlight: "development work" },
     subheading:
       "Every topic covers the real scenarios you face every week. No textbook English. No generic phrases.",
     exercises: (n: number) => `${n} exercises`,
@@ -673,7 +673,7 @@ const es: Translations = {
     ],
   },
   features: {
-    heading: { before: "Los developers necesitan un lenguaje muy ", highlight: "específico", after: "" },
+    heading: { brand: "Los developers", middle: " necesitan un ", highlight: "inglés muy específico" },
     subheading:
       "Saber pedir un café no te va a conseguir trabajo en una empresa de EEUU. Lingua-e te enseña el inglés que realmente usas: standups, code reviews, negociaciones de oferta y mucho más.",
     items: [
@@ -695,8 +695,8 @@ const es: Translations = {
     ],
   },
   whoItsFor: {
-    heading: "Para quién es esto",
-    intro: "Developers que:",
+    heading: { before: "Esto es para ", highlight: "developers", after: " que" },
+    intro: "",
     items: [
       "Ya entienden algo de inglés",
       "Aprenden por su cuenta",
@@ -757,7 +757,7 @@ const es: Translations = {
     ],
   },
   topicsSection: {
-    heading: "Rutas de aprendizaje diseñadas para tu trabajo",
+    heading: { before: "Rutas de aprendizaje para tu ", highlight: "trabajo de desarrollo" },
     subheading:
       "Cada tema cubre los escenarios reales que enfrentas cada semana. Sin inglés de libro de texto. Sin frases genéricas.",
     exercises: (n: number) => `${n} ejercicios`,

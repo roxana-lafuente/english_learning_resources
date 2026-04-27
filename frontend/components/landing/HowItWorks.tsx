@@ -14,7 +14,7 @@ export default function HowItWorks() {
       className="py-28 px-6"
       style={{
         background:
-          "radial-gradient(ellipse 55% 50% at 50% 50%, rgb(255,210,190) 0%, rgb(255,230,215) 40%, white 70%)",
+          "radial-gradient(ellipse 55% 50% at 50% 50%, rgb(255,232,220) 0%, rgb(255,243,238) 40%, white 70%)",
       }}
     >
       <div className="mx-auto max-w-6xl">

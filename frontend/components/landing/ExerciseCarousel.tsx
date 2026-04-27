@@ -38,8 +38,51 @@ type TheoryEx = {
   table: string[][];
   examples: { sentence: string; note: string }[];
 };
+type MultipleChoiceEx = {
+  type: "multiple_choice";
+  question: string;
+  options: { key: string; text: string }[];
+  answer: string;
+};
+type ReadingEx = {
+  type: "reading";
+  passage: string;
+  question: string;
+  options: { key: string; text: string }[];
+  answers: string[];
+};
+type DialogEx = {
+  type: "dialog";
+  speakers: string[];
+  lines: { speaker: string; text: string }[];
+  question: string;
+  options: { key: string; text: string }[];
+  answer: string;
+};
+type ListenFillGapEx = {
+  type: "listen_and_fill_gap";
+  spoken: string;
+  question: string;
+  answer: string;
+};
+type ListenRepeatEx = {
+  type: "listen_and_repeat";
+  phrase: string;
+};
 
-type DemoEx = VocabEx | FillGapEx | ReorderEx | OddOneOutEx | MatchingEx | ErrorEx | TheoryEx;
+type DemoEx =
+  | VocabEx
+  | FillGapEx
+  | ReorderEx
+  | OddOneOutEx
+  | MatchingEx
+  | ErrorEx
+  | TheoryEx
+  | MultipleChoiceEx
+  | ReadingEx
+  | DialogEx
+  | ListenFillGapEx
+  | ListenRepeatEx;
 
 // ---------------------------------------------------------------------------
 // Demo exercises
@@ -54,14 +97,35 @@ const EXERCISES: DemoEx[] = [
     example: "She spent Friday refactoring the authentication module.",
   },
   {
+    type: "listen_and_repeat",
+    phrase: "The deployment failed due to a configuration error.",
+  },
+  {
     type: "fill_gap",
-    question: "The team ___ the bug before the release.",
+    question: "The team _____ (fix) the bug before the release.",
     answer: "fixed",
+  },
+  {
+    type: "listen_and_fill_gap",
+    spoken: "We need to refactor the authentication module.",
+    question: "We need to ___ the authentication module.",
+    answer: "refactor",
   },
   {
     type: "reorder_words",
     words: ["Can", "you", "review", "the", "pull", "request", "today?"],
     answer: "Can you review the pull request today?",
+  },
+  {
+    type: "multiple_choice",
+    question: "What does 'to deploy' mean?",
+    options: [
+      { key: "a", text: "To write new code" },
+      { key: "b", text: "To release software to a server or environment" },
+      { key: "c", text: "To review a pull request" },
+      { key: "d", text: "To run automated tests" },
+    ],
+    answer: "To release software to a server or environment",
   },
   {
     type: "odd_one_out",
@@ -71,12 +135,42 @@ const EXERCISES: DemoEx[] = [
       '"Meeting" is not a programming action — the others are things you do with code.',
   },
   {
+    type: "reading",
+    passage:
+      "A pull request (PR) is a proposal to merge code changes into a codebase. Reviewers can leave comments, request changes, or approve the PR before it is merged into the main branch.",
+    question: "Which of the following are true about pull requests?",
+    options: [
+      { key: "a", text: "They allow code review before merging" },
+      { key: "b", text: "They automatically deploy to production" },
+      { key: "c", text: "Reviewers can request changes" },
+      { key: "d", text: "They propose merging code changes" },
+    ],
+    answers: ["a", "c", "d"],
+  },
+  {
     type: "matching",
     pairs: [
       { left: "bug", right: "error in code" },
       { left: "deploy", right: "release to production" },
       { left: "merge", right: "combine branches" },
     ],
+  },
+  {
+    type: "dialog",
+    speakers: ["Dev", "Manager"],
+    lines: [
+      { speaker: "Manager", text: "When will the feature be ready?" },
+      { speaker: "Dev", text: "It should be done by the end of the sprint." },
+      { speaker: "Manager", text: "Can we move the deadline up?" },
+    ],
+    question: "What does the developer say about the timeline?",
+    options: [
+      { key: "a", text: "The feature is already done" },
+      { key: "b", text: "It will be ready by end of sprint" },
+      { key: "c", text: "They need more time" },
+      { key: "d", text: "The deadline can easily be moved" },
+    ],
+    answer: "It will be ready by end of sprint",
   },
   {
     type: "error_correction",
@@ -107,7 +201,17 @@ const BADGE_LABELS: Record<DemoEx["type"], string> = {
   matching: "Matching",
   error_correction: "Find the mistake",
   theory: "Grammar",
+  multiple_choice: "Multiple choice",
+  reading: "Reading",
+  dialog: "Dialog",
+  listen_and_fill_gap: "Listening",
+  listen_and_repeat: "Listen & Repeat",
 };
+
+const SPEAKER_COLORS = [
+  { bg: "bg-[#fff3ef]", border: "border-[#f8d7cc]", name: "text-[rgb(255,55,1)]" },
+  { bg: "bg-yellow-50", border: "border-yellow-200", name: "text-yellow-700" },
+];
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -122,6 +226,15 @@ function renderBold(text: string) {
       part
     )
   );
+}
+
+function speak(text: string) {
+  if (typeof window === "undefined") return;
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = 0.9;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
 }
 
 // ---------------------------------------------------------------------------
@@ -152,34 +265,18 @@ function FeedbackBox({
           }`}
         >
           {isCorrect ? (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              className="w-5 h-5"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-5 h-5">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           ) : (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              className="w-5 h-5"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-5 h-5">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
           )}
         </div>
         <div>
-          <p
-            className={`font-bold text-[16px] ${
-              isCorrect ? "text-emerald-800" : "text-red-800"
-            }`}
-          >
+          <p className={`font-bold text-[16px] ${isCorrect ? "text-emerald-800" : "text-red-800"}`}>
             {isCorrect ? "Correct!" : "Not quite right"}
           </p>
           {!isCorrect && correctAnswer && (
@@ -197,20 +294,34 @@ function FeedbackBox({
 }
 
 // ---------------------------------------------------------------------------
+// PlayButton — TTS trigger
+// ---------------------------------------------------------------------------
+
+function PlayButton({ text }: { text: string }) {
+  return (
+    <button
+      type="button"
+      onClick={() => speak(text)}
+      className="shrink-0 w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
+      aria-label="Play audio"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" width={22} height={22}>
+        <path d="M8 5v14l11-7z" />
+      </svg>
+    </button>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // ExerciseSlide — keyed per slide so state resets automatically on advance
 // ---------------------------------------------------------------------------
 
-function ExerciseSlide({
-  ex,
-  onSubmit,
-}: {
-  ex: DemoEx;
-  onSubmit: () => void;
-}) {
+function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
   const [submitted, setSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [textInput, setTextInput] = useState("");
   const [selectedOption, setSelectedOption] = useState("");
+  const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
 
   // Reorder state
   const [reorderAvailable, setReorderAvailable] = useState<string[]>(() =>
@@ -243,10 +354,15 @@ function ExerciseSlide({
 
   const checkText = (answer: string) => {
     if (!answer || submitted) return;
-    const correct =
-      ex.type === "fill_gap" || ex.type === "error_correction"
-        ? answer.trim().toLowerCase() === ex.answer.toLowerCase()
-        : false;
+    let correct = false;
+    if (ex.type === "fill_gap" || ex.type === "listen_and_fill_gap") {
+      correct = answer.trim().toLowerCase() === ex.answer.toLowerCase();
+    } else if (ex.type === "error_correction") {
+      const lower = answer.trim().toLowerCase();
+      correct =
+        lower.includes(ex.answer.toLowerCase()) &&
+        !lower.includes((ex as ErrorEx).sentence.toLowerCase());
+    }
     doSubmit(correct);
   };
 
@@ -254,6 +370,33 @@ function ExerciseSlide({
     if (submitted) return;
     setSelectedOption(opt);
     doSubmit(opt === (ex as OddOneOutEx).answer);
+  };
+
+  const checkMultipleChoice = (text: string) => {
+    if (submitted) return;
+    setSelectedOption(text);
+    doSubmit(text === (ex as MultipleChoiceEx).answer);
+  };
+
+  const checkDialog = (text: string) => {
+    if (submitted) return;
+    setSelectedOption(text);
+    doSubmit(text === (ex as DialogEx).answer);
+  };
+
+  const checkReading = () => {
+    if (submitted) return;
+    const correct =
+      [...selectedKeys].sort().join(",") ===
+      [...(ex as ReadingEx).answers].sort().join(",");
+    doSubmit(correct);
+  };
+
+  const toggleReadingKey = (key: string) => {
+    if (submitted) return;
+    setSelectedKeys((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
+    );
   };
 
   const resolveMatch = (l: string, r: string, currentMatches: [string, string][]) => {
@@ -264,14 +407,9 @@ function ExerciseSlide({
       setMatches(newMatches);
       setLeftSel(null);
       setRightSel(null);
-      if (newMatches.length === ex.pairs.length) {
-        doSubmit(true);
-      }
+      if (newMatches.length === ex.pairs.length) doSubmit(true);
     } else {
-      setTimeout(() => {
-        setLeftSel(null);
-        setRightSel(null);
-      }, 300);
+      setTimeout(() => { setLeftSel(null); setRightSel(null); }, 300);
     }
   };
 
@@ -290,7 +428,7 @@ function ExerciseSlide({
   };
 
   return (
-    <div className="bg-[#f8f5f0] rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] shadow-sm min-h-[380px]">
+    <div className="bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] shadow-sm min-h-[380px]">
       <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[rgb(255,239,234)] text-[rgb(255,55,1)] mb-6">
         {BADGE_LABELS[ex.type]}
       </span>
@@ -309,9 +447,7 @@ function ExerciseSlide({
             </div>
             <p className="text-[16px] text-neutral-700 leading-relaxed mb-4">{ex.meaning}</p>
             <div className="border-t border-[#f8d7cc] pt-4">
-              <p className="text-[13px] font-semibold text-[rgb(255,55,1)] uppercase tracking-wide mb-1">
-                Example
-              </p>
+              <p className="text-[13px] font-semibold text-[rgb(255,55,1)] uppercase tracking-wide mb-1">Example</p>
               <p className="text-[15px] text-neutral-700 italic">&ldquo;{ex.example}&rdquo;</p>
             </div>
           </div>
@@ -323,59 +459,28 @@ function ExerciseSlide({
           >
             Got it
           </button>
-          {submitted && (
-            <FeedbackBox isCorrect={true} explanation="Keep it up — on to the next one!" />
-          )}
+          {submitted && <FeedbackBox isCorrect={true} explanation="Keep it up — on to the next one!" />}
         </div>
       )}
 
-      {/* ── Theory ── */}
-      {ex.type === "theory" && (
+      {/* ── Listen & Repeat ── */}
+      {ex.type === "listen_and_repeat" && (
         <div className="space-y-5">
-          <h3 className="text-2xl font-bold text-neutral-900">{ex.title}</h3>
-          <p className="text-[17px] text-neutral-700 leading-relaxed">
-            {renderBold(ex.content)}
-          </p>
-          <div className="overflow-hidden rounded-xl border border-[#f8d7cc] bg-white">
-            <table className="w-full text-left border-collapse">
-              <tbody className="divide-y divide-[#f8d7cc]">
-                {ex.table.map((row, i) => (
-                  <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-[rgb(255,248,246)]"}>
-                    {row.map((cell, j) => (
-                      <td
-                        key={j}
-                        className={`px-5 py-3 text-[14px] ${j < row.length - 1 ? "border-r border-[#f8d7cc]" : ""} ${j === 0 ? "font-bold text-neutral-900" : "text-[rgb(255,55,1)] font-bold"}`}
-                      >
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <h3 className="text-2xl font-bold text-neutral-900">Listen and repeat</h3>
+          <div className="flex items-center gap-4 p-5 bg-neutral-50 rounded-xl border border-neutral-200">
+            <PlayButton text={ex.phrase} />
+            <p className="text-[18px] font-semibold text-neutral-800">{ex.phrase}</p>
           </div>
-          <div className="space-y-3">
-            <p className="text-sm font-bold text-neutral-500 uppercase tracking-wider">Examples</p>
-            {ex.examples.map((e, i) => (
-              <div key={i} className="rounded-xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-5 py-4">
-                <p className="text-[15px] font-semibold text-neutral-900">
-                  &ldquo;{e.sentence}&rdquo;
-                </p>
-                <p className="text-[13px] text-[rgb(255,55,1)] font-medium mt-1">{e.note}</p>
-              </div>
-            ))}
-          </div>
+          <p className="text-sm text-neutral-500">Tap play, then say it out loud.</p>
           <button
             type="button"
             onClick={() => doSubmit(true)}
             disabled={submitted}
             className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-60"
           >
-            Got it
+            I said it
           </button>
-          {submitted && (
-            <FeedbackBox isCorrect={true} explanation="Keep it up — on to the next one!" />
-          )}
+          {submitted && <FeedbackBox isCorrect={true} explanation="Great practice!" />}
         </div>
       )}
 
@@ -386,40 +491,61 @@ function ExerciseSlide({
           <p className="text-lg text-neutral-700">
             {ex.question.split(/(_+)/).map((part, i) =>
               /^_+$/.test(part) ? (
-                <span
-                  key={i}
-                  className="inline-block border-b border-neutral-500 min-w-[60px] mx-0.5 align-bottom"
-                />
-              ) : (
-                part
-              )
+                <span key={i} className="inline-block border-b border-neutral-500 min-w-[60px] mx-0.5 align-bottom" />
+              ) : part
             )}
           </p>
           <input
             type="text"
             value={textInput}
             onChange={(e) => setTextInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") checkText(textInput);
-            }}
+            onKeyDown={(e) => { if (e.key === "Enter") checkText(textInput); }}
             disabled={submitted}
             placeholder="Type your answer..."
             className="w-full p-4 rounded-xl border-2 border-neutral-200 bg-white focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
           />
           {!submitted ? (
-            <button
-              type="button"
-              onClick={() => checkText(textInput)}
-              disabled={!textInput}
-              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50"
-            >
+            <button type="button" onClick={() => checkText(textInput)} disabled={!textInput}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50">
               Check answer
             </button>
           ) : (
-            <FeedbackBox
-              isCorrect={isCorrect!}
-              correctAnswer={isCorrect ? undefined : ex.answer}
-            />
+            <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answer} />
+          )}
+        </div>
+      )}
+
+      {/* ── Listen & Fill the gap ── */}
+      {ex.type === "listen_and_fill_gap" && (
+        <div className="space-y-4">
+          <h3 className="text-2xl font-bold text-neutral-900">Listen and fill the gap</h3>
+          <div className="flex items-center gap-4 p-4 bg-neutral-50 rounded-xl border border-neutral-200">
+            <PlayButton text={ex.spoken} />
+            <p className="text-sm text-neutral-500 font-medium">Tap to listen</p>
+          </div>
+          <p className="text-lg text-neutral-700">
+            {ex.question.split(/(_+)/).map((part, i) =>
+              /^_+$/.test(part) ? (
+                <span key={i} className="inline-block border-b border-neutral-500 min-w-[60px] mx-0.5 align-bottom" />
+              ) : part
+            )}
+          </p>
+          <input
+            type="text"
+            value={textInput}
+            onChange={(e) => setTextInput(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") checkText(textInput); }}
+            disabled={submitted}
+            placeholder="Type the missing word..."
+            className="w-full p-4 rounded-xl border-2 border-neutral-200 bg-white focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
+          />
+          {!submitted ? (
+            <button type="button" onClick={() => checkText(textInput)} disabled={!textInput}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50">
+              Check answer
+            </button>
+          ) : (
+            <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answer} />
           )}
         </div>
       )}
@@ -430,16 +556,9 @@ function ExerciseSlide({
           <h3 className="text-2xl font-bold text-neutral-900">Put the words in order</h3>
           <div className="flex flex-wrap gap-3">
             {reorderAvailable.map((word, i) => (
-              <button
-                key={`a-${i}`}
-                type="button"
-                disabled={submitted}
-                onClick={() => {
-                  setReorderAvailable((prev) => prev.filter((_, j) => j !== i));
-                  setReorderSelected((prev) => [...prev, word]);
-                }}
-                className="px-4 py-2 rounded-xl border-2 border-neutral-200 bg-white text-neutral-800 font-semibold text-lg transition-all hover:border-[rgb(255,55,1)] hover:scale-105 active:scale-95 disabled:cursor-default disabled:opacity-50"
-              >
+              <button key={`a-${i}`} type="button" disabled={submitted}
+                onClick={() => { setReorderAvailable((p) => p.filter((_, j) => j !== i)); setReorderSelected((p) => [...p, word]); }}
+                className="px-4 py-2 rounded-xl border-2 border-neutral-200 bg-white text-neutral-800 font-semibold text-lg transition-all hover:border-[rgb(255,55,1)] hover:scale-105 active:scale-95 disabled:cursor-default disabled:opacity-50">
                 {word}
               </button>
             ))}
@@ -447,73 +566,62 @@ function ExerciseSlide({
           <div className="min-h-[72px] p-3 rounded-xl border-2 border-neutral-200 bg-white flex flex-wrap gap-2 items-center">
             {reorderSelected.length === 0 ? (
               <span className="text-neutral-400 text-sm">Tap words to build the sentence</span>
-            ) : (
-              reorderSelected.map((word, i) => (
-                <button
-                  key={`s-${i}`}
-                  type="button"
-                  disabled={submitted}
-                  onClick={() => {
-                    setReorderSelected((prev) => prev.filter((_, j) => j !== i));
-                    setReorderAvailable((prev) => [...prev, word]);
-                  }}
-                  className="px-4 py-2 rounded-xl border-2 border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)] font-semibold text-lg transition-all hover:scale-105 active:scale-95 disabled:cursor-default"
-                >
-                  {word}
-                </button>
-              ))
-            )}
+            ) : reorderSelected.map((word, i) => (
+              <button key={`s-${i}`} type="button" disabled={submitted}
+                onClick={() => { setReorderSelected((p) => p.filter((_, j) => j !== i)); setReorderAvailable((p) => [...p, word]); }}
+                className="px-4 py-2 rounded-xl border-2 border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)] font-semibold text-lg transition-all hover:scale-105 active:scale-95 disabled:cursor-default">
+                {word}
+              </button>
+            ))}
           </div>
           {!submitted ? (
-            <button
-              type="button"
-              onClick={() => {
-                const correct = reorderSelected.join(" ") === ex.answer;
-                doSubmit(correct);
-              }}
-              disabled={reorderSelected.length === 0}
-              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50"
-            >
+            <button type="button" onClick={() => doSubmit(reorderSelected.join(" ") === ex.answer)} disabled={reorderSelected.length === 0}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50">
               Check answer
             </button>
           ) : (
-            <FeedbackBox
-              isCorrect={isCorrect!}
-              correctAnswer={isCorrect ? undefined : ex.answer}
-            />
+            <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answer} />
           )}
+        </div>
+      )}
+
+      {/* ── Multiple choice ── */}
+      {ex.type === "multiple_choice" && (
+        <div className="space-y-4">
+          <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
+          <div className="grid gap-3">
+            {ex.options.map((opt) => {
+              const isSelected = selectedOption === opt.text;
+              return (
+                <button key={opt.key} type="button" onClick={() => checkMultipleChoice(opt.text)}
+                  className={`w-full text-left p-4 rounded-xl border-2 transition-all ${isSelected ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)]" : "border-neutral-200 bg-white hover:border-[#f8d7cc]"} ${submitted ? "opacity-60 cursor-default" : ""}`}>
+                  <div className="flex items-center gap-4">
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${isSelected ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"}`}>
+                      {opt.key.toUpperCase()}
+                    </div>
+                    <span className="text-[16px] font-medium text-neutral-800">{opt.text}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+          {submitted && <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answer} />}
         </div>
       )}
 
       {/* ── Odd one out ── */}
       {ex.type === "odd_one_out" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">
-            Which one doesn&apos;t belong?
-          </h3>
+          <h3 className="text-2xl font-bold text-neutral-900">Which one doesn&apos;t belong?</h3>
           <div className="grid gap-3">
             {ex.options.map((opt, i) => {
               const key = String.fromCharCode(97 + i);
               const isSelected = selectedOption === opt;
               return (
-                <button
-                  key={opt}
-                  type="button"
-                  onClick={() => checkOddOneOut(opt)}
-                  className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
-                    isSelected
-                      ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)]"
-                      : "border-neutral-200 bg-white hover:border-[#f8d7cc]"
-                  } ${submitted ? "opacity-60 cursor-default" : ""}`}
-                >
+                <button key={opt} type="button" onClick={() => checkOddOneOut(opt)}
+                  className={`w-full text-left p-4 rounded-xl border-2 transition-all ${isSelected ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)]" : "border-neutral-200 bg-white hover:border-[#f8d7cc]"} ${submitted ? "opacity-60 cursor-default" : ""}`}>
                   <div className="flex items-center gap-4">
-                    <div
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${
-                        isSelected
-                          ? "bg-[rgb(255,55,1)] text-white"
-                          : "bg-neutral-100 text-neutral-500"
-                      }`}
-                    >
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${isSelected ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"}`}>
                       {key.toUpperCase()}
                     </div>
                     <span className="text-[17px] font-medium text-neutral-800">{opt}</span>
@@ -522,12 +630,43 @@ function ExerciseSlide({
               );
             })}
           </div>
-          {submitted && (
-            <FeedbackBox
-              isCorrect={isCorrect!}
-              correctAnswer={isCorrect ? undefined : ex.answer}
-              explanation={ex.explanation}
-            />
+          {submitted && <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answer} explanation={ex.explanation} />}
+        </div>
+      )}
+
+      {/* ── Reading ── */}
+      {ex.type === "reading" && (
+        <div className="space-y-4">
+          <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-200 text-[15px] text-neutral-700 leading-relaxed">
+            {ex.passage}
+          </div>
+          <h3 className="text-[18px] font-bold text-neutral-900">{ex.question}</h3>
+          <p className="text-sm text-neutral-500 -mt-2">Select all that apply</p>
+          <div className="grid gap-3">
+            {ex.options.map((opt) => {
+              const isSelected = selectedKeys.includes(opt.key);
+              return (
+                <button key={opt.key} type="button" onClick={() => toggleReadingKey(opt.key)}
+                  className={`w-full text-left p-4 rounded-xl border-2 transition-all ${isSelected ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)]" : "border-neutral-200 bg-white hover:border-[#f8d7cc]"} ${submitted ? "opacity-60 cursor-default" : ""}`}>
+                  <div className="flex items-center gap-4">
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${isSelected ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"}`}>
+                      {isSelected ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-4 h-4"><polyline points="20 6 9 17 4 12" /></svg>
+                      ) : opt.key.toUpperCase()}
+                    </div>
+                    <span className="text-[16px] font-medium text-neutral-800">{opt.text}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+          {!submitted ? (
+            <button type="button" onClick={checkReading} disabled={selectedKeys.length === 0}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50">
+              Check answer
+            </button>
+          ) : (
+            <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answers.join(", ")} />
           )}
         </div>
       )}
@@ -542,19 +681,8 @@ function ExerciseSlide({
                 const isMatched = matches.some((m) => m[0] === val);
                 const isSelected = leftSel === val;
                 return (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => handleMatchingLeft(val)}
-                    disabled={isMatched || submitted}
-                    className={`p-4 rounded-xl border-2 font-semibold text-[15px] transition-all ${
-                      isMatched
-                        ? "border-emerald-200 bg-emerald-50 text-emerald-700 opacity-60"
-                        : isSelected
-                        ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
-                        : "border-neutral-200 bg-white hover:border-[#f8d7cc]"
-                    }`}
-                  >
+                  <button key={val} type="button" onClick={() => handleMatchingLeft(val)} disabled={isMatched || submitted}
+                    className={`p-4 rounded-xl border-2 font-semibold text-[15px] transition-all ${isMatched ? "border-emerald-200 bg-emerald-50 text-emerald-700 opacity-60" : isSelected ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]" : "border-neutral-200 bg-white hover:border-[#f8d7cc]"}`}>
                     {val}
                   </button>
                 );
@@ -565,19 +693,8 @@ function ExerciseSlide({
                 const isMatched = matches.some((m) => m[1] === val);
                 const isSelected = rightSel === val;
                 return (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => handleMatchingRight(val)}
-                    disabled={isMatched || submitted}
-                    className={`p-4 rounded-xl border-2 font-semibold text-[15px] transition-all ${
-                      isMatched
-                        ? "border-emerald-200 bg-emerald-50 text-emerald-700 opacity-60"
-                        : isSelected
-                        ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]"
-                        : "border-neutral-200 bg-white hover:border-[#f8d7cc]"
-                    }`}
-                  >
+                  <button key={val} type="button" onClick={() => handleMatchingRight(val)} disabled={isMatched || submitted}
+                    className={`p-4 rounded-xl border-2 font-semibold text-[15px] transition-all ${isMatched ? "border-emerald-200 bg-emerald-50 text-emerald-700 opacity-60" : isSelected ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)]" : "border-neutral-200 bg-white hover:border-[#f8d7cc]"}`}>
                     {val}
                   </button>
                 );
@@ -588,39 +705,102 @@ function ExerciseSlide({
         </div>
       )}
 
+      {/* ── Dialog ── */}
+      {ex.type === "dialog" && (
+        <div className="space-y-4">
+          <div className="space-y-2 p-4 bg-[#f8f5f0] rounded-xl border border-[#f8d7cc]">
+            {ex.lines.map((line, i) => {
+              const idx = ex.speakers.indexOf(line.speaker) % SPEAKER_COLORS.length;
+              const c = SPEAKER_COLORS[Math.max(0, idx)];
+              return (
+                <div key={i} className={`flex gap-3 p-3 rounded-xl border ${c.bg} ${c.border}`}>
+                  <span className={`text-[13px] font-bold shrink-0 w-16 pt-0.5 ${c.name}`}>{line.speaker}:</span>
+                  <span className="text-[15px] text-neutral-800">&ldquo;{line.text}&rdquo;</span>
+                </div>
+              );
+            })}
+          </div>
+          <h3 className="text-[18px] font-bold text-neutral-900">{ex.question}</h3>
+          <div className="grid gap-3">
+            {ex.options.map((opt) => {
+              const isSelected = selectedOption === opt.text;
+              return (
+                <button key={opt.key} type="button" onClick={() => checkDialog(opt.text)}
+                  className={`w-full text-left p-4 rounded-xl border-2 transition-all ${isSelected ? "border-[rgb(255,55,1)] bg-[rgb(255,239,234)]" : "border-neutral-200 bg-white hover:border-[#f8d7cc]"} ${submitted ? "opacity-60 cursor-default" : ""}`}>
+                  <div className="flex items-center gap-4">
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${isSelected ? "bg-[rgb(255,55,1)] text-white" : "bg-neutral-100 text-neutral-500"}`}>
+                      {opt.key.toUpperCase()}
+                    </div>
+                    <span className="text-[16px] font-medium text-neutral-800">{opt.text}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+          {submitted && <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answer} />}
+        </div>
+      )}
+
       {/* ── Error correction ── */}
       {ex.type === "error_correction" && (
         <div className="space-y-4">
           <h3 className="text-2xl font-bold text-neutral-900">Find and fix the mistake</h3>
-          <p className="text-sm text-neutral-500">Type the corrected word</p>
+          <p className="text-sm text-neutral-500">Type the corrected word or the full corrected sentence</p>
           <p className="text-lg text-neutral-700 italic">&ldquo;{ex.sentence}&rdquo;</p>
           <input
             type="text"
             value={textInput}
             onChange={(e) => setTextInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") checkText(textInput);
-            }}
+            onKeyDown={(e) => { if (e.key === "Enter") checkText(textInput); }}
             disabled={submitted}
             placeholder="Type the corrected word..."
             className="w-full p-4 rounded-xl border-2 border-neutral-200 bg-white focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
           />
           {!submitted ? (
-            <button
-              type="button"
-              onClick={() => checkText(textInput)}
-              disabled={!textInput}
-              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50"
-            >
+            <button type="button" onClick={() => checkText(textInput)} disabled={!textInput}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50">
               Check answer
             </button>
           ) : (
-            <FeedbackBox
-              isCorrect={isCorrect!}
-              correctAnswer={isCorrect ? undefined : ex.answer}
-              explanation={ex.explanation}
-            />
+            <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answer} explanation={ex.explanation} />
           )}
+        </div>
+      )}
+
+      {/* ── Theory ── */}
+      {ex.type === "theory" && (
+        <div className="space-y-5">
+          <h3 className="text-2xl font-bold text-neutral-900">{ex.title}</h3>
+          <p className="text-[17px] text-neutral-700 leading-relaxed">{renderBold(ex.content)}</p>
+          <div className="overflow-hidden rounded-xl border border-[#f8d7cc] bg-white">
+            <table className="w-full text-left border-collapse">
+              <tbody className="divide-y divide-[#f8d7cc]">
+                {ex.table.map((row, i) => (
+                  <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-[rgb(255,248,246)]"}>
+                    {row.map((cell, j) => (
+                      <td key={j} className={`px-5 py-3 text-[14px] ${j < row.length - 1 ? "border-r border-[#f8d7cc]" : ""} ${j === 0 ? "font-bold text-neutral-900" : "text-[rgb(255,55,1)] font-bold"}`}>
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="space-y-3">
+            <p className="text-sm font-bold text-neutral-500 uppercase tracking-wider">Examples</p>
+            {ex.examples.map((e, i) => (
+              <div key={i} className="rounded-xl bg-[rgb(255,239,234)] border border-[#f8d7cc] px-5 py-4">
+                <p className="text-[15px] font-semibold text-neutral-900">&ldquo;{e.sentence}&rdquo;</p>
+                <p className="text-[13px] text-[rgb(255,55,1)] font-medium mt-1">{e.note}</p>
+              </div>
+            ))}
+          </div>
+          <button type="button" onClick={() => doSubmit(true)} disabled={submitted}
+            className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-60">
+            Got it
+          </button>
+          {submitted && <FeedbackBox isCorrect={true} explanation="Keep it up — on to the next one!" />}
         </div>
       )}
     </div>
@@ -656,8 +836,25 @@ export default function ExerciseCarousel() {
   }, [hovered, interacted]);
 
   return (
-    <section className="py-20 md:py-28 bg-white">
-      <div className="mx-auto max-w-2xl px-6">
+    <section className="relative py-20 md:py-28 bg-white overflow-hidden">
+      {/* Dot grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: "radial-gradient(circle, rgba(255,55,1,0.2) 1.5px, transparent 1.5px)",
+          backgroundSize: "28px 28px",
+        }}
+      />
+      {/* Fade dots out toward the centre */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.95), transparent 80%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-2xl px-6">
         {/* Heading */}
         <div className="text-center mb-12">
           <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[rgb(255,239,234)] text-[rgb(255,55,1)] mb-4">
@@ -676,11 +873,32 @@ export default function ExerciseCarousel() {
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
         >
-          <ExerciseSlide
-            key={idx}
-            ex={EXERCISES[idx]}
-            onSubmit={() => setInteracted(true)}
-          />
+          {/* Slide + arrows */}
+          <div className="relative flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => goTo((idx - 1 + EXERCISES.length) % EXERCISES.length)}
+              aria-label="Previous exercise"
+              className="shrink-0 w-10 h-10 rounded-full border-2 border-[#f8d7cc] bg-white flex items-center justify-center text-neutral-400 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <div className="flex-1 min-w-0">
+              <ExerciseSlide key={idx} ex={EXERCISES[idx]} onSubmit={() => setInteracted(true)} />
+            </div>
+            <button
+              type="button"
+              onClick={() => goTo((idx + 1) % EXERCISES.length)}
+              aria-label="Next exercise"
+              className="shrink-0 w-10 h-10 rounded-full border-2 border-[#f8d7cc] bg-white flex items-center justify-center text-neutral-400 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
 
           {/* Dot navigation */}
           <div className="flex items-center justify-center gap-2 mt-6">

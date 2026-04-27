@@ -55,7 +55,9 @@ export default function Features() {
       <div className="mx-auto max-w-6xl relative">
         <div className="text-center mb-18">
           <h2 className="text-[44px] font-extrabold text-[#1a1a1a] mb-5">
-            {T.features.heading.before}<span className="text-[rgb(255,55,1)] italic">{T.features.heading.highlight}</span>{T.features.heading.after}
+            <span className="text-[rgb(255,55,1)]">{T.features.heading.brand}</span>
+            {T.features.heading.middle}
+            <span className="italic underline decoration-[rgb(255,55,1)] decoration-[6px] underline-offset-4">{T.features.heading.highlight}</span>
           </h2>
           <p className="text-[20px] text-neutral-600 max-w-4xl mx-auto">
             {T.features.subheading}

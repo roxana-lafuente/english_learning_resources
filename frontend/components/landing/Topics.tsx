@@ -38,11 +38,19 @@ export default function Topics() {
   const items = T.topicsSection.items;
 
   return (
-    <section id="topics" className="bg-white py-28 px-6">
+    <section
+      id="topics"
+      className="py-28 px-6"
+      style={{
+        background:
+          "radial-gradient(ellipse 90% 70% at 50% 50%, rgb(255,220,200) 0%, rgb(255,235,220) 30%, rgb(255,248,244) 60%, white 85%)",
+      }}
+    >
       <div className="mx-auto max-w-6xl">
         <div className="text-center mb-18">
-          <h2 className="text-[44px] font-extrabold text-[rgb(255,55,1)] mb-5">
-            {T.topicsSection.heading}
+          <h2 className="text-[44px] font-extrabold text-[#1a1a1a] mb-5">
+            {T.topicsSection.heading.before}
+            <span className="text-[rgb(255,55,1)]">{T.topicsSection.heading.highlight}</span>
           </h2>
           <p className="text-[20px] text-neutral-600 max-w-2xl mx-auto">
             {T.topicsSection.subheading}
@@ -53,7 +61,7 @@ export default function Topics() {
           {items.map((item, i) => (
             <div
               key={item.title}
-              className="rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
               <div className="flex items-center gap-3 mb-2">
                 <div className="[&>div]:mb-0">

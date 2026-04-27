@@ -10,10 +10,10 @@ export default function WhoItsFor() {
     <section className="bg-[#1a1a1a] py-28 px-6">
       <div className="mx-auto max-w-3xl">
         <h2 className="text-[44px] font-extrabold text-white mb-8">
-          {W.heading}
+          {W.heading.before}
+          <span className="text-[rgb(255,55,1)]">{W.heading.highlight}</span>
+          {W.heading.after}
         </h2>
-
-        <p className="text-[20px] text-neutral-400 mb-6">{W.intro}</p>
 
         <ul className="space-y-4 mb-12">
           {W.items.map((item) => (
