@@ -161,7 +161,7 @@ const en = {
   cta: {
     heading: "Ready to join the developers leading in English?",
     subheading:
-      "Join 2,500+ Spanish-speaking developers already using Lingua-e to advance their careers.",
+      "Join Spanish-speaking developers already using Lingua-e to advance their careers.",
     startFree: "Start free trial",
     seePricing: "See pricing",
   },
@@ -793,7 +793,7 @@ const es: Translations = {
   cta: {
     heading: "¿Listo para unirte a los desarrolladores que lideran en inglés?",
     subheading:
-      "Únete a más de 2.500 desarrolladores hispanohablantes que ya usan Lingua-e para avanzar en sus carreras.",
+      "Únete a los desarrolladores hispanohablantes que ya usan Lingua-e para avanzar en sus carreras.",
     startFree: "Empezar prueba gratuita",
     seePricing: "Ver precios",
   },
