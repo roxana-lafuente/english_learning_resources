@@ -1,5 +1,6 @@
 "use client";
 
+import BlogAuthor from "@/components/blog/BlogAuthor";
 import BlogCTA from "@/components/blog/BlogCTA";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -309,6 +310,7 @@ export default function CodingAcronymsContent() {
           })}
 
           <BlogCTA />
+          <BlogAuthor />
         </div>
       </main>
       <Footer />
