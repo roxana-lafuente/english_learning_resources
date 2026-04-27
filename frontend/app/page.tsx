@@ -34,6 +34,18 @@ export default async function HomePage() {
       <main className="flex-1">
         <Hero />
         <Features />
+        {/* V-shaped chevron divider: dark background with white+dots triangle pointing down */}
+        <div aria-hidden="true" className="relative" style={{ height: 48, background: "#1a1a1a" }}>
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundColor: "white",
+              backgroundImage: "radial-gradient(circle, rgba(255,55,1,0.2) 1.5px, transparent 1.5px)",
+              backgroundSize: "28px 28px",
+              clipPath: "polygon(0 0, 50% 100%, 100% 0)",
+            }}
+          />
+        </div>
         <WhoItsFor />
         <HowItWorks />
         <Topics />

@@ -9,7 +9,14 @@ export default function HowItWorks() {
   const steps = T.howItWorks.steps;
 
   return (
-    <section id="how-it-works" className="bg-[rgb(255,239,234)] py-28 px-6">
+    <section
+      id="how-it-works"
+      className="py-28 px-6"
+      style={{
+        background:
+          "radial-gradient(ellipse 55% 50% at 50% 50%, rgb(255,210,190) 0%, rgb(255,230,215) 40%, white 70%)",
+      }}
+    >
       <div className="mx-auto max-w-6xl">
         <div className="text-center mb-18">
           <h2 className="text-[44px] font-extrabold text-[rgb(255,55,1)] mb-5">
