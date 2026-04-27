@@ -1,7 +1,13 @@
+"use client";
+
+import { useT } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function BlogAuthor() {
+  const T = useT();
+  const B = T.blog;
+
   return (
     <section className="border-t border-neutral-200 pt-10 mt-10">
       <div className="flex items-start gap-5">
@@ -14,7 +20,7 @@ export default function BlogAuthor() {
         />
         <div>
           <p className="text-[12px] font-bold uppercase tracking-widest text-neutral-400 mb-1">
-            Written by
+            {B.authorWrittenBy}
           </p>
           <Link
             href="https://www.roxanalafuente.com/?utm_source=linguae"
@@ -25,13 +31,10 @@ export default function BlogAuthor() {
             Roxana Lafuente
           </Link>
           <p className="text-[13px] font-semibold text-neutral-500 mt-0.5 mb-2">
-            Lingua-e&apos;s founder
+            {B.authorTitle}
           </p>
           <p className="text-[15px] text-neutral-600 leading-relaxed">
-            Roxana Lafuente is a software engineer with 8+ years of experience.
-            She has worked in 3 different countries: Argentina, Germany and the
-            Netherlands. She is enthusiastic about the intersection of tech,
-            languages and business.
+            {B.authorBio}
           </p>
         </div>
       </div>

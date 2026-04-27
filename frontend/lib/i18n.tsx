@@ -220,6 +220,10 @@ const en = {
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
     ctaButton: "Try Lingua-e for free",
+    authorWrittenBy: "Written by",
+    authorTitle: "Lingua-e's founder",
+    authorBio:
+      "Roxana Lafuente is a software engineer with 8+ years of experience. At the beginning of her career, even though she had already passed the First Certificate in English, she still froze every time she had to speak up in the daily standup. That was a gap nobody was fixing. After 2,000+ standups, she figured out what actually builds fluency: practice that looks like your real work. She built Lingua-e so other developers wouldn't have to take the long road to feel confident working in an international development environment.",
   },
   auth: {
     loginTitle: "Welcome back",
@@ -852,6 +856,10 @@ const es: Translations = {
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",
     ctaButton: "Prueba Lingua-e gratis",
+    authorWrittenBy: "Escrito por",
+    authorTitle: "Fundadora de Lingua-e",
+    authorBio:
+      "Roxana Lafuente es ingeniera de software con más de 8 años de experiencia. Al comienzo de su carrera, aunque ya había aprobado el First Certificate in English, se bloqueaba cada vez que tenía que hablar en el standup diario. Era un problema que nadie estaba resolviendo. Después de más de 2.000 standups, descubrió qué es lo que realmente construye la fluidez: practicar situaciones que se parecen a tu trabajo real. Creó Lingua-e para que otros developers no tuvieran que tomar el camino largo para sentirse seguros trabajando en un entorno de desarrollo internacional.",
   },
   auth: {
     loginTitle: "Bienvenido de vuelta",
