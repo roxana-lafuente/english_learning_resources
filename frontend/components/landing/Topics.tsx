@@ -9,29 +9,29 @@ const TOPIC_ICONS = [
   <svg key="chat" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
     <path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
   </svg>,
-  // Check circle — Code Reviews
-  <svg key="check" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+  // Code brackets — Talking about Code
+  <svg key="code" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+    <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
   </svg>,
-  // Pencil — Technical Writing
-  <svg key="pencil" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+  // Presentation screen — Sprint Review
+  <svg key="review" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z" />
   </svg>,
-  // Warning triangle — Incident Response
-  <svg key="warning" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+  // Calendar — Sprint Planning
+  <svg key="calendar" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+    <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
   </svg>,
-  // Person — Job Interviews
-  <svg key="person" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+  // Refresh arrows — Sprint Retrospective
+  <svg key="retro" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+    <path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z" />
   </svg>,
-  // Bar chart — Presenting to Stakeholders
-  <svg key="barchart" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
-    <path d="M4 9h4v11H4zm6-4h4v15h-4zm6 7h4v8h-4z" />
+  // Thumbs up — Feedback
+  <svg key="thumbsup" viewBox="0 0 24 24" fill="currentColor" width={32} height={32}>
+    <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" />
   </svg>,
 ];
 
-const TOPIC_LEVELS = ["A1 – B2", "B1 – B2", "B1 – B2", "B2", "B1 – B2", "B2"];
+const TOPIC_LEVELS = ["A1 – A2", "A1 – A2", "A1 – A2", "A2", "A2", "A2"];
 
 export default function Topics() {
   const T = useT();

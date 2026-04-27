@@ -77,7 +77,7 @@ const en = {
       {
         title: "Pick a topic that matters to you",
         description:
-          "Choose from paths like Daily Standup, Code Reviews, Technical Writing, Incident Response, and more. Your learning follows your actual work and English level.",
+          "Choose from paths like Daily Standup, Talking about Code, Sprint Review, Retrospective, and more. Your learning follows your actual work and English level.",
       },
       {
         title: "Practice with real exercises",
@@ -132,28 +132,29 @@ const en = {
           "Report progress, flag blockers, and sound fluent doing it.",
       },
       {
-        title: "Code Reviews",
+        title: "Talking about Code",
         description:
-          "Give and receive feedback clearly, professionally, and kindly.",
+          "Describe what your code does, explain your decisions, and walk teammates through your work.",
       },
       {
-        title: "Technical Writing",
+        title: "Sprint Review",
         description:
-          "Write documentation, PRs, and Slack messages people actually read.",
+          "Present completed work to your team and stakeholders with confidence.",
       },
       {
-        title: "Incident Response",
+        title: "Sprint Planning",
         description:
-          "Communicate calmly and clearly when everything is on fire.",
+          "Discuss tasks, estimate effort, and commit to sprint goals clearly.",
       },
       {
-        title: "Job Interviews",
+        title: "Sprint Retrospective",
         description:
-          "Answer technical and behavioural questions with confidence.",
+          "Share what went well, what did not, and how to improve as a team.",
       },
       {
-        title: "Presenting to Stakeholders",
-        description: "Explain technical decisions to non-technical audiences.",
+        title: "Feedback",
+        description:
+          "Give and receive constructive feedback clearly and professionally.",
       },
     ],
   },
@@ -708,7 +709,7 @@ const es: Translations = {
       {
         title: "Elige un tema que te importe",
         description:
-          "Elige entre rutas como Daily Standup, Code Reviews, Technical Writing, Respuesta a Incidentes y más. Tu aprendizaje sigue tu trabajo real, no el currículo de otra persona.",
+          "Elige entre rutas como Daily Standup, Talking about Code, Sprint Review, Retrospectiva y más. Tu aprendizaje sigue tu trabajo real, no el currículo de otra persona.",
       },
       {
         title: "Practica con ejercicios reales",
@@ -763,28 +764,29 @@ const es: Translations = {
           "Reporta el progreso, señala bloqueos y suena fluido haciéndolo.",
       },
       {
-        title: "Code Reviews",
+        title: "Talking about Code",
         description:
-          "Da y recibe feedback de forma clara, profesional y amable.",
+          "Describe lo que hace tu código, explica tus decisiones y guía a tus compañeros por tu trabajo.",
       },
       {
-        title: "Technical Writing",
+        title: "Sprint Review",
         description:
-          "Escribe documentación, PRs y mensajes de Slack que la gente realmente lea.",
+          "Presenta el trabajo completado a tu equipo y stakeholders con confianza.",
       },
       {
-        title: "Incident Response",
+        title: "Sprint Planning",
         description:
-          "Comunícate con calma y claridad cuando todo está en llamas.",
+          "Discute tareas, estima esfuerzo y compromete los objetivos del sprint con claridad.",
       },
       {
-        title: "Job Interviews",
+        title: "Sprint Retrospective",
         description:
-          "Responde preguntas técnicas y conductuales con confianza.",
+          "Comparte qué salió bien, qué no y cómo mejorar como equipo.",
       },
       {
-        title: "Presenting to Stakeholders",
-        description: "Explica decisiones técnicas a audiencias no técnicas.",
+        title: "Feedback",
+        description:
+          "Da y recibe feedback constructivo de forma clara y profesional.",
       },
     ],
   },
