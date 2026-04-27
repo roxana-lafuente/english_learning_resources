@@ -1,4 +1,5 @@
 from .anonymous_attempt import AnonymousAttempt
+from .level_test_exercise import EnglishLevelTestExercise
 from .attempt import Attempt
 from .base import Base
 from .feedback import Feedback
@@ -34,6 +35,7 @@ __all__ = [
     "TranslationField",
     "UserProgress",
     "AnonymousAttempt",
+    "EnglishLevelTestExercise",
     "Attempt",
     "Feedback",
     "Referral",
