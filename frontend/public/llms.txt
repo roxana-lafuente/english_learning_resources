@@ -1,0 +1,33 @@
+# Lingua-e
+
+> Lingua-e is an English learning app for software developers. It teaches real communication skills for standups, code reviews, sprint ceremonies, and technical discussions — not generic English.
+
+## What Lingua-e offers
+
+- CEFR-aligned lessons from A1 to A2 (B1/B2 coming)
+- Topics built around real developer situations: daily standups, sprint planning, sprint review, retrospectives, feedback conversations, and talking about code
+- Exercise types: multiple choice, fill in the gap, error correction, listening, reading comprehension, and speaking
+- Instant feedback with explanations
+- Progress tracking, streaks, and a leaderboard
+- Free A1 tier; Pro plan for full A1-A2 access
+
+## Reference pages
+
+- /cefr — CEFR levels explained with developer context (A1 to C2)
+- /scrum — Every Scrum ceremony vocabulary and phrases in English
+- /verb-tenses — The seven most important English verb tenses for developers
+- /coding-acronyms — Common software team acronyms: WIP, LGTM, AFK, TBD, and more
+- /phrasal-verbs — Developer phrasal verbs: set up, roll back, hand off, check in
+- /idioms — Tech team idioms: boil the ocean, low hanging fruit, move the needle
+- /ai-vocabulary — AI/ML glossary for developers: LLM, RAG, hallucination, fine-tuning
+- /talking-about-code — How to explain and discuss code in English
+- /english-for-developers-level-test — Free English level test for developers (A1-B2+)
+
+## Pricing
+
+- Free plan: A1 exercises, limited content, no credit card required
+- Pro plan: $25/month or $10/month billed yearly — full A1-A2 access, unlimited exercises, progress tracking
+
+## Target audience
+
+Spanish-speaking software developers who understand some English but struggle to speak or communicate clearly in professional settings.

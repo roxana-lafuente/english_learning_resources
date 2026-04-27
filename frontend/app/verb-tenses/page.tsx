@@ -14,6 +14,27 @@ export const metadata: Metadata = {
   },
 };
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "English Verb Tenses for Developers: Real Examples from Standups and Code Reviews",
+  description:
+    "The seven most important English verb tenses explained with real developer examples: standups, code reviews, retrospectives, and more.",
+  url: "https://lingua-e.com/verb-tenses",
+  datePublished: "2024-01-01",
+  dateModified: "2026-04-27",
+  author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+};
+
 export default function VerbTensesPage() {
-  return <VerbTensesContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <VerbTensesContent />
+    </>
+  );
 }

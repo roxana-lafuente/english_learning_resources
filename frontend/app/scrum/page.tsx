@@ -14,6 +14,27 @@ export const metadata: Metadata = {
   },
 };
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Scrum Meetings in English: Vocabulary and Phrases for Developers",
+  description:
+    "A practical guide to every Scrum ceremony in English: daily standup, sprint planning, sprint review, retrospective, and backlog refinement. Vocabulary, phrases, and tips for developers.",
+  url: "https://lingua-e.com/scrum",
+  datePublished: "2024-01-01",
+  dateModified: "2026-04-27",
+  author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+};
+
 export default function ScrumPage() {
-  return <ScrumContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <ScrumContent />
+    </>
+  );
 }

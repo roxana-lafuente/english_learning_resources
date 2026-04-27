@@ -14,6 +14,27 @@ export const metadata: Metadata = {
   },
 };
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Phrasal Verbs for Developers: set up, roll back, hand off, and more",
+  description:
+    "The most common phrasal verbs used in tech and development work: set up, roll back, hand off, check in, and many more. Meanings and real examples from standups, code reviews, and project work.",
+  url: "https://lingua-e.com/phrasal-verbs",
+  datePublished: "2024-01-01",
+  dateModified: "2026-04-27",
+  author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+};
+
 export default function PhrasalVerbsPage() {
-  return <PhrasalVerbsContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <PhrasalVerbsContent />
+    </>
+  );
 }

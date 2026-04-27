@@ -59,9 +59,9 @@ def get_level_exercises(
         exercises=[
             LevelTestExerciseOut(
                 id=str(e.id),
-                level=e.level.value,
+                level=e.level.value if hasattr(e.level, "value") else e.level,
                 order_index=e.order_index,
-                type=e.type.value,
+                type=e.type.value if hasattr(e.type, "value") else e.type,
                 question=e.question,
                 content=e.content,
                 correct_answer=e.correct_answer,

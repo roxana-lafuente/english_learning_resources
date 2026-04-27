@@ -14,6 +14,27 @@ export const metadata: Metadata = {
   },
 };
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "How to Talk About Code in English: Verbs, Patterns, and Phrases for Developers",
+  description:
+    "Learn how to explain, present, and discuss code in English: the verbs developers use to describe what code does, sentence patterns for walkthroughs, and phrases for code reviews and pair programming.",
+  url: "https://lingua-e.com/talking-about-code",
+  datePublished: "2024-01-01",
+  dateModified: "2026-04-27",
+  author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+};
+
 export default function TalkingAboutCodePage() {
-  return <TalkingAboutCodeContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <TalkingAboutCodeContent />
+    </>
+  );
 }
