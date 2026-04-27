@@ -134,6 +134,10 @@ export default function TopicsPage() {
         return r.json();
       })
       .then((data) => {
+        if (!data.user_level) {
+          router.replace("/english-for-developers-level-test");
+          return;
+        }
         setTopics(data.topics);
         setUpcomingTopics(data.upcoming_topics ?? []);
         setSubscriptionStatus(data.user_subscription_status ?? "free");

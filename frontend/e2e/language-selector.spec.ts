@@ -22,7 +22,7 @@ async function mockLoggedInApis(page: Page) {
     })
   );
   await page.route("**/api/v1/topics", (route) =>
-    route.fulfill({ json: { topics: [], upcoming_topics: [] } })
+    route.fulfill({ json: { topics: [], upcoming_topics: [], user_level: "A1" } })
   );
 }
 

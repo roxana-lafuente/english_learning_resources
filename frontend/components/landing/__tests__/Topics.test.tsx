@@ -4,11 +4,11 @@ import Topics from "../Topics";
 
 const EXPECTED_TOPICS = [
   "Daily Standup",
-  "Code Reviews",
-  "Technical Writing",
-  "Incident Response",
-  "Job Interviews",
-  "Presenting to Stakeholders",
+  "Talking about Code",
+  "Sprint Review",
+  "Sprint Planning",
+  "Sprint Retrospective",
+  "Feedback",
 ];
 
 describe("Topics", () => {
@@ -28,10 +28,9 @@ describe("Topics", () => {
 
   it("renders CEFR level badges for each topic", () => {
     render(<Topics />);
-    expect(screen.getByText("A1 – B2")).toBeInTheDocument();
-    // B1 – B2 appears on three topics (Code Reviews, Technical Writing, Job Interviews)
-    expect(screen.getAllByText("B1 – B2")).toHaveLength(3);
-    // B2 appears on two topics (Incident Response, Presenting to Stakeholders)
-    expect(screen.getAllByText("B2")).toHaveLength(2);
+    // A1 – A2 appears on the first three topics
+    expect(screen.getAllByText("A1 – A2")).toHaveLength(3);
+    // A2 appears on the last three topics
+    expect(screen.getAllByText("A2")).toHaveLength(3);
   });
 });

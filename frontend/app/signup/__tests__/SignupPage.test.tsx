@@ -195,7 +195,7 @@ describe("SignupPage", () => {
       );
     });
 
-    it("successful signup signs in automatically and redirects to /learn", async () => {
+    it("successful signup signs in automatically and redirects to /onboarding", async () => {
       mockRegisterResponse(201, {
         access_token: "tok",
         user: { id: "1", email: "new@example.com", subscription_status: "free" },
@@ -215,7 +215,7 @@ describe("SignupPage", () => {
           password: "password123",
           redirect: false,
         });
-        expect(mockPush).toHaveBeenCalledWith("/learn");
+        expect(mockPush).toHaveBeenCalledWith("/onboarding");
       });
     });
 

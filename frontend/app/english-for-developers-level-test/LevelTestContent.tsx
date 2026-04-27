@@ -1,15 +1,22 @@
 "use client";
 
+import Footer from "@/components/layout/Footer";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  LEVEL_UP,
+  LEVEL_DOWN,
+  STREAK_TO_ADVANCE,
+  MAX_QUESTIONS,
+  computeResult,
+} from "./algorithm";
+import type { TestLevel, ResultLevel } from "./algorithm";
 
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
 
-type TestLevel = "A1" | "A2" | "B1" | "B2";
-type ResultLevel = "A1" | "A2" | "B1" | "B2" | "C1+";
 type Phase = "intro" | "loading" | "testing" | "result";
 
 interface Choice {
@@ -27,35 +34,147 @@ interface Exercise {
   explanation?: string;
 }
 
+interface PendingFeedback {
+  correct: boolean;
+  correctAnswer: string;
+  explanation?: string;
+  nextAction:
+    | { type: "exercise"; exercise: Exercise }
+    | { type: "terminate"; result: ResultLevel };
+}
+
 // ---------------------------------------------------------------------------
 // Algorithm
 // ---------------------------------------------------------------------------
 
-const PASS_THRESHOLD = 4;
-const AUTO_CORRECT_TYPES = new Set(["listen_and_repeat", "read_aloud"]);
+const LEVELS: TestLevel[] = ["A1", "A2", "B1", "B2"];
+const AUTO_CORRECT_TYPES = new Set(["read_aloud"]);
 
-type NextAction = { nextLevel: TestLevel } | { result: ResultLevel };
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
-function getNextAction(level: TestLevel, passed: boolean): NextAction {
-  if (level === "A2") return passed ? { nextLevel: "B1" } : { nextLevel: "A1" };
-  if (level === "B1") return passed ? { nextLevel: "B2" } : { result: "B1" };
-  if (level === "A1") return passed ? { result: "A2" } : { result: "A1" };
-  // B2
-  return passed ? { result: "C1+" } : { result: "B2" };
+const CONTRACTIONS: Record<string, string> = {
+  "don't": "do not", "doesn't": "does not", "didn't": "did not",
+  "isn't": "is not", "aren't": "are not", "wasn't": "was not",
+  "weren't": "were not", "can't": "cannot", "couldn't": "could not",
+  "won't": "will not", "wouldn't": "would not", "shouldn't": "should not",
+  "hasn't": "has not", "haven't": "have not", "hadn't": "had not",
+  "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is",
+  "it's": "it is", "we're": "we are", "they're": "they are",
+  "that's": "that is", "there's": "there is", "what's": "what is",
+  "i've": "i have", "you've": "you have", "we've": "we have",
+  "they've": "they have", "i'll": "i will", "you'll": "you will",
+  "he'll": "he will", "she'll": "she will", "we'll": "we will",
+  "they'll": "they will", "i'd": "i would", "you'd": "you would",
+  "he'd": "he would", "she'd": "she would", "we'd": "we would",
+  "they'd": "they would",
+};
+
+const CONTRACTION_RE = new RegExp(
+  "\\b(" + Object.keys(CONTRACTIONS).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b",
+  "g"
+);
+
+function normalise(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(CONTRACTION_RE, (m) => CONTRACTIONS[m] ?? m)
+    .replace(/[^\w\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function similarityRatio(a: string, b: string): number {
+  if (a === b) return 1;
+  const longer = a.length > b.length ? a : b;
+  const shorter = a.length > b.length ? b : a;
+  if (longer.length === 0) return 1;
+  let matches = 0;
+  const used = new Array(longer.length).fill(false);
+  for (let i = 0; i < shorter.length; i++) {
+    const start = Math.max(0, i - 2);
+    const end = Math.min(longer.length, i + 3);
+    for (let j = start; j < end; j++) {
+      if (!used[j] && shorter[i] === longer[j]) {
+        matches++;
+        used[j] = true;
+        break;
+      }
+    }
+  }
+  return (2 * matches) / (a.length + b.length);
 }
 
 function gradeAnswer(exercise: Exercise, answer: string): boolean {
   if (AUTO_CORRECT_TYPES.has(exercise.type)) return true;
-  const correct = (exercise.correct_answer ?? "").trim().toLowerCase();
-  return answer.trim().toLowerCase() === correct;
+  const correct = normalise(exercise.correct_answer ?? exercise.question ?? "");
+  const given = normalise(answer);
+  if (given === correct) return true;
+  // For listen exercises, accept fuzzy match (≥85% similar) to tolerate minor typos
+  if (exercise.type === "listen_and_type" || exercise.type === "listen_and_repeat") {
+    return similarityRatio(given, correct) >= 0.85;
+  }
+  return false;
 }
 
 // ---------------------------------------------------------------------------
-// Sub-components
+// Audio
+// ---------------------------------------------------------------------------
+
+function AudioButton({ text }: { text: string }) {
+  const [playing, setPlaying] = useState(false);
+
+  function play() {
+    if (typeof window === "undefined" || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = "en-US";
+    utt.rate = 0.9;
+    utt.onend = () => setPlaying(false);
+    utt.onerror = () => setPlaying(false);
+    setPlaying(true);
+    window.speechSynthesis.speak(utt);
+  }
+
+  return (
+    <button
+      onClick={play}
+      disabled={playing}
+      className="flex items-center gap-2 rounded-xl bg-[rgb(255,239,234)] border-2 border-[#f8d7cc] px-5 py-3 text-[rgb(255,55,1)] font-semibold text-[15px] hover:bg-[rgb(255,55,1)] hover:text-white hover:border-[rgb(255,55,1)] transition-all duration-150 disabled:opacity-60"
+    >
+      <svg
+        width={20}
+        height={20}
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className="shrink-0"
+      >
+        {playing ? (
+          <>
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </>
+        ) : (
+          <path d="M8 5v14l11-7z" />
+        )}
+      </svg>
+      {playing ? "Playing…" : "Play audio"}
+    </button>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// UI helpers
 // ---------------------------------------------------------------------------
 
 function ProgressBar({ current, total }: { current: number; total: number }) {
-  const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+  const pct = total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
   return (
     <div className="w-full bg-[#f8d7cc] rounded-full h-2">
       <div
@@ -63,14 +182,6 @@ function ProgressBar({ current, total }: { current: number; total: number }) {
         style={{ width: `${pct}%` }}
       />
     </div>
-  );
-}
-
-function LevelBadge({ level }: { level: TestLevel }) {
-  return (
-    <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[rgb(255,239,234)] text-[rgb(255,55,1)]">
-      {level}
-    </span>
   );
 }
 
@@ -162,7 +273,6 @@ function MultipleChoiceExercise({
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
-
   const choices = exercise.options?.choices ?? [];
   const correctKey = exercise.correct_answer ?? "";
 
@@ -211,7 +321,6 @@ function ReadingExercise({
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
-
   const choices = exercise.options?.choices ?? [];
   const correctKey = exercise.correct_answer ?? "";
 
@@ -316,7 +425,117 @@ function TextInputExercise({
   );
 }
 
-function AutoCorrectExercise({
+function ListenAndTypeExercise({
+  exercise,
+  onAnswer,
+}: {
+  exercise: Exercise;
+  onAnswer: (correct: boolean) => void;
+}) {
+  const [value, setValue] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  function submit() {
+    if (!value.trim() || submitted) return;
+    setSubmitted(true);
+    onAnswer(gradeAnswer(exercise, value));
+  }
+
+  return (
+    <div>
+      <p className="text-[14px] font-semibold text-neutral-500 uppercase tracking-wide mb-4">
+        Listen and type what you hear
+      </p>
+      <div className="mb-6">
+        <AudioButton text={exercise.question} />
+      </div>
+      <textarea
+        ref={inputRef}
+        placeholder="Type what you hear…"
+        className="w-full rounded-xl border-2 border-[#f8d7cc] px-4 py-3 text-[16px] text-neutral-800 resize-none focus:outline-none focus:border-[rgb(255,55,1)] transition-colors placeholder:text-neutral-300"
+        rows={2}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        disabled={submitted}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            submit();
+          }
+        }}
+      />
+      <button
+        onClick={submit}
+        disabled={!value.trim() || submitted}
+        className="mt-3 rounded-xl bg-[rgb(255,55,1)] px-8 py-3 text-[16px] font-bold text-white disabled:opacity-40 hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
+      >
+        Submit
+      </button>
+    </div>
+  );
+}
+
+function ListenAndRepeatExercise({
+  exercise,
+  onAnswer,
+}: {
+  exercise: Exercise;
+  onAnswer: (correct: boolean) => void;
+}) {
+  const [value, setValue] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  function submit() {
+    if (!value.trim() || submitted) return;
+    setSubmitted(true);
+    onAnswer(gradeAnswer(exercise, value));
+  }
+
+  return (
+    <div>
+      <p className="text-[14px] font-semibold text-neutral-500 uppercase tracking-wide mb-4">
+        Listen and type what you hear
+      </p>
+      <div className="mb-6">
+        <AudioButton text={exercise.question} />
+      </div>
+      <textarea
+        ref={inputRef}
+        placeholder="Type what you hear…"
+        className="w-full rounded-xl border-2 border-[#f8d7cc] px-4 py-3 text-[16px] text-neutral-800 resize-none focus:outline-none focus:border-[rgb(255,55,1)] transition-colors placeholder:text-neutral-300"
+        rows={2}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        disabled={submitted}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            submit();
+          }
+        }}
+      />
+      <button
+        onClick={submit}
+        disabled={!value.trim() || submitted}
+        className="mt-3 rounded-xl bg-[rgb(255,55,1)] px-8 py-3 text-[16px] font-bold text-white disabled:opacity-40 hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
+      >
+        Submit
+      </button>
+    </div>
+  );
+}
+
+function ReadAloudExercise({
   exercise,
   onAnswer,
 }: {
@@ -324,13 +543,11 @@ function AutoCorrectExercise({
   onAnswer: (correct: boolean) => void;
 }) {
   const [done, setDone] = useState(false);
-  const label =
-    exercise.type === "read_aloud" ? "Read aloud:" : "Read this carefully:";
 
   return (
     <div>
-      <p className="text-[14px] font-semibold text-neutral-500 uppercase tracking-wide mb-3">
-        {label}
+      <p className="text-[14px] font-semibold text-neutral-500 uppercase tracking-wide mb-4">
+        Read aloud
       </p>
       <div className="bg-[rgb(255,239,234)] rounded-2xl px-6 py-5 mb-6">
         <p className="text-[20px] font-semibold text-neutral-800 leading-relaxed italic">
@@ -363,18 +580,21 @@ function ExerciseCard({
   exercise: Exercise;
   onAnswer: (correct: boolean) => void;
 }) {
-  if (AUTO_CORRECT_TYPES.has(exercise.type)) {
-    return <AutoCorrectExercise exercise={exercise} onAnswer={onAnswer} />;
+  if (exercise.type === "listen_and_repeat") {
+    return <ListenAndRepeatExercise exercise={exercise} onAnswer={onAnswer} />;
   }
-
+  if (exercise.type === "read_aloud") {
+    return <ReadAloudExercise exercise={exercise} onAnswer={onAnswer} />;
+  }
+  if (exercise.type === "listen_and_type") {
+    return <ListenAndTypeExercise exercise={exercise} onAnswer={onAnswer} />;
+  }
   if (exercise.type === "multiple_choice") {
     return <MultipleChoiceExercise exercise={exercise} onAnswer={onAnswer} />;
   }
-
   if (exercise.type === "reading") {
     return <ReadingExercise exercise={exercise} onAnswer={onAnswer} />;
   }
-
   if (exercise.type === "error_correction") {
     return (
       <TextInputExercise
@@ -385,17 +605,6 @@ function ExerciseCard({
       />
     );
   }
-
-  if (exercise.type === "listen_and_type") {
-    return (
-      <TextInputExercise
-        exercise={exercise}
-        onAnswer={onAnswer}
-        instructionOverride="Type the following sentence:"
-      />
-    );
-  }
-
   // fill_gap and anything else
   return (
     <TextInputExercise
@@ -412,13 +621,7 @@ function ExerciseCard({
 
 const RESULT_CONFIG: Record<
   ResultLevel,
-  {
-    heading: string;
-    body: string;
-    ctaLabel: string;
-    ctaHref: string;
-    isWarning?: boolean;
-  }
+  { heading: string; body: string; ctaLabel: string; ctaHref: string; isWarning?: boolean }
 > = {
   A1: {
     heading: "Your level is A1",
@@ -448,7 +651,7 @@ const RESULT_CONFIG: Record<
   },
   "C1+": {
     heading: "Your English is above C1",
-    body: "That is an outstanding level! We do not offer C1+ content yet, but kudos for reaching such a high level of English. We hope to have something for you in the future.",
+    body: "Outstanding level! We do not offer C1+ content yet, but kudos for reaching such a high level. We hope to have something for you in the future.",
     ctaLabel: "Explore what we offer",
     ctaHref: "/",
     isWarning: true,
@@ -459,13 +662,14 @@ function ResultScreen({
   result,
   saved,
   isLoggedIn,
+  onComplete,
 }: {
   result: ResultLevel;
   saved: boolean;
   isLoggedIn: boolean;
+  onComplete?: (level: ResultLevel) => void;
 }) {
   const cfg = RESULT_CONFIG[result];
-
   return (
     <div className="text-center max-w-lg mx-auto">
       <div className="text-6xl mb-4">
@@ -477,28 +681,49 @@ function ResultScreen({
       <p className="text-[17px] text-neutral-600 leading-relaxed mb-6">
         {cfg.body}
       </p>
-      {isLoggedIn && saved && (
-        <p className="text-[14px] text-green-700 font-medium mb-5">
-          Your level has been saved to your account.
-        </p>
+      {onComplete ? (
+        <>
+          {saved ? (
+            <p className="text-[14px] text-green-700 font-medium mb-5">
+              Your level has been saved to your account.
+            </p>
+          ) : (
+            <p className="text-[14px] text-neutral-500 mb-5">Saving your level…</p>
+          )}
+          <button
+            onClick={() => onComplete(result)}
+            disabled={!saved}
+            className="rounded-xl bg-[rgb(255,55,1)] px-8 py-3.5 text-[16px] font-bold text-white hover:scale-[1.03] active:scale-[0.97] transition-all duration-150 disabled:opacity-50"
+          >
+            Start learning
+          </button>
+        </>
+      ) : (
+        <>
+          {isLoggedIn && saved && (
+            <p className="text-[14px] text-green-700 font-medium mb-5">
+              Your level has been saved to your account.
+            </p>
+          )}
+          {isLoggedIn && !saved && (
+            <p className="text-[14px] text-neutral-500 mb-5">Saving your level…</p>
+          )}
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              href={isLoggedIn ? "/learn" : cfg.ctaHref}
+              className="rounded-xl bg-[rgb(255,55,1)] px-8 py-3.5 text-[16px] font-bold text-white hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
+            >
+              {isLoggedIn ? "Go to my lessons" : cfg.ctaLabel}
+            </Link>
+            <button
+              onClick={() => window.location.reload()}
+              className="rounded-xl border-2 border-[rgb(255,55,1)] px-8 py-3.5 text-[16px] font-bold text-[rgb(255,55,1)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
+            >
+              Retake the test
+            </button>
+          </div>
+        </>
       )}
-      {isLoggedIn && !saved && (
-        <p className="text-[14px] text-neutral-500 mb-5">Saving your level…</p>
-      )}
-      <div className="flex flex-col sm:flex-row gap-3 justify-center">
-        <Link
-          href={isLoggedIn ? "/learn" : cfg.ctaHref}
-          className="rounded-xl bg-[rgb(255,55,1)] px-8 py-3.5 text-[16px] font-bold text-white hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
-        >
-          {isLoggedIn ? "Go to my lessons" : cfg.ctaLabel}
-        </Link>
-        <button
-          onClick={() => window.location.reload()}
-          className="rounded-xl border-2 border-[rgb(255,55,1)] px-8 py-3.5 text-[16px] font-bold text-[rgb(255,55,1)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
-        >
-          Retake the test
-        </button>
-      </div>
     </div>
   );
 }
@@ -507,51 +732,57 @@ function ResultScreen({
 // Main component
 // ---------------------------------------------------------------------------
 
-export default function LevelTestContent() {
+type AlgStats = Record<TestLevel, { c: number; t: number }>;
+type ExercisePools = Record<TestLevel, Exercise[]>;
+type Pointers = Record<TestLevel, number>;
+
+export default function LevelTestContent({
+  skipIntro = false,
+  onComplete,
+}: {
+  skipIntro?: boolean;
+  onComplete?: (level: ResultLevel) => void;
+} = {}) {
   const { data: session } = useSession();
-  const [phase, setPhase] = useState<Phase>("intro");
-  const [currentLevel, setCurrentLevel] = useState<TestLevel>("A2");
-  const [exercises, setExercises] = useState<Exercise[]>([]);
-  const [exerciseIndex, setExerciseIndex] = useState(0);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [phase, setPhase] = useState<Phase>(skipIntro ? "loading" : "intro");
+  const [exercise, setExercise] = useState<Exercise | null>(null);
   const [totalAnswered, setTotalAnswered] = useState(0);
   const [result, setResult] = useState<ResultLevel | null>(null);
   const [resultSaved, setResultSaved] = useState(false);
-  // pending answer waiting for the Continue button (non-auto exercises)
-  const [pendingFeedback, setPendingFeedback] = useState<{
-    correct: boolean;
-    correctAnswer: string;
-    explanation?: string;
-  } | null>(null);
+  const [pending, setPending] = useState<PendingFeedback | null>(null);
 
-  const apiUrl =
-    process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+  // Algorithm state in refs to avoid stale closures in handlers
+  const currentLevel = useRef<TestLevel>("A2");
+  const streak = useRef(0);
+  const totalRef = useRef(0);
+  const stats = useRef<AlgStats>({
+    A1: { c: 0, t: 0 },
+    A2: { c: 0, t: 0 },
+    B1: { c: 0, t: 0 },
+    B2: { c: 0, t: 0 },
+  });
+  const pools = useRef<ExercisePools>({ A1: [], A2: [], B1: [], B2: [] });
+  const ptrs = useRef<Pointers>({ A1: 0, A2: 0, B1: 0, B2: 0 });
 
-  const fetchExercises = useCallback(
-    async (level: TestLevel) => {
-      setPhase("loading");
-      setExerciseIndex(0);
-      setCorrectCount(0);
-      setPendingFeedback(null);
-      try {
-        const res = await fetch(
-          `${apiUrl}/api/v1/level-test/exercises/${level}`
-        );
-        const data = await res.json();
-        setExercises(data.exercises ?? []);
-        setCurrentLevel(level);
-        setPhase("testing");
-      } catch {
-        setPhase("intro");
-      }
-    },
-    [apiUrl]
-  );
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+  // When skipIntro is true, kick off the test immediately on mount
+  useEffect(() => {
+    if (skipIntro) startTest();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function nextExercise(level: TestLevel): Exercise {
+    const pool = pools.current[level];
+    const idx = ptrs.current[level] % pool.length;
+    ptrs.current[level]++;
+    return pool[idx];
+  }
 
   const saveResult = useCallback(
     async (level: ResultLevel) => {
       if (!session?.accessToken) return;
-      const storedLevel = level === "C1+" ? "C1" : level;
+      const stored = level === "C1+" ? "C1" : level;
       try {
         await fetch(`${apiUrl}/api/v1/level-test/result`, {
           method: "POST",
@@ -559,61 +790,141 @@ export default function LevelTestContent() {
             "Content-Type": "application/json",
             Authorization: `Bearer ${session.accessToken}`,
           },
-          body: JSON.stringify({ level: storedLevel }),
+          body: JSON.stringify({ level: stored }),
         });
         setResultSaved(true);
       } catch {
-        // silent — not critical
+        // silent
       }
     },
     [session, apiUrl]
   );
 
-  function finishLevel(finalCorrectCount: number) {
-    const passed = finalCorrectCount >= PASS_THRESHOLD;
-    const next = getNextAction(currentLevel, passed);
-    if ("result" in next) {
-      setResult(next.result);
-      setPhase("result");
-      saveResult(next.result);
-    } else {
-      fetchExercises(next.nextLevel);
-    }
+  function finalize(r: ResultLevel) {
+    setResult(r);
+    setPhase("result");
+    saveResult(r);
   }
 
-  function handleAnswer(correct: boolean) {
-    const exercise = exercises[exerciseIndex];
-    const isAutoCorrect = AUTO_CORRECT_TYPES.has(exercise.type);
-    const newCorrectCount = correct ? correctCount + 1 : correctCount;
-    const newTotal = totalAnswered + 1;
-    setTotalAnswered(newTotal);
+  function handleAnswer(wasCorrect: boolean) {
+    const level = currentLevel.current;
 
-    if (isAutoCorrect) {
-      // Auto-correct: advance immediately (no feedback step needed)
-      setCorrectCount(newCorrectCount);
-      if (exerciseIndex < exercises.length - 1) {
-        setExerciseIndex((i) => i + 1);
+    // Update stats
+    stats.current[level].t++;
+    if (wasCorrect) stats.current[level].c++;
+    totalRef.current++;
+    setTotalAnswered(totalRef.current);
+
+    // Update streak and compute next level
+    let nextLevel: TestLevel = level;
+    let terminated = false;
+    let termResult: ResultLevel | null = null;
+
+    if (wasCorrect) {
+      streak.current++;
+      if (streak.current >= STREAK_TO_ADVANCE) {
+        streak.current = 0;
+        const up = LEVEL_UP[level];
+        if (!up) {
+          // Already at B2 and passed — C1+
+          terminated = true;
+          termResult = "C1+";
+        } else {
+          nextLevel = up;
+        }
+      }
+    } else {
+      streak.current = 0;
+      const down = LEVEL_DOWN[level];
+      if (!down) {
+        // Already at A1 and failed
+        terminated = true;
+        termResult = computeResult(stats.current, level);
       } else {
-        finishLevel(newCorrectCount);
+        nextLevel = down;
+      }
+    }
+
+    if (!terminated && totalRef.current >= MAX_QUESTIONS) {
+      terminated = true;
+      termResult = computeResult(stats.current, nextLevel);
+    }
+
+    currentLevel.current = nextLevel;
+
+    const isAuto = AUTO_CORRECT_TYPES.has(exercise!.type);
+
+    if (terminated) {
+      if (isAuto) {
+        finalize(termResult!);
+      } else {
+        setPending({
+          correct: wasCorrect,
+          correctAnswer: exercise!.correct_answer ?? "",
+          explanation: exercise!.explanation,
+          nextAction: { type: "terminate", result: termResult! },
+        });
       }
       return;
     }
 
-    // Show feedback and wait for Continue
-    setCorrectCount(newCorrectCount);
-    setPendingFeedback({
-      correct,
-      correctAnswer: exercise.correct_answer ?? "",
-      explanation: exercise.explanation,
-    });
+    const next = nextExercise(nextLevel);
+
+    if (isAuto) {
+      setExercise(next);
+    } else {
+      setPending({
+        correct: wasCorrect,
+        correctAnswer: exercise!.correct_answer ?? "",
+        explanation: exercise!.explanation,
+        nextAction: { type: "exercise", exercise: next },
+      });
+    }
   }
 
   function handleContinue() {
-    setPendingFeedback(null);
-    if (exerciseIndex < exercises.length - 1) {
-      setExerciseIndex((i) => i + 1);
+    if (!pending) return;
+    const action = pending.nextAction;
+    setPending(null);
+    if (action.type === "exercise") {
+      setExercise(action.exercise);
     } else {
-      finishLevel(correctCount);
+      finalize(action.result);
+    }
+  }
+
+  async function startTest() {
+    setPhase("loading");
+    try {
+      const responses = await Promise.all(
+        LEVELS.map((l) =>
+          fetch(`${apiUrl}/api/v1/level-test/exercises/${l}`).then((r) =>
+            r.json()
+          )
+        )
+      );
+      LEVELS.forEach((l, i) => {
+        pools.current[l] = shuffle(responses[i].exercises ?? []);
+        ptrs.current[l] = 0;
+      });
+      // Reset algorithm state
+      currentLevel.current = "A2";
+      streak.current = 0;
+      totalRef.current = 0;
+      stats.current = {
+        A1: { c: 0, t: 0 },
+        A2: { c: 0, t: 0 },
+        B1: { c: 0, t: 0 },
+        B2: { c: 0, t: 0 },
+      };
+      setTotalAnswered(0);
+      setPending(null);
+
+      const first = nextExercise("A2");
+      setExercise(first);
+      setPhase("testing");
+    } catch {
+      setPhase("intro");
     }
   }
 
@@ -633,16 +944,16 @@ export default function LevelTestContent() {
             <span className="text-[rgb(255,55,1)]">English level</span>
           </h1>
           <p className="text-[17px] text-neutral-600 leading-relaxed mb-3">
-            Answer 10 questions built around real developer situations. We will
-            pinpoint exactly where your English is right now.
+            Answer questions built around real developer situations. The test
+            adapts to your level as you go.
           </p>
           <ul className="text-[15px] text-neutral-500 mb-8 space-y-1">
-            <li>10 questions, about 3 minutes</li>
+            <li>About 10 to 15 questions</li>
             <li>No sign-up required</li>
             <li>Built for software developers</li>
           </ul>
           <button
-            onClick={() => fetchExercises("A2")}
+            onClick={startTest}
             className="rounded-xl bg-[rgb(255,55,1)] px-10 py-4 text-[18px] font-bold text-white shadow-md hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
           >
             Start the test
@@ -662,56 +973,51 @@ export default function LevelTestContent() {
 
   if (phase === "result" && result) {
     return (
-      <main className="min-h-screen bg-[#f8f5f0] flex items-center justify-center px-6 py-20">
-        <ResultScreen
-          result={result}
-          saved={resultSaved}
-          isLoggedIn={!!session}
-        />
-      </main>
+      <>
+        <main className="min-h-screen bg-[#f8f5f0] flex items-center justify-center px-6 py-20">
+          <ResultScreen
+            result={result}
+            saved={resultSaved}
+            isLoggedIn={!!session}
+            onComplete={onComplete}
+          />
+        </main>
+        {!onComplete && <Footer />}
+      </>
     );
   }
 
-  const exercise = exercises[exerciseIndex];
   if (!exercise) return null;
-
-  const questionNumber = totalAnswered + 1;
-  const levelQuestionNumber = exerciseIndex + 1;
 
   return (
     <main className="min-h-screen bg-[#f8f5f0] px-6 py-10">
       <div className="max-w-2xl mx-auto">
-        {/* Header row */}
+        {/* Progress */}
         <div className="flex items-center justify-between mb-3">
-          <LevelBadge level={currentLevel} />
           <span className="text-[14px] text-neutral-500">
-            Question {levelQuestionNumber} / {exercises.length}
+            Question {totalAnswered + 1}
           </span>
         </div>
-        <ProgressBar current={levelQuestionNumber - 1} total={exercises.length} />
-
-        {/* Answered count */}
-        <p className="text-[13px] text-neutral-400 mt-2 mb-8">
-          {totalAnswered} question{totalAnswered !== 1 ? "s" : ""} answered so
-          far
-        </p>
+        <ProgressBar current={totalAnswered} total={MAX_QUESTIONS} />
+        <div className="mt-8" />
 
         {/* Exercise card */}
         <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-7 sm:p-10">
           <p className="text-[12px] font-bold uppercase tracking-widest text-[rgb(255,55,1)] mb-4">
-            {EXERCISE_TYPE_LABELS[exercise.type] ?? exercise.type.replace(/_/g, " ")}
+            {EXERCISE_TYPE_LABELS[exercise.type] ??
+              exercise.type.replace(/_/g, " ")}
           </p>
 
-          {pendingFeedback ? (
+          {pending ? (
             <FeedbackBlock
-              correct={pendingFeedback.correct}
-              correctAnswer={pendingFeedback.correctAnswer}
-              explanation={pendingFeedback.explanation}
+              correct={pending.correct}
+              correctAnswer={pending.correctAnswer}
+              explanation={pending.explanation}
               onContinue={handleContinue}
             />
           ) : (
             <ExerciseCard
-              key={`${exercise.id}-${questionNumber}`}
+              key={`${exercise.id}-${totalAnswered}`}
               exercise={exercise}
               onAnswer={handleAnswer}
             />

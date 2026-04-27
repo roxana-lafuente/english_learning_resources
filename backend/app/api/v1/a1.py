@@ -265,7 +265,7 @@ def submit_a1_answer(
         uuid.UUID(body.session_id)
     except ValueError:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="session_id must be a valid UUID string",
         )
 

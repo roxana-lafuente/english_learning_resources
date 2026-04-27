@@ -164,6 +164,20 @@ class TestRegister:
         assert response.status_code == 201
         assert response.json()["user"]["native_language"] is None
 
+    def test_register_level_is_null_so_onboarding_is_shown(
+        self, auth_client: TestClient
+    ) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "levelcheck@example.com",
+                "password": "pass1234",
+                "name": "Test",
+            },
+        )
+        assert response.status_code == 201
+        assert response.json()["user"]["level"] is None
+
 
 # ---------------------------------------------------------------------------
 # POST /api/v1/auth/login
@@ -456,6 +470,20 @@ class TestOAuthSignIn:
         )
         assert response.status_code == 200
         assert response.json()["user"]["native_language"] is None
+
+    def test_new_oauth_user_level_is_null_so_onboarding_is_shown(
+        self, auth_client: TestClient
+    ) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-levelcheck",
+                "email": "oauthlevel@example.com",
+            },
+        )
+        assert response.status_code == 200
+        assert response.json()["user"]["level"] is None
 
     def test_returning_oauth_user_native_language_preserved(
         self, auth_client: TestClient, auth_db: Session

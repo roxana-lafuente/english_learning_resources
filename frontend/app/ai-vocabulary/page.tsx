@@ -14,6 +14,15 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://lingua-e.com" },
+    { "@type": "ListItem", position: 2, name: "AI Vocabulary Every Developer Should Know: LLM, RAG, hallucination, and more", item: "https://lingua-e.com/ai-vocabulary" },
+  ],
+};
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -30,6 +39,10 @@ const articleSchema = {
 export default function AIVocabularyPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}

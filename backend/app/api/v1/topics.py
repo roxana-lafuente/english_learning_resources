@@ -175,10 +175,14 @@ def list_topics(
     subscription_status = (
         current_user.subscription_status.value if current_user else "free"
     )
+    user_level = (
+        current_user.level.value if current_user and current_user.level else None
+    )
     return TopicListOut(
         topics=topics,
         upcoming_topics=upcoming,
         user_subscription_status=subscription_status,
+        user_level=user_level,
     )
 
 

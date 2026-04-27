@@ -108,7 +108,7 @@ function SignupPageContent() {
       localStorage.removeItem("pending_ref");
       localStorage.removeItem("pending_plan");
       localStorage.removeItem("pending_utm_source");
-      router.push(storedPlan ? `/checkout?plan=${storedPlan}` : "/learn");
+      router.push(storedPlan ? `/checkout?plan=${storedPlan}` : "/onboarding");
     }
   }
 

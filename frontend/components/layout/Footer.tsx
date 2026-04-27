@@ -95,6 +95,7 @@ export default function Footer() {
           <h4 className="text-[17px] font-semibold mb-4">{T.footer.freeResources}</h4>
           <ul className="space-y-3 text-[16px] text-neutral-400">
             <li><Link href="/practice" className="hover:text-white transition-colors">{T.footer.englishPractice}</Link></li>
+            <li><Link href="/english-for-developers-level-test" className="hover:text-white transition-colors">{T.footer.levelTest}</Link></li>
             <li><a href="https://freebie.lingua-e.com/listening-challenge" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.listeningChallenge}</a></li>
             <li><a href="https://freebie.lingua-e.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.standupGuide}</a></li>
           </ul>

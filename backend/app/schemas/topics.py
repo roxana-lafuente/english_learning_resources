@@ -37,6 +37,7 @@ class TopicListOut(BaseModel):
     topics: List[TopicOut]
     upcoming_topics: List[TopicOut] = []
     user_subscription_status: str = "free"
+    user_level: Optional[str] = None
 
 
 class LessonListOut(BaseModel):

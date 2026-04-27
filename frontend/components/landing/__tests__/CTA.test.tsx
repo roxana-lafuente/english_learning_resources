@@ -16,8 +16,8 @@ describe("CTA", () => {
     expect(link).toHaveAttribute("href", "/signup");
   });
 
-  it("renders the join count notice", () => {
+  it("renders the subheading", () => {
     render(<CTA />);
-    expect(screen.getByText(/join 2,500\+/i)).toBeInTheDocument();
+    expect(screen.getByText(/join spanish-speaking developers/i)).toBeInTheDocument();
   });
 });

@@ -62,7 +62,22 @@ test.describe("Signup — email/password form", () => {
     await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText(/already exists/i);
   });
 
-  test("new email signs up and redirects to /learn", async ({ page }) => {
+  test("new email signs up and redirects to /onboarding", async ({ page }) => {
+    // New users have no level — mock auth/me so onboarding shows the choose screen
+    await page.route("**/api/v1/auth/me", (route) =>
+      route.fulfill({
+        json: {
+          id: "00000000-0000-0000-0000-000000000020",
+          email: NEW_EMAIL,
+          name: "New User",
+          native_language: null,
+          provider: null,
+          subscription_status: "free",
+          level: null,
+        },
+      })
+    );
+
     await fillSignupForm(page, {
       name: "New User",
       email: NEW_EMAIL,
@@ -71,7 +86,7 @@ test.describe("Signup — email/password form", () => {
     });
     await page.getByRole("button", { name: /create account/i }).click();
 
-    await expect(page).toHaveURL(/\/learn/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/onboarding/, { timeout: 10_000 });
   });
 
   test("empty password is blocked by the browser before reaching the server", async ({

@@ -8,8 +8,7 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.referral import Referral
 from app.models.subscription import Subscription, SubscriptionStatusEnum
-from app.models.user import CEFRLevel, OAuthProvider, SubscriptionStatus, User
-from app.services.scoring import _LEVEL_BASE
+from app.models.user import OAuthProvider, SubscriptionStatus, User
 from app.schemas.auth import (
     LoginRequest,
     OAuthSignInRequest,
@@ -96,8 +95,6 @@ def register(request: RegisterRequest, db: Session = Depends(get_db)) -> TokenRe
         name=request.name.strip(),
         password_hash=hash_password(request.password),
         subscription_status=SubscriptionStatus.FREE,
-        level=CEFRLevel.A1,
-        fl_score=_LEVEL_BASE[CEFRLevel.A1],
         referral_code=_generate_referral_code(db),
         utm_source=request.utm_source,
     )
@@ -167,8 +164,6 @@ def oauth_signin(
                 provider=provider,
                 provider_account_id=request.provider_account_id,
                 subscription_status=SubscriptionStatus.FREE,
-                level=CEFRLevel.A1,
-                fl_score=_LEVEL_BASE[CEFRLevel.A1],
                 referral_code=_generate_referral_code(db),
                 utm_source=request.utm_source,
             )

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import TopicsPage from "../page";
 
@@ -13,10 +13,11 @@ vi.mock("next-auth/react", () => {
   };
 });
 
-vi.mock("next/navigation", () => {
-  const stableRouter = { replace: vi.fn() };
-  return { useRouter: () => stableRouter };
-});
+const mockReplace = vi.hoisted(() => vi.fn());
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: mockReplace }),
+}));
 
 vi.mock("@/components/layout/Header", () => ({ default: () => null }));
 
@@ -42,13 +43,14 @@ function makeTopic(overrides: object) {
   };
 }
 
-function mockFetch(topics: object[], options?: { upcomingTopics?: object[]; subscriptionStatus?: string }) {
+function mockFetch(topics: object[], options?: { upcomingTopics?: object[]; subscriptionStatus?: string; userLevel?: string | null }) {
   global.fetch = vi.fn().mockResolvedValue({
     ok: true,
     json: async () => ({
       topics,
       upcoming_topics: options?.upcomingTopics ?? [],
       user_subscription_status: options?.subscriptionStatus ?? "free",
+      user_level: options?.userLevel !== undefined ? options.userLevel : "A1",
     }),
   } as Response);
 }
@@ -59,6 +61,7 @@ function mockFetch(topics: object[], options?: { upcomingTopics?: object[]; subs
 
 beforeEach(() => {
   global.fetch = vi.fn();
+  mockReplace.mockClear();
 });
 
 describe("TopicsPage", () => {
@@ -122,5 +125,22 @@ describe("TopicsPage", () => {
     render(<TopicsPage />);
 
     expect(await screen.findByText(/could not load topics/i)).toBeInTheDocument();
+  });
+
+  it("redirects to the level test when user_level is null", async () => {
+    mockFetch([], { userLevel: null });
+    render(<TopicsPage />);
+
+    await waitFor(() => {
+      expect(mockReplace).toHaveBeenCalledWith("/english-for-developers-level-test");
+    });
+  });
+
+  it("does not redirect when user_level is set", async () => {
+    mockFetch([makeTopic({})], { userLevel: "A1" });
+    render(<TopicsPage />);
+
+    await screen.findByText("Greetings and Introductions");
+    expect(mockReplace).not.toHaveBeenCalledWith("/english-for-developers-level-test");
   });
 });

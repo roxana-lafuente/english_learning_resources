@@ -121,7 +121,7 @@ const server = http.createServer(async (req, res) => {
           native_language: null,
           provider: null,
           subscription_status: "free",
-          level: "A1",
+          level: null,
         },
       })
     );

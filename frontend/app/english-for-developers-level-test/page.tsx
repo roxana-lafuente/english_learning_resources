@@ -1,4 +1,3 @@
-import Header from "@/components/layout/Header";
 import type { Metadata } from "next";
 import LevelTestContent from "./LevelTestContent";
 
@@ -10,10 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function LevelTestPage() {
-  return (
-    <>
-      <Header />
-      <LevelTestContent />
-    </>
-  );
+  return <LevelTestContent />;
 }

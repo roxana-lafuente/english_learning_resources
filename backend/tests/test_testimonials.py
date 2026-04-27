@@ -13,7 +13,7 @@ from app.models.attempt import Attempt
 from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
 from app.models.subscription import Subscription, SubscriptionStatusEnum
-from app.models.testimonial import Testimonial
+from app.models.testimonial import Testimonial as TestimonialModel
 from app.models.topic import Topic
 from app.models.user import CEFRLevel, SubscriptionStatus, User
 from app.api.v1.testimonials import QUALIFY_ATTEMPTS, REWARD_DAYS, MIN_RATING_FOR_REWARD
@@ -246,7 +246,7 @@ class TestSubmitTestimonial:
         """Second submission from the same user is rejected."""
         user = _free_user(auth_db)
         auth_db.add(
-            Testimonial(
+            TestimonialModel(
                 user_id=user.id,
                 rating=5,
                 text="Already submitted",
@@ -327,7 +327,7 @@ class TestTestimonialStatus:
     def test_has_submitted_true_after_submission(self, auth_db: Session) -> None:
         user = _free_user(auth_db)
         auth_db.add(
-            Testimonial(
+            TestimonialModel(
                 user_id=user.id,
                 rating=4,
                 consent=False,

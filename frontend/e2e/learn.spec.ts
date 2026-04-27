@@ -93,6 +93,7 @@ async function mockLearnApi(
           { ...TOPIC_BASE, completed_exercises: lessonCompleted ? 1 : 0 },
         ],
         upcoming_topics: [],
+        user_level: "A1",
       },
     })
   );
