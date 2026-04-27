@@ -1,0 +1,87 @@
+"""Level test endpoints.
+
+Public: GET exercises for a given CEFR level.
+Optional auth: POST result — saves the detected level to the user's account,
+bypassing the subscription check (placement tests should always be allowed).
+"""
+
+from typing import Any, Dict, Optional
+
+from fastapi import APIRouter, Depends, status
+from pydantic import BaseModel
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.dependencies.auth import get_optional_user
+from app.models.level_test_exercise import EnglishLevelTestExercise
+from app.models.user import CEFRLevel, User
+
+router = APIRouter(prefix="/api/v1/level-test", tags=["level-test"])
+
+
+class LevelTestExerciseOut(BaseModel):
+    id: str
+    level: str
+    order_index: float
+    type: str
+    question: str
+    content: Optional[str]
+    correct_answer: Optional[str]
+    options: Optional[Dict[str, Any]]
+    explanation: Optional[str]
+    translations: Optional[Dict[str, Any]]
+
+
+class LevelTestExercisesOut(BaseModel):
+    exercises: list[LevelTestExerciseOut]
+
+
+class LevelTestResultIn(BaseModel):
+    level: CEFRLevel
+
+
+@router.get("/exercises/{level}", response_model=LevelTestExercisesOut)
+def get_level_exercises(
+    level: CEFRLevel,
+    db: Session = Depends(get_db),
+) -> LevelTestExercisesOut:
+    rows = (
+        db.execute(
+            select(EnglishLevelTestExercise)
+            .where(EnglishLevelTestExercise.level == level)
+            .order_by(EnglishLevelTestExercise.order_index)
+        )
+        .scalars()
+        .all()
+    )
+    return LevelTestExercisesOut(
+        exercises=[
+            LevelTestExerciseOut(
+                id=str(e.id),
+                level=e.level.value,
+                order_index=e.order_index,
+                type=e.type.value,
+                question=e.question,
+                content=e.content,
+                correct_answer=e.correct_answer,
+                options=e.options,
+                explanation=e.explanation,
+                translations=e.translations,
+            )
+            for e in rows
+        ]
+    )
+
+
+@router.post("/result", status_code=status.HTTP_204_NO_CONTENT)
+def save_level_test_result(
+    body: LevelTestResultIn,
+    db: Session = Depends(get_db),
+    current_user: Optional[User] = Depends(get_optional_user),
+) -> None:
+    """Save the placement test result. No subscription check — always allowed."""
+    if current_user is None:
+        return
+    current_user.level = body.level
+    db.commit()

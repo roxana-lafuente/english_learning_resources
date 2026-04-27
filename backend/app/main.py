@@ -14,6 +14,7 @@ from app.api.v1.feedback import router as feedback_router
 from app.api.v1.payments import router as payments_router
 from app.api.v1.referrals import router as referrals_router
 from app.api.v1.stats import router as stats_router
+from app.api.v1.level_test import router as level_test_router
 from app.api.v1.testimonials import router as testimonials_router
 from app.api.v1.exercises import router as exercises_router
 from app.api.v1.leaderboard import router as leaderboard_router
@@ -56,6 +57,7 @@ app.include_router(streaks_router)
 app.include_router(leaderboard_router)
 app.include_router(progress_router)
 app.include_router(stats_router)
+app.include_router(level_test_router)
 app.include_router(testimonials_router)
 
 

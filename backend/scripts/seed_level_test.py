@@ -247,7 +247,7 @@ DATA: list[dict] = [
         "level": CEFRLevel.B1,
         "order_index": 2.0,
         "type": ExerciseType.ERROR_CORRECTION,
-        "question": "I already finished the PR. Did you reviewed it?",
+        "question": "Did you reviewed it?",
         "correct_answer": "Did you review it?",
         "explanation": (
             "After the auxiliary 'did', the main verb must be in the base form. "
