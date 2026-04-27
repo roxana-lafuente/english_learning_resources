@@ -161,7 +161,7 @@ export default function TopicDetailPage() {
               {detail.lessons.map((lesson, i) => (
                 <Link
                   key={lesson.id}
-                  href={`/learn/${detail.topic_slug}/lessons/${lesson.slug}`}
+                  href={`/learn/${detail.topic_slug.replace(/-[abc][12]$/, "")}/lessons/${lesson.slug}`}
                   className={`flex items-center justify-between rounded-2xl border-2 px-7 py-5 hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 ${
                     lesson.completed
                       ? "border-emerald-300 bg-emerald-50 hover:border-emerald-400"

@@ -22,6 +22,13 @@ from app.schemas.topics import (
     TopicOut,
 )
 from app.services.scoring import award_lesson, award_level_up
+from app.api.v1._slug import (
+    find_topic_by_slug,
+    find_lesson_by_slug,
+    lesson_display_slug,
+)
+from app.schemas.exercise import ExerciseListOut, exercise_to_out
+from app.api.v1.exercises import _bulk_translation_maps
 
 _TRANSLATION_LEVELS = {CEFRLevel.A1, CEFRLevel.A2}
 
@@ -181,7 +188,7 @@ def list_lessons(
     db: Session = Depends(get_db),
     current_user: Optional[User] = Depends(get_optional_user),
 ) -> LessonListOut:
-    topic = db.query(Topic).filter(Topic.slug == topic_slug).first()
+    topic = find_topic_by_slug(topic_slug, db)
     if topic is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
@@ -239,7 +246,7 @@ def list_lessons(
         LessonOut(
             id=lesson.id,
             title=lesson.title,
-            slug=lesson.slug,
+            slug=lesson_display_slug(lesson.slug, topic.slug),
             difficulty_level=lesson.difficulty_level,
             exercise_count=exercise_count,
             exercises_attempted=attempted_map.get(lesson.id, 0),
@@ -305,6 +312,68 @@ def _is_level_complete(user: User, db: Session) -> bool:
     return True
 
 
+@router.get(
+    "/{topic_slug}/lessons/{lesson_slug}/exercises",
+    response_model=ExerciseListOut,
+)
+def list_lesson_exercises(
+    topic_slug: str,
+    lesson_slug: str,
+    db: Session = Depends(get_db),
+    current_user: Optional[User] = Depends(get_optional_user),
+) -> ExerciseListOut:
+    """Return exercises for a specific lesson (accepts display slugs)."""
+    topic = find_topic_by_slug(topic_slug, db)
+    if topic is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
+        )
+    lesson = find_lesson_by_slug(lesson_slug, topic, db)
+    if lesson is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found"
+        )
+
+    from app.models.attempt import Attempt as AttemptModel
+
+    stmt = (
+        db.query(Exercise)
+        .filter(Exercise.lesson_id == lesson.id)
+        .order_by(Exercise.order_index)
+    )
+    all_exercises = list(stmt.all())
+    total = len(all_exercises)
+
+    exercises_attempted = 0
+    if current_user and all_exercises:
+        attempted_ids = {
+            row.exercise_id
+            for row in db.query(AttemptModel.exercise_id)
+            .filter(
+                AttemptModel.user_id == current_user.id,
+                AttemptModel.exercise_id.in_([e.id for e in all_exercises]),
+            )
+            .all()
+        }
+        exercises_attempted = len(attempted_ids)
+
+    # Determine translation language based on user level
+    from app.models.translation import TranslationLanguage
+
+    lang = TranslationLanguage.ES
+    trans_maps = _bulk_translation_maps([e.id for e in all_exercises], lang, db)
+
+    level_val = topic.level.value if topic.level else None
+    return ExerciseListOut(
+        exercises=[exercise_to_out(e, trans_maps.get(e.id)) for e in all_exercises],
+        total=total,
+        exercises_attempted=exercises_attempted,
+        lesson_complete=False,
+        language=lang.value,
+        level=level_val,
+    )
+
+
 @router.post(
     "/{topic_slug}/lessons/{lesson_slug}/complete", response_model=LessonCompleteOut
 )
@@ -314,7 +383,12 @@ def complete_lesson(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> LessonCompleteOut:
-    lesson = db.query(Lesson).filter(Lesson.slug == lesson_slug).first()
+    topic = find_topic_by_slug(topic_slug, db)
+    if topic is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
+        )
+    lesson = find_lesson_by_slug(lesson_slug, topic, db)
     if lesson is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found"

@@ -150,42 +150,92 @@ const server = http.createServer(async (req, res) => {
       JSON.stringify({
         topics: [
           {
-            slug: "greetings-and-introductions-a1",
+            slug: "greetings-and-introductions",
             title: "Greetings and Introductions",
             description: "Introduce yourself and greet colleagues.",
             description_es: "Preséntate y saluda a tus colegas.",
           },
           {
-            slug: "asking-basic-information-a1",
+            slug: "asking-basic-information",
             title: "Asking Basic Information",
             description: "Ask and answer basic questions.",
             description_es: "Haz y responde preguntas básicas.",
           },
           {
-            slug: "talking-about-your-work-a1",
+            slug: "talking-about-your-work",
             title: "Talking About Your Work",
             description: "Describe your role and daily tasks.",
             description_es: "Describe tu rol y tareas diarias.",
           },
           {
-            slug: "talking-about-code-a1",
+            slug: "talking-about-code",
             title: "Talking About Code",
             description: "Discuss code, bugs, and technical concepts.",
             description_es: "Habla sobre código, errores y conceptos técnicos.",
           },
           {
-            slug: "daily-standup-a1",
+            slug: "daily-standup",
             title: "Daily Standup",
             description: "Participate in daily standup meetings.",
             description_es: "Participa en reuniones de standup diario.",
           },
           {
-            slug: "sprint-review-a1",
+            slug: "sprint-review",
             title: "Sprint Review",
             description: "Present and discuss sprint results.",
             description_es: "Presenta y discute los resultados del sprint.",
           },
         ],
+      })
+    );
+    return;
+  }
+
+  // GET /api/v1/a1/topics/:slug/lessons — returns lessons for a specific topic
+  if (req.method === "GET" && req.url?.match(/^\/api\/v1\/a1\/topics\/[^/]+\/lessons$/)) {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(
+      JSON.stringify({
+        topic_title: "Talking About Code",
+        lessons: [
+          { slug: "intro", title: "Introduction", difficulty_level: 1, exercise_count: 2 },
+        ],
+      })
+    );
+    return;
+  }
+
+  // GET /api/v1/a1/topics/:slug/lessons/:lessonSlug/exercises — returns exercises for a lesson
+  if (req.method === "GET" && req.url?.match(/^\/api\/v1\/a1\/topics\/[^/]+\/lessons\/[^/]+\/exercises$/)) {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(
+      JSON.stringify({
+        exercises: [
+          {
+            id: "a1000000-0000-0000-0000-000000000001",
+            type: "vocabulary",
+            question: "to debug",
+            options: {
+              word_type: "verb",
+              meaning: "To find and fix errors in code.",
+              example: "She spent the morning debugging the authentication flow.",
+            },
+            translation: { word: "depurar" },
+          },
+          {
+            id: "a1000000-0000-0000-0000-000000000002",
+            type: "fill_gap",
+            question: "She is ___ the bug.",
+            correct_answer: "fixing",
+            hint: "Think present continuous.",
+            explanation: "Present continuous for actions happening now.",
+          },
+        ],
+        total: 2,
+        exercises_attempted: 0,
+        lesson_complete: false,
+        language: "es",
+        level: "A1",
       })
     );
     return;

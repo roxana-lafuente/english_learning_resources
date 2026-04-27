@@ -10,7 +10,7 @@
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "rm -rf .next/cache/fetch-cache && playwright test"
   },
   "dependencies": {
     "@paypal/react-paypal-js": "^9.1.1",

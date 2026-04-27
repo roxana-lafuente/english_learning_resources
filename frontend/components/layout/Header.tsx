@@ -126,7 +126,9 @@ export default function Header() {
   const { streak, practicedToday, weekPracticed } = useStreak(
     status === "authenticated" ? session?.accessToken : undefined
   );
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  // Strip locale prefix so active-state checks work regardless of /en/ or /es/ prefix.
+  const pathname = rawPathname.replace(/^\/(en|es)/, "") || "/";
   const [showStreakPopover, setShowStreakPopover] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const T = useT();
@@ -202,6 +204,12 @@ export default function Header() {
                     <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
                   )}
                   {T.nav.about}
+                </Link>
+                <Link href="/a1" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
+                  {pathname.startsWith("/a1") && (
+                    <span data-testid="nav-active-indicator" className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[6px] border-l-transparent border-r-transparent border-t-[rgb(255,55,1)]" />
+                  )}
+                  {T.nav.freeLessons}
                 </Link>
                 <Link href="/pricing" className="relative inline-block hover:scale-105 transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[rgb(255,55,1)] after:transition-transform after:duration-200 hover:after:scale-x-100 hover:text-[rgb(255,55,1)]">
                   {pathname === "/pricing" && (
@@ -395,6 +403,9 @@ export default function Header() {
                 </MobileNavLink>
                 <MobileNavLink href="/about" active={pathname === "/about"} onClick={closeMenu}>
                   {T.nav.about}
+                </MobileNavLink>
+                <MobileNavLink href="/a1" active={pathname.startsWith("/a1")} onClick={closeMenu}>
+                  {T.nav.freeLessons}
                 </MobileNavLink>
                 <MobileNavLink href="/pricing" active={pathname === "/pricing"} onClick={closeMenu}>
                   {T.nav.pricing}

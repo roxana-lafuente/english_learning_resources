@@ -9,8 +9,10 @@ import { expect, test } from "@playwright/test";
 
 const ANON_KEY = "lingua-e-anon-id";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const TOPIC_SLUG = "talking-about-code-a1";
+const TOPIC_SLUG = "talking-about-code";
+const LESSON_SLUG = "intro";
 const TOPIC_URL = `/a1/${TOPIC_SLUG}`;
+const LESSON_URL = `/a1/${TOPIC_SLUG}/${LESSON_SLUG}`;
 
 // ---------------------------------------------------------------------------
 // /a1 index page
@@ -33,24 +35,36 @@ test.describe("/a1 index page", () => {
 
   test("page contains signup CTA link", async ({ page }) => {
     await page.goto("/a1");
-    const cta = page.getByRole("link", { name: /sign up free/i }).first();
+    const cta = page.getByRole("link", { name: /sign up/i }).first();
     await expect(cta).toHaveAttribute("href", "/signup");
   });
 });
 
 // ---------------------------------------------------------------------------
-// /a1/[topicSlug] exercise page
+// /a1/[topicSlug] lesson listing page
+// ---------------------------------------------------------------------------
+
+test.describe("/a1/[topicSlug] lesson listing page", () => {
+  test("loads and shows lessons", async ({ page }) => {
+    await page.goto(TOPIC_URL);
+    await expect(page).toHaveURL(new RegExp(TOPIC_SLUG));
+    await expect(page.getByText("Introduction")).toBeVisible({ timeout: 5000 });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// /a1/[topicSlug]/[lessonSlug] exercise page
 // ---------------------------------------------------------------------------
 
 test.describe("/a1/[topicSlug] exercise page", () => {
   test("loads without redirect and shows signup banner", async ({ page }) => {
-    await page.goto(TOPIC_URL);
-    await expect(page).toHaveURL(new RegExp(TOPIC_SLUG));
+    await page.goto(LESSON_URL);
+    await expect(page).toHaveURL(new RegExp(LESSON_SLUG));
     await expect(page.getByText("Sign up free to track your progress")).toBeVisible();
   });
 
   test("signup banner links to /signup", async ({ page }) => {
-    await page.goto(TOPIC_URL);
+    await page.goto(LESSON_URL);
     const link = page.getByRole("link", { name: "Create free account" }).first();
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", "/signup");
@@ -61,7 +75,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
   // ---------------------------------------------------------------------------
 
   test("creates a valid UUID in localStorage on first visit", async ({ page }) => {
-    await page.goto(TOPIC_URL);
+    await page.goto(LESSON_URL);
     await page.waitForSelector(".rounded-3xl", { timeout: 5000 });
     const id = await page.evaluate((key) => localStorage.getItem(key), ANON_KEY);
     expect(id).not.toBeNull();
@@ -69,7 +83,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
   });
 
   test("session ID persists across page reloads", async ({ page }) => {
-    await page.goto(TOPIC_URL);
+    await page.goto(LESSON_URL);
     await page.waitForSelector(".rounded-3xl", { timeout: 5000 });
     const id1 = await page.evaluate((key) => localStorage.getItem(key), ANON_KEY);
 
@@ -85,7 +99,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
   // ---------------------------------------------------------------------------
 
   test("vocabulary exercise shows Next button and advances", async ({ page }) => {
-    await page.goto(TOPIC_URL);
+    await page.goto(LESSON_URL);
     await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
 
     const nextBtn = page.getByRole("button", { name: /next|finish/i });
@@ -101,7 +115,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
   // ---------------------------------------------------------------------------
 
   test("fill-gap: correct answer shows feedback then finishes", async ({ page }) => {
-    await page.goto(TOPIC_URL);
+    await page.goto(LESSON_URL);
 
     // Skip vocabulary exercise
     await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
@@ -120,7 +134,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
   });
 
   test("fill-gap: wrong answer shows correct answer", async ({ page }) => {
-    await page.goto(TOPIC_URL);
+    await page.goto(LESSON_URL);
 
     await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
     await page.getByRole("button", { name: /next|finish/i }).click();
@@ -137,7 +151,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
   // ---------------------------------------------------------------------------
 
   test("finished screen shows signup CTA linking to /signup", async ({ page }) => {
-    await page.goto(TOPIC_URL);
+    await page.goto(LESSON_URL);
 
     await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
     await page.getByRole("button", { name: /next|finish/i }).click();
@@ -154,7 +168,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
   });
 
   test("Keep practising reloads exercises and returns to exercise view", async ({ page }) => {
-    await page.goto(TOPIC_URL);
+    await page.goto(LESSON_URL);
 
     await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
     await page.getByRole("button", { name: /next|finish/i }).click();
@@ -181,7 +195,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
       await route.continue();
     });
 
-    await page.goto(TOPIC_URL);
+    await page.goto(LESSON_URL);
     await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
     await page.getByRole("button", { name: /next|finish/i }).click();
 

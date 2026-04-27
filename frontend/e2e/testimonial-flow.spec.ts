@@ -83,7 +83,7 @@ test(
     // Log out
     // -----------------------------------------------------------------------
     await page.getByRole("button", { name: /log out/i }).click();
-    await page.waitForURL("/");
+    await page.waitForURL(/\/(en\/?)?$/);
 
     // -----------------------------------------------------------------------
     // Landing page: the published testimonial must be visible

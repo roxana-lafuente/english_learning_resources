@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, startTransition, useContext, useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
 export type Lang = "en" | "es";
 
@@ -13,19 +14,21 @@ const en = {
     logOut: "Log out",
     home: "Home",
     logIn: "Log in",
-    signUpFree: "Sign up free",
+    signUpFree: "Sign up",
     howItWorks: "How it works",
     topics: "Topics",
     about: "About",
     pricing: "Pricing",
+    freeLessons: "Try it",
   },
   hero: {
     badge: "English for Software Developers",
     headline1: { before: "You know how to ", highlight: "code," },
     headline2: { before: "now learn to ", highlight: "explain it in English" },
-    body: "Other learning apps teach you to order lunch. We teach you the English that gets you hired by a US company, doubles your rate, and means you never freeze mid-sentence in the interview that could have changed everything.",
+    body: "Other learning apps teach you to order lunch. Lingua-e teaches you the English that gets you hired by a US company, explain your code in a technical interview and double your rate.",
     startFree: "Start for free",
     seeHow: "See how it works",
+    tryFree: "Try a free A1 lesson, no sign-up needed",
     disclaimer: "No credit card required · Available in Spanish",
     stats: [
       { key: "exercises", value: "10,000+", label: "interactive exercises" },
@@ -641,19 +644,21 @@ const es: Translations = {
     home: "Inicio",
     logOut: "Cerrar sesión",
     logIn: "Iniciar sesión",
-    signUpFree: "Registrarse gratis",
+    signUpFree: "Registrarse",
     howItWorks: "Cómo funciona",
     topics: "Temas",
     about: "Sobre nosotros",
     pricing: "Precios",
+    freeLessons: "Probar gratis",
   },
   hero: {
     badge: "Inglés para Desarrolladores de Software",
     headline1: { before: "Sabes cómo ", highlight: "programar" },
     headline2: { before: "ahora aprende a ", highlight: "explicarlo en inglés" },
-    body: "Otras apps te enseñan a pedir el almuerzo. Nosotros te enseñamos el inglés que te consigue trabajo en una empresa de EEUU, duplica tu tarifa, y hace que nunca te quedes en blanco en la entrevista que podría haberlo cambiado todo.",
+    body: "Otras apps te enseñan a pedir el almuerzo. Lingua-e te enseña el inglés que te consigue trabajo en una empresa de EEUU, explica tu código en una entrevista técnica y duplica tu tarifa.",
     startFree: "Empezar gratis",
     seeHow: "Ver cómo funciona",
+    tryFree: "Prueba una lección A1 gratis, sin registrarte",
     disclaimer: "Sin tarjeta de crédito · Disponible en español",
     stats: [
       { key: "exercises", value: "10.000+", label: "ejercicios interactivos" },
@@ -1279,15 +1284,36 @@ export function LanguageProvider({
   children: React.ReactNode;
 }) {
   const [lang, setLangState] = useState<Lang>("en");
+  const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
+    // Primary source: locale embedded in the URL by the middleware (e.g. /es/a1)
+    const localeInPath = pathname.match(/^\/(en|es)(\/|$)/)?.[1] as Lang | undefined;
+    if (localeInPath) {
+      startTransition(() => setLangState(localeInPath));
+      return;
+    }
+    // Fallback: cookie set by middleware on a previous visit
+    const cookieLocale = document.cookie
+      .split("; ")
+      .find((row) => row.startsWith("lingua-e-locale="))
+      ?.split("=")[1];
+    if (cookieLocale === "es" || cookieLocale === "en") {
+      startTransition(() => setLangState(cookieLocale));
+      return;
+    }
+    // Last resort: legacy localStorage key
     const stored = localStorage.getItem("ui-lang");
     if (stored === "es" || stored === "en") startTransition(() => setLangState(stored));
-  }, []);
+  }, [pathname]);
 
   function setLang(l: Lang) {
     setLangState(l);
     localStorage.setItem("ui-lang", l);
+    // Navigate to the same page with the new locale prefix, stripping any existing one.
+    const stripped = pathname.replace(/^\/(en|es)/, "") || "/";
+    router.push(`/${l}${stripped}`);
   }
 
   return (

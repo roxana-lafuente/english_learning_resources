@@ -45,24 +45,22 @@ test.describe("Language selector - header (logged out)", () => {
     await page.locator("header").getByRole("button", { name: "Select language" }).click();
     await page.getByRole("button", { name: "Español" }).first().click();
 
-    // Dropdown closes
-    await expect(page.getByRole("button", { name: "English" })).not.toBeVisible();
+    // Dropdown closes (scope to the dropdown container to avoid matching footer buttons)
+    await expect(page.locator("[data-lang-dropdown]").getByRole("button", { name: "English" })).not.toBeVisible();
 
     // Language is persisted in localStorage
-    const lang = await page.evaluate(() => localStorage.getItem("lingua-e-lang"));
+    const lang = await page.evaluate(() => localStorage.getItem("ui-lang"));
     expect(lang).toBe("es");
   });
 
   test("selecting English persists the language choice", async ({ page }) => {
-    // Pre-set to Spanish
-    await page.goto("/");
-    await page.evaluate(() => localStorage.setItem("lingua-e-lang", "es"));
-    await page.reload();
+    // Pre-set to Spanish by navigating to the Spanish locale
+    await page.goto("/es");
 
     await page.locator("header").getByRole("button", { name: "Select language" }).click();
     await page.getByRole("button", { name: "English" }).first().click();
 
-    const lang = await page.evaluate(() => localStorage.getItem("lingua-e-lang"));
+    const lang = await page.evaluate(() => localStorage.getItem("ui-lang"));
     expect(lang).toBe("en");
   });
 
@@ -71,7 +69,8 @@ test.describe("Language selector - header (logged out)", () => {
     await page.locator("header").getByRole("button", { name: "Select language" }).click();
     await expect(page.getByRole("button", { name: "English" }).first()).toBeVisible();
     await page.mouse.click(10, 10);
-    await expect(page.getByRole("button", { name: "English" })).not.toBeVisible();
+    // Scope to dropdown container to avoid matching footer buttons
+    await expect(page.locator("[data-lang-dropdown]").getByRole("button", { name: "English" })).not.toBeVisible();
   });
 });
 
@@ -100,7 +99,7 @@ test.describe("Language selector - header (logged in)", () => {
     await page.locator("header").getByRole("button", { name: "Select language" }).click();
     await page.getByRole("button", { name: "Español" }).first().click();
 
-    const lang = await page.evaluate(() => localStorage.getItem("lingua-e-lang"));
+    const lang = await page.evaluate(() => localStorage.getItem("ui-lang"));
     expect(lang).toBe("es");
   });
 });
@@ -121,25 +120,23 @@ test.describe("Language selector - footer", () => {
     await page.goto("/");
     await page.locator("footer").getByRole("button", { name: "Español" }).click();
 
-    const lang = await page.evaluate(() => localStorage.getItem("lingua-e-lang"));
+    const lang = await page.evaluate(() => localStorage.getItem("ui-lang"));
     expect(lang).toBe("es");
   });
 
   test("selecting English from footer persists the language", async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => localStorage.setItem("lingua-e-lang", "es"));
-    await page.reload();
+    // Pre-set to Spanish by navigating to the Spanish locale
+    await page.goto("/es");
 
     await page.locator("footer").getByRole("button", { name: "English" }).click();
 
-    const lang = await page.evaluate(() => localStorage.getItem("lingua-e-lang"));
+    const lang = await page.evaluate(() => localStorage.getItem("ui-lang"));
     expect(lang).toBe("en");
   });
 
   test("active language button is visually highlighted in footer", async ({ page }) => {
-    await page.goto("/");
-    await page.evaluate(() => localStorage.setItem("lingua-e-lang", "es"));
-    await page.reload();
+    // Navigate to Spanish locale directly
+    await page.goto("/es");
 
     const espanol = page.locator("footer").getByRole("button", { name: "Español" });
     await expect(espanol).toHaveClass(/bg-\[rgb\(255,55,1\)\]/);

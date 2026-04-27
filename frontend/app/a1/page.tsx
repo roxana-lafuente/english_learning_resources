@@ -18,7 +18,7 @@ interface A1Topic {
 async function getTopics(): Promise<A1Topic[]> {
   const apiUrl = process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
   try {
-    const res = await fetch(`${apiUrl}/api/v1/a1/topics`, { next: { revalidate: 3600 } });
+    const res = await fetch(`${apiUrl}/api/v1/a1/topics`, { cache: "no-store" });
     if (!res.ok) return [];
     const data = await res.json();
     return data.topics ?? [];

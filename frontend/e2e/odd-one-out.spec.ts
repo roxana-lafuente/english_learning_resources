@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext } from "@playwright/test";
 import { sessionCookie } from "./helpers/session";
 
-const TOPIC_SLUG = "greetings-and-introductions-a1";
+const TOPIC_SLUG = "greetings-and-introductions";
 const LESSON_SLUG = "odd-one-out-lesson";
 
 // Correct answer is "dog" (key "c"). Tests verify that both paths submit the
@@ -33,7 +33,7 @@ test.describe("Odd one out exercise", () => {
   test.beforeEach(async ({ context, page }) => {
     await injectSession(context);
 
-    await page.route(`**/api/v1/lessons/${LESSON_SLUG}/exercises`, (route) =>
+    await page.route(`**/api/v1/topics/${TOPIC_SLUG}/lessons/${LESSON_SLUG}/exercises`, (route) =>
       route.fulfill({ json: { total: 1, exercises: [EXERCISE] } })
     );
 
