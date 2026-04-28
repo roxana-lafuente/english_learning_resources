@@ -49,11 +49,9 @@ function FaqAccordion({ items }: { items: { q: string; a: string }[] }) {
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
-          {open === i && (
-            <p className="text-[16px] text-neutral-600 leading-relaxed pb-8">
-              {a}
-            </p>
-          )}
+          <p className={`text-[16px] text-neutral-600 leading-relaxed overflow-hidden transition-all duration-200 ${open === i ? "max-h-96 pb-8" : "max-h-0"}`}>
+            {a}
+          </p>
         </div>
       ))}
     </div>

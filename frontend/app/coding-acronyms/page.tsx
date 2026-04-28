@@ -30,7 +30,7 @@ const articleSchema = {
   description:
     "A practical reference of the most common acronyms used in software teams: WIP, LGTM, AFK, ASAP, TBD, and many more. Meanings, usage examples, and context for each.",
   url: "https://lingua-e.com/coding-acronyms",
-  datePublished: "2024-01-01",
+  datePublished: "2026-04-21",
   dateModified: "2026-04-27",
   author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },

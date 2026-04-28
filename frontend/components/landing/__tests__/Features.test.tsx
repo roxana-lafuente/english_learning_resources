@@ -3,16 +3,16 @@ import { describe, it, expect } from "vitest";
 import Features from "../Features";
 
 const EXPECTED_FEATURES = [
-  "Built around your actual job",
+  "Workday Scenarios",
   "Your priorities, your path",
-  "Eight exercises to reach fluency",
+  "18 exercise types to reach fluency",
 ];
 
 describe("Features", () => {
   it("renders the section heading", () => {
     render(<Features />);
     expect(
-      screen.getByText(/developers need very/i)
+      screen.getByRole("heading", { name: /developers need very specific english/i })
     ).toBeInTheDocument();
   });
 

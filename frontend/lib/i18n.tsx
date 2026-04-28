@@ -24,12 +24,12 @@ const en = {
   hero: {
     badge: "English for Software Developers",
     headline1: { before: "You know how to ", highlight: "code," },
-    headline2: { before: "now learn to ", highlight: "explain it in English" },
-    body: "Other learning apps teach you to order lunch. Lingua-e teaches you the English that gets you hired by a US company, explain your code in a technical interview and double your rate.",
-    startFree: "Start for free",
+    headline2: { before: "but you freeze when you have to ", highlight: "explain it in English" },
+    body: "Lingua-e fixes that with real developer scenarios: daily stand ups, code reviews, technical interviews, and the conversations that actually get you hired.",
+    startFree: "Start FREE Trial",
     seeHow: "See how it works",
     tryFree: "Try a free A1 lesson, no sign-up needed",
-    disclaimer: "No credit card required · Available in Spanish",
+    disclaimer: "7 days free · No credit card required · Available in Spanish",
     stats: [
       { key: "exercises", value: "10,000+", label: "interactive exercises" },
       { key: "topics", value: "13+ topics", label: "covering real work scenarios" },
@@ -42,7 +42,7 @@ const en = {
       "Knowing how to order coffee won't get you hired by a US company. Lingua-e teaches you the English you actually use: standups, code reviews, offer negotiations, and more.",
     items: [
       {
-        title: "Built around your actual job",
+        title: "Workday Scenarios",
         description:
           "You don't need to talk about the weather. You need to explain why the deploy failed, push back on an unrealistic deadline, and describe your architecture to someone who's never met you. Every lesson is built around those moments.",
       },
@@ -52,7 +52,7 @@ const en = {
           "Struggling with code reviews this week? Go there. Preparing for an interview next month? Start there. No fixed curriculum, no mandatory units, you move through what matters to you right now.",
       },
       {
-        title: "Eight exercises to reach fluency",
+        title: "18 exercise types to reach fluency",
         description:
           "Exercises designed to train real-world English: understand fast conversations, respond without freezing, speak naturally without translating, and read technical content with confidence, so you can use English in real time, without thinking.",
       },
@@ -165,6 +165,13 @@ const en = {
     startFree: "Start free trial",
     seePricing: "See pricing",
   },
+  exerciseCarousel: {
+    badge: "Try it now",
+    heading: "This is what learning looks like",
+    subheading: "This is the English your job actually requires. Practice the situations that used to make you freeze.",
+    cta: "Start learning for free",
+    noCard: "No credit card required",
+  },
   footer: {
     tagline: "Say what your code does. Clearly. In English.",
     product: "Product",
@@ -190,7 +197,7 @@ const en = {
     madeWith: "Made with ❤️ by",
   },
   blog: {
-    heading: "Blog",
+    heading: "English for Developers Blog",
     subheading: "Guides and tips to help you communicate confidently in English at work.",
     cefrDescription:
       "Understand the language scale from A1 to C2 and see exactly which grammar, vocabulary, and developer topics each level covers in Lingua-e.",
@@ -659,13 +666,13 @@ const es: Translations = {
   },
   hero: {
     badge: "Inglés para Desarrolladores de Software",
-    headline1: { before: "Sabes cómo ", highlight: "programar" },
-    headline2: { before: "ahora aprende a ", highlight: "explicarlo en inglés" },
-    body: "Otras apps te enseñan a pedir el almuerzo. Lingua-e te enseña el inglés que te consigue trabajo en una empresa de EEUU, explica tu código en una entrevista técnica y duplica tu tarifa.",
-    startFree: "Empezar gratis",
+    headline1: { before: "Sabes cómo ", highlight: "programar," },
+    headline2: { before: "pero te bloqueas cuando tienes que ", highlight: "explicarlo en inglés" },
+    body: "Lingua-e lo soluciona con situaciones reales de developers: daily stand ups, code reviews, entrevistas técnicas y las conversaciones que te consiguen el trabajo.",
+    startFree: "Empezar prueba GRATIS",
     seeHow: "Ver cómo funciona",
     tryFree: "Prueba una lección A1 gratis, sin registrarte",
-    disclaimer: "Sin tarjeta de crédito · Disponible en español",
+    disclaimer: "7 días gratis · Sin tarjeta de crédito · Disponible en español",
     stats: [
       { key: "exercises", value: "10.000+", label: "ejercicios interactivos" },
       { key: "topics", value: "13+ temas", label: "que cubren escenarios reales de trabajo" },
@@ -678,7 +685,7 @@ const es: Translations = {
       "Saber pedir un café no te va a conseguir trabajo en una empresa de EEUU. Lingua-e te enseña el inglés que realmente usas: standups, code reviews, negociaciones de oferta y mucho más.",
     items: [
       {
-        title: "Diseñado para tu trabajo real",
+        title: "Situaciones del día a día",
         description:
           "No necesitas hablar del tiempo. Necesitas explicar por qué falló el deploy, rechazar un deadline imposible y describir tu arquitectura a alguien que nunca te ha conocido. Cada lección está construida alrededor de esos momentos.",
       },
@@ -688,7 +695,7 @@ const es: Translations = {
           "¿Tienes dificultades con los code reviews esta semana? Ve allí. ¿Preparando una entrevista el mes que viene? Empieza por ahí. Sin currículo fijo, sin unidades obligatorias, avanzas por lo que te importa ahora mismo.",
       },
       {
-        title: "Ocho ejercicios para alcanzar la fluidez",
+        title: "18 tipos de ejercicios para alcanzar la fluidez",
         description:
           "Ejercicios diseñados para entrenar el inglés del mundo real: entiende conversaciones rápidas, responde sin bloquearte, habla con naturalidad sin traducir, y lee contenido técnico con confianza, para que puedas usar el inglés en tiempo real, sin pensar.",
       },
@@ -802,6 +809,13 @@ const es: Translations = {
     startFree: "Empezar prueba gratuita",
     seePricing: "Ver precios",
   },
+  exerciseCarousel: {
+    badge: "Pruébalo ahora",
+    heading: "Así es como se aprende",
+    subheading: "Este es el inglés que tu trabajo realmente requiere. Practica las situaciones que antes te bloqueaban.",
+    cta: "Empieza a aprender gratis",
+    noCard: "Sin tarjeta de crédito",
+  },
   footer: {
     tagline: "Di lo que hace tu código. Con claridad. En inglés.",
     product: "Producto",
@@ -827,7 +841,7 @@ const es: Translations = {
     madeWith: "Hecho con ❤️ por",
   },
   blog: {
-    heading: "Blog",
+    heading: "Blog de inglés para desarrolladores",
     subheading: "Guías y consejos para que te comuniques con confianza en inglés en el trabajo.",
     cefrDescription:
       "Entiende la escala de idiomas de A1 a C2 y descubre qué gramática, vocabulario y temas de desarrollo cubre cada nivel en Lingua-e.",

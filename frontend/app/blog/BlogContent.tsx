@@ -1,0 +1,93 @@
+"use client";
+
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import { useT } from "@/lib/i18n";
+import Link from "next/link";
+
+export default function BlogContent() {
+  const T = useT();
+
+  const POSTS = [
+    {
+      slug: "/cefr",
+      title: T.footer.cefrLevels,
+      description: T.blog.cefrDescription,
+      tag: T.blog.tagGuide,
+    },
+    {
+      slug: "/scrum",
+      title: T.footer.scrumGuide,
+      description: T.blog.scrumDescription,
+      tag: T.blog.tagVocabulary,
+    },
+    {
+      slug: "/verb-tenses",
+      title: T.blog.verbTensesTitle,
+      description: T.blog.verbTensesDescription,
+      tag: T.blog.tagGrammar,
+    },
+    {
+      slug: "/coding-acronyms",
+      title: T.blog.codingAcronymsTitle,
+      description: T.blog.codingAcronymsDescription,
+      tag: T.blog.tagVocabulary,
+    },
+    {
+      slug: "/phrasal-verbs",
+      title: T.blog.phrasalVerbsTitle,
+      description: T.blog.phrasalVerbsDescription,
+      tag: T.blog.tagVocabulary,
+    },
+    {
+      slug: "/idioms",
+      title: T.blog.idiomsTitle,
+      description: T.blog.idiomsDescription,
+      tag: T.blog.tagVocabulary,
+    },
+    {
+      slug: "/ai-vocabulary",
+      title: T.blog.aiVocabularyTitle,
+      description: T.blog.aiVocabularyDescription,
+      tag: T.blog.tagVocabulary,
+    },
+    {
+      slug: "/talking-about-code",
+      title: T.blog.talkingAboutCodeTitle,
+      description: T.blog.talkingAboutCodeDescription,
+      tag: T.blog.tagGuide,
+    },
+  ];
+
+  return (
+    <>
+      <Header />
+      <main className="min-h-screen bg-white">
+        <div className="mx-auto max-w-3xl px-6 py-20">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">{T.blog.heading}</h1>
+          <p className="text-lg text-gray-500 mb-12">{T.blog.subheading}</p>
+
+          <ul className="space-y-8">
+            {POSTS.map((post) => (
+              <li key={post.slug}>
+                <Link
+                  href={post.slug}
+                  className="group block border border-gray-100 rounded-2xl p-7 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all"
+                >
+                  <span className="inline-block text-xs font-semibold uppercase tracking-wide text-[rgb(255,55,1)] bg-orange-50 px-3 py-1 rounded-full mb-3">
+                    {post.tag}
+                  </span>
+                  <h2 className="text-xl font-semibold text-gray-900 group-hover:text-[rgb(255,55,1)] transition-colors mb-2">
+                    {post.title}
+                  </h2>
+                  <p className="text-gray-500 leading-relaxed">{post.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

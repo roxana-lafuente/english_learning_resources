@@ -30,7 +30,7 @@ const articleSchema = {
   description:
     "The seven most important English verb tenses explained with real developer examples: standups, code reviews, retrospectives, and more.",
   url: "https://lingua-e.com/verb-tenses",
-  datePublished: "2024-01-01",
+  datePublished: "2026-04-21",
   dateModified: "2026-04-27",
   author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },

@@ -184,9 +184,10 @@ export default function CefrContent() {
             <Link href="/blog" className="text-[15px] text-neutral-500 hover:text-neutral-800 transition-colors">
               {C.back}
             </Link>
-            <h1 className="text-[42px] font-extrabold text-[#1a1a1a] mt-6 mb-4">
+            <h1 className="text-[42px] font-extrabold text-[#1a1a1a] mt-6 mb-2">
               {C.title}
             </h1>
+            <p className="text-[14px] text-neutral-400 mb-4">April 21, 2026</p>
             <p className="text-[18px] text-neutral-600 leading-relaxed max-w-2xl">
               {C.intro}
             </p>
@@ -229,6 +230,33 @@ export default function CefrContent() {
                 </div>
               );
             })}
+          </div>
+          <div className="mt-16 rounded-2xl bg-[rgb(255,239,234)] border border-[rgb(255,200,180)] p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="flex-1">
+              <p className="text-[15px] font-bold text-[#1a1a1a] mb-1">Not sure what level you are?</p>
+              <p className="text-[14px] text-neutral-600">Take the free English level test built for software developers. 10 questions, instant result.</p>
+            </div>
+            <Link href="/english-for-developers-level-test" className="shrink-0 bg-[rgb(255,55,1)] text-white font-bold text-[14px] px-5 py-2.5 rounded-full hover:bg-[rgb(230,48,0)] transition-colors whitespace-nowrap">
+              Take the free test →
+            </Link>
+          </div>
+
+          <div className="mt-16 border-t border-neutral-200 pt-12">
+            <h2 className="text-[20px] font-bold text-[#1a1a1a] mb-6">Related articles</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Link href="/verb-tenses" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Grammar</p>
+                <p className="text-[15px] font-semibold text-[#1a1a1a]">English Verb Tenses for Developers</p>
+              </Link>
+              <Link href="/scrum" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
+                <p className="text-[15px] font-semibold text-[#1a1a1a]">Scrum Meetings in English</p>
+              </Link>
+              <Link href="/talking-about-code" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Guide</p>
+                <p className="text-[15px] font-semibold text-[#1a1a1a]">How to Talk About Code in English</p>
+              </Link>
+            </div>
           </div>
           <div className="mt-16">
             <BlogCTA />

@@ -4,6 +4,7 @@ import CTA from "@/components/landing/CTA";
 import ExerciseCarousel from "@/components/landing/ExerciseCarousel";
 import Features from "@/components/landing/Features";
 import Hero from "@/components/landing/Hero";
+import HeroStats from "@/components/landing/HeroStats";
 import HowItWorks from "@/components/landing/HowItWorks";
 import Testimonials from "@/components/landing/Testimonials";
 import Topics from "@/components/landing/Topics";
@@ -33,6 +34,8 @@ export default async function HomePage() {
       <Header />
       <main className="flex-1">
         <Hero />
+        <ExerciseCarousel />
+        <HeroStats />
         <Features />
         {/* V-shaped chevron divider: dark background with white+dots triangle pointing down */}
         <div aria-hidden="true" className="relative" style={{ height: 48, background: "#1a1a1a" }}>
@@ -49,7 +52,6 @@ export default async function HomePage() {
         <WhoItsFor />
         <HowItWorks />
         <Topics />
-        <ExerciseCarousel />
         <Testimonials />
         <CTA />
       </main>

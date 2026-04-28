@@ -264,9 +264,10 @@ export default function CodingAcronymsContent() {
             <p className="text-[rgb(255,55,1)] text-[15px] font-semibold uppercase tracking-widest mb-6">
               {C.eyebrow}
             </p>
-            <h1 className="text-[40px] md:text-[52px] font-extrabold text-white leading-tight mb-6">
+            <h1 className="text-[40px] md:text-[52px] font-extrabold text-white leading-tight mb-3">
               {C.title}
             </h1>
+            <p className="text-[14px] text-neutral-500 mb-6">April 21, 2026</p>
             <p className="text-[18px] text-neutral-400 leading-relaxed max-w-2xl">
               {C.subtitle}
             </p>
@@ -309,6 +310,33 @@ export default function CodingAcronymsContent() {
             );
           })}
 
+          <div className="rounded-2xl bg-neutral-800 border border-neutral-700 p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-16">
+            <div className="flex-1">
+              <p className="text-[15px] font-bold text-white mb-1">Practice these acronyms for free</p>
+              <p className="text-[14px] text-neutral-400">Interactive exercises with real developer scenarios. No account required.</p>
+            </div>
+            <Link href="/practice" className="shrink-0 bg-[rgb(255,55,1)] text-white font-bold text-[14px] px-5 py-2.5 rounded-full hover:bg-[rgb(230,48,0)] transition-colors whitespace-nowrap">
+              Start free practice →
+            </Link>
+          </div>
+
+          <div className="border-t border-neutral-800 pt-12 mb-16">
+            <h2 className="text-[20px] font-bold text-white mb-6">Related articles</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Link href="/phrasal-verbs" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
+                <p className="text-[15px] font-semibold text-white">Phrasal Verbs for Developers</p>
+              </Link>
+              <Link href="/idioms" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
+                <p className="text-[15px] font-semibold text-white">English Idioms Used in Tech Teams</p>
+              </Link>
+              <Link href="/ai-vocabulary" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
+                <p className="text-[15px] font-semibold text-white">AI Vocabulary Every Developer Should Know</p>
+              </Link>
+            </div>
+          </div>
           <BlogCTA />
           <BlogAuthor />
         </div>

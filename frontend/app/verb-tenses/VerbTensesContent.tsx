@@ -221,9 +221,10 @@ export default function VerbTensesContent() {
             <p className="text-[rgb(255,55,1)] text-[15px] font-semibold uppercase tracking-widest mb-6">
               {C.eyebrow}
             </p>
-            <h1 className="text-[40px] md:text-[52px] font-extrabold text-white leading-tight mb-6">
+            <h1 className="text-[40px] md:text-[52px] font-extrabold text-white leading-tight mb-3">
               {C.title}
             </h1>
+            <p className="text-[14px] text-neutral-500 mb-6">April 21, 2026</p>
             <p className="text-[18px] text-neutral-400 leading-relaxed max-w-2xl">
               {C.intro}
             </p>
@@ -278,6 +279,23 @@ export default function VerbTensesContent() {
             );
           })}
 
+          <div className="border-t border-neutral-800 pt-12 mb-16">
+            <h2 className="text-[20px] font-bold text-white mb-6">Related articles</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Link href="/cefr" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Guide</p>
+                <p className="text-[15px] font-semibold text-white">CEFR Levels Explained for Software Developers</p>
+              </Link>
+              <Link href="/talking-about-code" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Guide</p>
+                <p className="text-[15px] font-semibold text-white">How to Talk About Code in English</p>
+              </Link>
+              <Link href="/scrum" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
+                <p className="text-[15px] font-semibold text-white">Scrum Meetings in English</p>
+              </Link>
+            </div>
+          </div>
           <BlogCTA />
           <BlogAuthor />
         </div>

@@ -15,7 +15,7 @@ describe("Topics", () => {
   it("renders the section heading", () => {
     render(<Topics />);
     expect(
-      screen.getByText(/learning paths built for your work/i)
+      screen.getByRole("heading", { name: /learning paths built for your development work/i })
     ).toBeInTheDocument();
   });
 

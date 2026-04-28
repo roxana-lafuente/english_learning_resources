@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useT } from "@/lib/i18n";
 
 const SLIDE_MS = 5000;
 
@@ -69,6 +70,12 @@ type ListenRepeatEx = {
   type: "listen_and_repeat";
   phrase: string;
 };
+type ListenTypeEx = { type: "listen_and_type"; spoken: string; answer: string };
+type ListenReorderEx = { type: "listen_and_reorder"; spoken: string; words: string[]; answer: string };
+type ReadAloudEx = { type: "read_aloud"; text: string };
+type WriteOppositeEx = { type: "write_opposite"; question: string; answers: string[] };
+type WriteSynonymEx = { type: "write_synonym"; question: string; answers: string[] };
+type SentenceTransformationEx = { type: "sentence_transformation"; question: string; content: string; answer: string };
 
 type DemoEx =
   | VocabEx
@@ -82,7 +89,13 @@ type DemoEx =
   | ReadingEx
   | DialogEx
   | ListenFillGapEx
-  | ListenRepeatEx;
+  | ListenRepeatEx
+  | ListenTypeEx
+  | ListenReorderEx
+  | ReadAloudEx
+  | WriteOppositeEx
+  | WriteSynonymEx
+  | SentenceTransformationEx;
 
 // ---------------------------------------------------------------------------
 // Demo exercises
@@ -179,6 +192,37 @@ const EXERCISES: DemoEx[] = [
     explanation: '"Send" is irregular. The past tense is "sent", not "sended".',
   },
   {
+    type: "listen_and_type",
+    spoken: "The pull request was approved by the team.",
+    answer: "The pull request was approved by the team.",
+  },
+  {
+    type: "listen_and_reorder",
+    spoken: "Can you push the fix to production?",
+    words: ["Can", "you", "push", "the", "fix", "to", "production?"],
+    answer: "Can you push the fix to production?",
+  },
+  {
+    type: "read_aloud",
+    text: "I need to refactor this function.",
+  },
+  {
+    type: "write_opposite",
+    question: "What is the opposite of 'to approve'?",
+    answers: ["reject", "deny", "refuse", "decline", "disapprove"],
+  },
+  {
+    type: "write_synonym",
+    question: "Write a synonym for 'to fix'.",
+    answers: ["repair", "resolve", "patch", "correct", "debug"],
+  },
+  {
+    type: "sentence_transformation",
+    question: "Rewrite using the passive voice:",
+    content: "The team reviewed the code.",
+    answer: "The code was reviewed by the team.",
+  },
+  {
     type: "theory",
     title: "Present Simple",
     content: "Use **present simple** to talk about routines and facts at work.",
@@ -206,6 +250,12 @@ const BADGE_LABELS: Record<DemoEx["type"], string> = {
   dialog: "Dialog",
   listen_and_fill_gap: "Listening",
   listen_and_repeat: "Listen & Repeat",
+  listen_and_type: "Listening",
+  listen_and_reorder: "Listen & Reorder",
+  read_aloud: "Speaking",
+  write_opposite: "Antonyms",
+  write_synonym: "Synonyms",
+  sentence_transformation: "Sentence Transformation",
 };
 
 const SPEAKER_COLORS = [
@@ -316,6 +366,26 @@ function PlayButton({ text }: { text: string }) {
 // ExerciseSlide — keyed per slide so state resets automatically on advance
 // ---------------------------------------------------------------------------
 
+function RecordingBanner({ audioLevels }: { audioLevels: number[] }) {
+  return (
+    <div className="flex flex-col items-center gap-2 w-full">
+      <div className="flex items-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+        <span className="text-sm font-medium text-red-500">Recording...</span>
+      </div>
+      <div className="flex items-end gap-[3px] h-10">
+        {audioLevels.map((level, i) => (
+          <div
+            key={i}
+            className="w-[3px] bg-red-400 rounded-full transition-all duration-75"
+            style={{ height: `${Math.max(4, Math.round(level * 40))}px` }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
   const [submitted, setSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
@@ -323,9 +393,23 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
   const [selectedOption, setSelectedOption] = useState("");
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
 
+  // Recording state (listen_and_repeat)
+  const [isRecording, setIsRecording] = useState(false);
+  const [heardText, setHeardText] = useState("");
+  const [micError, setMicError] = useState<string | null>(null);
+  const [audioLevels, setAudioLevels] = useState<number[]>(new Array(24).fill(0));
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const recognitionRef = useRef<any>(null);
+  const transcriptRef = useRef("");
+  const recordingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const animFrameRef = useRef<number | null>(null);
+
   // Reorder state
   const [reorderAvailable, setReorderAvailable] = useState<string[]>(() =>
-    ex.type === "reorder_words"
+    ex.type === "reorder_words" || ex.type === "listen_and_reorder"
       ? [...ex.words].sort(() => Math.random() - 0.5)
       : []
   );
@@ -346,6 +430,76 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
   const [rightSel, setRightSel] = useState<string | null>(null);
   const [matches, setMatches] = useState<[string, string][]>([]);
 
+  const stopRecording = ({ clearText }: { clearText: boolean }) => {
+    if (recordingTimerRef.current) { clearTimeout(recordingTimerRef.current); recordingTimerRef.current = null; }
+    if (recognitionRef.current) { try { recognitionRef.current.stop(); } catch { /* ignore */ } recognitionRef.current = null; }
+    if (animFrameRef.current) { cancelAnimationFrame(animFrameRef.current); animFrameRef.current = null; }
+    if (mediaStreamRef.current) { mediaStreamRef.current.getTracks().forEach((t) => t.stop()); mediaStreamRef.current = null; }
+    if (audioCtxRef.current) { audioCtxRef.current.close(); audioCtxRef.current = null; }
+    analyserRef.current = null;
+    setAudioLevels(new Array(24).fill(0));
+    setIsRecording(false);
+    if (clearText) setHeardText("");
+  };
+
+  const handleStartRecording = () => {
+    if (submitted) return;
+    if (isRecording) { setTimeout(() => stopRecording({ clearText: false }), 1000); return; }
+    setMicError(null);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const w = window as any;
+    const SR = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+    if (!SR) { setMicError("Speech recognition is not supported in this browser. Try Chrome."); return; }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const recognition: any = new SR();
+    recognition.lang = "en-US";
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+    transcriptRef.current = "";
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    recognition.onresult = (event: any) => {
+      if (recognitionRef.current !== recognition) return;
+      let interim = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const segment = event.results[i][0].transcript as string;
+        if (event.results[i].isFinal) {
+          transcriptRef.current = transcriptRef.current ? `${transcriptRef.current} ${segment}` : segment;
+        } else { interim += segment; }
+      }
+      setHeardText(transcriptRef.current ? `${transcriptRef.current} ${interim}`.trim() : interim);
+    };
+    recognition.onend = () => { if (recognitionRef.current === recognition) recognitionRef.current = null; setIsRecording(false); };
+    recognition.onerror = (e: { error: string }) => {
+      recognitionRef.current = null; setIsRecording(false);
+      if (e.error === "not-allowed") setMicError("Microphone access was denied. Please allow it in your browser settings.");
+      else if (e.error === "network") setMicError("Speech recognition requires an internet connection.");
+      else if (e.error === "no-speech") setMicError("No speech detected. Please try again.");
+    };
+    recognitionRef.current = recognition;
+    recognition.start();
+    setIsRecording(true);
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (!isMobile) {
+      navigator.mediaDevices?.getUserMedia({ audio: true }).then((stream) => {
+        mediaStreamRef.current = stream;
+        const ctx = new AudioContext(); audioCtxRef.current = ctx;
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser(); analyser.fftSize = 64;
+        source.connect(analyser); analyserRef.current = analyser;
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const BARS = 24; const step = Math.max(1, Math.floor(data.length / BARS));
+        const tick = () => {
+          analyser.getByteFrequencyData(data);
+          setAudioLevels(Array.from({ length: BARS }, (_, i) => data[i * step] / 255));
+          animFrameRef.current = requestAnimationFrame(tick);
+        };
+        tick();
+      }).catch(() => { /* visualization unavailable */ });
+    }
+    recordingTimerRef.current = setTimeout(() => stopRecording({ clearText: false }), 5000);
+  };
+
   const doSubmit = (correct: boolean) => {
     setIsCorrect(correct);
     setSubmitted(true);
@@ -355,13 +509,35 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
   const checkText = (answer: string) => {
     if (!answer || submitted) return;
     let correct = false;
-    if (ex.type === "fill_gap" || ex.type === "listen_and_fill_gap") {
-      correct = answer.trim().toLowerCase() === ex.answer.toLowerCase();
+    if (ex.type === "fill_gap") {
+      const trimmed = answer.trim().toLowerCase();
+      const ans = ex.answer.toLowerCase();
+      correct = trimmed === ans || trimmed.includes(ans);
+    } else if (ex.type === "listen_and_fill_gap") {
+      const trimmed = answer.trim().toLowerCase();
+      const ans = ex.answer.toLowerCase();
+      // Accept: just the word, any phrase containing the word, or the full spoken sentence
+      correct = trimmed === ans || trimmed.includes(ans);
     } else if (ex.type === "error_correction") {
       const lower = answer.trim().toLowerCase();
       correct =
         lower.includes(ex.answer.toLowerCase()) &&
         !lower.includes((ex as ErrorEx).sentence.toLowerCase());
+    } else if (ex.type === "listen_and_type") {
+      const trimmed = answer.trim().toLowerCase();
+      const targetWords = ex.answer.toLowerCase().split(/\s+/);
+      const spokenWords = trimmed.split(/\s+/);
+      const overlap = targetWords.filter((w) => spokenWords.includes(w)).length;
+      correct = overlap / targetWords.length >= 0.6;
+    } else if (ex.type === "write_opposite" || ex.type === "write_synonym") {
+      const trimmed = answer.trim().toLowerCase();
+      correct = ex.answers.some((a) => a.toLowerCase() === trimmed);
+    } else if (ex.type === "sentence_transformation") {
+      const trimmed = answer.trim().toLowerCase();
+      const targetWords = ex.answer.toLowerCase().split(/\s+/);
+      const answerWords = trimmed.split(/\s+/);
+      const overlap = targetWords.filter((w) => answerWords.includes(w)).length;
+      correct = overlap / targetWords.length >= 0.7;
     }
     doSubmit(correct);
   };
@@ -466,21 +642,46 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Listen & Repeat ── */}
       {ex.type === "listen_and_repeat" && (
         <div className="space-y-5">
-          <h3 className="text-2xl font-bold text-neutral-900">Listen and repeat</h3>
-          <div className="flex items-center gap-4 p-5 bg-neutral-50 rounded-xl border border-neutral-200">
+          <div className="flex items-center gap-3">
             <PlayButton text={ex.phrase} />
-            <p className="text-[18px] font-semibold text-neutral-800">{ex.phrase}</p>
+            <h3 className="text-2xl font-bold text-neutral-900">Listen and repeat</h3>
           </div>
-          <p className="text-sm text-neutral-500">Tap play, then say it out loud.</p>
-          <button
-            type="button"
-            onClick={() => doSubmit(true)}
-            disabled={submitted}
-            className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-60"
-          >
-            I said it
-          </button>
-          {submitted && <FeedbackBox isCorrect={true} explanation="Great practice!" />}
+          <div className="flex flex-col items-center gap-3">
+            <button
+              type="button"
+              onClick={handleStartRecording}
+              disabled={submitted}
+              className={`shrink-0 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${isRecording ? "bg-red-500" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"}`}
+            >
+              <svg viewBox="0 0 24 24" fill="white" width={24} height={24}>
+                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z" />
+              </svg>
+            </button>
+            {isRecording && <RecordingBanner audioLevels={audioLevels} />}
+            {micError && <p className="text-sm text-red-500 text-center">{micError}</p>}
+            {heardText && (
+              <p className="text-[15px] text-neutral-500">
+                Heard: <span className="font-medium text-neutral-800">{heardText}</span>
+              </p>
+            )}
+          </div>
+          {!submitted && heardText && (
+            <button
+              type="button"
+              onClick={() => {
+                const spoken = heardText.toLowerCase().trim();
+                const target = ex.phrase.toLowerCase();
+                const targetWords = target.split(/\s+/);
+                const spokenWords = spoken.split(/\s+/);
+                const overlap = targetWords.filter((w) => spokenWords.includes(w)).length;
+                doSubmit(overlap / targetWords.length >= 0.6);
+              }}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
+            >
+              Check answer
+            </button>
+          )}
+          {submitted && <FeedbackBox isCorrect={isCorrect!} explanation={isCorrect ? "Great pronunciation!" : "Keep practising!"} />}
         </div>
       )}
 
@@ -803,6 +1004,189 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
           {submitted && <FeedbackBox isCorrect={true} explanation="Keep it up — on to the next one!" />}
         </div>
       )}
+
+      {/* ── Listen & Type ── */}
+      {ex.type === "listen_and_type" && (
+        <div className="space-y-4">
+          <div className="p-4 bg-neutral-50 rounded-xl flex items-center gap-4">
+            <PlayButton text={ex.spoken} />
+            <span className="text-sm font-medium text-neutral-500">Click to listen</span>
+          </div>
+          <input
+            type="text"
+            value={textInput}
+            onChange={(e) => setTextInput(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") checkText(textInput); }}
+            disabled={submitted}
+            placeholder="Type what you hear..."
+            className="w-full p-4 rounded-xl border-2 border-neutral-200 bg-white focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
+          />
+          {!submitted ? (
+            <button type="button" onClick={() => checkText(textInput)} disabled={!textInput}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50">
+              Check answer
+            </button>
+          ) : (
+            <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answer} />
+          )}
+        </div>
+      )}
+
+      {/* ── Listen & Reorder ── */}
+      {ex.type === "listen_and_reorder" && (
+        <div className="space-y-4">
+          <div className="flex items-center gap-4">
+            <PlayButton text={ex.spoken} />
+            <h3 className="text-2xl font-bold text-neutral-900">Put the words in order</h3>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {reorderAvailable.map((word, i) => (
+              <button key={`a-${i}`} type="button" disabled={submitted}
+                onClick={() => { setReorderAvailable((p) => p.filter((_, j) => j !== i)); setReorderSelected((p) => [...p, word]); }}
+                className="px-4 py-2 rounded-xl border-2 border-neutral-200 bg-white text-neutral-800 font-semibold text-lg transition-all hover:border-[rgb(255,55,1)] hover:scale-105 active:scale-95 disabled:cursor-default disabled:opacity-50">
+                {word}
+              </button>
+            ))}
+          </div>
+          <div className="min-h-[72px] p-3 rounded-xl border-2 border-neutral-200 bg-white flex flex-wrap gap-2 items-center">
+            {reorderSelected.length === 0 ? (
+              <span className="text-neutral-400 text-sm">Tap words to build the sentence</span>
+            ) : reorderSelected.map((word, i) => (
+              <button key={`s-${i}`} type="button" disabled={submitted}
+                onClick={() => { setReorderSelected((p) => p.filter((_, j) => j !== i)); setReorderAvailable((p) => [...p, word]); }}
+                className="px-4 py-2 rounded-xl border-2 border-[rgb(255,55,1)] bg-[rgb(255,239,234)] text-[rgb(255,55,1)] font-semibold text-lg transition-all hover:scale-105 active:scale-95 disabled:cursor-default">
+                {word}
+              </button>
+            ))}
+          </div>
+          {!submitted ? (
+            <button type="button" onClick={() => doSubmit(reorderSelected.join(" ") === ex.answer)} disabled={reorderSelected.length === 0}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50">
+              Check answer
+            </button>
+          ) : (
+            <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answer} />
+          )}
+        </div>
+      )}
+
+      {/* ── Read Aloud ── */}
+      {ex.type === "read_aloud" && (
+        <div className="space-y-5">
+          <div className="p-5 bg-neutral-50 rounded-xl border border-neutral-200 flex items-center gap-4">
+            <button
+              type="button"
+              onClick={handleStartRecording}
+              disabled={submitted}
+              className={`shrink-0 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${isRecording ? "bg-red-500" : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"}`}
+            >
+              <svg viewBox="0 0 24 24" fill="white" width={22} height={22}>
+                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z" />
+              </svg>
+            </button>
+            <span className="text-xl font-semibold text-neutral-800">{ex.text}</span>
+          </div>
+          {isRecording && <RecordingBanner audioLevels={audioLevels} />}
+          {micError && <p className="text-sm text-red-500">{micError}</p>}
+          {heardText && (
+            <p className="text-[15px] text-neutral-500">
+              Heard: <span className="font-medium text-neutral-800">{heardText}</span>
+            </p>
+          )}
+          {!submitted && heardText && (
+            <button
+              type="button"
+              onClick={() => {
+                const spoken = heardText.toLowerCase().trim();
+                const target = ex.text.toLowerCase();
+                const targetWords = target.split(/\s+/);
+                const spokenWords = spoken.split(/\s+/);
+                const overlap = targetWords.filter((w) => spokenWords.includes(w)).length;
+                doSubmit(overlap / targetWords.length >= 0.6);
+              }}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
+            >
+              Check answer
+            </button>
+          )}
+          {submitted && <FeedbackBox isCorrect={isCorrect!} explanation={isCorrect ? "Great pronunciation!" : "Keep practising!"} />}
+        </div>
+      )}
+
+      {/* ── Write Opposite ── */}
+      {ex.type === "write_opposite" && (
+        <div className="space-y-4">
+          <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
+          <p className="text-sm text-neutral-500">An antonym is a word that means the opposite of another word.</p>
+          <input
+            type="text"
+            value={textInput}
+            onChange={(e) => setTextInput(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") checkText(textInput); }}
+            disabled={submitted}
+            placeholder="Type your answer..."
+            className="w-full p-4 rounded-xl border-2 border-neutral-200 bg-white focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
+          />
+          {!submitted ? (
+            <button type="button" onClick={() => checkText(textInput)} disabled={!textInput}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50">
+              Check answer
+            </button>
+          ) : (
+            <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answers[0]} />
+          )}
+        </div>
+      )}
+
+      {/* ── Write Synonym ── */}
+      {ex.type === "write_synonym" && (
+        <div className="space-y-4">
+          <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
+          <p className="text-sm text-neutral-500">A synonym is a word that means the same, or nearly the same, as another word.</p>
+          <input
+            type="text"
+            value={textInput}
+            onChange={(e) => setTextInput(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") checkText(textInput); }}
+            disabled={submitted}
+            placeholder="Type your answer..."
+            className="w-full p-4 rounded-xl border-2 border-neutral-200 bg-white focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
+          />
+          {!submitted ? (
+            <button type="button" onClick={() => checkText(textInput)} disabled={!textInput}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50">
+              Check answer
+            </button>
+          ) : (
+            <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answers[0]} />
+          )}
+        </div>
+      )}
+
+      {/* ── Sentence Transformation ── */}
+      {ex.type === "sentence_transformation" && (
+        <div className="space-y-4">
+          <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
+          <p className="text-[17px] text-neutral-700 italic">&ldquo;{ex.content}&rdquo;</p>
+          <input
+            type="text"
+            value={textInput}
+            onChange={(e) => setTextInput(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") checkText(textInput); }}
+            disabled={submitted}
+            placeholder="Type your answer..."
+            className="w-full p-4 rounded-xl border-2 border-neutral-200 bg-white focus:border-[rgb(255,55,1)] focus:ring-0 outline-none text-[17px] transition-all"
+          />
+          {!submitted ? (
+            <button type="button" onClick={() => checkText(textInput)} disabled={!textInput}
+              className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50">
+              Check answer
+            </button>
+          ) : (
+            <FeedbackBox isCorrect={isCorrect!} correctAnswer={isCorrect ? undefined : ex.answer} />
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -812,6 +1196,8 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
 // ---------------------------------------------------------------------------
 
 export default function ExerciseCarousel() {
+  const T = useT();
+  const C = T.exerciseCarousel;
   const [idx, setIdx] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [interacted, setInteracted] = useState(false);
@@ -858,13 +1244,13 @@ export default function ExerciseCarousel() {
         {/* Heading */}
         <div className="text-center mb-12">
           <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[rgb(255,239,234)] text-[rgb(255,55,1)] mb-4">
-            Try it now
+            {C.badge}
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-neutral-900 mb-4">
-            See the exercises for yourself
+            {C.heading}
           </h2>
           <p className="text-[17px] text-neutral-600 max-w-lg mx-auto">
-            Real exercises from real lessons. Give one a try.
+            {C.subheading}
           </p>
         </div>
 
@@ -924,9 +1310,9 @@ export default function ExerciseCarousel() {
             href="/signup"
             className="inline-block rounded-xl bg-[rgb(255,55,1)] px-8 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
           >
-            Start learning for free
+            {C.cta}
           </Link>
-          <p className="text-sm text-neutral-500 mt-3">No credit card required</p>
+          <p className="text-sm text-neutral-500 mt-3">{C.noCard}</p>
         </div>
       </div>
     </section>

@@ -30,7 +30,7 @@ const articleSchema = {
   description:
     "Understand the CEFR language scale from A1 (Beginner) to C2 (Proficient). See the grammar, vocabulary, and developer topics covered at each level in Lingua-e.",
   url: "https://lingua-e.com/cefr",
-  datePublished: "2024-01-01",
+  datePublished: "2026-04-21",
   dateModified: "2026-04-27",
   author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },

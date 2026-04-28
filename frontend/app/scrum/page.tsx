@@ -30,7 +30,7 @@ const articleSchema = {
   description:
     "A practical guide to every Scrum ceremony in English: daily standup, sprint planning, sprint review, retrospective, and backlog refinement. Vocabulary, phrases, and tips for developers.",
   url: "https://lingua-e.com/scrum",
-  datePublished: "2024-01-01",
+  datePublished: "2026-04-21",
   dateModified: "2026-04-27",
   author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
