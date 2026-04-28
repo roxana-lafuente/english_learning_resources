@@ -18,7 +18,6 @@ export async function generateMetadata({
   return {
     title: `${name} Practice`,
     description: `Free interactive exercises for the ${name} with real developer context examples.`,
-    alternates: { canonical: `/practice/verb-tenses/${tense}` },
     openGraph: {
       title: `${name} Practice — Lingua-e`,
       description: `Free interactive exercises for the ${name} with real developer context examples.`,

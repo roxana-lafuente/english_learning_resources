@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Poppins } from "next/font/google";
+import { headers } from "next/headers";
 import "./globals.css";
 import Providers from "./providers";
 
@@ -57,13 +58,30 @@ const websiteSchema = {
   url: "https://lingua-e.com",
 };
 
-export default function RootLayout({
+const BASE = "https://lingua-e.com";
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const hdrs = await headers();
+  const locale = (hdrs.get("x-locale") ?? "en") as "en" | "es";
+  const pathname = hdrs.get("x-pathname") ?? "/";
+
+  const canonical = `${BASE}/${locale}${pathname === "/" ? "" : pathname}`;
+  const enUrl = `${BASE}/en${pathname}`;
+  const esUrl = `${BASE}/es${pathname}`;
+  const defaultUrl = `${BASE}${pathname}`;
+
   return (
-    <html lang="en" className={`${poppins.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang={locale} className={`${poppins.variable} ${geistMono.variable} h-full antialiased`}>
+      <head>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hrefLang="en" href={enUrl} />
+        <link rel="alternate" hrefLang="es" href={esUrl} />
+        <link rel="alternate" hrefLang="x-default" href={defaultUrl} />
+      </head>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"

@@ -5,7 +5,6 @@ export const metadata: Metadata = {
   title: "AI Vocabulary Every Developer Should Know",
   description:
     "A practical glossary of AI and machine learning terms used in software teams: LLM, token, context window, RAG, hallucination, fine-tuning, and more. Clear definitions with real developer examples.",
-  alternates: { canonical: "/ai-vocabulary" },
   openGraph: {
     title: "AI Vocabulary Every Developer Should Know — Lingua-e",
     description:

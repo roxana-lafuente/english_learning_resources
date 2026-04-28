@@ -5,7 +5,6 @@ export const metadata: Metadata = {
   title: "Pricing — English for Developers | Lingua-e",
   description:
     "Simple pricing for English learners who are software developers. Start free with A1 exercises, or go Pro for full access to A1-A2 content, unlimited exercises, and progress tracking.",
-  alternates: { canonical: "/pricing" },
   openGraph: {
     title: "Pricing — English for Developers | Lingua-e",
     description:

@@ -29,6 +29,8 @@ export function proxy(req: NextRequest) {
     rewriteUrl.pathname = rest;
 
     const response = NextResponse.rewrite(rewriteUrl);
+    response.headers.set("x-locale", locale);
+    response.headers.set("x-pathname", rest);
     response.cookies.set(COOKIE_NAME, locale, {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,
@@ -52,7 +54,7 @@ export const config = {
      * - api/    (NextAuth and any other Next.js API routes)
      * - public files (favicon, og-image, images, etc.)
      */
-    "/((?!_next/|api/|favicon\\.ico|og-image\\.png|.*\\.svg|.*\\.png|.*\\.ico|.*\\.jpg|.*\\.jpeg|.*\\.webp|.*\\.gif).*)",
+    "/((?!_next/|api/|sitemap\\.xml|favicon\\.ico|og-image\\.png|.*\\.svg|.*\\.png|.*\\.ico|.*\\.jpg|.*\\.jpeg|.*\\.webp|.*\\.gif).*)",
   ],
 };
 
