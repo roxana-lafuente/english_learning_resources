@@ -20,8 +20,8 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#1a1a1a] text-white">
-      <div className={`mx-auto max-w-6xl px-6 py-16 grid grid-cols-1 gap-12 ${status !== "authenticated" ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
-        <div>
+      <div className={`mx-auto max-w-6xl px-6 py-16 grid grid-cols-2 gap-x-6 gap-y-10 md:gap-12 ${status !== "authenticated" ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
+        <div className="col-span-2 md:col-span-1">
           <div className="mb-4">
             <Image
               src="/logo.svg"

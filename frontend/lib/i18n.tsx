@@ -1395,6 +1395,19 @@ const EXERCISE_STRINGS = {
     instructionFillTheGap: "Complete the gap with the missing word.",
     instructionListenAndRepeat: "Listen and repeat what you hear.",
     instructionListenAndType: "Listen and type what you hear.",
+    headingFillInTheGap: "Fill in the gap",
+    headingListenAndRepeat: "Listen and repeat",
+    headingListenAndFillGap: "Listen and fill the gap",
+    headingPutWordsInOrder: "Put the words in order",
+    headingOddOneOut: "Which one doesn't belong?",
+    headingMatchPairs: "Match the pairs",
+    headingFindAndFix: "Find and fix the mistake",
+    subAntonymDesc: "An antonym is a word that means the opposite of another word.",
+    subSynonymDesc: "A synonym is a word that means the same, or nearly the same, as another word.",
+    subSelectAllThatApply: "Select all that apply",
+    subTypeCorrectedWord: "Type the corrected word or the full corrected sentence",
+    headingDialog: "Read the dialog and answer the question",
+    headingReadAloud: "Read the sentence aloud",
   },
   es: {
     // Type badges
@@ -1428,8 +1441,23 @@ const EXERCISE_STRINGS = {
     instructionFillTheGap: "Completa el hueco con la palabra que falta.",
     instructionListenAndRepeat: "Escucha y repite lo que oyes.",
     instructionListenAndType: "Escucha y escribe lo que oyes.",
+    headingFillInTheGap: "Rellena el hueco",
+    headingListenAndRepeat: "Escucha y repite",
+    headingListenAndFillGap: "Escucha y rellena el hueco",
+    headingPutWordsInOrder: "Ordena las palabras",
+    headingOddOneOut: "¿Cuál no pertenece?",
+    headingMatchPairs: "Empareja los pares",
+    headingFindAndFix: "Encuentra y corrige el error",
+    subAntonymDesc: "Un antónimo es una palabra que significa lo contrario de otra.",
+    subSynonymDesc: "Un sinónimo es una palabra que significa lo mismo, o casi lo mismo, que otra.",
+    subSelectAllThatApply: "Selecciona todas las que sean correctas",
+    subTypeCorrectedWord: "Escribe la palabra corregida o la oración completa corregida",
+    headingDialog: "Lee el diálogo y responde la pregunta",
+    headingReadAloud: "Lee la oración en voz alta",
   },
 } as const;
+
+export { EXERCISE_STRINGS };
 
 /**
  * Returns "es" when the user has chosen Spanish AND the topic level is A1 or A2.

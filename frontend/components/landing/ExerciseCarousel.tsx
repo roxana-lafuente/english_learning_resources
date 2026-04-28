@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useT } from "@/lib/i18n";
+import { EXERCISE_STRINGS, useExerciseT, useLang, useT } from "@/lib/i18n";
 
 const SLIDE_MS = 5000;
 
@@ -42,6 +42,7 @@ type TheoryEx = {
 type MultipleChoiceEx = {
   type: "multiple_choice";
   question: string;
+  questionEs?: string;
   options: { key: string; text: string }[];
   answer: string;
 };
@@ -49,6 +50,7 @@ type ReadingEx = {
   type: "reading";
   passage: string;
   question: string;
+  questionEs?: string;
   options: { key: string; text: string }[];
   answers: string[];
 };
@@ -57,6 +59,7 @@ type DialogEx = {
   speakers: string[];
   lines: { speaker: string; text: string }[];
   question: string;
+  questionEs?: string;
   options: { key: string; text: string }[];
   answer: string;
 };
@@ -73,9 +76,9 @@ type ListenRepeatEx = {
 type ListenTypeEx = { type: "listen_and_type"; spoken: string; answer: string };
 type ListenReorderEx = { type: "listen_and_reorder"; spoken: string; words: string[]; answer: string };
 type ReadAloudEx = { type: "read_aloud"; text: string };
-type WriteOppositeEx = { type: "write_opposite"; question: string; answers: string[] };
-type WriteSynonymEx = { type: "write_synonym"; question: string; answers: string[] };
-type SentenceTransformationEx = { type: "sentence_transformation"; question: string; content: string; answer: string };
+type WriteOppositeEx = { type: "write_opposite"; question: string; questionEs?: string; answers: string[] };
+type WriteSynonymEx = { type: "write_synonym"; question: string; questionEs?: string; answers: string[] };
+type SentenceTransformationEx = { type: "sentence_transformation"; question: string; questionEs?: string; content: string; answer: string };
 
 type DemoEx =
   | VocabEx
@@ -132,6 +135,7 @@ const EXERCISES: DemoEx[] = [
   {
     type: "multiple_choice",
     question: "What does 'to deploy' mean?",
+    questionEs: "¿Qué significa 'to deploy'?",
     options: [
       { key: "a", text: "To write new code" },
       { key: "b", text: "To release software to a server or environment" },
@@ -152,6 +156,7 @@ const EXERCISES: DemoEx[] = [
     passage:
       "A pull request (PR) is a proposal to merge code changes into a codebase. Reviewers can leave comments, request changes, or approve the PR before it is merged into the main branch.",
     question: "Which of the following are true about pull requests?",
+    questionEs: "¿Cuáles de las siguientes afirmaciones son ciertas sobre los pull requests?",
     options: [
       { key: "a", text: "They allow code review before merging" },
       { key: "b", text: "They automatically deploy to production" },
@@ -177,6 +182,7 @@ const EXERCISES: DemoEx[] = [
       { speaker: "Manager", text: "Can we move the deadline up?" },
     ],
     question: "What does the developer say about the timeline?",
+    questionEs: "¿Qué dice el desarrollador sobre el plazo?",
     options: [
       { key: "a", text: "The feature is already done" },
       { key: "b", text: "It will be ready by end of sprint" },
@@ -209,16 +215,19 @@ const EXERCISES: DemoEx[] = [
   {
     type: "write_opposite",
     question: "What is the opposite of 'to approve'?",
+    questionEs: "¿Cuál es el antónimo de 'to approve'?",
     answers: ["reject", "deny", "refuse", "decline", "disapprove"],
   },
   {
     type: "write_synonym",
     question: "Write a synonym for 'to fix'.",
+    questionEs: "Escribe un sinónimo de 'to fix'.",
     answers: ["repair", "resolve", "patch", "correct", "debug"],
   },
   {
     type: "sentence_transformation",
     question: "Rewrite using the passive voice:",
+    questionEs: "Reescribe usando la voz pasiva:",
     content: "The team reviewed the code.",
     answer: "The code was reviewed by the team.",
   },
@@ -237,26 +246,31 @@ const EXERCISES: DemoEx[] = [
   },
 ];
 
-const BADGE_LABELS: Record<DemoEx["type"], string> = {
-  vocabulary: "Vocabulary",
-  fill_gap: "Fill the gap",
-  reorder_words: "Reorder words",
-  odd_one_out: "Odd one out",
-  matching: "Matching",
-  error_correction: "Find the mistake",
-  theory: "Grammar",
-  multiple_choice: "Multiple choice",
-  reading: "Reading",
-  dialog: "Dialog",
-  listen_and_fill_gap: "Listening",
-  listen_and_repeat: "Listen & Repeat",
-  listen_and_type: "Listening",
-  listen_and_reorder: "Listen & Reorder",
-  read_aloud: "Speaking",
-  write_opposite: "Antonyms",
-  write_synonym: "Synonyms",
-  sentence_transformation: "Sentence Transformation",
-};
+function getBadgeLabel(
+  type: DemoEx["type"],
+  exT: ReturnType<typeof useExerciseT>
+): string {
+  switch (type) {
+    case "vocabulary": return exT.badgeVocabulary;
+    case "fill_gap": return exT.badgeFillTheGap;
+    case "reorder_words": return exT.badgeReorderWords;
+    case "odd_one_out": return exT.badgeOddOneOut;
+    case "matching": return exT.badgeMatching;
+    case "error_correction": return exT.badgeFindTheMistake;
+    case "theory": return exT.badgeGrammar;
+    case "multiple_choice": return exT.badgeMultipleChoice;
+    case "reading": return exT.badgeReadingComprehension;
+    case "dialog": return exT.badgeDialog;
+    case "listen_and_fill_gap": return exT.badgeListenAndFillGap;
+    case "listen_and_repeat": return exT.badgeListenAndRepeat;
+    case "listen_and_type": return exT.badgeListeningComprehension;
+    case "listen_and_reorder": return exT.badgeListenAndReorder;
+    case "read_aloud": return exT.badgeSpeaking;
+    case "write_opposite": return exT.badgeAntonyms;
+    case "write_synonym": return exT.badgeSynonyms;
+    case "sentence_transformation": return exT.badgeSentenceTransformation;
+  }
+}
 
 const SPEAKER_COLORS = [
   { bg: "bg-[#fff3ef]", border: "border-[#f8d7cc]", name: "text-[rgb(255,55,1)]" },
@@ -386,7 +400,31 @@ function RecordingBanner({ audioLevels }: { audioLevels: number[] }) {
   );
 }
 
+const en = EXERCISE_STRINGS.en;
+const es = EXERCISE_STRINGS.es;
+
+function Heading({ enKey, isEs, className = "text-2xl font-bold text-neutral-900" }: { enKey: keyof typeof en; isEs: boolean; className?: string }) {
+  return (
+    <div>
+      <h3 className={className}>{en[enKey]}</h3>
+      {isEs && <p className="text-sm text-neutral-400 mt-0.5">{es[enKey]}</p>}
+    </div>
+  );
+}
+
+function Sub({ enKey, isEs, className = "text-sm text-neutral-500" }: { enKey: keyof typeof en; isEs: boolean; className?: string }) {
+  return (
+    <div>
+      <p className={className}>{en[enKey]}</p>
+      {isEs && <p className="text-xs text-neutral-400 mt-0.5">{es[enKey]}</p>}
+    </div>
+  );
+}
+
 function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
+  const exT = useExerciseT(null);
+  const { lang } = useLang();
+  const isEs = lang === "es";
   const [submitted, setSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [textInput, setTextInput] = useState("");
@@ -606,7 +644,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
   return (
     <div className="bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] shadow-sm min-h-[380px]">
       <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[rgb(255,239,234)] text-[rgb(255,55,1)] mb-6">
-        {BADGE_LABELS[ex.type]}
+        {getBadgeLabel(ex.type, exT)}
       </span>
 
       {/* ── Vocabulary ── */}
@@ -644,7 +682,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
         <div className="space-y-5">
           <div className="flex items-center gap-3">
             <PlayButton text={ex.phrase} />
-            <h3 className="text-2xl font-bold text-neutral-900">Listen and repeat</h3>
+            <Heading enKey="headingListenAndRepeat" isEs={isEs} />
           </div>
           <div className="flex flex-col items-center gap-3">
             <button
@@ -688,7 +726,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Fill the gap ── */}
       {ex.type === "fill_gap" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">Fill in the gap</h3>
+          <Heading enKey="headingFillInTheGap" isEs={isEs} />
           <p className="text-lg text-neutral-700">
             {ex.question.split(/(_+)/).map((part, i) =>
               /^_+$/.test(part) ? (
@@ -719,10 +757,10 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Listen & Fill the gap ── */}
       {ex.type === "listen_and_fill_gap" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">Listen and fill the gap</h3>
+          <Heading enKey="headingListenAndFillGap" isEs={isEs} />
           <div className="flex items-center gap-4 p-4 bg-neutral-50 rounded-xl border border-neutral-200">
             <PlayButton text={ex.spoken} />
-            <p className="text-sm text-neutral-500 font-medium">Tap to listen</p>
+            <p className="text-sm text-neutral-500 font-medium">{exT.instructionClickToListen}</p>
           </div>
           <p className="text-lg text-neutral-700">
             {ex.question.split(/(_+)/).map((part, i) =>
@@ -754,7 +792,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Reorder words ── */}
       {ex.type === "reorder_words" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">Put the words in order</h3>
+          <Heading enKey="headingPutWordsInOrder" isEs={isEs} />
           <div className="flex flex-wrap gap-3">
             {reorderAvailable.map((word, i) => (
               <button key={`a-${i}`} type="button" disabled={submitted}
@@ -766,7 +804,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
           </div>
           <div className="min-h-[72px] p-3 rounded-xl border-2 border-neutral-200 bg-white flex flex-wrap gap-2 items-center">
             {reorderSelected.length === 0 ? (
-              <span className="text-neutral-400 text-sm">Tap words to build the sentence</span>
+              <span className="text-neutral-400 text-sm">{exT.instructionTapToBuildSentence}</span>
             ) : reorderSelected.map((word, i) => (
               <button key={`s-${i}`} type="button" disabled={submitted}
                 onClick={() => { setReorderSelected((p) => p.filter((_, j) => j !== i)); setReorderAvailable((p) => [...p, word]); }}
@@ -789,7 +827,10 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Multiple choice ── */}
       {ex.type === "multiple_choice" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
+          <div>
+            <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
+            {isEs && ex.questionEs && <p className="text-sm text-neutral-400 mt-0.5">{ex.questionEs}</p>}
+          </div>
           <div className="grid gap-3">
             {ex.options.map((opt) => {
               const isSelected = selectedOption === opt.text;
@@ -813,7 +854,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Odd one out ── */}
       {ex.type === "odd_one_out" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">Which one doesn&apos;t belong?</h3>
+          <Heading enKey="headingOddOneOut" isEs={isEs} />
           <div className="grid gap-3">
             {ex.options.map((opt, i) => {
               const key = String.fromCharCode(97 + i);
@@ -841,8 +882,11 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
           <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-200 text-[15px] text-neutral-700 leading-relaxed">
             {ex.passage}
           </div>
-          <h3 className="text-[18px] font-bold text-neutral-900">{ex.question}</h3>
-          <p className="text-sm text-neutral-500 -mt-2">Select all that apply</p>
+          <div>
+            <h3 className="text-[18px] font-bold text-neutral-900">{ex.question}</h3>
+            {isEs && ex.questionEs && <p className="text-sm text-neutral-400 mt-0.5">{ex.questionEs}</p>}
+          </div>
+          <Sub enKey="subSelectAllThatApply" isEs={isEs} className="text-sm text-neutral-500 -mt-2" />
           <div className="grid gap-3">
             {ex.options.map((opt) => {
               const isSelected = selectedKeys.includes(opt.key);
@@ -875,7 +919,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Matching ── */}
       {ex.type === "matching" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">Match the pairs</h3>
+          <Heading enKey="headingMatchPairs" isEs={isEs} />
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-3">
               {matchingLeft.map((val) => {
@@ -909,6 +953,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Dialog ── */}
       {ex.type === "dialog" && (
         <div className="space-y-4">
+          <Heading enKey="headingDialog" isEs={isEs} className="text-2xl font-bold text-neutral-900" />
           <div className="space-y-2 p-4 bg-[#f8f5f0] rounded-xl border border-[#f8d7cc]">
             {ex.lines.map((line, i) => {
               const idx = ex.speakers.indexOf(line.speaker) % SPEAKER_COLORS.length;
@@ -921,7 +966,10 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
               );
             })}
           </div>
-          <h3 className="text-[18px] font-bold text-neutral-900">{ex.question}</h3>
+          <div>
+            <h3 className="text-[18px] font-bold text-neutral-900">{ex.question}</h3>
+            {isEs && ex.questionEs && <p className="text-sm text-neutral-400 mt-0.5">{ex.questionEs}</p>}
+          </div>
           <div className="grid gap-3">
             {ex.options.map((opt) => {
               const isSelected = selectedOption === opt.text;
@@ -945,8 +993,8 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Error correction ── */}
       {ex.type === "error_correction" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">Find and fix the mistake</h3>
-          <p className="text-sm text-neutral-500">Type the corrected word or the full corrected sentence</p>
+          <Heading enKey="headingFindAndFix" isEs={isEs} />
+          <Sub enKey="subTypeCorrectedWord" isEs={isEs} />
           <p className="text-lg text-neutral-700 italic">&ldquo;{ex.sentence}&rdquo;</p>
           <input
             type="text"
@@ -1010,7 +1058,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
         <div className="space-y-4">
           <div className="p-4 bg-neutral-50 rounded-xl flex items-center gap-4">
             <PlayButton text={ex.spoken} />
-            <span className="text-sm font-medium text-neutral-500">Click to listen</span>
+            <span className="text-sm font-medium text-neutral-500">{exT.instructionClickToListen}</span>
           </div>
           <input
             type="text"
@@ -1037,7 +1085,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
         <div className="space-y-4">
           <div className="flex items-center gap-4">
             <PlayButton text={ex.spoken} />
-            <h3 className="text-2xl font-bold text-neutral-900">Put the words in order</h3>
+            <Heading enKey="headingPutWordsInOrder" isEs={isEs} />
           </div>
           <div className="flex flex-wrap gap-3">
             {reorderAvailable.map((word, i) => (
@@ -1073,6 +1121,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Read Aloud ── */}
       {ex.type === "read_aloud" && (
         <div className="space-y-5">
+          <Heading enKey="headingReadAloud" isEs={isEs} />
           <div className="p-5 bg-neutral-50 rounded-xl border border-neutral-200 flex items-center gap-4">
             <button
               type="button"
@@ -1116,8 +1165,11 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Write Opposite ── */}
       {ex.type === "write_opposite" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
-          <p className="text-sm text-neutral-500">An antonym is a word that means the opposite of another word.</p>
+          <div>
+            <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
+            {isEs && ex.questionEs && <p className="text-sm text-neutral-400 mt-0.5">{ex.questionEs}</p>}
+          </div>
+          <Sub enKey="subAntonymDesc" isEs={isEs} />
           <input
             type="text"
             value={textInput}
@@ -1141,8 +1193,11 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Write Synonym ── */}
       {ex.type === "write_synonym" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
-          <p className="text-sm text-neutral-500">A synonym is a word that means the same, or nearly the same, as another word.</p>
+          <div>
+            <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
+            {isEs && ex.questionEs && <p className="text-sm text-neutral-400 mt-0.5">{ex.questionEs}</p>}
+          </div>
+          <Sub enKey="subSynonymDesc" isEs={isEs} />
           <input
             type="text"
             value={textInput}
@@ -1166,7 +1221,10 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {/* ── Sentence Transformation ── */}
       {ex.type === "sentence_transformation" && (
         <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
+          <div>
+            <h3 className="text-2xl font-bold text-neutral-900">{ex.question}</h3>
+            {isEs && ex.questionEs && <p className="text-sm text-neutral-400 mt-0.5">{ex.questionEs}</p>}
+          </div>
           <p className="text-[17px] text-neutral-700 italic">&ldquo;{ex.content}&rdquo;</p>
           <input
             type="text"
@@ -1202,6 +1260,7 @@ export default function ExerciseCarousel() {
   const [hovered, setHovered] = useState(false);
   const [interacted, setInteracted] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const goTo = useCallback((i: number) => {
     setIdx(i);
@@ -1260,12 +1319,23 @@ export default function ExerciseCarousel() {
           onMouseLeave={() => setHovered(false)}
         >
           {/* Slide + arrows */}
-          <div className="relative flex items-center gap-3">
+          <div
+            className="relative flex items-center gap-3"
+            onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const delta = e.changedTouches[0].clientX - touchStartX.current;
+              touchStartX.current = null;
+              if (Math.abs(delta) < 40) return;
+              if (delta < 0) goTo((idx + 1) % EXERCISES.length);
+              else goTo((idx - 1 + EXERCISES.length) % EXERCISES.length);
+            }}
+          >
             <button
               type="button"
               onClick={() => goTo((idx - 1 + EXERCISES.length) % EXERCISES.length)}
               aria-label="Previous exercise"
-              className="shrink-0 w-10 h-10 rounded-full border-2 border-[#f8d7cc] bg-white flex items-center justify-center text-neutral-400 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200"
+              className="hidden md:flex shrink-0 w-10 h-10 rounded-full border-2 border-[#f8d7cc] bg-white items-center justify-center text-neutral-400 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
                 <polyline points="15 18 9 12 15 6" />
@@ -1278,7 +1348,7 @@ export default function ExerciseCarousel() {
               type="button"
               onClick={() => goTo((idx + 1) % EXERCISES.length)}
               aria-label="Next exercise"
-              className="shrink-0 w-10 h-10 rounded-full border-2 border-[#f8d7cc] bg-white flex items-center justify-center text-neutral-400 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200"
+              className="hidden md:flex shrink-0 w-10 h-10 rounded-full border-2 border-[#f8d7cc] bg-white items-center justify-center text-neutral-400 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
                 <polyline points="9 18 15 12 9 6" />
