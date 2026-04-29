@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -10,6 +10,7 @@ from app.dependencies.auth import get_current_user
 from app.models.user import CEFRLevel, NativeLanguage, SubscriptionStatus, User
 from app.schemas.auth import UserOut
 from app.services.scoring import _LEVEL_BASE, award_level_up
+from app.services.systemeio import delete_contact
 
 router = APIRouter(prefix="/api/v1/users", tags=["users"])
 
@@ -81,9 +82,12 @@ def mark_intent(
 
 @router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
 def delete_account(
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> Response:
+    email = current_user.email
     db.delete(current_user)
     db.commit()
+    background_tasks.add_task(delete_contact, email)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

@@ -112,6 +112,33 @@ def unsubscribe_contact(email: str) -> None:
         logger.exception("Failed to unsubscribe contact from Systeme.io for %s", email)
 
 
+def delete_contact(email: str) -> None:
+    """Delete the contact from Systeme.io when the user deletes their account."""
+    token = _get_token()
+    if not token:
+        return
+
+    contact_id = _find_contact_id(email, token)
+    if not contact_id:
+        logger.warning("Systeme.io: contact not found for deletion: %s", email)
+        return
+
+    try:
+        resp = httpx.delete(
+            f"{_API_URL}/{contact_id}",
+            headers={"X-API-Key": token},
+            timeout=10,
+        )
+        if resp.status_code not in (200, 201, 204):
+            logger.warning(
+                "Systeme.io contact deletion returned %s: %s",
+                resp.status_code,
+                resp.text[:200],
+            )
+    except Exception:
+        logger.exception("Failed to delete contact from Systeme.io for %s", email)
+
+
 def resubscribe_contact(email: str) -> None:
     """Re-add the Lingua-App tag when the user subscribes again."""
     token = _get_token()
