@@ -58,6 +58,8 @@ def _attach_referral(db: Session, new_user: User, referred_by: str) -> None:
     if referrer is None or referrer.id == new_user.id:
         return
     new_user.referred_by = referred_by
+    if not new_user.utm_source:
+        new_user.utm_source = "referral"
     db.add(
         Referral(
             referrer_id=referrer.id,
