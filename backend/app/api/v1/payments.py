@@ -1,10 +1,10 @@
 import logging
 from datetime import datetime, timedelta, timezone
+from typing import Optional
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
 from pydantic import BaseModel
-from typing import Optional
 from sqlalchemy import and_, or_
 from sqlalchemy.orm import Session
 
@@ -14,6 +14,7 @@ from app.dependencies.auth import get_current_user
 from app.models.payment import Payment, PaymentStatus
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.user import SubscriptionStatus, User
+from app.services.systemeio import resubscribe_contact, unsubscribe_contact
 
 logger = logging.getLogger(__name__)
 
@@ -79,6 +80,7 @@ class ActivateSubscriptionRequest(BaseModel):
 @router.post("/paypal/subscription/activate")
 async def activate_subscription(
     body: ActivateSubscriptionRequest,
+    background_tasks: BackgroundTasks,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> dict:
@@ -149,6 +151,7 @@ async def activate_subscription(
     current_user.subscription_status = SubscriptionStatus.PAID
     db.commit()
 
+    background_tasks.add_task(resubscribe_contact, current_user.email)
     logger.info("User %s subscribed via PayPal (%s)", current_user.id, body.billing)
     return {"status": "ok"}
 
@@ -267,6 +270,7 @@ async def get_subscription_info(
 
 @router.post("/subscription/cancel")
 async def cancel_subscription(
+    background_tasks: BackgroundTasks,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> dict:
@@ -332,6 +336,7 @@ async def cancel_subscription(
     # User keeps PAID access until end_date — do NOT downgrade here.
     db.commit()
 
+    background_tasks.add_task(unsubscribe_contact, current_user.email)
     logger.info(
         "User %s cancelled their subscription (access until %s)",
         current_user.id,
