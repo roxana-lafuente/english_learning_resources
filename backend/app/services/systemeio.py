@@ -9,7 +9,7 @@ from app import config
 logger = logging.getLogger(__name__)
 
 _API_URL = "https://api.systeme.io/api/contacts"
-_TAG = "linguae-app"
+_TAG = "Lingua-App"
 
 
 def add_contact(email: str, name: str | None) -> None:
