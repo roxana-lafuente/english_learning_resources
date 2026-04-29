@@ -1,7 +1,7 @@
 import secrets
 from datetime import datetime, timedelta, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -17,6 +17,7 @@ from app.schemas.auth import (
     UserOut,
 )
 from app.services.auth import create_access_token, hash_password, verify_password
+from app.services.systemeio import add_contact
 
 TRIAL_DAYS = 7
 
@@ -84,7 +85,11 @@ router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
     response_model=TokenResponse,
     status_code=status.HTTP_201_CREATED,
 )
-def register(request: RegisterRequest, db: Session = Depends(get_db)) -> TokenResponse:
+def register(
+    request: RegisterRequest,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+) -> TokenResponse:
     if db.query(User).filter(User.email == request.email).first():
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -105,6 +110,7 @@ def register(request: RegisterRequest, db: Session = Depends(get_db)) -> TokenRe
         _attach_referral(db, user, request.referred_by)
     db.commit()
     db.refresh(user)
+    background_tasks.add_task(add_contact, user.email, user.name)
     token = create_access_token({"sub": str(user.id)})
     return TokenResponse(access_token=token, user=UserOut.model_validate(user))
 
@@ -131,7 +137,9 @@ def login(request: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse
 
 @router.post("/oauth-signin", response_model=TokenResponse)
 def oauth_signin(
-    request: OAuthSignInRequest, db: Session = Depends(get_db)
+    request: OAuthSignInRequest,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
 ) -> TokenResponse:
     try:
         provider = OAuthProvider(request.provider)
@@ -172,6 +180,7 @@ def oauth_signin(
             _start_trial(db, user)
             if request.referred_by:
                 _attach_referral(db, user, request.referred_by)
+            background_tasks.add_task(add_contact, request.email, request.name)
 
     # Keep name in sync with the OAuth provider (only fill if not already set)
     if request.name and not user.name:
