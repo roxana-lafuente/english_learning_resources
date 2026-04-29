@@ -9,14 +9,85 @@ from app import config
 logger = logging.getLogger(__name__)
 
 _API_URL = "https://api.systeme.io/api/contacts"
-_TAG = "Lingua-App"
+_TAGS_URL = "https://api.systeme.io/api/tags"
+_TAG_NAME = "Linguae-App"
+
+# Cached tag ID — populated on first use.
+_tag_id: int | None = None
 
 
 def _get_token() -> str:
     return config.SYSTEMEIO_TOKEN
 
 
-def _find_contact_id(email: str, token: str) -> str | None:
+def _find_tag_id(token: str) -> int | None:
+    """Paginate through all tags and return the ID of the Lingua-App tag."""
+    page = 1
+    while True:
+        try:
+            resp = httpx.get(
+                _TAGS_URL,
+                params={"page": page},
+                headers={"X-API-Key": token},
+                timeout=10,
+            )
+            if resp.status_code != 200:
+                break
+            data = resp.json()
+            for tag in data.get("items", []):
+                if tag.get("name") == _TAG_NAME:
+                    return int(tag["id"])
+            if not data.get("hasMore"):
+                break
+            page += 1
+        except Exception:
+            logger.exception("Failed to paginate Systeme.io tags (page %s)", page)
+            break
+    return None
+
+
+def _get_or_create_tag_id(token: str) -> int | None:
+    """Return the Systeme.io ID for the Lingua-App tag, creating it if needed."""
+    global _tag_id
+    if _tag_id is not None:
+        return _tag_id
+
+    try:
+        found = _find_tag_id(token)
+        if found:
+            _tag_id = found
+            return _tag_id
+
+        # Tag doesn't exist yet — create it.
+        resp = httpx.post(
+            _TAGS_URL,
+            json={"name": _TAG_NAME},
+            headers={"X-API-Key": token, "Content-Type": "application/json"},
+            timeout=10,
+        )
+        if resp.status_code in (200, 201):
+            _tag_id = int(resp.json()["id"])
+            return _tag_id
+
+        if resp.status_code == 422:
+            # Already exists (race condition) — search again.
+            found = _find_tag_id(token)
+            if found:
+                _tag_id = found
+                return _tag_id
+
+        logger.warning(
+            "Systeme.io tag creation returned %s: %s",
+            resp.status_code,
+            resp.text[:200],
+        )
+    except Exception:
+        logger.exception("Failed to get/create Systeme.io tag '%s'", _TAG_NAME)
+
+    return None
+
+
+def _find_contact_id(email: str, token: str) -> int | None:
     """Return the Systeme.io contact ID for *email*, or None if not found."""
     try:
         resp = httpx.get(
@@ -28,46 +99,57 @@ def _find_contact_id(email: str, token: str) -> str | None:
         if resp.status_code == 200:
             items = resp.json().get("items", [])
             if items:
-                return str(items[0]["id"])
+                return int(items[0]["id"])
     except Exception:
         logger.exception("Failed to look up Systeme.io contact for %s", email)
     return None
 
 
-def _apply_tag(contact_id: str, token: str) -> None:
-    """PATCH the Lingua-App tag onto a contact, skipping if already present."""
+def _apply_tag(contact_id: int, token: str) -> None:
+    """POST the Lingua-App tag onto a contact via the dedicated tags endpoint."""
+    tag_id = _get_or_create_tag_id(token)
+    if not tag_id:
+        return
+
     try:
-        resp = httpx.get(
-            f"{_API_URL}/{contact_id}",
-            headers={"X-API-Key": token},
-            timeout=10,
-        )
-        if resp.status_code != 200:
-            logger.warning(
-                "Systeme.io contact fetch returned %s for id=%s",
-                resp.status_code,
-                contact_id,
-            )
-            return
-
-        existing_tags: list[dict] = resp.json().get("tags", [])
-        if any(t.get("name") == _TAG for t in existing_tags):
-            return  # tag already present
-
-        patch = httpx.patch(
-            f"{_API_URL}/{contact_id}",
-            json={"tags": existing_tags + [{"name": _TAG}]},
+        resp = httpx.post(
+            f"{_API_URL}/{contact_id}/tags",
+            json={"tagId": tag_id},
             headers={"X-API-Key": token, "Content-Type": "application/json"},
             timeout=10,
         )
-        if patch.status_code not in (200, 201, 204):
+        if resp.status_code not in (200, 201, 204):
             logger.warning(
-                "Systeme.io tag patch returned %s: %s",
-                patch.status_code,
-                patch.text[:200],
+                "Systeme.io tag apply returned %s: %s",
+                resp.status_code,
+                resp.text[:200],
             )
     except Exception:
-        logger.exception("Failed to apply tag for Systeme.io contact id=%s", contact_id)
+        logger.exception("Failed to apply tag to Systeme.io contact id=%s", contact_id)
+
+
+def _remove_tag(contact_id: int, token: str) -> None:
+    """DELETE the Lingua-App tag from a contact via the dedicated tags endpoint."""
+    tag_id = _get_or_create_tag_id(token)
+    if not tag_id:
+        return
+
+    try:
+        resp = httpx.delete(
+            f"{_API_URL}/{contact_id}/tags/{tag_id}",
+            headers={"X-API-Key": token},
+            timeout=10,
+        )
+        if resp.status_code not in (200, 201, 204):
+            logger.warning(
+                "Systeme.io tag remove returned %s: %s",
+                resp.status_code,
+                resp.text[:200],
+            )
+    except Exception:
+        logger.exception(
+            "Failed to remove tag from Systeme.io contact id=%s", contact_id
+        )
 
 
 def add_contact(email: str, name: str | None) -> None:
@@ -96,7 +178,7 @@ def add_contact(email: str, name: str | None) -> None:
             )
             return
 
-        contact_id = str(resp.json().get("id", ""))
+        contact_id = resp.json().get("id")
         if not contact_id:
             logger.warning("Systeme.io contact creation returned no ID for %s", email)
             return
@@ -104,8 +186,7 @@ def add_contact(email: str, name: str | None) -> None:
         logger.exception("Failed to add contact to Systeme.io for %s", email)
         return
 
-    # Use the ID from the creation response — no need to look it up.
-    _apply_tag(contact_id, token)
+    _apply_tag(int(contact_id), token)
 
 
 def unsubscribe_contact(email: str) -> None:
@@ -119,37 +200,7 @@ def unsubscribe_contact(email: str) -> None:
         logger.warning("Systeme.io: contact not found for unsubscribe: %s", email)
         return
 
-    try:
-        resp = httpx.get(
-            f"{_API_URL}/{contact_id}",
-            headers={"X-API-Key": token},
-            timeout=10,
-        )
-        if resp.status_code != 200:
-            logger.warning(
-                "Systeme.io contact fetch returned %s for %s",
-                resp.status_code,
-                email,
-            )
-            return
-
-        remaining_tags = [
-            t for t in resp.json().get("tags", []) if t.get("name") != _TAG
-        ]
-        patch = httpx.patch(
-            f"{_API_URL}/{contact_id}",
-            json={"tags": remaining_tags},
-            headers={"X-API-Key": token, "Content-Type": "application/json"},
-            timeout=10,
-        )
-        if patch.status_code not in (200, 201, 204):
-            logger.warning(
-                "Systeme.io unsubscribe returned %s: %s",
-                patch.status_code,
-                patch.text[:200],
-            )
-    except Exception:
-        logger.exception("Failed to unsubscribe contact from Systeme.io for %s", email)
+    _remove_tag(contact_id, token)
 
 
 def resubscribe_contact(email: str) -> None:
