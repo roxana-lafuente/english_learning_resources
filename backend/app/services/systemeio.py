@@ -35,13 +35,13 @@ def _find_contact_id(email: str, token: str) -> str | None:
 
 
 def add_contact(email: str, name: str | None) -> None:
-    """POST the new user to Systeme.io. Logs and swallows all errors."""
+    """POST the new user to Systeme.io, then PATCH to apply the tag."""
     token = _get_token()
     if not token:
         return
 
     first_name = (name or "").strip().split()[0] if name else ""
-    payload: dict = {"email": email, "tags": [{"name": _TAG}]}
+    payload: dict = {"email": email}
     if first_name:
         payload["firstName"] = first_name
 
@@ -58,8 +58,13 @@ def add_contact(email: str, name: str | None) -> None:
                 resp.status_code,
                 resp.text[:200],
             )
+            return
     except Exception:
         logger.exception("Failed to add contact to Systeme.io for %s", email)
+        return
+
+    # Tags are not reliably applied during creation — apply via PATCH.
+    resubscribe_contact(email)
 
 
 def unsubscribe_contact(email: str) -> None:

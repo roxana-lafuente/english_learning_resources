@@ -1,8 +1,6 @@
 import logging
 import os
 import traceback
-from contextlib import asynccontextmanager
-from typing import AsyncIterator
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -25,41 +23,9 @@ from app.api.v1.streaks import router as streaks_router
 from app.api.v1.topics import router as topics_router
 from app.api.v1.users import router as users_router
 
-logger = logging.getLogger(__name__)
-
-
-def _seed_level_test_if_empty() -> None:
-    """Seed level-test exercises on first boot if the table is empty."""
-    from app.database import SessionLocal
-    from app.models.level_test_exercise import EnglishLevelTestExercise
-    from scripts.seed_level_test import DATA
-
-    db = SessionLocal()
-    try:
-        count = db.query(EnglishLevelTestExercise).count()
-        if count > 0:
-            return
-        for row in DATA:
-            db.add(EnglishLevelTestExercise(**row))
-        db.commit()
-        logger.info("Seeded %d level-test exercises.", len(DATA))
-    except Exception:
-        db.rollback()
-        logger.exception("Failed to seed level-test exercises.")
-    finally:
-        db.close()
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    _seed_level_test_if_empty()
-    yield
-
-
 app = FastAPI(
     title="Lingua-e API",
     version="0.1.0",
-    lifespan=lifespan,
 )
 
 _raw_origins = os.getenv("ALLOWED_ORIGINS", "")
