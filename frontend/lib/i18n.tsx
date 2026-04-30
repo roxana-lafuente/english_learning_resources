@@ -378,6 +378,8 @@ const en = {
     allTime: "All Time",
     thisWeekTab: "This Week",
     couldNotLoad: "Could not load progress. Try again later.",
+    yourRank: "Your rank",
+    allTimeLeaderboard: "all-time leaderboard",
   },
   leaderboard: {
     title: "Leaderboard",
@@ -1024,6 +1026,8 @@ const es: Translations = {
     allTime: "Todo el tiempo",
     thisWeekTab: "Esta semana",
     couldNotLoad: "No se pudo cargar el progreso. Inténtalo más tarde.",
+    yourRank: "Tu posición",
+    allTimeLeaderboard: "clasificación general",
   },
   leaderboard: {
     title: "Clasificación",

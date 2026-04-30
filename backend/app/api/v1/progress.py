@@ -185,10 +185,13 @@ def _streak_out(user: User, db: Session) -> StreakOut:
     streak = get_current_streak(user.id, db)
     monday = today - timedelta(days=today.weekday())
     week_practiced = [(monday + timedelta(days=i)) in practiced_days for i in range(7)]
+    rank: int = db.query(User).filter(User.fl_score > user.fl_score).count() + 1
     return StreakOut(
         current_streak=streak,
         practiced_today=today in practiced_days,
         week_practiced=week_practiced,
+        fl_score=user.fl_score,
+        rank=rank,
     )
 
 

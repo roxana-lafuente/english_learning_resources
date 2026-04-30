@@ -101,6 +101,8 @@ class TestStreakEndpoint:
         assert data["practiced_today"] is False
         assert len(data["week_practiced"]) == 7
         assert all(v is False for v in data["week_practiced"])
+        assert data["fl_score"] == 0
+        assert data["rank"] >= 1
 
     def test_attempt_today_sets_practiced_today(self, auth_db: Session) -> None:
         user, token = _make_user(auth_db)

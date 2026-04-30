@@ -20,6 +20,8 @@ class StreakOut(BaseModel):
     practiced_today: bool
     # 7 booleans for Mon–Sun of the current ISO week (index 0 = Monday)
     week_practiced: list[bool]
+    fl_score: int
+    rank: int
 
 
 @router.get("/me", response_model=StreakOut)
@@ -42,8 +44,12 @@ def get_my_streak(
     monday = today - timedelta(days=today.weekday())
     week_practiced = [(monday + timedelta(days=i)) in practiced_days for i in range(7)]
 
+    rank: int = db.query(User).filter(User.fl_score > current_user.fl_score).count() + 1
+
     return StreakOut(
         current_streak=streak,
         practiced_today=practiced_today,
         week_practiced=week_practiced,
+        fl_score=current_user.fl_score,
+        rank=rank,
     )

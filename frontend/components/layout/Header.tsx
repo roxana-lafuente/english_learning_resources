@@ -101,6 +101,8 @@ function useStreak(accessToken: string | undefined) {
   const [streak, setStreak] = useState<number | null>(null);
   const [practicedToday, setPracticedToday] = useState(false);
   const [weekPracticed, setWeekPracticed] = useState<boolean[]>(Array(7).fill(false));
+  const [flScore, setFlScore] = useState<number | null>(null);
+  const [rank, setRank] = useState<number | null>(null);
 
   useEffect(() => {
     if (!accessToken) return;
@@ -114,22 +116,25 @@ function useStreak(accessToken: string | undefined) {
         setStreak(data.current_streak);
         setPracticedToday(data.practiced_today);
         setWeekPracticed(data.week_practiced ?? []);
+        setFlScore(data.fl_score ?? 0);
+        setRank(data.rank ?? null);
       })
       .catch(() => {});
   }, [accessToken]);
 
-  return { streak, practicedToday, weekPracticed };
+  return { streak, practicedToday, weekPracticed, flScore, rank };
 }
 
 export default function Header() {
   const { data: session, status } = useSession();
-  const { streak, practicedToday, weekPracticed } = useStreak(
+  const { streak, practicedToday, weekPracticed, flScore, rank } = useStreak(
     status === "authenticated" ? session?.accessToken : undefined
   );
   const rawPathname = usePathname();
   // Strip locale prefix so active-state checks work regardless of /en/ or /es/ prefix.
   const pathname = rawPathname.replace(/^\/(en|es)/, "") || "/";
   const [showStreakPopover, setShowStreakPopover] = useState(false);
+  const [showPointsPopover, setShowPointsPopover] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const T = useT();
 
@@ -227,6 +232,7 @@ export default function Header() {
             {status === "authenticated" ? (
               <>
                 {streak !== null && (
+                  <div className="flex items-center gap-2">
                   <div
                     className="relative"
                     onMouseEnter={() => setShowStreakPopover(true)}
@@ -291,6 +297,35 @@ export default function Header() {
                       </div>
                     )}
                   </div>
+                  {flScore !== null && (
+                    <div
+                      className="relative"
+                      onMouseEnter={() => setShowPointsPopover(true)}
+                      onMouseLeave={() => setShowPointsPopover(false)}
+                    >
+                      <div
+                        data-testid="points-badge"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[15px] font-bold border bg-yellow-50 border-yellow-200 text-yellow-600 cursor-default select-none"
+                      >
+                        <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        {flScore}
+                      </div>
+                      {showPointsPopover && rank !== null && (
+                        <div className="absolute right-0 top-full mt-2 bg-white rounded-2xl shadow-lg border border-[#f8d7cc] p-5 z-50 whitespace-nowrap">
+                          <p className="text-[12px] font-bold text-neutral-400 uppercase tracking-wider mb-3">
+                            {T.progress.yourRank}
+                          </p>
+                          <p className="text-[28px] font-bold text-neutral-900 leading-none">
+                            #{rank}
+                          </p>
+                          <p className="text-[13px] text-neutral-500 mt-1">{T.progress.allTimeLeaderboard}</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  </div>
                 )}
                 <button
                   onClick={() => signOut({ callbackUrl: "/" })}
@@ -320,15 +355,25 @@ export default function Header() {
           {/* Mobile right side: streak badge + burger */}
           <div className="flex md:hidden items-center gap-3">
             {status === "authenticated" && streak !== null && (
-              <div className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[13px] font-bold border ${
-                practicedToday
-                  ? "bg-orange-50 border-orange-200 text-orange-600"
-                  : "bg-neutral-50 border-neutral-200 text-neutral-400"
-              }`}>
-                <svg viewBox="0 0 24 24" fill="currentColor" width={13} height={13}>
-                  <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
-                </svg>
-                {streak}
+              <div className="flex items-center gap-1.5">
+                <div className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[13px] font-bold border ${
+                  practicedToday
+                    ? "bg-orange-50 border-orange-200 text-orange-600"
+                    : "bg-neutral-50 border-neutral-200 text-neutral-400"
+                }`}>
+                  <svg viewBox="0 0 24 24" fill="currentColor" width={13} height={13}>
+                    <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+                  </svg>
+                  {streak}
+                </div>
+                {flScore !== null && (
+                  <div className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[13px] font-bold border bg-yellow-50 border-yellow-200 text-yellow-600">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width={13} height={13}>
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    {flScore}
+                  </div>
+                )}
               </div>
             )}
             <button
