@@ -310,6 +310,7 @@ const content = {
 export default function CodingInterviewsContent() {
   const { lang } = useLang();
   const C = content[lang];
+  const enSections = content.en.sections;
 
   return (
     <>
@@ -341,9 +342,14 @@ export default function CodingInterviewsContent() {
             const questions = SECTIONS[i].questions;
             return (
               <section key={section.id} id={section.id}>
-                <h2 className="text-[32px] font-extrabold text-[#1a1a1a] mb-3">
-                  {section.name}
+                <h2 className="text-[32px] font-extrabold text-[#1a1a1a] mb-1">
+                  {enSections[i].name}
                 </h2>
+                {lang === "es" && (
+                  <p className="text-[20px] font-semibold text-neutral-400 italic mb-3">
+                    {section.name}
+                  </p>
+                )}
                 <p className="text-[17px] text-neutral-500 leading-relaxed mb-10">
                   {section.description}
                 </p>

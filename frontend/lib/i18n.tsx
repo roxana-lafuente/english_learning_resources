@@ -227,6 +227,9 @@ const en = {
     codingInterviewsTitle: "Coding Interview Questions Every Developer Should Know",
     codingInterviewsDescription:
       "A practical guide to the most common questions in each type of developer interview: recruiter screen, coding challenge, system design, and cultural fit.",
+    systemDesignVocabularyTitle: "System Design Vocabulary Every Developer Should Know",
+    systemDesignVocabularyDescription:
+      "The key concepts, terms, and tradeoffs that come up in every system design interview: load balancers, caching, CAP theorem, consistency, latency, and more.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -876,6 +879,9 @@ const es: Translations = {
     codingInterviewsTitle: "Preguntas de entrevistas técnicas que todo developer debería conocer",
     codingInterviewsDescription:
       "Una guía práctica de las preguntas más comunes en cada tipo de entrevista: llamada con el recruiter, coding challenge, diseño de sistemas y cultural fit.",
+    systemDesignVocabularyTitle: "Vocabulario de diseño de sistemas que todo developer debería conocer",
+    systemDesignVocabularyDescription:
+      "Los conceptos clave, términos y tradeoffs que aparecen en todas las entrevistas de diseño de sistemas: balanceadores de carga, caché, teorema CAP, consistencia, latencia y más.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

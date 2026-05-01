@@ -73,6 +73,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-04-30",
     },
+    {
+      slug: "/system-design-vocabulary",
+      title: T.blog.systemDesignVocabularyTitle,
+      description: T.blog.systemDesignVocabularyDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-04-30",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
