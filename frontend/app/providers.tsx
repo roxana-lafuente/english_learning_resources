@@ -38,7 +38,7 @@ function FeedbackButton() {
 }
 
 // Pages that already render their own Footer (public pages)
-const PUBLIC_FOOTER_PATHS = ["/", "/about", "/pricing", "/cefr", "/scrum", "/blog", "/verb-tenses", "/practice", "/privacy", "/terms"];
+const PUBLIC_FOOTER_PATHS = ["/", "/about", "/pricing", "/cefr", "/scrum", "/blog", "/verb-tenses", "/practice", "/privacy", "/terms", "/coding-acronyms", "/phrasal-verbs", "/idioms", "/ai-vocabulary", "/talking-about-code", "/coding-interviews", "/system-design-vocabulary"];
 const PUBLIC_FOOTER_PREFIXES = ["/practice/"];
 
 function UtmSync() {
