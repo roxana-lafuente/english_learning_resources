@@ -381,20 +381,20 @@ export default function TalkingAboutCodeContent() {
             </Link>
           </div>
 
-          <div className="border-t border-neutral-800 pt-12 mb-16">
-            <h2 className="text-[20px] font-bold text-white mb-6">Related articles</h2>
+          <div className="border-t border-neutral-200 pt-12 mb-16">
+            <h2 className="text-[20px] font-bold text-neutral-900 mb-6">Related articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <Link href="/scrum" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+              <Link href="/scrum" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
-                <p className="text-[15px] font-semibold text-white">Scrum Meetings in English</p>
+                <p className="text-[15px] font-semibold text-neutral-900">Scrum Meetings in English</p>
               </Link>
-              <Link href="/phrasal-verbs" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+              <Link href="/phrasal-verbs" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
-                <p className="text-[15px] font-semibold text-white">Phrasal Verbs for Developers</p>
+                <p className="text-[15px] font-semibold text-neutral-900">Phrasal Verbs for Developers</p>
               </Link>
-              <Link href="/verb-tenses" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+              <Link href="/verb-tenses" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Grammar</p>
-                <p className="text-[15px] font-semibold text-white">English Verb Tenses for Developers</p>
+                <p className="text-[15px] font-semibold text-neutral-900">English Verb Tenses for Developers</p>
               </Link>
             </div>
           </div>

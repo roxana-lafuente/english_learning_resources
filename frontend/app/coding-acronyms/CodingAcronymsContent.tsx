@@ -320,20 +320,20 @@ export default function CodingAcronymsContent() {
             </Link>
           </div>
 
-          <div className="border-t border-neutral-800 pt-12 mb-16">
-            <h2 className="text-[20px] font-bold text-white mb-6">Related articles</h2>
+          <div className="border-t border-neutral-200 pt-12 mb-16">
+            <h2 className="text-[20px] font-bold text-neutral-900 mb-6">Related articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <Link href="/phrasal-verbs" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+              <Link href="/phrasal-verbs" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
-                <p className="text-[15px] font-semibold text-white">Phrasal Verbs for Developers</p>
+                <p className="text-[15px] font-semibold text-neutral-900">Phrasal Verbs for Developers</p>
               </Link>
-              <Link href="/idioms" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+              <Link href="/idioms" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
-                <p className="text-[15px] font-semibold text-white">English Idioms Used in Tech Teams</p>
+                <p className="text-[15px] font-semibold text-neutral-900">English Idioms Used in Tech Teams</p>
               </Link>
-              <Link href="/ai-vocabulary" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+              <Link href="/ai-vocabulary" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
-                <p className="text-[15px] font-semibold text-white">AI Vocabulary Every Developer Should Know</p>
+                <p className="text-[15px] font-semibold text-neutral-900">AI Vocabulary Every Developer Should Know</p>
               </Link>
             </div>
           </div>

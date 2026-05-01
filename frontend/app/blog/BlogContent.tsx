@@ -2,11 +2,12 @@
 
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 import Link from "next/link";
 
 export default function BlogContent() {
   const T = useT();
+  const { lang } = useLang();
 
   const POSTS = [
     {
@@ -14,50 +15,65 @@ export default function BlogContent() {
       title: T.footer.cefrLevels,
       description: T.blog.cefrDescription,
       tag: T.blog.tagGuide,
+      date: "2026-04-21",
     },
     {
       slug: "/scrum",
       title: T.footer.scrumGuide,
       description: T.blog.scrumDescription,
       tag: T.blog.tagVocabulary,
+      date: "2026-04-21",
     },
     {
       slug: "/verb-tenses",
       title: T.blog.verbTensesTitle,
       description: T.blog.verbTensesDescription,
       tag: T.blog.tagGrammar,
+      date: "2026-04-21",
     },
     {
       slug: "/coding-acronyms",
       title: T.blog.codingAcronymsTitle,
       description: T.blog.codingAcronymsDescription,
       tag: T.blog.tagVocabulary,
+      date: "2026-04-21",
     },
     {
       slug: "/phrasal-verbs",
       title: T.blog.phrasalVerbsTitle,
       description: T.blog.phrasalVerbsDescription,
       tag: T.blog.tagVocabulary,
+      date: "2026-04-21",
     },
     {
       slug: "/idioms",
       title: T.blog.idiomsTitle,
       description: T.blog.idiomsDescription,
       tag: T.blog.tagVocabulary,
+      date: "2026-04-21",
     },
     {
       slug: "/ai-vocabulary",
       title: T.blog.aiVocabularyTitle,
       description: T.blog.aiVocabularyDescription,
       tag: T.blog.tagVocabulary,
+      date: "2026-04-21",
     },
     {
       slug: "/talking-about-code",
       title: T.blog.talkingAboutCodeTitle,
       description: T.blog.talkingAboutCodeDescription,
       tag: T.blog.tagGuide,
+      date: "2026-04-21",
     },
-  ];
+    {
+      slug: "/coding-interviews",
+      title: T.blog.codingInterviewsTitle,
+      description: T.blog.codingInterviewsDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-04-30",
+    },
+  ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <>
@@ -74,9 +90,14 @@ export default function BlogContent() {
                   href={post.slug}
                   className="group block border border-gray-100 rounded-2xl p-7 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all"
                 >
-                  <span className="inline-block text-xs font-semibold uppercase tracking-wide text-[rgb(255,55,1)] bg-orange-50 px-3 py-1 rounded-full mb-3">
-                    {post.tag}
-                  </span>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="inline-block text-xs font-semibold uppercase tracking-wide text-[rgb(255,55,1)] bg-orange-50 px-3 py-1 rounded-full">
+                      {post.tag}
+                    </span>
+                    <span className="text-xs text-gray-400">
+                      {new Date(post.date + "T00:00:00").toLocaleDateString(lang === "es" ? "es-ES" : "en-US", { year: "numeric", month: "long", day: "numeric" })}
+                    </span>
+                  </div>
                   <h2 className="text-xl font-semibold text-gray-900 group-hover:text-[rgb(255,55,1)] transition-colors mb-2">
                     {post.title}
                   </h2>

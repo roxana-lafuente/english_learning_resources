@@ -323,20 +323,20 @@ export default function PhrasalVerbsContent() {
             </Link>
           </div>
 
-          <div className="border-t border-neutral-800 pt-12 mb-16">
-            <h2 className="text-[20px] font-bold text-white mb-6">Related articles</h2>
+          <div className="border-t border-neutral-200 pt-12 mb-16">
+            <h2 className="text-[20px] font-bold text-neutral-900 mb-6">Related articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <Link href="/idioms" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+              <Link href="/idioms" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
-                <p className="text-[15px] font-semibold text-white">English Idioms Used in Tech Teams</p>
+                <p className="text-[15px] font-semibold text-neutral-900">English Idioms Used in Tech Teams</p>
               </Link>
-              <Link href="/coding-acronyms" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+              <Link href="/coding-acronyms" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
-                <p className="text-[15px] font-semibold text-white">Coding Acronyms Every Developer Should Know</p>
+                <p className="text-[15px] font-semibold text-neutral-900">Coding Acronyms Every Developer Should Know</p>
               </Link>
-              <Link href="/talking-about-code" className="block rounded-xl border border-neutral-700 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+              <Link href="/talking-about-code" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Guide</p>
-                <p className="text-[15px] font-semibold text-white">How to Talk About Code in English</p>
+                <p className="text-[15px] font-semibold text-neutral-900">How to Talk About Code in English</p>
               </Link>
             </div>
           </div>

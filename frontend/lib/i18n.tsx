@@ -224,6 +224,9 @@ const en = {
     talkingAboutCodeTitle: "How to Talk About Code in English",
     talkingAboutCodeDescription:
       "The verbs, sentence patterns, and phrases you need to explain code clearly in English: code reviews, walkthroughs, pair programming, and technical discussions.",
+    codingInterviewsTitle: "Coding Interview Questions Every Developer Should Know",
+    codingInterviewsDescription:
+      "A practical guide to the most common questions in each type of developer interview: recruiter screen, coding challenge, system design, and cultural fit.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -870,6 +873,9 @@ const es: Translations = {
     talkingAboutCodeTitle: "Cómo hablar sobre código en inglés",
     talkingAboutCodeDescription:
       "Los verbos, patrones de frases y expresiones que necesitas para explicar código con claridad en inglés: code reviews, walkthroughs, pair programming y discusiones técnicas.",
+    codingInterviewsTitle: "Preguntas de entrevistas técnicas que todo developer debería conocer",
+    codingInterviewsDescription:
+      "Una guía práctica de las preguntas más comunes en cada tipo de entrevista: llamada con el recruiter, coding challenge, diseño de sistemas y cultural fit.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",
