@@ -1,21 +1,26 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = process.env.NEXTAUTH_URL ?? "https://lingua-e.com";
+const baseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.NEXTAUTH_URL ??
+  "https://lingua-e.com";
 
 function entry(
   path: string,
   changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"],
   priority: number
 ): MetadataRoute.Sitemap[0] {
-  const url = path === "/" ? baseUrl : `${baseUrl}${path}`;
+  const enUrl = `${baseUrl}/en${path === "/" ? "" : path}`;
+  const esUrl = `${baseUrl}/es${path === "/" ? "" : path}`;
   return {
-    url,
+    url: enUrl,
     changeFrequency,
     priority,
     alternates: {
       languages: {
-        en: `${baseUrl}/en${path}`,
-        es: `${baseUrl}/es${path}`,
+        en: enUrl,
+        es: esUrl,
+        "x-default": enUrl,
       },
     },
   };
@@ -83,6 +88,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/idioms", "monthly", 0.8),
     entry("/ai-vocabulary", "monthly", 0.8),
     entry("/talking-about-code", "monthly", 0.8),
+    entry("/coding-interviews", "monthly", 0.8),
+    entry("/system-design-vocabulary", "monthly", 0.8),
     entry("/privacy", "yearly", 0.3),
     entry("/terms", "yearly", 0.3),
   ];

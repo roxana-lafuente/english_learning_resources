@@ -4,6 +4,15 @@ type Locale = "en" | "es";
 const DEFAULT_LOCALE: Locale = "en";
 const COOKIE_NAME = "lingua-e-locale";
 
+const RETIRED_PATHS = new Set([
+  "/listening-challenge",
+  "/listening-challenge-day-1-pronunciation",
+  "/listening-challenge-day-5-fill-the-phrases",
+  "/freebie",
+  "/standup-freebie-v2",
+  "/python-cheatsheet",
+]);
+
 function getPreferredLocale(req: NextRequest): Locale {
   const cookie = req.cookies.get(COOKIE_NAME)?.value;
   if (cookie === "en" || cookie === "es") return cookie;
@@ -15,16 +24,24 @@ function getPreferredLocale(req: NextRequest): Locale {
 }
 
 export function proxy(req: NextRequest) {
-  const { pathname } = req.nextUrl;
+  const { pathname, hostname } = req.nextUrl;
 
-  // Check if path starts with a locale prefix: /en, /en/, /en/anything, /es, etc.
+  if (hostname.startsWith("www.")) {
+    const target = req.nextUrl.clone();
+    target.hostname = hostname.slice(4);
+    return NextResponse.redirect(target, 308);
+  }
+
+  if (RETIRED_PATHS.has(pathname)) {
+    return new NextResponse("Gone", { status: 410 });
+  }
+
   const localeMatch = pathname.match(/^\/(en|es)(\/.*)?$/);
 
   if (localeMatch) {
     const locale = localeMatch[1] as Locale;
     const rest = localeMatch[2] ?? "/";
 
-    // Rewrite to path without locale prefix (browser URL keeps /en/ or /es/)
     const rewriteUrl = req.nextUrl.clone();
     rewriteUrl.pathname = rest;
 
@@ -39,11 +56,10 @@ export function proxy(req: NextRequest) {
     return response;
   }
 
-  // No locale prefix — redirect to locale-prefixed URL
   const locale = getPreferredLocale(req);
   const redirectUrl = req.nextUrl.clone();
-  redirectUrl.pathname = `/${locale}${pathname}`;
-  return NextResponse.redirect(redirectUrl);
+  redirectUrl.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  return NextResponse.redirect(redirectUrl, 308);
 }
 
 export const config = {
@@ -52,9 +68,9 @@ export const config = {
      * Match all paths except:
      * - _next/  (all Next.js internals: static, image, data, etc.)
      * - api/    (NextAuth and any other Next.js API routes)
+     * - sitemap.xml, robots.txt, llms.txt (SEO/AI metadata files)
      * - public files (favicon, og-image, images, etc.)
      */
-    "/((?!_next/|api/|sitemap\\.xml|favicon\\.ico|og-image\\.png|.*\\.svg|.*\\.png|.*\\.ico|.*\\.jpg|.*\\.jpeg|.*\\.webp|.*\\.gif).*)",
+    "/((?!_next/|api/|sitemap\\.xml|robots\\.txt|llms\\.txt|favicon\\.ico|og-image\\.png|.*\\.svg|.*\\.png|.*\\.ico|.*\\.jpg|.*\\.jpeg|.*\\.webp|.*\\.gif).*)",
   ],
 };
-
