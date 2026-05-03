@@ -1,28 +1,72 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = process.env.NEXTAUTH_URL ?? "https://lingua-e.com";
+const baseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.NEXTAUTH_URL ??
+  "https://lingua-e.com";
+
+const disallow = [
+  "/login",
+  "/signup",
+  "/onboarding",
+  "/checkout",
+  "/account",
+  "/progress",
+  "/leaderboard",
+  "/learn",
+  "/admin",
+  "/nomad",
+  "/api/",
+  "/en/login",
+  "/en/signup",
+  "/en/onboarding",
+  "/en/checkout",
+  "/en/account",
+  "/en/progress",
+  "/en/leaderboard",
+  "/en/learn",
+  "/en/admin",
+  "/en/nomad",
+  "/es/login",
+  "/es/signup",
+  "/es/onboarding",
+  "/es/checkout",
+  "/es/account",
+  "/es/progress",
+  "/es/leaderboard",
+  "/es/learn",
+  "/es/admin",
+  "/es/nomad",
+];
+
+const aiBots = [
+  "GPTBot",
+  "Google-Extended",
+  "PerplexityBot",
+  "anthropic-ai",
+  "Claude-Web",
+  "CCBot",
+  "ChatGPT-User",
+  "Applebot-Extended",
+  "Bytespider",
+  "Meta-ExternalAgent",
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/pricing", "/about", "/cefr", "/scrum", "/privacy", "/terms"],
-        disallow: [
-          "/login",
-          "/signup",
-          "/onboarding",
-          "/checkout",
-          "/account",
-          "/progress",
-          "/leaderboard",
-          "/learn",
-          "/admin",
-          "/nomad",
-          "/api/",
-        ],
+        allow: "/",
+        disallow,
       },
+      ...aiBots.map((userAgent) => ({
+        userAgent,
+        allow: "/",
+        disallow,
+      })),
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }
