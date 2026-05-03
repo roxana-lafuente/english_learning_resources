@@ -48,8 +48,8 @@ describe("robots", () => {
     expect(aiAgents).toContain("ChatGPT-User");
   });
 
-  it("points to the canonical sitemap URL", () => {
+  it("points to the canonical sitemap URL on the www host", () => {
     const result = robots();
-    expect(result.sitemap).toBe("https://lingua-e.com/sitemap.xml");
+    expect(result.sitemap).toBe("https://www.lingua-e.com/sitemap.xml");
   });
 });

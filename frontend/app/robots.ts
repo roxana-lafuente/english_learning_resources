@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   process.env.NEXTAUTH_URL ??
-  "https://lingua-e.com";
+  "https://www.lingua-e.com";
 
 const disallow = [
   "/login",

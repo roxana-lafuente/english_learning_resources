@@ -24,13 +24,7 @@ function getPreferredLocale(req: NextRequest): Locale {
 }
 
 export function proxy(req: NextRequest) {
-  const { pathname, hostname } = req.nextUrl;
-
-  if (hostname.startsWith("www.")) {
-    const target = req.nextUrl.clone();
-    target.hostname = hostname.slice(4);
-    return NextResponse.redirect(target, 308);
-  }
+  const { pathname } = req.nextUrl;
 
   if (RETIRED_PATHS.has(pathname)) {
     return new NextResponse("Gone", { status: 410 });
