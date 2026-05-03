@@ -112,7 +112,7 @@ def register(
         _attach_referral(db, user, request.referred_by)
     db.commit()
     db.refresh(user)
-    background_tasks.add_task(add_contact, user.email, user.name)
+    background_tasks.add_task(add_contact, user.email, user.name, user.utm_source)
     token = create_access_token({"sub": str(user.id)})
     return TokenResponse(access_token=token, user=UserOut.model_validate(user))
 
@@ -182,7 +182,9 @@ def oauth_signin(
             _start_trial(db, user)
             if request.referred_by:
                 _attach_referral(db, user, request.referred_by)
-            background_tasks.add_task(add_contact, request.email, request.name)
+            background_tasks.add_task(
+                add_contact, request.email, request.name, user.utm_source
+            )
 
     # Keep name in sync with the OAuth provider (only fill if not already set)
     if request.name and not user.name:

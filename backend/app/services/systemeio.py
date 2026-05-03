@@ -152,16 +152,29 @@ def _remove_tag(contact_id: int, token: str) -> None:
         )
 
 
-def add_contact(email: str, name: str | None) -> None:
-    """Create the contact in Systeme.io and apply the Lingua-App tag."""
+def add_contact(email: str, name: str | None, utm_source: str | None = None) -> None:
+    """Create the contact in Systeme.io and apply the Lingua-App tag.
+
+    Systeme.io expects contact attributes inside a `fields` array keyed by
+    slug, not as top-level keys (firstName/lastName/etc. are silently ignored).
+    """
     token = _get_token()
     if not token:
         return
 
-    first_name = (name or "").strip().split()[0] if name else ""
+    fields: list[dict] = []
+    if name:
+        parts = name.strip().split()
+        if parts:
+            fields.append({"slug": "first_name", "value": parts[0]})
+            if len(parts) > 1:
+                fields.append({"slug": "surname", "value": " ".join(parts[1:])})
+    if utm_source:
+        fields.append({"slug": "utm_source", "value": utm_source})
+
     payload: dict = {"email": email}
-    if first_name:
-        payload["firstName"] = first_name
+    if fields:
+        payload["fields"] = fields
 
     try:
         resp = httpx.post(
