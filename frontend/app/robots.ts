@@ -16,6 +16,7 @@ const disallow = [
   "/learn",
   "/admin",
   "/nomad",
+  "/course",
   "/api/",
   "/en/login",
   "/en/signup",
@@ -27,6 +28,7 @@ const disallow = [
   "/en/learn",
   "/en/admin",
   "/en/nomad",
+  "/en/course",
   "/es/login",
   "/es/signup",
   "/es/onboarding",
@@ -37,6 +39,7 @@ const disallow = [
   "/es/learn",
   "/es/admin",
   "/es/nomad",
+  "/es/course",
 ];
 
 const aiBots = [
