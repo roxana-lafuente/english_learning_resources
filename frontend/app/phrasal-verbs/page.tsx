@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "The most common phrasal verbs used in tech and development work: set up, roll back, hand off, check in, and many more. Meanings and real examples from standups, code reviews, and project work.",
   openGraph: {
-    title: "Phrasal Verbs for Developers — Lingua-e",
+    title: "Phrasal Verbs for Developers | Lingua-e",
     description:
       "The most common phrasal verbs used in tech and development work: set up, roll back, hand off, check in, and many more. Meanings and real examples from standups, code reviews, and project work.",
-    url: "/phrasal-verbs",
   },
 };
 

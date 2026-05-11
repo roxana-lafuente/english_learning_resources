@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       );
       if (topic) {
         return {
-          title: `${topic.title} — Free A1 English Exercises | Lingua-e`,
+          title: `${topic.title}: Free A1 English Exercises | Lingua-e`,
           description:
             topic.description ??
             `Practice ${topic.title} English exercises for developers, no sign-up required.`,

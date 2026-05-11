@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "Practice the 9 essential English verb tenses with free interactive exercises built around real developer conversations.",
   openGraph: {
-    title: "Verb Tenses Practice — Lingua-e",
+    title: "Verb Tenses Practice | Lingua-e",
     description:
       "Practice the 9 essential English verb tenses with free interactive exercises built around real developer conversations.",
-    url: "/practice/verb-tenses",
   },
 };
 

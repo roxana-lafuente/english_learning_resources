@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "Understand the CEFR language scale from A1 (Beginner) to C2 (Proficient). See the grammar, vocabulary, and developer topics covered at each level in Lingua-e.",
   openGraph: {
-    title: "CEFR Levels — Lingua-e",
+    title: "CEFR Levels | Lingua-e",
     description:
       "Understand the CEFR language scale from A1 (Beginner) to C2 (Proficient). See the grammar, vocabulary, and developer topics covered at each level in Lingua-e.",
-    url: "/cefr",
   },
 };
 

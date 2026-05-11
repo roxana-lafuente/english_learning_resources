@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "Free interactive exercises to practise the English you need at work. Verb tenses, vocabulary, and more — all with developer context.",
   openGraph: {
-    title: "Free English Practice — Lingua-e",
+    title: "Free English Practice | Lingua-e",
     description:
-      "Free interactive exercises to practise the English you need at work. Verb tenses, vocabulary, and more — all with developer context.",
-    url: "/practice",
+      "Free interactive exercises to practise the English you need at work. Verb tenses, vocabulary, and more, all with developer context.",
   },
 };
 

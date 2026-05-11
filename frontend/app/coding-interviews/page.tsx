@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "A practical guide to the most common questions in each type of developer interview: recruiter screen, coding challenge, system design, and cultural fit. With tips on how to answer them in English.",
   openGraph: {
-    title: "Coding Interview Questions Every Developer Should Know — Lingua-e",
+    title: "Coding Interview Questions Every Developer Should Know | Lingua-e",
     description:
       "A practical guide to the most common questions in each type of developer interview: recruiter screen, coding challenge, system design, and cultural fit. With tips on how to answer them in English.",
-    url: "/coding-interviews",
   },
 };
 

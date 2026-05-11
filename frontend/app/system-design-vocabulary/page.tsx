@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "The key concepts, terms, and tradeoffs that come up in every system design interview: load balancers, caching, CAP theorem, consistency, latency, and more.",
   openGraph: {
-    title: "System Design Vocabulary Every Developer Should Know — Lingua-e",
+    title: "System Design Vocabulary Every Developer Should Know | Lingua-e",
     description:
       "The key concepts, terms, and tradeoffs that come up in every system design interview: load balancers, caching, CAP theorem, consistency, latency, and more.",
-    url: "/system-design-vocabulary",
   },
 };
 

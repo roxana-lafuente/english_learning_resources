@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "Learn and practise the 30 essential words developers use every day. Interactive word-ordering exercises in a dev context.",
   openGraph: {
-    title: "Developer Vocabulary Practice — Lingua-e",
+    title: "Developer Vocabulary Practice | Lingua-e",
     description:
       "Learn and practise the 30 essential words developers use every day. Interactive word-ordering exercises in a dev context.",
-    url: "/practice/developer-vocabulary",
   },
 };
 

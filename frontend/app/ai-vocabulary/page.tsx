@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "A practical glossary of AI and machine learning terms used in software teams: LLM, token, context window, RAG, hallucination, fine-tuning, and more. Clear definitions with real developer examples.",
   openGraph: {
-    title: "AI Vocabulary Every Developer Should Know — Lingua-e",
+    title: "AI Vocabulary Every Developer Should Know | Lingua-e",
     description:
       "A practical glossary of AI and machine learning terms used in software teams: LLM, token, context window, RAG, hallucination, fine-tuning, and more. Clear definitions with real developer examples.",
-    url: "/ai-vocabulary",
   },
 };
 

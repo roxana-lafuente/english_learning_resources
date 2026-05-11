@@ -9,7 +9,6 @@ export const metadata: Metadata = {
     title: "English for Developers Blog | Lingua-e",
     description:
       "Guides, vocabulary, and grammar resources for software developers learning English: CEFR levels, Scrum vocabulary, verb tenses, phrasal verbs, idioms, and more.",
-    url: "/blog",
   },
 };
 

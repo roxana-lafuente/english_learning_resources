@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "A practical guide to every Scrum ceremony in English: daily standup, sprint planning, sprint review, retrospective, and backlog refinement. Vocabulary, phrases, and tips for developers.",
   openGraph: {
-    title: "Scrum Meetings in English — Lingua-e",
+    title: "Scrum Meetings in English | Lingua-e",
     description:
       "A practical guide to every Scrum ceremony in English: daily standup, sprint planning, sprint review, retrospective, and backlog refinement. Vocabulary, phrases, and tips for developers.",
-    url: "/scrum",
   },
 };
 

@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "Learn how to explain, present, and discuss code in English: the verbs developers use to describe what code does, sentence patterns for walkthroughs, and phrases for code reviews and pair programming.",
   openGraph: {
-    title: "How to Talk About Code in English — Lingua-e",
+    title: "How to Talk About Code in English | Lingua-e",
     description:
       "Learn how to explain, present, and discuss code in English: the verbs developers use to describe what code does, sentence patterns for walkthroughs, and phrases for code reviews and pair programming.",
-    url: "/talking-about-code",
   },
 };
 

@@ -6,10 +6,9 @@ export const metadata: Metadata = {
   description:
     "The seven most important English verb tenses explained with real developer examples: standups, code reviews, retrospectives, and more.",
   openGraph: {
-    title: "English Verb Tenses for Developers — Lingua-e",
+    title: "English Verb Tenses for Developers | Lingua-e",
     description:
       "The seven most important English verb tenses explained with real developer examples: standups, code reviews, retrospectives, and more.",
-    url: "/verb-tenses",
   },
 };
 
