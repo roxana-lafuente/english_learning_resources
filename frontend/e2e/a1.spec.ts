@@ -100,14 +100,15 @@ test.describe("/a1/[topicSlug] exercise page", () => {
 
   test("vocabulary exercise shows Next button and advances", async ({ page }) => {
     await page.goto(LESSON_URL);
-    await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
+    const main = page.getByRole("main");
+    await expect(main.getByText("to debug")).toBeVisible({ timeout: 5000 });
 
     const nextBtn = page.getByRole("button", { name: /next|finish/i });
     await expect(nextBtn).toBeVisible();
     await nextBtn.click();
 
     // Should advance to the fill_gap exercise
-    await expect(page.getByText("She is")).toBeVisible({ timeout: 3000 });
+    await expect(main.getByText("She is")).toBeVisible({ timeout: 3000 });
   });
 
   // ---------------------------------------------------------------------------
@@ -118,7 +119,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
     await page.goto(LESSON_URL);
 
     // Skip vocabulary exercise
-    await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole("main").getByText("to debug")).toBeVisible({ timeout: 5000 });
     await page.getByRole("button", { name: /next|finish/i }).click();
 
     // Fill-gap exercise
@@ -135,15 +136,16 @@ test.describe("/a1/[topicSlug] exercise page", () => {
 
   test("fill-gap: wrong answer shows correct answer", async ({ page }) => {
     await page.goto(LESSON_URL);
+    const main = page.getByRole("main");
 
-    await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
+    await expect(main.getByText("to debug")).toBeVisible({ timeout: 5000 });
     await page.getByRole("button", { name: /next|finish/i }).click();
 
     await page.getByPlaceholder(/type your answer/i).fill("breaking");
     await page.getByRole("button", { name: /check answer/i }).click();
 
     await expect(page.getByText("Not quite right")).toBeVisible({ timeout: 3000 });
-    await expect(page.getByText("fixing")).toBeVisible();
+    await expect(main.getByText("fixing")).toBeVisible();
   });
 
   // ---------------------------------------------------------------------------
@@ -153,7 +155,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
   test("finished screen shows signup CTA linking to /signup", async ({ page }) => {
     await page.goto(LESSON_URL);
 
-    await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole("main").getByText("to debug")).toBeVisible({ timeout: 5000 });
     await page.getByRole("button", { name: /next|finish/i }).click();
 
     await page.getByPlaceholder(/type your answer/i).fill("fixing");
@@ -169,8 +171,9 @@ test.describe("/a1/[topicSlug] exercise page", () => {
 
   test("Keep practising reloads exercises and returns to exercise view", async ({ page }) => {
     await page.goto(LESSON_URL);
+    const main = page.getByRole("main");
 
-    await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
+    await expect(main.getByText("to debug")).toBeVisible({ timeout: 5000 });
     await page.getByRole("button", { name: /next|finish/i }).click();
 
     await page.getByPlaceholder(/type your answer/i).fill("fixing");
@@ -180,7 +183,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
     await expect(page.getByText("Session complete!")).toBeVisible({ timeout: 3000 });
     await page.getByRole("button", { name: /keep practis/i }).click();
 
-    await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
+    await expect(main.getByText("to debug")).toBeVisible({ timeout: 5000 });
   });
 
   // ---------------------------------------------------------------------------
@@ -196,7 +199,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
     });
 
     await page.goto(LESSON_URL);
-    await expect(page.getByText("to debug")).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole("main").getByText("to debug")).toBeVisible({ timeout: 5000 });
     await page.getByRole("button", { name: /next|finish/i }).click();
 
     await page.waitForTimeout(300);
