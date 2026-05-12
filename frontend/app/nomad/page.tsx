@@ -129,6 +129,11 @@ type AnalyticsData = {
   revenue_total_usd: number;
   ltv_usd: number;
   users_by_level: Record<string, number>;
+  funnel_index_visitors_30d: number | null;
+  funnel_signup_page_visitors_30d: number | null;
+  funnel_index_to_signup_page_pct: number | null;
+  funnel_signup_page_to_signup_pct: number | null;
+  funnel_index_to_signup_pct: number | null;
 };
 
 // ---------------------------------------------------------------------------
@@ -345,6 +350,152 @@ function FunnelBar({
           <span className="text-gray-400">({paidPct.toFixed(1)}%)</span>
         </span>
       </div>
+    </div>
+  );
+}
+
+function AcquisitionFunnel({
+  indexVisitors,
+  signupPageVisitors,
+  signups,
+  indexToSignupPagePct,
+  signupPageToSignupPct,
+  indexToSignupPct,
+}: {
+  indexVisitors: number | null;
+  signupPageVisitors: number | null;
+  signups: number;
+  indexToSignupPagePct: number | null;
+  signupPageToSignupPct: number | null;
+  indexToSignupPct: number | null;
+}) {
+  if (indexVisitors == null) {
+    return (
+      <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">
+          Acquisition funnel (last 30 days)
+        </h3>
+        <p className="text-sm text-gray-500">
+          GA unavailable. Set <code>GA4_PROPERTY_ID</code> and credentials on
+          the backend to enable.
+        </p>
+      </div>
+    );
+  }
+
+  const top = Math.max(indexVisitors, 1);
+  const signupPageWidth = Math.max(
+    (signupPageVisitors ?? 0) / top,
+    0.02,
+  );
+  const signupsWidth = Math.max(signups / top, 0.02);
+
+  const fmt = (n: number) => n.toLocaleString();
+  const fmtPct = (p: number | null) => (p == null ? "—" : `${p}%`);
+
+  return (
+    <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+      <div className="flex items-baseline justify-between mb-4">
+        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">
+          Acquisition funnel (last 30 days)
+        </h3>
+        <span className="text-xs text-gray-400">
+          Overall index → signup: <strong>{fmtPct(indexToSignupPct)}</strong>
+        </span>
+      </div>
+
+      <FunnelStep
+        label="Saw index page"
+        count={indexVisitors}
+        widthFraction={1}
+        color="rgb(255,55,1)"
+        fmt={fmt}
+        subnote="Unique visitors to /, /en, /es"
+      />
+      <StepConversionLabel
+        pctLabel={fmtPct(indexToSignupPagePct)}
+        text="continued to signup page"
+      />
+      <FunnelStep
+        label="Visited signup page"
+        count={signupPageVisitors ?? 0}
+        widthFraction={signupPageWidth}
+        color="rgb(255,140,80)"
+        fmt={fmt}
+        subnote="Unique visitors to /signup, /en/signup, /es/signup"
+      />
+      <StepConversionLabel
+        pctLabel={fmtPct(signupPageToSignupPct)}
+        text="actually signed up"
+      />
+      <FunnelStep
+        label="Signed up"
+        count={signups}
+        widthFraction={signupsWidth}
+        color="rgb(255,200,160)"
+        fmt={fmt}
+        subnote="New accounts in the same 30-day window"
+      />
+
+      <p className="text-[11px] text-gray-400 mt-4 leading-relaxed">
+        GA users are cookie-based and don&apos;t link to DB users, so each
+        step counts unique users on that page over the window. Use as a
+        directional signal, not a per-user conversion rate.
+      </p>
+    </div>
+  );
+}
+
+function FunnelStep({
+  label,
+  count,
+  widthFraction,
+  color,
+  fmt,
+  subnote,
+}: {
+  label: string;
+  count: number;
+  widthFraction: number;
+  color: string;
+  fmt: (n: number) => string;
+  subnote?: string;
+}) {
+  return (
+    <div className="mb-2">
+      <div className="flex items-baseline justify-between mb-1">
+        <span className="text-sm font-semibold text-gray-700">{label}</span>
+        <span className="text-sm font-bold text-gray-900">{fmt(count)}</span>
+      </div>
+      <div className="h-8 bg-gray-100 rounded-md overflow-hidden">
+        <div
+          className="h-full rounded-md"
+          style={{
+            width: `${Math.min(100, widthFraction * 100)}%`,
+            backgroundColor: color,
+          }}
+        />
+      </div>
+      {subnote && (
+        <p className="text-[11px] text-gray-400 mt-1">{subnote}</p>
+      )}
+    </div>
+  );
+}
+
+function StepConversionLabel({
+  pctLabel,
+  text,
+}: {
+  pctLabel: string;
+  text: string;
+}) {
+  return (
+    <div className="flex items-center gap-2 text-xs text-gray-500 my-2 pl-2">
+      <span className="text-gray-300">↓</span>
+      <span>
+        <strong className="text-gray-700">{pctLabel}</strong> {text}
+      </span>
     </div>
   );
 }
@@ -924,6 +1075,20 @@ export default function AdminAnalyticsPage() {
         {/* Tab: Conversion */}
         {activeTab === "conversion" && (
           <>
+            <div className="mb-8">
+              <AcquisitionFunnel
+                indexVisitors={data.funnel_index_visitors_30d}
+                signupPageVisitors={data.funnel_signup_page_visitors_30d}
+                signups={data.new_users_last_30d}
+                indexToSignupPagePct={data.funnel_index_to_signup_page_pct}
+                signupPageToSignupPct={data.funnel_signup_page_to_signup_pct}
+                indexToSignupPct={data.funnel_index_to_signup_pct}
+              />
+            </div>
+
+            <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+              Conversion to paid
+            </h2>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
               <StatCard
                 label="Revenue (30d)"

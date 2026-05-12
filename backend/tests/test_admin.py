@@ -13,6 +13,7 @@ Covers:
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Generator
+from unittest.mock import patch
 
 import pytest
 from fastapi.testclient import TestClient
@@ -29,6 +30,18 @@ from app.models.payment import Payment, PaymentStatus
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.topic import Topic
 from app.models.user import CEFRLevel, SubscriptionStatus, User
+
+
+# ---------------------------------------------------------------------------
+# Mock GA for every admin test by default so they don't hit the network.
+# Individual tests can override with their own patch context.
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture(autouse=True)
+def _mock_ga_visitors():
+    with patch("app.api.v1.admin.fetch_funnel_visitors", return_value=None) as m:
+        yield m
 
 
 # ---------------------------------------------------------------------------
@@ -287,10 +300,99 @@ class TestAdminAnalyticsShape:
         entry = self.payload["revenue_by_day"][0]
         assert "date" in entry and "revenue_usd" in entry
 
+    def test_ga_funnel_keys_present(self) -> None:
+        # All null by default (GA mocked to return None in the autouse fixture)
+        for key in (
+            "funnel_index_visitors_30d",
+            "funnel_signup_page_visitors_30d",
+            "funnel_index_to_signup_page_pct",
+            "funnel_signup_page_to_signup_pct",
+            "funnel_index_to_signup_pct",
+        ):
+            assert key in self.payload, f"missing key: {key}"
+            assert self.payload[key] is None
+
 
 # ---------------------------------------------------------------------------
 # Exact metric values
 # ---------------------------------------------------------------------------
+
+
+class TestFunnelConversion:
+    """Funnel: index page visitors → signup page visitors → DB signups.
+
+    All five funnel fields are null when GA is unavailable. When GA
+    returns data, the step-to-step percentages are computed; the
+    "overall" index→signup percent uses DB signup count from the same
+    30-day window.
+    """
+
+    def test_returns_funnel_pcts_when_ga_has_data(self, db: Session) -> None:
+        admin = _make_user(db, email="fn1_admin@x.com", is_admin=True)
+        # Two more recent signups → 3 signups in window (with admin)
+        _make_user(db, email="fn1_u1@x.com")
+        _make_user(db, email="fn1_u2@x.com")
+
+        with patch(
+            "app.api.v1.admin.fetch_funnel_visitors",
+            return_value={"index": 1000, "signup": 200},
+        ):
+            payload = _get(db, admin)
+
+        assert payload["funnel_index_visitors_30d"] == 1000
+        assert payload["funnel_signup_page_visitors_30d"] == 200
+        # 200 / 1000 = 20%
+        assert payload["funnel_index_to_signup_page_pct"] == 20.0
+        # 3 signups / 200 signup-page visitors = 1.5%
+        assert payload["funnel_signup_page_to_signup_pct"] == 1.5
+        # 3 signups / 1000 index visitors = 0.3%
+        assert payload["funnel_index_to_signup_pct"] == 0.3
+
+    def test_all_null_when_ga_unavailable(self, db: Session) -> None:
+        admin = _make_user(db, email="fn2_admin@x.com", is_admin=True)
+        with patch("app.api.v1.admin.fetch_funnel_visitors", return_value=None):
+            payload = _get(db, admin)
+        for key in (
+            "funnel_index_visitors_30d",
+            "funnel_signup_page_visitors_30d",
+            "funnel_index_to_signup_page_pct",
+            "funnel_signup_page_to_signup_pct",
+            "funnel_index_to_signup_pct",
+        ):
+            assert payload[key] is None, f"expected null for {key}"
+
+    def test_signup_step_null_when_no_signup_page_visitors(self, db: Session) -> None:
+        """Index visitors > 0 but no signup page visitors → only the
+        index→signup_page step is computable; signup_page→signup is null.
+        """
+        admin = _make_user(db, email="fn3_admin@x.com", is_admin=True)
+        with patch(
+            "app.api.v1.admin.fetch_funnel_visitors",
+            return_value={"index": 500, "signup": 0},
+        ):
+            payload = _get(db, admin)
+
+        assert payload["funnel_index_visitors_30d"] == 500
+        assert payload["funnel_signup_page_visitors_30d"] == 0
+        assert payload["funnel_index_to_signup_page_pct"] == 0.0
+        assert payload["funnel_signup_page_to_signup_pct"] is None
+        # 1 signup (admin) / 500 = 0.2%
+        assert payload["funnel_index_to_signup_pct"] == 0.2
+
+    def test_index_steps_null_when_no_index_visitors(self, db: Session) -> None:
+        admin = _make_user(db, email="fn4_admin@x.com", is_admin=True)
+        with patch(
+            "app.api.v1.admin.fetch_funnel_visitors",
+            return_value={"index": 0, "signup": 0},
+        ):
+            payload = _get(db, admin)
+
+        assert payload["funnel_index_visitors_30d"] == 0
+        assert payload["funnel_signup_page_visitors_30d"] == 0
+        # Can't divide by 0 — these stay null
+        assert payload["funnel_index_to_signup_page_pct"] is None
+        assert payload["funnel_signup_page_to_signup_pct"] is None
+        assert payload["funnel_index_to_signup_pct"] is None
 
 
 class TestAdminMetricsExact:

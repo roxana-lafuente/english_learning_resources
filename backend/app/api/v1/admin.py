@@ -21,6 +21,7 @@ from app.models.payment import Payment, PaymentStatus
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.testimonial import Testimonial
 from app.models.user import CEFRLevel, SubscriptionStatus, User
+from app.services.google_analytics import fetch_funnel_visitors
 
 router = APIRouter(prefix="/api/v1/admin", tags=["admin"])
 
@@ -89,6 +90,18 @@ class AdminAnalyticsOut(BaseModel):
     users_by_level: dict[
         str, int
     ]  # CEFR level → count (null level stored as "unknown")
+
+    # --- Top of funnel (from Google Analytics) ---
+    # Visitor counts are null if GA isn't configured or the API call
+    # fails. GA "unique users" are cookie-based and do not link to DB
+    # users, so the ratios are approximate (counts come from independent
+    # populations) — directional, not exact.
+    funnel_index_visitors_30d: int | None = None
+    funnel_signup_page_visitors_30d: int | None = None
+    # Step-to-step conversion percentages.
+    funnel_index_to_signup_page_pct: float | None = None
+    funnel_signup_page_to_signup_pct: float | None = None
+    funnel_index_to_signup_pct: float | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -434,6 +447,30 @@ def get_analytics(
     )
     active_users_pct = round(ever_active / total_users * 100, 1) if total_users else 0.0
 
+    # ---- Top of funnel: GA visitor counts ----------------------------------
+    funnel = fetch_funnel_visitors(days=30)
+    funnel_index_visitors_30d: int | None = None
+    funnel_signup_page_visitors_30d: int | None = None
+    funnel_index_to_signup_page_pct: float | None = None
+    funnel_signup_page_to_signup_pct: float | None = None
+    funnel_index_to_signup_pct: float | None = None
+    if funnel is not None:
+        funnel_index_visitors_30d = funnel.get("index", 0)
+        funnel_signup_page_visitors_30d = funnel.get("signup", 0)
+        if funnel_index_visitors_30d > 0:
+            funnel_index_to_signup_page_pct = round(
+                funnel_signup_page_visitors_30d / funnel_index_visitors_30d * 100,
+                1,
+            )
+            funnel_index_to_signup_pct = round(
+                new_users_last_30d / funnel_index_visitors_30d * 100, 1
+            )
+        if funnel_signup_page_visitors_30d > 0:
+            funnel_signup_page_to_signup_pct = round(
+                new_users_last_30d / funnel_signup_page_visitors_30d * 100,
+                1,
+            )
+
     # ---- Users by CEFR level -----------------------------------------------
     level_rows = db.query(User.level, func.count(User.id)).group_by(User.level).all()
     all_levels = {lvl.value: 0 for lvl in CEFRLevel}
@@ -475,6 +512,11 @@ def get_analytics(
         revenue_by_day=revenue_by_day,
         active_users_pct=active_users_pct,
         users_by_level=users_by_level,
+        funnel_index_visitors_30d=funnel_index_visitors_30d,
+        funnel_signup_page_visitors_30d=funnel_signup_page_visitors_30d,
+        funnel_index_to_signup_page_pct=funnel_index_to_signup_page_pct,
+        funnel_signup_page_to_signup_pct=funnel_signup_page_to_signup_pct,
+        funnel_index_to_signup_pct=funnel_index_to_signup_pct,
     )
 
 
