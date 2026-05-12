@@ -66,8 +66,8 @@ class AdminAnalyticsOut(BaseModel):
     # --- Conversion ---
     subscription_breakdown: SubscriptionBreakdown
     trial_to_paid_pct: float  # % of users who ever trialled and then paid
-    intent_not_paid: int  # buyer_intent_at set, still free
-    almost_buyer_not_paid: int  # almost_buyer_at set, still free
+    clicked_upgrade_not_paid: int  # buyer_intent_at set, still free
+    started_checkout_not_paid: int  # almost_buyer_at set, still free
     cancellations_last_30d: int  # subscriptions cancelled in the last 30 days
     cancellations_last_30d_pct: float  # as % of ever-paid users
     cancellations_total: int  # all-time cancelled subscriptions (distinct users)
@@ -332,7 +332,7 @@ def get_analytics(
     )
 
     # ---- High-intent users not yet converted --------------------------------
-    intent_not_paid: int = (
+    clicked_upgrade_not_paid: int = (
         db.query(func.count(User.id))
         .filter(
             User.buyer_intent_at.isnot(None),
@@ -341,7 +341,7 @@ def get_analytics(
         .scalar()
         or 0
     )
-    almost_buyer_not_paid: int = (
+    started_checkout_not_paid: int = (
         db.query(func.count(User.id))
         .filter(
             User.almost_buyer_at.isnot(None),
@@ -523,8 +523,8 @@ def get_analytics(
         attempts_by_day=attempts_by_day,
         subscription_breakdown=breakdown,
         trial_to_paid_pct=trial_to_paid_pct,
-        intent_not_paid=intent_not_paid,
-        almost_buyer_not_paid=almost_buyer_not_paid,
+        clicked_upgrade_not_paid=clicked_upgrade_not_paid,
+        started_checkout_not_paid=started_checkout_not_paid,
         cancellations_last_30d=cancellations_last_30d,
         cancellations_last_30d_pct=cancellations_last_30d_pct,
         cancellations_total=cancellations_total,

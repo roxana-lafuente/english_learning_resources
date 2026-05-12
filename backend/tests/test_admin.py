@@ -259,8 +259,8 @@ class TestAdminAnalyticsShape:
         for key in (
             "subscription_breakdown",
             "trial_to_paid_pct",
-            "intent_not_paid",
-            "almost_buyer_not_paid",
+            "clicked_upgrade_not_paid",
+            "started_checkout_not_paid",
             "revenue_last_30d_usd",
             "payments_last_30d",
             "revenue_by_day",
@@ -623,9 +623,9 @@ class TestAdminMetricsExact:
         payload = _get(db, admin)
         assert payload["trial_to_paid_pct"] == 0.0
 
-    # ---- intent / almost-buyer ----------------------------------------------
+    # ---- clicked upgrade / started checkout --------------------------------
 
-    def test_intent_not_paid_exact(self, db: Session) -> None:
+    def test_clicked_upgrade_not_paid_exact(self, db: Session) -> None:
         admin = _make_user(db, email="inp_admin@x.com", is_admin=True)
         _make_user(db, email="inp_buyer@x.com", buyer_intent_at=_now())
         _make_user(db, email="inp_no_intent@x.com")
@@ -637,9 +637,9 @@ class TestAdminMetricsExact:
             buyer_intent_at=_now(),
         )
         payload = _get(db, admin)
-        assert payload["intent_not_paid"] == 1
+        assert payload["clicked_upgrade_not_paid"] == 1
 
-    def test_almost_buyer_not_paid_exact(self, db: Session) -> None:
+    def test_started_checkout_not_paid_exact(self, db: Session) -> None:
         admin = _make_user(db, email="abp_admin@x.com", is_admin=True)
         _make_user(db, email="abp_buyer@x.com", almost_buyer_at=_now())
         _make_user(db, email="abp_none@x.com")
@@ -650,7 +650,7 @@ class TestAdminMetricsExact:
             almost_buyer_at=_now(),
         )
         payload = _get(db, admin)
-        assert payload["almost_buyer_not_paid"] == 1
+        assert payload["started_checkout_not_paid"] == 1
 
     # ---- cancellations ------------------------------------------------------
 

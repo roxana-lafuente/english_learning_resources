@@ -35,8 +35,8 @@ type AnalyticsData = {
   attempts_by_day: DailyCount[];
   subscription_breakdown: { free: number; trial: number; paid: number };
   trial_to_paid_pct: number;
-  intent_not_paid: number;
-  almost_buyer_not_paid: number;
+  clicked_upgrade_not_paid: number;
+  started_checkout_not_paid: number;
   revenue_last_30d_usd: number;
   payments_last_30d: number;
   revenue_by_day: DailyRevenue[];
@@ -407,13 +407,13 @@ export default function AdminAnalyticsPage() {
                   value={`${data.trial_to_paid_pct}%`}
                 />
                 <StatCard
-                  label="Intent, not paid"
-                  value={data.intent_not_paid}
+                  label="Clicked upgrade, not paid"
+                  value={data.clicked_upgrade_not_paid}
                   sub="buyer_intent_at set"
                 />
                 <StatCard
-                  label="Almost buyer, not paid"
-                  value={data.almost_buyer_not_paid}
+                  label="Started checkout, not paid"
+                  value={data.started_checkout_not_paid}
                   sub="almost_buyer_at set"
                 />
               </div>
