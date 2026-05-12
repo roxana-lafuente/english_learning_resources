@@ -85,7 +85,7 @@ export default async function RootLayout({
         <link rel="alternate" hrefLang="es" href={esUrl} />
         <link rel="alternate" hrefLang="x-default" href={enUrl} />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
