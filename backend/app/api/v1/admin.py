@@ -87,6 +87,11 @@ class AdminAnalyticsOut(BaseModel):
 
     active_users_count: int  # users with at least one attempt ever
     active_users_pct: float  # users with at least one attempt ever / total_users
+    # Engagement among users who have actually tried the product. Null
+    # when there are no active users (avoids divide-by-zero / undefined
+    # median).
+    avg_attempts_per_active_user: float | None
+    median_attempts_per_active_user: int | None
     users_by_level: dict[
         str, int
     ]  # CEFR level → count (null level stored as "unknown")
@@ -455,6 +460,32 @@ def get_analytics(
     )
     active_users_pct = round(ever_active / total_users * 100, 1) if total_users else 0.0
 
+    # ---- Attempts per active user (mean + median) ---------------------------
+    # Scoped to users with >=1 attempt so the long tail of never-active
+    # signups doesn't bury the signal.
+    avg_attempts_per_active_user: float | None
+    median_attempts_per_active_user: int | None
+    if ever_active > 0:
+        attempts_per_user_sq = (
+            db.query(func.count(Attempt.id).label("n"))
+            .group_by(Attempt.user_id)
+            .subquery()
+        )
+        row = db.query(
+            func.avg(attempts_per_user_sq.c.n),
+            func.percentile_cont(0.5).within_group(attempts_per_user_sq.c.n.asc()),
+        ).one()
+        avg_raw, median_raw = row
+        avg_attempts_per_active_user = (
+            round(float(avg_raw), 1) if avg_raw is not None else None
+        )
+        median_attempts_per_active_user = (
+            int(median_raw) if median_raw is not None else None
+        )
+    else:
+        avg_attempts_per_active_user = None
+        median_attempts_per_active_user = None
+
     # ---- Top of funnel: GA visitor counts ----------------------------------
     funnel = fetch_funnel_visitors(days=30)
     funnel_index_visitors_30d: int | None = None
@@ -539,6 +570,8 @@ def get_analytics(
         payments_last_30d=payments_last_30d,
         revenue_by_day=revenue_by_day,
         active_users_pct=active_users_pct,
+        avg_attempts_per_active_user=avg_attempts_per_active_user,
+        median_attempts_per_active_user=median_attempts_per_active_user,
         users_by_level=users_by_level,
         funnel_index_visitors_30d=funnel_index_visitors_30d,
         funnel_signup_page_visitors_30d=funnel_signup_page_visitors_30d,

@@ -116,6 +116,8 @@ type AnalyticsData = {
   revenue_by_day: DailyRevenue[];
   active_users_count: number;
   active_users_pct: number;
+  avg_attempts_per_active_user: number | null;
+  median_attempts_per_active_user: number | null;
   d14_retention_pct: number;
   d21_retention_pct: number;
   cancellations_last_30d: number;
@@ -416,11 +418,27 @@ function AcquisitionFunnel({
     color: "rgb(255,205,170)",
   });
 
-  // Widths are proportional to the top of the funnel, with a 22%
-  // minimum so the inner label is always readable.
+  // Always-tapering widths. A purely proportional layout breaks down
+  // when a later step has more unique visitors than an earlier one
+  // (which happens here: people land on /signup from ads without ever
+  // visiting /). Force each bar to be at least STEP_DECREMENT_PCT
+  // narrower than the one above, clamped to MIN_WIDTH_PCT so labels
+  // stay readable.
+  const STEP_DECREMENT_PCT = 12;
+  const MIN_WIDTH_PCT = 22;
   const top = Math.max(steps[0]?.count ?? 1, 1);
-  const widthFor = (n: number) =>
-    `${Math.max(22, Math.min(100, (n / top) * 100))}%`;
+  const widths: number[] = [];
+  let prevWidth = 100;
+  for (const step of steps) {
+    const proportional = (step.count / top) * 100;
+    const maxAllowed = prevWidth - STEP_DECREMENT_PCT;
+    const width = Math.max(
+      MIN_WIDTH_PCT,
+      Math.min(proportional, maxAllowed),
+    );
+    widths.push(width);
+    prevWidth = width;
+  }
 
   const headerParts: string[] = [];
   if (indexVisitors == null) {
@@ -447,7 +465,10 @@ function AcquisitionFunnel({
           <div key={step.label} className="w-full flex flex-col items-center">
             <div
               className="h-9 rounded-md flex items-center justify-between px-3 shadow-sm"
-              style={{ width: widthFor(step.count), backgroundColor: step.color }}
+              style={{
+                width: `${widths[i]}%`,
+                backgroundColor: step.color,
+              }}
               title={`${step.label}: ${fmt(step.count)}`}
             >
               <span className="text-[12px] font-semibold text-white truncate">
@@ -963,6 +984,20 @@ export default function AdminAnalyticsPage() {
                 sub="Ever completed an exercise"
                 tooltip={ACTIVE_PCT_TOOLTIP}
                 health={activeUsersPctHealth(data.active_users_pct)}
+              />
+              <StatCard
+                label="Exercises per active user"
+                value={
+                  data.median_attempts_per_active_user == null
+                    ? "—"
+                    : data.median_attempts_per_active_user.toLocaleString()
+                }
+                sub={
+                  data.avg_attempts_per_active_user == null
+                    ? "No active users yet"
+                    : `Median · mean ${data.avg_attempts_per_active_user}`
+                }
+                tooltip="Median (and mean) attempts per user who has completed at least one exercise. Scoped to active users so the long tail of never-active signups doesn't bury the signal. Median is the typical user; mean is inflated by power users."
               />
               <StatCard label="DAU" value={data.dau} sub="Today" tooltip={DAU_TOOLTIP} />
               <StatCard label="WAU" value={data.wau} sub="Last 7 days" tooltip={WAU_TOOLTIP} />

@@ -276,6 +276,8 @@ class TestAdminAnalyticsShape:
             "arpu_usd",
             "revenue_total_usd",
             "ltv_usd",
+            "avg_attempts_per_active_user",
+            "median_attempts_per_active_user",
         ):
             assert key in self.payload, f"missing key: {key}"
 
@@ -863,6 +865,41 @@ class TestAdminMetricsExact:
         payload = _get(db, admin)
         assert payload["active_users_count"] == 1
         assert payload["active_users_pct"] == round(1 / 3 * 100, 1)
+
+    # ---- attempts per active user (mean + median) ---------------------------
+
+    def test_attempts_per_active_user_null_when_no_active_users(
+        self, db: Session
+    ) -> None:
+        admin = _make_user(db, email="apu_none_admin@x.com", is_admin=True)
+        _make_user(db, email="apu_inactive@x.com")
+        payload = _get(db, admin)
+        assert payload["avg_attempts_per_active_user"] is None
+        assert payload["median_attempts_per_active_user"] is None
+
+    def test_attempts_per_active_user_skews_to_median(self, db: Session) -> None:
+        """Three active users with 1, 2, 100 attempts: mean = 34.3,
+        median = 2. Demonstrates why both are useful."""
+        admin = _make_user(db, email="apu_admin@x.com", is_admin=True)
+        u1 = _make_user(db, email="apu_u1@x.com")
+        u2 = _make_user(db, email="apu_u2@x.com")
+        u3 = _make_user(db, email="apu_u3@x.com")
+        # An inactive user must not influence the scope (still 3 active).
+        _make_user(db, email="apu_inactive@x.com")
+
+        ex = _make_exercise(db)
+        for _ in range(1):
+            _make_attempt(db, u1, ex, _now())
+        for _ in range(2):
+            _make_attempt(db, u2, ex, _now())
+        for _ in range(100):
+            _make_attempt(db, u3, ex, _now())
+
+        payload = _get(db, admin)
+        assert payload["active_users_count"] == 3
+        # mean = (1 + 2 + 100) / 3 = 34.333... → 34.3
+        assert payload["avg_attempts_per_active_user"] == 34.3
+        assert payload["median_attempts_per_active_user"] == 2
 
     # ---- time-series charts -------------------------------------------------
 
