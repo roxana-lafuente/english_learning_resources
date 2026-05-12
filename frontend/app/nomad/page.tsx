@@ -131,9 +131,11 @@ type AnalyticsData = {
   users_by_level: Record<string, number>;
   funnel_index_visitors_30d: number | null;
   funnel_signup_page_visitors_30d: number | null;
+  funnel_signed_up_and_practiced_30d: number;
   funnel_index_to_signup_page_pct: number | null;
   funnel_signup_page_to_signup_pct: number | null;
   funnel_index_to_signup_pct: number | null;
+  funnel_signup_to_practice_pct: number | null;
 };
 
 // ---------------------------------------------------------------------------
@@ -358,40 +360,73 @@ function AcquisitionFunnel({
   indexVisitors,
   signupPageVisitors,
   signups,
+  signedUpAndPracticed,
   indexToSignupPagePct,
   signupPageToSignupPct,
   indexToSignupPct,
+  signupToPracticePct,
 }: {
   indexVisitors: number | null;
   signupPageVisitors: number | null;
   signups: number;
+  signedUpAndPracticed: number;
   indexToSignupPagePct: number | null;
   signupPageToSignupPct: number | null;
   indexToSignupPct: number | null;
+  signupToPracticePct: number | null;
 }) {
+  const fmt = (n: number) => n.toLocaleString();
+  const fmtPct = (p: number | null) => (p == null ? "—" : `${p}%`);
+
+  // The activation step (signed up + practiced) is DB-sourced and
+  // always available even when GA is not configured. Render it
+  // standalone in that case so the admin still sees the post-signup
+  // drop-off.
   if (indexVisitors == null) {
     return (
       <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
-        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">
-          Acquisition funnel (last 30 days)
-        </h3>
-        <p className="text-sm text-gray-500">
-          GA unavailable. Set <code>GA4_PROPERTY_ID</code> and credentials on
-          the backend to enable.
+        <div className="flex items-baseline justify-between mb-4">
+          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">
+            Activation (last 30 days)
+          </h3>
+          <span className="text-xs text-gray-400">
+            GA unavailable — top-of-funnel hidden
+          </span>
+        </div>
+
+        <FunnelStep
+          label="Signed up"
+          count={signups}
+          widthFraction={1}
+          color="rgb(255,140,80)"
+          fmt={fmt}
+          subnote="New accounts in the last 30 days"
+        />
+        <StepConversionLabel
+          pctLabel={fmtPct(signupToPracticePct)}
+          text="practiced after signing up"
+        />
+        <FunnelStep
+          label="Signed up and practiced"
+          count={signedUpAndPracticed}
+          widthFraction={signups > 0 ? signedUpAndPracticed / signups : 0.02}
+          color="rgb(255,200,160)"
+          fmt={fmt}
+          subnote="Made at least one exercise attempt while logged in"
+        />
+
+        <p className="text-[11px] text-gray-400 mt-4 leading-relaxed">
+          Set <code>GA4_PROPERTY_ID</code> and credentials on the backend
+          to unlock the full index → signup-page → signup funnel.
         </p>
       </div>
     );
   }
 
   const top = Math.max(indexVisitors, 1);
-  const signupPageWidth = Math.max(
-    (signupPageVisitors ?? 0) / top,
-    0.02,
-  );
+  const signupPageWidth = Math.max((signupPageVisitors ?? 0) / top, 0.02);
   const signupsWidth = Math.max(signups / top, 0.02);
-
-  const fmt = (n: number) => n.toLocaleString();
-  const fmtPct = (p: number | null) => (p == null ? "—" : `${p}%`);
+  const practicedWidth = Math.max(signedUpAndPracticed / top, 0.02);
 
   return (
     <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
@@ -436,11 +471,23 @@ function AcquisitionFunnel({
         fmt={fmt}
         subnote="New accounts in the same 30-day window"
       />
+      <StepConversionLabel
+        pctLabel={fmtPct(signupToPracticePct)}
+        text="practiced after signing up"
+      />
+      <FunnelStep
+        label="Signed up and practiced"
+        count={signedUpAndPracticed}
+        widthFraction={practicedWidth}
+        color="rgb(255,220,190)"
+        fmt={fmt}
+        subnote="Made at least one exercise attempt while logged in"
+      />
 
       <p className="text-[11px] text-gray-400 mt-4 leading-relaxed">
-        GA users are cookie-based and don&apos;t link to DB users, so each
-        step counts unique users on that page over the window. Use as a
-        directional signal, not a per-user conversion rate.
+        GA users are cookie-based and don&apos;t link to DB users, so the
+        first three steps are directional, not per-user. The last step
+        (signed up and practiced) is DB-only and exact.
       </p>
     </div>
   );
@@ -1080,9 +1127,11 @@ export default function AdminAnalyticsPage() {
                 indexVisitors={data.funnel_index_visitors_30d}
                 signupPageVisitors={data.funnel_signup_page_visitors_30d}
                 signups={data.new_users_last_30d}
+                signedUpAndPracticed={data.funnel_signed_up_and_practiced_30d}
                 indexToSignupPagePct={data.funnel_index_to_signup_page_pct}
                 signupPageToSignupPct={data.funnel_signup_page_to_signup_pct}
                 indexToSignupPct={data.funnel_index_to_signup_pct}
+                signupToPracticePct={data.funnel_signup_to_practice_pct}
               />
             </div>
 

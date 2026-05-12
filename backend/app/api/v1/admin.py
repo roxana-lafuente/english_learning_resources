@@ -98,10 +98,15 @@ class AdminAnalyticsOut(BaseModel):
     # populations) — directional, not exact.
     funnel_index_visitors_30d: int | None = None
     funnel_signup_page_visitors_30d: int | None = None
+    # Distinct users created in the last 30 days who have at least one
+    # authenticated Attempt. Anonymous A1 sessions are NOT counted —
+    # this is the post-signup activation step.
+    funnel_signed_up_and_practiced_30d: int
     # Step-to-step conversion percentages.
     funnel_index_to_signup_page_pct: float | None = None
     funnel_signup_page_to_signup_pct: float | None = None
     funnel_index_to_signup_pct: float | None = None
+    funnel_signup_to_practice_pct: float | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -471,6 +476,23 @@ def get_analytics(
                 1,
             )
 
+    # ---- Activation: signed up AND practiced -------------------------------
+    # Distinct users who signed up in the last 30 days and have at least
+    # one authenticated Attempt. The Attempt model requires user_id, so
+    # anonymous A1 sessions are inherently excluded.
+    funnel_signed_up_and_practiced_30d: int = (
+        db.query(func.count(func.distinct(User.id)))
+        .join(Attempt, Attempt.user_id == User.id)
+        .filter(User.created_at >= window_30)
+        .scalar()
+        or 0
+    )
+    funnel_signup_to_practice_pct: float | None = (
+        round(funnel_signed_up_and_practiced_30d / new_users_last_30d * 100, 1)
+        if new_users_last_30d > 0
+        else None
+    )
+
     # ---- Users by CEFR level -----------------------------------------------
     level_rows = db.query(User.level, func.count(User.id)).group_by(User.level).all()
     all_levels = {lvl.value: 0 for lvl in CEFRLevel}
@@ -514,9 +536,11 @@ def get_analytics(
         users_by_level=users_by_level,
         funnel_index_visitors_30d=funnel_index_visitors_30d,
         funnel_signup_page_visitors_30d=funnel_signup_page_visitors_30d,
+        funnel_signed_up_and_practiced_30d=funnel_signed_up_and_practiced_30d,
         funnel_index_to_signup_page_pct=funnel_index_to_signup_page_pct,
         funnel_signup_page_to_signup_pct=funnel_signup_page_to_signup_pct,
         funnel_index_to_signup_pct=funnel_index_to_signup_pct,
+        funnel_signup_to_practice_pct=funnel_signup_to_practice_pct,
     )
 
 

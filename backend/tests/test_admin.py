@@ -301,7 +301,7 @@ class TestAdminAnalyticsShape:
         assert "date" in entry and "revenue_usd" in entry
 
     def test_ga_funnel_keys_present(self) -> None:
-        # All null by default (GA mocked to return None in the autouse fixture)
+        # GA-sourced fields are null when GA is mocked to None.
         for key in (
             "funnel_index_visitors_30d",
             "funnel_signup_page_visitors_30d",
@@ -311,6 +311,10 @@ class TestAdminAnalyticsShape:
         ):
             assert key in self.payload, f"missing key: {key}"
             assert self.payload[key] is None
+        # Activation step is DB-sourced and stays populated. The shape
+        # fixture has one admin user with no attempts.
+        assert self.payload["funnel_signed_up_and_practiced_30d"] == 0
+        assert self.payload["funnel_signup_to_practice_pct"] == 0.0
 
 
 # ---------------------------------------------------------------------------
@@ -360,6 +364,8 @@ class TestFunnelConversion:
             "funnel_index_to_signup_pct",
         ):
             assert payload[key] is None, f"expected null for {key}"
+        # The activation step is DB-only and stays populated.
+        assert payload["funnel_signed_up_and_practiced_30d"] == 0
 
     def test_signup_step_null_when_no_signup_page_visitors(self, db: Session) -> None:
         """Index visitors > 0 but no signup page visitors → only the
@@ -393,6 +399,63 @@ class TestFunnelConversion:
         assert payload["funnel_index_to_signup_page_pct"] is None
         assert payload["funnel_signup_page_to_signup_pct"] is None
         assert payload["funnel_index_to_signup_pct"] is None
+
+    def test_signup_to_practice_counts_only_authenticated_attempts(
+        self, db: Session
+    ) -> None:
+        """Of the users who signed up in the last 30 days, only those
+        with at least one Attempt are counted as 'practiced'. The Attempt
+        model is user-scoped, so anonymous A1 sessions are inherently
+        excluded.
+        """
+        admin = _make_user(db, email="fn5_admin@x.com", is_admin=True)
+        practiced_a = _make_user(db, email="fn5_practiced_a@x.com")
+        practiced_b = _make_user(db, email="fn5_practiced_b@x.com")
+        _make_user(db, email="fn5_signed_no_practice@x.com")
+
+        ex = _make_exercise(db)
+        _make_attempt(db, practiced_a, ex, _now())
+        # Multiple attempts from same user count as one
+        _make_attempt(db, practiced_a, ex, _now() - timedelta(hours=1))
+        _make_attempt(db, practiced_b, ex, _now())
+
+        payload = _get(db, admin)
+
+        # 4 signups in window (admin + 3 others), 2 of them practiced.
+        assert payload["new_users_last_30d"] == 4
+        assert payload["funnel_signed_up_and_practiced_30d"] == 2
+        # 2 / 4 = 50.0%
+        assert payload["funnel_signup_to_practice_pct"] == 50.0
+
+    def test_signup_to_practice_pct_null_when_no_signups(self, db: Session) -> None:
+        """If no one signed up in the window, the percentage is null
+        (avoid divide-by-zero) and the count is 0."""
+        # Admin must exist to make the request, but predate the window.
+        admin = _make_user(db, email="fn6_admin@x.com", is_admin=True)
+        _set_created_at(db, admin, _now() - timedelta(days=60))
+
+        payload = _get(db, admin)
+
+        assert payload["new_users_last_30d"] == 0
+        assert payload["funnel_signed_up_and_practiced_30d"] == 0
+        assert payload["funnel_signup_to_practice_pct"] is None
+
+    def test_signup_to_practice_excludes_pre_window_signups(self, db: Session) -> None:
+        """Users who signed up before the 30-day window don't count toward
+        the activation rate even if they have attempts."""
+        admin = _make_user(db, email="fn7_admin@x.com", is_admin=True)
+        old_user = _make_user(db, email="fn7_old@x.com")
+        _set_created_at(db, old_user, _now() - timedelta(days=60))
+
+        ex = _make_exercise(db)
+        _make_attempt(db, old_user, ex, _now())  # in 30d but user is old
+
+        payload = _get(db, admin)
+
+        assert payload["new_users_last_30d"] == 1  # only admin
+        # Admin has no attempts; old_user signed up outside window
+        assert payload["funnel_signed_up_and_practiced_30d"] == 0
+        assert payload["funnel_signup_to_practice_pct"] == 0.0
 
 
 class TestAdminMetricsExact:
