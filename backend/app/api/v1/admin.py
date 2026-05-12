@@ -21,7 +21,7 @@ from app.models.payment import Payment, PaymentStatus
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.testimonial import Testimonial
 from app.models.user import CEFRLevel, SubscriptionStatus, User
-from app.services.google_analytics import fetch_funnel_visitors
+from app.services.google_analytics import fetch_bounce_rate, fetch_funnel_visitors
 
 router = APIRouter(prefix="/api/v1/admin", tags=["admin"])
 
@@ -107,6 +107,9 @@ class AdminAnalyticsOut(BaseModel):
     funnel_signup_page_to_signup_pct: float | None = None
     funnel_index_to_signup_pct: float | None = None
     funnel_signup_to_practice_pct: float | None = None
+    # Site-wide GA4 bounce rate (0–100). Sessions that lasted <10s and
+    # had no engagement event. Null if GA isn't configured.
+    bounce_rate_30d_pct: float | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -493,6 +496,9 @@ def get_analytics(
         else None
     )
 
+    # ---- Bounce rate (GA, site-wide) ---------------------------------------
+    bounce_rate_30d_pct = fetch_bounce_rate(days=30)
+
     # ---- Users by CEFR level -----------------------------------------------
     level_rows = db.query(User.level, func.count(User.id)).group_by(User.level).all()
     all_levels = {lvl.value: 0 for lvl in CEFRLevel}
@@ -541,6 +547,7 @@ def get_analytics(
         funnel_signup_page_to_signup_pct=funnel_signup_page_to_signup_pct,
         funnel_index_to_signup_pct=funnel_index_to_signup_pct,
         funnel_signup_to_practice_pct=funnel_signup_to_practice_pct,
+        bounce_rate_30d_pct=bounce_rate_30d_pct,
     )
 
 

@@ -35,6 +35,7 @@ logger = logging.getLogger(__name__)
 
 _CACHE_TTL_SECONDS = 3600  # 1 hour
 _cache: dict[int, tuple[float, dict[str, int]]] = {}
+_bounce_cache: dict[int, tuple[float, float]] = {}
 _credentials_resolved: bool = False
 
 
@@ -51,6 +52,7 @@ def _clear_cache() -> None:
     """Reset the in-process cache. For tests only."""
     global _credentials_resolved
     _cache.clear()
+    _bounce_cache.clear()
     _credentials_resolved = False
 
 
@@ -153,3 +155,55 @@ def fetch_funnel_visitors(days: int = 30) -> dict[str, int] | None:
 
     _cache[days] = (time.time(), dict(counts))
     return counts
+
+
+def fetch_bounce_rate(days: int = 30) -> float | None:
+    """Return site-wide bounce rate (0–100) for the last `days` days.
+
+    GA4 defines a bounced session as one that was not engaged (under 10
+    seconds and fewer than two pageviews, with no conversion event). The
+    metric is returned by GA as a fraction (0.0–1.0); we convert to
+    percent and round to 1 decimal.
+
+    Returns None if GA is not configured or the API call fails. Cached
+    for 1 hour per `days` value.
+    """
+    cached = _bounce_cache.get(days)
+    if cached and (time.time() - cached[0]) < _CACHE_TTL_SECONDS:
+        return cached[1]
+
+    if not config.GA4_PROPERTY_ID:
+        return None
+    if not _resolve_credentials():
+        return None
+
+    try:
+        from google.analytics.data_v1beta import BetaAnalyticsDataClient
+        from google.analytics.data_v1beta.types import (
+            DateRange,
+            Metric,
+            RunReportRequest,
+        )
+
+        client = BetaAnalyticsDataClient()
+        resp = client.run_report(
+            RunReportRequest(
+                property=f"properties/{config.GA4_PROPERTY_ID}",
+                date_ranges=[DateRange(start_date=f"{days}daysAgo", end_date="today")],
+                metrics=[Metric(name="bounceRate")],
+            )
+        )
+    except Exception:
+        logger.exception("GA Data API bounce-rate call failed")
+        return None
+
+    if not resp.rows:
+        return None
+    try:
+        fraction = float(resp.rows[0].metric_values[0].value)
+    except (ValueError, IndexError, AttributeError):
+        return None
+
+    pct = round(fraction * 100, 1)
+    _bounce_cache[days] = (time.time(), pct)
+    return pct

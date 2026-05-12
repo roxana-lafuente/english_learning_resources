@@ -40,7 +40,10 @@ from app.models.user import CEFRLevel, SubscriptionStatus, User
 
 @pytest.fixture(autouse=True)
 def _mock_ga_visitors():
-    with patch("app.api.v1.admin.fetch_funnel_visitors", return_value=None) as m:
+    with (
+        patch("app.api.v1.admin.fetch_funnel_visitors", return_value=None) as m,
+        patch("app.api.v1.admin.fetch_bounce_rate", return_value=None),
+    ):
         yield m
 
 
@@ -315,6 +318,8 @@ class TestAdminAnalyticsShape:
         # fixture has one admin user with no attempts.
         assert self.payload["funnel_signed_up_and_practiced_30d"] == 0
         assert self.payload["funnel_signup_to_practice_pct"] == 0.0
+        # Bounce rate is GA-sourced; null when GA mocked to None.
+        assert self.payload["bounce_rate_30d_pct"] is None
 
 
 # ---------------------------------------------------------------------------
@@ -439,6 +444,12 @@ class TestFunnelConversion:
         assert payload["new_users_last_30d"] == 0
         assert payload["funnel_signed_up_and_practiced_30d"] == 0
         assert payload["funnel_signup_to_practice_pct"] is None
+
+    def test_bounce_rate_passed_through_from_ga(self, db: Session) -> None:
+        admin = _make_user(db, email="fn_bounce@x.com", is_admin=True)
+        with patch("app.api.v1.admin.fetch_bounce_rate", return_value=42.5):
+            payload = _get(db, admin)
+        assert payload["bounce_rate_30d_pct"] == 42.5
 
     def test_signup_to_practice_excludes_pre_window_signups(self, db: Session) -> None:
         """Users who signed up before the 30-day window don't count toward

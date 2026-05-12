@@ -9,12 +9,21 @@ import os
 from unittest.mock import MagicMock, patch
 
 from app.services import google_analytics
-from app.services.google_analytics import _clear_cache, fetch_funnel_visitors
+from app.services.google_analytics import (
+    _clear_cache,
+    fetch_bounce_rate,
+    fetch_funnel_visitors,
+)
 
 
 class _FakeRow:
     def __init__(self, path: str, value: str) -> None:
         self.dimension_values = [type("D", (), {"value": path})()]
+        self.metric_values = [type("M", (), {"value": value})()]
+
+
+class _FakeMetricOnlyRow:
+    def __init__(self, value: str) -> None:
         self.metric_values = [type("M", (), {"value": value})()]
 
 
@@ -154,3 +163,65 @@ def test_credentials_json_env_var_materializes_to_file(monkeypatch, tmp_path):
     assert written_path is not None
     with open(written_path, encoding="utf-8") as f:
         assert f.read() == fake_creds
+
+
+# ---------------------------------------------------------------------------
+# Bounce rate
+# ---------------------------------------------------------------------------
+
+
+def test_bounce_rate_returns_none_when_property_id_missing(monkeypatch):
+    _clear_cache()
+    _set_ga_env(monkeypatch, property_id="", creds_path="/tmp/k.json")
+    assert fetch_bounce_rate(days=30) is None
+
+
+def test_bounce_rate_returns_percent_from_fraction(monkeypatch):
+    _clear_cache()
+    _set_ga_env(monkeypatch)
+
+    # GA returns bounce rate as a 0–1 fraction; we convert to percent.
+    resp = _FakeResp([_FakeMetricOnlyRow("0.6234")])
+    with patch(
+        "google.analytics.data_v1beta.BetaAnalyticsDataClient",
+        return_value=_fake_client(resp),
+    ):
+        assert fetch_bounce_rate(days=30) == 62.3
+
+
+def test_bounce_rate_returns_none_when_no_rows(monkeypatch):
+    _clear_cache()
+    _set_ga_env(monkeypatch)
+
+    with patch(
+        "google.analytics.data_v1beta.BetaAnalyticsDataClient",
+        return_value=_fake_client(_FakeResp([])),
+    ):
+        assert fetch_bounce_rate(days=30) is None
+
+
+def test_bounce_rate_returns_none_on_sdk_exception(monkeypatch):
+    _clear_cache()
+    _set_ga_env(monkeypatch)
+
+    failing = MagicMock()
+    failing.run_report.side_effect = RuntimeError("quota exceeded")
+    with patch(
+        "google.analytics.data_v1beta.BetaAnalyticsDataClient", return_value=failing
+    ):
+        assert fetch_bounce_rate(days=30) is None
+
+
+def test_bounce_rate_cache_avoids_second_call(monkeypatch):
+    _clear_cache()
+    _set_ga_env(monkeypatch)
+
+    client = _fake_client(_FakeResp([_FakeMetricOnlyRow("0.5")]))
+    with patch(
+        "google.analytics.data_v1beta.BetaAnalyticsDataClient", return_value=client
+    ):
+        first = fetch_bounce_rate(days=30)
+        second = fetch_bounce_rate(days=30)
+
+    assert first == second == 50.0
+    assert client.run_report.call_count == 1

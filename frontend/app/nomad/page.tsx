@@ -136,6 +136,7 @@ type AnalyticsData = {
   funnel_signup_page_to_signup_pct: number | null;
   funnel_index_to_signup_pct: number | null;
   funnel_signup_to_practice_pct: number | null;
+  bounce_rate_30d_pct: number | null;
 };
 
 // ---------------------------------------------------------------------------
@@ -365,6 +366,7 @@ function AcquisitionFunnel({
   signupPageToSignupPct,
   indexToSignupPct,
   signupToPracticePct,
+  bounceRatePct,
 }: {
   indexVisitors: number | null;
   signupPageVisitors: number | null;
@@ -374,175 +376,101 @@ function AcquisitionFunnel({
   signupPageToSignupPct: number | null;
   indexToSignupPct: number | null;
   signupToPracticePct: number | null;
+  bounceRatePct: number | null;
 }) {
   const fmt = (n: number) => n.toLocaleString();
   const fmtPct = (p: number | null) => (p == null ? "—" : `${p}%`);
 
-  // The activation step (signed up + practiced) is DB-sourced and
-  // always available even when GA is not configured. Render it
-  // standalone in that case so the admin still sees the post-signup
-  // drop-off.
-  if (indexVisitors == null) {
-    return (
-      <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
-        <div className="flex items-baseline justify-between mb-4">
-          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">
-            Activation (last 30 days)
-          </h3>
-          <span className="text-xs text-gray-400">
-            GA unavailable — top-of-funnel hidden
-          </span>
-        </div>
+  // Build the list of steps. If GA is unavailable we only have the
+  // bottom half (signups + activation), so the funnel degrades to two
+  // steps rather than disappearing entirely.
+  type Step = { label: string; count: number; color: string };
+  type Edge = { pct: number | null };
 
-        <FunnelStep
-          label="Signed up"
-          count={signups}
-          widthFraction={1}
-          color="rgb(255,140,80)"
-          fmt={fmt}
-          subnote="New accounts in the last 30 days"
-        />
-        <StepConversionLabel
-          pctLabel={fmtPct(signupToPracticePct)}
-          text="practiced after signing up"
-        />
-        <FunnelStep
-          label="Signed up and practiced"
-          count={signedUpAndPracticed}
-          widthFraction={signups > 0 ? signedUpAndPracticed / signups : 0.02}
-          color="rgb(255,200,160)"
-          fmt={fmt}
-          subnote="Made at least one exercise attempt while logged in"
-        />
+  const steps: Step[] = [];
+  const edges: Edge[] = [];
 
-        <p className="text-[11px] text-gray-400 mt-4 leading-relaxed">
-          Set <code>GA4_PROPERTY_ID</code> and credentials on the backend
-          to unlock the full index → signup-page → signup funnel.
-        </p>
-      </div>
-    );
+  if (indexVisitors != null) {
+    steps.push({
+      label: "Saw index page",
+      count: indexVisitors,
+      color: "rgb(255,55,1)",
+    });
+    edges.push({ pct: indexToSignupPagePct });
+    steps.push({
+      label: "Visited signup page",
+      count: signupPageVisitors ?? 0,
+      color: "rgb(255,110,55)",
+    });
+    edges.push({ pct: signupPageToSignupPct });
   }
+  steps.push({
+    label: "Signed up",
+    count: signups,
+    color: "rgb(255,165,110)",
+  });
+  edges.push({ pct: signupToPracticePct });
+  steps.push({
+    label: "Signed up and practiced",
+    count: signedUpAndPracticed,
+    color: "rgb(255,205,170)",
+  });
 
-  const top = Math.max(indexVisitors, 1);
-  const signupPageWidth = Math.max((signupPageVisitors ?? 0) / top, 0.02);
-  const signupsWidth = Math.max(signups / top, 0.02);
-  const practicedWidth = Math.max(signedUpAndPracticed / top, 0.02);
+  // Widths are proportional to the top of the funnel, with a 22%
+  // minimum so the inner label is always readable.
+  const top = Math.max(steps[0]?.count ?? 1, 1);
+  const widthFor = (n: number) =>
+    `${Math.max(22, Math.min(100, (n / top) * 100))}%`;
+
+  const headerParts: string[] = [];
+  if (indexVisitors == null) {
+    headerParts.push("GA unavailable — top of funnel hidden");
+  } else {
+    headerParts.push(`Index → signup: ${fmtPct(indexToSignupPct)}`);
+  }
+  if (bounceRatePct != null) {
+    headerParts.push(`Bounce: ${bounceRatePct}%`);
+  }
+  const headerHint = headerParts.join(" · ");
 
   return (
-    <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
-      <div className="flex items-baseline justify-between mb-4">
+    <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-5">
+      <div className="flex items-baseline justify-between mb-3">
         <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">
           Acquisition funnel (last 30 days)
         </h3>
-        <span className="text-xs text-gray-400">
-          Overall index → signup: <strong>{fmtPct(indexToSignupPct)}</strong>
-        </span>
+        <span className="text-xs text-gray-400">{headerHint}</span>
       </div>
 
-      <FunnelStep
-        label="Saw index page"
-        count={indexVisitors}
-        widthFraction={1}
-        color="rgb(255,55,1)"
-        fmt={fmt}
-        subnote="Unique visitors to /, /en, /es"
-      />
-      <StepConversionLabel
-        pctLabel={fmtPct(indexToSignupPagePct)}
-        text="continued to signup page"
-      />
-      <FunnelStep
-        label="Visited signup page"
-        count={signupPageVisitors ?? 0}
-        widthFraction={signupPageWidth}
-        color="rgb(255,140,80)"
-        fmt={fmt}
-        subnote="Unique visitors to /signup, /en/signup, /es/signup"
-      />
-      <StepConversionLabel
-        pctLabel={fmtPct(signupPageToSignupPct)}
-        text="actually signed up"
-      />
-      <FunnelStep
-        label="Signed up"
-        count={signups}
-        widthFraction={signupsWidth}
-        color="rgb(255,200,160)"
-        fmt={fmt}
-        subnote="New accounts in the same 30-day window"
-      />
-      <StepConversionLabel
-        pctLabel={fmtPct(signupToPracticePct)}
-        text="practiced after signing up"
-      />
-      <FunnelStep
-        label="Signed up and practiced"
-        count={signedUpAndPracticed}
-        widthFraction={practicedWidth}
-        color="rgb(255,220,190)"
-        fmt={fmt}
-        subnote="Made at least one exercise attempt while logged in"
-      />
+      <div className="flex flex-col items-center">
+        {steps.map((step, i) => (
+          <div key={step.label} className="w-full flex flex-col items-center">
+            <div
+              className="h-9 rounded-md flex items-center justify-between px-3 shadow-sm"
+              style={{ width: widthFor(step.count), backgroundColor: step.color }}
+              title={`${step.label}: ${fmt(step.count)}`}
+            >
+              <span className="text-[12px] font-semibold text-white truncate">
+                {step.label}
+              </span>
+              <span className="text-[13px] font-bold text-white tabular-nums ml-2 shrink-0">
+                {fmt(step.count)}
+              </span>
+            </div>
+            {i < edges.length && (
+              <span className="text-[11px] text-gray-500 my-1 tabular-nums">
+                ↓ <strong className="text-gray-700">{fmtPct(edges[i].pct)}</strong>
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
 
-      <p className="text-[11px] text-gray-400 mt-4 leading-relaxed">
-        GA users are cookie-based and don&apos;t link to DB users, so the
-        first three steps are directional, not per-user. The last step
-        (signed up and practiced) is DB-only and exact.
+      <p className="text-[11px] text-gray-400 mt-3 leading-relaxed">
+        {indexVisitors == null
+          ? "Set GA4_PROPERTY_ID and credentials on the backend to unlock the top of the funnel."
+          : "GA-sourced steps (first three) are directional, not per-user. The activation step is DB-only and exact."}
       </p>
-    </div>
-  );
-}
-
-function FunnelStep({
-  label,
-  count,
-  widthFraction,
-  color,
-  fmt,
-  subnote,
-}: {
-  label: string;
-  count: number;
-  widthFraction: number;
-  color: string;
-  fmt: (n: number) => string;
-  subnote?: string;
-}) {
-  return (
-    <div className="mb-2">
-      <div className="flex items-baseline justify-between mb-1">
-        <span className="text-sm font-semibold text-gray-700">{label}</span>
-        <span className="text-sm font-bold text-gray-900">{fmt(count)}</span>
-      </div>
-      <div className="h-8 bg-gray-100 rounded-md overflow-hidden">
-        <div
-          className="h-full rounded-md"
-          style={{
-            width: `${Math.min(100, widthFraction * 100)}%`,
-            backgroundColor: color,
-          }}
-        />
-      </div>
-      {subnote && (
-        <p className="text-[11px] text-gray-400 mt-1">{subnote}</p>
-      )}
-    </div>
-  );
-}
-
-function StepConversionLabel({
-  pctLabel,
-  text,
-}: {
-  pctLabel: string;
-  text: string;
-}) {
-  return (
-    <div className="flex items-center gap-2 text-xs text-gray-500 my-2 pl-2">
-      <span className="text-gray-300">↓</span>
-      <span>
-        <strong className="text-gray-700">{pctLabel}</strong> {text}
-      </span>
     </div>
   );
 }
@@ -1132,6 +1060,7 @@ export default function AdminAnalyticsPage() {
                 signupPageToSignupPct={data.funnel_signup_page_to_signup_pct}
                 indexToSignupPct={data.funnel_index_to_signup_pct}
                 signupToPracticePct={data.funnel_signup_to_practice_pct}
+                bounceRatePct={data.bounce_rate_30d_pct}
               />
             </div>
 
