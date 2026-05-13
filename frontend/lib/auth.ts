@@ -2,9 +2,31 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import MicrosoftEntraID from "next-auth/providers/microsoft-entra-id";
+import { cookies } from "next/headers";
 
 const apiUrl =
   process.env.API_URL ?? "http://localhost:8000";
+
+const ANON_SESSION_COOKIE = "lingua-e-anon-id";
+
+async function readAnonSessionIdCookie(): Promise<string | null> {
+  try {
+    const cookieStore = await cookies();
+    return cookieStore.get(ANON_SESSION_COOKIE)?.value ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function clearAnonSessionIdCookie(): Promise<void> {
+  try {
+    const cookieStore = await cookies();
+    cookieStore.delete(ANON_SESSION_COOKIE);
+  } catch {
+    // Cookie deletion is best-effort: if cookies() is unavailable in this
+    // request context, the short max-age will let the cookie expire on its own.
+  }
+}
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   secret: process.env.AUTH_SECRET ?? "changeme",
@@ -63,6 +85,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       ) {
         const provider =
           account.provider === "google" ? "google" : "microsoft";
+        const anonSessionId = await readAnonSessionIdCookie();
         const res = await fetch(`${apiUrl}/api/v1/auth/oauth-signin`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -71,6 +94,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             provider_account_id: account.providerAccountId,
             email: token.email,
             name: token.name ?? null,
+            ...(anonSessionId ? { anon_session_id: anonSessionId } : {}),
           }),
         });
         if (res.ok) {
@@ -78,6 +102,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           token.accessToken = data.access_token as string;
           token.userId = data.user.id as string;
         }
+        await clearAnonSessionIdCookie();
       }
       return token;
     },

@@ -113,7 +113,7 @@ export default function AccountPage() {
           signOut({ redirect: false }).then(() => router.replace("/login"));
           return;
         }
-        setError("Could not load your profile. Please try again.");
+        setError(T.account.couldNotLoad);
       })
       .finally(() => setLoading(false));
   }, [status, session?.accessToken, session?.user?.email, session?.user?.name, apiUrl, router]);
@@ -139,7 +139,7 @@ export default function AccountPage() {
       setProfile(updated);
       setEditingName(false);
     } catch {
-      setError("Could not update your name.");
+      setError(T.account.couldNotUpdateName);
     } finally {
       setSavingName(false);
     }
@@ -152,7 +152,7 @@ export default function AccountPage() {
       const updated = await patch({ notifications_enabled: !profile.notifications_enabled });
       setProfile(updated);
     } catch {
-      setError("Could not update notification settings.");
+      setError(T.account.couldNotUpdateNotif);
     } finally {
       setSavingNotif(false);
     }
@@ -169,7 +169,7 @@ export default function AccountPage() {
       setLevelSuccess(true);
       setTimeout(() => setLevelSuccess(false), 3000);
     } catch {
-      setError("Could not update your level.");
+      setError(T.account.couldNotUpdateLevel);
     } finally {
       setSavingLevel(false);
     }
@@ -193,7 +193,7 @@ export default function AccountPage() {
       setConfirmCancel(false);
       setFeedbackOpen(true);
     } catch {
-      setError("Could not cancel your subscription. Please try again.");
+      setError(T.account.couldNotCancel);
     } finally {
       setCancelling(false);
     }
@@ -209,7 +209,7 @@ export default function AccountPage() {
       if (!res.ok) throw new Error();
       await signOut({ callbackUrl: "/" });
     } catch {
-      setError("Could not delete your account. Please try again.");
+      setError(T.account.couldNotDelete);
       setDeleting(false);
       setConfirmDelete(false);
     }
@@ -235,8 +235,8 @@ export default function AccountPage() {
       <main className="min-h-screen bg-[#f8f5f0] py-14 px-6">
         <div className="mx-auto max-w-2xl space-y-6">
           <div className="mb-10">
-            <h1 className="text-[36px] font-extrabold text-neutral-900 mb-1">Account</h1>
-            <p className="text-[17px] text-neutral-500">Manage your profile and preferences.</p>
+            <h1 className="text-[36px] font-extrabold text-neutral-900 mb-1">{T.account.title}</h1>
+            <p className="text-[17px] text-neutral-500">{T.account.subtitle}</p>
           </div>
 
           {error && (
@@ -247,10 +247,10 @@ export default function AccountPage() {
 
           {/* Profile */}
           <section className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8">
-            <h2 className="text-[18px] font-bold text-neutral-900 mb-6">Profile</h2>
+            <h2 className="text-[18px] font-bold text-neutral-900 mb-6">{T.account.profile}</h2>
             <div className="space-y-5">
               <div>
-                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">Name</p>
+                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">{T.account.nameLabel}</p>
                 {editingName ? (
                   <div className="flex items-center gap-3">
                     <input
@@ -266,13 +266,13 @@ export default function AccountPage() {
                       disabled={savingName || !nameInput.trim()}
                       className="rounded-xl bg-[rgb(255,55,1)] px-4 py-2 text-[14px] font-bold text-white disabled:opacity-50 hover:scale-105 active:scale-95 transition-all"
                     >
-                      {savingName ? "Saving…" : "Save"}
+                      {savingName ? T.account.saving : T.account.save}
                     </button>
                     <button
                       onClick={() => { setEditingName(false); setNameInput(profile?.name ?? session?.user?.name ?? ""); }}
                       className="rounded-xl border-2 border-neutral-200 px-4 py-2 text-[14px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all"
                     >
-                      Cancel
+                      {T.account.cancel}
                     </button>
                   </div>
                 ) : (
@@ -280,23 +280,23 @@ export default function AccountPage() {
                     {nameInput ? (
                       <p className="text-[17px] font-medium text-neutral-900">{nameInput}</p>
                     ) : (
-                      <p className="text-[17px] text-neutral-400 italic">No name set</p>
+                      <p className="text-[17px] text-neutral-400 italic">{T.account.noName}</p>
                     )}
                     <button
                       onClick={() => setEditingName(true)}
                       className="text-[13px] font-semibold text-[rgb(255,55,1)] hover:underline"
                     >
-                      {nameInput ? "Edit" : "Add name"}
+                      {nameInput ? T.account.edit : T.account.addName}
                     </button>
                   </div>
                 )}
               </div>
               <div>
-                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-1">Email</p>
+                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-1">{T.account.emailLabel}</p>
                 <p className="text-[17px] font-medium text-neutral-900">{profile?.email}</p>
               </div>
               <div>
-                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">Plan</p>
+                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">{T.account.planLabel}</p>
                 <div className="flex items-center gap-4">
                   <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-bold ${
                     isPaid
@@ -308,16 +308,16 @@ export default function AccountPage() {
                         <svg viewBox="0 0 24 24" fill="currentColor" width={13} height={13}>
                           <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
                         </svg>
-                        Premium
+                        {T.account.premium}
                       </>
-                    ) : "Free"}
+                    ) : T.account.free}
                   </span>
                   {isPaid && !isCancelling && !confirmCancel && (
                     <button
                       className="text-[13px] font-medium text-neutral-400 hover:text-neutral-500 underline underline-offset-2 transition-colors"
                       onClick={() => setConfirmCancel(true)}
                     >
-                      Cancel subscription
+                      {T.account.cancelSubscription}
                     </button>
                   )}
                   {!isPaid && (
@@ -325,24 +325,24 @@ export default function AccountPage() {
                       href="/pricing"
                       className="inline-flex items-center gap-1.5 rounded-full bg-[rgb(255,55,1)] px-4 py-1.5 text-[13px] font-bold text-white hover:bg-[rgb(230,48,0)] transition-colors"
                     >
-                      Upgrade to Pro
+                      {T.account.upgradeToPro}
                     </Link>
                   )}
                 </div>
                 {isPaid && nextBillingDate && !confirmCancel && (
                   <p className="text-[13px] text-neutral-400 mt-2">
-                    Next billing date: <span className="text-neutral-600 font-medium">{nextBillingDate}</span>
+                    {T.account.nextBillingLabel} <span className="text-neutral-600 font-medium">{nextBillingDate}</span>
                   </p>
                 )}
                 {isCancelling && (
                   <p className="text-[13px] text-neutral-400 mt-2">
-                    Your subscription is cancelled. You have access until <span className="text-neutral-600 font-medium">{cancelsAt}</span>.
+                    {T.account.accessUntilPrefix} <span className="text-neutral-600 font-medium">{cancelsAt}</span>.
                   </p>
                 )}
                 {isPaid && confirmCancel && (
                   <div className="mt-3 rounded-xl bg-neutral-50 border border-neutral-200 p-4">
                     <p className="text-[14px] font-semibold text-neutral-800 mb-3">
-                      Cancel your subscription? You will lose access to Pro features at the end of the current billing period.
+                      {T.account.cancelConfirmMsg}
                     </p>
                     <div className="flex gap-3">
                       <button
@@ -350,14 +350,14 @@ export default function AccountPage() {
                         disabled={cancelling}
                         className="rounded-xl bg-neutral-800 px-4 py-2 text-[13px] font-bold text-white hover:bg-neutral-700 transition-all disabled:opacity-60"
                       >
-                        {cancelling ? "Cancelling…" : "Yes, cancel"}
+                        {cancelling ? T.account.cancelling : T.account.yesCancel}
                       </button>
                       <button
                         onClick={() => setConfirmCancel(false)}
                         disabled={cancelling}
                         className="rounded-xl border-2 border-neutral-200 px-4 py-2 text-[13px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all"
                       >
-                        Keep subscription
+                        {T.account.keepSubscription}
                       </button>
                     </div>
                   </div>
@@ -413,21 +413,36 @@ export default function AccountPage() {
           {/* Change level — paid only */}
           <section className={`bg-white rounded-2xl border-2 p-8 ${isPaid ? "border-[#f8d7cc]" : "border-neutral-200 opacity-60"}`}>
             <div className="flex items-start justify-between mb-2">
-              <h2 className="text-[18px] font-bold text-neutral-900">English level</h2>
+              <h2 className="text-[18px] font-bold text-neutral-900">{T.account.englishLevel}</h2>
               {!isPaid && (
                 <span className="flex items-center gap-1 text-[12px] font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">
                   <svg viewBox="0 0 24 24" fill="currentColor" width={11} height={11}>
                     <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
                   </svg>
-                  Premium
+                  {T.account.premium}
                 </span>
               )}
             </div>
             <p className="text-[15px] text-neutral-500 mb-6">
               {isPaid
-                ? "Update your level as your English improves."
-                : "Upgrade to Premium to change your level at any time."}
+                ? T.account.englishLevelDescPaid
+                : T.account.englishLevelDescFree}
             </p>
+            {profile?.level && (
+              <div className="mb-6 rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
+                <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide mb-1">
+                  {T.account.currentLevel}
+                </p>
+                <p className="text-[17px] font-semibold text-neutral-900">
+                  {profile.level} ({T.cefr[profile.level as keyof typeof T.cefr] ?? profile.level})
+                </p>
+                {!AVAILABLE_LEVELS.some((l) => l.code === profile.level) && (
+                  <p className="text-[13px] text-neutral-500 mt-1">
+                    {T.account.noContentAtLevel}
+                  </p>
+                )}
+              </div>
+            )}
             <div className="grid grid-cols-2 gap-3">
               {AVAILABLE_LEVELS.map((lvl) => {
                 const isComingSoon = lvl.code === "B1" || lvl.code === "B2";
@@ -448,10 +463,10 @@ export default function AccountPage() {
                         : "border-neutral-100 text-neutral-400 cursor-not-allowed"
                     }`}
                   >
-                    <span className="block">{lvl.label}</span>
+                    <span className="block">{lvl.code} ({T.cefr[lvl.code as keyof typeof T.cefr] ?? lvl.code})</span>
                     {isComingSoon && (
                       <span className="block text-[11px] font-medium text-neutral-400 mt-0.5">
-                        Coming soon
+                        {T.account.comingSoon}
                       </span>
                     )}
                   </button>
@@ -459,13 +474,13 @@ export default function AccountPage() {
               })}
             </div>
             {levelSuccess && (
-              <p className="mt-4 text-sm text-emerald-600 font-medium">Level updated!</p>
+              <p className="mt-4 text-sm text-emerald-600 font-medium">{T.account.levelUpdated}</p>
             )}
           </section>
 
           {/* Preferences */}
           <section className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8">
-            <h2 className="text-[18px] font-bold text-neutral-900 mb-6">Preferences</h2>
+            <h2 className="text-[18px] font-bold text-neutral-900 mb-6">{T.account.preferences}</h2>
             <div className="space-y-6">
               <button
                 onClick={toggleNotifications}
@@ -473,8 +488,8 @@ export default function AccountPage() {
                 className="flex items-center justify-between w-full"
               >
                 <div>
-                  <span className="text-[16px] font-medium text-neutral-800 block text-left">Email notifications</span>
-                  <span className="text-[14px] text-neutral-400 block text-left">Receive emails about your progress, streaks, and new content.</span>
+                  <span className="text-[16px] font-medium text-neutral-800 block text-left">{T.account.emailNotifications}</span>
+                  <span className="text-[14px] text-neutral-400 block text-left">{T.account.notificationsDesc}</span>
                 </div>
                 <span className={`relative inline-flex h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ml-4 ${
                   profile?.notifications_enabled ? "bg-[rgb(255,55,1)]" : "bg-neutral-200"
@@ -490,8 +505,8 @@ export default function AccountPage() {
                 className="flex items-center justify-between w-full"
               >
                 <div>
-                  <span className="text-[16px] font-medium text-neutral-800 block text-left">Skip listening and speaking exercises</span>
-                  <span className="text-[14px] text-neutral-400 block text-left">Hide exercises that require a microphone or audio playback.</span>
+                  <span className="text-[16px] font-medium text-neutral-800 block text-left">{T.account.skipListening}</span>
+                  <span className="text-[14px] text-neutral-400 block text-left">{T.account.skipListeningDesc}</span>
                 </div>
                 <span className={`relative inline-flex h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ml-4 ${
                   skipListening ? "bg-[rgb(255,55,1)]" : "bg-neutral-200"
@@ -505,21 +520,21 @@ export default function AccountPage() {
           </section>
           {/* Delete account */}
           <section className="bg-white rounded-2xl border-2 border-red-100 p-8">
-            <h2 className="text-[18px] font-bold text-neutral-900 mb-2">Delete account</h2>
+            <h2 className="text-[18px] font-bold text-neutral-900 mb-2">{T.account.deleteAccount}</h2>
             <p className="text-[15px] text-neutral-500 mb-6">
-              Permanently delete your account and all your data. This cannot be undone.
+              {T.account.deleteAccountDesc}
             </p>
             {!confirmDelete ? (
               <button
                 onClick={() => setConfirmDelete(true)}
                 className="rounded-xl border-2 border-red-200 px-5 py-2.5 text-[15px] font-semibold text-red-600 hover:bg-red-50 transition-all"
               >
-                Delete my account
+                {T.account.deleteMyAccount}
               </button>
             ) : (
               <div className="rounded-xl bg-red-50 border border-red-200 p-5">
                 <p className="text-[15px] font-semibold text-red-800 mb-4">
-                  Are you sure? This will permanently erase all your progress and data.
+                  {T.account.confirmDeleteMsg}
                 </p>
                 <div className="flex gap-3">
                   <button
@@ -527,14 +542,14 @@ export default function AccountPage() {
                     disabled={deleting}
                     className="rounded-xl bg-red-600 px-5 py-2.5 text-[15px] font-bold text-white hover:scale-105 active:scale-95 transition-all disabled:opacity-60"
                   >
-                    {deleting ? "Deleting…" : "Yes, delete everything"}
+                    {deleting ? T.account.deleting : T.account.yesDelete}
                   </button>
                   <button
                     onClick={() => setConfirmDelete(false)}
                     disabled={deleting}
                     className="rounded-xl border-2 border-neutral-200 px-5 py-2.5 text-[15px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all"
                   >
-                    Cancel
+                    {T.account.cancel}
                   </button>
                 </div>
               </div>

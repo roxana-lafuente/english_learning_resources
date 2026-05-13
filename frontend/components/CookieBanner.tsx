@@ -1,6 +1,7 @@
 "use client";
 
 import { useCookieConsent } from "@/lib/cookie-consent";
+import { useT } from "@/lib/i18n";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -35,6 +36,7 @@ function Toggle({
 
 export default function CookieBanner() {
   const { consent, acceptAll, rejectAll, updateConsent } = useCookieConsent();
+  const t = useT();
   const [showDetails, setShowDetails] = useState(false);
   const [analyticsChecked, setAnalyticsChecked] = useState(false);
 
@@ -49,7 +51,7 @@ export default function CookieBanner() {
     <div
       role="dialog"
       aria-modal="false"
-      aria-label="Cookie preferences"
+      aria-label={t.cookies.dialogLabel}
       className="fixed bottom-4 right-4 z-[200] w-[50vw] max-w-[calc(100vw-2rem)] min-w-[320px]"
     >
       <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] shadow-2xl p-6">
@@ -64,15 +66,12 @@ export default function CookieBanner() {
               </div>
               <div>
                 <h2 className="text-[17px] font-bold text-neutral-900 mb-1">
-                  We use cookies
+                  {t.cookies.title}
                 </h2>
                 <p className="text-[14px] text-neutral-600 leading-relaxed">
-                  We use essential cookies to keep you logged in, and optional analytics
-                  cookies (Google Analytics, Microsoft Clarity) to understand how the app
-                  is used and improve it. You can accept all, reject optional cookies, or
-                  choose individually.{" "}
+                  {t.cookies.body}{" "}
                   <Link href="/privacy" className="text-[rgb(255,55,1)] hover:underline font-medium">
-                    Privacy Policy
+                    {t.cookies.privacyPolicy}
                   </Link>
                 </p>
               </div>
@@ -83,19 +82,19 @@ export default function CookieBanner() {
                 onClick={acceptAll}
                 className="flex-1 rounded-xl bg-[rgb(255,55,1)] px-4 py-3 text-[15px] font-bold text-white hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
-                Accept all
+                {t.cookies.acceptAll}
               </button>
               <button
                 onClick={rejectAll}
                 className="flex-1 rounded-xl border-2 border-neutral-200 px-4 py-3 text-[15px] font-semibold text-neutral-700 hover:border-neutral-300 transition-all"
               >
-                Reject optional
+                {t.cookies.rejectOptional}
               </button>
               <button
                 onClick={() => setShowDetails(true)}
                 className="flex-1 rounded-xl border-2 border-neutral-200 px-4 py-3 text-[15px] font-semibold text-neutral-500 hover:border-neutral-300 transition-all"
               >
-                Customize
+                {t.cookies.customize}
               </button>
             </div>
           </>
@@ -103,11 +102,11 @@ export default function CookieBanner() {
           // ── Detailed view ─────────────────────────────────────────────
           <>
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-[17px] font-bold text-neutral-900">Cookie preferences</h2>
+              <h2 className="text-[17px] font-bold text-neutral-900">{t.cookies.detailsTitle}</h2>
               <button
                 onClick={() => setShowDetails(false)}
                 className="text-neutral-400 hover:text-neutral-600 transition-colors"
-                aria-label="Back"
+                aria-label={t.cookies.backLabel}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width={20} height={20}>
                   <polyline points="15 18 9 12 15 6" />
@@ -120,12 +119,11 @@ export default function CookieBanner() {
               <div className="flex items-start justify-between gap-4 p-4 rounded-xl bg-neutral-50 border border-neutral-100">
                 <div>
                   <p className="text-[15px] font-semibold text-neutral-900 mb-1">
-                    Essential cookies
-                    <span className="ml-2 text-[11px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Always on</span>
+                    {t.cookies.essentialTitle}
+                    <span className="ml-2 text-[11px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">{t.cookies.essentialBadge}</span>
                   </p>
                   <p className="text-[13px] text-neutral-500 leading-relaxed">
-                    Required to keep you logged in and navigate the app securely. Set by
-                    NextAuth. Cannot be disabled.
+                    {t.cookies.essentialBody}
                   </p>
                 </div>
                 <Toggle checked={true} onChange={() => {}} disabled />
@@ -135,12 +133,10 @@ export default function CookieBanner() {
               <div className="flex items-start justify-between gap-4 p-4 rounded-xl bg-neutral-50 border border-neutral-100">
                 <div>
                   <p className="text-[15px] font-semibold text-neutral-900 mb-1">
-                    Analytics cookies
+                    {t.cookies.analyticsTitle}
                   </p>
                   <p className="text-[13px] text-neutral-500 leading-relaxed">
-                    Google Analytics and Microsoft Clarity collect anonymous usage data
-                    (pageviews, session recordings, heatmaps) to help us improve the app.
-                    No data is sold to third parties.
+                    {t.cookies.analyticsBody}
                   </p>
                 </div>
                 <Toggle
@@ -155,19 +151,19 @@ export default function CookieBanner() {
                 onClick={handleCustomSave}
                 className="flex-1 rounded-xl bg-[rgb(255,55,1)] px-4 py-3 text-[15px] font-bold text-white hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
-                Save preferences
+                {t.cookies.savePreferences}
               </button>
               <button
                 onClick={acceptAll}
                 className="flex-1 rounded-xl border-2 border-[rgb(255,55,1)] px-4 py-3 text-[15px] font-semibold text-[rgb(255,55,1)] hover:bg-[rgb(255,239,234)] transition-all"
               >
-                Accept all
+                {t.cookies.acceptAll}
               </button>
               <button
                 onClick={rejectAll}
                 className="flex-1 rounded-xl border-2 border-neutral-200 px-4 py-3 text-[15px] font-semibold text-neutral-500 hover:border-neutral-300 transition-all"
               >
-                Reject optional
+                {t.cookies.rejectOptional}
               </button>
             </div>
           </>

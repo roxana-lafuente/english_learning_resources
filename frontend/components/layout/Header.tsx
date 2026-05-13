@@ -1,11 +1,12 @@
 "use client";
 
 import { useLang, useT } from "@/lib/i18n";
+import { useHasHover } from "@/lib/useHasHover";
 import { signOut, useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const LANG_OPTIONS = [
   { value: "en", label: "English" },
@@ -136,6 +137,8 @@ export default function Header() {
   const [showStreakPopover, setShowStreakPopover] = useState(false);
   const [showPointsPopover, setShowPointsPopover] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const hasHover = useHasHover();
+  const streakWrapperRef = useRef<HTMLDivElement | null>(null);
   const T = useT();
 
   // Lock body scroll when menu is open
@@ -144,6 +147,26 @@ export default function Header() {
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
+  // On touch devices the streak popover opens on tap, so close it when the
+  // user taps outside the wrapper or presses Escape.
+  useEffect(() => {
+    if (hasHover || !showStreakPopover) return;
+    function handlePointer(e: PointerEvent) {
+      const node = streakWrapperRef.current;
+      if (node && !node.contains(e.target as Node)) {
+        setShowStreakPopover(false);
+      }
+    }
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setShowStreakPopover(false);
+    }
+    document.addEventListener("pointerdown", handlePointer);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointer);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [hasHover, showStreakPopover]);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -234,23 +257,44 @@ export default function Header() {
                 {streak !== null && (
                   <div className="flex items-center gap-2">
                   <div
+                    ref={streakWrapperRef}
                     className="relative"
-                    onMouseEnter={() => setShowStreakPopover(true)}
-                    onMouseLeave={() => setShowStreakPopover(false)}
+                    onMouseEnter={hasHover ? () => setShowStreakPopover(true) : undefined}
+                    onMouseLeave={hasHover ? () => setShowStreakPopover(false) : undefined}
                   >
-                    <div
-                      data-testid="streak-badge"
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[15px] font-bold border cursor-default select-none ${
-                        practicedToday
-                          ? "bg-orange-50 border-orange-200 text-orange-600"
-                          : "bg-neutral-50 border-neutral-200 text-neutral-400"
-                      }`}
-                    >
-                      <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
-                        <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
-                      </svg>
-                      {streak}
-                    </div>
+                    {hasHover ? (
+                      <div
+                        data-testid="streak-badge"
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[15px] font-bold border cursor-default select-none ${
+                          practicedToday
+                            ? "bg-orange-50 border-orange-200 text-orange-600"
+                            : "bg-neutral-50 border-neutral-200 text-neutral-400"
+                        }`}
+                      >
+                        <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                          <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+                        </svg>
+                        {streak}
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        data-testid="streak-badge"
+                        aria-expanded={showStreakPopover}
+                        aria-label={T.progress.thisWeek}
+                        onClick={() => setShowStreakPopover((v) => !v)}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[15px] font-bold border select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 ${
+                          practicedToday
+                            ? "bg-orange-50 border-orange-200 text-orange-600"
+                            : "bg-neutral-50 border-neutral-200 text-neutral-400"
+                        }`}
+                      >
+                        <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
+                          <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+                        </svg>
+                        {streak}
+                      </button>
+                    )}
 
                     {showStreakPopover && (
                       <div className="absolute right-0 top-full mt-2 bg-white rounded-2xl shadow-lg border border-[#f8d7cc] p-5 z-50" style={{ minWidth: "300px" }}>

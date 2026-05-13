@@ -2,6 +2,7 @@
 
 import Header from "@/components/layout/Header";
 import { CEFR_LABELS } from "@/lib/cefr";
+import { useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -24,6 +25,7 @@ interface LeaderboardEntry {
 }
 
 export default function LeaderboardPage() {
+  const T = useT();
   const { data: session, status } = useSession();
   const router = useRouter();
   const [period, setPeriod] = useState<Period>("all_time");
@@ -54,7 +56,7 @@ export default function LeaderboardPage() {
       <main className="min-h-screen bg-[#f8f5f0] px-6 py-14">
         <div className="mx-auto max-w-2xl">
           <h1 className="text-[36px] font-extrabold text-neutral-900 mb-2 mt-8">
-            Leaderboard
+            {T.leaderboard.title}
           </h1>
           {/* Tabs */}
           <div className="flex gap-1 bg-neutral-200 rounded-xl p-1 mb-8 w-fit">
@@ -68,7 +70,7 @@ export default function LeaderboardPage() {
                     : "text-neutral-500 hover:text-neutral-700"
                 }`}
               >
-                {p === "all_time" ? "All Time" : "This Week"}
+                {p === "all_time" ? T.leaderboard.allTime : T.leaderboard.thisWeek}
               </button>
             ))}
           </div>
@@ -78,14 +80,14 @@ export default function LeaderboardPage() {
               <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
             </div>
           ) : entries.length === 0 ? (
-            <p className="text-neutral-400 text-center py-20">No scores yet — start practicing!</p>
+            <p className="text-neutral-400 text-center py-20">{T.leaderboard.noScores}</p>
           ) : (
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-5 px-6 pb-1">
-                <span className="w-8 shrink-0 text-center text-[13px] font-normal text-neutral-400 uppercase tracking-wide">Rank</span>
-                <span className="flex-1 text-[13px] font-normal text-neutral-400 uppercase tracking-wide">User</span>
-                <span className="w-28 shrink-0 text-[13px] font-normal text-neutral-400 uppercase tracking-wide">Level</span>
-                <span className="w-24 shrink-0 text-right text-[13px] font-normal text-neutral-400 uppercase tracking-wide whitespace-nowrap">Fluency Score</span>
+                <span className="w-20 shrink-0 text-center text-[13px] font-normal text-neutral-400 uppercase tracking-wide">{T.leaderboard.rank}</span>
+                <span className="flex-1 text-[13px] font-normal text-neutral-400 uppercase tracking-wide">{T.leaderboard.user}</span>
+                <span className="w-28 shrink-0 text-[13px] font-normal text-neutral-400 uppercase tracking-wide">{T.leaderboard.level}</span>
+                <span className="w-24 shrink-0 text-right text-[13px] font-normal text-neutral-400 uppercase tracking-wide whitespace-nowrap">{T.leaderboard.fluencyScore}</span>
               </div>
               {entries.map((entry) => (
                 <div key={entry.rank}>
@@ -103,7 +105,7 @@ export default function LeaderboardPage() {
                   >
                   {entry.is_me && (
                     <span className="md:hidden absolute -top-[11px] left-1/2 -translate-x-1/2 text-[11px] font-bold text-[rgb(255,55,1)] bg-[#fff5f2] px-2 py-0.5 rounded-full uppercase tracking-wide border border-[rgb(255,55,1)]">
-                      You
+                      {T.leaderboard.you}
                     </span>
                   )}
                   {entry.rank === 1 && (
@@ -128,7 +130,7 @@ export default function LeaderboardPage() {
                     </span>
                   )}
                   {/* Rank */}
-                  <span className="w-8 shrink-0 text-center text-[17px] font-extrabold text-[rgb(255,55,1)]">
+                  <span className="w-20 shrink-0 text-center text-[17px] font-extrabold text-[rgb(255,55,1)]">
                     {entry.rank}
                   </span>
 
@@ -140,7 +142,7 @@ export default function LeaderboardPage() {
                       </p>
                       {entry.is_me && (
                         <span className="hidden md:inline shrink-0 text-[11px] font-bold text-[rgb(255,55,1)] bg-[#ffe8e0] px-2 py-0.5 rounded-full uppercase tracking-wide">
-                          You
+                          {T.leaderboard.you}
                         </span>
                       )}
                     </div>

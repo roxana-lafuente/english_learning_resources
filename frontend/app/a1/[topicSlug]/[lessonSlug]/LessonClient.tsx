@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import LessonCelebration from "@/components/LessonCelebration";
 import { useLang, useExerciseT, useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
@@ -54,6 +55,7 @@ interface Feedback {
 // ---------------------------------------------------------------------------
 
 const ANON_SESSION_KEY = "lingua-e-anon-id";
+const ANON_COUNT_KEY = "lingua-e-anon-exercise-count";
 
 function getOrCreateSessionId(): string {
   const existing = localStorage.getItem(ANON_SESSION_KEY);
@@ -61,6 +63,15 @@ function getOrCreateSessionId(): string {
   const id = crypto.randomUUID();
   localStorage.setItem(ANON_SESSION_KEY, id);
   return id;
+}
+
+// Anonymous-user exercise tally, kept across lessons so the signup nudge
+// fires every 10 exercises regardless of whether the user switched lessons.
+function bumpAnonExerciseCount(): number {
+  const prev = parseInt(localStorage.getItem(ANON_COUNT_KEY) ?? "0", 10);
+  const next = Number.isFinite(prev) ? prev + 1 : 1;
+  localStorage.setItem(ANON_COUNT_KEY, String(next));
+  return next;
 }
 
 const LISTENING_SPEAKING_TYPES = new Set([
@@ -447,9 +458,14 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
   };
 
   const advanceOrNudge = (nextIndex: number) => {
-    if (!session && nextIndex > 0 && nextIndex % 10 === 0 && nextIndex < exercises.length) {
-      setShowSignupNudge(true);
-    } else if (nextIndex >= exercises.length) {
+    if (!session) {
+      const total = bumpAnonExerciseCount();
+      if (total > 0 && total % 10 === 0 && nextIndex < exercises.length) {
+        setShowSignupNudge(true);
+        return;
+      }
+    }
+    if (nextIndex >= exercises.length) {
       setIsFinished(true);
     } else {
       setCurrentIndex(nextIndex);
@@ -528,15 +544,6 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
     if (feedback?.is_correct) setCorrectCount((n) => n + 1);
     resetExerciseState();
     advanceOrNudge(currentIndex + 1);
-  };
-
-  const handleRestart = () => {
-    setIsFinished(false);
-    setCurrentIndex(0);
-    setCorrectCount(0);
-    setShowSignupNudge(false);
-    resetExerciseState();
-    fetchExercises();
   };
 
   const renderInline = (text: string) => {
@@ -637,6 +644,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       <>
         <SignupBanner />
         <Header />
+        <LessonCelebration />
         <div className="px-6 pt-4 max-w-2xl mx-auto">
           <nav className="flex items-center gap-1.5 text-[13px] text-neutral-400 flex-wrap">
             <Link href="/a1" className="hover:text-[rgb(255,55,1)] transition-colors">A1</Link>
@@ -688,13 +696,12 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
               >
                 {T.a1.finishedCta}
               </Link>
-              <button
-                type="button"
-                onClick={handleRestart}
-                className="w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
+              <Link
+                href="/a1"
+                className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200 text-center"
               >
-                {T.a1.finishedContinue}
-              </button>
+                {T.a1.finishedChooseTopic}
+              </Link>
             </div>
           </div>
         </main>
@@ -735,16 +742,12 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
               >
                 {lang === "es" ? "Crear cuenta gratis" : "Create free account"}
               </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowSignupNudge(false);
-                  setCurrentIndex((i) => i);
-                }}
-                className="w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200"
+              <Link
+                href={`/a1/${topicSlug}`}
+                className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200 text-center"
               >
-                {lang === "es" ? "Seguir practicando" : "Continue anyway"}
-              </button>
+                {lang === "es" ? "Elegir otra lección" : "Choose another lesson"}
+              </Link>
             </div>
           </div>
         </main>
@@ -916,7 +919,9 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
                   </p>
                 )}
 
-              {(currentExercise.type === "reading" || currentExercise.type === "theory") &&
+              {(currentExercise.type === "reading" ||
+                currentExercise.type === "theory" ||
+                currentExercise.type === "matching") &&
                 currentExercise.translation?.question &&
                 lang === "es" && (
                   <p className="text-[15px] text-neutral-500 italic mt-2">

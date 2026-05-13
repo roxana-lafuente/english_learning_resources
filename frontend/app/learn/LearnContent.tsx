@@ -135,7 +135,7 @@ export default function LearnContent() {
       })
       .then((data) => {
         if (!data.user_level) {
-          router.replace("/english-for-developers-level-test");
+          router.replace("/onboarding");
           return;
         }
         setTopics(data.topics);

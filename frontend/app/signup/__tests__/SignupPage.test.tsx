@@ -219,6 +219,62 @@ describe("SignupPage", () => {
       });
     });
 
+    it("includes anon_session_id in the register payload when localStorage has the key", async () => {
+      const anonId = "11111111-1111-4111-8111-111111111111";
+      localStorage.setItem("lingua-e-anon-id", anonId);
+      try {
+        const fetchSpy = vi.fn().mockResolvedValueOnce({
+          ok: true,
+          status: 201,
+          json: () => Promise.resolve({
+            access_token: "tok",
+            user: { id: "1", email: "anon@example.com", subscription_status: "free" },
+          }),
+        });
+        vi.stubGlobal("fetch", fetchSpy);
+        mockSignIn.mockResolvedValueOnce({ error: null, ok: true });
+        const { user } = setup();
+        await submitForm(user, {
+          name: "Anon User",
+          email: "anon@example.com",
+          password: "password123",
+          confirm: "password123",
+        });
+
+        await waitFor(() => expect(fetchSpy).toHaveBeenCalled());
+        const body = JSON.parse(fetchSpy.mock.calls[0][1].body as string);
+        expect(body.anon_session_id).toBe(anonId);
+      } finally {
+        localStorage.removeItem("lingua-e-anon-id");
+      }
+    });
+
+    it("omits anon_session_id from the register payload when localStorage has no key", async () => {
+      // Make sure no leftover value from a previous test is around.
+      localStorage.removeItem("lingua-e-anon-id");
+      const fetchSpy = vi.fn().mockResolvedValueOnce({
+        ok: true,
+        status: 201,
+        json: () => Promise.resolve({
+          access_token: "tok",
+          user: { id: "1", email: "noanon@example.com", subscription_status: "free" },
+        }),
+      });
+      vi.stubGlobal("fetch", fetchSpy);
+      mockSignIn.mockResolvedValueOnce({ error: null, ok: true });
+      const { user } = setup();
+      await submitForm(user, {
+        name: "No Anon",
+        email: "noanon@example.com",
+        password: "password123",
+        confirm: "password123",
+      });
+
+      await waitFor(() => expect(fetchSpy).toHaveBeenCalled());
+      const body = JSON.parse(fetchSpy.mock.calls[0][1].body as string);
+      expect(body.anon_session_id).toBeUndefined();
+    });
+
     it("submit button is disabled while the request is in flight", async () => {
       // Never resolves — simulates a slow network request.
       vi.stubGlobal("fetch", vi.fn().mockReturnValueOnce(new Promise(() => {})));
@@ -263,6 +319,39 @@ describe("SignupPage", () => {
       );
       await waitFor(() => {
         expect(mockSignInWithMicrosoft).toHaveBeenCalled();
+      });
+    });
+
+    it("OAuth forms include the anon_session_id from localStorage as a hidden field", async () => {
+      const anonId = "22222222-2222-4222-8222-222222222222";
+      localStorage.setItem("lingua-e-anon-id", anonId);
+      try {
+        setup();
+        await waitFor(() => {
+          const hiddenInputs = document.querySelectorAll<HTMLInputElement>(
+            'input[name="anonSessionId"]'
+          );
+          expect(hiddenInputs).toHaveLength(2);
+          hiddenInputs.forEach((input) => {
+            expect(input.value).toBe(anonId);
+          });
+        });
+      } finally {
+        localStorage.removeItem("lingua-e-anon-id");
+      }
+    });
+
+    it("OAuth forms have an empty anon_session_id hidden field when localStorage has no key", async () => {
+      localStorage.removeItem("lingua-e-anon-id");
+      setup();
+      await waitFor(() => {
+        const hiddenInputs = document.querySelectorAll<HTMLInputElement>(
+          'input[name="anonSessionId"]'
+        );
+        expect(hiddenInputs).toHaveLength(2);
+        hiddenInputs.forEach((input) => {
+          expect(input.value).toBe("");
+        });
       });
     });
   });

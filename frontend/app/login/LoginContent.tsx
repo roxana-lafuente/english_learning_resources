@@ -1,6 +1,7 @@
 "use client";
 
 import { signInWithGoogle, signInWithMicrosoft } from "@/app/auth-actions";
+import { useAnonSessionId } from "@/lib/anon-session";
 import { useT } from "@/lib/i18n";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -14,6 +15,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const anonSessionId = useAnonSessionId();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -49,6 +51,7 @@ export default function LoginPage() {
         <div className="flex flex-col gap-3 mb-6">
           <form action={signInWithGoogle}>
             <input type="hidden" name="redirectTo" value="/onboarding" />
+            <input type="hidden" name="anonSessionId" value={anonSessionId} />
             <button
               type="submit"
               className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 active:scale-[0.98] transition-all duration-200"
@@ -59,6 +62,7 @@ export default function LoginPage() {
           </form>
           <form action={signInWithMicrosoft}>
             <input type="hidden" name="redirectTo" value="/onboarding" />
+            <input type="hidden" name="anonSessionId" value={anonSessionId} />
             <button
               type="submit"
               className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 active:scale-[0.98] transition-all duration-200"

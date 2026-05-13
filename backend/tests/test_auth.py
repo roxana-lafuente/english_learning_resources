@@ -521,6 +521,105 @@ class TestOAuthSignIn:
         )
         assert response.status_code == 400
 
+    def test_new_oauth_user_persists_anon_session_id_when_provided(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        import uuid as uuid_lib
+
+        anon_id = uuid_lib.uuid4()
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-anon",
+                "email": "anon@example.com",
+                "anon_session_id": str(anon_id),
+            },
+        )
+        assert response.status_code == 200
+
+        user = auth_db.query(User).filter(User.email == "anon@example.com").first()
+        assert user is not None
+        assert user.anon_session_id == anon_id
+
+    def test_new_oauth_user_anon_session_id_null_when_absent(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-noanon",
+                "email": "noanon@example.com",
+            },
+        )
+        assert response.status_code == 200
+
+        user = auth_db.query(User).filter(User.email == "noanon@example.com").first()
+        assert user is not None
+        assert user.anon_session_id is None
+
+    def test_malformed_anon_session_id_is_silently_ignored(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/oauth-signin",
+            json={
+                "provider": "google",
+                "provider_account_id": "g-badanon",
+                "email": "badanon@example.com",
+                "anon_session_id": "not-a-real-uuid",
+            },
+        )
+        assert response.status_code == 200
+
+        user = auth_db.query(User).filter(User.email == "badanon@example.com").first()
+        assert user is not None
+        assert user.anon_session_id is None
+
+    def test_register_persists_anon_session_id_when_provided(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        import uuid as uuid_lib
+
+        anon_id = uuid_lib.uuid4()
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "regwithanon@example.com",
+                "password": "pass1234",
+                "name": "Reg",
+                "anon_session_id": str(anon_id),
+            },
+        )
+        assert response.status_code == 201
+
+        user = (
+            auth_db.query(User).filter(User.email == "regwithanon@example.com").first()
+        )
+        assert user is not None
+        assert user.anon_session_id == anon_id
+
+    def test_register_malformed_anon_session_id_is_silently_ignored(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "regbadanon@example.com",
+                "password": "pass1234",
+                "name": "Reg",
+                "anon_session_id": "garbage",
+            },
+        )
+        assert response.status_code == 201
+
+        user = (
+            auth_db.query(User).filter(User.email == "regbadanon@example.com").first()
+        )
+        assert user is not None
+        assert user.anon_session_id is None
+
 
 # ---------------------------------------------------------------------------
 # GET /api/v1/auth/me

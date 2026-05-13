@@ -58,9 +58,9 @@ describe("Hero — headlines and copy", () => {
     expect(screen.getByText(/you know how to/i)).toBeInTheDocument();
   });
 
-  it("renders the Start FREE Trial CTA linking to /signup", () => {
+  it("renders the Start for FREE CTA linking to /a1 (BUG-003)", () => {
     renderHero();
-    expect(screen.getByRole("link", { name: /start free trial/i })).toHaveAttribute("href", "/signup");
+    expect(screen.getByRole("link", { name: /start for free/i })).toHaveAttribute("href", "/a1");
   });
 
   it("renders the secondary CTA linking to #how-it-works", () => {
@@ -134,20 +134,20 @@ describe("HeroStats — topic count stat", () => {
 describe("Hero — language", () => {
   it("renders in English by default", () => {
     renderHero();
-    expect(screen.getByText(/start free trial/i)).toBeInTheDocument();
+    expect(screen.getByText(/start for free/i)).toBeInTheDocument();
   });
 
   it("renders in Spanish when lang is set to es", async () => {
     renderHero("es");
     await waitFor(() => {
-      expect(screen.getByText(/empezar prueba gratis/i)).toBeInTheDocument();
+      expect(screen.getByText(/empezar gratis/i)).toBeInTheDocument();
     });
   });
 
   it("renders in English when lang is set to en", async () => {
     renderHero("en");
     await waitFor(() => {
-      expect(screen.getByText(/start free trial/i)).toBeInTheDocument();
+      expect(screen.getByText(/start for free/i)).toBeInTheDocument();
     });
   });
 });

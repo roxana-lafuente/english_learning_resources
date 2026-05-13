@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, startTransition, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 export type Lang = "en" | "es";
@@ -26,7 +26,7 @@ const en = {
     headline1: { before: "You know how to ", highlight: "code," },
     headline2: { before: "but you freeze when you have to ", highlight: "explain it in English" },
     body: "Lingua-e fixes that with real developer scenarios: daily stand ups, code reviews, technical interviews, and the conversations that actually get you hired.",
-    startFree: "Start FREE Trial",
+    startFree: "Start for FREE",
     seeHow: "See how it works",
     tryFree: "Try a free A1 lesson, no sign-up needed",
     disclaimer: "7 days free · No credit card required · Available in Spanish",
@@ -162,7 +162,7 @@ const en = {
     heading: "Ready to join the developers leading in English?",
     subheading:
       "Join Spanish-speaking developers already using Lingua-e to advance their careers.",
-    startFree: "Start free trial",
+    startFree: "Start for FREE",
     seePricing: "See pricing",
   },
   exerciseCarousel: {
@@ -331,6 +331,9 @@ const en = {
   },
   topic: {
     back: "← Back",
+    backToTopics: "Back to topics",
+    backToTopicsLink: "← Back to topics",
+    allTopics: "All topics",
     noLessons: "No lessons yet, check back soon.",
     done: "Done",
     notStarted: "Not started",
@@ -375,7 +378,9 @@ const en = {
     completionPct: (n: number) => `${n}% completion`,
     streak: "Streak",
     dayStreak: "day streak",
+    daysStreak: "day streak",
     practiceToday: " Practice today!",
+    practiceTodaySuffix: ", practice today!",
     thisWeek: "This week",
     startStreak: "Start your streak today!",
     streakMsg: (n: number, practiced: boolean) =>
@@ -386,6 +391,13 @@ const en = {
     couldNotLoad: "Could not load progress. Try again later.",
     yourRank: "Your rank",
     allTimeLeaderboard: "all-time leaderboard",
+    weekDayLetters: ["M", "T", "W", "T", "F", "S", "S"],
+    weekDayShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    ordinal: (n: number) => {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
+    },
   },
   leaderboard: {
     title: "Leaderboard",
@@ -435,6 +447,33 @@ const en = {
     deleting: "Deleting…",
     couldNotDelete: "Could not delete your account. Please try again.",
     couldNotUpdateName: "Could not update your name.",
+    upgradeToPro: "Upgrade to Pro",
+    cancelSubscription: "Cancel subscription",
+    nextBillingLabel: "Next billing date:",
+    accessUntilPrefix: "Your subscription is cancelled. You have access until",
+    cancelConfirmMsg:
+      "Cancel your subscription? You will lose access to Pro features at the end of the current billing period.",
+    cancelling: "Cancelling…",
+    yesCancel: "Yes, cancel",
+    keepSubscription: "Keep subscription",
+    couldNotCancel: "Could not cancel your subscription. Please try again.",
+    comingSoon: "Coming soon",
+    currentLevel: "Your current level",
+    noContentAtLevel:
+      "We do not yet offer content at this level. Hang tight, we are working on it.",
+    preferences: "Preferences",
+    skipListening: "Skip listening and speaking exercises",
+    skipListeningDesc:
+      "Hide exercises that require a microphone or audio playback.",
+  },
+  cefr: {
+    A1: "Beginner",
+    A2: "Elementary",
+    B1: "Intermediate",
+    B2: "Upper Intermediate",
+    C1: "Advanced",
+    C2: "Proficient",
+    "C1+": "Advanced and beyond",
   },
   about: {
     heroBadge: "About Lingua-e",
@@ -642,7 +681,7 @@ const en = {
     finishedTitle: "Session complete!",
     finishedSubtitle: "Sign up to save your progress and keep going.",
     finishedCta: "Create free account",
-    finishedContinue: "Keep practising",
+    finishedChooseTopic: "Choose another topic",
     loadingError: "Could not load exercises. Please try again.",
     indexBadge: "Free A1 exercises",
     indexHeadline: { before: "English for developers, ", highlight: "no account needed" },
@@ -651,6 +690,25 @@ const en = {
     indexCta: "Sign up free to unlock more exercises",
     indexStart: "Start exercises",
     indexEmpty: "No topics available yet.",
+  },
+  cookies: {
+    dialogLabel: "Cookie preferences",
+    title: "We use cookies",
+    body: "We use essential cookies to keep you logged in, and optional analytics cookies (Google Analytics, Microsoft Clarity) to understand how the app is used and improve it. You can accept all, reject optional cookies, or choose individually.",
+    privacyPolicy: "Privacy Policy",
+    acceptAll: "Accept all",
+    rejectOptional: "Reject optional",
+    customize: "Customize",
+    detailsTitle: "Cookie preferences",
+    backLabel: "Back",
+    essentialTitle: "Essential cookies",
+    essentialBadge: "Always on",
+    essentialBody:
+      "Required to keep you logged in and navigate the app securely. Set by NextAuth. Cannot be disabled.",
+    analyticsTitle: "Analytics cookies",
+    analyticsBody:
+      "Google Analytics and Microsoft Clarity collect anonymous usage data (pageviews, session recordings, heatmaps) to help us improve the app. No data is sold to third parties.",
+    savePreferences: "Save preferences",
   },
 };
 
@@ -677,7 +735,7 @@ const es: Translations = {
     headline1: { before: "Sabes cómo ", highlight: "programar," },
     headline2: { before: "pero te bloqueas cuando tienes que ", highlight: "explicarlo en inglés" },
     body: "Lingua-e lo soluciona con situaciones reales de developers: daily stand ups, code reviews, entrevistas técnicas y las conversaciones que te consiguen el trabajo.",
-    startFree: "Empezar prueba GRATIS",
+    startFree: "Empezar GRATIS",
     seeHow: "Ver cómo funciona",
     tryFree: "Prueba una lección A1 gratis, sin registrarte",
     disclaimer: "7 días gratis · Sin tarjeta de crédito · Disponible en español",
@@ -814,7 +872,7 @@ const es: Translations = {
     heading: "¿Listo para unirte a los desarrolladores que lideran en inglés?",
     subheading:
       "Únete a los desarrolladores hispanohablantes que ya usan Lingua-e para avanzar en sus carreras.",
-    startFree: "Empezar prueba gratuita",
+    startFree: "Empezar GRATIS",
     seePricing: "Ver precios",
   },
   exerciseCarousel: {
@@ -985,6 +1043,9 @@ const es: Translations = {
   },
   topic: {
     back: "← Atrás",
+    backToTopics: "Volver a los temas",
+    backToTopicsLink: "← Volver a los temas",
+    allTopics: "Todos los temas",
     noLessons: "Sin lecciones aún, vuelve pronto.",
     done: "Hecho",
     notStarted: "Sin empezar",
@@ -1028,8 +1089,10 @@ const es: Translations = {
     accuracy: (n: number) => `${n}% precisión`,
     completionPct: (n: number) => `${n}% completado`,
     streak: "Racha",
-    dayStreak: "días de racha",
+    dayStreak: "día de racha",
+    daysStreak: "días de racha",
     practiceToday: " ¡Practica hoy!",
+    practiceTodaySuffix: ", ¡practica hoy!",
     thisWeek: "Esta semana",
     startStreak: "¡Empieza tu racha hoy!",
     streakMsg: (n: number, practiced: boolean) =>
@@ -1040,6 +1103,9 @@ const es: Translations = {
     couldNotLoad: "No se pudo cargar el progreso. Inténtalo más tarde.",
     yourRank: "Tu posición",
     allTimeLeaderboard: "clasificación general",
+    weekDayLetters: ["L", "M", "X", "J", "V", "S", "D"],
+    weekDayShort: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+    ordinal: (n: number) => `${n}.º`,
   },
   leaderboard: {
     title: "Clasificación",
@@ -1090,6 +1156,34 @@ const es: Translations = {
     couldNotDelete:
       "No se pudo eliminar tu cuenta. Por favor, inténtalo de nuevo.",
     couldNotUpdateName: "No se pudo actualizar tu nombre.",
+    upgradeToPro: "Actualizar a Pro",
+    cancelSubscription: "Cancelar suscripción",
+    nextBillingLabel: "Próxima facturación:",
+    accessUntilPrefix: "Tu suscripción está cancelada. Tienes acceso hasta",
+    cancelConfirmMsg:
+      "¿Cancelar tu suscripción? Perderás acceso a las funciones Pro al final del período de facturación actual.",
+    cancelling: "Cancelando…",
+    yesCancel: "Sí, cancelar",
+    keepSubscription: "Mantener suscripción",
+    couldNotCancel:
+      "No se pudo cancelar tu suscripción. Por favor, inténtalo de nuevo.",
+    comingSoon: "Próximamente",
+    currentLevel: "Tu nivel actual",
+    noContentAtLevel:
+      "Aún no ofrecemos contenido en este nivel. Ten paciencia, estamos trabajando en ello.",
+    preferences: "Preferencias",
+    skipListening: "Saltar ejercicios de comprensión y expresión oral",
+    skipListeningDesc:
+      "Ocultar ejercicios que requieren micrófono o reproducción de audio.",
+  },
+  cefr: {
+    A1: "Principiante",
+    A2: "Elemental",
+    B1: "Intermedio",
+    B2: "Intermedio alto",
+    C1: "Avanzado",
+    C2: "Competente",
+    "C1+": "Avanzado y más allá",
   },
   about: {
     heroBadge: "Sobre Lingua-e",
@@ -1297,7 +1391,7 @@ const es: Translations = {
     finishedTitle: "Sesión completada",
     finishedSubtitle: "Regístrate para guardar tu progreso y seguir adelante.",
     finishedCta: "Crear cuenta gratis",
-    finishedContinue: "Seguir practicando",
+    finishedChooseTopic: "Elegir otro tema",
     loadingError: "No se pudieron cargar los ejercicios. Por favor, inténtalo de nuevo.",
     indexBadge: "Ejercicios A1 gratuitos",
     indexHeadline: { before: "Inglés para developers, ", highlight: "sin cuenta" },
@@ -1306,6 +1400,25 @@ const es: Translations = {
     indexCta: "Regístrate gratis para desbloquear más ejercicios",
     indexStart: "Empezar ejercicios",
     indexEmpty: "No hay temas disponibles todavía.",
+  },
+  cookies: {
+    dialogLabel: "Preferencias de cookies",
+    title: "Usamos cookies",
+    body: "Usamos cookies esenciales para mantener tu sesión iniciada, y cookies analíticas opcionales (Google Analytics, Microsoft Clarity) para entender cómo se usa la app y mejorarla. Puedes aceptar todas, rechazar las opcionales o elegir individualmente.",
+    privacyPolicy: "Política de privacidad",
+    acceptAll: "Aceptar todas",
+    rejectOptional: "Rechazar opcionales",
+    customize: "Personalizar",
+    detailsTitle: "Preferencias de cookies",
+    backLabel: "Atrás",
+    essentialTitle: "Cookies esenciales",
+    essentialBadge: "Siempre activas",
+    essentialBody:
+      "Necesarias para mantener tu sesión iniciada y navegar por la app de forma segura. Las establece NextAuth. No se pueden desactivar.",
+    analyticsTitle: "Cookies analíticas",
+    analyticsBody:
+      "Google Analytics y Microsoft Clarity recopilan datos de uso anónimos (vistas de página, grabaciones de sesión, mapas de calor) para ayudarnos a mejorar la app. No se venden datos a terceros.",
+    savePreferences: "Guardar preferencias",
   },
 };
 
@@ -1325,15 +1438,18 @@ export function LanguageProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [lang, setLangState] = useState<Lang>("en");
   const router = useRouter();
   const pathname = usePathname();
+  const langFromPath = pathname.match(/^\/(en|es)(\/|$)/)?.[1] as Lang | undefined;
+  const [lang, setLangState] = useState<Lang>(langFromPath ?? "en");
 
+  /* eslint-disable react-hooks/set-state-in-effect --
+     The fallback locale sources (cookie + localStorage) are only readable
+     on the client, so we cannot derive them synchronously during render. */
   useEffect(() => {
     // Primary source: locale embedded in the URL by the middleware (e.g. /es/a1)
-    const localeInPath = pathname.match(/^\/(en|es)(\/|$)/)?.[1] as Lang | undefined;
-    if (localeInPath) {
-      startTransition(() => setLangState(localeInPath));
+    if (langFromPath) {
+      setLangState(langFromPath);
       return;
     }
     // Fallback: cookie set by middleware on a previous visit
@@ -1342,13 +1458,14 @@ export function LanguageProvider({
       .find((row) => row.startsWith("lingua-e-locale="))
       ?.split("=")[1];
     if (cookieLocale === "es" || cookieLocale === "en") {
-      startTransition(() => setLangState(cookieLocale));
+      setLangState(cookieLocale);
       return;
     }
     // Last resort: legacy localStorage key
     const stored = localStorage.getItem("ui-lang");
-    if (stored === "es" || stored === "en") startTransition(() => setLangState(stored));
-  }, [pathname]);
+    if (stored === "es" || stored === "en") setLangState(stored);
+  }, [langFromPath]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   function setLang(l: Lang) {
     setLangState(l);

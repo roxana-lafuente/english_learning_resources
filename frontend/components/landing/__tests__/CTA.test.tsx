@@ -12,7 +12,7 @@ describe("CTA", () => {
 
   it("renders the sign-up link pointing to /signup", () => {
     render(<CTA />);
-    const link = screen.getByRole("link", { name: /start free trial/i });
+    const link = screen.getByRole("link", { name: /start for free/i });
     expect(link).toHaveAttribute("href", "/signup");
   });
 

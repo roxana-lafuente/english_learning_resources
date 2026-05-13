@@ -118,6 +118,16 @@ export default function PrivacyContent() {
                       </a>.
                     </li>
                   </ul>
+
+                  <h3 className="text-[17px] font-semibold text-neutral-800 mt-5 mb-2">2.7 Identificadores de atribución y analítica que establecemos nosotros</h3>
+                  <ul className="list-disc pl-6 space-y-2">
+                    <li>
+                      <strong>utm_source</strong>: una breve cadena de atribución de marketing capturada la primera vez que llegas al Servicio desde un enlace rastreado. La conservamos en tu registro de usuario al registrarte, para entender qué canales traen usuarios a {COMPANY_NAME}. Nunca la compartimos externamente.
+                    </li>
+                    <li>
+                      <strong>anon_session_id</strong>: un identificador aleatorio del navegador (UUID) que vincula tu actividad de práctica anterior al registro con tu cuenta autenticada, para que podamos medir si el flujo de prueba gratuita lleva al registro. No es un dato personal. Lo conservamos durante la vida útil de tu cuenta; puedes eliminarlo eliminando tu cuenta.
+                    </li>
+                  </ul>
                 </section>
 
                 <section>
@@ -395,6 +405,16 @@ export default function PrivacyContent() {
                       <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className="text-[rgb(255,55,1)] hover:underline">
                         Microsoft&apos;s Privacy Statement
                       </a>.
+                    </li>
+                  </ul>
+
+                  <h3 className="text-[17px] font-semibold text-neutral-800 mt-5 mb-2">2.7 Attribution and analytics identifiers we set</h3>
+                  <ul className="list-disc pl-6 space-y-2">
+                    <li>
+                      <strong>utm_source</strong>: a short marketing-attribution string captured the first time you arrive on the Service from a tracked link. We persist it on your user record at signup so we can understand which channels bring users to {COMPANY_NAME}. We never share this value externally.
+                    </li>
+                    <li>
+                      <strong>anon_session_id</strong>: a randomly generated browser identifier (UUID) that links your pre-signup practice activity to your authenticated account so we can measure whether the free-trial flow leads to signup. Not personal data. Retained for the lifetime of your account; you can delete it by deleting your account.
                     </li>
                   </ul>
                 </section>

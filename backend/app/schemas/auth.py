@@ -1,8 +1,26 @@
 import uuid
 
-from typing import Optional
+from typing import Any, Optional
 
 from pydantic import BaseModel, EmailStr, field_validator
+
+
+def _coerce_optional_uuid(value: Any) -> Optional[uuid.UUID]:
+    """Return a UUID for a valid UUID string, or None for missing or malformed input.
+
+    The anon_session_id is a best-effort funnel join key. A malformed or missing
+    value must never block signup, so we coerce-to-None instead of raising.
+    """
+    if value is None or value == "":
+        return None
+    if isinstance(value, uuid.UUID):
+        return value
+    if isinstance(value, str):
+        try:
+            return uuid.UUID(value)
+        except ValueError:
+            return None
+    return None
 
 
 class RegisterRequest(BaseModel):
@@ -11,6 +29,7 @@ class RegisterRequest(BaseModel):
     name: str
     referred_by: Optional[str] = None
     utm_source: Optional[str] = None
+    anon_session_id: Optional[uuid.UUID] = None
 
     @field_validator("password")
     @classmethod
@@ -20,6 +39,11 @@ class RegisterRequest(BaseModel):
         if v.isdigit():
             raise ValueError("Password must contain at least one letter.")
         return v
+
+    @field_validator("anon_session_id", mode="before")
+    @classmethod
+    def coerce_anon_session_id(cls, v: Any) -> Optional[uuid.UUID]:
+        return _coerce_optional_uuid(v)
 
 
 class LoginRequest(BaseModel):
@@ -34,6 +58,12 @@ class OAuthSignInRequest(BaseModel):
     name: Optional[str] = None
     referred_by: Optional[str] = None
     utm_source: Optional[str] = None
+    anon_session_id: Optional[uuid.UUID] = None
+
+    @field_validator("anon_session_id", mode="before")
+    @classmethod
+    def coerce_anon_session_id(cls, v: Any) -> Optional[uuid.UUID]:
+        return _coerce_optional_uuid(v)
 
 
 class UserOut(BaseModel):

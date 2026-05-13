@@ -104,6 +104,7 @@ def register(
         subscription_status=SubscriptionStatus.FREE,
         referral_code=_generate_referral_code(db),
         utm_source=request.utm_source,
+        anon_session_id=request.anon_session_id,
     )
     db.add(user)
     db.flush()
@@ -176,6 +177,7 @@ def oauth_signin(
                 subscription_status=SubscriptionStatus.FREE,
                 referral_code=_generate_referral_code(db),
                 utm_source=request.utm_source,
+                anon_session_id=request.anon_session_id,
             )
             db.add(user)
             db.flush()

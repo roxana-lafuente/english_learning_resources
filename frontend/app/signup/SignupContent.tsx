@@ -1,6 +1,7 @@
 "use client";
 
 import { signInWithGoogle, signInWithMicrosoft } from "@/app/auth-actions";
+import { useAnonSessionId } from "@/lib/anon-session";
 import { useT } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
@@ -42,6 +43,7 @@ function SignupPageContent() {
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const anonSessionId = useAnonSessionId();
   const pendingPlan = searchParams.get("plan");
 
   useEffect(() => {
@@ -66,6 +68,7 @@ function SignupPageContent() {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const referredBy = localStorage.getItem("pending_ref");
     const utmSource = localStorage.getItem("pending_utm_source");
+    const storedAnonId = localStorage.getItem("lingua-e-anon-id");
     const res = await fetch(`${apiUrl}/api/v1/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -75,6 +78,7 @@ function SignupPageContent() {
         name: name.trim(),
         ...(referredBy ? { referred_by: referredBy } : {}),
         ...(utmSource ? { utm_source: utmSource } : {}),
+        ...(storedAnonId ? { anon_session_id: storedAnonId } : {}),
       }),
     });
 
@@ -146,6 +150,7 @@ function SignupPageContent() {
         <div className="flex flex-col gap-3 mb-6">
           <form action={signInWithGoogle}>
             <input type="hidden" name="redirectTo" value={oauthCallbackUrl} />
+            <input type="hidden" name="anonSessionId" value={anonSessionId} />
             <button
               type="submit"
               className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 active:scale-[0.98] transition-all duration-200"
@@ -156,6 +161,7 @@ function SignupPageContent() {
           </form>
           <form action={signInWithMicrosoft}>
             <input type="hidden" name="redirectTo" value={oauthCallbackUrl} />
+            <input type="hidden" name="anonSessionId" value={anonSessionId} />
             <button
               type="submit"
               className="flex items-center justify-center gap-3 w-full rounded-xl border border-neutral-200 px-5 py-3 text-[15px] font-medium text-neutral-700 hover:bg-neutral-50 active:scale-[0.98] transition-all duration-200"

@@ -169,7 +169,7 @@ test.describe("/a1/[topicSlug] exercise page", () => {
     await expect(ctaLink).toHaveAttribute("href", "/signup");
   });
 
-  test("Keep practising reloads exercises and returns to exercise view", async ({ page }) => {
+  test("Choose another topic links to /a1 and lands on the topic chooser", async ({ page }) => {
     await page.goto(LESSON_URL);
     const main = page.getByRole("main");
 
@@ -181,9 +181,14 @@ test.describe("/a1/[topicSlug] exercise page", () => {
     await page.getByRole("button", { name: /finish/i }).click();
 
     await expect(page.getByText("Session complete!")).toBeVisible({ timeout: 3000 });
-    await page.getByRole("button", { name: /keep practis/i }).click();
 
-    await expect(main.getByText("to debug")).toBeVisible({ timeout: 5000 });
+    const chooseTopicLink = page.getByRole("link", { name: /choose another topic/i });
+    await expect(chooseTopicLink).toBeVisible();
+    await expect(chooseTopicLink).toHaveAttribute("href", "/a1");
+
+    await chooseTopicLink.click();
+    await expect(page).toHaveURL(/\/a1$/);
+    await expect(page.getByText("Talking About Code")).toBeVisible({ timeout: 5000 });
   });
 
   // ---------------------------------------------------------------------------

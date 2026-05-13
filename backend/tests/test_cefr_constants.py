@@ -20,3 +20,7 @@ def test_next_level_progression():
 
 def test_next_level_returns_none_at_c2():
     assert next_cefr_level(CEFRLevel.C2) is None
+
+
+def test_next_level_returns_none_for_c1_plus():
+    assert next_cefr_level(CEFRLevel.C1_PLUS) is None

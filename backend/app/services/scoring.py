@@ -24,6 +24,7 @@ _LEVEL_BASE: dict[CEFRLevel, int] = {
     CEFRLevel.B2: 20,
     CEFRLevel.C1: 25,
     CEFRLevel.C2: 30,
+    CEFRLevel.C1_PLUS: 25,
 }
 
 

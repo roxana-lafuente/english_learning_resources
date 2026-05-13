@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import LessonCelebration from "@/components/LessonCelebration";
 import LevelUpModal from "@/components/LevelUpModal";
 import { useLang, useExerciseT, useSkipListening } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
@@ -761,6 +762,7 @@ export default function LessonPage() {
     return (
       <>
         <Header />
+        <LessonCelebration />
         <main className="bg-[#f8f5f0] px-6 py-10 md:min-h-screen md:flex md:items-center md:justify-center">
           <div className="max-w-md w-full mx-auto bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] text-center">
             <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${nowComplete ? "bg-emerald-100" : "bg-[rgb(255,239,234)]"}`}>
@@ -956,7 +958,7 @@ export default function LessonPage() {
                   )}
                 </p>
               )}
-              {(currentExercise.type === "reading" || currentExercise.type === "theory") && currentExercise.translation?.question && lang === "es" && (
+              {(currentExercise.type === "reading" || currentExercise.type === "theory" || currentExercise.type === "matching") && currentExercise.translation?.question && lang === "es" && (
                 <p className="text-[15px] text-neutral-500 italic mt-2">
                   {currentExercise.translation.question}
                 </p>

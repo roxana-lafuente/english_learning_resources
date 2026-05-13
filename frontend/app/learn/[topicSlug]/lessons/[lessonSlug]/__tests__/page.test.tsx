@@ -1,7 +1,28 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useEffect } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { LanguageProvider, useLang, type Lang } from "@/lib/i18n";
 import LessonPage from "../page";
+
+// Renders LessonPage inside LanguageProvider with an optional forced lang.
+function renderWithLang(lang?: Lang) {
+  function LangSetter({ children }: { children: React.ReactNode }) {
+    const { setLang } = useLang();
+    useEffect(() => {
+      if (lang) setLang(lang);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    return <>{children}</>;
+  }
+
+  return render(
+    <LanguageProvider>
+      <LangSetter>
+        <LessonPage />
+      </LangSetter>
+    </LanguageProvider>
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Module mocks
@@ -21,10 +42,11 @@ vi.mock("next-auth/react", () => {
 
 vi.mock("next/navigation", () => {
   // Stable reference so useEffect([..., router, ...]) does not re-run every render
-  const stableRouter = { replace: vi.fn() };
+  const stableRouter = { replace: vi.fn(), push: vi.fn() };
   return {
     useParams: () => ({ topicSlug: "topic-1", lessonSlug: "lesson-1" }),
     useRouter: () => stableRouter,
+    usePathname: () => "/learn/topic-1/lessons/lesson-1",
   };
 });
 
@@ -504,6 +526,77 @@ describe("odd_one_out exercise", () => {
     // within that scope to avoid ambiguity with the still-visible option buttons.
     const feedback = screen.getByText(/correct answer:/i).closest("p")!;
     expect(within(feedback).getByText("standup")).toBeInTheDocument();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// matching (BUG-007 — Spanish locale chrome / question translation)
+// ---------------------------------------------------------------------------
+
+describe("matching exercise — Spanish locale", () => {
+  const baseExercise = makeExercise({
+    type: "matching",
+    question: "Match the greeting with the correct situation.",
+    options: {
+      pairs: [
+        { left: "Hello", right: "Greeting" },
+        { left: "Bye", right: "Farewell" },
+      ],
+    },
+    translation: {
+      question: "Empareja el saludo con la situación correcta.",
+    },
+  });
+
+  it("shows the Spanish question translation when locale is es", async () => {
+    mockFetch(baseExercise);
+    renderWithLang("es");
+    expect(
+      await screen.findByText(/empareja el saludo con la situación correcta/i)
+    ).toBeInTheDocument();
+  });
+
+  it("renders the matching badge in Spanish when locale is es", async () => {
+    mockFetch(baseExercise);
+    renderWithLang("es");
+    expect(await screen.findByText("EMPAREJA")).toBeInTheDocument();
+  });
+
+  it("keeps English pair values in the columns when locale is es", async () => {
+    mockFetch(baseExercise);
+    renderWithLang("es");
+    // Pair values must remain English regardless of locale.
+    expect(await screen.findByRole("button", { name: "Hello" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Bye" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Greeting" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Farewell" })).toBeInTheDocument();
+  });
+
+  it("does not render the Spanish question when locale is en", async () => {
+    mockFetch(baseExercise);
+    renderWithLang("en");
+    await screen.findByText(/match the greeting with the correct situation/i);
+    expect(
+      screen.queryByText(/empareja el saludo con la situación correcta/i)
+    ).not.toBeInTheDocument();
+  });
+
+  it("falls back gracefully when the exercise has no Spanish question translation", async () => {
+    const noTranslation = makeExercise({
+      type: "matching",
+      question: "Match greeting with situation.",
+      options: {
+        pairs: [
+          { left: "Hello", right: "Greeting" },
+        ],
+      },
+    });
+    mockFetch(noTranslation);
+    renderWithLang("es");
+    // Badge still translates...
+    expect(await screen.findByText("EMPAREJA")).toBeInTheDocument();
+    // ...and pair values remain English.
+    expect(screen.getByRole("button", { name: "Hello" })).toBeInTheDocument();
   });
 });
 

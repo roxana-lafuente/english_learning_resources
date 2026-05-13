@@ -26,6 +26,7 @@ class CEFRLevel(str, enum.Enum):
     B2 = "B2"
     C1 = "C1"
     C2 = "C2"
+    C1_PLUS = "C1+"
 
 
 class NativeLanguage(str, enum.Enum):
@@ -55,7 +56,12 @@ class User(Base, TimestampMixin):
     password_hash: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
 
     level: Mapped[Optional[CEFRLevel]] = mapped_column(
-        Enum(CEFRLevel, name="cefr_level"), nullable=True
+        Enum(
+            CEFRLevel,
+            name="cefr_level",
+            values_callable=lambda e: [m.value for m in e],
+        ),
+        nullable=True,
     )
     fl_score: Mapped[int] = mapped_column(
         Integer, default=0, nullable=False, server_default="0"
@@ -105,6 +111,10 @@ class User(Base, TimestampMixin):
 
     # Acquisition tracking
     utm_source: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    # Bridge to pre-signup anonymous A1 activity (see anonymous_attempts.session_id).
+    anon_session_id: Mapped[Optional[uuid.UUID]] = mapped_column(
+        UUID(as_uuid=True), nullable=True, index=True
+    )
 
     # Referral programme
     referral_code: Mapped[Optional[str]] = mapped_column(

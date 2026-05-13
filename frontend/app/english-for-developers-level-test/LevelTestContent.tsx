@@ -3,6 +3,7 @@
 import Footer from "@/components/layout/Footer";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
+import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   LEVEL_UP,
@@ -173,6 +174,48 @@ function AudioButton({ text }: { text: string }) {
 // UI helpers
 // ---------------------------------------------------------------------------
 
+// Splits a prompt on runs of underscores and renders each run as a styled
+// span with a continuous bottom border. Without this, a literal "_____" in
+// the question text renders with visible gaps between characters in many
+// fonts and looks like dashes instead of a single line. Width scales with
+// the number of underscores so longer expected answers still get a longer
+// blank.
+const BLANK_RE = /_+/g;
+const BLANK_CH_WIDTH_EM = 0.6;
+const BLANK_MIN_WIDTH_EM = 2.5;
+
+export function renderQuestionWithBlanks(text: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+  let key = 0;
+  for (const match of text.matchAll(BLANK_RE)) {
+    const start = match.index ?? 0;
+    if (start > lastIndex) {
+      nodes.push(text.slice(lastIndex, start));
+    }
+    const widthEm = Math.max(
+      BLANK_MIN_WIDTH_EM,
+      match[0].length * BLANK_CH_WIDTH_EM,
+    );
+    nodes.push(
+      <span
+        key={`blank-${key++}`}
+        data-testid="fill-blank"
+        aria-label="blank"
+        className="inline-block align-baseline border-b-2 border-current mx-1"
+        style={{ minWidth: `${widthEm}em` }}
+      >
+        {" "}
+      </span>,
+    );
+    lastIndex = start + match[0].length;
+  }
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+  return nodes;
+}
+
 function ProgressBar({ current, total }: { current: number; total: number }) {
   const pct = total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
   return (
@@ -285,7 +328,7 @@ function MultipleChoiceExercise({
   return (
     <div>
       <p className="text-[18px] font-semibold text-neutral-800 mb-5 leading-relaxed">
-        {exercise.question}
+        {renderQuestionWithBlanks(exercise.question)}
       </p>
       <div className="flex flex-col gap-3">
         {choices.map((c) => (
@@ -338,7 +381,7 @@ function ReadingExercise({
         </div>
       )}
       <p className="text-[18px] font-semibold text-neutral-800 mb-4">
-        {exercise.question}
+        {renderQuestionWithBlanks(exercise.question)}
       </p>
       <div className="flex flex-col gap-3">
         {choices.map((c) => (
@@ -398,7 +441,7 @@ function TextInputExercise({
         </p>
       )}
       <p className="text-[18px] font-semibold text-neutral-800 mb-5 leading-relaxed">
-        {exercise.question}
+        {renderQuestionWithBlanks(exercise.question)}
       </p>
       <textarea
         ref={inputRef}
@@ -782,7 +825,6 @@ export default function LevelTestContent({
   const saveResult = useCallback(
     async (level: ResultLevel) => {
       if (!session?.accessToken) return;
-      const stored = level === "C1+" ? "C1" : level;
       try {
         await fetch(`${apiUrl}/api/v1/level-test/result`, {
           method: "POST",
@@ -790,7 +832,7 @@ export default function LevelTestContent({
             "Content-Type": "application/json",
             Authorization: `Bearer ${session.accessToken}`,
           },
-          body: JSON.stringify({ level: stored }),
+          body: JSON.stringify({ level }),
         });
         setResultSaved(true);
       } catch {

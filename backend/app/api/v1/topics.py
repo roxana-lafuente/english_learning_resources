@@ -1,4 +1,5 @@
 import math
+import random
 import uuid
 from typing import Optional
 
@@ -29,6 +30,8 @@ from app.api.v1._slug import (
 )
 from app.schemas.exercise import ExerciseListOut, exercise_to_out
 from app.api.v1.exercises import _bulk_translation_maps
+
+_LESSON_BATCH_SIZE = 10
 
 _TRANSLATION_LEVELS = {CEFRLevel.A1, CEFRLevel.A2}
 
@@ -349,6 +352,8 @@ def list_lesson_exercises(
     total = len(all_exercises)
 
     exercises_attempted = 0
+    lesson_complete = False
+    selected: list[Exercise]
     if current_user and all_exercises:
         attempted_ids = {
             row.exercise_id
@@ -357,22 +362,32 @@ def list_lesson_exercises(
                 AttemptModel.user_id == current_user.id,
                 AttemptModel.exercise_id.in_([e.id for e in all_exercises]),
             )
+            .distinct()
             .all()
         }
         exercises_attempted = len(attempted_ids)
+        unattempted = [e for e in all_exercises if e.id not in attempted_ids]
+        if not unattempted:
+            # Whole lesson done; offer a random subset for practice mode.
+            lesson_complete = True
+            selected = random.sample(all_exercises, min(_LESSON_BATCH_SIZE, total))
+        else:
+            selected = unattempted[:_LESSON_BATCH_SIZE]
+    else:
+        selected = all_exercises[:_LESSON_BATCH_SIZE]
 
     # Determine translation language based on user level
     from app.models.translation import TranslationLanguage
 
     lang = TranslationLanguage.ES
-    trans_maps = _bulk_translation_maps([e.id for e in all_exercises], lang, db)
+    trans_maps = _bulk_translation_maps([e.id for e in selected], lang, db)
 
     level_val = topic.level.value if topic.level else None
     return ExerciseListOut(
-        exercises=[exercise_to_out(e, trans_maps.get(e.id)) for e in all_exercises],
+        exercises=[exercise_to_out(e, trans_maps.get(e.id)) for e in selected],
         total=total,
         exercises_attempted=exercises_attempted,
-        lesson_complete=False,
+        lesson_complete=lesson_complete,
         language=lang.value,
         level=level_val,
     )

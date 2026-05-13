@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import { useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -53,6 +54,7 @@ function difficultyColor(level: number): string {
 // ---------------------------------------------------------------------------
 
 export default function TopicDetailPage() {
+  const T = useT();
   const { data: session, status } = useSession();
   const router = useRouter();
   const params = useParams();
@@ -113,7 +115,7 @@ export default function TopicDetailPage() {
           <div className="text-center">
             <p className="text-neutral-500 mb-4">{error}</p>
             <Link href="/learn" className="text-[rgb(255,55,1)] font-semibold hover:underline">
-              ← Back to topics
+              {T.topic.backToTopicsLink}
             </Link>
           </div>
         </main>
@@ -136,7 +138,7 @@ export default function TopicDetailPage() {
             <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16}>
               <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z" />
             </svg>
-            All topics
+            {T.topic.allTopics}
           </Link>
 
           {/* Header */}

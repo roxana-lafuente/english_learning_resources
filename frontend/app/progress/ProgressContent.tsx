@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import { useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -28,14 +29,6 @@ interface ProgressData {
   streak: StreakData;
   leaderboard: LeaderboardRanks;
 }
-
-const SKILL_LABELS: Record<string, string> = {
-  grammar: "Grammar",
-  listening: "Listening",
-  speaking: "Speaking",
-  reading: "Reading",
-  writing: "Writing",
-};
 
 const SKILL_ICONS: Record<string, React.ReactNode> = {
   grammar: (
@@ -65,16 +58,8 @@ const SKILL_ICONS: Record<string, React.ReactNode> = {
   ),
 };
 
-const WEEK_DAYS = ["M", "T", "W", "T", "F", "S", "S"];
-const WEEK_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
-function ordinal(n: number): string {
-  const s = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return n + (s[(v - 20) % 10] ?? s[v] ?? s[0]);
-}
-
 export default function ProgressPage() {
+  const T = useT();
   const { data: session, status } = useSession();
   const router = useRouter();
   const [data, setData] = useState<ProgressData | null>(null);
@@ -105,7 +90,7 @@ export default function ProgressPage() {
       <main className="min-h-screen bg-[#f8f5f0] px-6 py-14">
         <div className="mx-auto max-w-2xl">
           <h1 className="text-[36px] font-extrabold text-neutral-900 mb-8 mt-8">
-            Progress
+            {T.progress.title}
           </h1>
 
           {!loaded ? (
@@ -114,14 +99,14 @@ export default function ProgressPage() {
             </div>
           ) : !data ? (
             <p className="text-neutral-400 text-center py-20">
-              Could not load progress. Try again later.
+              {T.progress.couldNotLoad}
             </p>
           ) : (
             <div className="flex flex-col gap-8">
               {/* Skills */}
               <section>
                 <h2 className="text-[13px] font-bold text-neutral-400 uppercase tracking-wider mb-4">
-                  Skills
+                  {T.progress.skills}
                 </h2>
                 <div className="flex flex-col gap-6">
                   {data.skills.map(({ skill, correct, total, accuracy }) => {
@@ -134,7 +119,7 @@ export default function ProgressPage() {
                       >
                         {pct > 0 && (
                           <span className="absolute -top-3.5 right-4 px-2.5 py-0.5 rounded-full bg-white border-2 border-[#f8d7cc] text-[12px] font-bold text-neutral-500">
-                            {pct}% accuracy
+                            {T.progress.accuracy(pct)}
                           </span>
                         )}
                         <div className="flex items-center justify-between mb-3">
@@ -143,11 +128,11 @@ export default function ProgressPage() {
                               {SKILL_ICONS[skill]}
                             </span>
                             <span className="text-[15px] font-semibold text-neutral-800">
-                              {SKILL_LABELS[skill] ?? skill}
+                              {T.progress.skillLabels[skill] ?? skill}
                             </span>
                           </div>
                           {!hasData && (
-                            <span className="text-[13px] text-neutral-400">No exercises yet</span>
+                            <span className="text-[13px] text-neutral-400">{T.progress.noExercisesYet}</span>
                           )}
                         </div>
                         <div className="flex items-center gap-3">
@@ -168,7 +153,7 @@ export default function ProgressPage() {
               {/* Streak */}
               <section>
                 <h2 className="text-[13px] font-bold text-neutral-400 uppercase tracking-wider mb-4">
-                  Streak
+                  {T.progress.streak}
                 </h2>
                 <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] px-6 py-5">
                   <div className="flex items-center gap-3 mb-5">
@@ -196,20 +181,22 @@ export default function ProgressPage() {
                         {data.streak.current_streak}
                       </p>
                       <p className="text-[12px] text-neutral-400 font-medium mt-0.5">
-                        {data.streak.current_streak === 1 ? "day streak" : "day streak"}
-                        {!data.streak.practiced_today && " — practice today!"}
+                        {data.streak.current_streak === 1
+                          ? T.progress.dayStreak
+                          : T.progress.daysStreak}
+                        {!data.streak.practiced_today && T.progress.practiceTodaySuffix}
                       </p>
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    {WEEK_LABELS.map((label, i) => {
+                    {T.progress.weekDayShort.map((label, i) => {
                       const practiced = data.streak.week_practiced[i] ?? false;
                       const todayIdx =
                         new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
                       const isToday = i === todayIdx;
                       const isFuture = i > todayIdx;
                       return (
-                        <div key={label} className="flex flex-col items-center gap-1 flex-1">
+                        <div key={`${label}-${i}`} className="flex flex-col items-center gap-1 flex-1">
                           <div
                             className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-bold ${
                               practiced
@@ -231,7 +218,7 @@ export default function ProgressPage() {
                                 <path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" />
                               </svg>
                             ) : (
-                              WEEK_DAYS[i]
+                              T.progress.weekDayLetters[i]
                             )}
                           </div>
                           <span
@@ -251,31 +238,31 @@ export default function ProgressPage() {
               {/* Leaderboard position */}
               <section>
                 <h2 className="text-[13px] font-bold text-neutral-400 uppercase tracking-wider mb-4">
-                  Leaderboard
+                  {T.progress.leaderboard}
                 </h2>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] px-6 py-5 flex flex-col items-center gap-1">
                     <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide">
-                      All Time
+                      {T.progress.allTime}
                     </p>
                     {data.leaderboard.all_time_rank !== null ? (
                       <p className="text-[36px] font-extrabold text-[rgb(255,55,1)] leading-none">
-                        {ordinal(data.leaderboard.all_time_rank)}
+                        {T.progress.ordinal(data.leaderboard.all_time_rank)}
                       </p>
                     ) : (
-                      <p className="text-[24px] font-extrabold text-neutral-300">—</p>
+                      <p className="text-[24px] font-extrabold text-neutral-300">-</p>
                     )}
                   </div>
                   <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] px-6 py-5 flex flex-col items-center gap-1">
                     <p className="text-[13px] font-semibold text-neutral-400 uppercase tracking-wide">
-                      This Week
+                      {T.progress.thisWeekTab}
                     </p>
                     {data.leaderboard.weekly_rank !== null ? (
                       <p className="text-[36px] font-extrabold text-[rgb(255,55,1)] leading-none">
-                        {ordinal(data.leaderboard.weekly_rank)}
+                        {T.progress.ordinal(data.leaderboard.weekly_rank)}
                       </p>
                     ) : (
-                      <p className="text-[24px] font-extrabold text-neutral-300">—</p>
+                      <p className="text-[24px] font-extrabold text-neutral-300">-</p>
                     )}
                   </div>
                 </div>

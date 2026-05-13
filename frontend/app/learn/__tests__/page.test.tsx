@@ -127,12 +127,12 @@ describe("TopicsPage", () => {
     expect(await screen.findByText(/could not load topics/i)).toBeInTheDocument();
   });
 
-  it("redirects to the level test when user_level is null", async () => {
+  it("redirects to onboarding when user_level is null", async () => {
     mockFetch([], { userLevel: null });
     render(<TopicsPage />);
 
     await waitFor(() => {
-      expect(mockReplace).toHaveBeenCalledWith("/english-for-developers-level-test");
+      expect(mockReplace).toHaveBeenCalledWith("/onboarding");
     });
   });
 
@@ -141,6 +141,6 @@ describe("TopicsPage", () => {
     render(<TopicsPage />);
 
     await screen.findByText("Greetings and Introductions");
-    expect(mockReplace).not.toHaveBeenCalledWith("/english-for-developers-level-test");
+    expect(mockReplace).not.toHaveBeenCalledWith("/onboarding");
   });
 });

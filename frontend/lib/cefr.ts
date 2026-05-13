@@ -5,6 +5,7 @@ export const CEFR_LABELS: Record<string, string> = {
   B2: "Upper Intermediate",
   C1: "Advanced",
   C2: "Proficient",
+  "C1+": "Advanced and beyond",
 };
 
 export const CEFR_LEVELS = Object.entries(CEFR_LABELS).map(([code, name]) => ({
