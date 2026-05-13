@@ -49,7 +49,9 @@ interface PendingFeedback {
 // ---------------------------------------------------------------------------
 
 const LEVELS: TestLevel[] = ["A1", "A2", "B1", "B2"];
-const AUTO_CORRECT_TYPES = new Set(["read_aloud"]);
+// Types that count as "done" without verification (currently empty — read_aloud
+// is now mic-verified via SpeechRecognition, so it's graded like other types).
+const AUTO_CORRECT_TYPES = new Set<string>();
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -120,6 +122,11 @@ function gradeAnswer(exercise: Exercise, answer: string): boolean {
   // For listen exercises, accept fuzzy match (≥85% similar) to tolerate minor typos
   if (exercise.type === "listen_and_type" || exercise.type === "listen_and_repeat") {
     return similarityRatio(given, correct) >= 0.85;
+  }
+  // SpeechRecognition often misses minor words; grade read-aloud loosely so we
+  // don't punish the user for engine quirks.
+  if (exercise.type === "read_aloud") {
+    return similarityRatio(given, correct) >= 0.7;
   }
   return false;
 }
@@ -585,7 +592,119 @@ function ReadAloudExercise({
   exercise: Exercise;
   onAnswer: (correct: boolean) => void;
 }) {
-  const [done, setDone] = useState(false);
+  const sentence = exercise.question || "";
+
+  const [isRecording, setIsRecording] = useState(false);
+  const [heardText, setHeardText] = useState("");
+  const [micError, setMicError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const recognitionRef = useRef<any>(null);
+  const transcriptRef = useRef<string>("");
+  const recordingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const stopRecording = useCallback(() => {
+    if (recordingTimerRef.current) {
+      clearTimeout(recordingTimerRef.current);
+      recordingTimerRef.current = null;
+    }
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch {
+        // already stopped
+      }
+      recognitionRef.current = null;
+    }
+    setIsRecording(false);
+  }, []);
+
+  // Clean up if the user advances mid-recording.
+  useEffect(() => {
+    return () => {
+      stopRecording();
+    };
+  }, [stopRecording]);
+
+  function startRecording() {
+    if (submitted) return;
+    if (isRecording) {
+      // Second tap = stop. Small delay so the engine has time to finalize.
+      setTimeout(() => stopRecording(), 700);
+      return;
+    }
+    setMicError(null);
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const w = window as any;
+    const SR = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+    if (!SR) {
+      setMicError("Speech recognition is not supported in this browser. Try Chrome.");
+      return;
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const recognition: any = new SR();
+    recognition.lang = "en-US";
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+    transcriptRef.current = "";
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    recognition.onresult = (event: any) => {
+      if (recognitionRef.current !== recognition) return;
+      let interim = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const segment = event.results[i][0].transcript as string;
+        if (event.results[i].isFinal) {
+          transcriptRef.current = transcriptRef.current
+            ? `${transcriptRef.current} ${segment}`
+            : segment;
+        } else {
+          interim += segment;
+        }
+      }
+      setHeardText(
+        transcriptRef.current ? `${transcriptRef.current} ${interim}`.trim() : interim,
+      );
+    };
+    recognition.onend = () => {
+      if (recognitionRef.current === recognition) recognitionRef.current = null;
+      setIsRecording(false);
+    };
+    recognition.onerror = (e: { error: string }) => {
+      recognitionRef.current = null;
+      setIsRecording(false);
+      if (e.error === "not-allowed") {
+        setMicError("Microphone access was denied. Please allow it in your browser settings.");
+      } else if (e.error === "network") {
+        setMicError("Speech recognition requires an internet connection.");
+      } else if (e.error === "no-speech") {
+        setMicError("No speech detected. Please try again.");
+      }
+    };
+    recognitionRef.current = recognition;
+    recognition.start();
+    setIsRecording(true);
+
+    // Auto-stop after 6 seconds in case the user doesn't tap again.
+    recordingTimerRef.current = setTimeout(() => {
+      stopRecording();
+    }, 6000);
+  }
+
+  function submit() {
+    if (submitted) return;
+    setSubmitted(true);
+    onAnswer(gradeAnswer(exercise, heardText));
+  }
+
+  function skip() {
+    if (submitted) return;
+    setSubmitted(true);
+    // Skipping counts as not done (no signal towards the user's level).
+    onAnswer(false);
+  }
 
   return (
     <div>
@@ -594,20 +713,61 @@ function ReadAloudExercise({
       </p>
       <div className="bg-[rgb(255,239,234)] rounded-2xl px-6 py-5 mb-6">
         <p className="text-[20px] font-semibold text-neutral-800 leading-relaxed italic">
-          &ldquo;{exercise.question}&rdquo;
+          &ldquo;{sentence}&rdquo;
         </p>
       </div>
-      {!done && (
+
+      <div className="flex items-center gap-4 mb-4">
         <button
-          onClick={() => {
-            setDone(true);
-            onAnswer(true);
-          }}
-          className="rounded-xl bg-[rgb(255,55,1)] px-8 py-3 text-[16px] font-bold text-white hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
+          type="button"
+          onClick={startRecording}
+          disabled={submitted}
+          aria-label={isRecording ? "Stop recording" : "Start recording"}
+          className={`shrink-0 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${
+            isRecording
+              ? "bg-red-500 animate-pulse"
+              : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
+          }`}
         >
-          Got it, continue
+          <svg viewBox="0 0 24 24" fill="white" width={26} height={26}>
+            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z" />
+          </svg>
         </button>
+        <span className="text-[15px] text-neutral-600">
+          {isRecording
+            ? "Recording — tap to stop, or wait."
+            : heardText
+              ? "Tap the mic to record again."
+              : "Tap the mic and read the sentence above."}
+        </span>
+      </div>
+
+      {micError && <p className="text-sm text-red-500 mb-3">{micError}</p>}
+      {heardText && (
+        <p className="text-[15px] text-neutral-500 mb-4">
+          Heard: <span className="font-medium text-neutral-800">{heardText}</span>
+        </p>
       )}
+
+      <div className="flex gap-3 flex-wrap">
+        <button
+          type="button"
+          onClick={submit}
+          disabled={!heardText.trim() || isRecording || submitted}
+          className="rounded-xl bg-[rgb(255,55,1)] px-8 py-3 text-[16px] font-bold text-white disabled:opacity-50 hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
+        >
+          Submit
+        </button>
+        {(micError || !heardText) && !submitted && (
+          <button
+            type="button"
+            onClick={skip}
+            className="rounded-xl border-2 border-neutral-200 px-5 py-3 text-[15px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all"
+          >
+            Skip this question
+          </button>
+        )}
+      </div>
     </div>
   );
 }
