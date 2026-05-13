@@ -18,6 +18,7 @@ Usage (from backend/):
 
 import argparse
 import os
+import re
 import sys
 from typing import Optional
 
@@ -34,12 +35,34 @@ sys.path.append(os.path.join(os.getcwd()))
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from sqlalchemy.orm.attributes import flag_modified
 
 from app.database import SessionLocal
 from app.models.exercise import Exercise, ExerciseType
 from app.models.level_test_exercise import EnglishLevelTestExercise
 from app.models.translation import Translation, TranslationField, TranslationLanguage
-from sqlalchemy.orm.attributes import flag_modified
+
+# Seed data uses gap markers of varying length: "_____" (5), "___" (3), even "_".
+_GAP_RE = re.compile(r"_{2,}")
+
+
+def _HAS_GAP(text: str) -> bool:
+    return bool(_GAP_RE.search(text or ""))
+
+
+def _split_at_gap(text: str) -> tuple[str, str]:
+    """Return (before, after) split at the first run of 2+ underscores."""
+    m = _GAP_RE.search(text or "")
+    if not m:
+        return text or "", ""
+    return text[: m.start()], text[m.end() :]
+
+
+def _fill_gap_text(text: str, ca: str) -> str:
+    """Replace the first gap marker with the correct answer."""
+    if not text:
+        return text
+    return _GAP_RE.sub(ca, text, count=1)
 
 
 # ---------------------------------------------------------------------------
@@ -54,7 +77,7 @@ from sqlalchemy.orm.attributes import flag_modified
 def _fill_gap(ex: Exercise) -> tuple[str, str]:
     ca = (ex.correct_answer or "").strip()
     q = (ex.question or "").strip()
-    filled = q.replace("_____", ca) if "_____" in q else q
+    filled = _fill_gap_text(q, ca) if _HAS_GAP(q) else q
     grammar = _diagnose_grammar(q, ca)
     if grammar:
         en, es = grammar
@@ -78,8 +101,8 @@ def _multiple_choice(ex: Exercise) -> tuple[str, str]:
     if grammar:
         en, es = grammar
         # If the question is a fill-in style, show the filled form too.
-        if "_____" in q:
-            filled = q.replace("_____", correct_text)
+        if _HAS_GAP(q):
+            filled = _fill_gap_text(q, correct_text)
             en = f'{en} The full sentence is: "{filled}".'
             es = f'{es} La frase completa es: "{filled}".'
         else:
@@ -170,10 +193,11 @@ _THIRD_PERSON_SINGULAR = {"he", "she", "it"}
 
 
 def _subject_before_gap(question: str) -> Optional[str]:
-    """Return the last subject pronoun appearing before the _____ marker."""
-    if "_____" not in question:
+    """Return the last subject pronoun appearing before the gap marker."""
+    if not _HAS_GAP(question):
         return None
-    before = question.split("_____", 1)[0].lower()
+    before, _ = _split_at_gap(question)
+    before = before.lower()
     tokens = [t.strip(".,!?:;\"'()") for t in before.split()]
     candidates = ("i", "you", "we", "they", "he", "she", "it")
     for tok in reversed(tokens):
@@ -331,6 +355,141 @@ def _diagnose_grammar(question: str, correct: str) -> Optional[tuple[str, str]]:
             f"el present perfect, para acciones pasadas con efecto presente: '{ca}'."
         )
         return en, es
+
+    # ----- "there is / there are" existential ------------------------------
+    if _HAS_GAP(question) and ca_lower in {"is", "are", "was", "were"}:
+        # Check that the word right before the gap is "there".
+        before, after = _split_at_gap(question)
+        before_tokens = [t.strip(".,!?:;\"'()") for t in before.lower().split()]
+        if before_tokens and before_tokens[-1] == "there":
+            # Decide singular vs plural by looking at the head of the noun
+            # phrase that follows the gap.
+            after_tokens = [t.strip(".,!?:;\"'()") for t in after.lower().split()]
+            number = "singular"
+            for tok in after_tokens:
+                if tok in {"a", "an", "one", "every", "each", "this", "that"}:
+                    number = "singular"
+                    break
+                if tok in {
+                    "two",
+                    "three",
+                    "four",
+                    "five",
+                    "many",
+                    "several",
+                    "some",
+                    "these",
+                    "those",
+                } or (tok.endswith("s") and len(tok) > 2):
+                    number = "plural"
+                    break
+            en_form = "is" if ca_lower in {"is", "was"} else "are"
+            if number == "singular":
+                en = (
+                    "'There is / there are' introduces the existence of something. "
+                    f"The noun that follows is singular, so we use 'there {en_form}': '{ca}'."
+                )
+                es = (
+                    "'There is / there are' introduce la existencia de algo. "
+                    f"El sustantivo que sigue está en singular, así que se usa "
+                    f"'there {en_form}': '{ca}'."
+                )
+            else:
+                en = (
+                    "'There is / there are' introduces the existence of something. "
+                    f"The noun that follows is plural, so we use 'there {en_form}': '{ca}'."
+                )
+                es = (
+                    "'There is / there are' introduce la existencia de algo. "
+                    f"El sustantivo que sigue está en plural, así que se usa "
+                    f"'there {en_form}': '{ca}'."
+                )
+            return en, es
+
+    # ----- 'be' verb with third-person-singular noun subject ---------------
+    # Handles "This variable _____ a string." / "The function _____ ..." -> is.
+    if ca_lower in {"is", "are", "was", "were"} and _HAS_GAP(question):
+        before, _ = _split_at_gap(question)
+        # Strip trailing punctuation/commas.
+        before_clean = before.strip()
+        before_tokens = [t.strip(".,!?:;\"'()") for t in before_clean.lower().split()]
+        # Pronoun subjects are handled elsewhere; this branch only kicks in
+        # for noun subjects introduced by a determiner.
+        determiners = {
+            "the",
+            "a",
+            "an",
+            "this",
+            "that",
+            "every",
+            "each",
+            "one",
+            "my",
+            "your",
+            "his",
+            "her",
+            "its",
+            "our",
+            "their",
+        }
+        if any(d in before_tokens for d in determiners):
+            head_is_plural = any(
+                tok
+                in {
+                    "these",
+                    "those",
+                    "two",
+                    "three",
+                    "four",
+                    "five",
+                    "many",
+                    "several",
+                    "some",
+                }
+                for tok in before_tokens
+            )
+            be_form_label = ca_lower
+            if head_is_plural:
+                en = (
+                    f"The subject is plural, so the verb 'be' takes the form "
+                    f"'{be_form_label}' here."
+                )
+                es = (
+                    f"El sujeto está en plural, así que el verbo 'be' toma la "
+                    f"forma '{be_form_label}'."
+                )
+            else:
+                en = (
+                    f"The subject is third-person singular, so the verb 'be' "
+                    f"takes the form '{be_form_label}' in this tense."
+                )
+                es = (
+                    f"El sujeto está en tercera persona del singular, así que "
+                    f"el verbo 'be' toma la forma '{be_form_label}'."
+                )
+            return en, es
+
+    # ----- compound predicate: "<verb-s> ... and _____" --------------------
+    # "The function receives ... and _____ ..." -> the second verb agrees
+    # with the same subject as the first, which we infer from the -s ending
+    # of the earlier verb.
+    if _HAS_GAP(question) and ca_lower.endswith("s") and not ca_lower.endswith("ss"):
+        before, _ = _split_at_gap(question)
+        before_tokens = [t.strip(".,!?:;\"'()") for t in before.lower().split()]
+        if before_tokens and before_tokens[-1] == "and":
+            # Don't try to identify the prior verb (heuristics conflate plural
+            # nouns with -s verbs). Just explain the agreement rule.
+            en = (
+                "This is a compound predicate: two verbs share the same "
+                "subject. The subject is third-person singular, so both "
+                f"verbs take -s in the present simple: '{ca}'."
+            )
+            es = (
+                "Este es un predicado compuesto: dos verbos comparten el "
+                "mismo sujeto. El sujeto es tercera persona del singular, "
+                f"así que ambos verbos llevan -s en present simple: '{ca}'."
+            )
+            return en, es
 
     return None
 
@@ -538,7 +697,7 @@ def _listen_and_fill_gap(ex: Exercise) -> tuple[str, str]:
         # with the correct word substituted so the learner still sees the
         # complete phrase.
         q = (ex.question or "").strip()
-        full = q.replace("_____", ca) if "_____" in q else q
+        full = _fill_gap_text(q, ca) if _HAS_GAP(q) else q
     en = f'The full phrase was: "{full}". The missing word was "{ca}".'
     es = f'La frase completa era: "{full}". La palabra que faltaba era "{ca}".'
     return en, es
