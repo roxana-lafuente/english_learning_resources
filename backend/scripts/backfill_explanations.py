@@ -37,7 +37,9 @@ from sqlalchemy.orm import Session
 
 from app.database import SessionLocal
 from app.models.exercise import Exercise, ExerciseType
+from app.models.level_test_exercise import EnglishLevelTestExercise
 from app.models.translation import Translation, TranslationField, TranslationLanguage
+from sqlalchemy.orm.attributes import flag_modified
 
 
 # ---------------------------------------------------------------------------
@@ -73,11 +75,15 @@ def _multiple_choice(ex: Exercise) -> tuple[str, str]:
 def _multiple_choice_correct_text(ex: Exercise) -> str:
     ca = (ex.correct_answer or "").strip()
     options = ex.options or {}
-    # Object shape: {"options": [{"key": "a", "text": "..."}]}.
-    if isinstance(options, dict) and "options" in options:
-        for opt in options["options"]:
-            if isinstance(opt, dict) and opt.get("key") == ca:
-                return str(opt.get("text", ca))
+    # Object shapes: regular exercises use {"options": [{"key","text"}]};
+    # level-test exercises use {"choices": [{"key","text"}]}. Same idea,
+    # different key name. Try both.
+    if isinstance(options, dict):
+        for list_key in ("options", "choices"):
+            if list_key in options and isinstance(options[list_key], list):
+                for opt in options[list_key]:
+                    if isinstance(opt, dict) and opt.get("key") == ca:
+                        return str(opt.get("text", ca))
     # List shape: ["a","b","c"] — ca may be a letter index ("a","b","c")
     # mapping into the list, or already the answer text.
     if isinstance(options, list) and len(ca) == 1 and ca.isalpha():
@@ -193,7 +199,9 @@ def _listen_and_repeat(ex: Exercise) -> tuple[str, str]:
 
 
 def _read_aloud(ex: Exercise) -> tuple[str, str]:
-    sentence = (ex.content or ex.correct_answer or "").strip()
+    # Level-test rows put the sentence in `question`; regular A1 rows use
+    # `content`. Try every field.
+    sentence = (ex.content or ex.correct_answer or ex.question or "").strip()
     en = (
         f'You read "{sentence}". Pay attention to pronunciation and rhythm; '
         "read it once more if any part felt awkward."
@@ -230,11 +238,17 @@ def _reading(ex: Exercise) -> tuple[str, str]:
     ca = (ex.correct_answer or "").strip()
     options = ex.options or {}
     correct_text = ca
-    if isinstance(options, dict) and "options" in options:
-        for opt in options["options"]:
-            if isinstance(opt, dict) and opt.get("key") == ca:
-                correct_text = str(opt.get("text", ca))
-                break
+    # Regular exercises use {"options": [...]}; level-test reading uses
+    # {"choices": [...]}.
+    if isinstance(options, dict):
+        for list_key in ("options", "choices"):
+            if list_key in options and isinstance(options[list_key], list):
+                for opt in options[list_key]:
+                    if isinstance(opt, dict) and opt.get("key") == ca:
+                        correct_text = str(opt.get("text", ca))
+                        break
+                if correct_text != ca:
+                    break
     en = f'The correct answer is "{correct_text}". Re-read the text and find the line that supports it.'
     es = f'La respuesta correcta es "{correct_text}". Vuelve a leer el texto y busca la frase que la respalda.'
     return en, es
@@ -398,13 +412,69 @@ def run(write: bool, samples: bool) -> None:
                 existing.translated_text = es
             filled += 1
 
+        # Level test exercises live in their own table with translations as
+        # an inline JSONB column instead of separate Translation rows. Walk
+        # every row: fill EN when missing, and always make sure there's an
+        # ES translation under translations["es"]["explanation"].
+        lt_exercises = list(
+            db.execute(select(EnglishLevelTestExercise)).scalars().all()
+        )
+        missing_en = sum(1 for ex in lt_exercises if not (ex.explanation or "").strip())
+        missing_es = sum(
+            1
+            for ex in lt_exercises
+            if not (
+                ex.translations
+                and isinstance(ex.translations, dict)
+                and ex.translations.get("es", {}).get("explanation")
+            )
+        )
+        print(
+            f"\nLevel-test rows: {len(lt_exercises)} total, "
+            f"{missing_en} missing EN, {missing_es} missing ES."
+        )
+
+        lt_filled = 0
+        lt_skipped = 0
+        for ex in lt_exercises:
+            has_en = bool((ex.explanation or "").strip())
+            existing_es = (
+                ex.translations.get("es", {}).get("explanation")
+                if isinstance(ex.translations, dict)
+                else None
+            )
+            has_es = bool((existing_es or "").strip())
+            if has_en and has_es:
+                continue
+            result = _generate(ex)
+            if not result:
+                lt_skipped += 1
+                continue
+            en, es = result
+            if not has_en:
+                ex.explanation = en
+            if not has_es:
+                translations = dict(ex.translations or {})
+                es_block = dict(translations.get("es") or {})
+                es_block["explanation"] = es
+                translations["es"] = es_block
+                ex.translations = translations
+                # JSONB mutations to a dict-in-place aren't auto-tracked.
+                flag_modified(ex, "translations")
+            lt_filled += 1
+
         if write:
             db.commit()
             print(f"\nWrote explanations for {filled} exercises (skipped {skipped}).")
+            print(
+                f"Wrote explanations for {lt_filled} level-test exercises "
+                f"(skipped {lt_skipped})."
+            )
         else:
             db.rollback()
             print(
-                f"\nDry run: would fill {filled} exercises (skipping {skipped}). "
+                f"\nDry run: would fill {filled} exercises and {lt_filled} "
+                f"level-test exercises (skipping {skipped} + {lt_skipped}). "
                 "Re-run with --write to commit."
             )
     finally:
