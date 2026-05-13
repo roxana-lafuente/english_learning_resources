@@ -55,10 +55,17 @@ def _fill_gap(ex: Exercise) -> tuple[str, str]:
     ca = (ex.correct_answer or "").strip()
     q = (ex.question or "").strip()
     filled = q.replace("_____", ca) if "_____" in q else q
-    en = f'The full sentence is: "{filled}". '
-    en += f'"{ca}" is the word that fits the gap.'
-    es = f'La frase completa es: "{filled}". '
-    es += f'"{ca}" es la palabra que completa el hueco.'
+    grammar = _diagnose_grammar(q, ca)
+    if grammar:
+        en, es = grammar
+        en = f'{en} The full sentence is: "{filled}".'
+        es = f'{es} La frase completa es: "{filled}".'
+        return en, es
+    # Fallback when no rule matched: show the assembled sentence.
+    en = f'The full sentence is: "{filled}". "{ca}" is the word that fits the gap.'
+    es = (
+        f'La frase completa es: "{filled}". "{ca}" es la palabra que completa el hueco.'
+    )
     return en, es
 
 
@@ -67,7 +74,20 @@ def _multiple_choice(ex: Exercise) -> tuple[str, str]:
     # {"options": [{"key","text"}]} — _multiple_choice_correct_text handles both.
     correct_text = _multiple_choice_correct_text(ex)
     q = (ex.question or "").strip()
-    en = f'"{correct_text}" is the right answer to: "{q}"'
+    grammar = _diagnose_grammar(q, correct_text)
+    if grammar:
+        en, es = grammar
+        # If the question is a fill-in style, show the filled form too.
+        if "_____" in q:
+            filled = q.replace("_____", correct_text)
+            en = f'{en} The full sentence is: "{filled}".'
+            es = f'{es} La frase completa es: "{filled}".'
+        else:
+            en = f'{en} The correct option is "{correct_text}".'
+            es = f'{es} La opción correcta es "{correct_text}".'
+        return en, es
+    # Fallback for questions we can't classify (e.g. vocabulary-style MCs).
+    en = f'"{correct_text}" is the correct answer for: "{q}"'
     es = f'"{correct_text}" es la respuesta correcta a: "{q}"'
     return en, es
 
@@ -104,6 +124,215 @@ _MODALS = {
     "might",
     "shall",
 }
+
+# Adverbs that signal present simple (habitual / always-true statements).
+_FREQUENCY_ADVERBS = {
+    "always",
+    "usually",
+    "often",
+    "sometimes",
+    "rarely",
+    "seldom",
+    "never",
+    "frequently",
+    "occasionally",
+}
+
+# Words and phrases that signal past simple (a specific finished time).
+_PAST_MARKERS = (
+    "yesterday",
+    " ago ",
+    "last week",
+    "last month",
+    "last year",
+    "last sprint",
+    "last quarter",
+    "last friday",
+    "last monday",
+    "last tuesday",
+    "last wednesday",
+    "last thursday",
+)
+
+# Words and phrases that signal present continuous (happening now / around now).
+_CONTINUOUS_MARKERS = (
+    "right now",
+    "currently",
+    "at the moment",
+    "this week",
+    "this sprint",
+    "this morning",
+    "this afternoon",
+    "today",
+)
+
+_THIRD_PERSON_SINGULAR = {"he", "she", "it"}
+
+
+def _subject_before_gap(question: str) -> Optional[str]:
+    """Return the last subject pronoun appearing before the _____ marker."""
+    if "_____" not in question:
+        return None
+    before = question.split("_____", 1)[0].lower()
+    tokens = [t.strip(".,!?:;\"'()") for t in before.split()]
+    candidates = ("i", "you", "we", "they", "he", "she", "it")
+    for tok in reversed(tokens):
+        if tok in candidates:
+            return tok
+    return None
+
+
+def _person_label(subject: str) -> tuple[str, str]:
+    """English + Spanish description of a subject pronoun's grammatical person."""
+    mapping = {
+        "i": ("first person ('I')", "primera persona ('I')"),
+        "you": ("second person ('you')", "segunda persona ('you')"),
+        "we": ("first-person plural ('we')", "primera persona plural ('we')"),
+        "they": ("third-person plural ('they')", "tercera persona plural ('they')"),
+        "he": ("third-person singular ('he')", "tercera persona singular ('he')"),
+        "she": ("third-person singular ('she')", "tercera persona singular ('she')"),
+        "it": ("third-person singular ('it')", "tercera persona singular ('it')"),
+    }
+    return mapping.get(subject, ("", ""))
+
+
+def _diagnose_grammar(question: str, correct: str) -> Optional[tuple[str, str]]:
+    """Try to explain *why* `correct` is the answer, based on cues in `question`.
+
+    Returns (en, es) when a confident pattern matches, otherwise None.
+    The caller appends the full sentence so the learner still sees the
+    completed form even when no rule fires.
+    """
+    if not question:
+        return None
+    q_lower = " " + question.lower() + " "
+    tokens = [t.strip(".,!?:;\"'()") for t in question.lower().split()]
+    ca = correct.strip()
+    ca_lower = ca.lower()
+    subject = _subject_before_gap(question)
+
+    # ----- frequency adverbs => present simple -----------------------------
+    adverbs_present = [a for a in _FREQUENCY_ADVERBS if a in tokens]
+    if adverbs_present and ca:
+        adv = adverbs_present[0]
+        if subject:
+            person_en, person_es = _person_label(subject)
+            if subject in _THIRD_PERSON_SINGULAR:
+                en = (
+                    f"'{adv}' is an adverb of frequency, so the verb stays in "
+                    f"present simple. With {person_en} the verb takes -s: "
+                    f"'{ca}'."
+                )
+                es = (
+                    f"'{adv}' es un adverbio de frecuencia, así que el verbo va "
+                    f"en present simple. Con {person_es} el verbo lleva -s: "
+                    f"'{ca}'."
+                )
+            else:
+                en = (
+                    f"'{adv}' is an adverb of frequency, so the verb stays in "
+                    f"present simple. With {person_en} the verb is in its base "
+                    f"form: '{ca}'."
+                )
+                es = (
+                    f"'{adv}' es un adverbio de frecuencia, así que el verbo va "
+                    f"en present simple. Con {person_es} el verbo va en su "
+                    f"forma base: '{ca}'."
+                )
+            return en, es
+        en = (
+            f"'{adv}' is an adverb of frequency, so the verb stays in present "
+            f"simple: '{ca}'."
+        )
+        es = (
+            f"'{adv}' es un adverbio de frecuencia, así que el verbo va en "
+            f"present simple: '{ca}'."
+        )
+        return en, es
+
+    # ----- past markers => past simple -------------------------------------
+    if any(m.strip() in q_lower for m in _PAST_MARKERS) and ca:
+        en = (
+            "The time marker in the sentence (e.g. 'yesterday', 'last week', "
+            f"'... ago') signals a specific past moment, so we use past simple: '{ca}'."
+        )
+        es = (
+            "El marcador temporal de la frase (p. ej. 'yesterday', 'last week', "
+            f"'... ago') señala un momento concreto del pasado, así que se usa "
+            f"past simple: '{ca}'."
+        )
+        return en, es
+
+    # ----- continuous markers => present continuous ------------------------
+    if any(m in q_lower for m in _CONTINUOUS_MARKERS) and ca:
+        # Only fire when the answer looks like part of a continuous verb form:
+        # -ing word, or a form of 'be'.
+        be_forms = {"am", "is", "are"}
+        is_ing = ca_lower.endswith("ing") and len(ca_lower) > 4
+        if is_ing or ca_lower in be_forms:
+            en = (
+                "Words like 'right now', 'currently', or 'this sprint' point "
+                "to an action in progress, so the sentence uses present "
+                f"continuous (am/is/are + -ing): '{ca}'."
+            )
+            es = (
+                "Expresiones como 'right now', 'currently' o 'this sprint' "
+                "indican una acción en curso, así que la frase usa present "
+                f"continuous (am/is/are + -ing): '{ca}'."
+            )
+            return en, es
+
+    # ----- did/does/do + base form -----------------------------------------
+    for aux in ("did", "does", "do"):
+        if f" {aux} " in q_lower and ca:
+            en = (
+                f"After the auxiliary '{aux}', the main verb stays in its base "
+                f"form (no -ed, no -s): '{ca}'."
+            )
+            es = (
+                f"Después del auxiliar '{aux}', el verbo principal va en su "
+                f"forma base (sin -ed, sin -s): '{ca}'."
+            )
+            return en, es
+
+    # ----- modal + base form -----------------------------------------------
+    modal_in_q = next((m for m in _MODALS if m in tokens), None)
+    if modal_in_q and ca:
+        en = (
+            f"After modal verbs like '{modal_in_q}', the next verb takes the "
+            f"bare infinitive (no 'to', no -s, no -ed): '{ca}'."
+        )
+        es = (
+            f"Después de verbos modales como '{modal_in_q}', el siguiente "
+            f"verbo va en infinitivo sin 'to' (ni -s ni -ed): '{ca}'."
+        )
+        return en, es
+
+    # ----- going to + base form (future) -----------------------------------
+    if "going to" in q_lower and ca:
+        en = (
+            "'Going to' is followed by the base form of the verb to talk "
+            f"about plans or predictions: '{ca}'."
+        )
+        es = (
+            "Después de 'going to' va el verbo en su forma base para hablar "
+            f"de planes o predicciones: '{ca}'."
+        )
+        return en, es
+
+    # ----- present perfect: have/has + past participle ---------------------
+    if (" have " in q_lower or " has " in q_lower) and ca and ca_lower.endswith("ed"):
+        en = (
+            "'Have/has' followed by a past participle (often -ed) forms the "
+            f"present perfect, used for past actions with present relevance: '{ca}'."
+        )
+        es = (
+            "'Have/has' seguido de un participio pasado (a menudo -ed) forma "
+            f"el present perfect, para acciones pasadas con efecto presente: '{ca}'."
+        )
+        return en, es
+
+    return None
 
 
 def _diagnose_error_correction(wrong: str, right: str) -> tuple[str, str]:
