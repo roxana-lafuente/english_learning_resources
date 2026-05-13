@@ -2,7 +2,7 @@ import CheckoutContent from "./CheckoutContent";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Checkout — Lingua-e",
+  title: "Checkout",
   robots: { index: false },
 };
 

@@ -2,7 +2,7 @@ import AccountContent from "./AccountContent";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Account — Lingua-e",
+  title: "Account",
   robots: { index: false },
 };
 

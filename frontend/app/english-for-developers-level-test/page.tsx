@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LevelTestContent from "./LevelTestContent";
 
 export const metadata: Metadata = {
-  title: "English Level Test for Developers | Lingua-e",
+  title: "English Level Test for Developers",
   description:
     "Find out your English level in 10 questions. Built for software developers who use English at work: standups, code reviews, technical discussions.",
 };

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { permanentRedirect } from "next/navigation";
 import LessonClient from "./LessonClient";
 import LessonAbout from "./LessonAbout";
@@ -121,7 +122,11 @@ export default async function A1LessonPage({
 
   const normalized = normalizeSlugs(topicSlug, lessonSlug);
   if (normalized) {
-    permanentRedirect(`/a1/${normalized.topicSlug}/${normalized.lessonSlug}`);
+    // Include the locale prefix so this collapses to one redirect instead of
+    // bouncing through the locale rewrite a second time.
+    const hdrs = await headers();
+    const locale = (hdrs.get("x-locale") ?? "en") as "en" | "es";
+    permanentRedirect(`/${locale}/a1/${normalized.topicSlug}/${normalized.lessonSlug}`);
   }
 
   const data = await fetchLessonData(topicSlug, lessonSlug);

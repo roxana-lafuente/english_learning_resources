@@ -3,7 +3,7 @@ import Header from "@/components/layout/Header";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free A1 English Exercises for Developers | Lingua-e",
+  title: "Free A1 English Exercises for Developers",
   description:
     "Practice A1-level English for software developers, no sign-up required. Try vocabulary, grammar, and listening exercises organised by topic.",
 };

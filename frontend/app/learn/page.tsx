@@ -2,7 +2,7 @@ import LearnContent from "./LearnContent";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Learn — Lingua-e",
+  title: "Learn",
   robots: { index: false },
 };
 

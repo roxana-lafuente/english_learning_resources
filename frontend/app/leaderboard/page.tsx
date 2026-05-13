@@ -2,7 +2,7 @@ import LeaderboardContent from "./LeaderboardContent";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Leaderboard — Lingua-e",
+  title: "Leaderboard",
   robots: { index: false },
 };
 
