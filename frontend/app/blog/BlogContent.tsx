@@ -80,6 +80,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-04-30",
     },
+    {
+      slug: "/job-ad-vocabulary",
+      title: T.blog.jobAdVocabularyTitle,
+      description: T.blog.jobAdVocabularyDescription,
+      tag: T.blog.tagVocabulary,
+      date: "2026-05-13",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

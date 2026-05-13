@@ -26,6 +26,7 @@ const PUBLIC_PAGES = [
   "/talking-about-code",
   "/coding-interviews",
   "/system-design-vocabulary",
+  "/job-ad-vocabulary",
   "/privacy",
   "/terms",
 ];

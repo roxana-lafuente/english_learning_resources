@@ -55,6 +55,8 @@ describe("sitemap", () => {
     const urls = sitemap().map((e) => e.url);
     expect(urls).toContain("https://www.lingua-e.com/en/coding-interviews");
     expect(urls).toContain("https://www.lingua-e.com/en/system-design-vocabulary");
+    expect(urls).toContain("https://www.lingua-e.com/en/job-ad-vocabulary");
+    expect(urls).toContain("https://www.lingua-e.com/es/job-ad-vocabulary");
   });
 
   it("homepage entry uses /en (not /en/) to match middleware redirect target", () => {

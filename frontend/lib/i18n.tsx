@@ -230,6 +230,9 @@ const en = {
     systemDesignVocabularyTitle: "System Design Vocabulary Every Developer Should Know",
     systemDesignVocabularyDescription:
       "The key concepts, terms, and tradeoffs that come up in every system design interview: load balancers, caching, CAP theorem, consistency, latency, and more.",
+    jobAdVocabularyTitle: "Job Ad Vocabulary Every Developer Should Know",
+    jobAdVocabularyDescription:
+      "The words you keep running into on LinkedIn and tech job boards: greenfield, IC, OTE, RSUs, vesting cliff, hands-on, and more. What they mean and how recruiters use them.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -940,6 +943,9 @@ const es: Translations = {
     systemDesignVocabularyTitle: "Vocabulario de diseño de sistemas que todo developer debería conocer",
     systemDesignVocabularyDescription:
       "Los conceptos clave, términos y tradeoffs que aparecen en todas las entrevistas de diseño de sistemas: balanceadores de carga, caché, teorema CAP, consistencia, latencia y más.",
+    jobAdVocabularyTitle: "Vocabulario de ofertas de empleo que todo developer debería conocer",
+    jobAdVocabularyDescription:
+      "Las palabras que te encuentras una y otra vez en LinkedIn y portales de empleo: greenfield, IC, OTE, RSUs, vesting cliff, hands-on y más. Qué significan y cómo las usan los recruiters.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

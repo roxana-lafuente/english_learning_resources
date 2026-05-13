@@ -105,6 +105,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/talking-about-code", "monthly", 0.8],
     ["/coding-interviews", "monthly", 0.8],
     ["/system-design-vocabulary", "monthly", 0.8],
+    ["/job-ad-vocabulary", "monthly", 0.8],
     ["/privacy", "yearly", 0.3],
     ["/terms", "yearly", 0.3],
   ];
