@@ -92,7 +92,7 @@ test.describe("Account page", () => {
     await mockApi(page, { profile: { subscription_status: "paid", level: "A1" } });
     await page.goto("/account");
 
-    await page.getByRole("button", { name: /A2 — Elementary/i }).click();
+    await page.getByRole("button", { name: /A2 \(Elementary\)/i }).click();
 
     await expect(page.getByText("Level updated!")).toBeVisible();
   });
@@ -101,7 +101,7 @@ test.describe("Account page", () => {
     await mockApi(page, { profile: { subscription_status: "free", level: "A1" } });
     await page.goto("/account");
 
-    for (const label of ["A1 — Beginner", "A2 — Elementary", "B1 — Intermediate", "B2 — Upper Intermediate"]) {
+    for (const label of ["A1 (Beginner)", "A2 (Elementary)", "B1 (Intermediate)", "B2 (Upper Intermediate)"]) {
       await expect(page.getByRole("button", { name: label })).toBeDisabled();
     }
   });
