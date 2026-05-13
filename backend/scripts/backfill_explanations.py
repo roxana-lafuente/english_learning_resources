@@ -93,12 +93,100 @@ def _multiple_choice_correct_text(ex: Exercise) -> str:
     return ca
 
 
+_MODALS = {
+    "can",
+    "could",
+    "should",
+    "must",
+    "will",
+    "would",
+    "may",
+    "might",
+    "shall",
+}
+
+
+def _diagnose_error_correction(wrong: str, right: str) -> tuple[str, str]:
+    """Return (en_reason, es_reason) for the most common patterns we can detect.
+
+    Falls back to a neutral "common mistake" framing when no pattern matches.
+    """
+    wrong_lower = " " + wrong.lower() + " "
+    right_lower = " " + right.lower() + " "
+
+    # Extra "to" with a modal in the sentence: "can you to help" -> "can you help",
+    # "should to open" -> "should open". Detect by tokenizing both sides and
+    # checking that the only difference is one extra "to" in wrong, plus that
+    # the sentence contains a modal verb.
+    wrong_tokens = wrong.lower().split()
+    right_tokens = right.lower().split()
+    if len(wrong_tokens) == len(right_tokens) + 1 and any(
+        m in wrong_tokens for m in _MODALS
+    ):
+        # Walk both lists and find the one differing position.
+        i = j = 0
+        extras: list[int] = []
+        while i < len(wrong_tokens) and j < len(right_tokens):
+            if wrong_tokens[i] == right_tokens[j]:
+                i += 1
+                j += 1
+            else:
+                extras.append(i)
+                i += 1
+        if (
+            len(extras) == 1
+            and wrong_tokens[extras[0]] == "to"
+            and j == len(right_tokens)
+        ):
+            modal_in_use = next(m for m in wrong_tokens if m in _MODALS)
+            en = (
+                f"After modal verbs like '{modal_in_use}', the next verb takes the "
+                f"bare infinitive (without 'to'). The correct form is \"{right}\"."
+            )
+            es = (
+                f"Después de verbos modales como '{modal_in_use}', el siguiente "
+                f"verbo va en infinitivo sin 'to'. La forma correcta es \"{right}\"."
+            )
+            return en, es
+
+    # Auxiliary "did/does/do" + past tense: "did you reviewed" -> "did you review".
+    for aux in ("did", "does", "do"):
+        if (
+            f" {aux} " in wrong_lower
+            and f" {aux} " in right_lower
+            and wrong_lower != right_lower
+        ):
+            wrong_words = wrong_lower.strip().split()
+            right_words = right_lower.strip().split()
+            if len(wrong_words) == len(right_words) and any(
+                w != r for w, r in zip(wrong_words, right_words)
+            ):
+                en = (
+                    f"After the auxiliary '{aux}', the main verb stays in its base "
+                    "form (e.g. 'review', not 'reviewed')."
+                )
+                es = (
+                    f"Después del auxiliar '{aux}', el verbo principal se mantiene "
+                    "en su forma base (p. ej. 'review', no 'reviewed')."
+                )
+                return en, es
+
+    # Single-word with no spaces on either side: pure spelling.
+    if " " not in wrong.strip() and " " not in right.strip():
+        en = f'"{wrong}" is a common misspelling. The correct spelling is "{right}".'
+        es = f'"{wrong}" es una falta de ortografía común. La forma correcta es "{right}".'
+        return en, es
+
+    # Generic grammar fallback: don't claim it's a spelling problem.
+    en = f'"{wrong}" is a common mistake. The correct form is "{right}".'
+    es = f'"{wrong}" es un error común. La forma correcta es "{right}".'
+    return en, es
+
+
 def _error_correction(ex: Exercise) -> tuple[str, str]:
     wrong = (ex.question or "").strip()
     right = (ex.correct_answer or "").strip()
-    en = f'"{wrong}" is a common misspelling. The correct spelling is "{right}".'
-    es = f'"{wrong}" es una falta común. La forma correcta es "{right}".'
-    return en, es
+    return _diagnose_error_correction(wrong, right)
 
 
 def _reorder_words(ex: Exercise) -> tuple[str, str]:
