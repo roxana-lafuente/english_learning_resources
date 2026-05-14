@@ -220,23 +220,147 @@ def _person_label(subject: str) -> tuple[str, str]:
     return mapping.get(subject, ("", ""))
 
 
+def _gap_token_index(question: str) -> Optional[int]:
+    """Return the index of the gap marker in the whitespace-tokenised question."""
+    if not question or not _HAS_GAP(question):
+        return None
+    for i, raw in enumerate(question.split()):
+        if _HAS_GAP(raw):
+            return i
+    return None
+
+
+def _near_gap(
+    tokens: list[str],
+    gap_idx: Optional[int],
+    needle: str,
+    before: int = 4,
+    after: int = 2,
+) -> bool:
+    """True if `needle` appears within `before` tokens before / `after` after the gap."""
+    if gap_idx is None:
+        return needle in tokens
+    start = max(0, gap_idx - before)
+    end = min(len(tokens), gap_idx + after + 1)
+    return needle in tokens[start:end]
+
+
+def _near_gap_phrase(
+    question: str, gap_idx: Optional[int], phrase: str, before: int = 5, after: int = 3
+) -> bool:
+    """True if a multi-word lowercase `phrase` appears in the local window around the gap."""
+    if not phrase:
+        return False
+    tokens = question.split()
+    if gap_idx is None or not tokens:
+        return phrase in question.lower()
+    start = max(0, gap_idx - before)
+    end = min(len(tokens), gap_idx + after + 1)
+    window = " ".join(tokens[start:end]).lower()
+    return phrase in window
+
+
+def _gap_sentence(question: str) -> str:
+    """Return the lowercase sentence (split by . ; ! ?) that contains the gap.
+
+    Time / frequency / continuous markers can appear anywhere in the same
+    sentence as the verb they govern, so a strict "near the gap" check is
+    too narrow for them. This wider window stays within sentence boundaries
+    to avoid bleeding into a separate clause that has its own verb.
+    """
+    if not question:
+        return ""
+    if not _HAS_GAP(question):
+        return question.lower()
+    # Find the gap's character offset, then return the sentence around it.
+    m = _GAP_RE.search(question)
+    if not m:
+        return question.lower()
+    gap_pos = m.start()
+    # Locate sentence boundaries (period, semicolon, exclamation, question
+    # mark) before and after the gap.
+    breaks = ".;!?"
+    start = 0
+    for i in range(gap_pos - 1, -1, -1):
+        if question[i] in breaks:
+            start = i + 1
+            break
+    end = len(question)
+    for i in range(gap_pos, len(question)):
+        if question[i] in breaks:
+            end = i
+            break
+    return question[start:end].lower()
+
+
 def _diagnose_grammar(question: str, correct: str) -> Optional[tuple[str, str]]:
     """Try to explain *why* `correct` is the answer, based on cues in `question`.
 
     Returns (en, es) when a confident pattern matches, otherwise None.
-    The caller appends the full sentence so the learner still sees the
-    completed form even when no rule fires.
+
+    Each rule must verify that its triggering cue is *near the gap*.
+    Without that proximity check the diagnoser fires on words from
+    elsewhere in the sentence (e.g. modal "will" inside a later clause)
+    and produces nonsensical explanations.
     """
     if not question:
         return None
-    q_lower = " " + question.lower() + " "
     tokens = [t.strip(".,!?:;\"'()") for t in question.lower().split()]
+    gap_idx = _gap_token_index(question)
     ca = correct.strip()
     ca_lower = ca.lower()
     subject = _subject_before_gap(question)
 
+    # ----- "the reason / fact / idea / problem ... is ___ <clause>" -> that
+    #
+    # Free-form fill-gaps where the answer is "that" introducing a complement
+    # clause after a noun like reason, fact, idea, problem, point, truth.
+    if ca_lower == "that" and gap_idx is not None:
+        before_window_tokens = tokens[max(0, gap_idx - 6) : gap_idx]
+        complement_nouns = {
+            "reason",
+            "fact",
+            "idea",
+            "problem",
+            "point",
+            "truth",
+            "thing",
+            "issue",
+            "concern",
+            "advantage",
+            "downside",
+            "means",
+            "conclusion",
+            "assumption",
+        }
+        copulas = {"is", "was", "are", "were", "means"}
+        if any(n in before_window_tokens for n in complement_nouns) and any(
+            c in before_window_tokens for c in copulas
+        ):
+            en = (
+                "After a noun like 'reason', 'fact', 'idea', 'problem', or "
+                "'means' followed by a linking verb (is/was/means), 'that' "
+                "introduces a complement clause that explains the noun. "
+                "'Because' would explain a cause; 'which' would add extra "
+                "information about something already named; only 'that' "
+                "delivers the content of the noun itself: 'that'."
+            )
+            es = (
+                "Después de un sustantivo como 'reason', 'fact', 'idea', "
+                "'problem' o 'means' seguido de un verbo copulativo (is/was/"
+                "means), 'that' introduce una cláusula que explica el "
+                "sustantivo. 'Because' explicaría una causa; 'which' añadiría "
+                "información extra sobre algo ya nombrado; solo 'that' "
+                "transmite el contenido del propio sustantivo: 'that'."
+            )
+            return en, es
+
+    # Sentence containing the gap, used by sentence-scoped detectors below.
+    gap_sentence = _gap_sentence(question)
+    sentence_tokens = [t.strip(".,!?:;\"'()") for t in gap_sentence.split()]
+
     # ----- frequency adverbs => present simple -----------------------------
-    adverbs_present = [a for a in _FREQUENCY_ADVERBS if a in tokens]
+    adverbs_present = [a for a in _FREQUENCY_ADVERBS if a in sentence_tokens]
     if adverbs_present and ca:
         adv = adverbs_present[0]
         if subject:
@@ -275,7 +399,11 @@ def _diagnose_grammar(question: str, correct: str) -> Optional[tuple[str, str]]:
         return en, es
 
     # ----- past markers => past simple -------------------------------------
-    if any(m.strip() in q_lower for m in _PAST_MARKERS) and ca:
+    past_match = next(
+        (m for m in _PAST_MARKERS if m.strip() in (" " + gap_sentence + " ")),
+        None,
+    )
+    if past_match and ca:
         en = (
             "The time marker in the sentence (e.g. 'yesterday', 'last week', "
             f"'... ago') signals a specific past moment, so we use past simple: '{ca}'."
@@ -288,7 +416,7 @@ def _diagnose_grammar(question: str, correct: str) -> Optional[tuple[str, str]]:
         return en, es
 
     # ----- continuous markers => present continuous ------------------------
-    if any(m in q_lower for m in _CONTINUOUS_MARKERS) and ca:
+    if any(m in gap_sentence for m in _CONTINUOUS_MARKERS) and ca:
         # Only fire when the answer looks like part of a continuous verb form:
         # -ing word, or a form of 'be'.
         be_forms = {"am", "is", "are"}
@@ -307,20 +435,32 @@ def _diagnose_grammar(question: str, correct: str) -> Optional[tuple[str, str]]:
             return en, es
 
     # ----- did/does/do + base form -----------------------------------------
-    for aux in ("did", "does", "do"):
-        if f" {aux} " in q_lower and ca:
-            en = (
-                f"After the auxiliary '{aux}', the main verb stays in its base "
-                f"form (no -ed, no -s): '{ca}'."
-            )
-            es = (
-                f"Después del auxiliar '{aux}', el verbo principal va en su "
-                f"forma base (sin -ed, sin -s): '{ca}'."
-            )
-            return en, es
+    aux_match = next(
+        (
+            a
+            for a in ("did", "does", "do")
+            if _near_gap(tokens, gap_idx, a, before=4, after=1)
+        ),
+        None,
+    )
+    if aux_match and ca:
+        en = (
+            f"After the auxiliary '{aux_match}', the main verb stays in its base "
+            f"form (no -ed, no -s): '{ca}'."
+        )
+        es = (
+            f"Después del auxiliar '{aux_match}', el verbo principal va en su "
+            f"forma base (sin -ed, sin -s): '{ca}'."
+        )
+        return en, es
 
     # ----- modal + base form -----------------------------------------------
-    modal_in_q = next((m for m in _MODALS if m in tokens), None)
+    # Modal must be near the gap (within 3 tokens before, 1 after) — otherwise
+    # we'd fire on a modal in a totally different clause.
+    modal_in_q = next(
+        (m for m in _MODALS if _near_gap(tokens, gap_idx, m, before=3, after=1)),
+        None,
+    )
     if modal_in_q and ca:
         en = (
             f"After modal verbs like '{modal_in_q}', the next verb takes the "
@@ -333,7 +473,7 @@ def _diagnose_grammar(question: str, correct: str) -> Optional[tuple[str, str]]:
         return en, es
 
     # ----- going to + base form (future) -----------------------------------
-    if "going to" in q_lower and ca:
+    if _near_gap_phrase(question, gap_idx, "going to", before=3, after=1) and ca:
         en = (
             "'Going to' is followed by the base form of the verb to talk "
             f"about plans or predictions: '{ca}'."
@@ -345,7 +485,14 @@ def _diagnose_grammar(question: str, correct: str) -> Optional[tuple[str, str]]:
         return en, es
 
     # ----- present perfect: have/has + past participle ---------------------
-    if (" have " in q_lower or " has " in q_lower) and ca and ca_lower.endswith("ed"):
+    if (
+        (
+            _near_gap(tokens, gap_idx, "have", before=3, after=1)
+            or _near_gap(tokens, gap_idx, "has", before=3, after=1)
+        )
+        and ca
+        and ca_lower.endswith("ed")
+    ):
         en = (
             "'Have/has' followed by a past participle (often -ed) forms the "
             f"present perfect, used for past actions with present relevance: '{ca}'."
