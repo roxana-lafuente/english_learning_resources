@@ -53,15 +53,6 @@ const LEVELS: TestLevel[] = ["A1", "A2", "B1", "B2"];
 // is now mic-verified via SpeechRecognition, so it's graded like other types).
 const AUTO_CORRECT_TYPES = new Set<string>();
 
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 const CONTRACTIONS: Record<string, string> = {
   "don't": "do not", "doesn't": "does not", "didn't": "did not",
   "isn't": "is not", "aren't": "are not", "wasn't": "was not",
@@ -975,9 +966,13 @@ export default function LevelTestContent({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function nextExercise(level: TestLevel): Exercise {
+  function nextExercise(level: TestLevel): Exercise | null {
     const pool = pools.current[level];
-    const idx = ptrs.current[level] % pool.length;
+    const idx = ptrs.current[level];
+    if (idx >= pool.length) {
+      // Pool exhausted: don't repeat questions. Caller terminates the test.
+      return null;
+    }
     ptrs.current[level]++;
     return pool[idx];
   }
@@ -1072,6 +1067,23 @@ export default function LevelTestContent({
 
     const next = nextExercise(nextLevel);
 
+    // No more questions in the next level's pool — terminate the test with
+    // the current best estimate rather than repeating questions.
+    if (next === null) {
+      const result = computeResult(stats.current, nextLevel);
+      if (isAuto) {
+        finalize(result);
+      } else {
+        setPending({
+          correct: wasCorrect,
+          correctAnswer: exercise!.correct_answer ?? "",
+          explanation: exercise!.explanation,
+          nextAction: { type: "terminate", result },
+        });
+      }
+      return;
+    }
+
     if (isAuto) {
       setExercise(next);
     } else {
@@ -1106,7 +1118,10 @@ export default function LevelTestContent({
         )
       );
       LEVELS.forEach((l, i) => {
-        pools.current[l] = shuffle(responses[i].exercises ?? []);
+        // Preserve the API's order_index sort: the test should walk
+        // questions in the same deterministic order every time, so a user
+        // who hits "Restart" sees the same first question as before.
+        pools.current[l] = responses[i].exercises ?? [];
         ptrs.current[l] = 0;
       });
       // Reset algorithm state
@@ -1123,6 +1138,11 @@ export default function LevelTestContent({
       setPending(null);
 
       const first = nextExercise("A2");
+      if (first === null) {
+        // No A2 questions seeded — bail back to the intro screen.
+        setPhase("intro");
+        return;
+      }
       setExercise(first);
       setPhase("testing");
     } catch {
