@@ -5,13 +5,14 @@ const baseUrl =
   process.env.NEXTAUTH_URL ??
   "https://www.lingua-e.com";
 
-const lastModified = new Date("2026-05-11T00:00:00.000Z");
+const apiUrl =
+  process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-function entries(
-  path: string,
-  changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"],
-  priority: number
-): MetadataRoute.Sitemap {
+const lastModified = new Date("2026-05-13T00:00:00.000Z");
+
+type ChangeFreq = MetadataRoute.Sitemap[0]["changeFrequency"];
+
+function entries(path: string, changeFrequency: ChangeFreq, priority: number): MetadataRoute.Sitemap {
   const suffix = path === "/" ? "" : path;
   const enUrl = `${baseUrl}/en${suffix}`;
   const esUrl = `${baseUrl}/es${suffix}`;
@@ -23,81 +24,71 @@ function entries(
   ];
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const paths: Array<[string, MetadataRoute.Sitemap[0]["changeFrequency"], number]> = [
+interface A1Topic {
+  slug: string;
+}
+interface A1Lesson {
+  slug: string;
+}
+
+/**
+ * Fetch the live A1 catalogue so the sitemap always matches what the
+ * backend serves (covers slugs with punctuation like "help!", and any
+ * lessons added after the last manual edit). Falls back to an empty list
+ * if the backend is unreachable so the rest of the sitemap still ships.
+ */
+async function fetchA1Catalogue(): Promise<{ topic: string; lesson?: string }[]> {
+  try {
+    const topicsRes = await fetch(`${apiUrl}/api/v1/a1/topics`, {
+      next: { revalidate: 86400 },
+    });
+    if (!topicsRes.ok) return [];
+    const topicsData = (await topicsRes.json()) as { topics?: A1Topic[] };
+    const topics = topicsData.topics ?? [];
+
+    const out: { topic: string; lesson?: string }[] = [];
+    const lessonResults = await Promise.all(
+      topics.map(async (t) => {
+        out.push({ topic: t.slug });
+        try {
+          const r = await fetch(
+            `${apiUrl}/api/v1/a1/topics/${t.slug}/lessons`,
+            { next: { revalidate: 86400 } },
+          );
+          if (!r.ok) return [] as A1Lesson[];
+          const data = (await r.json()) as { lessons?: A1Lesson[] };
+          return data.lessons ?? [];
+        } catch {
+          return [] as A1Lesson[];
+        }
+      }),
+    );
+    topics.forEach((t, i) => {
+      for (const lesson of lessonResults[i]) {
+        out.push({ topic: t.slug, lesson: lesson.slug });
+      }
+    });
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const a1 = await fetchA1Catalogue();
+
+  const paths: Array<[string, ChangeFreq, number]> = [
     ["/", "weekly", 1.0],
     ["/pricing", "monthly", 0.9],
     ["/english-for-developers-level-test", "monthly", 0.9],
     ["/about", "monthly", 0.7],
+
+    // Blog index + every published article (these are the same paths
+    // BlogContent.tsx links to from the index).
     ["/blog", "weekly", 0.8],
-    ["/verb-tenses", "monthly", 0.8],
-    ["/practice", "monthly", 0.8],
-    ["/practice/verb-tenses", "monthly", 0.8],
-    ["/practice/developer-vocabulary", "monthly", 0.8],
-    ...([
-      "present-simple", "present-continuous", "present-perfect",
-      "past-simple", "past-continuous", "past-perfect",
-      "future-simple", "future-continuous", "future-perfect",
-    ] as const).map((tense) =>
-      [`/practice/verb-tenses/${tense}`, "monthly", 0.7] as [
-        string,
-        MetadataRoute.Sitemap[0]["changeFrequency"],
-        number,
-      ]
-    ),
-    ["/a1", "monthly", 0.8],
-    ...([
-      "greetings-and-introductions",
-      "asking-basic-information",
-      "talking-about-your-work",
-      "talking-about-code",
-      "daily-standup",
-      "sprint-review",
-    ] as const).map((slug) =>
-      [`/a1/${slug}`, "monthly", 0.7] as [
-        string,
-        MetadataRoute.Sitemap[0]["changeFrequency"],
-        number,
-      ]
-    ),
-    ...([
-      "greetings-and-introductions/greetings",
-      "greetings-and-introductions/your-team",
-      "greetings-and-introductions/introductions",
-      "asking-basic-information/question-words",
-      "asking-basic-information/onboarding",
-      "asking-basic-information/meeting-the-new-colleague",
-      "asking-basic-information/present-simple",
-      "asking-basic-information/interacting-with-colleagues",
-      "talking-about-your-work/developer-work",
-      "talking-about-your-work/talking-to-colleagues",
-      "talking-about-your-work/the-office",
-      "talking-about-your-work/your-working-hours",
-      "talking-about-your-work/my-routine",
-      "talking-about-code/code-structure",
-      "talking-about-code/code-organization",
-      "talking-about-code/code-performance",
-      "talking-about-code/frontend",
-      "daily-standup/blockers",
-      "daily-standup/no-blockers",
-      "daily-standup/help",
-      "daily-standup/is-there-any-blocker",
-      "daily-standup/asking-for-help",
-      "sprint-review/the-demo",
-      "sprint-review/the-new-features",
-      "sprint-review/what-is-ready-and-what-is-not",
-      "sprint-review/talking-about-the-user",
-      "sprint-review/questions-during-the-demo",
-      "sprint-review/bugs-and-issues-found-in-the-review",
-    ] as const).map((path) =>
-      [`/a1/${path}`, "monthly", 0.6] as [
-        string,
-        MetadataRoute.Sitemap[0]["changeFrequency"],
-        number,
-      ]
-    ),
     ["/cefr", "monthly", 0.7],
     ["/scrum", "monthly", 0.8],
+    ["/verb-tenses", "monthly", 0.8],
     ["/coding-acronyms", "monthly", 0.8],
     ["/phrasal-verbs", "monthly", 0.8],
     ["/idioms", "monthly", 0.8],
@@ -106,11 +97,43 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/coding-interviews", "monthly", 0.8],
     ["/system-design-vocabulary", "monthly", 0.8],
     ["/job-ad-vocabulary", "monthly", 0.8],
+
+    // Practice hubs (TENSE_ORDER lives in app/practice/verb-tenses/data.ts;
+    // keep this list in sync with it).
+    ["/practice", "monthly", 0.8],
+    ["/practice/verb-tenses", "monthly", 0.8],
+    ["/practice/developer-vocabulary", "monthly", 0.8],
+    ...(
+      [
+        "present-simple",
+        "present-continuous",
+        "present-perfect",
+        "past-simple",
+        "past-continuous",
+        "past-perfect",
+        "future-simple",
+        "future-continuous",
+        "future-perfect",
+      ] as const
+    ).map(
+      (tense) => [`/practice/verb-tenses/${tense}`, "monthly", 0.7] as [string, ChangeFreq, number],
+    ),
+
+    // A1 catalogue: topics + lessons fetched from the live backend so
+    // any new content (or punctuation in a lesson slug like "help!")
+    // is included automatically.
+    ["/a1", "monthly", 0.8],
+    ...a1.map(({ topic, lesson }) =>
+      lesson
+        ? ([`/a1/${topic}/${lesson}`, "monthly", 0.6] as [string, ChangeFreq, number])
+        : ([`/a1/${topic}`, "monthly", 0.7] as [string, ChangeFreq, number]),
+    ),
+
     ["/privacy", "yearly", 0.3],
     ["/terms", "yearly", 0.3],
   ];
 
   return paths.flatMap(([path, changeFrequency, priority]) =>
-    entries(path, changeFrequency, priority)
+    entries(path, changeFrequency, priority),
   );
 }
