@@ -1111,11 +1111,11 @@ export default function LevelTestContent({
             <span className="text-[rgb(255,55,1)]">English level</span>
           </h1>
           <p className="text-[17px] text-neutral-600 leading-relaxed mb-3">
-            Answer questions built around real developer situations. The test
-            adapts to your level as you go.
+            Answer questions built around real developer situations. We start
+            at A1 and move you up one level at a time when you pass.
           </p>
           <ul className="text-[15px] text-neutral-500 mb-8 space-y-1">
-            <li>About 10 to 15 questions</li>
+            <li>5 to 20 questions, depending on your level</li>
             <li>No sign-up required</li>
             <li>Built for software developers</li>
           </ul>
