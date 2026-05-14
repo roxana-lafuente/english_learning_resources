@@ -20,7 +20,7 @@ import argparse
 import os
 import re
 import sys
-from typing import Optional
+from typing import Any, Optional, cast
 
 # Generated text contains characters (Unicode arrows, accented Spanish vowels)
 # that the default Windows console (cp1252) cannot encode for print(). The DB
@@ -1059,31 +1059,31 @@ def run(write: bool, samples: bool) -> None:
 
         lt_filled = 0
         lt_skipped = 0
-        for ex in lt_exercises:
-            has_en = bool((ex.explanation or "").strip())
+        for lt_ex in lt_exercises:
+            has_en = bool((lt_ex.explanation or "").strip())
             existing_es = (
-                ex.translations.get("es", {}).get("explanation")
-                if isinstance(ex.translations, dict)
+                lt_ex.translations.get("es", {}).get("explanation")
+                if isinstance(lt_ex.translations, dict)
                 else None
             )
             has_es = bool((existing_es or "").strip())
             if has_en and has_es:
                 continue
-            result = _generate(ex)
+            result = _generate(cast(Exercise, lt_ex))
             if not result:
                 lt_skipped += 1
                 continue
             en, es = result
             if not has_en:
-                ex.explanation = en
+                lt_ex.explanation = en
             if not has_es:
-                translations = dict(ex.translations or {})
+                translations: dict[str, Any] = dict(lt_ex.translations or {})
                 es_block = dict(translations.get("es") or {})
                 es_block["explanation"] = es
                 translations["es"] = es_block
-                ex.translations = translations
+                lt_ex.translations = translations
                 # JSONB mutations to a dict-in-place aren't auto-tracked.
-                flag_modified(ex, "translations")
+                flag_modified(lt_ex, "translations")
             lt_filled += 1
 
         if write:
