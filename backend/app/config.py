@@ -15,6 +15,8 @@ PAYPAL_SANDBOX: bool = os.environ.get("PAYPAL_SANDBOX", "false").lower() != "fal
 
 SYSTEMEIO_TOKEN: str = os.environ.get("SYSTEMEIO_TOKEN", "")
 
+SENTRY_DSN: str = os.environ.get("SENTRY_DSN", "")
+
 GA4_PROPERTY_ID: str = os.environ.get("GA4_PROPERTY_ID", "")
 GOOGLE_APPLICATION_CREDENTIALS: str = os.environ.get(
     "GOOGLE_APPLICATION_CREDENTIALS", ""

@@ -2,10 +2,14 @@ import logging
 import os
 import traceback
 
+import sentry_sdk
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sentry_sdk.integrations.fastapi import FastApiIntegration
+from sentry_sdk.integrations.starlette import StarletteIntegration
 
+from app import config
 from app.api.v1.a1 import router as a1_router
 from app.api.v1.admin import router as admin_router
 from app.api.v1.auth import router as auth_router
@@ -22,6 +26,14 @@ from app.api.v1.progress import router as progress_router
 from app.api.v1.streaks import router as streaks_router
 from app.api.v1.topics import router as topics_router
 from app.api.v1.users import router as users_router
+
+if config.SENTRY_DSN:
+    sentry_sdk.init(
+        dsn=config.SENTRY_DSN,
+        integrations=[StarletteIntegration(), FastApiIntegration()],
+        traces_sample_rate=0.2,
+        send_default_pii=False,
+    )
 
 app = FastAPI(
     title="Lingua-e API",

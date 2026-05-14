@@ -87,6 +87,28 @@ def _get_or_create_tag_id(token: str) -> int | None:
     return None
 
 
+def _patch_contact_fields(contact_id: int, fields: list[dict], token: str) -> None:
+    """Update fields on an existing contact via PATCH (merge-patch)."""
+    try:
+        resp = httpx.patch(
+            f"{_API_URL}/{contact_id}",
+            json={"fields": fields},
+            headers={
+                "X-API-Key": token,
+                "Content-Type": "application/merge-patch+json",
+            },
+            timeout=10,
+        )
+        if resp.status_code not in (200, 204):
+            logger.warning(
+                "Systeme.io contact PATCH returned %s: %s",
+                resp.status_code,
+                resp.text[:200],
+            )
+    except Exception:
+        logger.exception("Failed to PATCH Systeme.io contact id=%s", contact_id)
+
+
 def _find_contact_id(email: str, token: str) -> int | None:
     """Return the Systeme.io contact ID for *email*, or None if not found."""
     try:
@@ -170,7 +192,7 @@ def add_contact(email: str, name: str | None, utm_source: str | None = None) -> 
             if len(parts) > 1:
                 fields.append({"slug": "surname", "value": " ".join(parts[1:])})
     if utm_source:
-        fields.append({"slug": "UTM_SOURCE", "value": utm_source})
+        fields.append({"slug": "utm_source", "value": utm_source})
 
     payload: dict = {"email": email}
     if fields:
@@ -191,13 +213,15 @@ def add_contact(email: str, name: str | None, utm_source: str | None = None) -> 
                 )
                 return
         elif resp.status_code == 422:
-            # Contact already exists — look it up and tag it.
+            # Contact already exists — look it up, update fields, and tag it.
             contact_id = _find_contact_id(email, token)
             if not contact_id:
                 logger.warning(
                     "Systeme.io: contact exists but could not be found for %s", email
                 )
                 return
+            if fields:
+                _patch_contact_fields(int(contact_id), fields, token)
         else:
             logger.warning(
                 "Systeme.io contact creation returned %s: %s",
