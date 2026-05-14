@@ -1,18 +1,13 @@
 "use client";
 
 import Footer from "@/components/layout/Footer";
+import LessonCelebration from "@/components/LessonCelebration";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  LEVEL_UP,
-  LEVEL_DOWN,
-  STREAK_TO_ADVANCE,
-  MAX_QUESTIONS,
-  computeResult,
-} from "./algorithm";
-import type { TestLevel, ResultLevel } from "./algorithm";
+import { initialState, step } from "./algorithm";
+import type { AlgState, TestLevel, ResultLevel } from "./algorithm";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -49,16 +44,9 @@ interface PendingFeedback {
 // ---------------------------------------------------------------------------
 
 const LEVELS: TestLevel[] = ["A1", "A2", "B1", "B2"];
-const AUTO_CORRECT_TYPES = new Set(["read_aloud"]);
-
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+// Types that count as "done" without verification (currently empty — read_aloud
+// is now mic-verified via SpeechRecognition, so it's graded like other types).
+const AUTO_CORRECT_TYPES = new Set<string>();
 
 const CONTRACTIONS: Record<string, string> = {
   "don't": "do not", "doesn't": "does not", "didn't": "did not",
@@ -120,6 +108,11 @@ function gradeAnswer(exercise: Exercise, answer: string): boolean {
   // For listen exercises, accept fuzzy match (≥85% similar) to tolerate minor typos
   if (exercise.type === "listen_and_type" || exercise.type === "listen_and_repeat") {
     return similarityRatio(given, correct) >= 0.85;
+  }
+  // SpeechRecognition often misses minor words; grade read-aloud loosely so we
+  // don't punish the user for engine quirks.
+  if (exercise.type === "read_aloud") {
+    return similarityRatio(given, correct) >= 0.7;
   }
   return false;
 }
@@ -585,7 +578,119 @@ function ReadAloudExercise({
   exercise: Exercise;
   onAnswer: (correct: boolean) => void;
 }) {
-  const [done, setDone] = useState(false);
+  const sentence = exercise.question || "";
+
+  const [isRecording, setIsRecording] = useState(false);
+  const [heardText, setHeardText] = useState("");
+  const [micError, setMicError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const recognitionRef = useRef<any>(null);
+  const transcriptRef = useRef<string>("");
+  const recordingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const stopRecording = useCallback(() => {
+    if (recordingTimerRef.current) {
+      clearTimeout(recordingTimerRef.current);
+      recordingTimerRef.current = null;
+    }
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch {
+        // already stopped
+      }
+      recognitionRef.current = null;
+    }
+    setIsRecording(false);
+  }, []);
+
+  // Clean up if the user advances mid-recording.
+  useEffect(() => {
+    return () => {
+      stopRecording();
+    };
+  }, [stopRecording]);
+
+  function startRecording() {
+    if (submitted) return;
+    if (isRecording) {
+      // Second tap = stop. Small delay so the engine has time to finalize.
+      setTimeout(() => stopRecording(), 700);
+      return;
+    }
+    setMicError(null);
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const w = window as any;
+    const SR = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+    if (!SR) {
+      setMicError("Speech recognition is not supported in this browser. Try Chrome.");
+      return;
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const recognition: any = new SR();
+    recognition.lang = "en-US";
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+    transcriptRef.current = "";
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    recognition.onresult = (event: any) => {
+      if (recognitionRef.current !== recognition) return;
+      let interim = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const segment = event.results[i][0].transcript as string;
+        if (event.results[i].isFinal) {
+          transcriptRef.current = transcriptRef.current
+            ? `${transcriptRef.current} ${segment}`
+            : segment;
+        } else {
+          interim += segment;
+        }
+      }
+      setHeardText(
+        transcriptRef.current ? `${transcriptRef.current} ${interim}`.trim() : interim,
+      );
+    };
+    recognition.onend = () => {
+      if (recognitionRef.current === recognition) recognitionRef.current = null;
+      setIsRecording(false);
+    };
+    recognition.onerror = (e: { error: string }) => {
+      recognitionRef.current = null;
+      setIsRecording(false);
+      if (e.error === "not-allowed") {
+        setMicError("Microphone access was denied. Please allow it in your browser settings.");
+      } else if (e.error === "network") {
+        setMicError("Speech recognition requires an internet connection.");
+      } else if (e.error === "no-speech") {
+        setMicError("No speech detected. Please try again.");
+      }
+    };
+    recognitionRef.current = recognition;
+    recognition.start();
+    setIsRecording(true);
+
+    // Auto-stop after 6 seconds in case the user doesn't tap again.
+    recordingTimerRef.current = setTimeout(() => {
+      stopRecording();
+    }, 6000);
+  }
+
+  function submit() {
+    if (submitted) return;
+    setSubmitted(true);
+    onAnswer(gradeAnswer(exercise, heardText));
+  }
+
+  function skip() {
+    if (submitted) return;
+    setSubmitted(true);
+    // Skipping counts as not done (no signal towards the user's level).
+    onAnswer(false);
+  }
 
   return (
     <div>
@@ -594,20 +699,61 @@ function ReadAloudExercise({
       </p>
       <div className="bg-[rgb(255,239,234)] rounded-2xl px-6 py-5 mb-6">
         <p className="text-[20px] font-semibold text-neutral-800 leading-relaxed italic">
-          &ldquo;{exercise.question}&rdquo;
+          &ldquo;{sentence}&rdquo;
         </p>
       </div>
-      {!done && (
+
+      <div className="flex items-center gap-4 mb-4">
         <button
-          onClick={() => {
-            setDone(true);
-            onAnswer(true);
-          }}
-          className="rounded-xl bg-[rgb(255,55,1)] px-8 py-3 text-[16px] font-bold text-white hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
+          type="button"
+          onClick={startRecording}
+          disabled={submitted}
+          aria-label={isRecording ? "Stop recording" : "Start recording"}
+          className={`shrink-0 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-50 ${
+            isRecording
+              ? "bg-red-500 animate-pulse"
+              : "bg-[rgb(255,55,1)] hover:scale-110 active:scale-90"
+          }`}
         >
-          Got it, continue
+          <svg viewBox="0 0 24 24" fill="white" width={26} height={26}>
+            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z" />
+          </svg>
         </button>
+        <span className="text-[15px] text-neutral-600">
+          {isRecording
+            ? "Recording — tap to stop, or wait."
+            : heardText
+              ? "Tap the mic to record again."
+              : "Tap the mic and read the sentence above."}
+        </span>
+      </div>
+
+      {micError && <p className="text-sm text-red-500 mb-3">{micError}</p>}
+      {heardText && (
+        <p className="text-[15px] text-neutral-500 mb-4">
+          Heard: <span className="font-medium text-neutral-800">{heardText}</span>
+        </p>
       )}
+
+      <div className="flex gap-3 flex-wrap">
+        <button
+          type="button"
+          onClick={submit}
+          disabled={!heardText.trim() || isRecording || submitted}
+          className="rounded-xl bg-[rgb(255,55,1)] px-8 py-3 text-[16px] font-bold text-white disabled:opacity-50 hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
+        >
+          Submit
+        </button>
+        {(micError || !heardText) && !submitted && (
+          <button
+            type="button"
+            onClick={skip}
+            className="rounded-xl border-2 border-neutral-200 px-5 py-3 text-[15px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all"
+          >
+            Skip this question
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -715,6 +861,7 @@ function ResultScreen({
   const cfg = RESULT_CONFIG[result];
   return (
     <div className="text-center max-w-lg mx-auto">
+      <LessonCelebration />
       <div className="text-6xl mb-4">
         {result === "C1+" ? "🎓" : result === "A1" ? "🌱" : "⭐"}
       </div>
@@ -775,7 +922,6 @@ function ResultScreen({
 // Main component
 // ---------------------------------------------------------------------------
 
-type AlgStats = Record<TestLevel, { c: number; t: number }>;
 type ExercisePools = Record<TestLevel, Exercise[]>;
 type Pointers = Record<TestLevel, number>;
 
@@ -794,16 +940,8 @@ export default function LevelTestContent({
   const [resultSaved, setResultSaved] = useState(false);
   const [pending, setPending] = useState<PendingFeedback | null>(null);
 
-  // Algorithm state in refs to avoid stale closures in handlers
-  const currentLevel = useRef<TestLevel>("A2");
-  const streak = useRef(0);
-  const totalRef = useRef(0);
-  const stats = useRef<AlgStats>({
-    A1: { c: 0, t: 0 },
-    A2: { c: 0, t: 0 },
-    B1: { c: 0, t: 0 },
-    B2: { c: 0, t: 0 },
-  });
+  // Algorithm state in a ref to avoid stale closures in handlers.
+  const algState = useRef<AlgState>(initialState());
   const pools = useRef<ExercisePools>({ A1: [], A2: [], B1: [], B2: [] });
   const ptrs = useRef<Pointers>({ A1: 0, A2: 0, B1: 0, B2: 0 });
 
@@ -815,9 +953,13 @@ export default function LevelTestContent({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function nextExercise(level: TestLevel): Exercise {
+  function nextExercise(level: TestLevel): Exercise | null {
     const pool = pools.current[level];
-    const idx = ptrs.current[level] % pool.length;
+    const idx = ptrs.current[level];
+    if (idx >= pool.length) {
+      // Pool exhausted: don't repeat questions. Caller terminates the test.
+      return null;
+    }
     ptrs.current[level]++;
     return pool[idx];
   }
@@ -849,68 +991,52 @@ export default function LevelTestContent({
   }
 
   function handleAnswer(wasCorrect: boolean) {
-    const level = currentLevel.current;
+    const level = algState.current.currentLevel;
+    const pool = pools.current[level];
+    // The pool pointer was advanced when we served the current question,
+    // so `ptrs[level] === pool.length` after this answer means we just
+    // finished the last question of this level.
+    const levelComplete = ptrs.current[level] >= pool.length;
 
-    // Update stats
-    stats.current[level].t++;
-    if (wasCorrect) stats.current[level].c++;
-    totalRef.current++;
-    setTotalAnswered(totalRef.current);
-
-    // Update streak and compute next level
-    let nextLevel: TestLevel = level;
-    let terminated = false;
-    let termResult: ResultLevel | null = null;
-
-    if (wasCorrect) {
-      streak.current++;
-      if (streak.current >= STREAK_TO_ADVANCE) {
-        streak.current = 0;
-        const up = LEVEL_UP[level];
-        if (!up) {
-          // Already at B2 and passed — C1+
-          terminated = true;
-          termResult = "C1+";
-        } else {
-          nextLevel = up;
-        }
-      }
-    } else {
-      streak.current = 0;
-      const down = LEVEL_DOWN[level];
-      if (!down) {
-        // Already at A1 and failed
-        terminated = true;
-        termResult = computeResult(stats.current, level);
-      } else {
-        nextLevel = down;
-      }
-    }
-
-    if (!terminated && totalRef.current >= MAX_QUESTIONS) {
-      terminated = true;
-      termResult = computeResult(stats.current, nextLevel);
-    }
-
-    currentLevel.current = nextLevel;
+    const result = step(algState.current, wasCorrect, levelComplete);
+    algState.current = result.state;
+    setTotalAnswered(result.state.totalAnswered);
 
     const isAuto = AUTO_CORRECT_TYPES.has(exercise!.type);
 
-    if (terminated) {
+    if (result.type === "terminate") {
       if (isAuto) {
-        finalize(termResult!);
+        finalize(result.result);
       } else {
         setPending({
           correct: wasCorrect,
           correctAnswer: exercise!.correct_answer ?? "",
           explanation: exercise!.explanation,
-          nextAction: { type: "terminate", result: termResult! },
+          nextAction: { type: "terminate", result: result.result },
         });
       }
       return;
     }
 
+    const nextLevel = result.state.currentLevel;
     const next = nextExercise(nextLevel);
+
+    // The advanced level's pool is empty (or never seeded). Treat this as
+    // a pass at the previous level and terminate with the current state.
+    if (next === null) {
+      const fallback = algState.current.stats[level].c >= 1 ? nextLevel : level;
+      if (isAuto) {
+        finalize(fallback);
+      } else {
+        setPending({
+          correct: wasCorrect,
+          correctAnswer: exercise!.correct_answer ?? "",
+          explanation: exercise!.explanation,
+          nextAction: { type: "terminate", result: fallback },
+        });
+      }
+      return;
+    }
 
     if (isAuto) {
       setExercise(next);
@@ -946,23 +1072,24 @@ export default function LevelTestContent({
         )
       );
       LEVELS.forEach((l, i) => {
-        pools.current[l] = shuffle(responses[i].exercises ?? []);
+        // Preserve the API's order_index sort: the test should walk
+        // questions in the same deterministic order every time, so a user
+        // who hits "Restart" sees the same first question as before.
+        pools.current[l] = responses[i].exercises ?? [];
         ptrs.current[l] = 0;
       });
       // Reset algorithm state
-      currentLevel.current = "A2";
-      streak.current = 0;
-      totalRef.current = 0;
-      stats.current = {
-        A1: { c: 0, t: 0 },
-        A2: { c: 0, t: 0 },
-        B1: { c: 0, t: 0 },
-        B2: { c: 0, t: 0 },
-      };
+      // Reset algorithm state to a fresh start-at-A1.
+      algState.current = initialState();
       setTotalAnswered(0);
       setPending(null);
 
-      const first = nextExercise("A2");
+      const first = nextExercise(algState.current.currentLevel);
+      if (first === null) {
+        // No questions seeded for the starting level — bail to intro.
+        setPhase("intro");
+        return;
+      }
       setExercise(first);
       setPhase("testing");
     } catch {
@@ -986,11 +1113,11 @@ export default function LevelTestContent({
             <span className="text-[rgb(255,55,1)]">English level</span>
           </h1>
           <p className="text-[17px] text-neutral-600 leading-relaxed mb-3">
-            Answer questions built around real developer situations. The test
-            adapts to your level as you go.
+            Answer questions built around real developer situations. We start
+            at A1 and move you up one level at a time when you pass.
           </p>
           <ul className="text-[15px] text-neutral-500 mb-8 space-y-1">
-            <li>About 10 to 15 questions</li>
+            <li>5 to 20 questions, depending on your level</li>
             <li>No sign-up required</li>
             <li>Built for software developers</li>
           </ul>
@@ -1040,7 +1167,7 @@ export default function LevelTestContent({
             Question {totalAnswered + 1}
           </span>
         </div>
-        <ProgressBar current={totalAnswered} total={MAX_QUESTIONS} />
+        <ProgressBar current={totalAnswered} total={20} />
         <div className="mt-8" />
 
         {/* Exercise card */}

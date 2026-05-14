@@ -718,6 +718,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       <>
         <SignupBanner />
         <Header />
+        <LessonCelebration />
         <main className="min-h-screen bg-[#f8f5f0] flex items-center justify-center px-6 py-10">
           <div className="max-w-md w-full mx-auto bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm text-center">
             <div className="w-16 h-16 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center mx-auto mb-6">
@@ -1594,6 +1595,12 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
                         <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700">
                           <span className="font-bold block mb-1">Explanation:</span>
                           {feedback.explanation}
+                        </div>
+                      )}
+                      {!feedback.is_correct && feedback.hint && (
+                        <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700 mt-2">
+                          <span className="font-bold block mb-1">Hint:</span>
+                          {feedback.hint}
                         </div>
                       )}
                     </div>

@@ -1523,6 +1523,12 @@ export default function LessonPage() {
                         {feedback.explanation}
                       </div>
                     )}
+                    {!feedback.is_correct && feedback.hint && (
+                      <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700 mt-2">
+                        <span className="font-bold block mb-1">Hint:</span>
+                        {feedback.hint}
+                      </div>
+                    )}
                   </div>
                   <p className="text-center text-sm text-neutral-400 mb-4">
                     Exercise {currentIndex + 1} of {exercises.length}

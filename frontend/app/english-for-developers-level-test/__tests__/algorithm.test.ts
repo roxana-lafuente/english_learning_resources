@@ -1,225 +1,148 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
+  PASS_THRESHOLD,
+  emptyStats,
+  initialState,
   simulate,
   step,
-  initialState,
-  computeResult,
-  emptyStats,
-  MAX_QUESTIONS,
 } from "../algorithm";
 
-// Helper: build an answer sequence of n correct followed by m incorrect
-function seq(correct: number, incorrect: number): boolean[] {
-  return [...Array(correct).fill(true), ...Array(incorrect).fill(false)];
+const POOL = 5;
+
+/** Build a sequence that asks `pool` questions at the current level with
+ *  `correctCount` correct answers, marking the last one as levelComplete. */
+function level(correctCount: number, pool = POOL): { correct: boolean; levelComplete: boolean }[] {
+  const out: { correct: boolean; levelComplete: boolean }[] = [];
+  for (let i = 0; i < pool; i++) {
+    out.push({
+      correct: i < correctCount,
+      levelComplete: i === pool - 1,
+    });
+  }
+  return out;
 }
 
-// Helper: repeat a pattern n times
-function repeat(pattern: boolean[], n: number): boolean[] {
-  return Array.from({ length: n }, () => pattern).flat();
-}
-
-describe("computeResult", () => {
-  it("returns highest level with >=50% correct", () => {
-    const stats = emptyStats();
-    stats.A1 = { c: 3, t: 4 }; // 75%
-    stats.A2 = { c: 2, t: 4 }; // 50%
-    stats.B1 = { c: 1, t: 4 }; // 25%
-    stats.B2 = { c: 0, t: 0 };
-    expect(computeResult(stats, "A1")).toBe("A2");
-  });
-
-  it("falls back to lastLevel when no level has >=50%", () => {
-    const stats = emptyStats();
-    stats.A1 = { c: 1, t: 4 }; // 25%
-    expect(computeResult(stats, "A2")).toBe("A2");
-  });
-
-  it("returns B2 when B2 has >=50%", () => {
-    const stats = emptyStats();
-    stats.B2 = { c: 2, t: 3 }; // 67%
-    expect(computeResult(stats, "B2")).toBe("B2");
+describe("initialState", () => {
+  it("starts at A1 with empty stats", () => {
+    const s = initialState();
+    expect(s.currentLevel).toBe("A1");
+    expect(s.totalAnswered).toBe(0);
+    expect(s.stats).toEqual(emptyStats());
   });
 });
 
-describe("step", () => {
-  it("increments streak on correct answer", () => {
-    const state = initialState();
-    const result = step(state, true);
-    expect(result.type).toBe("continue");
-    if (result.type === "continue") {
-      expect(result.state.streak).toBe(1);
-      expect(result.state.totalAnswered).toBe(1);
-    }
-  });
-
-  it("resets streak and drops level on wrong answer", () => {
-    const state = { ...initialState(), currentLevel: "B1" as const, streak: 1 };
-    const result = step(state, false);
-    expect(result.type).toBe("continue");
-    if (result.type === "continue") {
-      expect(result.state.streak).toBe(0);
-      expect(result.state.currentLevel).toBe("A2");
-    }
-  });
-
-  it("advances level after 2 correct in a row", () => {
-    let state = initialState(); // starts at A2
-    state = { ...state, streak: 1 };
-    const result = step(state, true); // streak = 2 → advance
-    expect(result.type).toBe("continue");
-    if (result.type === "continue") {
-      expect(result.state.currentLevel).toBe("B1");
-      expect(result.state.streak).toBe(0);
-    }
-  });
-
-  it("terminates with C1+ when streak reaches 2 at B2", () => {
-    const state = {
-      currentLevel: "B2" as const,
-      streak: 1,
-      totalAnswered: 5,
-      stats: emptyStats(),
-    };
-    const result = step(state, true);
-    expect(result.type).toBe("terminate");
-    if (result.type === "terminate") {
-      expect(result.result).toBe("C1+");
-    }
-  });
-
-  it("terminates when wrong at A1", () => {
-    const state = {
-      currentLevel: "A1" as const,
-      streak: 0,
-      totalAnswered: 3,
-      stats: { ...emptyStats(), A1: { c: 1, t: 2 } },
-    };
-    const result = step(state, false);
-    expect(result.type).toBe("terminate");
-  });
-
-  it("terminates after MAX_QUESTIONS regardless of level", () => {
-    const state = {
-      currentLevel: "A2" as const,
-      streak: 0,
-      totalAnswered: MAX_QUESTIONS - 1,
-      stats: emptyStats(),
-    };
-    const result = step(state, true);
-    expect(result.type).toBe("terminate");
+describe("PASS_THRESHOLD", () => {
+  it("is 0.6 — three out of five correct passes a level", () => {
+    expect(PASS_THRESHOLD).toBe(0.6);
   });
 });
 
-describe("simulate — A1 user", () => {
-  it("fails at A2, gets dropped to A1, keeps failing → A1 result", () => {
-    // Wrong at A2 → drop to A1, wrong at A1 → terminate
-    const { result } = simulate([false, false]);
-    expect(result).toBe("A1");
-  });
+describe("step — within a level (levelComplete = false)", () => {
+  it("continues at the same level and tracks stats", () => {
+    let s = initialState();
+    const r1 = step(s, true, false);
+    expect(r1.type).toBe("continue");
+    if (r1.type !== "continue") return;
+    expect(r1.state.currentLevel).toBe("A1");
+    expect(r1.state.stats.A1).toEqual({ c: 1, t: 1 });
 
-  it("passes a few A1 questions but never enough at A2 → A1 result", () => {
-    // Wrong at A2 → A1, correct at A1, correct at A1 → advance back to A2,
-    // wrong at A2 → A1, wrong at A1 → terminate
-    const { result } = simulate([false, true, true, false, false]);
-    expect(result).toBe("A1");
-  });
-});
-
-describe("simulate — A2 user", () => {
-  it("passes A2 (2 correct), fails at B1 once, drops back to A2 → A2 result", () => {
-    // correct, correct → advance to B1; wrong at B1 → A2; then hits max or terminates
-    // wrong at A2 again → A1; correct, correct → A2; ... eventually terminates with A2
-    const answers = [
-      true, true,   // A2 streak 2 → advance to B1
-      false,        // B1 wrong → drop to A2
-      true, true,   // A2 streak 2 → advance to B1
-      false,        // B1 wrong → A2
-      true, true,   // A2 again → B1
-      false,        // B1 wrong → A2
-      true, true,   // A2 → B1
-      false,        // B1 → A2
-      true, true,   // A2 → B1
-      false,        // B1 → A2 (15 total)
-    ];
-    const { result, totalAnswered } = simulate(answers);
-    expect(totalAnswered).toBe(MAX_QUESTIONS);
-    // A2 had majority correct, B1 never reached 50%
-    expect(result).toBe("A2");
+    s = r1.state;
+    const r2 = step(s, false, false);
+    expect(r2.type).toBe("continue");
+    if (r2.type !== "continue") return;
+    expect(r2.state.currentLevel).toBe("A1");
+    expect(r2.state.stats.A1).toEqual({ c: 1, t: 2 });
   });
 });
 
-describe("simulate — B1 user", () => {
-  it("passes A2 and B1, fails B2 → B1 result", () => {
-    const answers = [
-      true, true,   // A2 → B1
-      true, true,   // B1 → B2
-      false,        // B2 → B1
-      true, true,   // B1 → B2
-      false,        // B2 → B1
-      true, true,   // B1 → B2
-      false,        // B2 → B1
-      true, true,   // B1 → B2
-      false,        // B2 → B1 (15 total)
-    ];
-    const { result, totalAnswered } = simulate(answers);
-    expect(totalAnswered).toBeLessThanOrEqual(MAX_QUESTIONS);
-    expect(result).toBe("B1");
+describe("step — at end of a level", () => {
+  it("advances to the next level when accuracy >= 0.6", () => {
+    // 3 of 5 correct at A1 = 60%, exactly threshold -> advance.
+    const r = simulate(level(3));
+    // Test isn't over (only one level done); simulate() returns highest passed.
+    expect(r.result).toBe("A1");
+    expect(r.totalAnswered).toBe(5);
+    expect(r.stats.A1).toEqual({ c: 3, t: 5 });
+    expect(r.stats.A2).toEqual({ c: 0, t: 0 });
+  });
+
+  it("terminates at A1 when the user fails A1", () => {
+    // 2 of 5 correct at A1 = 40% -> fail at A1.
+    const r = simulate(level(2));
+    expect(r.result).toBe("A1");
+    expect(r.totalAnswered).toBe(5);
+  });
+
+  it("terminates with C1+ after passing A1, A2, B1, B2", () => {
+    const r = simulate([
+      ...level(5), // A1 pass (perfect)
+      ...level(5), // A2 pass
+      ...level(5), // B1 pass
+      ...level(5), // B2 pass -> C1+
+    ]);
+    expect(r.result).toBe("C1+");
+    expect(r.totalAnswered).toBe(20);
   });
 });
 
-describe("simulate — B2 user", () => {
-  it("passes A2, B1, B2 streak → C1+", () => {
-    const answers = [
-      true, true,   // A2 → B1
-      true, true,   // B1 → B2
-      true, true,   // B2 streak 2 → C1+
-    ];
-    const { result, totalAnswered } = simulate(answers);
-    expect(result).toBe("C1+");
-    expect(totalAnswered).toBe(6);
+describe("simulate — placement scenarios", () => {
+  it("perfect A1, fail A2 -> places at A1", () => {
+    const r = simulate([...level(5), ...level(2)]);
+    expect(r.result).toBe("A1");
+    expect(r.totalAnswered).toBe(10);
+    expect(r.stats.A1.c).toBe(5);
+    expect(r.stats.A2.c).toBe(2);
+  });
+
+  it("pass A1, pass A2, fail B1 -> places at A2", () => {
+    const r = simulate([...level(4), ...level(3), ...level(1)]);
+    expect(r.result).toBe("A2");
+    expect(r.totalAnswered).toBe(15);
+  });
+
+  it("pass A1, A2, B1, fail B2 -> places at B1", () => {
+    const r = simulate([...level(5), ...level(4), ...level(3), ...level(2)]);
+    expect(r.result).toBe("B1");
+    expect(r.totalAnswered).toBe(20);
+  });
+
+  it("0/5 at A1 -> places at A1 (no level passed)", () => {
+    const r = simulate(level(0));
+    expect(r.result).toBe("A1");
+    expect(r.totalAnswered).toBe(5);
   });
 });
 
-describe("simulate — MAX_QUESTIONS termination", () => {
-  it("never exceeds MAX_QUESTIONS", () => {
-    // Oscillating user: alternates correct/incorrect
-    const answers = repeat([true, false], MAX_QUESTIONS);
-    const { totalAnswered } = simulate(answers);
-    expect(totalAnswered).toBeLessThanOrEqual(MAX_QUESTIONS);
+describe("simulate — exact threshold edges", () => {
+  it("3 of 5 (= 60%) passes the level", () => {
+    const r = simulate([...level(3), ...level(2)]);
+    // A1 passed (3/5), A2 failed (2/5) -> A1.
+    expect(r.result).toBe("A1");
+    expect(r.totalAnswered).toBe(10);
   });
 
-  it("terminates at exactly MAX_QUESTIONS for a user who keeps oscillating", () => {
-    // Always correct → advances until B2, then keeps going up to MAX_QUESTIONS
-    const allCorrect = Array(MAX_QUESTIONS).fill(true);
-    const { totalAnswered } = simulate(allCorrect);
-    // Should terminate early with C1+ (streak of 2 at B2)
-    expect(totalAnswered).toBeLessThan(MAX_QUESTIONS);
-    const { result } = simulate(allCorrect);
-    expect(result).toBe("C1+");
-  });
-
-  it("terminates at MAX_QUESTIONS for oscillating answers", () => {
-    // Oscillate at each level: correct once, wrong once — never builds streak
-    const oscillating = Array(MAX_QUESTIONS).fill(null).map((_, i) => i % 2 === 0);
-    const { totalAnswered } = simulate(oscillating);
-    expect(totalAnswered).toBeLessThanOrEqual(MAX_QUESTIONS);
+  it("2 of 5 (= 40%) fails the level", () => {
+    const r = simulate(level(2));
+    expect(r.result).toBe("A1");
   });
 });
 
-describe("simulate — edge cases", () => {
-  it("returns a valid result level for empty answer sequence", () => {
-    const { result } = simulate([]);
-    expect(["A1", "A2", "B1", "B2", "C1+"]).toContain(result);
+describe("simulate — incomplete sequences", () => {
+  it("returns highest-passed estimate when input runs out mid-level", () => {
+    // 3 correct at A1 but levelComplete never set -> A1 still passing best estimate.
+    const r = simulate([
+      { correct: true, levelComplete: false },
+      { correct: true, levelComplete: false },
+      { correct: true, levelComplete: false },
+    ]);
+    expect(r.totalAnswered).toBe(3);
+    // A1 has 3/3 = 100% so passes -> result is A1.
+    expect(r.result).toBe("A1");
   });
 
-  it("single wrong answer drops from A2 to A1, wrong again terminates", () => {
-    const { result, totalAnswered } = simulate([false, false]);
-    expect(result).toBe("A1");
-    expect(totalAnswered).toBe(2);
-  });
-
-  it("always wrong from start → A1", () => {
-    const { result } = simulate(Array(20).fill(false));
-    expect(result).toBe("A1");
+  it("returns A1 by default when no answers were given", () => {
+    const r = simulate([]);
+    expect(r.result).toBe("A1");
+    expect(r.totalAnswered).toBe(0);
   });
 });
