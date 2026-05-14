@@ -1,6 +1,7 @@
 "use client";
 
 import Footer from "@/components/layout/Footer";
+import LessonCelebration from "@/components/LessonCelebration";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import type { ReactNode } from "react";
@@ -860,6 +861,7 @@ function ResultScreen({
   const cfg = RESULT_CONFIG[result];
   return (
     <div className="text-center max-w-lg mx-auto">
+      <LessonCelebration />
       <div className="text-6xl mb-4">
         {result === "C1+" ? "🎓" : result === "A1" ? "🌱" : "⭐"}
       </div>
