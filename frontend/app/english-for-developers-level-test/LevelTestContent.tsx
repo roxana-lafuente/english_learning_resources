@@ -5,14 +5,8 @@ import Link from "next/link";
 import { useSession } from "next-auth/react";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  LEVEL_UP,
-  LEVEL_DOWN,
-  STREAK_TO_ADVANCE,
-  MAX_QUESTIONS,
-  computeResult,
-} from "./algorithm";
-import type { TestLevel, ResultLevel } from "./algorithm";
+import { initialState, step } from "./algorithm";
+import type { AlgState, TestLevel, ResultLevel } from "./algorithm";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -926,7 +920,6 @@ function ResultScreen({
 // Main component
 // ---------------------------------------------------------------------------
 
-type AlgStats = Record<TestLevel, { c: number; t: number }>;
 type ExercisePools = Record<TestLevel, Exercise[]>;
 type Pointers = Record<TestLevel, number>;
 
@@ -945,16 +938,8 @@ export default function LevelTestContent({
   const [resultSaved, setResultSaved] = useState(false);
   const [pending, setPending] = useState<PendingFeedback | null>(null);
 
-  // Algorithm state in refs to avoid stale closures in handlers
-  const currentLevel = useRef<TestLevel>("A2");
-  const streak = useRef(0);
-  const totalRef = useRef(0);
-  const stats = useRef<AlgStats>({
-    A1: { c: 0, t: 0 },
-    A2: { c: 0, t: 0 },
-    B1: { c: 0, t: 0 },
-    B2: { c: 0, t: 0 },
-  });
+  // Algorithm state in a ref to avoid stale closures in handlers.
+  const algState = useRef<AlgState>(initialState());
   const pools = useRef<ExercisePools>({ A1: [], A2: [], B1: [], B2: [] });
   const ptrs = useRef<Pointers>({ A1: 0, A2: 0, B1: 0, B2: 0 });
 
@@ -1004,81 +989,48 @@ export default function LevelTestContent({
   }
 
   function handleAnswer(wasCorrect: boolean) {
-    const level = currentLevel.current;
+    const level = algState.current.currentLevel;
+    const pool = pools.current[level];
+    // The pool pointer was advanced when we served the current question,
+    // so `ptrs[level] === pool.length` after this answer means we just
+    // finished the last question of this level.
+    const levelComplete = ptrs.current[level] >= pool.length;
 
-    // Update stats
-    stats.current[level].t++;
-    if (wasCorrect) stats.current[level].c++;
-    totalRef.current++;
-    setTotalAnswered(totalRef.current);
-
-    // Update streak and compute next level
-    let nextLevel: TestLevel = level;
-    let terminated = false;
-    let termResult: ResultLevel | null = null;
-
-    if (wasCorrect) {
-      streak.current++;
-      if (streak.current >= STREAK_TO_ADVANCE) {
-        streak.current = 0;
-        const up = LEVEL_UP[level];
-        if (!up) {
-          // Already at B2 and passed — C1+
-          terminated = true;
-          termResult = "C1+";
-        } else {
-          nextLevel = up;
-        }
-      }
-    } else {
-      streak.current = 0;
-      const down = LEVEL_DOWN[level];
-      if (!down) {
-        // Already at A1 and failed
-        terminated = true;
-        termResult = computeResult(stats.current, level);
-      } else {
-        nextLevel = down;
-      }
-    }
-
-    if (!terminated && totalRef.current >= MAX_QUESTIONS) {
-      terminated = true;
-      termResult = computeResult(stats.current, nextLevel);
-    }
-
-    currentLevel.current = nextLevel;
+    const result = step(algState.current, wasCorrect, levelComplete);
+    algState.current = result.state;
+    setTotalAnswered(result.state.totalAnswered);
 
     const isAuto = AUTO_CORRECT_TYPES.has(exercise!.type);
 
-    if (terminated) {
+    if (result.type === "terminate") {
       if (isAuto) {
-        finalize(termResult!);
+        finalize(result.result);
       } else {
         setPending({
           correct: wasCorrect,
           correctAnswer: exercise!.correct_answer ?? "",
           explanation: exercise!.explanation,
-          nextAction: { type: "terminate", result: termResult! },
+          nextAction: { type: "terminate", result: result.result },
         });
       }
       return;
     }
 
+    const nextLevel = result.state.currentLevel;
     const next = nextExercise(nextLevel);
 
-    // No more questions in the next level's pool — terminate the test with
-    // the current best estimate rather than repeating questions.
+    // The advanced level's pool is empty (or never seeded). Treat this as
+    // a pass at the previous level and terminate with the current state.
     if (next === null) {
-      const result = computeResult(stats.current, nextLevel);
+      const fallback = algState.current.stats[level].c >= 1 ? nextLevel : level;
       if (isAuto) {
-        finalize(result);
+        finalize(fallback);
       } else {
         setPending({
           correct: wasCorrect,
           correctAnswer: exercise!.correct_answer ?? "",
           explanation: exercise!.explanation,
-          nextAction: { type: "terminate", result },
+          nextAction: { type: "terminate", result: fallback },
         });
       }
       return;
@@ -1125,21 +1077,14 @@ export default function LevelTestContent({
         ptrs.current[l] = 0;
       });
       // Reset algorithm state
-      currentLevel.current = "A2";
-      streak.current = 0;
-      totalRef.current = 0;
-      stats.current = {
-        A1: { c: 0, t: 0 },
-        A2: { c: 0, t: 0 },
-        B1: { c: 0, t: 0 },
-        B2: { c: 0, t: 0 },
-      };
+      // Reset algorithm state to a fresh start-at-A1.
+      algState.current = initialState();
       setTotalAnswered(0);
       setPending(null);
 
-      const first = nextExercise("A2");
+      const first = nextExercise(algState.current.currentLevel);
       if (first === null) {
-        // No A2 questions seeded — bail back to the intro screen.
+        // No questions seeded for the starting level — bail to intro.
         setPhase("intro");
         return;
       }
@@ -1220,7 +1165,7 @@ export default function LevelTestContent({
             Question {totalAnswered + 1}
           </span>
         </div>
-        <ProgressBar current={totalAnswered} total={MAX_QUESTIONS} />
+        <ProgressBar current={totalAnswered} total={20} />
         <div className="mt-8" />
 
         {/* Exercise card */}
