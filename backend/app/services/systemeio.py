@@ -170,7 +170,7 @@ def add_contact(email: str, name: str | None, utm_source: str | None = None) -> 
             if len(parts) > 1:
                 fields.append({"slug": "surname", "value": " ".join(parts[1:])})
     if utm_source:
-        fields.append({"slug": "utm_source", "value": utm_source})
+        fields.append({"slug": "UTM_SOURCE", "value": utm_source})
 
     payload: dict = {"email": email}
     if fields:
@@ -183,17 +183,27 @@ def add_contact(email: str, name: str | None, utm_source: str | None = None) -> 
             headers={"X-API-Key": token, "Content-Type": "application/json"},
             timeout=10,
         )
-        if resp.status_code not in (200, 201, 204):
+        if resp.status_code in (200, 201):
+            contact_id = resp.json().get("id")
+            if not contact_id:
+                logger.warning(
+                    "Systeme.io contact creation returned no ID for %s", email
+                )
+                return
+        elif resp.status_code == 422:
+            # Contact already exists — look it up and tag it.
+            contact_id = _find_contact_id(email, token)
+            if not contact_id:
+                logger.warning(
+                    "Systeme.io: contact exists but could not be found for %s", email
+                )
+                return
+        else:
             logger.warning(
                 "Systeme.io contact creation returned %s: %s",
                 resp.status_code,
                 resp.text[:200],
             )
-            return
-
-        contact_id = resp.json().get("id")
-        if not contact_id:
-            logger.warning("Systeme.io contact creation returned no ID for %s", email)
             return
     except Exception:
         logger.exception("Failed to add contact to Systeme.io for %s", email)

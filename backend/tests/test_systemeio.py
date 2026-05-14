@@ -74,7 +74,7 @@ class TestAddContactPayload:
             systemeio.add_contact("u@example.com", "Ada Lovelace", utm_source="google")
 
         payload = mock_post.call_args_list[0].kwargs["json"]
-        assert {"slug": "utm_source", "value": "google"} in payload["fields"]
+        assert {"slug": "UTM_SOURCE", "value": "google"} in payload["fields"]
 
     def test_no_name_no_utm_omits_fields(self, fake_token: None) -> None:
         with patch("app.services.systemeio.httpx.post", _ok_post()) as mock_post:
@@ -88,7 +88,7 @@ class TestAddContactPayload:
             systemeio.add_contact("u@example.com", "   ", utm_source="referral")
 
         payload = mock_post.call_args_list[0].kwargs["json"]
-        assert payload["fields"] == [{"slug": "utm_source", "value": "referral"}]
+        assert payload["fields"] == [{"slug": "UTM_SOURCE", "value": "referral"}]
 
     def test_no_top_level_firstname_key(self, fake_token: None) -> None:
         """Systeme.io ignores top-level firstName — make sure we don't send it."""
@@ -123,7 +123,7 @@ class TestRegisterPropagatesUserData:
         assert payload["email"] == "ada@example.com"
         assert {"slug": "first_name", "value": "Ada"} in payload["fields"]
         assert {"slug": "surname", "value": "Lovelace"} in payload["fields"]
-        assert {"slug": "utm_source", "value": "google"} in payload["fields"]
+        assert {"slug": "UTM_SOURCE", "value": "google"} in payload["fields"]
 
         user = auth_db.query(User).filter(User.email == "ada@example.com").first()
         assert user is not None
@@ -144,7 +144,7 @@ class TestRegisterPropagatesUserData:
 
         assert response.status_code == 201
         payload = mock_post.call_args_list[0].kwargs["json"]
-        assert all(f["slug"] != "utm_source" for f in payload.get("fields", []))
+        assert all(f["slug"] != "UTM_SOURCE" for f in payload.get("fields", []))
         assert {"slug": "first_name", "value": "Grace"} in payload["fields"]
 
     def test_oauth_signin_sends_name_and_utm_to_systemeio(
@@ -167,4 +167,4 @@ class TestRegisterPropagatesUserData:
         assert payload["email"] == "oauth@example.com"
         assert {"slug": "first_name", "value": "Linus"} in payload["fields"]
         assert {"slug": "surname", "value": "Torvalds"} in payload["fields"]
-        assert {"slug": "utm_source", "value": "facebook"} in payload["fields"]
+        assert {"slug": "UTM_SOURCE", "value": "facebook"} in payload["fields"]
