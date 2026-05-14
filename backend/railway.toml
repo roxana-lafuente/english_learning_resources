@@ -3,4 +3,4 @@
 builder = "nixpacks"
 
 [deploy]
-startCommand = "alembic upgrade head && python scripts/backfill_explanations.py --write && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+startCommand = "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
