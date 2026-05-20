@@ -318,6 +318,23 @@ function MultipleChoiceExercise({
     onAnswer(selected === correctKey);
   }
 
+  useEffect(() => {
+    if (submitted) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (submitted) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "Enter") { submit(); return; }
+      const pressed = e.key.toLowerCase();
+      const match = choices.find((c) => c.key.toLowerCase() === pressed);
+      if (match) setSelected(match.key);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [submitted, selected, choices]);
+
   return (
     <div>
       <p className="text-[18px] font-semibold text-neutral-800 mb-5 leading-relaxed">

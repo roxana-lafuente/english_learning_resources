@@ -24,6 +24,9 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 import requests
+from dotenv import load_dotenv
+
+load_dotenv()
 
 SITEMAP_URL = "https://www.lingua-e.com/sitemap.xml"
 INDEXING_ENDPOINT = "https://indexing.googleapis.com/v3/urlNotifications:publish"

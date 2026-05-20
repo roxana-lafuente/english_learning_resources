@@ -641,6 +641,28 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
     if (leftSel && newRight) resolveMatch(leftSel, newRight, matches);
   };
 
+  useEffect(() => {
+    if (submitted) return;
+    if (ex.type !== "multiple_choice" && ex.type !== "odd_one_out") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (submitted) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      const pressed = e.key.toLowerCase();
+      if (ex.type === "multiple_choice") {
+        const match = ex.options.find((o) => o.key.toLowerCase() === pressed);
+        if (match) checkMultipleChoice(match.text);
+      } else {
+        const match = ex.options.find((_opt, i) => String.fromCharCode(97 + i) === pressed);
+        if (match) checkOddOneOut(match);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [submitted, ex]);
+
   return (
     <div className="bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] shadow-sm min-h-[380px]">
       <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[rgb(255,239,234)] text-[rgb(255,55,1)] mb-6">

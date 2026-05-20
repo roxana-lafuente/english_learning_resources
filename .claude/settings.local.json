@@ -111,7 +111,23 @@
       "Bash(.venv/bin/locust:*)",
       "Bash(curl -s http://localhost:8000/api/v1/topics/talking-about-your-work-a2/lessons)",
       "Bash(curl -s http://localhost:8000/api/v1/topics/greetings-and-introductions-a1/lessons)",
-      "Bash(curl -s http://localhost:8000/api/v1/topics/asking-basic-information-a1/lessons)"
+      "Bash(curl -s http://localhost:8000/api/v1/topics/asking-basic-information-a1/lessons)",
+      "Bash(git checkout:*)",
+      "Bash(git merge:*)",
+      "Bash(git branch:*)",
+      "Bash(.venv/bin/pip freeze:*)",
+      "Bash(.venv/bin/mypy app/main.py app/config.py)",
+      "mcp__puppeteer__puppeteer_navigate",
+      "mcp__puppeteer__puppeteer_screenshot",
+      "mcp__puppeteer__puppeteer_click",
+      "mcp__puppeteer__puppeteer_fill",
+      "mcp__puppeteer__puppeteer_evaluate",
+      "Bash(curl -s http://localhost:3000/es/signup)",
+      "Bash(curl -s https://lingua-e.com/sitemap.xml)",
+      "Bash(curl -sL https://lingua-e.com/sitemap.xml)",
+      "Bash(mkdir -p ~/.config/lingua-e)",
+      "Bash(mv /Users/rlafuente/Code/linguae-v2/lingua-e-496914-e649b97161e5.json ~/.config/lingua-e/google-indexing-key.json)",
+      "Bash(git reset:*)"
     ]
   }
 }
