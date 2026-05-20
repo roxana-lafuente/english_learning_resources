@@ -595,8 +595,8 @@ describe("matching exercise — Spanish locale", () => {
     renderWithLang("es");
     // Badge still translates...
     expect(await screen.findByText("EMPAREJA")).toBeInTheDocument();
-    // ...and pair values remain English.
-    expect(screen.getByRole("button", { name: "Hello" })).toBeInTheDocument();
+    // ...and pair values remain English (use findByRole to wait for matchingLeft state).
+    expect(await screen.findByRole("button", { name: "Hello" })).toBeInTheDocument();
   });
 });
 

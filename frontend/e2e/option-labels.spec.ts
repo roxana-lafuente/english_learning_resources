@@ -251,6 +251,9 @@ test.describe("Option labels: Learn logged-in", () => {
   test("pressing the letter key auto-submits and shows Correct! feedback", async ({ page }) => {
     // In the Learn page, pressing a letter key calls submitAnswer() directly
     // (no "Check answer" step) — feedback appears immediately.
+    // Wait >500 ms so the justFocusedRef suppression window (set on page focus
+    // after navigation) expires before we send the key.
+    await page.waitForTimeout(600);
     await page.keyboard.press("b");
     await expect(page.getByText(/correct!/i)).toBeVisible({ timeout: 5000 });
   });
