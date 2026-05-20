@@ -42,5 +42,9 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Credentials — never commit service account keys
+*-key.json
+*-credentials.json
 .claude/*
 !.claude/agents/
