@@ -1302,6 +1302,18 @@ export default function ExerciseCarousel() {
     };
   }, [hovered, interacted]);
 
+  // Enter key advances to the next slide after the user has submitted an answer
+  useEffect(() => {
+    if (!interacted) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Enter") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      goTo((idx + 1) % EXERCISES.length);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [interacted, idx, goTo]);
+
   return (
     <section className="relative py-20 md:py-28 bg-white overflow-hidden">
       {/* Dot grid */}

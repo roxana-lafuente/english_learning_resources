@@ -970,6 +970,19 @@ export default function LevelTestContent({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Enter key advances past the feedback block (equivalent to clicking Continue)
+  useEffect(() => {
+    if (!pending) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Enter") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      handleContinue();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pending]);
+
   function nextExercise(level: TestLevel): Exercise | null {
     const pool = pools.current[level];
     const idx = ptrs.current[level];
