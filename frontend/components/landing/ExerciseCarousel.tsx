@@ -664,10 +664,12 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
   }, [submitted, ex]);
 
   return (
-    <div className="bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] shadow-sm min-h-[380px]">
-      <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[rgb(255,239,234)] text-[rgb(255,55,1)] mb-6">
+    <div className="bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] shadow-sm h-[560px] md:h-[740px] flex flex-col">
+      <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[rgb(255,239,234)] text-[rgb(255,55,1)] mb-6 shrink-0">
         {getBadgeLabel(ex.type, exT)}
       </span>
+      <div className="flex-1 min-h-0 flex flex-col overflow-y-auto">
+      <div className="my-auto">
 
       {/* ── Vocabulary ── */}
       {ex.type === "vocabulary" && (
@@ -1267,6 +1269,8 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
           )}
         </div>
       )}
+      </div>
+      </div>
     </div>
   );
 }
