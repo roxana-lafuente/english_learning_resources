@@ -1280,6 +1280,8 @@ export default function ExerciseCarousel() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Enter") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
       goTo((idx + 1) % EXERCISES.length);
     };
     window.addEventListener("keydown", onKeyDown);
