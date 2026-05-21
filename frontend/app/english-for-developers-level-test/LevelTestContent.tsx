@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useSession } from "next-auth/react";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
 import { initialState, step } from "./algorithm";
 import type { AlgState, TestLevel, ResultLevel } from "./algorithm";
 
@@ -1021,6 +1022,7 @@ export default function LevelTestContent({
   }
 
   function handleAnswer(wasCorrect: boolean) {
+    if (wasCorrect) playCorrectSound(); else playIncorrectSound();
     const level = algState.current.currentLevel;
     const pool = pools.current[level];
     // The pool pointer was advanced when we served the current question,

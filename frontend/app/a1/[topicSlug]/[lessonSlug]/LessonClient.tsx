@@ -3,6 +3,7 @@
 import Header from "@/components/layout/Header";
 import LessonCelebration from "@/components/LessonCelebration";
 import { useLang, useExerciseT, useT } from "@/lib/i18n";
+import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -525,6 +526,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       });
       if (!res.ok) throw new Error("Failed to submit answer");
       const data: Feedback = await res.json();
+      if (data.is_correct) playCorrectSound(); else playIncorrectSound();
       setFeedback(data);
     } catch (e) {
       alert(e instanceof Error ? e.message : "Something went wrong");

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EXERCISE_STRINGS, useExerciseT, useLang, useT } from "@/lib/i18n";
+import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
 
 const SLIDE_MS = 5000;
 
@@ -507,6 +508,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
   };
 
   const doSubmit = (correct: boolean) => {
+    if (correct) playCorrectSound(); else playIncorrectSound();
     setIsCorrect(correct);
     setSubmitted(true);
     onSubmit();
