@@ -253,11 +253,6 @@ export default function LessonPage() {
   }, []);
 
   useEffect(() => {
-    if (!isFinished) return;
-    playLessonCompleteSound(true);
-  }, [isFinished]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (isFinished) return;
       if (justFocusedRef.current) return;
@@ -521,6 +516,7 @@ export default function LessonPage() {
       setCurrentIndex(currentIndex + 1);
     } else {
       await completeLesson();
+      playLessonCompleteSound(true);
       setIsFinished(true);
     }
   };
@@ -600,6 +596,7 @@ export default function LessonPage() {
       setCurrentIndex(currentIndex + 1);
     } else {
       await completeLesson();
+      playLessonCompleteSound(true);
       setIsFinished(true);
     }
   };

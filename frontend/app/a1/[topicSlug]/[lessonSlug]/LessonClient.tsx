@@ -233,11 +233,6 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
   }, []);
 
   useEffect(() => {
-    if (!isFinished) return;
-    playLessonCompleteSound(true);
-  }, [isFinished]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (isFinished) return;
       if (justFocusedRef.current) return;
@@ -472,6 +467,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       }
     }
     if (nextIndex >= exercises.length) {
+      playLessonCompleteSound(true);
       setIsFinished(true);
     } else {
       setCurrentIndex(nextIndex);
