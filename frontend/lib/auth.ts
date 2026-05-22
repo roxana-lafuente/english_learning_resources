@@ -8,6 +8,7 @@ const apiUrl =
   process.env.API_URL ?? "http://localhost:8000";
 
 const ANON_SESSION_COOKIE = "lingua-e-anon-id";
+const UTM_SOURCE_COOKIE = "pending_utm_source";
 
 async function readAnonSessionIdCookie(): Promise<string | null> {
   try {
@@ -25,6 +26,24 @@ async function clearAnonSessionIdCookie(): Promise<void> {
   } catch {
     // Cookie deletion is best-effort: if cookies() is unavailable in this
     // request context, the short max-age will let the cookie expire on its own.
+  }
+}
+
+async function readUtmSourceCookie(): Promise<string | null> {
+  try {
+    const cookieStore = await cookies();
+    return cookieStore.get(UTM_SOURCE_COOKIE)?.value ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function clearUtmSourceCookie(): Promise<void> {
+  try {
+    const cookieStore = await cookies();
+    cookieStore.delete(UTM_SOURCE_COOKIE);
+  } catch {
+    // best-effort
   }
 }
 
@@ -85,7 +104,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       ) {
         const provider =
           account.provider === "google" ? "google" : "microsoft";
-        const anonSessionId = await readAnonSessionIdCookie();
+        const [anonSessionId, utmSource] = await Promise.all([
+          readAnonSessionIdCookie(),
+          readUtmSourceCookie(),
+        ]);
         const res = await fetch(`${apiUrl}/api/v1/auth/oauth-signin`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -95,6 +117,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             email: token.email,
             name: token.name ?? null,
             ...(anonSessionId ? { anon_session_id: anonSessionId } : {}),
+            ...(utmSource ? { utm_source: utmSource } : {}),
           }),
         });
         if (res.ok) {
@@ -102,7 +125,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           token.accessToken = data.access_token as string;
           token.userId = data.user.id as string;
         }
-        await clearAnonSessionIdCookie();
+        await Promise.all([clearAnonSessionIdCookie(), clearUtmSourceCookie()]);
       }
       return token;
     },
