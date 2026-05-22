@@ -244,10 +244,8 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
 
       if (e.key === "Enter") {
         if (ex.type === "theory" || ex.type === "vocabulary") {
-          if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
           handleGotIt();
         } else if (feedback) {
-          if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
           handleNext();
         } else if (userAnswer && !submitting) {
           submitAnswer(userAnswer);
@@ -646,6 +644,8 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
     const batchSize = exercises.length;
     return (
       <>
+        {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+        <audio autoPlay src="https://cdn.lingua-e.com/sounds/app/success_long.wav" />
         <SignupBanner />
         <Header />
         <LessonCelebration />
@@ -1074,7 +1074,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
                 )}
                 <button
                   type="button"
-                  onClick={() => { if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true); handleGotIt(); }}
+                  onClick={handleGotIt}
                   disabled={submitting}
                   className="mt-8 w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50"
                 >
@@ -1613,7 +1613,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
                     </p>
                     <button
                       type="button"
-                      onClick={() => { if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true); handleNext(); }}
+                      onClick={handleNext}
                       className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
                     >
                       {currentIndex < exercises.length - 1 ? "Next" : "Finish"}
