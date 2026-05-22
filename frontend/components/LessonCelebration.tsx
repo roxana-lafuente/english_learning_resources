@@ -61,6 +61,7 @@ interface Props {
  */
 export default function LessonCelebration({ fire, reducedMotion, sound, playSound }: Props = {}) {
   useEffect(() => {
+    console.log("[LessonCelebration] mounted, sound:", sound);
     if (sound) {
       const triggerSound = playSound ?? (() => playLessonCompleteSound(true));
       triggerSound();

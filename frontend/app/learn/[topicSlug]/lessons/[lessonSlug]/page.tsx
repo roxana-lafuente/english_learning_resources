@@ -485,7 +485,9 @@ export default function LessonPage() {
 
   const handleGotIt = async () => {
     if (submitting) return;
-    // Sound is played by LessonCelebration on mount via useEffect.
+    // Play the correct chime for theory/vocabulary. The completion sound is
+    // handled by LessonCelebration on the finish screen.
+    if (currentIndex < exercises.length - 1) playCorrectSound();
     setSubmitting(true);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];

@@ -7,6 +7,7 @@ const LESSON_FAIL_URL = "https://cdn.lingua-e.com/sounds/app/wrong_long.wav";
 let current: HTMLAudioElement | null = null;
 
 function playSound(url: string): void {
+  console.log("[audio] playSound called:", url);
   try {
     if (current) {
       current.pause();
@@ -14,9 +15,13 @@ function playSound(url: string): void {
     const audio = new Audio(url);
     audio.volume = 0.6;
     current = audio;
-    audio.play().catch(() => {});
-  } catch {
-    // ignore
+    audio.play().then(() => {
+      console.log("[audio] play() resolved OK:", url);
+    }).catch((err: unknown) => {
+      console.warn("[audio] play() rejected:", url, err);
+    });
+  } catch (err) {
+    console.error("[audio] playSound threw:", url, err);
   }
 }
 
