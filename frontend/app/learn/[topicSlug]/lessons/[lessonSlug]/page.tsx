@@ -767,7 +767,7 @@ export default function LessonPage() {
     return (
       <>
         <Header />
-        <LessonCelebration sound />
+        <LessonCelebration sound={true} />
         <main className="bg-[#f8f5f0] px-6 py-10 md:min-h-screen md:flex md:items-center md:justify-center">
           <div className="max-w-md w-full mx-auto bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] text-center">
             <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${nowComplete ? "bg-emerald-100" : "bg-[rgb(255,239,234)]"}`}>

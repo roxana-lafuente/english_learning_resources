@@ -865,7 +865,7 @@ const RESULT_CONFIG: Record<
   },
 };
 
-function ResultScreen({
+export function LevelTestResult({
   result,
   saved,
   isLoggedIn,
@@ -879,8 +879,9 @@ function ResultScreen({
   const cfg = RESULT_CONFIG[result];
   return (
     <div className="text-center max-w-lg mx-auto">
-      <LessonCelebration />
+      <LessonCelebration sound={true} />
       <div className="text-6xl mb-4">
+
         {result === "C1+" ? "🎓" : result === "A1" ? "🌱" : "⭐"}
       </div>
       <h2 className="text-[32px] font-extrabold text-[#1a1a1a] mb-4">
@@ -1176,7 +1177,7 @@ export default function LevelTestContent({
     return (
       <>
         <main className="min-h-screen bg-[#f8f5f0] flex items-center justify-center px-6 py-20">
-          <ResultScreen
+          <LevelTestResult
             result={result}
             saved={resultSaved}
             isLoggedIn={!!session}

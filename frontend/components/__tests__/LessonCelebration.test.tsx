@@ -61,14 +61,27 @@ describe("LessonCelebration", () => {
   });
 
   it("calls playSound when sound prop is true", () => {
+    vi.useFakeTimers();
     const playSound = vi.fn();
     render(<LessonCelebration sound playSound={playSound} reducedMotion={() => false} fire={vi.fn()} />);
+    
+    // Should not have been called yet due to the delay
+    expect(playSound).not.toHaveBeenCalled();
+    
+    // Advance timers
+    vi.advanceTimersByTime(150);
+    
     expect(playSound).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
   });
 
   it("does NOT call playSound when sound prop is absent", () => {
+    vi.useFakeTimers();
     const playSound = vi.fn();
     render(<LessonCelebration playSound={playSound} reducedMotion={() => false} fire={vi.fn()} />);
+    
+    vi.advanceTimersByTime(150);
     expect(playSound).not.toHaveBeenCalled();
+    vi.useRealTimers();
   });
 });

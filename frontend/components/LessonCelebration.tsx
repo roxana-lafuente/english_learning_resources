@@ -61,18 +61,25 @@ interface Props {
  */
 export default function LessonCelebration({ fire, reducedMotion, sound, playSound }: Props = {}) {
   useEffect(() => {
-    console.log("[LessonCelebration] mounted, sound:", sound);
+    let timer: NodeJS.Timeout | undefined;
     if (sound) {
       const triggerSound = playSound ?? (() => playLessonCompleteSound(true));
-      triggerSound();
+      // Small delay ensures the browser's audio state from previous exercise
+      // (correct/incorrect chime) has settled before playing the long success sound.
+      timer = setTimeout(() => {
+        triggerSound();
+      }, 150);
     }
+    
     if (reducedMotion?.()) return;
+    
     const trigger = fire ?? fireConfetti;
     trigger();
+    
     return () => {
+      if (timer) clearTimeout(timer);
       document.body.removeAttribute("data-confetti-fired");
     };
-    // We intentionally only run this once per mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
