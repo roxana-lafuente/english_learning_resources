@@ -244,8 +244,10 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
 
       if (e.key === "Enter") {
         if (ex.type === "theory" || ex.type === "vocabulary") {
+          if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
           handleGotIt();
         } else if (feedback) {
+          if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
           handleNext();
         } else if (userAnswer && !submitting) {
           submitAnswer(userAnswer);
@@ -475,7 +477,6 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
 
   const handleGotIt = async () => {
     if (submitting) return;
-    if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
     setSubmitting(true);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];
@@ -545,7 +546,6 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
 
   const handleNext = () => {
     if (feedback?.is_correct) setCorrectCount((n) => n + 1);
-    if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
     resetExerciseState();
     advanceOrNudge(currentIndex + 1);
   };
@@ -1074,7 +1074,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
                 )}
                 <button
                   type="button"
-                  onClick={handleGotIt}
+                  onClick={() => { if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true); handleGotIt(); }}
                   disabled={submitting}
                   className="mt-8 w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.05] active:scale-[0.95] transition-all duration-200 disabled:opacity-50"
                 >
@@ -1613,7 +1613,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
                     </p>
                     <button
                       type="button"
-                      onClick={handleNext}
+                      onClick={() => { if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true); handleNext(); }}
                       className="w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white hover:scale-[1.05] active:scale-[0.95] transition-all duration-200"
                     >
                       {currentIndex < exercises.length - 1 ? "Next" : "Finish"}
