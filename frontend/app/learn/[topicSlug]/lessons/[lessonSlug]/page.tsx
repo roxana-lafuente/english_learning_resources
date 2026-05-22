@@ -8,6 +8,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { playCorrectSound, playIncorrectSound, playLessonCompleteSound } from "@/lib/audio";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -250,6 +251,11 @@ export default function LessonPage() {
       window.removeEventListener("focus", onFocus);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isFinished) return;
+    playLessonCompleteSound(true);
+  }, [isFinished]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -544,6 +550,7 @@ export default function LessonPage() {
       });
       if (!res.ok) throw new Error("Failed to submit answer");
       const data: Feedback = await res.json();
+      if (data.is_correct) playCorrectSound(); else playIncorrectSound();
       setFeedback(data);
     } catch (e) {
       alert(e instanceof Error ? e.message : "Something went wrong");

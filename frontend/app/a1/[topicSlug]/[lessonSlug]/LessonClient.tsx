@@ -234,8 +234,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
 
   useEffect(() => {
     if (!isFinished) return;
-    const passed = exercises.length > 0 && correctCount / exercises.length >= 0.6;
-    playLessonCompleteSound(passed);
+    playLessonCompleteSound(true);
   }, [isFinished]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
