@@ -3,7 +3,7 @@
 import Header from "@/components/layout/Header";
 import LessonCelebration from "@/components/LessonCelebration";
 import { useLang, useExerciseT, useT } from "@/lib/i18n";
-import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
+import { playCorrectSound, playIncorrectSound, playLessonCompleteSound } from "@/lib/audio";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -231,6 +231,12 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       window.removeEventListener("focus", onFocus);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isFinished) return;
+    const passed = exercises.length > 0 && correctCount / exercises.length >= 0.6;
+    playLessonCompleteSound(passed);
+  }, [isFinished]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
