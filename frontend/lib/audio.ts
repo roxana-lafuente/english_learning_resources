@@ -3,10 +3,17 @@ const INCORRECT_URL = "https://cdn.lingua-e.com/sounds/app/wrong_short.wav";
 const LESSON_SUCCESS_URL = "https://cdn.lingua-e.com/sounds/app/success_long.wav";
 const LESSON_FAIL_URL = "https://cdn.lingua-e.com/sounds/app/wrong_long.wav";
 
+// Keep a reference so the element is not garbage-collected mid-play
+let current: HTMLAudioElement | null = null;
+
 function playSound(url: string): void {
   try {
+    if (current) {
+      current.pause();
+    }
     const audio = new Audio(url);
     audio.volume = 0.6;
+    current = audio;
     audio.play().catch(() => {
       // Autoplay blocked or file unavailable — silently skip
     });
