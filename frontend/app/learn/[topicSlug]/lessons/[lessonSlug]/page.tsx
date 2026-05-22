@@ -515,8 +515,8 @@ export default function LessonPage() {
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      await completeLesson();
       playLessonCompleteSound(true);
+      await completeLesson();
       setIsFinished(true);
     }
   };
@@ -595,8 +595,8 @@ export default function LessonPage() {
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      await completeLesson();
       playLessonCompleteSound(true);
+      await completeLesson();
       setIsFinished(true);
     }
   };
