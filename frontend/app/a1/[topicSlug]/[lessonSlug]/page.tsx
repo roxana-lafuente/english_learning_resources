@@ -172,13 +172,13 @@ export default async function A1LessonPage({
   params: Promise<{ topicSlug: string; lessonSlug: string }>;
 }) {
   const { topicSlug, lessonSlug } = await params;
+  const hdrs = await headers();
+  const locale = (hdrs.get("x-locale") ?? "en") as "en" | "es";
 
   const normalized = normalizeSlugs(topicSlug, lessonSlug);
   if (normalized) {
     // Include the locale prefix so this collapses to one redirect instead of
     // bouncing through the locale rewrite a second time.
-    const hdrs = await headers();
-    const locale = (hdrs.get("x-locale") ?? "en") as "en" | "es";
     permanentRedirect(`/${locale}/a1/${normalized.topicSlug}/${normalized.lessonSlug}`);
   }
 
@@ -221,6 +221,7 @@ export default async function A1LessonPage({
           lessonTitle={data.lessonTitle}
           exerciseCount={data.exerciseCount}
           exercises={data.exercises}
+          locale={locale}
         />
       )}
     </>

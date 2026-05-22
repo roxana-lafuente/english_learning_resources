@@ -8,6 +8,7 @@ interface LessonAboutProps {
   lessonTitle: string;
   exerciseCount: number;
   exercises: LessonExercise[];
+  locale: string;
 }
 
 const EXERCISE_TYPE_LABEL: Record<string, string> = {
@@ -45,6 +46,7 @@ export default function LessonAbout({
   lessonTitle,
   exerciseCount,
   exercises,
+  locale,
 }: LessonAboutProps) {
   const typeBreakdown = new Map<string, number>();
   for (const ex of exercises) {
@@ -72,12 +74,12 @@ export default function LessonAbout({
           aria-label="Breadcrumb"
           className="flex items-center gap-1.5 text-[13px] text-neutral-400 mb-6 flex-wrap"
         >
-          <Link href="/a1" className="hover:text-[rgb(255,55,1)] transition-colors">
+          <Link href={`/${locale}/a1`} className="hover:text-[rgb(255,55,1)] transition-colors">
             A1 English
           </Link>
           <span>/</span>
           <Link
-            href={`/a1/${topicSlug}`}
+            href={`/${locale}/a1/${topicSlug}`}
             className="hover:text-[rgb(255,55,1)] transition-colors"
           >
             {topicTitle}
@@ -94,7 +96,7 @@ export default function LessonAbout({
           {exerciseCount} interactive {exerciseCount === 1 ? "exercise" : "exercises"} built
           around real software development conversations. Part of the{" "}
           <Link
-            href={`/a1/${topicSlug}`}
+            href={`/${locale}/a1/${topicSlug}`}
             className="text-[rgb(255,55,1)] font-semibold hover:underline"
           >
             {topicTitle}
@@ -142,7 +144,7 @@ export default function LessonAbout({
           context most general-purpose courses skip, like standups, code reviews, and
           one-on-ones.{" "}
           <Link
-            href="/cefr"
+            href={`/${locale}/cefr`}
             className="text-[rgb(255,55,1)] font-semibold hover:underline"
           >
             Learn more about CEFR levels
