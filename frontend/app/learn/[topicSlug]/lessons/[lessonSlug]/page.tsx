@@ -485,6 +485,8 @@ export default function LessonPage() {
 
   const handleGotIt = async () => {
     if (submitting) return;
+    // Play sound before any await so it stays in the user-gesture call stack.
+    if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
     setSubmitting(true);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];
@@ -515,7 +517,6 @@ export default function LessonPage() {
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      playLessonCompleteSound(true);
       await completeLesson();
       setIsFinished(true);
     }

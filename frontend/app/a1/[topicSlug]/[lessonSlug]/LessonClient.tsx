@@ -467,7 +467,6 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       }
     }
     if (nextIndex >= exercises.length) {
-      playLessonCompleteSound(true);
       setIsFinished(true);
     } else {
       setCurrentIndex(nextIndex);
@@ -476,6 +475,8 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
 
   const handleGotIt = async () => {
     if (submitting) return;
+    // Play sound before any await so it stays in the user-gesture call stack.
+    if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
     setSubmitting(true);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];
@@ -546,6 +547,8 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
   const handleNext = () => {
     if (feedback?.is_correct) setCorrectCount((n) => n + 1);
     resetExerciseState();
+    // Play sound synchronously before advanceOrNudge (which sets state).
+    if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
     advanceOrNudge(currentIndex + 1);
   };
 
