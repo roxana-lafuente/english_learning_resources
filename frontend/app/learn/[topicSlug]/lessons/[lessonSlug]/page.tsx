@@ -8,7 +8,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { playCorrectSound, playIncorrectSound, playLessonCompleteSound } from "@/lib/audio";
+import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -485,8 +485,7 @@ export default function LessonPage() {
 
   const handleGotIt = async () => {
     if (submitting) return;
-    // Play sound before any await so it stays in the user-gesture call stack.
-    if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
+    // Sound is played by LessonCelebration on mount via useEffect.
     setSubmitting(true);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];
@@ -596,7 +595,6 @@ export default function LessonPage() {
     if (currentIndex < exercises.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      playLessonCompleteSound(true);
       await completeLesson();
       setIsFinished(true);
     }
@@ -767,7 +765,7 @@ export default function LessonPage() {
     return (
       <>
         <Header />
-        <LessonCelebration />
+        <LessonCelebration sound />
         <main className="bg-[#f8f5f0] px-6 py-10 md:min-h-screen md:flex md:items-center md:justify-center">
           <div className="max-w-md w-full mx-auto bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] text-center">
             <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${nowComplete ? "bg-emerald-100" : "bg-[rgb(255,239,234)]"}`}>

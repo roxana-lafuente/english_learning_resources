@@ -3,7 +3,7 @@
 import Header from "@/components/layout/Header";
 import LessonCelebration from "@/components/LessonCelebration";
 import { useLang, useExerciseT, useT } from "@/lib/i18n";
-import { playCorrectSound, playIncorrectSound, playLessonCompleteSound } from "@/lib/audio";
+import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -475,8 +475,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
 
   const handleGotIt = async () => {
     if (submitting) return;
-    // Play sound before any await so it stays in the user-gesture call stack.
-    if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
+    // Sound is played by LessonCelebration on mount via useEffect.
     setSubmitting(true);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];
@@ -547,8 +546,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
   const handleNext = () => {
     if (feedback?.is_correct) setCorrectCount((n) => n + 1);
     resetExerciseState();
-    // Play sound synchronously before advanceOrNudge (which sets state).
-    if (currentIndex >= exercises.length - 1) playLessonCompleteSound(true);
+    // Sound is played by LessonCelebration on mount via useEffect.
     advanceOrNudge(currentIndex + 1);
   };
 
@@ -650,7 +648,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       <>
         <SignupBanner />
         <Header />
-        <LessonCelebration />
+        <LessonCelebration sound />
         <div className="px-6 pt-4 max-w-2xl mx-auto">
           <nav className="flex items-center gap-1.5 text-[13px] text-neutral-400 flex-wrap">
             <Link href="/a1" className="hover:text-[rgb(255,55,1)] transition-colors">A1</Link>

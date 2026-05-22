@@ -2,6 +2,7 @@
 
 import confetti from "canvas-confetti";
 import { useEffect } from "react";
+import { playLessonCompleteSound } from "@/lib/audio";
 
 /**
  * Fires two staggered confetti bursts from the lower corners of the screen.
@@ -44,13 +45,26 @@ interface Props {
    * Optional override to suppress confetti (used by tests).
    */
   reducedMotion?: () => boolean;
+  /**
+   * When true, plays the lesson completion sound on mount.
+   * Only set this on the lesson-finished screen, not on intermediate nudges.
+   */
+  sound?: boolean;
+  /**
+   * Optional override for the sound call (used by tests).
+   */
+  playSound?: () => void;
 }
 
 /**
- * Renders nothing visually; fires a confetti burst once on mount.
+ * Renders nothing visually; fires confetti and optionally plays a sound on mount.
  */
-export default function LessonCelebration({ fire, reducedMotion }: Props = {}) {
+export default function LessonCelebration({ fire, reducedMotion, sound, playSound }: Props = {}) {
   useEffect(() => {
+    if (sound) {
+      const triggerSound = playSound ?? (() => playLessonCompleteSound(true));
+      triggerSound();
+    }
     if (reducedMotion?.()) return;
     const trigger = fire ?? fireConfetti;
     trigger();
