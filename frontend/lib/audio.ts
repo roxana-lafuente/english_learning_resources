@@ -14,11 +14,9 @@ function playSound(url: string): void {
     const audio = new Audio(url);
     audio.volume = 0.6;
     current = audio;
-    audio.play().catch(() => {
-      // Autoplay blocked or file unavailable — silently skip
-    });
+    audio.play().catch(() => {});
   } catch {
-    // Audio API unavailable — silently skip
+    // ignore
   }
 }
 

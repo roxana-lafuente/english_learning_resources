@@ -467,6 +467,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       }
     }
     if (nextIndex >= exercises.length) {
+      playLessonCompleteSound(true);
       setIsFinished(true);
     } else {
       setCurrentIndex(nextIndex);
@@ -644,8 +645,6 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
     const batchSize = exercises.length;
     return (
       <>
-        {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-        <audio autoPlay src="https://cdn.lingua-e.com/sounds/app/success_long.wav" />
         <SignupBanner />
         <Header />
         <LessonCelebration />

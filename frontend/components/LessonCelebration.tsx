@@ -32,7 +32,6 @@ export async function fireConfetti(): Promise<void> {
     gravity: 1,
     scalar: 0.9,
     zIndex: 0,
-    disableForReducedMotion: true,
   };
   confetti({
     ...defaults,
@@ -67,7 +66,10 @@ interface Props {
  */
 export default function LessonCelebration({ fire, reducedMotion }: Props = {}) {
   useEffect(() => {
-    const isReduced = reducedMotion ? reducedMotion() : prefersReducedMotion();
+    // Skip confetti only when an explicit override says to (used in tests).
+    // We intentionally ignore the OS reduce-motion preference here because
+    // confetti is the primary celebration feedback for lesson completion.
+    const isReduced = reducedMotion ? reducedMotion() : false;
     if (isReduced) return;
     const trigger = fire ?? fireConfetti;
     void trigger();
