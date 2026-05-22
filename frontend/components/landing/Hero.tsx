@@ -28,7 +28,7 @@ export default function Hero() {
           <h1 className="text-[36px] sm:text-[48px] md:text-[56px] leading-[1.1] font-extrabold text-[#1a1a1a] mb-8 tracking-tight">
             {T.hero.headline1.before}<span className="text-[rgb(255,55,1)]">{T.hero.headline1.highlight}</span>
             <br />
-            {T.hero.headline2.before}<span className="italic underline decoration-[rgb(255,55,1)] decoration-[6px] sm:decoration-[10px] underline-offset-4"><span className="text-[rgb(255,55,1)]">{T.hero.headline2.highlight.split(" ")[0]}</span>{" "}{T.hero.headline2.highlight.split(" ").slice(1).join(" ")}</span>
+            {T.hero.headline2.before}<span className="text-[rgb(255,55,1)]">{T.hero.headline2.highlight1}</span>{T.hero.headline2.middle}<span className="text-[rgb(255,55,1)]">{T.hero.headline2.highlight2}</span>
           </h1>
 
           <p className="text-lg sm:text-[22px] text-neutral-700 leading-relaxed max-w-2xl mx-auto mb-12">
