@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import { notFound, redirect } from "next/navigation";
 import A1TopicContent from "./A1TopicContent";
@@ -14,12 +15,13 @@ interface A1LessonListOut {
   lessons: A1LessonOut[];
 }
 
+const apiUrl =
+  process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
 async function getLessons(topicSlug: string): Promise<A1LessonListOut | null> {
-  const apiUrl =
-    process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
   try {
     const res = await fetch(`${apiUrl}/api/v1/a1/topics/${topicSlug}/lessons`, {
-      cache: "no-store",
+      next: { revalidate: 3600 },
     });
     if (res.status === 404) return null;
     if (!res.ok) return null;
@@ -27,6 +29,47 @@ async function getLessons(topicSlug: string): Promise<A1LessonListOut | null> {
   } catch {
     return null;
   }
+}
+
+function slugToTitle(slug: string): string {
+  return slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+export async function generateStaticParams(): Promise<{ topicSlug: string }[]> {
+  try {
+    const res = await fetch(`${apiUrl}/api/v1/a1/topics`, {
+      next: { revalidate: 86400 },
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as { topics?: { slug: string }[] };
+    return (data.topics ?? []).map((t) => ({ topicSlug: t.slug }));
+  } catch {
+    console.warn("[generateStaticParams] A1 topics API unreachable — falling back to SSR");
+    return [];
+  }
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ topicSlug: string }>;
+}): Promise<Metadata> {
+  const { topicSlug } = await params;
+  const cleanSlug = topicSlug.replace(/-[abc][12]$/i, "");
+  const data = await getLessons(cleanSlug);
+
+  const topicTitle = data?.topic_title ?? slugToTitle(topicSlug.replace(/-[abc][12]$/i, ""));
+  const title = `${topicTitle}: A1 English for Developers`;
+  const description = `Free A1 English exercises for software developers on ${topicTitle.toLowerCase()}. No sign-up required.`;
+
+  return {
+    title,
+    description,
+    openGraph: { title, description, type: "website" },
+  };
 }
 
 export default async function A1TopicPage({
