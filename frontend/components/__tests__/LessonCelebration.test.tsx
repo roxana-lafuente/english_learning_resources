@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import LessonCelebration from "../LessonCelebration";
 
 describe("LessonCelebration", () => {
-  it("fires confetti when prefers-reduced-motion is no-preference", () => {
-    const fire = vi.fn(() => Promise.resolve());
+  it("fires confetti on mount", () => {
+    const fire = vi.fn();
     const reducedMotion = vi.fn(() => false);
 
     render(<LessonCelebration fire={fire} reducedMotion={reducedMotion} />);
@@ -13,8 +13,8 @@ describe("LessonCelebration", () => {
     expect(fire).toHaveBeenCalledTimes(1);
   });
 
-  it("does NOT fire confetti when prefers-reduced-motion is reduce", () => {
-    const fire = vi.fn(() => Promise.resolve());
+  it("does NOT fire confetti when reducedMotion returns true", () => {
+    const fire = vi.fn();
     const reducedMotion = vi.fn(() => true);
 
     render(<LessonCelebration fire={fire} reducedMotion={reducedMotion} />);
@@ -24,7 +24,7 @@ describe("LessonCelebration", () => {
   });
 
   it("fires confetti regardless of OS reduce-motion setting when no override is given", () => {
-    const fire = vi.fn(() => Promise.resolve());
+    const fire = vi.fn();
     const matchMediaMock = vi.fn().mockReturnValue({
       matches: true, // OS says reduce-motion
       media: "(prefers-reduced-motion: reduce)",
@@ -49,7 +49,7 @@ describe("LessonCelebration", () => {
 
   it("renders no DOM (returns null)", () => {
     const { container } = render(
-      <LessonCelebration fire={() => Promise.resolve()} reducedMotion={() => true} />,
+      <LessonCelebration fire={() => undefined} reducedMotion={() => true} />,
     );
     expect(container.firstChild).toBeNull();
   });

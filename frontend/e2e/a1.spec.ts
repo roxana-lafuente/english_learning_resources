@@ -149,8 +149,26 @@ test.describe("/a1/[topicSlug] exercise page", () => {
   });
 
   // ---------------------------------------------------------------------------
-  // Finished screen
+  // Finished screen + confetti
   // ---------------------------------------------------------------------------
+
+  test("confetti canvas appears on lesson completion", async ({ page }) => {
+    await page.goto(LESSON_URL);
+
+    await expect(page.getByRole("main").getByText("to debug")).toBeVisible({ timeout: 5000 });
+    await page.getByRole("button", { name: /next|finish/i }).click();
+
+    await page.getByPlaceholder(/type your answer/i).fill("fixing");
+    await page.getByRole("button", { name: /check answer/i }).click();
+    await page.getByRole("button", { name: /finish/i }).click();
+
+    await expect(page.getByText("Session complete!")).toBeVisible({ timeout: 3000 });
+
+    // LessonCelebration sets data-confetti-fired on document.body when it fires.
+    // This is more reliable than checking for the canvas element, which disappears
+    // after the animation ends.
+    await expect(page.locator("body[data-confetti-fired]")).toBeAttached({ timeout: 3000 });
+  });
 
   test("finished screen shows signup CTA linking to /signup", async ({ page }) => {
     await page.goto(LESSON_URL);
