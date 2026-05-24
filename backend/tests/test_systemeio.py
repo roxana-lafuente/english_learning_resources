@@ -18,7 +18,10 @@ from app.services import systemeio
 
 @pytest.fixture(autouse=True)
 def reset_tag_cache() -> None:
-    systemeio._tag_id = 1234
+    systemeio._tag_ids = {
+        systemeio._TAG_LINGUAE_APP: 1234,
+        systemeio._TAG_INTERESTED: 5678,
+    }
 
 
 @pytest.fixture
