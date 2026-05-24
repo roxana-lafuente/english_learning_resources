@@ -831,33 +831,33 @@ const RESULT_CONFIG: Record<
   { heading: string; body: string; ctaLabel: string; ctaHref: string; isWarning?: boolean }
 > = {
   A1: {
-    heading: "Your level is A1",
-    body: "Great start! You have the basics of developer English. Our A1 exercises will build your foundation.",
+    heading: "Suggested level: A1",
+    body: "You’re building the foundations of developer English. Start with A1 to strengthen the basics and grow your confidence step by step.",
     ctaLabel: "Start A1 exercises",
     ctaHref: "/a1",
   },
   A2: {
-    heading: "Your level is A2",
+    heading: "Suggested level: A2",
     body: "Solid foundation! You know the A1 essentials and are ready to tackle A2 developer English.",
     ctaLabel: "Start learning",
     ctaHref: "/signup",
   },
   B1: {
-    heading: "Your level is B1",
+    heading: "Suggested level: B1",
     body: "Impressive! You already handle A2 English well. We are building B1 content right now and will notify you as soon as it is ready.",
     ctaLabel: "Sign up to be notified",
     ctaHref: "/signup",
     isWarning: true,
   },
   B2: {
-    heading: "Your level is B2",
+    heading: "Suggested level: B2",
     body: "Advanced level! B2 developer English content is on our roadmap. Sign up and we will let you know the moment it launches.",
     ctaLabel: "Sign up to be notified",
     ctaHref: "/signup",
     isWarning: true,
   },
   "C1+": {
-    heading: "Your English is above C1",
+    heading: "Suggested level: C1",
     body: "Outstanding level! We do not offer C1+ content yet, but kudos for reaching such a high level. We hope to have something for you in the future.",
     ctaLabel: "Explore what we offer",
     ctaHref: "/",
