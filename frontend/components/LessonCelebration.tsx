@@ -1,38 +1,22 @@
 "use client";
 
+import confetti from "canvas-confetti";
 import { useEffect } from "react";
+import { playLessonCompleteSound } from "@/lib/audio";
 
 /**
- * Detects whether the user has requested reduced motion.
- *
- * Returns true when the OS-level setting is "reduce", or when the
- * matchMedia API is unavailable (SSR / unsupported browsers): in those
- * cases we err on the side of skipping the animation.
- */
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-    return true;
-  }
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-/**
- * Lazy-loads canvas-confetti so it doesn't bloat the main bundle.
+ * Fires two staggered confetti bursts from the lower corners of the screen.
  * Exposed as a top-level helper so it can be spied on in tests.
  */
-export async function fireConfetti(): Promise<void> {
-  const mod = await import("canvas-confetti");
-  const confetti = mod.default;
-  // Two staggered bursts from the lower corners. Total runtime stays
-  // well under 2s so the user can keep clicking the CTAs.
+export function fireConfetti(): void {
   const defaults = {
     spread: 70,
     startVelocity: 45,
     ticks: 120,
     gravity: 1,
     scalar: 0.9,
-    zIndex: 0,
-    disableForReducedMotion: true,
+    // 9999 keeps confetti above the sticky header and all page content.
+    zIndex: 9999,
   };
   confetti({
     ...defaults,
@@ -46,32 +30,56 @@ export async function fireConfetti(): Promise<void> {
     origin: { x: 0.8, y: 0.9 },
     angle: 120,
   });
+  // Mark the body so e2e tests can assert confetti fired without depending
+  // on the canvas element (which disappears after the animation ends).
+  document.body.setAttribute("data-confetti-fired", "true");
 }
 
 interface Props {
   /**
    * Optional override (used by tests). When omitted, the real confetti
-   * implementation is loaded lazily.
+   * implementation is used.
    */
-  fire?: () => Promise<void> | void;
+  fire?: () => void;
   /**
-   * Optional override for the reduced-motion check (used by tests).
+   * Optional override to suppress confetti (used by tests).
    */
   reducedMotion?: () => boolean;
+  /**
+   * When true, plays the lesson completion sound on mount.
+   * Only set this on the lesson-finished screen, not on intermediate nudges.
+   */
+  sound?: boolean;
+  /**
+   * Optional override for the sound call (used by tests).
+   */
+  playSound?: () => void;
 }
 
 /**
- * Renders nothing visually; fires a confetti burst once on mount unless
- * the user prefers reduced motion. Safe to mount inside the static
- * success state on the lesson completion screens.
+ * Renders nothing visually; fires confetti and optionally plays a sound on mount.
  */
-export default function LessonCelebration({ fire, reducedMotion }: Props = {}) {
+export default function LessonCelebration({ fire, reducedMotion, sound, playSound }: Props = {}) {
   useEffect(() => {
-    const isReduced = reducedMotion ? reducedMotion() : prefersReducedMotion();
-    if (isReduced) return;
+    let timer: NodeJS.Timeout | undefined;
+    if (sound) {
+      const triggerSound = playSound ?? (() => playLessonCompleteSound(true));
+      // Small delay ensures the browser's audio state from previous exercise
+      // (correct/incorrect chime) has settled before playing the long success sound.
+      timer = setTimeout(() => {
+        triggerSound();
+      }, 150);
+    }
+    
+    if (reducedMotion?.()) return;
+    
     const trigger = fire ?? fireConfetti;
-    void trigger();
-    // We intentionally only run this once per mount.
+    trigger();
+    
+    return () => {
+      if (timer) clearTimeout(timer);
+      document.body.removeAttribute("data-confetti-fired");
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

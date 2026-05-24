@@ -3,6 +3,7 @@
 import Header from "@/components/layout/Header";
 import LessonCelebration from "@/components/LessonCelebration";
 import { useLang, useExerciseT, useT } from "@/lib/i18n";
+import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -474,6 +475,9 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
 
   const handleGotIt = async () => {
     if (submitting) return;
+    // Play the correct chime for theory/vocabulary. The completion sound is
+    // handled by LessonCelebration on the finish screen.
+    if (currentIndex < exercises.length - 1) playCorrectSound();
     setSubmitting(true);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];
@@ -525,6 +529,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       });
       if (!res.ok) throw new Error("Failed to submit answer");
       const data: Feedback = await res.json();
+      if (data.is_correct) playCorrectSound(); else playIncorrectSound();
       setFeedback(data);
     } catch (e) {
       alert(e instanceof Error ? e.message : "Something went wrong");
@@ -543,6 +548,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
   const handleNext = () => {
     if (feedback?.is_correct) setCorrectCount((n) => n + 1);
     resetExerciseState();
+    // Sound is played by LessonCelebration on mount via useEffect.
     advanceOrNudge(currentIndex + 1);
   };
 
@@ -644,7 +650,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       <>
         <SignupBanner />
         <Header />
-        <LessonCelebration />
+        <LessonCelebration sound={true} />
         <div className="px-6 pt-4 max-w-2xl mx-auto">
           <nav className="flex items-center gap-1.5 text-[13px] text-neutral-400 flex-wrap">
             <Link href="/a1" className="hover:text-[rgb(255,55,1)] transition-colors">A1</Link>
@@ -718,7 +724,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
       <>
         <SignupBanner />
         <Header />
-        <LessonCelebration />
+        <LessonCelebration sound={true} />
         <main className="min-h-screen bg-[#f8f5f0] flex items-center justify-center px-6 py-10">
           <div className="max-w-md w-full mx-auto bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm text-center">
             <div className="w-16 h-16 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center mx-auto mb-6">

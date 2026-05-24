@@ -23,8 +23,8 @@ const en = {
   },
   hero: {
     badge: "English for Software Developers",
-    headline1: { before: "You know how to ", highlight: "code," },
-    headline2: { before: "but you freeze when you have to ", highlight: "explain it in English" },
+    headline1: { before: "You know how to ", highlight: "code" },
+    headline2: { before: "but you ", highlight1: "freeze", middle: " when you have to explain it in ", highlight2: "English" },
     body: "Lingua-e fixes that with real developer scenarios: daily stand ups, code reviews, technical interviews, and the conversations that actually get you hired.",
     startFree: "Start for FREE",
     seeHow: "See how it works",
@@ -735,8 +735,8 @@ const es: Translations = {
   },
   hero: {
     badge: "Inglés para Desarrolladores de Software",
-    headline1: { before: "Sabes cómo ", highlight: "programar," },
-    headline2: { before: "pero te bloqueas cuando tienes que ", highlight: "explicarlo en inglés" },
+    headline1: { before: "Sabes cómo ", highlight: "programar" },
+    headline2: { before: "pero te ", highlight1: "bloqueas", middle: " cuando tienes que explicarlo en ", highlight2: "inglés" },
     body: "Lingua-e lo soluciona con situaciones reales de developers: daily stand ups, code reviews, entrevistas técnicas y las conversaciones que te consiguen el trabajo.",
     startFree: "Empezar GRATIS",
     seeHow: "Ver cómo funciona",

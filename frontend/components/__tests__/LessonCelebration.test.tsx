@@ -2,9 +2,15 @@ import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import LessonCelebration from "../LessonCelebration";
 
+vi.mock("@/lib/audio", () => ({
+  playCorrectSound: vi.fn(),
+  playIncorrectSound: vi.fn(),
+  playLessonCompleteSound: vi.fn(),
+}));
+
 describe("LessonCelebration", () => {
-  it("fires confetti when prefers-reduced-motion is no-preference", () => {
-    const fire = vi.fn(() => Promise.resolve());
+  it("fires confetti on mount", () => {
+    const fire = vi.fn();
     const reducedMotion = vi.fn(() => false);
 
     render(<LessonCelebration fire={fire} reducedMotion={reducedMotion} />);
@@ -13,8 +19,8 @@ describe("LessonCelebration", () => {
     expect(fire).toHaveBeenCalledTimes(1);
   });
 
-  it("does NOT fire confetti when prefers-reduced-motion is reduce", () => {
-    const fire = vi.fn(() => Promise.resolve());
+  it("does NOT fire confetti when reducedMotion returns true", () => {
+    const fire = vi.fn();
     const reducedMotion = vi.fn(() => true);
 
     render(<LessonCelebration fire={fire} reducedMotion={reducedMotion} />);
@@ -23,10 +29,10 @@ describe("LessonCelebration", () => {
     expect(fire).not.toHaveBeenCalled();
   });
 
-  it("uses window.matchMedia to detect reduced motion when no override is given", () => {
-    const fire = vi.fn(() => Promise.resolve());
+  it("fires confetti regardless of OS reduce-motion setting when no override is given", () => {
+    const fire = vi.fn();
     const matchMediaMock = vi.fn().mockReturnValue({
-      matches: false,
+      matches: true, // OS says reduce-motion
       media: "(prefers-reduced-motion: reduce)",
       onchange: null,
       addListener: vi.fn(),
@@ -43,38 +49,39 @@ describe("LessonCelebration", () => {
 
     render(<LessonCelebration fire={fire} />);
 
-    expect(matchMediaMock).toHaveBeenCalledWith("(prefers-reduced-motion: reduce)");
+    // OS preference is intentionally ignored for lesson celebration feedback
     expect(fire).toHaveBeenCalledTimes(1);
-  });
-
-  it("skips firing when window.matchMedia reports a reduce preference", () => {
-    const fire = vi.fn(() => Promise.resolve());
-    const matchMediaMock = vi.fn().mockReturnValue({
-      matches: true,
-      media: "(prefers-reduced-motion: reduce)",
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    });
-    Object.defineProperty(window, "matchMedia", {
-      writable: true,
-      configurable: true,
-      value: matchMediaMock,
-    });
-
-    render(<LessonCelebration fire={fire} />);
-
-    expect(matchMediaMock).toHaveBeenCalledWith("(prefers-reduced-motion: reduce)");
-    expect(fire).not.toHaveBeenCalled();
   });
 
   it("renders no DOM (returns null)", () => {
     const { container } = render(
-      <LessonCelebration fire={() => Promise.resolve()} reducedMotion={() => true} />,
+      <LessonCelebration fire={() => undefined} reducedMotion={() => true} />,
     );
     expect(container.firstChild).toBeNull();
+  });
+
+  it("calls playSound when sound prop is true", () => {
+    vi.useFakeTimers();
+    const playSound = vi.fn();
+    render(<LessonCelebration sound playSound={playSound} reducedMotion={() => false} fire={vi.fn()} />);
+    
+    // Should not have been called yet due to the delay
+    expect(playSound).not.toHaveBeenCalled();
+    
+    // Advance timers
+    vi.advanceTimersByTime(150);
+    
+    expect(playSound).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it("does NOT call playSound when sound prop is absent", () => {
+    vi.useFakeTimers();
+    const playSound = vi.fn();
+    render(<LessonCelebration playSound={playSound} reducedMotion={() => false} fire={vi.fn()} />);
+    
+    vi.advanceTimersByTime(150);
+    expect(playSound).not.toHaveBeenCalled();
+    vi.useRealTimers();
   });
 });

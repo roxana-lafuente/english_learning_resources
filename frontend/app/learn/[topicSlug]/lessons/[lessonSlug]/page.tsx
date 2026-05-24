@@ -8,6 +8,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -484,6 +485,9 @@ export default function LessonPage() {
 
   const handleGotIt = async () => {
     if (submitting) return;
+    // Play the correct chime for theory/vocabulary. The completion sound is
+    // handled by LessonCelebration on the finish screen.
+    if (currentIndex < exercises.length - 1) playCorrectSound();
     setSubmitting(true);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];
@@ -544,6 +548,7 @@ export default function LessonPage() {
       });
       if (!res.ok) throw new Error("Failed to submit answer");
       const data: Feedback = await res.json();
+      if (data.is_correct) playCorrectSound(); else playIncorrectSound();
       setFeedback(data);
     } catch (e) {
       alert(e instanceof Error ? e.message : "Something went wrong");
@@ -762,7 +767,7 @@ export default function LessonPage() {
     return (
       <>
         <Header />
-        <LessonCelebration />
+        <LessonCelebration sound={true} />
         <main className="bg-[#f8f5f0] px-6 py-10 md:min-h-screen md:flex md:items-center md:justify-center">
           <div className="max-w-md w-full mx-auto bg-white rounded-3xl p-6 md:p-10 border-2 border-[#f8d7cc] text-center">
             <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${nowComplete ? "bg-emerald-100" : "bg-[rgb(255,239,234)]"}`}>

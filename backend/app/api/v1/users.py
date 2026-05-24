@@ -10,7 +10,7 @@ from app.dependencies.auth import get_current_user
 from app.models.user import CEFRLevel, NativeLanguage, SubscriptionStatus, User
 from app.schemas.auth import UserOut
 from app.services.scoring import _LEVEL_BASE, award_level_up
-from app.services.systemeio import delete_contact
+from app.services.systemeio import add_contact, delete_contact
 
 router = APIRouter(prefix="/api/v1/users", tags=["users"])
 
@@ -26,6 +26,7 @@ class UpdateProfileRequest(BaseModel):
 @router.patch("/me", response_model=UserOut)
 def update_profile(
     request: UpdateProfileRequest,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> UserOut:
@@ -53,10 +54,16 @@ def update_profile(
         current_user.native_language = request.native_language
     if request.notifications_enabled is not None:
         current_user.notifications_enabled = request.notifications_enabled
+    utm_source_set = False
     if request.utm_source is not None and current_user.utm_source is None:
         current_user.utm_source = request.utm_source
+        utm_source_set = True
     db.commit()
     db.refresh(current_user)
+    if utm_source_set:
+        background_tasks.add_task(
+            add_contact, current_user.email, current_user.name, current_user.utm_source
+        )
     return UserOut.model_validate(current_user)
 
 

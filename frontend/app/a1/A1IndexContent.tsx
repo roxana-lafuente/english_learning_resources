@@ -1,6 +1,6 @@
 "use client";
 
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 import Link from "next/link";
 
 interface A1Topic {
@@ -16,6 +16,7 @@ interface Props {
 
 export default function A1IndexContent({ topics }: Props) {
   const T = useT();
+  const { lang } = useLang();
 
   return (
     <main className="min-h-screen bg-[#f8f5f0]">
@@ -52,14 +53,9 @@ export default function A1IndexContent({ topics }: Props) {
                 <h2 className="text-[18px] font-bold text-neutral-900 mb-2 group-hover:text-[rgb(255,55,1)] transition-colors">
                   {topic.title}
                 </h2>
-                {topic.description_es && (
+                {(lang === "es" ? topic.description_es : topic.description) && (
                   <p className="text-[14px] text-neutral-500 leading-relaxed">
-                    {topic.description_es}
-                  </p>
-                )}
-                {!topic.description_es && topic.description && (
-                  <p className="text-[14px] text-neutral-500 leading-relaxed">
-                    {topic.description}
+                    {lang === "es" ? topic.description_es : topic.description}
                   </p>
                 )}
                 <span className="inline-flex items-center gap-1 mt-4 text-[13px] font-semibold text-[rgb(255,55,1)]">

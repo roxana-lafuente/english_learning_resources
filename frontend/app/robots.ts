@@ -6,6 +6,7 @@ const baseUrl =
   "https://www.lingua-e.com";
 
 const disallow = [
+  "/_next/static/media/",
   "/login",
   "/signup",
   "/onboarding",

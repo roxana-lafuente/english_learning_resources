@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EXERCISE_STRINGS, useExerciseT, useLang, useT } from "@/lib/i18n";
+import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
 
 const SLIDE_MS = 5000;
 
@@ -152,44 +153,12 @@ const EXERCISES: DemoEx[] = [
       '"Meeting" is not a programming action — the others are things you do with code.',
   },
   {
-    type: "reading",
-    passage:
-      "A pull request (PR) is a proposal to merge code changes into a codebase. Reviewers can leave comments, request changes, or approve the PR before it is merged into the main branch.",
-    question: "Which of the following are true about pull requests?",
-    questionEs: "¿Cuáles de las siguientes afirmaciones son ciertas sobre los pull requests?",
-    options: [
-      { key: "a", text: "They allow code review before merging" },
-      { key: "b", text: "They automatically deploy to production" },
-      { key: "c", text: "Reviewers can request changes" },
-      { key: "d", text: "They propose merging code changes" },
-    ],
-    answers: ["a", "c", "d"],
-  },
-  {
     type: "matching",
     pairs: [
       { left: "bug", right: "error in code" },
       { left: "deploy", right: "release to production" },
       { left: "merge", right: "combine branches" },
     ],
-  },
-  {
-    type: "dialog",
-    speakers: ["Dev", "Manager"],
-    lines: [
-      { speaker: "Manager", text: "When will the feature be ready?" },
-      { speaker: "Dev", text: "It should be done by the end of the sprint." },
-      { speaker: "Manager", text: "Can we move the deadline up?" },
-    ],
-    question: "What does the developer say about the timeline?",
-    questionEs: "¿Qué dice el desarrollador sobre el plazo?",
-    options: [
-      { key: "a", text: "The feature is already done" },
-      { key: "b", text: "It will be ready by end of sprint" },
-      { key: "c", text: "They need more time" },
-      { key: "d", text: "The deadline can easily be moved" },
-    ],
-    answer: "It will be ready by end of sprint",
   },
   {
     type: "error_correction",
@@ -539,6 +508,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
   };
 
   const doSubmit = (correct: boolean) => {
+    if (correct) playCorrectSound(); else playIncorrectSound();
     setIsCorrect(correct);
     setSubmitted(true);
     onSubmit();
@@ -1283,6 +1253,8 @@ export default function ExerciseCarousel() {
   const [interacted, setInteracted] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const [slideMinHeight, setSlideMinHeight] = useState(0);
+  const slideWrapRef = useRef<HTMLDivElement>(null);
 
   const goTo = useCallback((i: number) => {
     setIdx(i);
@@ -1308,11 +1280,38 @@ export default function ExerciseCarousel() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Enter") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
       goTo((idx + 1) % EXERCISES.length);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [interacted, idx, goTo]);
+
+  // Arrow keys navigate the carousel
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "ArrowLeft") goTo((idx - 1 + EXERCISES.length) % EXERCISES.length);
+      else goTo((idx + 1) % EXERCISES.length);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [idx, goTo]);
+
+  // Ratchet: min-height can only grow, never shrink — prevents height jumping on slide change
+  useEffect(() => {
+    const el = slideWrapRef.current;
+    if (!el) return;
+    const obs = new ResizeObserver(() => {
+      setSlideMinHeight((prev) => Math.max(prev, el.offsetHeight));
+    });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [idx]);
 
   return (
     <section className="relative py-20 md:py-28 bg-white overflow-hidden">
@@ -1369,20 +1368,22 @@ export default function ExerciseCarousel() {
               type="button"
               onClick={() => goTo((idx - 1 + EXERCISES.length) % EXERCISES.length)}
               aria-label="Previous exercise"
-              className="hidden md:flex shrink-0 w-10 h-10 rounded-full border-2 border-[#f8d7cc] bg-white items-center justify-center text-neutral-400 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200"
+              className="flex shrink-0 w-10 h-10 rounded-full border-2 border-[#f8d7cc] bg-white items-center justify-center text-neutral-400 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
                 <polyline points="15 18 9 12 15 6" />
               </svg>
             </button>
-            <div className="flex-1 min-w-0">
-              <ExerciseSlide key={idx} ex={EXERCISES[idx]} onSubmit={() => setInteracted(true)} />
+            <div className="flex-1 min-w-0" style={{ minHeight: slideMinHeight }}>
+              <div ref={slideWrapRef}>
+                <ExerciseSlide key={idx} ex={EXERCISES[idx]} onSubmit={() => setInteracted(true)} />
+              </div>
             </div>
             <button
               type="button"
               onClick={() => goTo((idx + 1) % EXERCISES.length)}
               aria-label="Next exercise"
-              className="hidden md:flex shrink-0 w-10 h-10 rounded-full border-2 border-[#f8d7cc] bg-white items-center justify-center text-neutral-400 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200"
+              className="flex shrink-0 w-10 h-10 rounded-full border-2 border-[#f8d7cc] bg-white items-center justify-center text-neutral-400 hover:border-[rgb(255,55,1)] hover:text-[rgb(255,55,1)] transition-all duration-200"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
                 <polyline points="9 18 15 12 9 6" />

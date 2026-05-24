@@ -13,6 +13,8 @@ export default function UtmCapture() {
     const utm = params.get("utm_source");
     if (utm && !localStorage.getItem("pending_utm_source")) {
       localStorage.setItem("pending_utm_source", utm);
+      // Also store in a cookie so the server-side OAuth JWT callback can read it.
+      document.cookie = `pending_utm_source=${encodeURIComponent(utm)}; path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax`;
     }
   }, []);
 

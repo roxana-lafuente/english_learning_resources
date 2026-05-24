@@ -20,7 +20,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#1a1a1a] text-white">
-      <div className={`mx-auto max-w-6xl px-6 py-16 grid grid-cols-2 gap-x-6 gap-y-10 md:gap-12 ${status !== "authenticated" ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
+      <div className="mx-auto max-w-6xl px-6 py-16 grid grid-cols-2 gap-x-6 gap-y-10 md:gap-12 md:grid-cols-4">
         <div className="col-span-2 md:col-span-1">
           <div className="mb-4">
             <Image
@@ -52,17 +52,6 @@ export default function Footer() {
             ))}
           </div>
         </div>
-
-        {status !== "authenticated" && (
-          <div>
-            <h4 className="text-[17px] font-semibold mb-4">{T.footer.product}</h4>
-            <ul className="space-y-3 text-[16px] text-neutral-400">
-              <li><Link href="/#how-it-works" className="hover:text-white transition-colors">{T.footer.howItWorks}</Link></li>
-              <li><Link href="/#topics" className="hover:text-white transition-colors">{T.footer.topics}</Link></li>
-              <li><Link href="/#pricing" className="hover:text-white transition-colors">{T.footer.pricing}</Link></li>
-            </ul>
-          </div>
-        )}
 
         <div>
           <h4 className="text-[17px] font-semibold mb-4">{T.footer.company}</h4>

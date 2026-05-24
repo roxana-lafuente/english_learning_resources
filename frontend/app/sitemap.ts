@@ -8,7 +8,7 @@ const baseUrl =
 const apiUrl =
   process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-const lastModified = new Date("2026-05-13T00:00:00.000Z");
+const lastModified = new Date("2026-05-22T00:00:00.000Z");
 
 type ChangeFreq = MetadataRoute.Sitemap[0]["changeFrequency"];
 
@@ -103,6 +103,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/practice", "monthly", 0.8],
     ["/practice/verb-tenses", "monthly", 0.8],
     ["/practice/developer-vocabulary", "monthly", 0.8],
+    ["/practice/computer-vocabulary", "monthly", 0.7],
+    ["/practice/github-vocabulary", "monthly", 0.7],
     ...(
       [
         "present-simple",

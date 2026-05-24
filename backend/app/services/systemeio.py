@@ -10,24 +10,28 @@ logger = logging.getLogger(__name__)
 
 _API_URL = "https://api.systeme.io/api/contacts"
 _TAGS_URL = "https://api.systeme.io/api/tags"
-_TAG_NAME = "Linguae-App"
+_TAG_LINGUAE_APP = "Linguae-App"
+_TAG_INTERESTED = "Interested-In-English-For-Developers"
 
-# Cached tag ID — populated on first use.
-_tag_id: int | None = None
+# Cached tag IDs keyed by tag name — populated on first use.
+_tag_ids: dict[str, int] = {}
 
 
 def _get_token() -> str:
     return config.SYSTEMEIO_TOKEN
 
 
-def _find_tag_id(token: str) -> int | None:
-    """Paginate through all tags and return the ID of the Lingua-App tag."""
+_TAG_PAGE_SIZE = 100  # Systeme.io ignores `page`; use `limit` to bulk-fetch.
+
+
+def _find_tag_id(token: str, tag_name: str) -> int | None:
+    """Fetch all tags (up to 100 per request) and return the ID of tag_name."""
     page = 1
     while True:
         try:
             resp = httpx.get(
                 _TAGS_URL,
-                params={"page": page},
+                params={"limit": _TAG_PAGE_SIZE, "page": page},
                 headers={"X-API-Key": token},
                 timeout=10,
             )
@@ -35,46 +39,47 @@ def _find_tag_id(token: str) -> int | None:
                 break
             data = resp.json()
             for tag in data.get("items", []):
-                if tag.get("name") == _TAG_NAME:
+                if tag.get("name") == tag_name:
                     return int(tag["id"])
             if not data.get("hasMore"):
                 break
             page += 1
         except Exception:
-            logger.exception("Failed to paginate Systeme.io tags (page %s)", page)
+            logger.exception("Failed to fetch Systeme.io tags (page %s)", page)
             break
     return None
 
 
-def _get_or_create_tag_id(token: str) -> int | None:
-    """Return the Systeme.io ID for the Lingua-App tag, creating it if needed."""
-    global _tag_id
-    if _tag_id is not None:
-        return _tag_id
+def _get_or_create_tag_id(token: str, tag_name: str) -> int | None:
+    """Return the Systeme.io ID for *tag_name*, creating it if needed."""
+    global _tag_ids
+    if tag_name in _tag_ids:
+        return _tag_ids[tag_name]
 
     try:
-        found = _find_tag_id(token)
+        found = _find_tag_id(token, tag_name)
         if found:
-            _tag_id = found
-            return _tag_id
+            _tag_ids[tag_name] = found
+            return found
 
         # Tag doesn't exist yet — create it.
         resp = httpx.post(
             _TAGS_URL,
-            json={"name": _TAG_NAME},
+            json={"name": tag_name},
             headers={"X-API-Key": token, "Content-Type": "application/json"},
             timeout=10,
         )
         if resp.status_code in (200, 201):
-            _tag_id = int(resp.json()["id"])
-            return _tag_id
+            tag_id = int(resp.json()["id"])
+            _tag_ids[tag_name] = tag_id
+            return tag_id
 
         if resp.status_code == 422:
             # Already exists (race condition) — search again.
-            found = _find_tag_id(token)
+            found = _find_tag_id(token, tag_name)
             if found:
-                _tag_id = found
-                return _tag_id
+                _tag_ids[tag_name] = found
+                return found
 
         logger.warning(
             "Systeme.io tag creation returned %s: %s",
@@ -82,7 +87,7 @@ def _get_or_create_tag_id(token: str) -> int | None:
             resp.text[:200],
         )
     except Exception:
-        logger.exception("Failed to get/create Systeme.io tag '%s'", _TAG_NAME)
+        logger.exception("Failed to get/create Systeme.io tag '%s'", tag_name)
 
     return None
 
@@ -128,31 +133,40 @@ def _find_contact_id(email: str, token: str) -> int | None:
 
 
 def _apply_tag(contact_id: int, token: str) -> None:
-    """POST the Lingua-App tag onto a contact via the dedicated tags endpoint."""
-    tag_id = _get_or_create_tag_id(token)
-    if not tag_id:
-        return
-
-    try:
-        resp = httpx.post(
-            f"{_API_URL}/{contact_id}/tags",
-            json={"tagId": tag_id},
-            headers={"X-API-Key": token, "Content-Type": "application/json"},
-            timeout=10,
-        )
-        if resp.status_code not in (200, 201, 204):
-            logger.warning(
-                "Systeme.io tag apply returned %s: %s",
-                resp.status_code,
-                resp.text[:200],
+    """POST both app tags onto a contact via the dedicated tags endpoint."""
+    for tag_name in (_TAG_LINGUAE_APP, _TAG_INTERESTED):
+        tag_id = _get_or_create_tag_id(token, tag_name)
+        if not tag_id:
+            continue
+        try:
+            resp = httpx.post(
+                f"{_API_URL}/{contact_id}/tags",
+                json={"tagId": tag_id},
+                headers={"X-API-Key": token, "Content-Type": "application/json"},
+                timeout=10,
             )
-    except Exception:
-        logger.exception("Failed to apply tag to Systeme.io contact id=%s", contact_id)
+            if resp.status_code not in (200, 201, 204):
+                logger.warning(
+                    "Systeme.io tag apply (%s) returned %s: %s",
+                    tag_name,
+                    resp.status_code,
+                    resp.text[:200],
+                )
+        except Exception:
+            logger.exception(
+                "Failed to apply tag '%s' to Systeme.io contact id=%s",
+                tag_name,
+                contact_id,
+            )
 
 
 def _remove_tag(contact_id: int, token: str) -> None:
-    """DELETE the Lingua-App tag from a contact via the dedicated tags endpoint."""
-    tag_id = _get_or_create_tag_id(token)
+    """DELETE the Linguae-App tag from a contact when they cancel their subscription.
+
+    Only _TAG_LINGUAE_APP is removed — _TAG_INTERESTED stays so the contact
+    remains reachable for remarketing campaigns.
+    """
+    tag_id = _get_or_create_tag_id(token, _TAG_LINGUAE_APP)
     if not tag_id:
         return
 

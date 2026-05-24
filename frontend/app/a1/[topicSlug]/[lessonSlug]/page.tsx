@@ -50,6 +50,48 @@ interface LessonData {
 
 const LEVEL_SUFFIX_RE = /-[abc][12]$/i;
 
+function slugToTitle(slug: string): string {
+  return slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+export async function generateStaticParams(): Promise<{ topicSlug: string; lessonSlug: string }[]> {
+  const apiUrl =
+    process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+  try {
+    const topicsRes = await fetch(`${apiUrl}/api/v1/a1/topics`, {
+      next: { revalidate: 86400 },
+    });
+    if (!topicsRes.ok) return [];
+    const topicsData = (await topicsRes.json()) as { topics?: { slug: string }[] };
+    const topics = topicsData.topics ?? [];
+
+    const pairs: { topicSlug: string; lessonSlug: string }[] = [];
+    await Promise.all(
+      topics.map(async (t) => {
+        try {
+          const r = await fetch(`${apiUrl}/api/v1/a1/topics/${t.slug}/lessons`, {
+            next: { revalidate: 86400 },
+          });
+          if (!r.ok) return;
+          const data = (await r.json()) as { lessons?: { slug: string }[] };
+          for (const lesson of data.lessons ?? []) {
+            pairs.push({ topicSlug: t.slug, lessonSlug: lesson.slug });
+          }
+        } catch {
+          // skip this topic if its lessons are unreachable
+        }
+      }),
+    );
+    return pairs;
+  } catch {
+    console.warn("[generateStaticParams] A1 lessons API unreachable — falling back to SSR");
+    return [];
+  }
+}
+
 function normalizeSlugs(topicSlug: string, lessonSlug: string): { topicSlug: string; lessonSlug: string } | null {
   const cleanTopic = topicSlug.replace(LEVEL_SUFFIX_RE, "");
   let cleanLesson = lessonSlug;
@@ -99,9 +141,20 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { topicSlug, lessonSlug } = await params;
   const normalized = normalizeSlugs(topicSlug, lessonSlug);
-  if (normalized) return {};
+  if (normalized) {
+    // This URL will 308 redirect; return a slug-derived fallback so metadata
+    // is never the generic root title even if Google follows the old URL.
+    const fallbackTitle = `${slugToTitle(normalized.lessonSlug)}: ${slugToTitle(normalized.topicSlug)} | A1 English for Developers`;
+    return { title: fallbackTitle };
+  }
   const data = await fetchLessonData(topicSlug, lessonSlug);
-  if (!data) return {};
+  if (!data) {
+    const fallbackTitle = `${slugToTitle(lessonSlug)}: ${slugToTitle(topicSlug)} | A1 English for Developers`;
+    return {
+      title: fallbackTitle,
+      description: `Free A1 English exercises for software developers on ${slugToTitle(lessonSlug).toLowerCase()}.`,
+    };
+  }
 
   const title = `${data.lessonTitle}: ${data.topicTitle} | A1 English for Developers`;
   const description = `Free A1 English exercise for software developers: ${data.lessonTitle}. ${data.exerciseCount} interactive ${data.exerciseCount === 1 ? "exercise" : "exercises"} on ${data.topicTitle.toLowerCase()}, no sign-up required.`;
@@ -119,13 +172,13 @@ export default async function A1LessonPage({
   params: Promise<{ topicSlug: string; lessonSlug: string }>;
 }) {
   const { topicSlug, lessonSlug } = await params;
+  const hdrs = await headers();
+  const locale = (hdrs.get("x-locale") ?? "en") as "en" | "es";
 
   const normalized = normalizeSlugs(topicSlug, lessonSlug);
   if (normalized) {
     // Include the locale prefix so this collapses to one redirect instead of
     // bouncing through the locale rewrite a second time.
-    const hdrs = await headers();
-    const locale = (hdrs.get("x-locale") ?? "en") as "en" | "es";
     permanentRedirect(`/${locale}/a1/${normalized.topicSlug}/${normalized.lessonSlug}`);
   }
 
@@ -168,6 +221,7 @@ export default async function A1LessonPage({
           lessonTitle={data.lessonTitle}
           exerciseCount={data.exerciseCount}
           exercises={data.exercises}
+          locale={locale}
         />
       )}
     </>

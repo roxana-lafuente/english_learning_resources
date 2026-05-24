@@ -54,6 +54,10 @@ vi.mock("next/navigation", () => {
 // next/image prop issues (React 19 throws on unknown boolean DOM attributes).
 vi.mock("@/components/layout/Header", () => ({ default: () => null }));
 
+// canvas-confetti starts a requestAnimationFrame loop that outlives the test
+// and crashes jsdom when the canvas is removed. Stub it out completely.
+vi.mock("canvas-confetti", () => ({ default: vi.fn() }));
+
 // ---------------------------------------------------------------------------
 // Per-test setup
 // ---------------------------------------------------------------------------
