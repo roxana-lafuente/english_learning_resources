@@ -65,3 +65,16 @@ def award_level_up(user: User, db: Session) -> None:
     streak = get_current_streak(user.id, db)
     user.fl_score += streak * 2 * _base(user)
     db.flush()
+
+
+def award_level_test_answers(
+    user: User, correct_per_level: dict[CEFRLevel, int], db: Session
+) -> None:
+    """Award points for correct answers in the level test.
+
+    Points per answer use the same base table as regular exercises:
+    A1=5, A2=10, B1=15, B2=20, C1=25, C2=30.
+    """
+    total = sum(_LEVEL_BASE.get(lvl, 5) * cnt for lvl, cnt in correct_per_level.items())
+    user.fl_score += total
+    db.flush()

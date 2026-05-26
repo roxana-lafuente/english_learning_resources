@@ -23,6 +23,7 @@ interface Choice {
 
 interface Exercise {
   id: string;
+  level: string;
   type: string;
   question: string;
   content?: string;
@@ -981,6 +982,7 @@ export default function LevelTestContent({
   const [result, setResult] = useState<ResultLevel | null>(null);
   const [resultSaved, setResultSaved] = useState(false);
   const [pending, setPending] = useState<PendingFeedback | null>(null);
+  const correctPerLevel = useRef<Record<string, number>>({});
 
   // Algorithm state in a ref to avoid stale closures in handlers.
   const algState = useRef<AlgState>(initialState());
@@ -1020,7 +1022,7 @@ export default function LevelTestContent({
   }
 
   const saveResult = useCallback(
-    async (level: ResultLevel) => {
+    async (level: ResultLevel, cpl: Record<string, number>) => {
       if (!session?.accessToken) return;
       try {
         await fetch(`${apiUrl}/api/v1/level-test/result`, {
@@ -1029,7 +1031,7 @@ export default function LevelTestContent({
             "Content-Type": "application/json",
             Authorization: `Bearer ${session.accessToken}`,
           },
-          body: JSON.stringify({ level }),
+          body: JSON.stringify({ level, correct_per_level: cpl }),
         });
         setResultSaved(true);
       } catch {
@@ -1039,16 +1041,23 @@ export default function LevelTestContent({
     [session, apiUrl]
   );
 
-  function finalize(r: ResultLevel) {
+  function finalize(r: ResultLevel, cpl: Record<string, number>) {
     setResult(r);
     setPhase("result");
-    saveResult(r);
+    saveResult(r, cpl);
   }
 
   function handleAnswer(wasCorrect: boolean, isSkipped = false) {
     if (!isSkipped) {
       if (wasCorrect) playCorrectSound(); else playIncorrectSound();
     }
+
+    // Track correct answers by exercise level for end-of-test scoring.
+    if (wasCorrect && !isSkipped && exercise) {
+      const lvl = exercise.level;
+      correctPerLevel.current[lvl] = (correctPerLevel.current[lvl] ?? 0) + 1;
+    }
+
     const level = algState.current.currentLevel;
     const pool = pools.current[level];
     // The pool pointer was advanced when we served the current question,
@@ -1064,7 +1073,7 @@ export default function LevelTestContent({
 
     if (result.type === "terminate") {
       if (isAuto) {
-        finalize(result.result);
+        finalize(result.result, { ...correctPerLevel.current });
       } else {
         setPending({
           correct: wasCorrect,
@@ -1085,7 +1094,7 @@ export default function LevelTestContent({
     if (next === null) {
       const fallback = algState.current.stats[level].c >= 1 ? nextLevel : level;
       if (isAuto) {
-        finalize(fallback);
+        finalize(fallback, { ...correctPerLevel.current });
       } else {
         setPending({
           correct: wasCorrect,
@@ -1122,7 +1131,7 @@ export default function LevelTestContent({
     if (action.type === "exercise") {
       setExercise(action.exercise);
     } else {
-      finalize(action.result);
+      finalize(action.result, { ...correctPerLevel.current });
     }
   }
 
@@ -1143,9 +1152,9 @@ export default function LevelTestContent({
         pools.current[l] = responses[i].exercises ?? [];
         ptrs.current[l] = 0;
       });
-      // Reset algorithm state
       // Reset algorithm state to a fresh start-at-A1.
       algState.current = initialState();
+      correctPerLevel.current = {};
       setTotalAnswered(0);
       setPending(null);
 
