@@ -554,7 +554,8 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
   };
 
   const handleSkip = () => {
-    setFeedback({ is_correct: false, is_skipped: true, correct_answer: "" });
+    resetExerciseState();
+    advanceOrNudge(currentIndex + 1);
   };
 
   const renderInline = (text: string) => {

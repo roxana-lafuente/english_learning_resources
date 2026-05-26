@@ -8,7 +8,7 @@ bypassing the subscription check (placement tests should always be allowed).
 from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, Depends, status
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -16,6 +16,7 @@ from app.database import get_db
 from app.dependencies.auth import get_optional_user
 from app.models.level_test_exercise import EnglishLevelTestExercise
 from app.models.user import CEFRLevel, User
+from app.services.scoring import award_level_test_answers
 
 router = APIRouter(prefix="/api/v1/level-test", tags=["level-test"])
 
@@ -39,6 +40,15 @@ class LevelTestExercisesOut(BaseModel):
 
 class LevelTestResultIn(BaseModel):
     level: CEFRLevel
+    correct_per_level: dict[CEFRLevel, int] = {}
+
+    @field_validator("correct_per_level")
+    @classmethod
+    def counts_non_negative(cls, v: dict[CEFRLevel, int]) -> dict[CEFRLevel, int]:
+        for lvl, cnt in v.items():
+            if cnt < 0:
+                raise ValueError(f"Count for {lvl} must be non-negative")
+        return v
 
 
 @router.get("/exercises/{level}", response_model=LevelTestExercisesOut)
@@ -84,4 +94,6 @@ def save_level_test_result(
     if current_user is None:
         return
     current_user.level = body.level
+    if body.correct_per_level:
+        award_level_test_answers(current_user, body.correct_per_level, db)
     db.commit()

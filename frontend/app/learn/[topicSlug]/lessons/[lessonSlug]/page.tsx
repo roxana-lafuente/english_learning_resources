@@ -585,7 +585,7 @@ export default function LessonPage() {
   };
 
   const handleSkip = () => {
-    setFeedback({ is_correct: false, is_skipped: true, correct_answer: "" });
+    handleNext();
   };
 
   const handleNext = async () => {
