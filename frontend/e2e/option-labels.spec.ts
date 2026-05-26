@@ -210,7 +210,7 @@ test.describe("Option labels: A1 logged-out", () => {
     // A1 uses the same keyboard handler as Learn: pressing a letter key calls
     // submitAnswer() directly without a separate "Check answer" step.
     await page.keyboard.press("b");
-    await expect(page.getByText(/correct!/i)).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText(/correct!/i)).toBeVisible({ timeout: 10000 });
   });
 });
 

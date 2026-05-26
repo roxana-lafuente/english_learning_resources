@@ -24,7 +24,7 @@ test.describe("/a1 index page", () => {
     await expect(page).toHaveURL(/\/a1$/);
     await expect(page.getByText("Greetings and Introductions")).toBeVisible({ timeout: 5000 });
     await expect(page.getByText("Talking About Code")).toBeVisible();
-    await expect(page.getByText("Daily Standup")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Daily Standup" })).toBeVisible();
   });
 
   test("topic card links to the correct topic URL", async ({ page }) => {

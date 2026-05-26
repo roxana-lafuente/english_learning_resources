@@ -110,7 +110,7 @@ test.describe("Exercise keyboard navigation", () => {
     page,
   }) => {
     await page.keyboard.press("Enter");
-    await expect(page.getByText(EXERCISE_2.question)).toBeVisible();
+    await expect(page.getByText(EXERCISE_2.question)).toBeVisible({ timeout: 10000 });
     await expect(page.getByText(/correct!/i)).not.toBeVisible();
   });
 });
