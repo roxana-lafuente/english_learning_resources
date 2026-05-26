@@ -33,6 +33,7 @@ interface Feedback {
   correct_answer: string;
   explanation?: string;
   hint?: string;
+  is_skipped?: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -581,6 +582,10 @@ export default function LessonPage() {
     } catch {
       // best-effort
     }
+  };
+
+  const handleSkip = () => {
+    setFeedback({ is_correct: false, is_skipped: true, correct_answer: "" });
   };
 
   const handleNext = async () => {
@@ -1489,7 +1494,7 @@ export default function LessonPage() {
                   {LISTENING_SPEAKING_TYPES.has(currentExercise.type) && (
                     <button
                       type="button"
-                      onClick={handleNext}
+                      onClick={handleSkip}
                       className="w-full rounded-xl border-2 border-neutral-200 px-6 py-3 text-[15px] font-semibold text-neutral-500 hover:border-neutral-300 hover:text-neutral-700 transition-all duration-200 mt-[5px]"
                     >
                       Skip
@@ -1498,41 +1503,47 @@ export default function LessonPage() {
                 </>
               ) : (
                 <>
-                  <div className={`p-6 rounded-2xl mb-2 ${feedback.is_correct ? "bg-emerald-50 border-2 border-emerald-100" : "bg-red-50 border-2 border-red-100"}`}>
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${feedback.is_correct ? "bg-emerald-100 text-emerald-600" : "bg-red-100 text-red-600"}`}>
-                        {feedback.is_correct ? (
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                        ) : (
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
-                            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-                          </svg>
+                  <div className={`p-6 rounded-2xl mb-2 ${feedback.is_skipped ? "bg-neutral-50 border-2 border-neutral-200" : feedback.is_correct ? "bg-emerald-50 border-2 border-emerald-100" : "bg-red-50 border-2 border-red-100"}`}>
+                    {feedback.is_skipped ? (
+                      <h3 className="text-lg font-bold text-neutral-500">Skipped</h3>
+                    ) : (
+                      <>
+                        <div className="flex items-start gap-4 mb-4">
+                          <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${feedback.is_correct ? "bg-emerald-100 text-emerald-600" : "bg-red-100 text-red-600"}`}>
+                            {feedback.is_correct ? (
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg>
+                            ) : (
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-6 h-6">
+                                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                              </svg>
+                            )}
+                          </div>
+                          <div>
+                            <h3 className={`text-lg font-bold ${feedback.is_correct ? "text-emerald-800" : "text-red-800"}`}>
+                              {feedback.is_correct ? "Correct!" : "Not quite right"}
+                            </h3>
+                            {!feedback.is_correct && (
+                              <p className="text-red-700 font-medium mt-1">
+                                Correct answer: <span className="font-bold">{feedback.correct_answer}</span>
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        {feedback.explanation && (
+                          <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700">
+                            <span className="font-bold block mb-1">Explanation:</span>
+                            {feedback.explanation}
+                          </div>
                         )}
-                      </div>
-                      <div>
-                        <h3 className={`text-lg font-bold ${feedback.is_correct ? "text-emerald-800" : "text-red-800"}`}>
-                          {feedback.is_correct ? "Correct!" : "Not quite right"}
-                        </h3>
-                        {!feedback.is_correct && (
-                          <p className="text-red-700 font-medium mt-1">
-                            Correct answer: <span className="font-bold">{feedback.correct_answer}</span>
-                          </p>
+                        {!feedback.is_correct && feedback.hint && (
+                          <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700 mt-2">
+                            <span className="font-bold block mb-1">Hint:</span>
+                            {feedback.hint}
+                          </div>
                         )}
-                      </div>
-                    </div>
-                    {feedback.explanation && (
-                      <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700">
-                        <span className="font-bold block mb-1">Explanation:</span>
-                        {feedback.explanation}
-                      </div>
-                    )}
-                    {!feedback.is_correct && feedback.hint && (
-                      <div className="bg-white/50 p-4 rounded-xl text-sm leading-relaxed text-neutral-700 mt-2">
-                        <span className="font-bold block mb-1">Hint:</span>
-                        {feedback.hint}
-                      </div>
+                      </>
                     )}
                   </div>
                   <p className="text-center text-sm text-neutral-400 mb-4">

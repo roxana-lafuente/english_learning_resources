@@ -35,6 +35,7 @@ interface PendingFeedback {
   correct: boolean;
   correctAnswer: string;
   explanation?: string;
+  isSkipped?: boolean;
   nextAction:
     | { type: "exercise"; exercise: Exercise }
     | { type: "terminate"; result: ResultLevel };
@@ -262,13 +263,28 @@ function FeedbackBlock({
   correct,
   correctAnswer,
   explanation,
+  isSkipped,
   onContinue,
 }: {
   correct: boolean;
   correctAnswer: string;
   explanation?: string;
+  isSkipped?: boolean;
   onContinue: () => void;
 }) {
+  if (isSkipped) {
+    return (
+      <div className="mt-6 rounded-2xl p-5 bg-neutral-50 border border-neutral-200">
+        <p className="font-bold text-[16px] mb-1 text-neutral-500">Skipped</p>
+        <button
+          onClick={onContinue}
+          className="mt-4 rounded-xl bg-[rgb(255,55,1)] px-6 py-2.5 text-[15px] font-bold text-white hover:scale-[1.03] active:scale-[0.97] transition-all duration-150"
+        >
+          Continue
+        </button>
+      </div>
+    );
+  }
   return (
     <div
       className={`mt-6 rounded-2xl p-5 ${correct ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}
@@ -592,9 +608,11 @@ function ListenAndRepeatExercise({
 function ReadAloudExercise({
   exercise,
   onAnswer,
+  onSkip,
 }: {
   exercise: Exercise;
   onAnswer: (correct: boolean) => void;
+  onSkip?: () => void;
 }) {
   const sentence = exercise.question || "";
 
@@ -706,8 +724,11 @@ function ReadAloudExercise({
   function skip() {
     if (submitted) return;
     setSubmitted(true);
-    // Skipping counts as not done (no signal towards the user's level).
-    onAnswer(false);
+    if (onSkip) {
+      onSkip();
+    } else {
+      onAnswer(false);
+    }
   }
 
   return (
@@ -783,15 +804,17 @@ function ReadAloudExercise({
 function ExerciseCard({
   exercise,
   onAnswer,
+  onSkip,
 }: {
   exercise: Exercise;
   onAnswer: (correct: boolean) => void;
+  onSkip?: () => void;
 }) {
   if (exercise.type === "listen_and_repeat") {
     return <ListenAndRepeatExercise exercise={exercise} onAnswer={onAnswer} />;
   }
   if (exercise.type === "read_aloud") {
-    return <ReadAloudExercise exercise={exercise} onAnswer={onAnswer} />;
+    return <ReadAloudExercise exercise={exercise} onAnswer={onAnswer} onSkip={onSkip} />;
   }
   if (exercise.type === "listen_and_type") {
     return <ListenAndTypeExercise exercise={exercise} onAnswer={onAnswer} />;
@@ -1022,8 +1045,10 @@ export default function LevelTestContent({
     saveResult(r);
   }
 
-  function handleAnswer(wasCorrect: boolean) {
-    if (wasCorrect) playCorrectSound(); else playIncorrectSound();
+  function handleAnswer(wasCorrect: boolean, isSkipped = false) {
+    if (!isSkipped) {
+      if (wasCorrect) playCorrectSound(); else playIncorrectSound();
+    }
     const level = algState.current.currentLevel;
     const pool = pools.current[level];
     // The pool pointer was advanced when we served the current question,
@@ -1043,8 +1068,9 @@ export default function LevelTestContent({
       } else {
         setPending({
           correct: wasCorrect,
-          correctAnswer: exercise!.correct_answer ?? "",
-          explanation: exercise!.explanation,
+          correctAnswer: isSkipped ? "" : (exercise!.correct_answer ?? ""),
+          explanation: isSkipped ? undefined : exercise!.explanation,
+          isSkipped,
           nextAction: { type: "terminate", result: result.result },
         });
       }
@@ -1063,8 +1089,9 @@ export default function LevelTestContent({
       } else {
         setPending({
           correct: wasCorrect,
-          correctAnswer: exercise!.correct_answer ?? "",
-          explanation: exercise!.explanation,
+          correctAnswer: isSkipped ? "" : (exercise!.correct_answer ?? ""),
+          explanation: isSkipped ? undefined : exercise!.explanation,
+          isSkipped,
           nextAction: { type: "terminate", result: fallback },
         });
       }
@@ -1076,11 +1103,16 @@ export default function LevelTestContent({
     } else {
       setPending({
         correct: wasCorrect,
-        correctAnswer: exercise!.correct_answer ?? "",
-        explanation: exercise!.explanation,
+        correctAnswer: isSkipped ? "" : (exercise!.correct_answer ?? ""),
+        explanation: isSkipped ? undefined : exercise!.explanation,
+        isSkipped,
         nextAction: { type: "exercise", exercise: next },
       });
     }
+  }
+
+  function handleSkip() {
+    handleAnswer(false, true);
   }
 
   function handleContinue() {
@@ -1215,6 +1247,7 @@ export default function LevelTestContent({
               correct={pending.correct}
               correctAnswer={pending.correctAnswer}
               explanation={pending.explanation}
+              isSkipped={pending.isSkipped}
               onContinue={handleContinue}
             />
           ) : (
@@ -1222,6 +1255,7 @@ export default function LevelTestContent({
               key={`${exercise.id}-${totalAnswered}`}
               exercise={exercise}
               onAnswer={handleAnswer}
+              onSkip={handleSkip}
             />
           )}
         </div>
