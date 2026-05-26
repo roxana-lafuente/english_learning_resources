@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import LessonClient from "./LessonClient";
 import LessonAbout from "./LessonAbout";
 
@@ -184,46 +184,44 @@ export default async function A1LessonPage({
 
   const data = await fetchLessonData(topicSlug, lessonSlug);
 
-  const learningResourceSchema = data
-    ? {
-        "@context": "https://schema.org",
-        "@type": "LearningResource",
-        name: `${data.lessonTitle}: ${data.topicTitle}`,
-        description: `Free A1 English exercise on ${data.lessonTitle.toLowerCase()} for software developers.`,
-        url: `${SITE_URL}/en/a1/${topicSlug}/${lessonSlug}`,
-        inLanguage: "en",
-        educationalLevel: "A1",
-        learningResourceType: "Exercise",
-        teaches: `English vocabulary and phrases for ${data.topicTitle.toLowerCase()}`,
-        isAccessibleForFree: true,
-        isPartOf: {
-          "@type": "Course",
-          name: "A1 English for Software Developers",
-          url: `${SITE_URL}/en/a1`,
-        },
-      }
-    : null;
+  if (!data) {
+    notFound();
+  }
+
+  const learningResourceSchema = {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: `${data.lessonTitle}: ${data.topicTitle}`,
+    description: `Free A1 English exercise on ${data.lessonTitle.toLowerCase()} for software developers.`,
+    url: `${SITE_URL}/en/a1/${topicSlug}/${lessonSlug}`,
+    inLanguage: "en",
+    educationalLevel: "A1",
+    learningResourceType: "Exercise",
+    teaches: `English vocabulary and phrases for ${data.topicTitle.toLowerCase()}`,
+    isAccessibleForFree: true,
+    isPartOf: {
+      "@type": "Course",
+      name: "A1 English for Software Developers",
+      url: `${SITE_URL}/en/a1`,
+    },
+  };
 
   return (
     <>
-      {learningResourceSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(learningResourceSchema) }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(learningResourceSchema) }}
+      />
       <LessonClient topicSlug={topicSlug} lessonSlug={lessonSlug} />
-      {data && (
-        <LessonAbout
-          topicSlug={topicSlug}
-          lessonSlug={lessonSlug}
-          topicTitle={data.topicTitle}
-          lessonTitle={data.lessonTitle}
-          exerciseCount={data.exerciseCount}
-          exercises={data.exercises}
-          locale={locale}
-        />
-      )}
+      <LessonAbout
+        topicSlug={topicSlug}
+        lessonSlug={lessonSlug}
+        topicTitle={data.topicTitle}
+        lessonTitle={data.lessonTitle}
+        exerciseCount={data.exerciseCount}
+        exercises={data.exercises}
+        locale={locale}
+      />
     </>
   );
 }
