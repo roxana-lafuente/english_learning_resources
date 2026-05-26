@@ -1072,14 +1072,14 @@ export default function LevelTestContent({
     const isAuto = AUTO_CORRECT_TYPES.has(exercise!.type);
 
     if (result.type === "terminate") {
-      if (isAuto) {
+      if (isAuto || isSkipped) {
         finalize(result.result, { ...correctPerLevel.current });
       } else {
         setPending({
           correct: wasCorrect,
-          correctAnswer: isSkipped ? "" : (exercise!.correct_answer ?? ""),
-          explanation: isSkipped ? undefined : exercise!.explanation,
-          isSkipped,
+          correctAnswer: exercise!.correct_answer ?? "",
+          explanation: exercise!.explanation,
+          isSkipped: false,
           nextAction: { type: "terminate", result: result.result },
         });
       }
@@ -1093,28 +1093,28 @@ export default function LevelTestContent({
     // a pass at the previous level and terminate with the current state.
     if (next === null) {
       const fallback = algState.current.stats[level].c >= 1 ? nextLevel : level;
-      if (isAuto) {
+      if (isAuto || isSkipped) {
         finalize(fallback, { ...correctPerLevel.current });
       } else {
         setPending({
           correct: wasCorrect,
-          correctAnswer: isSkipped ? "" : (exercise!.correct_answer ?? ""),
-          explanation: isSkipped ? undefined : exercise!.explanation,
-          isSkipped,
+          correctAnswer: exercise!.correct_answer ?? "",
+          explanation: exercise!.explanation,
+          isSkipped: false,
           nextAction: { type: "terminate", result: fallback },
         });
       }
       return;
     }
 
-    if (isAuto) {
+    if (isAuto || isSkipped) {
       setExercise(next);
     } else {
       setPending({
         correct: wasCorrect,
-        correctAnswer: isSkipped ? "" : (exercise!.correct_answer ?? ""),
-        explanation: isSkipped ? undefined : exercise!.explanation,
-        isSkipped,
+        correctAnswer: exercise!.correct_answer ?? "",
+        explanation: exercise!.explanation,
+        isSkipped: false,
         nextAction: { type: "exercise", exercise: next },
       });
     }
