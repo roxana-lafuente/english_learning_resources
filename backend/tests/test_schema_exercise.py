@@ -175,3 +175,38 @@ class TestExerciseToOutReorderWords:
         )
         out = exercise_to_out(ex)
         assert out.options == opts
+
+
+# ---------------------------------------------------------------------------
+# audio_url field
+# ---------------------------------------------------------------------------
+
+
+class TestExerciseToOutAudioUrl:
+    def test_audio_url_none_by_default(self) -> None:
+        ex = _mock_exercise()
+        out = exercise_to_out(ex)
+        assert out.audio_url is None
+
+    def test_audio_url_passed_through_when_set(self) -> None:
+        url = "https://cdn.lingua-e.com/sounds/exercises/hello.mp3"
+        ex = _mock_exercise(audio_url=url)
+        out = exercise_to_out(ex)
+        assert out.audio_url == url
+
+    def test_audio_url_none_explicit(self) -> None:
+        ex = _mock_exercise(audio_url=None)
+        out = exercise_to_out(ex)
+        assert out.audio_url is None
+
+    def test_audio_url_present_alongside_other_fields(self) -> None:
+        url = "https://cdn.lingua-e.com/sounds/exercises/good_morning.mp3"
+        ex = _mock_exercise(
+            ex_type=ExerciseType.LISTEN_AND_REPEAT,
+            content="Good morning.",
+            audio_url=url,
+        )
+        out = exercise_to_out(ex)
+        assert out.audio_url == url
+        assert out.content == "Good morning."
+        assert out.type == ExerciseType.LISTEN_AND_REPEAT
