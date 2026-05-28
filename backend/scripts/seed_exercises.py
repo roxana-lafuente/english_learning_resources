@@ -202,6 +202,7 @@ def seed_exercises() -> None:
                                 explanation=ex_data.get("explanation"),
                                 hint=ex_data.get("hint"),
                                 content=ex_data.get("content"),
+                                audio_url=ex_data.get("audio_url"),
                                 options=ex_data.get("options"),
                                 order_index=ex_order,
                             )
@@ -212,6 +213,7 @@ def seed_exercises() -> None:
                             ex.explanation = ex_data.get("explanation")
                             ex.hint = ex_data.get("hint")
                             ex.content = ex_data.get("content")
+                            ex.audio_url = ex_data.get("audio_url")
                             ex.options = ex_data.get("options")
                             ex.order_index = ex_order
                         db.flush()

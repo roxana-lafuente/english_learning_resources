@@ -28,6 +28,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "order_index": 2.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "content": "Hello.",
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/hello_male_in.MP3",
                 "correct_answer": "hello",
                 "explanation": '"Hello" is a standard greeting in English.',
                 "translations": {
