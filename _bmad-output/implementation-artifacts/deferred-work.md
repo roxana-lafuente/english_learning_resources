@@ -18,5 +18,12 @@ If the request is retried (network error, React double-invoke), `fl_score` is in
 ### [TEST] Frontend unit test for `correctPerLevel` tracking
 The AC "exercise's level from API is used to bucket the point credit" is only covered by backend tests. A unit test in `LevelTestContent.test.tsx` should mock the API, simulate correct answers at different levels, and assert that the `POST /result` body includes the right `correct_per_level` map.
 
+## From: audio-url-field-exercises (2026-05-28)
+
+### [RELIABILITY] SSR guard missing in `speak()` helper in `frontend/lib/audio.ts`
+The `speak()` function accesses `speechSynthesis` and `SpeechSynthesisUtterance` globals without checking if they exist. All current callers are in `"use client"` components so this is safe today, but if `audio.ts` is ever imported server-side it will throw `ReferenceError`. Fix: add `if (typeof speechSynthesis === "undefined") return;` guard at the top of `speak()`.
+
+---
+
 ### [INFRA] `fl_score >= 0` database constraint missing
 `User.fl_score` has no `CheckConstraint` preventing negative values. Pre-existing. Fix: add `CheckConstraint("fl_score >= 0", name="ck_users_fl_score_non_negative")` to the `User` model and migrate.

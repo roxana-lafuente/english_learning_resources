@@ -28,6 +28,7 @@ class ExerciseOut(BaseModel):
     type: ExerciseType
     question: str
     content: Optional[str] = None
+    audio_url: Optional[str] = None
     options: Optional[Any] = None
     hint: Optional[str] = None
     # Translated options for the user's native language (vocabulary/theory only)
@@ -74,6 +75,7 @@ def exercise_to_out(
         type=exercise.type,
         question=exercise.question,
         content=exercise.content,
+        audio_url=exercise.audio_url,
         options=options,
         hint=exercise.hint,
         translation=translation or None,

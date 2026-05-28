@@ -8,7 +8,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
+import { playCorrectSound, playIncorrectSound, playExerciseAudio } from "@/lib/audio";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -21,6 +21,7 @@ interface Exercise {
   type: ExerciseType;
   question: string;
   content?: string;
+  audio_url?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   options?: any;
   hint?: string;
@@ -935,13 +936,7 @@ export default function LessonPage() {
                     type="button"
                     onClick={() => {
                       const text = (currentExercise.question ?? "").toLowerCase();
-                      const utterance = new SpeechSynthesisUtterance(text);
-                      utterance.lang = "en-US";
-                      utterance.rate = 0.9;
-                      const voice = pickVoice(currentIndex);
-                      if (voice) utterance.voice = voice;
-                      speechSynthesis.cancel();
-                      speechSynthesis.speak(utterance);
+                      playExerciseAudio(currentExercise.audio_url, text, pickVoice(currentIndex));
                     }}
                     className="shrink-0 w-14 h-14 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
                   >
@@ -1047,13 +1042,7 @@ export default function LessonPage() {
                         <button
                           type="button"
                           onClick={() => {
-                            const utterance = new SpeechSynthesisUtterance(currentExercise.question.toLowerCase());
-                            utterance.lang = "en-US";
-                            utterance.rate = 0.9;
-                            const voice = pickVoice(currentIndex);
-                            if (voice) utterance.voice = voice;
-                            speechSynthesis.cancel();
-                            speechSynthesis.speak(utterance);
+                            playExerciseAudio(currentExercise.audio_url, currentExercise.question.toLowerCase(), pickVoice(currentIndex));
                           }}
                           className="w-9 h-9 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200 shrink-0"
                         >
@@ -1120,13 +1109,7 @@ export default function LessonPage() {
                   type="button"
                   onClick={() => {
                     if (!currentExercise.content) return;
-                    const utterance = new SpeechSynthesisUtterance(currentExercise.content.toLowerCase());
-                    utterance.lang = "en-US";
-                    utterance.rate = 0.9;
-                    const voice = pickVoice(currentIndex);
-                    if (voice) utterance.voice = voice;
-                    speechSynthesis.cancel();
-                    speechSynthesis.speak(utterance);
+                    playExerciseAudio(currentExercise.audio_url, currentExercise.content.toLowerCase(), pickVoice(currentIndex));
                   }}
                   className="w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
                 >
@@ -1198,13 +1181,7 @@ export default function LessonPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!.toLowerCase());
-                    utterance.lang = "en-US";
-                    utterance.rate = 0.9;
-                    const voice = pickVoice(currentIndex);
-                    if (voice) utterance.voice = voice;
-                    speechSynthesis.cancel();
-                    speechSynthesis.speak(utterance);
+                    playExerciseAudio(currentExercise.audio_url, currentExercise.content!.toLowerCase(), pickVoice(currentIndex));
                   }}
                   className="shrink-0 w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
                 >
@@ -1221,13 +1198,7 @@ export default function LessonPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const utterance = new SpeechSynthesisUtterance(currentExercise.content!.toLowerCase());
-                    utterance.lang = "en-US";
-                    utterance.rate = 0.9;
-                    const voice = pickVoice(currentIndex);
-                    if (voice) utterance.voice = voice;
-                    speechSynthesis.cancel();
-                    speechSynthesis.speak(utterance);
+                    playExerciseAudio(currentExercise.audio_url, currentExercise.content!.toLowerCase(), pickVoice(currentIndex));
                   }}
                   className="shrink-0 w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
                 >

@@ -27,6 +27,7 @@ interface Exercise {
   type: string;
   question: string;
   content?: string;
+  audio_url?: string;
   correct_answer?: string;
   options?: { choices: Choice[] };
   explanation?: string;
@@ -124,18 +125,32 @@ function gradeAnswer(exercise: Exercise, answer: string): boolean {
 // Audio
 // ---------------------------------------------------------------------------
 
-function AudioButton({ text }: { text: string }) {
+function AudioButton({ text, audioUrl }: { text: string; audioUrl?: string }) {
   const [playing, setPlaying] = useState(false);
 
   function play() {
-    if (typeof window === "undefined" || !window.speechSynthesis) return;
+    if (typeof window === "undefined") return;
+    setPlaying(true);
+    const done = () => setPlaying(false);
+
+    if (audioUrl) {
+      const a = new Audio(audioUrl);
+      a.volume = 0.8;
+      a.onended = done;
+      a.onerror = done;
+      a.play().catch(() => speakWithTracking(text, done));
+    } else {
+      speakWithTracking(text, done);
+    }
+  }
+
+  function speakWithTracking(t: string, done: () => void) {
     window.speechSynthesis.cancel();
-    const utt = new SpeechSynthesisUtterance(text);
+    const utt = new SpeechSynthesisUtterance(t);
     utt.lang = "en-US";
     utt.rate = 0.9;
-    utt.onend = () => setPlaying(false);
-    utt.onerror = () => setPlaying(false);
-    setPlaying(true);
+    utt.onend = done;
+    utt.onerror = done;
     window.speechSynthesis.speak(utt);
   }
 
@@ -523,7 +538,7 @@ function ListenAndTypeExercise({
         Listen and type what you hear
       </p>
       <div className="mb-6">
-        <AudioButton text={exercise.question} />
+        <AudioButton text={exercise.question} audioUrl={exercise.audio_url} />
       </div>
       <textarea
         ref={inputRef}
@@ -578,7 +593,7 @@ function ListenAndRepeatExercise({
         Listen and type what you hear
       </p>
       <div className="mb-6">
-        <AudioButton text={exercise.question} />
+        <AudioButton text={exercise.question} audioUrl={exercise.audio_url} />
       </div>
       <textarea
         ref={inputRef}

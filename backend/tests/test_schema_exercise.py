@@ -16,6 +16,7 @@ def _mock_exercise(
     question: str = "Q?",
     content: str | None = None,
     hint: str | None = None,
+    audio_url: str | None = None,
 ) -> MagicMock:
     ex = MagicMock()
     ex.id = uuid.uuid4()
@@ -25,6 +26,7 @@ def _mock_exercise(
     ex.content = content
     ex.options = options
     ex.hint = hint
+    ex.audio_url = audio_url
     return ex
 
 

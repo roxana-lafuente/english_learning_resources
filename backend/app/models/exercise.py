@@ -64,6 +64,7 @@ class Exercise(Base, TimestampMixin):
 
     explanation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     hint: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    audio_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     # Relationships
     lesson: Mapped["Lesson"] = relationship(back_populates="exercises")

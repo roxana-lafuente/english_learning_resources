@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EXERCISE_STRINGS, useExerciseT, useLang, useT } from "@/lib/i18n";
-import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
+import { playCorrectSound, playIncorrectSound, playExerciseAudio } from "@/lib/audio";
 
 const SLIDE_MS = 5000;
 
@@ -69,13 +69,15 @@ type ListenFillGapEx = {
   spoken: string;
   question: string;
   answer: string;
+  audio_url?: string;
 };
 type ListenRepeatEx = {
   type: "listen_and_repeat";
   phrase: string;
+  audio_url?: string;
 };
-type ListenTypeEx = { type: "listen_and_type"; spoken: string; answer: string };
-type ListenReorderEx = { type: "listen_and_reorder"; spoken: string; words: string[]; answer: string };
+type ListenTypeEx = { type: "listen_and_type"; spoken: string; answer: string; audio_url?: string };
+type ListenReorderEx = { type: "listen_and_reorder"; spoken: string; words: string[]; answer: string; audio_url?: string };
 type ReadAloudEx = { type: "read_aloud"; text: string };
 type WriteOppositeEx = { type: "write_opposite"; question: string; questionEs?: string; answers: string[] };
 type WriteSynonymEx = { type: "write_synonym"; question: string; questionEs?: string; answers: string[] };
@@ -261,15 +263,6 @@ function renderBold(text: string) {
   );
 }
 
-function speak(text: string) {
-  if (typeof window === "undefined") return;
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-US";
-  utterance.rate = 0.9;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(utterance);
-}
-
 // ---------------------------------------------------------------------------
 // FeedbackBox
 // ---------------------------------------------------------------------------
@@ -330,11 +323,11 @@ function FeedbackBox({
 // PlayButton — TTS trigger
 // ---------------------------------------------------------------------------
 
-function PlayButton({ text }: { text: string }) {
+function PlayButton({ text, audioUrl }: { text: string; audioUrl?: string }) {
   return (
     <button
       type="button"
-      onClick={() => speak(text)}
+      onClick={() => playExerciseAudio(audioUrl, text)}
       className="shrink-0 w-12 h-12 bg-[rgb(255,55,1)] rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-90 transition-all duration-200"
       aria-label="Play audio"
     >
@@ -673,7 +666,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {ex.type === "listen_and_repeat" && (
         <div className="space-y-5">
           <div className="flex items-center gap-3">
-            <PlayButton text={ex.phrase} />
+            <PlayButton text={ex.phrase} audioUrl={ex.audio_url} />
             <Heading enKey="headingListenAndRepeat" isEs={isEs} />
           </div>
           <div className="flex flex-col items-center gap-3">
@@ -751,7 +744,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
         <div className="space-y-4">
           <Heading enKey="headingListenAndFillGap" isEs={isEs} />
           <div className="flex items-center gap-4 p-4 bg-neutral-50 rounded-xl border border-neutral-200">
-            <PlayButton text={ex.spoken} />
+            <PlayButton text={ex.spoken} audioUrl={ex.audio_url} />
             <p className="text-sm text-neutral-500 font-medium">{exT.instructionClickToListen}</p>
           </div>
           <p className="text-lg text-neutral-700">
@@ -1049,7 +1042,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {ex.type === "listen_and_type" && (
         <div className="space-y-4">
           <div className="p-4 bg-neutral-50 rounded-xl flex items-center gap-4">
-            <PlayButton text={ex.spoken} />
+            <PlayButton text={ex.spoken} audioUrl={ex.audio_url} />
             <span className="text-sm font-medium text-neutral-500">{exT.instructionClickToListen}</span>
           </div>
           <input
@@ -1076,7 +1069,7 @@ function ExerciseSlide({ ex, onSubmit }: { ex: DemoEx; onSubmit: () => void }) {
       {ex.type === "listen_and_reorder" && (
         <div className="space-y-4">
           <div className="flex items-center gap-4">
-            <PlayButton text={ex.spoken} />
+            <PlayButton text={ex.spoken} audioUrl={ex.audio_url} />
             <Heading enKey="headingPutWordsInOrder" isEs={isEs} />
           </div>
           <div className="flex flex-wrap gap-3">

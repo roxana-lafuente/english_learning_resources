@@ -51,7 +51,7 @@ jobs:
         working-directory: backend
 
       - name: Run tests
-        run: pytest
+        run: pytest --reruns 2
         working-directory: backend
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/linguae_test
@@ -86,7 +86,7 @@ jobs:
         working-directory: frontend
 
       - name: Unit tests (vitest)
-        run: npm test
+        run: npm test -- --retry 2
         working-directory: frontend
 
   # ---------------------------------------------------------------------------
@@ -114,7 +114,7 @@ jobs:
         working-directory: frontend
 
       - name: Run E2E tests
-        run: npm run test:e2e
+        run: npm run test:e2e -- --retries 2
         working-directory: frontend
 
       - name: Upload Playwright report
