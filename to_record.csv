@@ -1,0 +1,190 @@
+text,type,topic,lesson,suggested_filename
+hi,vocabulary,Greetings and Introductions,Greetings,hi.mp3
+good morning,vocabulary,Greetings and Introductions,Greetings,good_morning.mp3
+good afternoon,vocabulary,Greetings and Introductions,Greetings,good_afternoon.mp3
+good evening,vocabulary,Greetings and Introductions,Greetings,good_evening.mp3
+good night,vocabulary,Greetings and Introductions,Greetings,good_night.mp3
+bye,vocabulary,Greetings and Introductions,Greetings,bye.mp3
+see,vocabulary,Greetings and Introductions,Greetings,see.mp3
+you,vocabulary,Greetings and Introductions,Greetings,you.mp3
+see you,vocabulary,Greetings and Introductions,Greetings,see_you.mp3
+later,vocabulary,Greetings and Introductions,Greetings,later.mp3
+see you later,vocabulary,Greetings and Introductions,Greetings,see_you_later.mp3
+tomorrow,vocabulary,Greetings and Introductions,Greetings,tomorrow.mp3
+see you tomorrow,vocabulary,Greetings and Introductions,Greetings,see_you_tomorrow.mp3
+AM,vocabulary,Greetings and Introductions,Greetings,am.mp3
+PM,vocabulary,Greetings and Introductions,Greetings,pm.mp3
+Bye bye.,listen_and_repeat,Greetings and Introductions,Greetings,bye_bye_sentence.mp3
+I,vocabulary,Greetings and Introductions,Your team,i.mp3
+he,vocabulary,Greetings and Introductions,Your team,he.mp3
+she,vocabulary,Greetings and Introductions,Your team,she.mp3
+it,vocabulary,Greetings and Introductions,Your team,it.mp3
+we,vocabulary,Greetings and Introductions,Your team,we.mp3
+they,vocabulary,Greetings and Introductions,Your team,they.mp3
+person,vocabulary,Greetings and Introductions,Your team,person.mp3
+group,vocabulary,Greetings and Introductions,Your team,group.mp3
+man,vocabulary,Greetings and Introductions,Your team,man.mp3
+woman,vocabulary,Greetings and Introductions,Your team,woman.mp3
+thing,vocabulary,Greetings and Introductions,Your team,thing.mp3
+team,vocabulary,Greetings and Introductions,Your team,team.mp3
+colleague,vocabulary,Greetings and Introductions,Your team,colleague.mp3
+software developer,vocabulary,Greetings and Introductions,Your team,software_developer.mp3
+frontend,vocabulary,Greetings and Introductions,Your team,frontend.mp3
+backend,vocabulary,Greetings and Introductions,Your team,backend.mp3
+manager,vocabulary,Greetings and Introductions,Your team,manager.mp3
+product manager,vocabulary,Greetings and Introductions,Your team,product_manager.mp3
+design,vocabulary,Greetings and Introductions,Your team,design.mp3
+UX designer,vocabulary,Greetings and Introductions,Your team,ux_designer.mp3
+machine,vocabulary,Greetings and Introductions,Your team,machine.mp3
+learn,vocabulary,Greetings and Introductions,Your team,learn.mp3
+engineer,vocabulary,Greetings and Introductions,Your team,engineer.mp3
+machine learning engineer,vocabulary,Greetings and Introductions,Your team,machine_learning_engineer.mp3
+data,vocabulary,Greetings and Introductions,Your team,data.mp3
+data scientist,vocabulary,Greetings and Introductions,Your team,data_scientist.mp3
+quality,vocabulary,Greetings and Introductions,Your team,quality.mp3
+Quality Assurance,vocabulary,Greetings and Introductions,Your team,quality_assurance.mp3
+boss,vocabulary,Greetings and Introductions,Your team,boss.mp3
+engineering manager,vocabulary,Greetings and Introductions,Your team,engineering_manager.mp3
+employee,vocabulary,Greetings and Introductions,Your team,employee.mp3
+coworker,vocabulary,Greetings and Introductions,Your team,coworker.mp3
+workmate,vocabulary,Greetings and Introductions,Your team,workmate.mp3
+there,vocabulary,Greetings and Introductions,Your team,there.mp3
+to be,vocabulary,Greetings and Introductions,Introductions,to_be.mp3
+nice to meet you,vocabulary,Greetings and Introductions,Introductions,nice_to_meet_you.mp3
+where,vocabulary,Asking basic information,Question words,where.mp3
+location,vocabulary,Asking basic information,Question words,location.mp3
+place,vocabulary,Asking basic information,Question words,place.mp3
+when,vocabulary,Asking basic information,Question words,when.mp3
+time,vocabulary,Asking basic information,Question words,time.mp3
+who,vocabulary,Asking basic information,Question words,who.mp3
+what,vocabulary,Asking basic information,Question words,what.mp3
+why,vocabulary,Asking basic information,Question words,why.mp3
+reason,vocabulary,Asking basic information,Question words,reason.mp3
+how,vocabulary,Asking basic information,Question words,how.mp3
+way,vocabulary,Asking basic information,Question words,way.mp3
+which,vocabulary,Asking basic information,Question words,which.mp3
+choice,vocabulary,Asking basic information,Question words,choice.mp3
+welcome,vocabulary,Asking basic information,Onboarding,welcome.mp3
+happy,vocabulary,Asking basic information,Onboarding,happy.mp3
+here,vocabulary,Asking basic information,Onboarding,here.mp3
+onboarding,vocabulary,Asking basic information,Onboarding,onboarding.mp3
+project,vocabulary,Asking basic information,Onboarding,project.mp3
+new,vocabulary,Asking basic information,Meeting the new colleague,new.mp3
+close,vocabulary,Asking basic information,Meeting the new colleague,close.mp3
+far,vocabulary,Asking basic information,Meeting the new colleague,far.mp3
+know,vocabulary,Asking basic information,Meeting the new colleague,know.mp3
+There are 2 developers in the team.,listen_and_type,Asking basic information,Meeting the new colleague,there_are_2_developers_in_the_team_sentence.mp3
+yes,vocabulary,Asking basic information,Interacting with colleagues,yes.mp3
+no,vocabulary,Asking basic information,Interacting with colleagues,no.mp3
+code,vocabulary,Talking about your work,Developer work,code.mp3
+write,vocabulary,Talking about your work,Developer work,write.mp3
+find,vocabulary,Talking about your work,Developer work,find.mp3
+in,vocabulary,Talking about your work,Developer work,in.mp3
+add,vocabulary,Talking about your work,Developer work,add.mp3
+at,vocabulary,Talking about your work,Developer work,at.mp3
+manage,vocabulary,Talking about your work,Developer work,manage.mp3
+timeline,vocabulary,Talking about your work,Developer work,timeline.mp3
+agree,vocabulary,Talking about your work,Developer work,agree.mp3
+talk,vocabulary,Talking about your work,Developer work,talk.mp3
+The timeline looks good.,listen_and_type,Talking about your work,Developer work,the_timeline_looks_good_sentence.mp3
+PR,vocabulary,Talking about your work,Developer work,pr.mp3
+review,vocabulary,Talking about your work,Developer work,review.mp3
+LGTM,vocabulary,Talking about your work,Developer work,lgtm.mp3
+approve,vocabulary,Talking about your work,Developer work,approve.mp3
+disapprove,vocabulary,Talking about your work,Developer work,disapprove.mp3
+rollout,vocabulary,Talking about your work,Developer work,rollout.mp3
+ship it,vocabulary,Talking about your work,Developer work,ship_it.mp3
+There is a rollout at 5pm.,listen_and_type,Talking about your work,Developer work,there_is_a_rollout_at_5pm_sentence.mp3
+think,vocabulary,Talking about your work,Talking to colleagues,think.mp3
+fix,vocabulary,Talking about your work,Talking to colleagues,fix.mp3
+decide,vocabulary,Talking about your work,Talking to colleagues,decide.mp3
+office,vocabulary,Talking about your work,The office,office.mp3
+desk,vocabulary,Talking about your work,The office,desk.mp3
+computer,vocabulary,Talking about your work,The office,computer.mp3
+go,vocabulary,Talking about your work,The office,go.mp3
+to,vocabulary,Talking about your work,The office,to.mp3
+start,vocabulary,Talking about your work,Your working hours,start.mp3
+finish,vocabulary,Talking about your work,Your working hours,finish.mp3
+leave,vocabulary,Talking about your work,Your working hours,leave.mp3
+I code every day.,listen_and_type,Talking about your work,Your working hours,i_code_every_day_sentence.mp3
+I finish work at 5pm.,listen_and_type,Talking about your work,My routine,i_finish_work_at_5pm_sentence.mp3
+run,vocabulary,Talking about your work,My routine,run.mp3
+release,vocabulary,Talking about your work,My routine,release.mp3
+The QAs always find bugs before the release.,listen_and_type,Talking about your work,My routine,the_qas_always_find_bugs_before_the_release_sentence.mp3
+programming language,vocabulary,Talking about code,Code structure,programming_language.mp3
+variable,vocabulary,Talking about code,Code structure,variable.mp3
+list,vocabulary,Talking about code,Code structure,list.mp3
+function,vocabulary,Talking about code,Code structure,function.mp3
+keyword,vocabulary,Talking about code,Code structure,keyword.mp3
+return value,vocabulary,Talking about code,Code structure,return_value.mp3
+class,vocabulary,Talking about code,Code organization,class.mp3
+method,vocabulary,Talking about code,Code organization,method.mp3
+module,vocabulary,Talking about code,Code organization,module.mp3
+refactor,vocabulary,Talking about code,Code organization,refactor.mp3
+library,vocabulary,Talking about code,Code organization,library.mp3
+query,vocabulary,Talking about code,Code performance,query.mp3
+fast,vocabulary,Talking about code,Code performance,fast.mp3
+slow,vocabulary,Talking about code,Code performance,slow.mp3
+memory,vocabulary,Talking about code,Code performance,memory.mp3
+timeout,vocabulary,Talking about code,Code performance,timeout.mp3
+endpoint,vocabulary,Talking about code,Code performance,endpoint.mp3
+screen,vocabulary,Talking about code,Frontend,screen.mp3
+This is the login screen.,listen_and_type,Talking about code,Frontend,this_is_the_login_screen_sentence.mp3
+broken,vocabulary,Talking about code,Frontend,broken.mp3
+button,vocabulary,Talking about code,Frontend,button.mp3
+form,vocabulary,Talking about code,Frontend,form.mp3
+send,vocabulary,Talking about code,Frontend,send.mp3
+flow,vocabulary,Talking about code,Frontend,flow.mp3
+click,vocabulary,Talking about code,Frontend,click.mp3
+modal,vocabulary,Talking about code,Frontend,modal.mp3
+navigation,vocabulary,Talking about code,Frontend,navigation.mp3
+mandatory,vocabulary,Talking about code,Frontend,mandatory.mp3
+optional,vocabulary,Talking about code,Frontend,optional.mp3
+blocker,vocabulary,Daily standup,Blockers,blocker.mp3
+somebody,vocabulary,Daily standup,Blockers,somebody.mp3
+can,vocabulary,Daily standup,Blockers,can.mp3
+There are two blockers today.,listen_and_type,Daily standup,Blockers,there_are_two_blockers_today_sentence.mp3
+backlog,vocabulary,Daily standup,Blockers,backlog.mp3
+I have three items in my backlog.,listen_and_type,Daily standup,Blockers,i_have_three_items_in_my_backlog_sentence.mp3
+everything,vocabulary,Daily standup,No blockers,everything.mp3
+help,vocabulary,Daily standup,Help!,help.mp3
+problem,vocabulary,Daily standup,Help!,problem.mp3
+Do you have a problem with your code?,listen_and_type,Daily standup,Help!,do_you_have_a_problem_with_your_code_sentence.mp3
+any,vocabulary,Daily standup,Is there any blocker?,any.mp3
+question,vocabulary,Daily standup,Is there any blocker?,question.mp3
+Are there any blockers today?,listen_and_type,Daily standup,Is there any blocker?,are_there_any_blockers_today_sentence.mp3
+need,vocabulary,Daily standup,Asking for help,need.mp3
+bad,vocabulary,Daily standup,Asking for help,bad.mp3
+well,vocabulary,Daily standup,Asking for help,well.mp3
+She needs help with the tests.,listen_and_type,Daily standup,Asking for help,she_needs_help_with_the_tests_sentence.mp3
+sprint,vocabulary,Sprint review,The demo,sprint.mp3
+demo,vocabulary,Sprint review,The demo,demo.mp3
+handle,vocabulary,Sprint review,The demo,handle.mp3
+This screen is the new checkout screen.,listen_and_fill_gap,Sprint review,The demo,this_screen_is_the_new_checkout_screen_sentence.mp3
+fill in,vocabulary,Sprint review,The demo,fill_in.mp3
+update,vocabulary,Sprint review,The new features,update.mp3
+version,vocabulary,Sprint review,The new features,version.mp3
+improvement,vocabulary,Sprint review,The new features,improvement.mp3
+integration,vocabulary,Sprint review,The new features,integration.mp3
+admin,vocabulary,Sprint review,The new features,admin.mp3
+notification,vocabulary,Sprint review,The new features,notification.mp3
+permission,vocabulary,Sprint review,The new features,permission.mp3
+ready,vocabulary,Sprint review,What is ready and what is not,ready.mp3
+This story is ready for review.,listen_and_fill_gap,Sprint review,What is ready and what is not,this_story_is_ready_for_review_sentence.mp3
+in progress,vocabulary,Sprint review,What is ready and what is not,in_progress.mp3
+blocked,vocabulary,Sprint review,What is ready and what is not,blocked.mp3
+pending,vocabulary,Sprint review,What is ready and what is not,pending.mp3
+complete,vocabulary,Sprint review,What is ready and what is not,complete.mp3
+user,vocabulary,Sprint review,Talking about the user,user.mp3
+This feature is for users with admin access.,listen_and_fill_gap,Sprint review,Talking about the user,this_feature_is_for_users_with_admin_access_sentence.mp3
+account,vocabulary,Sprint review,Talking about the user,account.mp3
+access,vocabulary,Sprint review,Talking about the user,access.mp3
+feedback,vocabulary,Sprint review,Questions during the demo,feedback.mp3
+concern,vocabulary,Sprint review,Questions during the demo,concern.mp3
+expectation,vocabulary,Sprint review,Questions during the demo,expectation.mp3
+Is this the expected behavior?,listen_and_fill_gap,Sprint review,Questions during the demo,is_this_the_expected_behavior_sentence.mp3
+requirement,vocabulary,Sprint review,Questions during the demo,requirement.mp3
+behavior,vocabulary,Sprint review,Bugs and issues found in the review,behavior.mp3
+crash,vocabulary,Sprint review,Bugs and issues found in the review,crash.mp3
+missing,vocabulary,Sprint review,Bugs and issues found in the review,missing.mp3
+There is a bug in the payment flow.,listen_and_fill_gap,Sprint review,Bugs and issues found in the review,there_is_a_bug_in_the_payment_flow_sentence.mp3
