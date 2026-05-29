@@ -188,3 +188,26 @@ behavior,vocabulary,Sprint review,Bugs and issues found in the review,behavior.m
 crash,vocabulary,Sprint review,Bugs and issues found in the review,crash.mp3
 missing,vocabulary,Sprint review,Bugs and issues found in the review,missing.mp3
 There is a bug in the payment flow.,listen_and_fill_gap,Sprint review,Bugs and issues found in the review,there_is_a_bug_in_the_payment_flow_sentence.mp3
+Welcome to the team,listen_and_repeat,Talking about your work,Onboarding,welcome_to_the_team_sentence.mp3
+The onboarding is two weeks.,listen_and_repeat,Talking about your work,Onboarding,the_onboarding_is_two_weeks_sentence.mp3
+Where is the code documentation?,listen_and_repeat,Asking basic information,Meeting the new colleague,where_is_the_code_documentation_sentence.mp3
+What is your name?,listen_and_repeat,Asking basic information,Meeting the new colleague,what_is_your_name_sentence.mp3
+Developers review PRs daily.,listen_and_repeat,Talking about your work,Developer work,developers_review_prs_daily_sentence.mp3
+The frontend developer fixes the bug.,listen_and_repeat,Talking about your work,Developer work,the_frontend_developer_fixes_the_bug_sentence.mp3
+Let's refactor this module.,listen_and_repeat,Talking about code,Code organization,lets_refactor_this_module_sentence.mp3
+There is one blocker.,listen_and_repeat,Daily standup,Blockers,there_is_one_blocker_sentence.mp3
+There are no blockers.,listen_and_repeat,Daily standup,No blockers,there_are_no_blockers_sentence.mp3
+Can somebody help me?,listen_and_repeat,Daily standup,Help!,can_somebody_help_me_sentence.mp3
+Are there any blockers today?,listen_and_repeat,Daily standup,Is there any blocker?,are_there_any_blockers_today_sentence.mp3
+I need help with this bug.,listen_and_repeat,Daily standup,Asking for help,i_need_help_with_this_bug_sentence.mp3
+There are two new screens in this flow.,listen_and_repeat,Sprint review,The demo,there_are_two_new_screens_in_this_flow_sentence.mp3
+This is the navigation menu.,listen_and_repeat,Sprint review,The demo,this_is_the_navigation_menu_sentence.mp3
+This is a new notification feature.,listen_and_repeat,Sprint review,The new features,this_is_a_new_notification_feature_sentence.mp3
+There are two improvements in this release.,listen_and_repeat,Sprint review,The new features,there_are_two_improvements_in_this_release_sentence.mp3
+These two stories are in progress.,listen_and_repeat,Sprint review,What is ready and what is not,these_two_stories_are_in_progress_sentence.mp3
+This task is blocked.,listen_and_repeat,Sprint review,What is ready and what is not,this_task_is_blocked_sentence.mp3
+This permission is not for guest users.,listen_and_repeat,Sprint review,Talking about the user,this_permission_is_not_for_guest_users_sentence.mp3
+Are there any questions about this flow?,listen_and_repeat,Sprint review,Questions during the demo,are_there_any_questions_about_this_flow_sentence.mp3
+Does this button send the form?,listen_and_repeat,Sprint review,Questions during the demo,does_this_button_send_the_form_sentence.mp3
+Is this the final design?,listen_and_repeat,Sprint review,Questions during the demo,is_this_the_final_design_sentence.mp3
+This button is broken.,listen_and_repeat,Sprint review,Bugs and issues found in the review,this_button_is_broken_sentence.mp3

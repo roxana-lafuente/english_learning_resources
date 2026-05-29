@@ -74,7 +74,10 @@ export function playExerciseAudio(
     const a = new Audio(audioUrl);
     a.volume = 0.8;
     current = a;
-    a.play().catch(() => speak(text, voice, rate));
+    a.play().catch(() => {
+      a.src = "";
+      speak(text, voice, rate);
+    });
   } else {
     speak(text, voice, rate);
   }

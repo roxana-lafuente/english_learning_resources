@@ -44,6 +44,7 @@ _raw_origins = os.getenv("ALLOWED_ORIGINS", "")
 _extra_origins = [o.strip() for o in _raw_origins.split(",") if o.strip()]
 _origins = [
     "http://localhost:3000",
+    "http://localhost:3001",
     "http://10.10.10.241:3000",
 ] + _extra_origins
 

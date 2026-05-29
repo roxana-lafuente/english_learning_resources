@@ -9,7 +9,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "hello",
-                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/hello_male_in.MP3",
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/hello%20-%20male%20-%20in.MP3",
                 "options": {
                     "word_type": "interjection",
                     "meaning": "Use hello to greet someone.",
@@ -29,7 +29,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "order_index": 2.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "content": "Hello.",
-                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/hello_male_in.MP3",
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/hello%20-%20male%20-%20in.MP3",
                 "correct_answer": "hello",
                 "explanation": '"Hello" is a standard greeting in English.',
                 "translations": {
@@ -39,6 +39,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/hi%20-%20female%20-%20arg.mp3",
                 "question": "hi",
                 "options": {
                     "word_type": "interjection",
@@ -69,6 +70,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/good%20morning%20%20-%20female%20-%20arg.mp3",
                 "question": "good morning",
                 "options": {
                     "word_type": "phrase",
@@ -88,6 +90,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/good%20morning%20%20-%20female%20-%20arg.mp3",
                 "question": "Good ______",
                 "content": "Good morning.",
                 "correct_answer": "morning",
@@ -99,6 +102,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/good%20afternoon%20-%20female%20-%20arg.mp3",
                 "question": "good afternoon",
                 "options": {
                     "word_type": "phrase",
@@ -118,6 +122,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/good%20afternoon%20-%20female%20-%20arg.mp3",
                 "question": "Complete the greeting: Good ______",
                 "content": "Good afternoon.",
                 "correct_answer": "afternoon",
@@ -127,6 +132,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.LISTEN_AND_REORDER,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/good%20morning%20%20-%20female%20-%20arg.mp3",
                 "content": "Good morning.",
                 "options": {"words": ["morning", "Good"]},
                 "correct_answer": "Good morning",
@@ -138,6 +144,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/good%20evening%20-%20female%20-%20arg.mp3",
                 "question": "good evening",
                 "options": {
                     "word_type": "phrase",
@@ -168,6 +175,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/good%20night%20-%20female%20-%20arg.mp3",
                 "question": "good night",
                 "options": {
                     "word_type": "phrase",
@@ -187,6 +195,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/bye%20-%20female%20-%20arg.mp3",
                 "question": "bye",
                 "options": {
                     "word_type": "interjection",
@@ -217,6 +226,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 15.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/see%20-%20female%20-%20arg.mp3",
                 "question": "see",
                 "options": {
                     "word_type": "verb",
@@ -236,6 +246,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 16.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/you%20-%20female%20-%20arg.mp3",
                 "question": "you",
                 "options": {
                     "word_type": "pronoun",
@@ -255,6 +266,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 17.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/see%20you%20-%20female%20-%20arg.mp3",
                 "question": "see you",
                 "options": {
                     "word_type": "phrase",
@@ -274,6 +286,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 18.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/later%20-%20female%20-%20arg.mp3",
                 "question": "later",
                 "options": {
                     "word_type": "adverb",
@@ -293,6 +306,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 19.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/see%20you%20later%20-%20female%20-%20arg.mp3",
                 "question": "see you later",
                 "options": {
                     "word_type": "phrase",
@@ -312,6 +326,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 20.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/tomorrow%20-%20female%20-%20arg.mp3",
                 "question": "tomorrow",
                 "options": {
                     "word_type": "adverb",
@@ -331,6 +346,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 21.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/see%20you%20tomorrow%20-%20female%20-%20arg.mp3",
                 "question": "see you tomorrow",
                 "options": {
                     "word_type": "phrase",
@@ -404,6 +420,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 24.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/am%20-%20female%20-%20arg.mp3",
                 "question": "AM",
                 "options": {
                     "word_type": "abbreviation",
@@ -423,6 +440,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 25.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/pm%20-%20female%20-%20arg.mp3",
                 "question": "PM",
                 "options": {
                     "word_type": "abbreviation",
@@ -487,6 +505,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/bye%20bye%20-%20female%20-%20arg.mp3",
                 "content": "Bye bye.",
                 "correct_answer": "bye bye",
                 "explanation": '"Bye bye" is an informal farewell.',
@@ -497,6 +516,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 17.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/see%20you%20tomorrow%20-%20female%20-%20arg.mp3",
                 "content": "See you.",
                 "correct_answer": "see you",
                 "explanation": '"See you" is a casual farewell.',
@@ -507,6 +527,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 19.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/see%20you%20later%20-%20female%20-%20arg.mp3",
                 "content": "See you later.",
                 "correct_answer": "see you later",
                 "explanation": '"See you later" means you will meet again soon.',
@@ -517,6 +538,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 10.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/good%20evening%20-%20female%20-%20arg.mp3",
                 "content": "Good evening.",
                 "correct_answer": "good evening",
                 "explanation": '"Good evening" is used to greet someone in the evening.',
@@ -527,6 +549,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.5,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/good%20night%20-%20female%20-%20arg.mp3",
                 "content": "Good night.",
                 "correct_answer": "good night",
                 "explanation": '"Good night" is used to say goodbye at night.',
@@ -537,6 +560,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 17.8,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/bye%20bye%20-%20female%20-%20arg.mp3",
                 "question": "Bye ______",
                 "content": "Bye bye.",
                 "correct_answer": "bye",
@@ -548,6 +572,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 19.7,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/see%20you%20later%20-%20female%20-%20arg.mp3",
                 "question": "See you ______",
                 "content": "See you later.",
                 "correct_answer": "later",
@@ -559,6 +584,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 14.5,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/good%20evening%20-%20female%20-%20arg.mp3",
                 "question": "______ evening",
                 "content": "Good evening.",
                 "correct_answer": "Good",
@@ -643,6 +669,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -30.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/i%20-%20female%20-%20arg.mp3",
                 "question": "I",
                 "options": {
                     "word_type": "pronoun",
@@ -662,6 +689,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -29.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/i%20-%20female%20-%20arg.mp3",
                 "content": "I",
                 "correct_answer": "I",
                 "explanation": '"I" is the first person singular pronoun.',
@@ -673,6 +701,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "order_index": -29.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "you",
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/you%20-%20female%20-%20arg.mp3",
                 "options": {
                     "word_type": "pronoun",
                     "meaning": "Use you to talk to one person or a group.",
@@ -691,6 +720,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -28.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/you%20-%20female%20-%20arg.mp3",
                 "content": "You",
                 "correct_answer": "you",
                 "explanation": '"You" is used to address one person or a group.',
@@ -712,6 +742,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -28.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/he%20-%20female%20-%20arg.mp3",
                 "question": "he",
                 "options": {
                     "word_type": "pronoun",
@@ -731,6 +762,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -27.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/he%20-%20female%20-%20arg.mp3",
                 "content": "He",
                 "correct_answer": "he",
                 "explanation": '"He" is used for one man.',
@@ -752,6 +784,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -27.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/she%20-%20female%20-%20arg.mp3",
                 "question": "she",
                 "options": {
                     "word_type": "pronoun",
@@ -771,6 +804,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -26.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/she%20-%20female%20-%20arg.mp3",
                 "content": "She",
                 "correct_answer": "she",
                 "explanation": '"She" is used for one woman.',
@@ -792,6 +826,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -26.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/it%20-%20female%20-%20arg.mp3",
                 "question": "it",
                 "options": {
                     "word_type": "pronoun",
@@ -811,6 +846,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -25.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/it%20-%20female%20-%20arg.mp3",
                 "content": "It",
                 "correct_answer": "it",
                 "explanation": '"It" is used for a thing or an idea.',
@@ -821,6 +857,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -25.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/we%20-%20female%20-%20arg.mp3",
                 "question": "we",
                 "options": {
                     "word_type": "pronoun",
@@ -840,6 +877,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -24.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/we%20-%20female%20-%20arg.mp3",
                 "content": "We",
                 "correct_answer": "we",
                 "explanation": '"We" is used for yourself and other people.',
@@ -861,6 +899,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -24.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/they%20-%20female%20-%20arg.mp3",
                 "question": "they",
                 "options": {
                     "word_type": "pronoun",
@@ -880,6 +919,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -23.7,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/they%20-%20female%20-%20arg.mp3",
                 "content": "They",
                 "correct_answer": "they",
                 "explanation": '"They" is used for more than one person or thing.',
@@ -901,6 +941,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -23.39,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/person%20-%20female%20-%20arg.mp3",
                 "question": "person",
                 "options": {
                     "word_type": "noun",
@@ -920,6 +961,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -23.3,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/group%20-%20female%20-%20arg.mp3",
                 "question": "group",
                 "options": {
                     "word_type": "noun",
@@ -980,6 +1022,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -22.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/man%20-%20female%20-%20arg.mp3",
                 "question": "man",
                 "options": {
                     "word_type": "noun",
@@ -999,6 +1042,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -21.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/woman%20-%20female%20-%20arg.mp3",
                 "question": "woman",
                 "options": {
                     "word_type": "noun",
@@ -1029,6 +1073,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -19.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/thing%20-%20female%20-%20arg.mp3",
                 "question": "thing",
                 "options": {
                     "word_type": "noun",
@@ -1078,6 +1123,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/team%20-%20female%20-%20arg.mp3",
                 "question": "team",
                 "options": {
                     "word_type": "noun",
@@ -1097,6 +1143,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/colleague%20-%20female%20-%20arg.mp3",
                 "question": "colleague",
                 "options": {
                     "word_type": "noun",
@@ -1191,6 +1238,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/software_developer%20-%20female%20-%20arg.mp3",
                 "question": "software developer",
                 "options": {
                     "word_type": "noun",
@@ -1220,6 +1268,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/frontend%20-%20female%20-%20arg.mp3",
                 "question": "frontend",
                 "options": {
                     "word_type": "noun",
@@ -1230,6 +1279,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/backend%20-%20female%20-%20arg.mp3",
                 "question": "backend",
                 "options": {
                     "word_type": "noun",
@@ -1240,6 +1290,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/manager%20-%20female%20-%20arg.mp3",
                 "question": "manager",
                 "options": {
                     "word_type": "noun",
@@ -1250,6 +1301,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/product_manager%20-%20female%20-%20arg.mp3",
                 "question": "product manager",
                 "options": {
                     "word_type": "noun",
@@ -1288,6 +1340,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 16.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/design%20-%20female%20-%20arg.mp3",
                 "question": "design",
                 "options": {
                     "word_type": "verb",
@@ -1298,6 +1351,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 17.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/ux_designer%20-%20female%20-%20arg.mp3",
                 "question": "UX designer",
                 "options": {
                     "word_type": "noun",
@@ -1324,6 +1378,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 19.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/machine%20-%20female%20-%20arg.mp3",
                 "question": "machine",
                 "options": {
                     "word_type": "noun",
@@ -1334,6 +1389,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 20.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/learn%20-%20female%20-%20arg.mp3",
                 "question": "learn",
                 "options": {
                     "word_type": "verb",
@@ -1344,6 +1400,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 21.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/engineer%20-%20female%20-%20arg.mp3",
                 "question": "engineer",
                 "options": {
                     "word_type": "noun",
@@ -1354,6 +1411,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/machine_learning_engineer%20-%20female%20-%20arg.mp3",
                 "question": "machine learning engineer",
                 "options": {
                     "word_type": "noun",
@@ -1364,6 +1422,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 23.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/data%20-%20female%20-%20arg.mp3",
                 "question": "data",
                 "options": {
                     "word_type": "noun",
@@ -1374,6 +1433,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 24.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/data_scientist%20-%20female%20-%20arg.mp3",
                 "question": "data scientist",
                 "options": {
                     "word_type": "noun",
@@ -1397,6 +1457,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 26.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/quality%20-%20female%20-%20arg.mp3",
                 "question": "quality",
                 "options": {
                     "word_type": "noun",
@@ -1407,6 +1468,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 27.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/quality_assurance%20-%20female%20-%20arg.mp3",
                 "question": "Quality Assurance",
                 "options": {
                     "word_type": "noun",
@@ -1433,6 +1495,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 29.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/boss%20-%20female%20-%20arg.mp3",
                 "question": "boss",
                 "options": {
                     "word_type": "noun",
@@ -1443,6 +1506,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 30.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/engineering_manager%20-%20female%20-%20arg.mp3",
                 "question": "engineering manager",
                 "options": {
                     "word_type": "noun",
@@ -1484,6 +1548,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 33.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/employee%20-%20female%20-%20arg.mp3",
                 "question": "employee",
                 "options": {
                     "word_type": "noun",
@@ -1503,6 +1568,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 34.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/coworker%20-%20female%20-%20arg.mp3",
                 "question": "coworker",
                 "options": {
                     "word_type": "noun",
@@ -1513,6 +1579,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 35.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/workmate%20-%20female%20-%20arg.mp3",
                 "question": "workmate",
                 "options": {
                     "word_type": "noun",
@@ -1648,6 +1715,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 43.5,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/there%20-%20female%20-%20arg.mp3",
                 "question": "there",
                 "options": {
                     "word_type": "adverb",
@@ -1810,6 +1878,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": -3.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/to_be%20-%20female%20-%20arg.mp3",
                 "question": "to be",
                 "options": {
                     "word_type": "verb",
@@ -2079,6 +2148,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/nice_to_meet_you%20-%20female%20-%20arg.mp3",
                 "question": "nice to meet you",
                 "options": {
                     "word_type": "phrase",
@@ -2131,6 +2201,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/where%20-%20female%20-%20arg.mp3",
                 "question": "where",
                 "options": {
                     "word_type": "question word",
@@ -2150,6 +2221,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/location%20-%20female%20-%20arg.mp3",
                 "question": "location",
                 "options": {
                     "word_type": "noun",
@@ -2169,6 +2241,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/place%20-%20female%20-%20arg.mp3",
                 "question": "place",
                 "options": {
                     "word_type": "noun",
@@ -2215,6 +2288,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/when%20-%20female%20-%20arg.mp3",
                 "question": "when",
                 "options": {
                     "word_type": "question word",
@@ -2234,6 +2308,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/time%20-%20female%20-%20arg.mp3",
                 "question": "time",
                 "options": {
                     "word_type": "noun",
@@ -2280,6 +2355,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/who%20-%20female%20-%20arg.mp3",
                 "question": "who",
                 "options": {
                     "word_type": "question word",
@@ -2326,6 +2402,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/what%20-%20female%20-%20arg.mp3",
                 "question": "what",
                 "options": {
                     "word_type": "question word",
@@ -2372,6 +2449,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 16.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/why%20-%20female%20-%20arg.mp3",
                 "question": "why",
                 "options": {
                     "word_type": "question word",
@@ -2391,6 +2469,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 17.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/reason%20-%20female%20-%20arg.mp3",
                 "question": "reason",
                 "options": {
                     "word_type": "noun",
@@ -2437,6 +2516,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 20.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/how%20-%20female%20-%20arg.mp3",
                 "question": "how",
                 "options": {
                     "word_type": "question word",
@@ -2456,6 +2536,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 21.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/way%20-%20female%20-%20arg.mp3",
                 "question": "way",
                 "options": {
                     "word_type": "noun",
@@ -2502,6 +2583,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 24.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/which%20-%20female%20-%20arg.mp3",
                 "question": "which",
                 "options": {
                     "word_type": "question word",
@@ -2521,6 +2603,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 25.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/choice%20-%20female%20-%20arg.mp3",
                 "question": "choice",
                 "options": {
                     "word_type": "noun",
@@ -2590,6 +2673,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/welcome%20-%20female%20-%20arg.mp3",
                 "question": "welcome",
                 "options": {
                     "word_type": "adjective / exclamation",
@@ -2609,12 +2693,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/welcome_to_the_team_sentence.mp3",
                 "correct_answer": "Welcome to the team!",
                 "translations": {},
             },
             {
                 "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/happy%20-%20female%20-%20arg.mp3",
                 "question": "happy",
                 "options": {
                     "word_type": "adjective",
@@ -2634,6 +2720,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/here%20-%20female%20-%20arg.mp3",
                 "question": "here",
                 "options": {
                     "word_type": "adverb",
@@ -2753,6 +2840,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/onboarding%20-%20female%20-%20arg.mp3",
                 "question": "onboarding",
                 "options": {
                     "word_type": "noun",
@@ -2772,12 +2860,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/the_onboarding_is_two_weeks_sentence.mp3",
                 "correct_answer": "The onboarding is two weeks.",
                 "translations": {},
             },
             {
                 "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/project%20-%20female%20-%20arg.mp3",
                 "question": "project",
                 "options": {
                     "word_type": "noun",
@@ -2951,6 +3041,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 19.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/where_is_the_code_documentation_sentence.mp3",
                 "correct_answer": "Where is the code documentation?",
                 "translations": {},
             },
@@ -3119,6 +3210,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/new%20-%20female%20-%20arg.mp3",
                 "question": "new",
                 "options": {
                     "word_type": "adjective",
@@ -3228,6 +3320,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.5,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/close%20-%20female%20-%20arg.mp3",
                 "question": "close",
                 "options": {
                     "word_type": "adjective",
@@ -3247,6 +3340,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.6,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/far%20-%20female%20-%20arg.mp3",
                 "question": "far",
                 "options": {
                     "word_type": "adjective",
@@ -3266,6 +3360,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/what_is_your_name_sentence.mp3",
                 "correct_answer": "What is your name?",
                 "translations": {},
             },
@@ -3354,6 +3449,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 16.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/know%20-%20female%20-%20arg.mp3",
                 "question": "know",
                 "options": {
                     "word_type": "verb",
@@ -3400,6 +3496,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 18.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/there_are_2_developers_in_the_team_sentence%20-%20female%20-%20arg.mp3",
                 "content": "There are 2 developers in the team.",
                 "correct_answer": "There are 2 developers in the team.",
                 "explanation": 'Use "There are" with a plural noun.',
@@ -3789,6 +3886,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/yes%20-%20female%20-%20arg.mp3",
                 "question": "yes",
                 "options": {
                     "word_type": "adverb",
@@ -3808,6 +3906,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/no%20-%20female%20-%20arg.mp3",
                 "question": "no",
                 "options": {
                     "word_type": "adverb",
@@ -3850,6 +3949,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/code%20-%20female%20-%20arg.mp3",
                 "question": "code",
                 "options": {
                     "word_type": "noun / verb",
@@ -3869,6 +3969,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/write%20-%20female%20-%20arg.mp3",
                 "question": "write",
                 "options": {
                     "word_type": "verb",
@@ -3989,6 +4090,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.2,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/find%20-%20female%20-%20arg.mp3",
                 "question": "find",
                 "options": {
                     "word_type": "verb",
@@ -4008,6 +4110,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.3,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/in%20-%20female%20-%20arg.mp3",
                 "question": "in",
                 "options": {
                     "word_type": "preposition",
@@ -4104,6 +4207,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.9,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/add%20-%20female%20-%20arg.mp3",
                 "question": "add",
                 "options": {
                     "word_type": "verb",
@@ -4141,6 +4245,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.98,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/at%20-%20female%20-%20arg.mp3",
                 "question": "at",
                 "options": {
                     "word_type": "preposition",
@@ -4167,6 +4272,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/manage%20-%20female%20-%20arg.mp3",
                 "question": "manage",
                 "options": {
                     "word_type": "verb",
@@ -4207,6 +4313,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/timeline%20-%20female%20-%20arg.mp3",
                 "question": "timeline",
                 "options": {
                     "word_type": "noun",
@@ -4226,6 +4333,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/agree%20-%20female%20-%20arg.mp3",
                 "question": "agree",
                 "options": {
                     "word_type": "verb",
@@ -4266,6 +4374,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/talk%20-%20female%20-%20arg.mp3",
                 "question": "talk",
                 "options": {
                     "word_type": "verb",
@@ -4320,6 +4429,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 15.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/the_timeline_looks_good_sentence%20-%20female%20-%20arg.mp3",
                 "content": "The timeline looks good.",
                 "correct_answer": "The timeline looks good.",
                 "translations": {},
@@ -4327,6 +4437,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 16.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/pr%20-%20female%20-%20arg.mp3",
                 "question": "PR",
                 "options": {
                     "word_type": "noun (abbreviation)",
@@ -4346,6 +4457,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 17.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/review%20-%20female%20-%20arg.mp3",
                 "question": "review",
                 "options": {
                     "word_type": "noun / verb",
@@ -4365,12 +4477,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 18.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/developers_review_prs_daily_sentence.mp3",
                 "correct_answer": "Developers review PRs daily.",
                 "translations": {},
             },
             {
                 "order_index": 19.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/lgtm%20-%20female%20-%20arg.mp3",
                 "question": "LGTM",
                 "options": {
                     "word_type": "abbreviation",
@@ -4410,6 +4524,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 21.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/approve%20-%20female%20-%20arg.mp3",
                 "question": "approve",
                 "options": {
                     "word_type": "verb",
@@ -4429,6 +4544,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/disapprove%20-%20female%20-%20arg.mp3",
                 "question": "disapprove",
                 "options": {
                     "word_type": "verb",
@@ -4466,6 +4582,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 24.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/rollout%20-%20female%20-%20arg.mp3",
                 "question": "rollout",
                 "options": {
                     "word_type": "noun",
@@ -4485,6 +4602,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 25.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/ship_it%20-%20female%20-%20arg.mp3",
                 "question": "ship it",
                 "options": {
                     "word_type": "expression",
@@ -4510,6 +4628,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 27.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/there_is_a_rollout_at_5pm_sentence%20-%20female%20-%20arg.mp3",
                 "content": "There is a rollout at 5pm.",
                 "correct_answer": "There is a rollout at 5pm.",
                 "translations": {},
@@ -4613,6 +4732,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/think%20-%20female%20-%20arg.mp3",
                 "question": "think",
                 "options": {
                     "word_type": "verb",
@@ -4719,6 +4839,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/fix%20-%20female%20-%20arg.mp3",
                 "question": "fix",
                 "options": {
                     "word_type": "verb",
@@ -4767,6 +4888,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 14.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/the_frontend_developer_fixes_the_bug_sentence.mp3",
                 "correct_answer": "The frontend developer fixes the bug.",
                 "translations": {},
             },
@@ -4815,6 +4937,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 17.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/decide%20-%20female%20-%20arg.mp3",
                 "question": "decide",
                 "options": {
                     "word_type": "verb",
@@ -4859,6 +4982,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/office%20-%20female%20-%20arg.mp3",
                 "question": "office",
                 "options": {
                     "word_type": "noun",
@@ -4878,6 +5002,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/desk%20-%20female%20-%20arg.mp3",
                 "question": "desk",
                 "options": {
                     "word_type": "noun",
@@ -4897,6 +5022,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/computer%20-%20female%20-%20arg.mp3",
                 "question": "computer",
                 "options": {
                     "word_type": "noun",
@@ -5063,6 +5189,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/go%20-%20female%20-%20arg.mp3",
                 "question": "go",
                 "options": {
                     "word_type": "verb",
@@ -5082,6 +5209,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/to%20-%20female%20-%20arg.mp3",
                 "question": "to",
                 "options": {
                     "word_type": "preposition",
@@ -5261,6 +5389,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/start%20-%20female%20-%20arg.mp3",
                 "question": "start",
                 "options": {
                     "word_type": "verb",
@@ -5310,6 +5439,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/finish%20-%20female%20-%20arg.mp3",
                 "question": "finish",
                 "options": {
                     "word_type": "verb",
@@ -5382,6 +5512,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/leave%20-%20female%20-%20arg.mp3",
                 "question": "leave",
                 "options": {
                     "word_type": "verb",
@@ -5421,6 +5552,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/i_code_every_day_sentence%20-%20female%20-%20arg.mp3",
                 "content": "I code every day.",
                 "correct_answer": "I code every day.",
                 "translations": {},
@@ -5493,6 +5625,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/i_finish_work_at_5pm_sentence%20-%20female%20-%20arg.mp3",
                 "content": "I finish work at 5pm.",
                 "correct_answer": "I finish work at 5pm.",
                 "explanation": 'The sentence is: "I finish work at 5pm."',
@@ -5501,6 +5634,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/run%20-%20female%20-%20arg.mp3",
                 "question": "run",
                 "options": {
                     "word_type": "verb",
@@ -5697,6 +5831,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/release%20-%20female%20-%20arg.mp3",
                 "question": "release",
                 "options": {
                     "word_type": "noun / verb",
@@ -5716,6 +5851,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/the_qas_always_find_bugs_before_the_release_sentence%20-%20female%20-%20arg.mp3",
                 "content": "The QAs always find bugs before the release.",
                 "correct_answer": "The QAs always find bugs before the release.",
                 "translations": {},
@@ -5727,6 +5863,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/programming_language%20-%20female%20-%20arg.mp3",
                 "question": "programming language",
                 "options": {
                     "word_type": "noun",
@@ -5790,6 +5927,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/variable%20-%20female%20-%20arg.mp3",
                 "question": "variable",
                 "options": {
                     "word_type": "noun",
@@ -5840,6 +5978,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/list%20-%20female%20-%20arg.mp3",
                 "question": "list",
                 "options": {
                     "word_type": "noun",
@@ -5869,6 +6008,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/function%20-%20female%20-%20arg.mp3",
                 "question": "function",
                 "options": {
                     "word_type": "noun",
@@ -5888,6 +6028,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/keyword%20-%20female%20-%20arg.mp3",
                 "question": "keyword",
                 "options": {
                     "word_type": "noun",
@@ -5926,6 +6067,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/return_value%20-%20female%20-%20arg.mp3",
                 "question": "return value",
                 "options": {
                     "word_type": "noun",
@@ -5975,6 +6117,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/class%20-%20female%20-%20arg.mp3",
                 "question": "class",
                 "options": {
                     "word_type": "noun",
@@ -5994,6 +6137,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/method%20-%20female%20-%20arg.mp3",
                 "question": "method",
                 "options": {
                     "word_type": "noun",
@@ -6043,6 +6187,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/module%20-%20female%20-%20arg.mp3",
                 "question": "module",
                 "options": {
                     "word_type": "noun",
@@ -6062,6 +6207,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/refactor%20-%20female%20-%20arg.mp3",
                 "question": "refactor",
                 "options": {
                     "word_type": "verb",
@@ -6081,6 +6227,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/lets_refactor_this_module_sentence.mp3",
                 "correct_answer": "Let's refactor this module.",
                 "translations": {},
             },
@@ -6096,6 +6243,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/library%20-%20female%20-%20arg.mp3",
                 "question": "library",
                 "options": {
                     "word_type": "noun",
@@ -6134,6 +6282,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/query%20-%20female%20-%20arg.mp3",
                 "question": "query",
                 "options": {
                     "word_type": "noun",
@@ -6153,6 +6302,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/fast%20-%20female%20-%20arg.mp3",
                 "question": "fast",
                 "options": {
                     "word_type": "adjective",
@@ -6172,6 +6322,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/slow%20-%20female%20-%20arg.mp3",
                 "question": "slow",
                 "options": {
                     "word_type": "adjective",
@@ -6208,6 +6359,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/memory%20-%20female%20-%20arg.mp3",
                 "question": "memory",
                 "options": {
                     "word_type": "noun",
@@ -6227,6 +6379,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/timeout%20-%20female%20-%20arg.mp3",
                 "question": "timeout",
                 "options": {
                     "word_type": "noun",
@@ -6246,6 +6399,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/endpoint%20-%20female%20-%20arg.mp3",
                 "question": "endpoint",
                 "options": {
                     "word_type": "noun",
@@ -6293,6 +6447,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/screen%20-%20female%20-%20arg.mp3",
                 "question": "screen",
                 "options": {
                     "word_type": "noun",
@@ -6311,6 +6466,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/this_is_the_login_screen_sentence%20-%20female%20-%20arg.mp3",
                 "content": "This is the login screen.",
                 "correct_answer": "This is the login screen.",
                 "translations": {},
@@ -6318,6 +6474,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/broken%20-%20female%20-%20arg.mp3",
                 "question": "broken",
                 "options": {
                     "word_type": "adjective",
@@ -6362,6 +6519,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/button%20-%20female%20-%20arg.mp3",
                 "question": "button",
                 "options": {
                     "word_type": "noun",
@@ -6380,6 +6538,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/form%20-%20female%20-%20arg.mp3",
                 "question": "form",
                 "options": {
                     "word_type": "noun",
@@ -6398,6 +6557,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/send%20-%20female%20-%20arg.mp3",
                 "question": "send",
                 "options": {
                     "word_type": "verb",
@@ -6426,6 +6586,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/flow%20-%20female%20-%20arg.mp3",
                 "question": "flow",
                 "options": {
                     "word_type": "noun",
@@ -6444,6 +6605,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/click%20-%20female%20-%20arg.mp3",
                 "question": "click",
                 "options": {
                     "word_type": "verb",
@@ -6488,6 +6650,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/modal%20-%20female%20-%20arg.mp3",
                 "question": "modal",
                 "options": {
                     "word_type": "noun",
@@ -6516,6 +6679,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 14.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/navigation%20-%20female%20-%20arg.mp3",
                 "question": "navigation",
                 "options": {
                     "word_type": "noun",
@@ -6534,6 +6698,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 15.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/mandatory%20-%20female%20-%20arg.mp3",
                 "question": "mandatory",
                 "options": {
                     "word_type": "adjective",
@@ -6552,6 +6717,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 16.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/optional%20-%20female%20-%20arg.mp3",
                 "question": "optional",
                 "options": {
                     "word_type": "adjective",
@@ -6613,6 +6779,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/blocker%20-%20female%20-%20arg.mp3",
                 "question": "blocker",
                 "options": {
                     "word_type": "noun",
@@ -6805,6 +6972,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/somebody%20-%20female%20-%20arg.mp3",
                 "question": "somebody",
                 "options": {
                     "word_type": "pronoun",
@@ -6824,6 +6992,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/can%20-%20female%20-%20arg.mp3",
                 "question": "can",
                 "options": {
                     "word_type": "modal verb",
@@ -6860,6 +7029,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/there_is_one_blocker_sentence.mp3",
                 "correct_answer": "There is one blocker.",
                 "translations": {},
             },
@@ -6884,6 +7054,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 14.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/there_are_two_blockers_today_sentence%20-%20female%20-%20arg.mp3",
                 "content": "There are two blockers today.",
                 "correct_answer": "There are two blockers today.",
                 "translations": {},
@@ -6891,6 +7062,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 15.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/backlog%20-%20female%20-%20arg.mp3",
                 "question": "backlog",
                 "options": {
                     "word_type": "noun",
@@ -6909,6 +7081,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 16.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/i_have_three_items_in_my_backlog_sentence%20-%20female%20-%20arg.mp3",
                 "content": "I have three items in my backlog.",
                 "correct_answer": "I have three items in my backlog.",
                 "translations": {},
@@ -7021,6 +7194,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/everything%20-%20female%20-%20arg.mp3",
                 "question": "everything",
                 "options": {
                     "word_type": "pronoun",
@@ -7057,6 +7231,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/there_are_no_blockers_sentence.mp3",
                 "correct_answer": "There are no blockers.",
                 "translations": {},
             },
@@ -7093,6 +7268,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/help%20-%20female%20-%20arg.mp3",
                 "question": "help",
                 "options": {
                     "word_type": "verb / noun",
@@ -7112,6 +7288,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/problem%20-%20female%20-%20arg.mp3",
                 "question": "problem",
                 "options": {
                     "word_type": "noun",
@@ -7237,6 +7414,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/can_somebody_help_me_sentence.mp3",
                 "correct_answer": "Can somebody help me?",
                 "translations": {},
             },
@@ -7261,6 +7439,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/do_you_have_a_problem_with_your_code_sentence%20-%20female%20-%20arg.mp3",
                 "content": "Do you have a problem with your code?",
                 "correct_answer": "Do you have a problem with your code?",
                 "translations": {},
@@ -7270,6 +7449,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/any%20-%20female%20-%20arg.mp3",
                 "question": "any",
                 "options": {
                     "word_type": "determiner",
@@ -7361,6 +7541,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/question%20-%20female%20-%20arg.mp3",
                 "question": "question",
                 "options": {
                     "word_type": "noun",
@@ -7414,6 +7595,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/are_there_any_blockers_today_sentence.mp3",
                 "correct_answer": "Are there any blockers today?",
                 "translations": {},
             },
@@ -7438,6 +7620,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/are_there_any_blockers_today_sentence%20-%20female%20-%20arg.mp3",
                 "content": "Are there any blockers today?",
                 "correct_answer": "Are there any blockers today?",
                 "translations": {},
@@ -7447,6 +7630,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/need%20-%20female%20-%20arg.mp3",
                 "question": "need",
                 "options": {
                     "word_type": "verb",
@@ -7539,6 +7723,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/bad%20-%20female%20-%20arg.mp3",
                 "question": "bad",
                 "options": {
                     "word_type": "adjective",
@@ -7577,6 +7762,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/well%20-%20female%20-%20arg.mp3",
                 "question": "well",
                 "options": {
                     "word_type": "adverb",
@@ -7613,6 +7799,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/i_need_help_with_this_bug_sentence.mp3",
                 "correct_answer": "I need help with this bug.",
                 "translations": {},
             },
@@ -7637,6 +7824,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 14.0,
                 "type": ExerciseType.LISTEN_AND_TYPE,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/she_needs_help_with_the_tests_sentence%20-%20female%20-%20arg.mp3",
                 "content": "She needs help with the tests.",
                 "correct_answer": "She needs help with the tests.",
                 "translations": {},
@@ -7648,6 +7836,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/sprint%20-%20female%20-%20arg.mp3",
                 "question": "sprint",
                 "options": {
                     "word_type": "noun",
@@ -7666,6 +7855,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/demo%20-%20female%20-%20arg.mp3",
                 "question": "demo",
                 "options": {
                     "word_type": "noun",
@@ -7748,6 +7938,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/handle%20-%20female%20-%20arg.mp3",
                 "question": "handle",
                 "options": {
                     "word_type": "verb",
@@ -7824,6 +8015,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/this_screen_is_the_new_checkout_screen_sentence%20-%20female%20-%20arg.mp3",
                 "question": "This _____ is the new checkout screen.",
                 "content": "This screen is the new checkout screen.",
                 "correct_answer": "screen",
@@ -7835,6 +8027,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/fill_in%20-%20female%20-%20arg.mp3",
                 "question": "fill in",
                 "options": {
                     "word_type": "verb",
@@ -7853,6 +8046,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/there_are_two_new_screens_in_this_flow_sentence.mp3",
                 "correct_answer": "There are two new screens in this flow.",
                 "translations": {},
             },
@@ -7875,6 +8069,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 15.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/this_is_the_navigation_menu_sentence.mp3",
                 "correct_answer": "This is the navigation menu.",
                 "translations": {},
             },
@@ -7954,6 +8149,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/this_is_a_new_notification_feature_sentence.mp3",
                 "correct_answer": "This is a new notification feature.",
                 "translations": {},
             },
@@ -7986,6 +8182,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/update%20-%20female%20-%20arg.mp3",
                 "question": "update",
                 "options": {
                     "word_type": "noun",
@@ -8004,6 +8201,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/version%20-%20female%20-%20arg.mp3",
                 "question": "version",
                 "options": {
                     "word_type": "noun",
@@ -8022,6 +8220,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/improvement%20-%20female%20-%20arg.mp3",
                 "question": "improvement",
                 "options": {
                     "word_type": "noun",
@@ -8066,12 +8265,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/there_are_two_improvements_in_this_release_sentence.mp3",
                 "correct_answer": "There are two improvements in this release.",
                 "translations": {},
             },
             {
                 "order_index": 8.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/integration%20-%20female%20-%20arg.mp3",
                 "question": "integration",
                 "options": {
                     "word_type": "noun",
@@ -8119,6 +8320,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/admin%20-%20female%20-%20arg.mp3",
                 "question": "admin",
                 "options": {
                     "word_type": "noun",
@@ -8137,6 +8339,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/notification%20-%20female%20-%20arg.mp3",
                 "question": "notification",
                 "options": {
                     "word_type": "noun",
@@ -8155,6 +8358,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/permission%20-%20female%20-%20arg.mp3",
                 "question": "permission",
                 "options": {
                     "word_type": "noun",
@@ -8218,6 +8422,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/ready%20-%20female%20-%20arg.mp3",
                 "question": "ready",
                 "options": {
                     "word_type": "adjective",
@@ -8256,6 +8461,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 4.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/this_story_is_ready_for_review_sentence%20-%20female%20-%20arg.mp3",
                 "question": "This story is _____ for review.",
                 "content": "This story is ready for review.",
                 "correct_answer": "ready",
@@ -8267,6 +8473,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/in_progress%20-%20female%20-%20arg.mp3",
                 "question": "in progress",
                 "options": {
                     "word_type": "phrase",
@@ -8299,6 +8506,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/these_two_stories_are_in_progress_sentence.mp3",
                 "correct_answer": "These two stories are in progress.",
                 "translations": {},
             },
@@ -8315,6 +8523,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/blocked%20-%20female%20-%20arg.mp3",
                 "question": "blocked",
                 "options": {
                     "word_type": "adjective",
@@ -8359,12 +8568,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/this_task_is_blocked_sentence.mp3",
                 "correct_answer": "This task is blocked.",
                 "translations": {},
             },
             {
                 "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/pending%20-%20female%20-%20arg.mp3",
                 "question": "pending",
                 "options": {
                     "word_type": "adjective",
@@ -8383,6 +8594,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/complete%20-%20female%20-%20arg.mp3",
                 "question": "complete",
                 "options": {
                     "word_type": "adjective",
@@ -8558,6 +8770,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/user%20-%20female%20-%20arg.mp3",
                 "question": "user",
                 "options": {
                     "word_type": "noun",
@@ -8588,6 +8801,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/this_feature_is_for_users_with_admin_access_sentence%20-%20female%20-%20arg.mp3",
                 "question": "This feature is for users with _____ access.",
                 "content": "This feature is for users with admin access.",
                 "correct_answer": "admin",
@@ -8611,6 +8825,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/account%20-%20female%20-%20arg.mp3",
                 "question": "account",
                 "options": {
                     "word_type": "noun",
@@ -8641,6 +8856,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/access%20-%20female%20-%20arg.mp3",
                 "question": "access",
                 "options": {
                     "word_type": "noun",
@@ -8659,6 +8875,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/this_permission_is_not_for_guest_users_sentence.mp3",
                 "correct_answer": "This permission is not for guest users.",
                 "translations": {},
             },
@@ -8720,12 +8937,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/are_there_any_questions_about_this_flow_sentence.mp3",
                 "correct_answer": "Are there any questions about this flow?",
                 "translations": {},
             },
             {
                 "order_index": 2.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/feedback%20-%20female%20-%20arg.mp3",
                 "question": "feedback",
                 "options": {
                     "word_type": "noun",
@@ -8744,6 +8963,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/does_this_button_send_the_form_sentence.mp3",
                 "correct_answer": "Does this button send the form?",
                 "translations": {},
             },
@@ -8776,6 +8996,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 5.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/concern%20-%20female%20-%20arg.mp3",
                 "question": "concern",
                 "options": {
                     "word_type": "noun",
@@ -8814,6 +9035,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/expectation%20-%20female%20-%20arg.mp3",
                 "question": "expectation",
                 "options": {
                     "word_type": "noun",
@@ -8832,6 +9054,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/is_this_the_expected_behavior_sentence%20-%20female%20-%20arg.mp3",
                 "question": "Is this _____ the expected behavior?",
                 "content": "Is this the expected behavior?",
                 "correct_answer": "the",
@@ -8843,6 +9066,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/requirement%20-%20female%20-%20arg.mp3",
                 "question": "requirement",
                 "options": {
                     "word_type": "noun",
@@ -8918,6 +9142,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/is_this_the_final_design_sentence.mp3",
                 "correct_answer": "Is this the final design?",
                 "translations": {},
             },
@@ -8992,6 +9217,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/behavior%20-%20female%20-%20arg.mp3",
                 "question": "behavior",
                 "options": {
                     "word_type": "noun",
@@ -9028,6 +9254,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 3.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/crash%20-%20female%20-%20arg.mp3",
                 "question": "crash",
                 "options": {
                     "word_type": "noun",
@@ -9046,6 +9273,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 4.0,
                 "type": ExerciseType.VOCABULARY,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/missing%20-%20female%20-%20arg.mp3",
                 "question": "missing",
                 "options": {
                     "word_type": "adjective",
@@ -9118,6 +9346,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/there_is_a_bug_in_the_payment_flow_sentence%20-%20female%20-%20arg.mp3",
                 "question": "There is a _____ in the payment flow.",
                 "content": "There is a bug in the payment flow.",
                 "correct_answer": "bug",
@@ -9167,6 +9396,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/this_button_is_broken_sentence.mp3",
                 "correct_answer": "This button is broken.",
                 "translations": {},
             },
