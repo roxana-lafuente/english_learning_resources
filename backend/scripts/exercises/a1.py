@@ -9,6 +9,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "order_index": 1.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "hello",
+                "audio_url": "https://cdn.lingua-e.com/sounds/exercises/hello_male_in.MP3",
                 "options": {
                     "word_type": "interjection",
                     "meaning": "Use hello to greet someone.",
