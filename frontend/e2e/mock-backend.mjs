@@ -199,6 +199,7 @@ const server = http.createServer(async (req, res) => {
         topic_title: "Talking About Code",
         lessons: [
           { slug: "intro", title: "Introduction", difficulty_level: 1, exercise_count: 2 },
+          { slug: "option-labels-lesson", title: "Option Labels Lesson", difficulty_level: 1, exercise_count: 1 },
         ],
       })
     );
