@@ -4,6 +4,17 @@ Items surfaced during reviews but intentionally left out of scope.
 
 ---
 
+## From: ab-testing-create-form — review findings (2026-06-03)
+
+### [FEATURE] Edit `primary_metric` after experiment creation
+`ExperimentPatchIn` has no `primary_metric` field; a typo in the metric name requires deleting and recreating the experiment (losing all assignment + event history). Fix: add `primary_metric: Optional[str] = None` to `ExperimentPatchIn` and update the PATCH endpoint to apply it when provided.
+
+### [REFACTOR] Duplicate `primary_count` conversion_rate logic in admin.py
+The `event_counts.get(primary_metric, 0) if primary_metric else total_events` calculation is copy-pasted in both `list_experiments` and `update_experiment`. Extract to a `_compute_conversion_rate(event_counts, assignment_count, primary_metric)` helper.
+
+### [UX] No inline feedback when unchecking the only control variant
+The "Exactly one variant must be marked as control" validation error only appears on form submit. Add a live warning when the control count drops to 0 so users don't fill in the rest of the form before discovering the error.
+
 ## From: ab-testing-nomad-tab — review findings (2026-06-03)
 
 ### [UX] Nomad experiments tab data never refreshes after initial load

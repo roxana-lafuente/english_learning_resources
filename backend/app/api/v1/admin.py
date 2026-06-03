@@ -5,13 +5,14 @@ GET /api/v1/admin/analytics — returns engagement and conversion metrics.
 Requires a user with is_admin=True; all others receive 403.
 """
 
+import re
 import uuid as _uuid_module
 from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, Field, model_validator
-from sqlalchemy import case, extract, func
+from pydantic import BaseModel, Field, field_validator, model_validator
+from sqlalchemy import case, exc as sa_exc, extract, func
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -819,11 +820,12 @@ class ExperimentOut(BaseModel):
     name: str
     status: str
     created_at: str
+    primary_metric: Optional[str] = None
     variants: list[VariantStatsOut]
 
 
 class VariantIn(BaseModel):
-    name: str
+    name: str = Field(min_length=1)
     is_control: bool = False
     weight: int = Field(default=50, ge=1)
 
@@ -831,7 +833,15 @@ class VariantIn(BaseModel):
 class ExperimentCreateIn(BaseModel):
     slug: str
     name: str
+    primary_metric: Optional[str] = Field(default=None, max_length=255)
     variants: list[VariantIn] = Field(min_length=1)
+
+    @field_validator("slug")
+    @classmethod
+    def slug_format(cls, v: str) -> str:
+        if not re.match(r"^[a-z0-9][a-z0-9-]*[a-z0-9]$|^[a-z0-9]$", v):
+            raise ValueError("Slug must be lowercase alphanumeric and hyphens only")
+        return v
 
     @model_validator(mode="after")
     def check_exactly_one_control(self) -> "ExperimentCreateIn":
@@ -876,8 +886,13 @@ def list_experiments(
             )
             event_counts: dict[str, int] = {et: cnt for et, cnt in event_rows}
             total_events = sum(event_counts.values())
+            primary_count = (
+                event_counts.get(exp.primary_metric, 0)
+                if exp.primary_metric
+                else total_events
+            )
             conversion_rate = (
-                round(total_events / assignment_count, 4)
+                round(primary_count / assignment_count, 4)
                 if assignment_count > 0
                 else 0.0
             )
@@ -900,6 +915,7 @@ def list_experiments(
                 name=exp.name,
                 status=exp.status.value,
                 created_at=exp.created_at.isoformat(),
+                primary_metric=exp.primary_metric,
                 variants=variants_out,
             )
         )
@@ -917,9 +933,15 @@ def create_experiment(
         slug=body.slug,
         name=body.name,
         status=ExperimentStatus.RUNNING,
+        primary_metric=body.primary_metric,
     )
     db.add(experiment)
-    db.flush()
+
+    try:
+        db.flush()
+    except sa_exc.IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Slug already in use")
 
     for v in body.variants:
         variant = ExperimentVariant(
@@ -939,6 +961,7 @@ def create_experiment(
         name=experiment.name,
         status=experiment.status.value,
         created_at=experiment.created_at.isoformat(),
+        primary_metric=experiment.primary_metric,
         variants=[
             VariantStatsOut(
                 variant_id=str(v.id),
@@ -1009,8 +1032,13 @@ def update_experiment(
         )
         event_counts: dict[str, int] = {et: cnt for et, cnt in event_rows}
         total_events = sum(event_counts.values())
+        primary_count = (
+            event_counts.get(experiment.primary_metric, 0)
+            if experiment.primary_metric
+            else total_events
+        )
         conversion_rate = (
-            round(total_events / assignment_count, 4) if assignment_count > 0 else 0.0
+            round(primary_count / assignment_count, 4) if assignment_count > 0 else 0.0
         )
         variants_out.append(
             VariantStatsOut(
@@ -1031,5 +1059,6 @@ def update_experiment(
         name=experiment.name,
         status=experiment.status.value,
         created_at=experiment.created_at.isoformat(),
+        primary_metric=experiment.primary_metric,
         variants=variants_out,
     )

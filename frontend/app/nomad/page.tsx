@@ -86,6 +86,7 @@ type ExperimentItem = {
   name: string;
   status: string;
   created_at: string;
+  primary_metric: string | null;
   variants: VariantStats[];
 };
 
@@ -804,6 +805,9 @@ function ExperimentCard({
           <p className="text-xs text-gray-400 mt-0.5">{experiment.slug}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
+          <span className="text-xs text-gray-400">
+            Metric: {experiment.primary_metric ?? "all events"}
+          </span>
           <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${statusBadgeClass}`}>
             {experiment.status}
           </span>
@@ -911,6 +915,18 @@ export default function AdminAnalyticsPage() {
   const [userFeedbackLoading, setUserFeedbackLoading] = useState(false);
   const [experiments, setExperiments] = useState<ExperimentItem[] | null>(null);
   const [experimentsLoading, setExperimentsLoading] = useState(false);
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [creatingExperiment, setCreatingExperiment] = useState(false);
+  const [createName, setCreateName] = useState("");
+  const [createSlug, setCreateSlug] = useState("");
+  const [slugManuallyEdited, setSlugManuallyEdited] = useState(false);
+  const [createPrimaryMetric, setCreatePrimaryMetric] = useState("");
+  type VariantRow = { name: string; weight: number; is_control: boolean };
+  const [createVariants, setCreateVariants] = useState<VariantRow[]>([
+    { name: "control", weight: 50, is_control: true },
+    { name: "variant_a", weight: 50, is_control: false },
+  ]);
+  const [createError, setCreateError] = useState<string | null>(null);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -1754,9 +1770,225 @@ export default function AdminAnalyticsPage() {
         {/* Tab: A/B Tests */}
         {activeTab === "experiments" && (
           <section>
-            <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
-              A/B Tests
-            </h2>
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+                A/B Tests
+              </h2>
+              <button
+                type="button"
+                onClick={() => {
+                  if (showCreateForm) {
+                    setCreateName("");
+                    setCreateSlug("");
+                    setSlugManuallyEdited(false);
+                    setCreatePrimaryMetric("");
+                    setCreateVariants([
+                      { name: "control", weight: 50, is_control: true },
+                      { name: "variant_a", weight: 50, is_control: false },
+                    ]);
+                    setCreateError(null);
+                    setCreatingExperiment(false);
+                  }
+                  setShowCreateForm((v) => !v);
+                }}
+                className="text-sm font-semibold px-3 py-1.5 rounded-xl bg-[rgb(255,55,1)] text-white hover:opacity-90 transition-opacity"
+              >
+                + New experiment
+              </button>
+            </div>
+
+            {showCreateForm && (
+              <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-5 mb-4">
+                <h3 className="text-sm font-semibold text-gray-700 mb-4">New experiment</h3>
+                <div className="flex flex-col gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
+                      Name <span className="text-red-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={createName}
+                      onChange={(e) => {
+                        const name = e.target.value;
+                        setCreateName(name);
+                        if (!slugManuallyEdited) {
+                          setCreateSlug(
+                            name
+                              .toLowerCase()
+                              .replace(/[^a-z0-9]+/g, "-")
+                              .replace(/-{2,}/g, "-")
+                              .replace(/^-|-$/g, ""),
+                          );
+                        }
+                      }}
+                      placeholder="My experiment"
+                      className="w-full rounded-xl border-2 border-gray-200 px-3 py-2 text-sm focus:outline-none focus:border-[rgb(255,55,1)]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
+                      Slug <span className="text-red-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={createSlug}
+                      onChange={(e) => {
+                        const sanitized = e.target.value
+                          .toLowerCase()
+                          .replace(/[^a-z0-9]+/g, "-")
+                          .replace(/^-|-$/g, "")
+                          .replace(/-{2,}/g, "-");
+                        setCreateSlug(sanitized);
+                        setSlugManuallyEdited(true);
+                      }}
+                      placeholder="my-experiment"
+                      className="w-full rounded-xl border-2 border-gray-200 px-3 py-2 text-sm font-mono focus:outline-none focus:border-[rgb(255,55,1)]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
+                      Primary metric
+                    </label>
+                    <input
+                      type="text"
+                      value={createPrimaryMetric}
+                      onChange={(e) => setCreatePrimaryMetric(e.target.value)}
+                      placeholder="e.g. signup, purchase"
+                      className="w-full rounded-xl border-2 border-gray-200 px-3 py-2 text-sm focus:outline-none focus:border-[rgb(255,55,1)]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+                      Variants
+                    </label>
+                    <div className="flex flex-col gap-2">
+                      {createVariants.map((variant, i) => (
+                        <div key={i} className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            value={variant.name}
+                            onChange={(e) => {
+                              const next = [...createVariants];
+                              next[i] = { ...next[i], name: e.target.value };
+                              setCreateVariants(next);
+                            }}
+                            placeholder="Variant name"
+                            className="flex-1 rounded-xl border-2 border-gray-200 px-3 py-2 text-sm focus:outline-none focus:border-[rgb(255,55,1)]"
+                          />
+                          <input
+                            type="number"
+                            value={variant.weight}
+                            min={1}
+                            onChange={(e) => {
+                              const next = [...createVariants];
+                              next[i] = { ...next[i], weight: Number(e.target.value) };
+                              setCreateVariants(next);
+                            }}
+                            className="w-20 rounded-xl border-2 border-gray-200 px-3 py-2 text-sm text-center focus:outline-none focus:border-[rgb(255,55,1)]"
+                          />
+                          <label className="flex items-center gap-1 text-xs text-gray-500 cursor-pointer select-none">
+                            <input
+                              type="checkbox"
+                              checked={variant.is_control}
+                              onChange={(e) => {
+                                const next = createVariants.map((v, j) => ({
+                                  ...v,
+                                  is_control: j === i ? e.target.checked : false,
+                                }));
+                                setCreateVariants(next);
+                              }}
+                              className="rounded"
+                            />
+                            Control
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  {createError && (
+                    <p className="text-sm text-red-500">{createError}</p>
+                  )}
+                  <button
+                    type="button"
+                    disabled={creatingExperiment}
+                    onClick={async () => {
+                      setCreatingExperiment(true);
+                      setCreateError(null);
+                      if (!createName.trim()) {
+                        setCreateError("Name is required.");
+                        setCreatingExperiment(false);
+                        return;
+                      }
+                      if (!createSlug.trim()) {
+                        setCreateError("Slug is required.");
+                        setCreatingExperiment(false);
+                        return;
+                      }
+                      if (createVariants.some((v) => !v.name.trim())) {
+                        setCreateError("All variant names are required.");
+                        setCreatingExperiment(false);
+                        return;
+                      }
+                      const controls = createVariants.filter((v) => v.is_control);
+                      if (controls.length !== 1) {
+                        setCreateError("Exactly one variant must be marked as control.");
+                        setCreatingExperiment(false);
+                        return;
+                      }
+                      if (createVariants.some((v) => v.weight < 1)) {
+                        setCreateError("All variant weights must be at least 1.");
+                        setCreatingExperiment(false);
+                        return;
+                      }
+                      try {
+                        const res = await fetch(`${apiUrl}/api/v1/admin/experiments`, {
+                          method: "POST",
+                          headers: {
+                            Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}`,
+                            "Content-Type": "application/json",
+                          },
+                          body: JSON.stringify({
+                            slug: createSlug,
+                            name: createName,
+                            primary_metric: createPrimaryMetric || undefined,
+                            variants: createVariants.map((v) => ({
+                              name: v.name,
+                              is_control: v.is_control,
+                              weight: v.weight,
+                            })),
+                          }),
+                        });
+                        if (res.status === 409) {
+                          setCreateError("Slug already in use");
+                          return;
+                        }
+                        if (!res.ok) {
+                          setCreateError("Something went wrong");
+                          return;
+                        }
+                        const created: ExperimentItem = await res.json();
+                        setExperiments((prev) => (prev ? [created, ...prev] : [created]));
+                        setShowCreateForm(false);
+                        setCreateName("");
+                        setCreateSlug("");
+                        setSlugManuallyEdited(false);
+                        setCreatePrimaryMetric("");
+                        setCreateVariants([
+                          { name: "control", weight: 50, is_control: true },
+                          { name: "variant_a", weight: 50, is_control: false },
+                        ]);
+                      } finally {
+                        setCreatingExperiment(false);
+                      }
+                    }}
+                    className="self-start text-sm font-semibold px-4 py-2 rounded-xl bg-[rgb(255,55,1)] text-white hover:opacity-90 transition-opacity disabled:opacity-50"
+                  >
+                    {creatingExperiment ? "Submitting..." : "Submit"}
+                  </button>
+                </div>
+              </div>
+            )}
+
             {experimentsLoading && (
               <div className="flex items-center justify-center py-20">
                 <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />

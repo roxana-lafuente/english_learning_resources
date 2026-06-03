@@ -288,6 +288,26 @@ def test_admin_create_experiment(admin_client: TestClient) -> None:
     assert names == {"control", "variant_a"}
 
 
+def test_create_experiment_duplicate_slug_returns_409(
+    admin_client: TestClient,
+) -> None:
+    """Creating two experiments with the same slug returns 409 on the second."""
+    payload = {
+        "slug": "dup-slug-test",
+        "name": "Duplicate Slug Test",
+        "variants": [
+            {"name": "control", "is_control": True, "weight": 50},
+            {"name": "variant_a", "is_control": False, "weight": 50},
+        ],
+    }
+    r1 = admin_client.post("/api/v1/admin/experiments", json=payload)
+    assert r1.status_code == 201
+
+    r2 = admin_client.post("/api/v1/admin/experiments", json=payload)
+    assert r2.status_code == 409
+    assert r2.json()["detail"] == "Slug already in use"
+
+
 def test_admin_list_experiments_stats(
     admin_client: TestClient,
     db: Session,
@@ -358,6 +378,138 @@ def test_admin_endpoints_require_admin(client: TestClient) -> None:
     """Non-admin client is rejected with 403 on admin experiment endpoints."""
     r = client.get("/api/v1/admin/experiments")
     assert r.status_code == 403
+
+
+def test_create_experiment_with_primary_metric(admin_client: TestClient) -> None:
+    """POST /admin/experiments with primary_metric returns it in the response."""
+    r = admin_client.post(
+        "/api/v1/admin/experiments",
+        json={
+            "slug": "pm-create-test",
+            "name": "Primary Metric Create Test",
+            "primary_metric": "signup",
+            "variants": [
+                {"name": "control", "is_control": True, "weight": 50},
+                {"name": "variant_a", "is_control": False, "weight": 50},
+            ],
+        },
+    )
+    assert r.status_code == 201
+    data = r.json()
+    assert data["primary_metric"] == "signup"
+
+
+def test_conversion_rate_uses_primary_metric(
+    admin_client: TestClient,
+    db: Session,
+) -> None:
+    """When primary_metric is set, conversion_rate uses only that event type."""
+    exp = Experiment(
+        slug="pm-rate-test",
+        name="PM Rate Test",
+        status=ExperimentStatus.RUNNING,
+        primary_metric="signup",
+    )
+    db.add(exp)
+    db.flush()
+    variant = ExperimentVariant(
+        experiment_id=exp.id,
+        name="control",
+        is_control=True,
+        weight=100,
+    )
+    db.add(variant)
+    db.flush()
+
+    assignment = ExperimentAssignment(
+        experiment_id=exp.id,
+        variant_id=variant.id,
+        anon_id="pm-anon-1",
+    )
+    db.add(assignment)
+    signup_event = ExperimentEvent(
+        experiment_id=exp.id,
+        variant_id=variant.id,
+        anon_id="pm-anon-1",
+        event_type="signup",
+    )
+    db.add(signup_event)
+    pageview_event = ExperimentEvent(
+        experiment_id=exp.id,
+        variant_id=variant.id,
+        anon_id="pm-anon-1",
+        event_type="pageview",
+    )
+    db.add(pageview_event)
+    db.flush()
+
+    r = admin_client.get("/api/v1/admin/experiments")
+    assert r.status_code == 200
+    experiments = r.json()
+    found = next(e for e in experiments if e["slug"] == exp.slug)
+    assert found["primary_metric"] == "signup"
+    variant_stat = next(
+        v for v in found["variants"] if v["variant_id"] == str(variant.id)
+    )
+    assert variant_stat["assignment_count"] == 1
+    # Only the signup event counts; pageview is excluded.
+    assert variant_stat["conversion_rate"] == 1.0
+
+
+def test_conversion_rate_fallback_without_primary_metric(
+    admin_client: TestClient,
+    db: Session,
+) -> None:
+    """When primary_metric is None, conversion_rate uses total events."""
+    exp = Experiment(
+        slug="pm-fallback-test",
+        name="PM Fallback Test",
+        status=ExperimentStatus.RUNNING,
+    )
+    db.add(exp)
+    db.flush()
+    variant = ExperimentVariant(
+        experiment_id=exp.id,
+        name="control",
+        is_control=True,
+        weight=100,
+    )
+    db.add(variant)
+    db.flush()
+
+    assignment = ExperimentAssignment(
+        experiment_id=exp.id,
+        variant_id=variant.id,
+        anon_id="fallback-anon-1",
+    )
+    db.add(assignment)
+    event1 = ExperimentEvent(
+        experiment_id=exp.id,
+        variant_id=variant.id,
+        anon_id="fallback-anon-1",
+        event_type="signup",
+    )
+    db.add(event1)
+    event2 = ExperimentEvent(
+        experiment_id=exp.id,
+        variant_id=variant.id,
+        anon_id="fallback-anon-1",
+        event_type="pageview",
+    )
+    db.add(event2)
+    db.flush()
+
+    r = admin_client.get("/api/v1/admin/experiments")
+    assert r.status_code == 200
+    experiments = r.json()
+    found = next(e for e in experiments if e["slug"] == exp.slug)
+    assert found["primary_metric"] is None
+    variant_stat = next(
+        v for v in found["variants"] if v["variant_id"] == str(variant.id)
+    )
+    assert variant_stat["assignment_count"] == 1
+    # Both events count; total_events = 2.
+    assert variant_stat["conversion_rate"] == 2.0
 
 
 def test_assign_authenticated_user_is_idempotent(

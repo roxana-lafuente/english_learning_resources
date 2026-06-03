@@ -53,6 +53,10 @@ class Experiment(Base):
         nullable=False,
     )
 
+    primary_metric: Mapped[Optional[str]] = mapped_column(
+        String(255), nullable=True, default=None
+    )
+
     variants: Mapped[List["ExperimentVariant"]] = relationship(
         "ExperimentVariant",
         back_populates="experiment",
