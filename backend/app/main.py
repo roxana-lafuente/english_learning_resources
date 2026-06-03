@@ -46,6 +46,8 @@ _extra_origins = [o.strip() for o in _raw_origins.split(",") if o.strip()]
 _origins = [
     "http://localhost:3000",
     "http://localhost:3001",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:3001",
     "http://10.10.10.241:3000",
 ] + _extra_origins
 
