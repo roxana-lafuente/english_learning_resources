@@ -69,6 +69,26 @@ type UserFeedbackItem = {
   created_at: string;
 };
 
+type VariantStats = {
+  variant_id: string;
+  variant_name: string;
+  is_control: boolean;
+  is_winner: boolean;
+  weight: number;
+  assignment_count: number;
+  event_counts: Record<string, number>;
+  conversion_rate: number;
+};
+
+type ExperimentItem = {
+  id: string;
+  slug: string;
+  name: string;
+  status: string;
+  created_at: string;
+  variants: VariantStats[];
+};
+
 type ChurnData = {
   generated_at: string;
   churn: {
@@ -711,6 +731,146 @@ function AtRiskTable({ users }: { users: AtRiskUser[] }) {
   );
 }
 
+function ExperimentCard({
+  experiment,
+  apiUrl,
+  accessToken,
+  onUpdate,
+}: {
+  experiment: ExperimentItem;
+  apiUrl: string;
+  accessToken: string;
+  onUpdate: (updated: ExperimentItem) => void;
+}) {
+  const [stoppingInFlight, setStoppingInFlight] = useState(false);
+  const [pickingWinnerIds, setPickingWinnerIds] = useState<Set<string>>(new Set());
+
+  const statusBadgeClass =
+    experiment.status === "running"
+      ? "bg-emerald-100 text-emerald-700"
+      : experiment.status === "stopped"
+      ? "bg-gray-100 text-gray-500"
+      : "bg-amber-100 text-amber-700";
+
+  async function handleStop() {
+    setStoppingInFlight(true);
+    try {
+      const res = await fetch(`${apiUrl}/api/v1/admin/experiments/${experiment.slug}`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ status: "stopped" }),
+      });
+      if (res.ok) {
+        const updated: ExperimentItem = await res.json();
+        onUpdate(updated);
+      }
+    } finally {
+      setStoppingInFlight(false);
+    }
+  }
+
+  async function handlePickWinner(variantId: string) {
+    setPickingWinnerIds((prev) => new Set(prev).add(variantId));
+    try {
+      const res = await fetch(`${apiUrl}/api/v1/admin/experiments/${experiment.slug}`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ winner_variant_id: variantId }),
+      });
+      if (res.ok) {
+        const updated: ExperimentItem = await res.json();
+        onUpdate(updated);
+      }
+    } finally {
+      setPickingWinnerIds((prev) => {
+        const next = new Set(prev);
+        next.delete(variantId);
+        return next;
+      });
+    }
+  }
+
+  return (
+    <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-5">
+      <div className="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <p className="font-semibold text-gray-900">{experiment.name}</p>
+          <p className="text-xs text-gray-400 mt-0.5">{experiment.slug}</p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${statusBadgeClass}`}>
+            {experiment.status}
+          </span>
+          {experiment.status === "running" && (
+            <button
+              type="button"
+              disabled={stoppingInFlight}
+              onClick={handleStop}
+              className="text-sm font-semibold px-3 py-1.5 rounded-xl border-2 border-gray-200 text-gray-500 hover:border-gray-300 hover:text-gray-700 transition-colors disabled:opacity-50"
+            >
+              Stop
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        {experiment.variants.map((v) => {
+          const eventSummary = Object.entries(v.event_counts ?? {})
+            .map(([type, n]) => `${type}: ${n}`)
+            .join(", ");
+
+          return (
+            <div
+              key={v.variant_id}
+              className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3 ${v.is_winner ? "bg-amber-50 border border-amber-200" : "bg-gray-50"}`}
+            >
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-sm font-medium text-gray-800">{v.variant_name}</span>
+                  {v.is_control && (
+                    <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-gray-200 text-gray-600">
+                      Control
+                    </span>
+                  )}
+                  {v.is_winner && (
+                    <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700">
+                      Winner
+                    </span>
+                  )}
+                </div>
+                <div className="flex gap-4 mt-1 flex-wrap text-xs text-gray-500">
+                  <span>{v.assignment_count} assigned</span>
+                  <span>{typeof v.conversion_rate === "number"
+                    ? `${(v.conversion_rate * 100).toFixed(1)}%`
+                    : "—"} conversion</span>
+                  {eventSummary && <span>{eventSummary}</span>}
+                </div>
+              </div>
+              {experiment.status !== "winner_picked" && (
+                <button
+                  type="button"
+                  disabled={stoppingInFlight || pickingWinnerIds.size > 0}
+                  onClick={() => handlePickWinner(v.variant_id)}
+                  className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[rgb(255,55,1)] text-white hover:opacity-90 transition-opacity disabled:opacity-50 shrink-0"
+                >
+                  Pick winner
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Tooltip copy
 // ---------------------------------------------------------------------------
@@ -736,7 +896,7 @@ export default function AdminAnalyticsPage() {
   const router = useRouter();
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-  const [activeTab, setActiveTab] = useState<"usage" | "conversion" | "actions" | "churn" | "content" | "feedback">("usage");
+  const [activeTab, setActiveTab] = useState<"usage" | "conversion" | "actions" | "churn" | "content" | "feedback" | "experiments">("usage");
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -749,6 +909,8 @@ export default function AdminAnalyticsPage() {
   const [exerciseFeedbackLoading, setExerciseFeedbackLoading] = useState(false);
   const [userFeedback, setUserFeedback] = useState<UserFeedbackItem[] | null>(null);
   const [userFeedbackLoading, setUserFeedbackLoading] = useState(false);
+  const [experiments, setExperiments] = useState<ExperimentItem[] | null>(null);
+  const [experimentsLoading, setExperimentsLoading] = useState(false);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -876,6 +1038,18 @@ export default function AdminAnalyticsPage() {
     fetchUserFeedback();
   }, [status, session, apiUrl, activeTab, userFeedback, userFeedbackLoading]);
 
+  useEffect(() => {
+    if (status !== "authenticated" || activeTab !== "experiments" || experiments !== null || experimentsLoading) return;
+    setExperimentsLoading(true);
+    fetch(`${apiUrl}/api/v1/admin/experiments`, {
+      headers: { Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}` },
+    })
+      .then((r) => { if (!r.ok) throw new Error("fetch failed"); return r.json(); })
+      .then(setExperiments)
+      .catch(() => {})
+      .finally(() => setExperimentsLoading(false));
+  }, [status, session, apiUrl, activeTab, experiments, experimentsLoading]);
+
   if (status === "loading" || (status === "authenticated" && loading)) {
     return (
       <div className="min-h-screen bg-[#f8f5f0] flex items-center justify-center">
@@ -924,6 +1098,7 @@ export default function AdminAnalyticsPage() {
     { id: "content", label: "Content" },
     { id: "actions", label: "Actions" },
     { id: "feedback", label: "Feedback" },
+    { id: "experiments", label: "A/B Tests" },
   ] as const;
 
   return (
@@ -1574,6 +1749,40 @@ export default function AdminAnalyticsPage() {
               )}
             </section>
           </div>
+        )}
+
+        {/* Tab: A/B Tests */}
+        {activeTab === "experiments" && (
+          <section>
+            <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+              A/B Tests
+            </h2>
+            {experimentsLoading && (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
+              </div>
+            )}
+            {experiments !== null && experiments.length === 0 && (
+              <p className="text-sm text-gray-400">No experiments yet.</p>
+            )}
+            {experiments !== null && experiments.length > 0 && (
+              <div className="flex flex-col gap-4">
+                {experiments.map((exp) => (
+                  <ExperimentCard
+                    key={exp.id}
+                    experiment={exp}
+                    apiUrl={apiUrl}
+                    accessToken={(session as { accessToken?: string })?.accessToken ?? ""}
+                    onUpdate={(updated) =>
+                      setExperiments((prev) =>
+                        prev?.map((x) => x.slug === updated.slug ? updated : x) ?? null
+                      )
+                    }
+                  />
+                ))}
+              </div>
+            )}
+          </section>
         )}
       </div>
     </div>

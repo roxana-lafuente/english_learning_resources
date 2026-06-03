@@ -4,6 +4,14 @@ Items surfaced during reviews but intentionally left out of scope.
 
 ---
 
+## From: ab-testing-nomad-tab — review findings (2026-06-03)
+
+### [UX] Nomad experiments tab data never refreshes after initial load
+Once `experiments` is fetched, the guard `experiments !== null` prevents any re-fetch for the page session lifetime. PATCH actions update local state in-place, but concurrent changes by other admins are never reflected. Pre-existing pattern across all Nomad tabs. Fix: add a manual "Refresh" button or clear `experiments` state on tab re-focus.
+
+### [RELIABILITY] Empty string Bearer token sent when `accessToken` is undefined
+`(session as { accessToken?: string })?.accessToken ?? ""` sends `Authorization: Bearer ` (empty) on unauthenticated renders. Pre-existing pattern across the entire Nomad page. Fix: guard all admin fetches with `if (!accessToken) return;` before firing.
+
 ## From: ab-testing-frontend-hook — review findings (2026-06-03)
 
 ### [VALIDATION] Empty `experimentSlug` not guarded in `useExperiment`
