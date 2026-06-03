@@ -1,0 +1,94 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
+import { useAnonSessionId } from "./anon-session";
+
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+function cacheKey(slug: string): string {
+  return `experiment:${slug}`;
+}
+
+export function useExperiment(experimentSlug: string): {
+  variant: string;
+  track: (eventType: string) => void;
+} {
+  const { data: session } = useSession();
+  const anonId = useAnonSessionId();
+  const [variant, setVariant] = useState<string>("control");
+
+  useEffect(() => {
+    const token = session?.accessToken;
+
+    // Skip when neither identity source is available.
+    if (!token && !anonId) return;
+
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    const body: { experiment_slug: string; anon_id?: string } = {
+      experiment_slug: experimentSlug,
+    };
+    if (anonId) {
+      body.anon_id = anonId;
+    }
+
+    // Check the session cache first; if hit, skip the network call.
+    const resolveVariant = (): Promise<string> => {
+      const cached = sessionStorage.getItem(cacheKey(experimentSlug));
+      if (cached) return Promise.resolve(cached);
+
+      return fetch(`${API_BASE}/api/v1/experiments/assign`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+      })
+        .then((res) => res.json())
+        .then((data: { variant_name: string }) => {
+          sessionStorage.setItem(cacheKey(experimentSlug), data.variant_name);
+          return data.variant_name;
+        });
+    };
+
+    resolveVariant()
+      .then(setVariant)
+      .catch(() => {});
+  }, [experimentSlug, session?.accessToken, anonId]);
+
+  function track(eventType: string): void {
+    const token = session?.accessToken;
+
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    const body: {
+      experiment_slug: string;
+      event_type: string;
+      anon_id?: string;
+    } = {
+      experiment_slug: experimentSlug,
+      event_type: eventType,
+    };
+    if (anonId) {
+      body.anon_id = anonId;
+    }
+
+    fetch(`${API_BASE}/api/v1/experiments/event`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+    }).catch(() => {});
+  }
+
+  return { variant, track };
+}
