@@ -30,6 +30,12 @@ class ExperimentStatus(str, enum.Enum):
     WINNER_PICKED = "winner_picked"
 
 
+class ExperimentUserContext(str, enum.Enum):
+    LOGGED_IN = "logged_in"
+    LOGGED_OUT = "logged_out"
+    ALL = "all"
+
+
 class Experiment(Base):
     __tablename__ = "experiments"
 
@@ -55,6 +61,11 @@ class Experiment(Base):
 
     primary_metric: Mapped[Optional[str]] = mapped_column(
         String(255), nullable=True, default=None
+    )
+    user_context: Mapped[ExperimentUserContext] = mapped_column(
+        Enum(ExperimentUserContext, name="experimentusercontext"),
+        nullable=False,
+        default=ExperimentUserContext.ALL,
     )
 
     variants: Mapped[List["ExperimentVariant"]] = relationship(

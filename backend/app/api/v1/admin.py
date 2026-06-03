@@ -24,6 +24,7 @@ from app.models.experiment import (
     ExperimentAssignment,
     ExperimentEvent,
     ExperimentStatus,
+    ExperimentUserContext,
     ExperimentVariant,
 )
 from app.models.feedback import Feedback
@@ -821,6 +822,7 @@ class ExperimentOut(BaseModel):
     status: str
     created_at: str
     primary_metric: Optional[str] = None
+    user_context: str
     variants: list[VariantStatsOut]
 
 
@@ -834,6 +836,7 @@ class ExperimentCreateIn(BaseModel):
     slug: str
     name: str
     primary_metric: Optional[str] = Field(default=None, max_length=255)
+    user_context: ExperimentUserContext = ExperimentUserContext.ALL
     variants: list[VariantIn] = Field(min_length=1)
 
     @field_validator("slug")
@@ -916,6 +919,7 @@ def list_experiments(
                 status=exp.status.value,
                 created_at=exp.created_at.isoformat(),
                 primary_metric=exp.primary_metric,
+                user_context=exp.user_context.value,
                 variants=variants_out,
             )
         )
@@ -934,6 +938,7 @@ def create_experiment(
         name=body.name,
         status=ExperimentStatus.RUNNING,
         primary_metric=body.primary_metric,
+        user_context=body.user_context,
     )
     db.add(experiment)
 
@@ -962,6 +967,7 @@ def create_experiment(
         status=experiment.status.value,
         created_at=experiment.created_at.isoformat(),
         primary_metric=experiment.primary_metric,
+        user_context=experiment.user_context.value,
         variants=[
             VariantStatsOut(
                 variant_id=str(v.id),
@@ -1060,5 +1066,6 @@ def update_experiment(
         status=experiment.status.value,
         created_at=experiment.created_at.isoformat(),
         primary_metric=experiment.primary_metric,
+        user_context=experiment.user_context.value,
         variants=variants_out,
     )

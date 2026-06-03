@@ -25,6 +25,7 @@ from app.models.experiment import (
     ExperimentAssignment,
     ExperimentEvent,
     ExperimentStatus,
+    ExperimentUserContext,
     ExperimentVariant,
 )
 from app.models.user import User
@@ -121,6 +122,19 @@ def assign_variant(
 
     variants: list[ExperimentVariant] = list(experiment.variants)
     if not variants:
+        return _FALLBACK_CONTROL
+
+    # Context gate: return control silently when the user's identity does not
+    # match the experiment's intended audience.
+    if (
+        experiment.user_context == ExperimentUserContext.LOGGED_IN
+        and current_user is None
+    ):
+        return _FALLBACK_CONTROL
+    if (
+        experiment.user_context == ExperimentUserContext.LOGGED_OUT
+        and current_user is not None
+    ):
         return _FALLBACK_CONTROL
 
     # Stopped experiments always return control.

@@ -88,6 +88,7 @@ type ExperimentItem = {
   status: string;
   created_at: string;
   primary_metric: string | null;
+  user_context: "logged_in" | "logged_out" | "all";
   variants: VariantStats[];
 };
 
@@ -809,6 +810,14 @@ function ExperimentCard({
           <span className="text-xs text-gray-400">
             Metric: {experiment.primary_metric ?? "all events"}
           </span>
+          <span className="text-xs text-gray-400">
+            Audience:{" "}
+            {experiment.user_context === "logged_in"
+              ? "Logged-in only"
+              : experiment.user_context === "logged_out"
+              ? "Logged-out only"
+              : "All users"}
+          </span>
           <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${statusBadgeClass}`}>
             {experiment.status}
           </span>
@@ -922,6 +931,7 @@ export default function AdminAnalyticsPage() {
   const [createSlug, setCreateSlug] = useState("");
   const [slugManuallyEdited, setSlugManuallyEdited] = useState(false);
   const [createPrimaryMetric, setCreatePrimaryMetric] = useState("");
+  const [createUserContext, setCreateUserContext] = useState<"logged_in" | "logged_out" | "all">("all");
   type VariantRow = { name: string; weight: number; is_control: boolean };
   const [createVariants, setCreateVariants] = useState<VariantRow[]>([
     { name: "control", weight: 50, is_control: true },
@@ -1783,6 +1793,7 @@ export default function AdminAnalyticsPage() {
                     setCreateSlug("");
                     setSlugManuallyEdited(false);
                     setCreatePrimaryMetric("");
+                    setCreateUserContext("all");
                     setCreateVariants([
                       { name: "control", weight: 50, is_control: true },
                       { name: "variant_a", weight: 50, is_control: false },
@@ -1861,6 +1872,20 @@ export default function AdminAnalyticsPage() {
                           {et.label}
                         </option>
                       ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
+                      Audience
+                    </label>
+                    <select
+                      value={createUserContext}
+                      onChange={(e) => setCreateUserContext(e.target.value as "logged_in" | "logged_out" | "all")}
+                      className="w-full rounded-xl border-2 border-gray-200 px-3 py-2 text-sm focus:outline-none focus:border-[rgb(255,55,1)] bg-white"
+                    >
+                      <option value="all">All users</option>
+                      <option value="logged_in">Logged-in users only</option>
+                      <option value="logged_out">Logged-out users only</option>
                     </select>
                   </div>
                   <div>
@@ -1957,6 +1982,7 @@ export default function AdminAnalyticsPage() {
                             slug: createSlug,
                             name: createName,
                             primary_metric: createPrimaryMetric || undefined,
+                            user_context: createUserContext,
                             variants: createVariants.map((v) => ({
                               name: v.name,
                               is_control: v.is_control,
@@ -1979,6 +2005,7 @@ export default function AdminAnalyticsPage() {
                         setCreateSlug("");
                         setSlugManuallyEdited(false);
                         setCreatePrimaryMetric("");
+                        setCreateUserContext("all");
                         setCreateVariants([
                           { name: "control", weight: 50, is_control: true },
                           { name: "variant_a", weight: 50, is_control: false },

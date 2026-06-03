@@ -30,6 +30,7 @@ from app.models.experiment import (
     ExperimentAssignment,
     ExperimentEvent,
     ExperimentStatus,
+    ExperimentUserContext,
     ExperimentVariant,
 )
 from app.models.user import SubscriptionStatus, User
@@ -562,3 +563,162 @@ def test_assign_authenticated_user_is_idempotent(
         .count()
     )
     assert assignment_count == 1
+
+
+# ---------------------------------------------------------------------------
+# user_context gate
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def logged_out_experiment(db: Session) -> Experiment:
+    """A running experiment restricted to logged-out (anonymous) users."""
+    exp = Experiment(
+        slug="test-exp-logged-out",
+        name="Logged-out Experiment",
+        status=ExperimentStatus.RUNNING,
+        user_context=ExperimentUserContext.LOGGED_OUT,
+    )
+    db.add(exp)
+    db.flush()
+    control = ExperimentVariant(
+        experiment_id=exp.id,
+        name="control",
+        is_control=True,
+        weight=50,
+    )
+    variant_a = ExperimentVariant(
+        experiment_id=exp.id,
+        name="variant_a",
+        is_control=False,
+        weight=50,
+    )
+    db.add(control)
+    db.add(variant_a)
+    db.flush()
+    return exp
+
+
+@pytest.fixture
+def logged_in_experiment(db: Session) -> Experiment:
+    """A running experiment restricted to authenticated users."""
+    exp = Experiment(
+        slug="test-exp-logged-in",
+        name="Logged-in Experiment",
+        status=ExperimentStatus.RUNNING,
+        user_context=ExperimentUserContext.LOGGED_IN,
+    )
+    db.add(exp)
+    db.flush()
+    control = ExperimentVariant(
+        experiment_id=exp.id,
+        name="control",
+        is_control=True,
+        weight=50,
+    )
+    variant_a = ExperimentVariant(
+        experiment_id=exp.id,
+        name="variant_a",
+        is_control=False,
+        weight=50,
+    )
+    db.add(control)
+    db.add(variant_a)
+    db.flush()
+    return exp
+
+
+def test_logged_out_experiment_returns_control_for_auth_user(
+    db: Session, logged_out_experiment: Experiment
+) -> None:
+    """logged_out experiment must return control for authenticated users without creating an assignment."""
+    user_id = uuid.uuid4()
+    mock_user = User(
+        id=user_id,
+        email="auth-ctx-test@linguae.app",
+        subscription_status=SubscriptionStatus.FREE,
+        is_admin=False,
+    )
+    db.add(mock_user)
+    db.flush()
+
+    def override_get_db() -> Generator[Session, None, None]:
+        yield db
+
+    def override_get_optional_user() -> User:
+        return mock_user
+
+    app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_optional_user] = override_get_optional_user
+
+    try:
+        with TestClient(app) as c:
+            r = c.post(
+                "/api/v1/experiments/assign",
+                json={"experiment_slug": logged_out_experiment.slug},
+            )
+    finally:
+        app.dependency_overrides.clear()
+
+    assert r.status_code == 200
+    assert r.json()["variant_name"] == "control"
+
+    # No assignment row must have been created.
+    count = (
+        db.query(ExperimentAssignment)
+        .filter(
+            ExperimentAssignment.experiment_id == logged_out_experiment.id,
+            ExperimentAssignment.user_id == user_id,
+        )
+        .count()
+    )
+    assert count == 0
+
+
+def test_logged_in_experiment_returns_control_for_anon_user(
+    client: TestClient, logged_in_experiment: Experiment, db: Session
+) -> None:
+    """logged_in experiment must return control for anonymous users without creating an assignment."""
+    anon_id = "anon-context-gate-test"
+    r = client.post(
+        "/api/v1/experiments/assign",
+        json={"experiment_slug": logged_in_experiment.slug, "anon_id": anon_id},
+    )
+    assert r.status_code == 200
+    assert r.json()["variant_name"] == "control"
+
+    # No assignment row must have been created.
+    count = (
+        db.query(ExperimentAssignment)
+        .filter(
+            ExperimentAssignment.experiment_id == logged_in_experiment.id,
+            ExperimentAssignment.anon_id == anon_id,
+        )
+        .count()
+    )
+    assert count == 0
+
+
+def test_user_context_returned_in_list_experiments(
+    admin_client: TestClient, db: Session
+) -> None:
+    """GET /admin/experiments includes user_context on each experiment."""
+    exp = Experiment(
+        slug="ctx-list-test",
+        name="Context List Test",
+        status=ExperimentStatus.RUNNING,
+        user_context=ExperimentUserContext.LOGGED_IN,
+    )
+    db.add(exp)
+    db.flush()
+    db.add(
+        ExperimentVariant(
+            experiment_id=exp.id, name="control", is_control=True, weight=100
+        )
+    )
+    db.flush()
+
+    r = admin_client.get("/api/v1/admin/experiments")
+    assert r.status_code == 200
+    found = next(e for e in r.json() if e["slug"] == exp.slug)
+    assert found["user_context"] == "logged_in"
