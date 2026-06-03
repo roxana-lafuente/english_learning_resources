@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import { useT } from "@/lib/i18n";
 import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
 import { useSession } from "next-auth/react";
+import { apiFetch } from "@/lib/apiFetch";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 
@@ -59,7 +60,7 @@ function CheckoutContent() {
   useEffect(() => {
     if (!session?.accessToken) return;
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-    fetch(`${apiUrl}/api/v1/users/me/intent`, {
+    apiFetch(`${apiUrl}/api/v1/users/me/intent`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -85,7 +86,7 @@ function CheckoutContent() {
         : process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID_MONTHLY ?? "";
 
   async function onApprove(data: { subscriptionID?: string | null }) {
-    const res = await fetch(
+    const res = await apiFetch(
       `${apiUrl}/api/v1/payments/paypal/subscription/activate`,
       {
         method: "POST",

@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { playCorrectSound, playIncorrectSound } from "@/lib/audio";
 import { initialState, step } from "./algorithm";
 import type { AlgState, TestLevel, ResultLevel } from "./algorithm";
+import { apiFetch } from "@/lib/apiFetch";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -1040,7 +1041,7 @@ export default function LevelTestContent({
     async (level: ResultLevel, cpl: Record<string, number>) => {
       if (!session?.accessToken) return;
       try {
-        await fetch(`${apiUrl}/api/v1/level-test/result`, {
+        await apiFetch(`${apiUrl}/api/v1/level-test/result`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

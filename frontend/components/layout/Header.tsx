@@ -3,6 +3,7 @@
 import { useLang, useT } from "@/lib/i18n";
 import { useHasHover } from "@/lib/useHasHover";
 import { signOut, useSession } from "next-auth/react";
+import { apiFetch } from "@/lib/apiFetch";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -108,7 +109,7 @@ function useStreak(accessToken: string | undefined) {
   useEffect(() => {
     if (!accessToken) return;
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-    fetch(`${apiUrl}/api/v1/streaks/me`, {
+    apiFetch(`${apiUrl}/api/v1/streaks/me`, {
       headers: { Authorization: `Bearer ${accessToken}` },
     })
       .then((r) => r.ok ? r.json() : null)

@@ -3,6 +3,7 @@
 import Header from "@/components/layout/Header";
 import { useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
+import { apiFetch } from "@/lib/apiFetch";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -72,7 +73,7 @@ export default function TopicDetailPage() {
     if (status !== "authenticated") return;
 
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-    fetch(`${apiUrl}/api/v1/topics/${topicSlug}/lessons`, {
+    apiFetch(`${apiUrl}/api/v1/topics/${topicSlug}/lessons`, {
       headers: { Authorization: `Bearer ${session.accessToken}` },
     })
       .then((r) => {

@@ -5,6 +5,7 @@ import LessonCelebration from "@/components/LessonCelebration";
 import LevelUpModal from "@/components/LevelUpModal";
 import { useLang, useExerciseT, useSkipListening } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
+import { apiFetch } from "@/lib/apiFetch";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -182,7 +183,7 @@ export default function LessonPage() {
     if (status !== "authenticated") return;
 
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-    fetch(`${apiUrl}/api/v1/topics/${topicSlug}/lessons/${lessonSlug}/exercises`, {
+    apiFetch(`${apiUrl}/api/v1/topics/${topicSlug}/lessons/${lessonSlug}/exercises`, {
       headers: { Authorization: `Bearer ${session.accessToken}` },
     })
       .then((r) => {
@@ -494,7 +495,7 @@ export default function LessonPage() {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];
     try {
-      await fetch(`${apiUrl}/api/v1/exercises/${currentExercise.id}/submit`, {
+      await apiFetch(`${apiUrl}/api/v1/exercises/${currentExercise.id}/submit`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -540,7 +541,7 @@ export default function LessonPage() {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     const currentExercise = exercises[currentIndex];
     try {
-      const res = await fetch(`${apiUrl}/api/v1/exercises/${currentExercise.id}/submit`, {
+      const res = await apiFetch(`${apiUrl}/api/v1/exercises/${currentExercise.id}/submit`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -569,7 +570,7 @@ export default function LessonPage() {
   const completeLesson = async () => {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     try {
-      const res = await fetch(
+      const res = await apiFetch(
         `${apiUrl}/api/v1/topics/${topicSlug}/lessons/${lessonSlug}/complete`,
         { method: "POST", headers: { Authorization: `Bearer ${session?.accessToken}` } },
       );
@@ -612,7 +613,7 @@ export default function LessonPage() {
     if (exerciseVoted) return;
     setExerciseVoted(true);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-    fetch(`${apiUrl}/api/v1/feedback`, {
+    apiFetch(`${apiUrl}/api/v1/feedback`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -752,10 +753,10 @@ export default function LessonPage() {
       setReorderSelected([]);
       setLoading(true);
       const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-      fetch(`${apiUrl}/api/v1/topics/${topicSlug}/lessons/${lessonSlug}/exercises`, {
+      apiFetch(`${apiUrl}/api/v1/topics/${topicSlug}/lessons/${lessonSlug}/exercises`, {
         headers: { Authorization: `Bearer ${session?.accessToken}` },
       })
-        .then((r) => r.json())
+        .then((r) => { if (!r.ok) throw new Error("Failed to load exercises"); return r.json(); })
         .then((data) => {
           const filtered = skipListening
             ? (data.exercises as Exercise[]).filter((e) => !LISTENING_SPEAKING_TYPES.has(e.type))

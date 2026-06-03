@@ -5,6 +5,7 @@ import Header from "@/components/layout/Header";
 import { CEFR_LEVELS } from "@/lib/cefr";
 import { useSkipListening, useT } from "@/lib/i18n";
 import { signOut, useSession } from "next-auth/react";
+import { apiFetch } from "@/lib/apiFetch";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -75,15 +76,14 @@ export default function AccountPage() {
     const headers = { Authorization: `Bearer ${session.accessToken}` };
 
     Promise.all([
-      fetch(`${apiUrl}/api/v1/auth/me`, { headers }).then((r) => {
-        if (r.status === 401) throw Object.assign(new Error("unauthorized"), { status: 401 });
+      apiFetch(`${apiUrl}/api/v1/auth/me`, { headers }).then((r) => {
         if (!r.ok) throw new Error();
         return r.json();
       }),
-      fetch(`${apiUrl}/api/v1/payments/subscription/info`, { headers }).then((r) =>
+      apiFetch(`${apiUrl}/api/v1/payments/subscription/info`, { headers }).then((r) =>
         r.ok ? r.json() : null
       ),
-      fetch(`${apiUrl}/api/v1/referrals/me`, { headers }).then((r) =>
+      apiFetch(`${apiUrl}/api/v1/referrals/me`, { headers }).then((r) =>
         r.ok ? r.json() : null
       ),
     ])
@@ -108,18 +108,12 @@ export default function AccountPage() {
           setReferralStats(refStats as ReferralStats);
         }
       })
-      .catch((err: unknown) => {
-        if (err instanceof Error && (err as Error & { status?: number }).status === 401) {
-          signOut({ redirect: false }).then(() => router.replace("/login"));
-          return;
-        }
-        setError(T.account.couldNotLoad);
-      })
+      .catch(() => setError(T.account.couldNotLoad))
       .finally(() => setLoading(false));
   }, [status, session?.accessToken, session?.user?.email, session?.user?.name, apiUrl, router]);
 
   async function patch(body: Partial<UserProfile>) {
-    const res = await fetch(`${apiUrl}/api/v1/users/me`, {
+    const res = await apiFetch(`${apiUrl}/api/v1/users/me`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -178,7 +172,7 @@ export default function AccountPage() {
   async function cancelSubscription() {
     setCancelling(true);
     try {
-      const res = await fetch(`${apiUrl}/api/v1/payments/subscription/cancel`, {
+      const res = await apiFetch(`${apiUrl}/api/v1/payments/subscription/cancel`, {
         method: "POST",
         headers: { Authorization: `Bearer ${session?.accessToken}` },
       });
@@ -202,7 +196,7 @@ export default function AccountPage() {
   async function deleteAccount() {
     setDeleting(true);
     try {
-      const res = await fetch(`${apiUrl}/api/v1/users/me`, {
+      const res = await apiFetch(`${apiUrl}/api/v1/users/me`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${session?.accessToken}` },
       });

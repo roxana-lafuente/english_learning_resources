@@ -2,6 +2,7 @@
 
 import { useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
+import { apiFetch } from "@/lib/apiFetch";
 import { useState } from "react";
 
 type FeedbackSource = "voluntary" | "cancellation" | "trial_end";
@@ -49,7 +50,7 @@ export default function FeedbackModal({ isOpen, onClose, source = "voluntary" }:
       if (session?.accessToken) {
         headers["Authorization"] = `Bearer ${session.accessToken}`;
       }
-      const res = await fetch(`${apiUrl}/api/v1/feedback`, {
+      const res = await apiFetch(`${apiUrl}/api/v1/feedback`, {
         method: "POST",
         headers,
         body: JSON.stringify({

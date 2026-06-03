@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import { CEFR_LABELS } from "@/lib/cefr";
 import { useT } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
+import { apiFetch } from "@/lib/apiFetch";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -41,7 +42,7 @@ export default function LeaderboardPage() {
     if (status !== "authenticated") return;
 
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-    fetch(`${apiUrl}/api/v1/leaderboard?period=${period}`, {
+    apiFetch(`${apiUrl}/api/v1/leaderboard?period=${period}`, {
       headers: { Authorization: `Bearer ${session?.accessToken}` },
     })
       .then((r) => r.ok ? r.json() : null)

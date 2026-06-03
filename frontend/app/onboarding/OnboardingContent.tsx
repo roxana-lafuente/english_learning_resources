@@ -3,7 +3,8 @@
 import IconBadge from "@/components/IconBadge";
 import LevelTestContent from "@/app/english-for-developers-level-test/LevelTestContent";
 import { useT } from "@/lib/i18n";
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
+import { apiFetch } from "@/lib/apiFetch";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { ResultLevel } from "@/app/english-for-developers-level-test/algorithm";
@@ -36,10 +37,13 @@ export default function OnboardingPage() {
     }
     if (status !== "authenticated") return;
 
-    fetch(`${apiUrl}/api/v1/auth/me`, {
+    apiFetch(`${apiUrl}/api/v1/auth/me`, {
       headers: { Authorization: `Bearer ${session.accessToken}` },
     })
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error();
+        return r.json();
+      })
       .then((user) => {
         if (user.level) {
           router.replace("/learn");
@@ -54,7 +58,7 @@ export default function OnboardingPage() {
     setSaving(true);
     setError(null);
     try {
-      const res = await fetch(`${apiUrl}/api/v1/users/me`, {
+      const res = await apiFetch(`${apiUrl}/api/v1/users/me`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -166,6 +170,16 @@ export default function OnboardingPage() {
         {error && (
           <p className="mt-6 text-center text-sm text-red-500">{error}</p>
         )}
+
+        <p className="mt-8 text-center text-sm text-neutral-400">
+          Wrong account?{" "}
+          <button
+            onClick={() => signOut({ callbackUrl: "/login" })}
+            className="underline hover:text-neutral-600 transition-colors"
+          >
+            Sign out
+          </button>
+        </p>
       </div>
     </main>
   );
