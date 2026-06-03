@@ -358,3 +358,55 @@ def test_admin_endpoints_require_admin(client: TestClient) -> None:
     """Non-admin client is rejected with 403 on admin experiment endpoints."""
     r = client.get("/api/v1/admin/experiments")
     assert r.status_code == 403
+
+
+def test_assign_authenticated_user_is_idempotent(
+    db: Session, experiment: Experiment
+) -> None:
+    """Authenticated user always gets the same variant; only one assignment row is created."""
+    user_id = uuid.uuid4()
+    mock_user = User(
+        id=user_id,
+        email="auth-user-exp@linguae.app",
+        subscription_status=SubscriptionStatus.FREE,
+        is_admin=False,
+    )
+    db.add(mock_user)
+    db.flush()
+
+    def override_get_db() -> Generator[Session, None, None]:
+        yield db
+
+    def override_get_optional_user() -> User:
+        return mock_user
+
+    app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_optional_user] = override_get_optional_user
+
+    try:
+        with TestClient(app) as c:
+            r1 = c.post(
+                "/api/v1/experiments/assign",
+                json={"experiment_slug": experiment.slug},
+            )
+            r2 = c.post(
+                "/api/v1/experiments/assign",
+                json={"experiment_slug": experiment.slug},
+            )
+    finally:
+        app.dependency_overrides.clear()
+
+    assert r1.status_code == 200
+    assert r2.status_code == 200
+    assert r1.json()["variant_name"] == r2.json()["variant_name"]
+    assert r1.json()["variant_name"] in {"control", "variant_a"}
+
+    assignment_count = (
+        db.query(ExperimentAssignment)
+        .filter(
+            ExperimentAssignment.experiment_id == experiment.id,
+            ExperimentAssignment.user_id == user_id,
+        )
+        .count()
+    )
+    assert assignment_count == 1

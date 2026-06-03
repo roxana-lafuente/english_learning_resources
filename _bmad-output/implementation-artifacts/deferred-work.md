@@ -23,6 +23,20 @@ The AC "exercise's level from API is used to bucket the point credit" is only co
 ### [RELIABILITY] SSR guard missing in `speak()` helper in `frontend/lib/audio.ts`
 The `speak()` function accesses `speechSynthesis` and `SpeechSynthesisUtterance` globals without checking if they exist. All current callers are in `"use client"` components so this is safe today, but if `audio.ts` is ever imported server-side it will throw `ReferenceError`. Fix: add `if (typeof speechSynthesis === "undefined") return;` guard at the top of `speak()`.
 
+## From: ab-testing-backend (2026-06-03)
+
+### [PERFORMANCE] N+1 queries in `GET /admin/experiments`
+`list_experiments` in `backend/app/api/v1/admin.py` issues 2×(M×N) queries per page load. Fix: use `func.count` + `GROUP BY` with a JOIN to compute all stats in one or two queries.
+
+### [SECURITY] MD5 used for A/B assignment hash bucketing
+`_pick_variant` in `backend/app/api/v1/experiments.py` uses `hashlib.md5`. Not a real risk here, but may trigger security scanners. Swap to `hashlib.sha256` for the same deterministic property.
+
+### [FEATURE] Frontend `useExperiment` hook
+Client-side hook that calls `POST /api/v1/experiments/assign`, persists the variant in sessionStorage, and fires tracking events via `POST /api/v1/experiments/event`. Should wire up the `lingua-e-anon-id` localStorage anonymous ID. Deferred until backend infrastructure is deployed.
+
+### [FEATURE] Admin dashboard A/B experiments tab (Nomad)
+New tab in `frontend/app/nomad/page.tsx` showing experiment list, per-variant assignment counts and conversion rates by event type, winner selection button (calls `PATCH /admin/experiments/{slug}` with `status: winner_picked, winner_variant_id`), and stop-experiment button (sets `status: stopped`). Deferred until backend infrastructure is deployed.
+
 ---
 
 ### [INFRA] `fl_score >= 0` database constraint missing

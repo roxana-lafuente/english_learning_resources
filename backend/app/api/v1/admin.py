@@ -5,15 +5,14 @@ GET /api/v1/admin/analytics — returns engagement and conversion metrics.
 Requires a user with is_admin=True; all others receive 403.
 """
 
+import uuid as _uuid_module
 from datetime import date, datetime, timedelta, timezone
+from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import case, extract, func
 from sqlalchemy.orm import Session
-
-import uuid as _uuid_module
-from typing import Optional
 
 from app.database import get_db
 from app.dependencies.auth import get_admin_user
@@ -826,17 +825,24 @@ class ExperimentOut(BaseModel):
 class VariantIn(BaseModel):
     name: str
     is_control: bool = False
-    weight: int = 50
+    weight: int = Field(default=50, ge=1)
 
 
 class ExperimentCreateIn(BaseModel):
     slug: str
     name: str
-    variants: list[VariantIn]
+    variants: list[VariantIn] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_exactly_one_control(self) -> "ExperimentCreateIn":
+        controls = [v for v in self.variants if v.is_control]
+        if len(controls) != 1:
+            raise ValueError("Exactly one variant must have is_control=True")
+        return self
 
 
 class ExperimentPatchIn(BaseModel):
-    status: Optional[str] = None
+    status: Optional[ExperimentStatus] = None
     winner_variant_id: Optional[str] = None
 
 
@@ -964,14 +970,22 @@ def update_experiment(
             detail=f"Experiment '{slug}' not found",
         )
 
+    winner_was_set = False
     if body.winner_variant_id is not None:
         winner_uuid = _uuid_module.UUID(body.winner_variant_id)
+        variant_ids = {v.id for v in experiment.variants}
+        if winner_uuid not in variant_ids:
+            raise HTTPException(
+                status_code=422,
+                detail="winner_variant_id does not belong to this experiment",
+            )
         for variant in experiment.variants:
             variant.is_winner = variant.id == winner_uuid
         experiment.status = ExperimentStatus.WINNER_PICKED
+        winner_was_set = True
 
-    if body.status is not None:
-        experiment.status = ExperimentStatus(body.status)
+    if body.status is not None and not winner_was_set:
+        experiment.status = body.status
 
     db.commit()
     db.refresh(experiment)

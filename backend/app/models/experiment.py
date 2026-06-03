@@ -171,12 +171,21 @@ class ExperimentEvent(Base):
         nullable=False,
     )
     user_id: Mapped[Optional[uuid.UUID]] = mapped_column(
-        UUID(as_uuid=True), nullable=True
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
     )
     anon_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     event_type: Mapped[str] = mapped_column(String(255), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "user_id IS NOT NULL OR anon_id IS NOT NULL",
+            name="ck_experiment_events_identity",
+        ),
     )
 
     experiment: Mapped["Experiment"] = relationship(

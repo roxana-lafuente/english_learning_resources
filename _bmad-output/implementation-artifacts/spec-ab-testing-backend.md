@@ -2,7 +2,7 @@
 title: 'A/B Testing Backend Infrastructure'
 type: 'feature'
 created: '2026-06-03'
-status: 'in-progress'
+status: 'done'
 baseline_commit: 'b64129db64fbc96c4eecdcb349f0a35c4070c5b8'
 context: []
 ---
@@ -92,4 +92,48 @@ context: []
 - `cd backend && ruff check . && mypy .` -- expected: no new errors
 
 ## Spec Change Log
+
+## Suggested Review Order
+
+**DB schema and constraints**
+
+- Four models, partial-index uniques, FK cascades, and CHECK constraints
+  [`experiment.py:27`](../../backend/app/models/experiment.py#L27)
+
+**Assignment logic (entry point)**
+
+- Graceful fallback contract + hash bucketing + TOCTOU race guard
+  [`experiments.py:61`](../../backend/app/api/v1/experiments.py#L61)
+
+- Idempotent assign endpoint: DB lookup first, then hash bucket on miss
+  [`experiments.py:106`](../../backend/app/api/v1/experiments.py#L106)
+
+**Event tracking**
+
+- Skip event (return 204) when no prior assignment — no misattribution
+  [`experiments.py:207`](../../backend/app/api/v1/experiments.py#L207)
+
+**Admin endpoints**
+
+- `list_experiments`: per-variant stats (assignment count, event counts, conversion rate)
+  [`admin.py:850`](../../backend/app/api/v1/admin.py#L850)
+
+- `create_experiment`: input validation — non-empty variants, exactly one control, weight ≥ 1
+  [`admin.py:831`](../../backend/app/api/v1/admin.py#L831)
+
+- `update_experiment`: winner guard — `body.status` cannot override a winner_picked transition
+  [`admin.py:959`](../../backend/app/api/v1/admin.py#L959)
+
+**Migration**
+
+- Four tables with partial-index uniques and FK cascades
+  [`03d5de4f2635_add_ab_testing_tables.py:1`](../../backend/alembic/versions/03d5de4f2635_add_ab_testing_tables.py#L1)
+
+- Follow-up migration: FK + CHECK on `experiment_events`
+  [`b5a0f90e5f33_add_fk_and_check_to_experiment_events.py:1`](../../backend/alembic/versions/b5a0f90e5f33_add_fk_and_check_to_experiment_events.py#L1)
+
+**Tests**
+
+- 13 tests: idempotency, stopped/winner paths, unknown slug, stats, auth user path
+  [`test_experiments.py:1`](../../backend/tests/test_experiments.py#L1)
 

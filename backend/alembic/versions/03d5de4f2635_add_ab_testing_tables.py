@@ -28,7 +28,7 @@ def upgrade() -> None:
         sa.Column("name", sa.String(length=255), nullable=False),
         sa.Column(
             "status",
-            sa.Enum("RUNNING", "STOPPED", "WINNER_PICKED", name="experimentstatus"),
+            sa.Enum("running", "stopped", "winner_picked", name="experimentstatus"),
             nullable=False,
         ),
         sa.Column(

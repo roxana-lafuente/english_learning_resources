@@ -15,6 +15,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends
 from fastapi.responses import Response
 from pydantic import BaseModel
+from sqlalchemy import exc as sa_exc
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -64,6 +65,8 @@ def _pick_variant(
 ) -> ExperimentVariant:
     """Deterministically pick a variant using MD5 hash bucketing."""
     total_weight = sum(v.weight for v in variants)
+    if total_weight == 0:
+        return _control_variant(variants) or variants[0]
     hex_digest = hashlib.md5(f"{experiment_id}:{identity}".encode()).hexdigest()
     bucket = int(hex_digest, 16) % total_weight
     accumulated = 0
@@ -170,7 +173,32 @@ def assign_variant(
         anon_id=anon_id,
     )
     db.add(assignment)
-    db.commit()
+    try:
+        db.commit()
+    except sa_exc.IntegrityError:
+        db.rollback()
+        # Concurrent insert won the race; fetch the row that was committed.
+        if user_id is not None:
+            existing = (
+                db.query(ExperimentAssignment)
+                .filter(
+                    ExperimentAssignment.experiment_id == experiment.id,
+                    ExperimentAssignment.user_id == user_id,
+                )
+                .first()
+            )
+        else:
+            existing = (
+                db.query(ExperimentAssignment)
+                .filter(
+                    ExperimentAssignment.experiment_id == experiment.id,
+                    ExperimentAssignment.anon_id == anon_id,
+                )
+                .first()
+            )
+        if existing is not None:
+            return AssignResponse(variant_name=existing.variant.name)
+        return AssignResponse(variant_name=chosen.name)
 
     return AssignResponse(variant_name=chosen.name)
 
@@ -220,13 +248,9 @@ def track_event(
         if assignment:
             variant_id = assignment.variant_id
 
-    # If we can't find an assignment, pick the first variant as a fallback
-    # so the event is still stored (variant attribution may be approximate).
+    # No prior assignment: skip the event to avoid misattribution.
     if variant_id is None:
-        variants: list[ExperimentVariant] = list(experiment.variants)
-        if not variants:
-            return Response(status_code=204)
-        variant_id = variants[0].id
+        return Response(status_code=204)
 
     event = ExperimentEvent(
         experiment_id=experiment.id,
