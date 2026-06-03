@@ -1,0 +1,360 @@
+"""
+Tests for A/B experiment endpoints.
+
+Covers:
+- POST /api/v1/experiments/assign
+  - idempotency (same anon_id always returns same variant)
+  - stopped experiment always returns control
+  - winner_picked experiment always returns the winner
+  - unknown slug returns 200 with variant_name="control"
+- POST /api/v1/experiments/event
+  - unknown slug returns 204 (no error)
+  - repeat event calls do not raise errors
+- GET  /api/v1/admin/experiments -- stats
+- POST /api/v1/admin/experiments -- create
+- PATCH /api/v1/admin/experiments/{slug} -- pick winner
+"""
+
+import uuid
+from typing import Generator
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.dependencies.auth import get_admin_user, get_current_user, get_optional_user
+from app.main import app
+from app.models.experiment import (
+    Experiment,
+    ExperimentAssignment,
+    ExperimentEvent,
+    ExperimentStatus,
+    ExperimentVariant,
+)
+from app.models.user import SubscriptionStatus, User
+
+# ---------------------------------------------------------------------------
+# Fixtures
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def admin_user(db: Session) -> User:
+    u = User(
+        id=uuid.uuid4(),
+        email="admin-exp@linguae.app",
+        subscription_status=SubscriptionStatus.FREE,
+        is_admin=True,
+    )
+    db.add(u)
+    db.flush()
+    return u
+
+
+@pytest.fixture
+def admin_client(db: Session, admin_user: User) -> Generator[TestClient, None, None]:
+    def override_get_db() -> Generator[Session, None, None]:
+        yield db
+
+    def override_get_current_user() -> User:
+        return admin_user
+
+    def override_get_admin_user() -> User:
+        return admin_user
+
+    def override_get_optional_user() -> None:
+        return None
+
+    app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = override_get_current_user
+    app.dependency_overrides[get_admin_user] = override_get_admin_user
+    app.dependency_overrides[get_optional_user] = override_get_optional_user
+    with TestClient(app) as c:
+        yield c
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def experiment(db: Session) -> Experiment:
+    """A running experiment with control + variant_a at 50/50."""
+    exp = Experiment(
+        slug="test-exp-running",
+        name="Running Experiment",
+        status=ExperimentStatus.RUNNING,
+    )
+    db.add(exp)
+    db.flush()
+    control = ExperimentVariant(
+        experiment_id=exp.id,
+        name="control",
+        is_control=True,
+        weight=50,
+    )
+    variant_a = ExperimentVariant(
+        experiment_id=exp.id,
+        name="variant_a",
+        is_control=False,
+        weight=50,
+    )
+    db.add(control)
+    db.add(variant_a)
+    db.flush()
+    return exp
+
+
+@pytest.fixture
+def stopped_experiment(db: Session) -> Experiment:
+    exp = Experiment(
+        slug="test-exp-stopped",
+        name="Stopped Experiment",
+        status=ExperimentStatus.STOPPED,
+    )
+    db.add(exp)
+    db.flush()
+    control = ExperimentVariant(
+        experiment_id=exp.id,
+        name="control",
+        is_control=True,
+        weight=50,
+    )
+    variant_a = ExperimentVariant(
+        experiment_id=exp.id,
+        name="variant_a",
+        is_control=False,
+        weight=50,
+    )
+    db.add(control)
+    db.add(variant_a)
+    db.flush()
+    return exp
+
+
+@pytest.fixture
+def winner_experiment(db: Session) -> Experiment:
+    exp = Experiment(
+        slug="test-exp-winner",
+        name="Winner Experiment",
+        status=ExperimentStatus.WINNER_PICKED,
+    )
+    db.add(exp)
+    db.flush()
+    control = ExperimentVariant(
+        experiment_id=exp.id,
+        name="control",
+        is_control=True,
+        weight=50,
+    )
+    winner = ExperimentVariant(
+        experiment_id=exp.id,
+        name="variant_a",
+        is_control=False,
+        is_winner=True,
+        weight=50,
+    )
+    db.add(control)
+    db.add(winner)
+    db.flush()
+    return exp
+
+
+# ---------------------------------------------------------------------------
+# Assign endpoint
+# ---------------------------------------------------------------------------
+
+
+def test_assign_same_anon_id_returns_same_variant(
+    client: TestClient, experiment: Experiment
+) -> None:
+    """Idempotency: same anon_id always yields the same variant_name."""
+    anon_id = "anon-idempotency-test"
+    r1 = client.post(
+        "/api/v1/experiments/assign",
+        json={"experiment_slug": experiment.slug, "anon_id": anon_id},
+    )
+    r2 = client.post(
+        "/api/v1/experiments/assign",
+        json={"experiment_slug": experiment.slug, "anon_id": anon_id},
+    )
+    assert r1.status_code == 200
+    assert r2.status_code == 200
+    assert r1.json()["variant_name"] == r2.json()["variant_name"]
+    assert r1.json()["variant_name"] in {"control", "variant_a"}
+
+
+def test_assign_stopped_experiment_returns_control(
+    client: TestClient, stopped_experiment: Experiment
+) -> None:
+    """Stopped experiments always return the control variant."""
+    r = client.post(
+        "/api/v1/experiments/assign",
+        json={"experiment_slug": stopped_experiment.slug, "anon_id": "any-anon"},
+    )
+    assert r.status_code == 200
+    assert r.json()["variant_name"] == "control"
+
+
+def test_assign_winner_picked_returns_winner(
+    client: TestClient, winner_experiment: Experiment
+) -> None:
+    """winner_picked experiments always return the winning variant."""
+    r = client.post(
+        "/api/v1/experiments/assign",
+        json={"experiment_slug": winner_experiment.slug, "anon_id": "any-anon"},
+    )
+    assert r.status_code == 200
+    assert r.json()["variant_name"] == "variant_a"
+
+
+def test_assign_unknown_slug_returns_control(client: TestClient) -> None:
+    """Unknown experiment slug must return 200 with variant_name='control'."""
+    r = client.post(
+        "/api/v1/experiments/assign",
+        json={"experiment_slug": "does-not-exist", "anon_id": "any-anon"},
+    )
+    assert r.status_code == 200
+    assert r.json()["variant_name"] == "control"
+
+
+def test_assign_no_identity_returns_control(
+    client: TestClient, experiment: Experiment
+) -> None:
+    """When neither user nor anon_id is provided, return control gracefully."""
+    r = client.post(
+        "/api/v1/experiments/assign",
+        json={"experiment_slug": experiment.slug},
+    )
+    assert r.status_code == 200
+    assert r.json()["variant_name"] == "control"
+
+
+# ---------------------------------------------------------------------------
+# Event endpoint
+# ---------------------------------------------------------------------------
+
+
+def test_event_unknown_slug_returns_204(client: TestClient) -> None:
+    """Unknown slug must silently return 204."""
+    r = client.post(
+        "/api/v1/experiments/event",
+        json={
+            "experiment_slug": "ghost-experiment",
+            "event_type": "signup",
+            "anon_id": "anon-abc",
+        },
+    )
+    assert r.status_code == 204
+
+
+def test_event_repeat_calls_no_error(
+    client: TestClient, experiment: Experiment
+) -> None:
+    """Repeat event calls must not error out."""
+    payload = {
+        "experiment_slug": experiment.slug,
+        "event_type": "click",
+        "anon_id": "repeat-anon",
+    }
+    r1 = client.post("/api/v1/experiments/event", json=payload)
+    r2 = client.post("/api/v1/experiments/event", json=payload)
+    assert r1.status_code == 204
+    assert r2.status_code == 204
+
+
+# ---------------------------------------------------------------------------
+# Admin endpoints
+# ---------------------------------------------------------------------------
+
+
+def test_admin_create_experiment(admin_client: TestClient) -> None:
+    """POST /admin/experiments creates an experiment with variants."""
+    r = admin_client.post(
+        "/api/v1/admin/experiments",
+        json={
+            "slug": "admin-create-test",
+            "name": "Admin Create Test",
+            "variants": [
+                {"name": "control", "is_control": True, "weight": 50},
+                {"name": "variant_a", "is_control": False, "weight": 50},
+            ],
+        },
+    )
+    assert r.status_code == 201
+    data = r.json()
+    assert data["slug"] == "admin-create-test"
+    assert data["status"] == "running"
+    assert len(data["variants"]) == 2
+    names = {v["variant_name"] for v in data["variants"]}
+    assert names == {"control", "variant_a"}
+
+
+def test_admin_list_experiments_stats(
+    admin_client: TestClient,
+    db: Session,
+    experiment: Experiment,
+) -> None:
+    """GET /admin/experiments returns correct assignment and event counts."""
+    # Seed an assignment and an event on the first variant.
+    variant = experiment.variants[0]
+    assignment = ExperimentAssignment(
+        experiment_id=experiment.id,
+        variant_id=variant.id,
+        anon_id="stats-anon",
+    )
+    db.add(assignment)
+    event = ExperimentEvent(
+        experiment_id=experiment.id,
+        variant_id=variant.id,
+        anon_id="stats-anon",
+        event_type="signup",
+    )
+    db.add(event)
+    db.flush()
+
+    r = admin_client.get("/api/v1/admin/experiments")
+    assert r.status_code == 200
+    experiments = r.json()
+    found = next(e for e in experiments if e["slug"] == experiment.slug)
+    variant_stat = next(
+        v for v in found["variants"] if v["variant_id"] == str(variant.id)
+    )
+    assert variant_stat["assignment_count"] == 1
+    assert variant_stat["event_counts"].get("signup") == 1
+    assert variant_stat["conversion_rate"] == 1.0
+
+
+def test_admin_patch_pick_winner(
+    admin_client: TestClient, db: Session, experiment: Experiment
+) -> None:
+    """PATCH /admin/experiments/{slug} sets winner and status=winner_picked."""
+    # Identify the non-control variant.
+    winner_variant = next(v for v in experiment.variants if not v.is_control)
+
+    r = admin_client.patch(
+        f"/api/v1/admin/experiments/{experiment.slug}",
+        json={"winner_variant_id": str(winner_variant.id)},
+    )
+    assert r.status_code == 200
+    data = r.json()
+    assert data["status"] == "winner_picked"
+
+    winning = next(v for v in data["variants"] if v["is_winner"])
+    assert winning["variant_id"] == str(winner_variant.id)
+
+    non_winners = [v for v in data["variants"] if not v["is_winner"]]
+    assert all(not v["is_winner"] for v in non_winners)
+
+
+def test_admin_patch_not_found(admin_client: TestClient) -> None:
+    """PATCH on unknown slug returns 404."""
+    r = admin_client.patch(
+        "/api/v1/admin/experiments/no-such-slug",
+        json={"status": "stopped"},
+    )
+    assert r.status_code == 404
+
+
+def test_admin_endpoints_require_admin(client: TestClient) -> None:
+    """Non-admin client is rejected with 403 on admin experiment endpoints."""
+    r = client.get("/api/v1/admin/experiments")
+    assert r.status_code == 403

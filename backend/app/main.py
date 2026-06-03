@@ -11,6 +11,7 @@ from sentry_sdk.integrations.starlette import StarletteIntegration
 
 from app import config
 from app.api.v1.a1 import router as a1_router
+from app.api.v1.experiments import router as experiments_router
 from app.api.v1.admin import router as admin_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.churn import router as churn_router
@@ -72,6 +73,7 @@ app.include_router(progress_router)
 app.include_router(stats_router)
 app.include_router(level_test_router)
 app.include_router(testimonials_router)
+app.include_router(experiments_router)
 
 
 @app.exception_handler(Exception)

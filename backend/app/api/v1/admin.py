@@ -12,10 +12,20 @@ from pydantic import BaseModel
 from sqlalchemy import case, extract, func
 from sqlalchemy.orm import Session
 
+import uuid as _uuid_module
+from typing import Optional
+
 from app.database import get_db
 from app.dependencies.auth import get_admin_user
 from app.models.attempt import Attempt
 from app.models.exercise import Exercise
+from app.models.experiment import (
+    Experiment,
+    ExperimentAssignment,
+    ExperimentEvent,
+    ExperimentStatus,
+    ExperimentVariant,
+)
 from app.models.feedback import Feedback
 from app.models.payment import Payment, PaymentStatus
 from app.models.subscription import Subscription, SubscriptionStatusEnum
@@ -785,4 +795,227 @@ def get_user_feedback(
             )
             for fb, email in rows
         ]
+    )
+
+
+# ---------------------------------------------------------------------------
+# A/B Experiment admin endpoints
+# ---------------------------------------------------------------------------
+
+
+class VariantStatsOut(BaseModel):
+    variant_id: str
+    variant_name: str
+    is_control: bool
+    is_winner: bool
+    weight: int
+    assignment_count: int
+    event_counts: dict[str, int]
+    conversion_rate: float  # primary_event_count / assignment_count
+
+
+class ExperimentOut(BaseModel):
+    id: str
+    slug: str
+    name: str
+    status: str
+    created_at: str
+    variants: list[VariantStatsOut]
+
+
+class VariantIn(BaseModel):
+    name: str
+    is_control: bool = False
+    weight: int = 50
+
+
+class ExperimentCreateIn(BaseModel):
+    slug: str
+    name: str
+    variants: list[VariantIn]
+
+
+class ExperimentPatchIn(BaseModel):
+    status: Optional[str] = None
+    winner_variant_id: Optional[str] = None
+
+
+@router.get("/experiments", response_model=list[ExperimentOut])
+def list_experiments(
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> list[ExperimentOut]:
+    """List all experiments with per-variant assignment and event stats."""
+    experiments = db.query(Experiment).order_by(Experiment.created_at.desc()).all()
+    result: list[ExperimentOut] = []
+
+    for exp in experiments:
+        variants_out: list[VariantStatsOut] = []
+        for variant in exp.variants:
+            assignment_count: int = (
+                db.query(func.count(ExperimentAssignment.id))
+                .filter(ExperimentAssignment.variant_id == variant.id)
+                .scalar()
+                or 0
+            )
+            # Count events grouped by event_type for this variant.
+            event_rows = (
+                db.query(
+                    ExperimentEvent.event_type,
+                    func.count(ExperimentEvent.id),
+                )
+                .filter(ExperimentEvent.variant_id == variant.id)
+                .group_by(ExperimentEvent.event_type)
+                .all()
+            )
+            event_counts: dict[str, int] = {et: cnt for et, cnt in event_rows}
+            total_events = sum(event_counts.values())
+            conversion_rate = (
+                round(total_events / assignment_count, 4)
+                if assignment_count > 0
+                else 0.0
+            )
+            variants_out.append(
+                VariantStatsOut(
+                    variant_id=str(variant.id),
+                    variant_name=variant.name,
+                    is_control=variant.is_control,
+                    is_winner=variant.is_winner,
+                    weight=variant.weight,
+                    assignment_count=assignment_count,
+                    event_counts=event_counts,
+                    conversion_rate=conversion_rate,
+                )
+            )
+        result.append(
+            ExperimentOut(
+                id=str(exp.id),
+                slug=exp.slug,
+                name=exp.name,
+                status=exp.status.value,
+                created_at=exp.created_at.isoformat(),
+                variants=variants_out,
+            )
+        )
+    return result
+
+
+@router.post("/experiments", response_model=ExperimentOut, status_code=201)
+def create_experiment(
+    body: ExperimentCreateIn,
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> ExperimentOut:
+    """Create a new experiment with its initial variants."""
+    experiment = Experiment(
+        slug=body.slug,
+        name=body.name,
+        status=ExperimentStatus.RUNNING,
+    )
+    db.add(experiment)
+    db.flush()
+
+    for v in body.variants:
+        variant = ExperimentVariant(
+            experiment_id=experiment.id,
+            name=v.name,
+            is_control=v.is_control,
+            weight=v.weight,
+        )
+        db.add(variant)
+
+    db.commit()
+    db.refresh(experiment)
+
+    return ExperimentOut(
+        id=str(experiment.id),
+        slug=experiment.slug,
+        name=experiment.name,
+        status=experiment.status.value,
+        created_at=experiment.created_at.isoformat(),
+        variants=[
+            VariantStatsOut(
+                variant_id=str(v.id),
+                variant_name=v.name,
+                is_control=v.is_control,
+                is_winner=v.is_winner,
+                weight=v.weight,
+                assignment_count=0,
+                event_counts={},
+                conversion_rate=0.0,
+            )
+            for v in experiment.variants
+        ],
+    )
+
+
+@router.patch("/experiments/{slug}", response_model=ExperimentOut)
+def update_experiment(
+    slug: str,
+    body: ExperimentPatchIn,
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> ExperimentOut:
+    """Update experiment status and/or pick a winner variant."""
+    experiment = db.query(Experiment).filter(Experiment.slug == slug).first()
+    if experiment is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Experiment '{slug}' not found",
+        )
+
+    if body.winner_variant_id is not None:
+        winner_uuid = _uuid_module.UUID(body.winner_variant_id)
+        for variant in experiment.variants:
+            variant.is_winner = variant.id == winner_uuid
+        experiment.status = ExperimentStatus.WINNER_PICKED
+
+    if body.status is not None:
+        experiment.status = ExperimentStatus(body.status)
+
+    db.commit()
+    db.refresh(experiment)
+
+    variants_out: list[VariantStatsOut] = []
+    for variant in experiment.variants:
+        assignment_count: int = (
+            db.query(func.count(ExperimentAssignment.id))
+            .filter(ExperimentAssignment.variant_id == variant.id)
+            .scalar()
+            or 0
+        )
+        event_rows = (
+            db.query(
+                ExperimentEvent.event_type,
+                func.count(ExperimentEvent.id),
+            )
+            .filter(ExperimentEvent.variant_id == variant.id)
+            .group_by(ExperimentEvent.event_type)
+            .all()
+        )
+        event_counts: dict[str, int] = {et: cnt for et, cnt in event_rows}
+        total_events = sum(event_counts.values())
+        conversion_rate = (
+            round(total_events / assignment_count, 4) if assignment_count > 0 else 0.0
+        )
+        variants_out.append(
+            VariantStatsOut(
+                variant_id=str(variant.id),
+                variant_name=variant.name,
+                is_control=variant.is_control,
+                is_winner=variant.is_winner,
+                weight=variant.weight,
+                assignment_count=assignment_count,
+                event_counts=event_counts,
+                conversion_rate=conversion_rate,
+            )
+        )
+
+    return ExperimentOut(
+        id=str(experiment.id),
+        slug=experiment.slug,
+        name=experiment.name,
+        status=experiment.status.value,
+        created_at=experiment.created_at.isoformat(),
+        variants=variants_out,
     )

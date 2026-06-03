@@ -1,4 +1,11 @@
 from .anonymous_attempt import AnonymousAttempt
+from .experiment import (
+    Experiment,
+    ExperimentAssignment,
+    ExperimentEvent,
+    ExperimentStatus,
+    ExperimentVariant,
+)
 from .level_test_exercise import EnglishLevelTestExercise
 from .attempt import Attempt
 from .base import Base
@@ -35,6 +42,11 @@ __all__ = [
     "TranslationField",
     "UserProgress",
     "AnonymousAttempt",
+    "Experiment",
+    "ExperimentVariant",
+    "ExperimentAssignment",
+    "ExperimentEvent",
+    "ExperimentStatus",
     "EnglishLevelTestExercise",
     "Attempt",
     "Feedback",
