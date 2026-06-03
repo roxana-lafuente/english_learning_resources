@@ -92,7 +92,6 @@ describe("useExperiment", () => {
 
     const { result } = renderHook(() => useExperiment("no-identity-exp"));
 
-    act(() => {});
     expect(result.current.variant).toBe("control");
     expect(global.fetch).not.toHaveBeenCalled();
   });
@@ -139,5 +138,62 @@ describe("useExperiment", () => {
     };
     expect(body.experiment_slug).toBe("track-exp");
     expect(body.event_type).toBe("signup");
+  });
+
+  it("fetch failure stays at 'control'", async () => {
+    mockUseSession.mockReturnValue({
+      data: { accessToken: "tok123" },
+    });
+    global.fetch = vi.fn().mockRejectedValue(new Error("network error"));
+
+    const { result } = renderHook(() => useExperiment("test-exp"));
+
+    await waitFor(() => {
+      // After the rejected fetch settles, variant must remain "control".
+      expect(result.current.variant).toBe("control");
+    });
+  });
+
+  it("anon-only path assigns variant without Authorization header", async () => {
+    mockUseSession.mockReturnValue({ data: null, status: "unauthenticated" });
+    mockUseAnonSessionId.mockReturnValue("anon-123");
+    global.fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ variant_name: "variant_a" }), {
+        status: 200,
+      })
+    );
+
+    const { result } = renderHook(() => useExperiment("anon-exp"));
+
+    await waitFor(() => {
+      expect(result.current.variant).toBe("variant_a");
+    });
+
+    const [, opts] = (global.fetch as ReturnType<typeof vi.fn>).mock.calls[0] as [
+      string,
+      RequestInit,
+    ];
+    const headers = opts.headers as Record<string, string>;
+    expect(headers["Authorization"]).toBeUndefined();
+    const body = JSON.parse(opts.body as string) as { anon_id: string };
+    expect(body.anon_id).toBe("anon-123");
+  });
+
+  it("non-2xx response does not poison sessionStorage cache", async () => {
+    mockUseSession.mockReturnValue({
+      data: { accessToken: "tok123" },
+    });
+    global.fetch = vi.fn().mockResolvedValue(
+      new Response('{"detail": "error"}', { status: 500 })
+    );
+
+    const { result } = renderHook(() => useExperiment("test-exp"));
+
+    await waitFor(() => {
+      expect(result.current.variant).toBe("control");
+    });
+
+    expect(mockSessionStorage.setItem).not.toHaveBeenCalled();
+    expect(mockSessionStorage.getItem("experiment:test-exp")).toBeNull();
   });
 });

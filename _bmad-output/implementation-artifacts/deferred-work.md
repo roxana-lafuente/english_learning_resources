@@ -4,6 +4,11 @@ Items surfaced during reviews but intentionally left out of scope.
 
 ---
 
+## From: ab-testing-frontend-hook — review findings (2026-06-03)
+
+### [VALIDATION] Empty `experimentSlug` not guarded in `useExperiment`
+Passing `""` as `experimentSlug` creates a cache key `"experiment:"` and fires a POST with `experiment_slug: ""` to the backend (which gracefully returns `"control"`). Low risk — callers are responsible for valid slugs — but a guard (`if (!experimentSlug) return;`) at the top of the effect would prevent unnecessary network traffic.
+
 ## From: level-test-award-points (2026-05-25)
 
 ### [SECURITY] Upper-bound cap on `correct_per_level` counts

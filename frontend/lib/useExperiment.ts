@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { useAnonSessionId } from "./anon-session";
 
@@ -20,6 +20,7 @@ export function useExperiment(experimentSlug: string): {
   const [variant, setVariant] = useState<string>("control");
 
   useEffect(() => {
+    const controller = new AbortController();
     const token = session?.accessToken;
 
     // Skip when neither identity source is available.
@@ -41,54 +42,76 @@ export function useExperiment(experimentSlug: string): {
 
     // Check the session cache first; if hit, skip the network call.
     const resolveVariant = (): Promise<string> => {
-      const cached = sessionStorage.getItem(cacheKey(experimentSlug));
-      if (cached) return Promise.resolve(cached);
+      // SSR guard: sessionStorage is not available server-side.
+      if (typeof sessionStorage !== "undefined") {
+        const cached = sessionStorage.getItem(cacheKey(experimentSlug));
+        if (cached) return Promise.resolve(cached);
+      }
 
       return fetch(`${API_BASE}/api/v1/experiments/assign`, {
         method: "POST",
         headers,
         body: JSON.stringify(body),
+        signal: controller.signal,
       })
-        .then((res) => res.json())
+        .then((res) => {
+          if (!res.ok) throw new Error("assign failed");
+          return res.json();
+        })
         .then((data: { variant_name: string }) => {
-          sessionStorage.setItem(cacheKey(experimentSlug), data.variant_name);
+          // SSR guard: sessionStorage is not available server-side.
+          if (typeof sessionStorage !== "undefined") {
+            sessionStorage.setItem(cacheKey(experimentSlug), data.variant_name);
+          }
           return data.variant_name;
         });
     };
 
     resolveVariant()
-      .then(setVariant)
+      .then((v) => {
+        if (!controller.signal.aborted) {
+          setVariant(v);
+        }
+      })
       .catch(() => {});
+
+    return () => controller.abort();
   }, [experimentSlug, session?.accessToken, anonId]);
 
-  function track(eventType: string): void {
-    const token = session?.accessToken;
+  const track = useCallback(
+    (eventType: string): void => {
+      const token = session?.accessToken;
 
-    const headers: Record<string, string> = {
-      "Content-Type": "application/json",
-    };
-    if (token) {
-      headers["Authorization"] = `Bearer ${token}`;
-    }
+      // Prevent firing with no identity — would fail the DB CHECK constraint.
+      if (!token && !anonId) return;
 
-    const body: {
-      experiment_slug: string;
-      event_type: string;
-      anon_id?: string;
-    } = {
-      experiment_slug: experimentSlug,
-      event_type: eventType,
-    };
-    if (anonId) {
-      body.anon_id = anonId;
-    }
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+      }
 
-    fetch(`${API_BASE}/api/v1/experiments/event`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-    }).catch(() => {});
-  }
+      const body: {
+        experiment_slug: string;
+        event_type: string;
+        anon_id?: string;
+      } = {
+        experiment_slug: experimentSlug,
+        event_type: eventType,
+      };
+      if (anonId) {
+        body.anon_id = anonId;
+      }
+
+      fetch(`${API_BASE}/api/v1/experiments/event`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+      }).catch(() => {});
+    },
+    [experimentSlug, session?.accessToken, anonId],
+  );
 
   return { variant, track };
 }

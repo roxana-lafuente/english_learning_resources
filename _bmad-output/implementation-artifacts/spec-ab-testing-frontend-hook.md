@@ -2,7 +2,7 @@
 title: 'A/B Testing: useExperiment Frontend Hook'
 type: 'feature'
 created: '2026-06-03'
-status: 'in-progress'
+status: 'done'
 baseline_commit: 'ef91ed7cb568330bb340d288e0252c33c8d3c65a'
 context: []
 ---
@@ -72,6 +72,24 @@ context: []
 **Why not `apiFetch`:** The experiment endpoints are intentionally graceful and never return 401. Using `apiFetch` would incorrectly trigger sign-out on network errors or unexpected responses.
 
 **Identity priority:** If both `session.accessToken` and `anonId` are present, send the Bearer token (backend uses `user_id` for the assignment) AND include `anon_id` in the body so the backend can link the anon history when needed.
+
+## Suggested Review Order
+
+**Hook implementation (entry point)**
+
+- Full hook: identity resolution, cache check, AbortController, assign fetch
+  [`useExperiment.ts:14`](../../frontend/lib/useExperiment.ts#L14)
+
+- `resolveVariant`: SSR guard, sessionStorage cache, `res.ok` check, cache write
+  [`useExperiment.ts:44`](../../frontend/lib/useExperiment.ts#L44)
+
+- `track`: `useCallback`, identity guard, fire-and-forget event POST
+  [`useExperiment.ts:81`](../../frontend/lib/useExperiment.ts#L81)
+
+**Tests**
+
+- 8 tests: assign, cache hit, no identity, anon-only, fetch failure, non-2xx, track
+  [`useExperiment.test.ts:1`](../../frontend/lib/__tests__/useExperiment.test.ts#L1)
 
 ## Verification
 
