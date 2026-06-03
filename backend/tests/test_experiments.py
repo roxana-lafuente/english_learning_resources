@@ -289,6 +289,62 @@ def test_admin_create_experiment(admin_client: TestClient) -> None:
     assert names == {"control", "variant_a"}
 
 
+def test_create_experiment_full_response_shape(admin_client: TestClient) -> None:
+    """POST /admin/experiments returns all fields the frontend ExperimentItem type expects.
+
+    This test mirrors the exact payload the Nomad create-form sends and asserts
+    every field the frontend destructures, so a backend schema change that breaks
+    the UI will be caught here first.
+    """
+    r = admin_client.post(
+        "/api/v1/admin/experiments",
+        json={
+            "slug": "shape-test-exp",
+            "name": "Shape Test Experiment",
+            "primary_metric": "lesson_complete",
+            "user_context": "logged_in",
+            "variants": [
+                {"name": "control", "is_control": True, "weight": 60},
+                {"name": "variant_a", "is_control": False, "weight": 40},
+            ],
+        },
+    )
+    assert r.status_code == 201
+    data = r.json()
+
+    # Top-level fields required by ExperimentItem type on the frontend
+    assert isinstance(data["id"], str) and data["id"]
+    assert data["slug"] == "shape-test-exp"
+    assert data["name"] == "Shape Test Experiment"
+    assert data["status"] == "running"
+    assert isinstance(data["created_at"], str) and data["created_at"]
+    assert data["primary_metric"] == "lesson_complete"
+    assert data["user_context"] == "logged_in"
+
+    # Variant sub-fields required by VariantStats type on the frontend
+    assert len(data["variants"]) == 2
+    for v in data["variants"]:
+        assert isinstance(v["variant_id"], str) and v["variant_id"]
+        assert isinstance(v["variant_name"], str) and v["variant_name"]
+        assert isinstance(v["is_control"], bool)
+        assert isinstance(v["is_winner"], bool)
+        assert isinstance(v["weight"], int)
+        assert isinstance(v["assignment_count"], int)
+        assert isinstance(v["event_counts"], dict)
+        assert isinstance(v["conversion_rate"], float)
+
+    # Spot-check values for the two variants
+    by_name = {v["variant_name"]: v for v in data["variants"]}
+    assert by_name["control"]["is_control"] is True
+    assert by_name["control"]["weight"] == 60
+    assert by_name["variant_a"]["is_control"] is False
+    assert by_name["variant_a"]["weight"] == 40
+    assert all(v["is_winner"] is False for v in data["variants"])
+    assert all(v["assignment_count"] == 0 for v in data["variants"])
+    assert all(v["event_counts"] == {} for v in data["variants"])
+    assert all(v["conversion_rate"] == 0.0 for v in data["variants"])
+
+
 def test_create_experiment_duplicate_slug_returns_409(
     admin_client: TestClient,
 ) -> None:
