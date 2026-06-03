@@ -4,6 +4,25 @@ Items surfaced during reviews but intentionally left out of scope.
 
 ---
 
+## From: ab-testing-user-context (2026-06-03)
+
+### [REFACTOR] Context gate ordering in assign_variant
+The `user_context` gate fires before the STOPPED/WINNER_PICKED status checks in `backend/app/api/v1/experiments.py`. No behavioral difference today (all paths return control without writing an assignment), but semantically STOPPED should take precedence. Move the context gate to after the status checks to make the intent clearer.
+
+### [REFACTOR] ExperimentOut.user_context typed as str
+`ExperimentOut.user_context` is `str` instead of `ExperimentUserContext`. Low risk on an output-only model, but a future reuse in a validation context would silently accept invalid strings. Change to `ExperimentUserContext` for type safety.
+
+### [TEST] Context gate + STOPPED/WINNER_PICKED interaction
+No test validates that a stopped or winner_picked experiment with `user_context != ALL` returns control for mismatched users via the status path (not the gate). Add a test for STOPPED + LOGGED_OUT + auth user to confirm the gate ordering doesn't mask the stopped check.
+
+### [TEST] Auth user supplying anon_id to a logged_out experiment
+The assign tests don't cover an authenticated user who also provides `anon_id` in the body for a `logged_out` experiment. The gate correctly rejects before identity resolution, but the edge case is untested.
+
+### [FEATURE] Global event tracking without experiment slug
+Currently `track()` requires knowing the experiment slug at call site, so each new experiment that measures an event (lesson_complete, sign_up, etc.) requires a code change and deploy. Fix: change `POST /experiments/event` to accept `event_type + identity` only (slug optional). Backend finds all active experiments where the user is assigned AND `primary_metric` matches the event type, records events for all of them. Add a `useTrack(eventType)` hook. Wire it into LessonClient (lesson_complete), LevelTestContent (level_test_complete), signup flow (sign_up), and app load for authenticated returning users (returning_user).
+
+---
+
 ## From: ab-testing-create-form — review findings (2026-06-03)
 
 ### [FEATURE] Edit `primary_metric` after experiment creation

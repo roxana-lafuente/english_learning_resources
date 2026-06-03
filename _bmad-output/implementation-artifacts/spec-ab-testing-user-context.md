@@ -2,7 +2,7 @@
 title: 'A/B Testing: user_context — Target Logged-In or Logged-Out Users'
 type: 'feature'
 created: '2026-06-03'
-status: 'in-progress'
+status: 'done'
 baseline_commit: 'df840d4f734d9ad7716f582a96bd55f6fc4b6417'
 context: []
 ---
@@ -93,6 +93,53 @@ if exp.user_context == ExperimentUserContext.LOGGED_IN and current_user is None:
 if exp.user_context == ExperimentUserContext.LOGGED_OUT and current_user is not None:
     return JSONResponse({"variant_name": "control"})
 ```
+
+## Suggested Review Order
+
+**Enum + model (data contract)**
+
+- `ExperimentUserContext` enum — three values, mirrors PG type `experimentusercontext`
+  [`experiment.py:33`](../../backend/app/models/experiment.py#L33)
+
+- `user_context` mapped column — non-nullable, ORM default = ALL
+  [`experiment.py:65`](../../backend/app/models/experiment.py#L65)
+
+**Assignment gate (core logic)**
+
+- Context gate in `assign_variant` — rejects mismatched identity before assignment is written
+  [`experiments.py:130`](../../backend/app/api/v1/experiments.py#L130)
+
+**Admin API**
+
+- `ExperimentCreateIn.user_context` — defaults to ALL, Pydantic-validated as enum
+  [`admin.py:839`](../../backend/app/api/v1/admin.py#L839)
+
+- `ExperimentOut.user_context` — output field; `.value` serialized at all three call sites
+  [`admin.py:825`](../../backend/app/api/v1/admin.py#L825)
+
+**Migration**
+
+- PG enum type created then column added with `server_default="all"`
+  [`06e15a417f59_add_user_context_to_experiments.py:23`](../../backend/alembic/versions/06e15a417f59_add_user_context_to_experiments.py#L23)
+
+**Frontend**
+
+- `ExperimentItem.user_context` type + card audience label
+  [`page.tsx:91`](../../frontend/app/nomad/page.tsx#L91)
+
+- Audience `<select>` in create form + POST body inclusion
+  [`page.tsx:1879`](../../frontend/app/nomad/page.tsx#L1879)
+
+**Tests**
+
+- Logged-out experiment rejects auth user, no assignment row written
+  [`test_experiments.py:631`](../../backend/tests/test_experiments.py#L631)
+
+- Logged-in experiment rejects anon user, no assignment row written
+  [`test_experiments.py:678`](../../backend/tests/test_experiments.py#L678)
+
+- `user_context` field returned in admin list endpoint
+  [`test_experiments.py:702`](../../backend/tests/test_experiments.py#L702)
 
 ## Verification
 
