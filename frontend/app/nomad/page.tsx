@@ -739,14 +739,18 @@ function ExperimentCard({
   apiUrl,
   accessToken,
   onUpdate,
+  onDelete,
 }: {
   experiment: ExperimentItem;
   apiUrl: string;
   accessToken: string;
   onUpdate: (updated: ExperimentItem) => void;
+  onDelete: (slug: string) => void;
 }) {
   const [stoppingInFlight, setStoppingInFlight] = useState(false);
   const [startingInFlight, setStartingInFlight] = useState(false);
+  const [deletingInFlight, setDeletingInFlight] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [pickingWinnerIds, setPickingWinnerIds] = useState<Set<string>>(new Set());
 
   const statusBadgeClass =
@@ -793,6 +797,22 @@ function ExperimentCard({
       }
     } finally {
       setStoppingInFlight(false);
+    }
+  }
+
+  async function handleDelete() {
+    setDeletingInFlight(true);
+    try {
+      const res = await fetch(`${apiUrl}/api/v1/admin/experiments/${experiment.slug}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (res.ok) {
+        onDelete(experiment.slug);
+      }
+    } finally {
+      setDeletingInFlight(false);
+      setConfirmDelete(false);
     }
   }
 
@@ -860,6 +880,34 @@ function ExperimentCard({
               className="text-sm font-semibold px-3 py-1.5 rounded-xl border-2 border-gray-200 text-gray-500 hover:border-gray-300 hover:text-gray-700 transition-colors disabled:opacity-50"
             >
               Stop
+            </button>
+          )}
+          {confirmDelete ? (
+            <div className="flex items-center gap-1">
+              <span className="text-xs text-red-500 font-medium">Delete?</span>
+              <button
+                type="button"
+                disabled={deletingInFlight}
+                onClick={handleDelete}
+                className="text-sm font-semibold px-2 py-1 rounded-lg bg-red-500 text-white hover:bg-red-600 transition-colors disabled:opacity-50"
+              >
+                Yes
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmDelete(false)}
+                className="text-sm font-semibold px-2 py-1 rounded-lg border-2 border-gray-200 text-gray-500 hover:border-gray-300 transition-colors"
+              >
+                No
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(true)}
+              className="text-sm font-semibold px-3 py-1.5 rounded-xl border-2 border-red-200 text-red-400 hover:border-red-300 hover:text-red-500 transition-colors"
+            >
+              Delete
             </button>
           )}
         </div>
@@ -2073,6 +2121,9 @@ export default function AdminAnalyticsPage() {
                       setExperiments((prev) =>
                         prev?.map((x) => x.slug === updated.slug ? updated : x) ?? null
                       )
+                    }
+                    onDelete={(slug) =>
+                      setExperiments((prev) => prev?.filter((x) => x.slug !== slug) ?? null)
                     }
                   />
                 ))}

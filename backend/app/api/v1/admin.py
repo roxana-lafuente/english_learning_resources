@@ -1069,3 +1069,20 @@ def update_experiment(
         user_context=experiment.user_context.value,
         variants=variants_out,
     )
+
+
+@router.delete("/experiments/{slug}", status_code=204)
+def delete_experiment(
+    slug: str,
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> None:
+    """Delete an experiment and all its variants, assignments, and events."""
+    experiment = db.query(Experiment).filter(Experiment.slug == slug).first()
+    if experiment is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Experiment '{slug}' not found",
+        )
+    db.delete(experiment)
+    db.commit()
