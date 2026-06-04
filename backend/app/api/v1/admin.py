@@ -936,7 +936,7 @@ def create_experiment(
     experiment = Experiment(
         slug=body.slug,
         name=body.name,
-        status=ExperimentStatus.RUNNING,
+        status=ExperimentStatus.STOPPED,
         primary_metric=body.primary_metric,
         user_context=body.user_context,
     )

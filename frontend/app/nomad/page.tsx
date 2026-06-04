@@ -746,6 +746,7 @@ function ExperimentCard({
   onUpdate: (updated: ExperimentItem) => void;
 }) {
   const [stoppingInFlight, setStoppingInFlight] = useState(false);
+  const [startingInFlight, setStartingInFlight] = useState(false);
   const [pickingWinnerIds, setPickingWinnerIds] = useState<Set<string>>(new Set());
 
   const statusBadgeClass =
@@ -754,6 +755,26 @@ function ExperimentCard({
       : experiment.status === "stopped"
       ? "bg-gray-100 text-gray-500"
       : "bg-amber-100 text-amber-700";
+
+  async function handleStart() {
+    setStartingInFlight(true);
+    try {
+      const res = await fetch(`${apiUrl}/api/v1/admin/experiments/${experiment.slug}`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ status: "running" }),
+      });
+      if (res.ok) {
+        const updated: ExperimentItem = await res.json();
+        onUpdate(updated);
+      }
+    } finally {
+      setStartingInFlight(false);
+    }
+  }
 
   async function handleStop() {
     setStoppingInFlight(true);
@@ -821,6 +842,16 @@ function ExperimentCard({
           <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${statusBadgeClass}`}>
             {experiment.status}
           </span>
+          {experiment.status === "stopped" && (
+            <button
+              type="button"
+              disabled={startingInFlight}
+              onClick={handleStart}
+              className="text-sm font-semibold px-3 py-1.5 rounded-xl border-2 border-emerald-200 text-emerald-600 hover:border-emerald-300 hover:text-emerald-700 transition-colors disabled:opacity-50"
+            >
+              Start
+            </button>
+          )}
           {experiment.status === "running" && (
             <button
               type="button"

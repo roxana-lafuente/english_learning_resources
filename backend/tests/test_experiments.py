@@ -283,7 +283,7 @@ def test_admin_create_experiment(admin_client: TestClient) -> None:
     assert r.status_code == 201
     data = r.json()
     assert data["slug"] == "admin-create-test"
-    assert data["status"] == "running"
+    assert data["status"] == "stopped"
     assert len(data["variants"]) == 2
     names = {v["variant_name"] for v in data["variants"]}
     assert names == {"control", "variant_a"}
@@ -316,7 +316,7 @@ def test_create_experiment_full_response_shape(admin_client: TestClient) -> None
     assert isinstance(data["id"], str) and data["id"]
     assert data["slug"] == "shape-test-exp"
     assert data["name"] == "Shape Test Experiment"
-    assert data["status"] == "running"
+    assert data["status"] == "stopped"
     assert isinstance(data["created_at"], str) and data["created_at"]
     assert data["primary_metric"] == "lesson_complete"
     assert data["user_context"] == "logged_in"
@@ -343,6 +343,39 @@ def test_create_experiment_full_response_shape(admin_client: TestClient) -> None
     assert all(v["assignment_count"] == 0 for v in data["variants"])
     assert all(v["event_counts"] == {} for v in data["variants"])
     assert all(v["conversion_rate"] == 0.0 for v in data["variants"])
+
+
+def test_start_and_stop_experiment(admin_client: TestClient) -> None:
+    """Experiments are created stopped; Start sets running; Stop sets stopped again."""
+    r = admin_client.post(
+        "/api/v1/admin/experiments",
+        json={
+            "slug": "start-stop-test",
+            "name": "Start Stop Test",
+            "variants": [
+                {"name": "control", "is_control": True, "weight": 50},
+                {"name": "variant_a", "is_control": False, "weight": 50},
+            ],
+        },
+    )
+    assert r.status_code == 201
+    assert r.json()["status"] == "stopped"
+
+    # Start it
+    r = admin_client.patch(
+        "/api/v1/admin/experiments/start-stop-test",
+        json={"status": "running"},
+    )
+    assert r.status_code == 200
+    assert r.json()["status"] == "running"
+
+    # Stop it again
+    r = admin_client.patch(
+        "/api/v1/admin/experiments/start-stop-test",
+        json={"status": "stopped"},
+    )
+    assert r.status_code == 200
+    assert r.json()["status"] == "stopped"
 
 
 def test_create_experiment_duplicate_slug_returns_409(
