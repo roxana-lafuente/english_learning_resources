@@ -21,22 +21,24 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
+    # Use uppercase names to match SQLAlchemy's enum serialization behaviour
+    # (SQLAlchemy inserts the Python enum .name, not .value).
     op.execute(
-        "CREATE TYPE experimentusercontext AS ENUM ('logged_in', 'logged_out', 'all')"
+        "CREATE TYPE experimentusercontext AS ENUM ('LOGGED_IN', 'LOGGED_OUT', 'ALL')"
     )
     op.add_column(
         "experiments",
         sa.Column(
             "user_context",
             postgresql.ENUM(
-                "logged_in",
-                "logged_out",
-                "all",
+                "LOGGED_IN",
+                "LOGGED_OUT",
+                "ALL",
                 name="experimentusercontext",
                 create_type=False,
             ),
             nullable=False,
-            server_default="all",
+            server_default="ALL",
         ),
     )
 
