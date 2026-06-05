@@ -11,15 +11,25 @@ function cacheKey(slug: string): string {
   return `experiment:${slug}`;
 }
 
+function forcedVariant(slug: string): string | null {
+  if (typeof window === "undefined") return null;
+  return new URLSearchParams(window.location.search).get(`exp_${slug}`);
+}
+
 export function useExperiment(experimentSlug: string): {
   variant: string;
   track: (eventType: string) => void;
 } {
   const { data: session } = useSession();
   const anonId = useAnonSessionId();
-  const [variant, setVariant] = useState<string>("control");
+  const [variant, setVariant] = useState<string>(
+    () => forcedVariant(experimentSlug) ?? "control",
+  );
 
   useEffect(() => {
+    // URL parameter overrides everything — skip assignment entirely.
+    if (forcedVariant(experimentSlug) !== null) return;
+
     const controller = new AbortController();
     const token = session?.accessToken;
 
