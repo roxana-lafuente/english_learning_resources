@@ -3,6 +3,7 @@
 import Header from "@/components/layout/Header";
 import LessonCelebration from "@/components/LessonCelebration";
 import LevelUpModal from "@/components/LevelUpModal";
+import { useAnonSessionId } from "@/lib/anon-session";
 import { useLang, useExerciseT, useSkipListening } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
 import { apiFetch } from "@/lib/apiFetch";
@@ -78,6 +79,7 @@ const LISTENING_SPEAKING_TYPES = new Set([
 
 export default function LessonPage() {
   const { data: session, status } = useSession();
+  const anonId = useAnonSessionId();
   const { lang } = useLang();
   const [skipListening] = useSkipListening();
   const router = useRouter();
@@ -584,13 +586,17 @@ export default function LessonPage() {
     } catch {
       // best-effort
     }
+    const token = (session as { accessToken?: string } | null)?.accessToken;
     fetch(`${apiUrl}/api/v1/experiments/track`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${session?.accessToken}`,
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
-      body: JSON.stringify({ event_type: "lesson_complete" }),
+      body: JSON.stringify({
+        event_type: "lesson_complete",
+        anon_id: token ? null : (anonId || null),
+      }),
     }).catch(() => {});
   };
 
