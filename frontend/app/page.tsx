@@ -3,21 +3,14 @@ import Header from "@/components/layout/Header";
 import CTA from "@/components/landing/CTA";
 import Features from "@/components/landing/Features";
 import HeroStats from "@/components/landing/HeroStats";
+import HomepageHeroLoader from "@/components/landing/HomepageHeroLoader";
 import HowItWorks from "@/components/landing/HowItWorks";
 import Testimonials from "@/components/landing/Testimonials";
 import Topics from "@/components/landing/Topics";
 import WhoItsFor from "@/components/landing/WhoItsFor";
 import { auth } from "@/lib/auth";
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { redirect } from "next/navigation";
-
-// Loaded client-only so the variant is resolved before the first paint —
-// prevents users seeing the control layout flash before treatment renders.
-const HomepageHero = dynamic(
-  () => import("@/components/landing/HomepageHero"),
-  { ssr: false },
-);
 
 export const metadata: Metadata = {
   title: "Lingua-e: English for Software Developers",
@@ -37,7 +30,7 @@ export default async function HomePage() {
     <>
       <Header />
       <main className="flex-1">
-        <HomepageHero />
+        <HomepageHeroLoader />
         <HeroStats />
         <Features />
         {/* V-shaped chevron divider: dark background with white+dots triangle pointing down */}
