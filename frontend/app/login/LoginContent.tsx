@@ -33,6 +33,15 @@ export default function LoginPage() {
     if (result?.error) {
       setError(T.auth.errorInvalid);
     } else {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+      fetch(`${apiUrl}/api/v1/experiments/track`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event_type: "returning_user",
+          anon_id: anonSessionId || null,
+        }),
+      }).catch(() => {});
       router.push("/onboarding");
     }
   }
