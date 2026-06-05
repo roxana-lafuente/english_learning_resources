@@ -52,6 +52,11 @@ class EventRequest(BaseModel):
     anon_id: Optional[str] = None
 
 
+class GlobalEventRequest(BaseModel):
+    event_type: str
+    anon_id: Optional[str] = None
+
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -275,5 +280,54 @@ def track_event(
     )
     db.add(event)
     db.commit()
+
+    return Response(status_code=204)
+
+
+@router.post("/track", status_code=204)
+def track_global_event(
+    body: GlobalEventRequest,
+    db: Session = Depends(get_db),
+    current_user: Optional[User] = Depends(get_optional_user),
+) -> Response:
+    """Record an event against every experiment the identity is enrolled in.
+
+    The caller does not need to know which experiments are running — the
+    backend finds all assignments for this user/anon_id and records the
+    event for each. Always returns 204 so callers can fire-and-forget.
+    """
+    user_id = current_user.id if current_user else None
+    anon_id = body.anon_id
+
+    if user_id is None and anon_id is None:
+        return Response(status_code=204)
+
+    assignments: list[ExperimentAssignment] = []
+    if user_id is not None:
+        assignments = (
+            db.query(ExperimentAssignment)
+            .filter(ExperimentAssignment.user_id == user_id)
+            .all()
+        )
+    if not assignments and anon_id is not None:
+        assignments = (
+            db.query(ExperimentAssignment)
+            .filter(ExperimentAssignment.anon_id == anon_id)
+            .all()
+        )
+
+    for assignment in assignments:
+        db.add(
+            ExperimentEvent(
+                experiment_id=assignment.experiment_id,
+                variant_id=assignment.variant_id,
+                user_id=user_id,
+                anon_id=anon_id,
+                event_type=body.event_type,
+            )
+        )
+
+    if assignments:
+        db.commit()
 
     return Response(status_code=204)
