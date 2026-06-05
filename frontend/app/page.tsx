@@ -1,10 +1,9 @@
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import CTA from "@/components/landing/CTA";
-import ExerciseCarousel from "@/components/landing/ExerciseCarousel";
 import Features from "@/components/landing/Features";
-import Hero from "@/components/landing/Hero";
 import HeroStats from "@/components/landing/HeroStats";
+import HomepageHero from "@/components/landing/HomepageHero";
 import HowItWorks from "@/components/landing/HowItWorks";
 import Testimonials from "@/components/landing/Testimonials";
 import Topics from "@/components/landing/Topics";
@@ -31,8 +30,7 @@ export default async function HomePage() {
     <>
       <Header />
       <main className="flex-1">
-        <Hero />
-        <ExerciseCarousel />
+        <HomepageHero />
         <HeroStats />
         <Features />
         {/* V-shaped chevron divider: dark background with white+dots triangle pointing down */}
