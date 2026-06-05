@@ -3,6 +3,7 @@
 import Footer from "@/components/layout/Footer";
 import LessonCelebration from "@/components/LessonCelebration";
 import Link from "next/link";
+import { useAnonSessionId } from "@/lib/anon-session";
 import { useSession } from "next-auth/react";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -992,6 +993,7 @@ export default function LevelTestContent({
   onComplete?: (level: ResultLevel) => void;
 } = {}) {
   const { data: session } = useSession();
+  const anonId = useAnonSessionId();
   const [phase, setPhase] = useState<Phase>(skipIntro ? "loading" : "intro");
   const [exercise, setExercise] = useState<Exercise | null>(null);
   const [totalAnswered, setTotalAnswered] = useState(0);
@@ -1061,6 +1063,14 @@ export default function LevelTestContent({
     setResult(r);
     setPhase("result");
     saveResult(r, cpl);
+    fetch(`${apiUrl}/api/v1/experiments/track`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        event_type: "level_test_complete",
+        anon_id: anonId || null,
+      }),
+    }).catch(() => {});
   }
 
   function handleAnswer(wasCorrect: boolean, isSkipped = false) {
