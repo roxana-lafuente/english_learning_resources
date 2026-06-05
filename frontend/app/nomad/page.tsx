@@ -913,11 +913,30 @@ function ExperimentCard({
         </div>
       </div>
 
+      {/* Total visitors summary */}
+      {(() => {
+        const totalVisitors = experiment.variants.reduce(
+          (sum, v) => sum + (v.assignment_count ?? 0),
+          0,
+        );
+        return (
+          <p className="text-xs text-gray-400 mb-3">
+            {totalVisitors === 0
+              ? "No visitors yet — wire useExperiment() to start tracking."
+              : `${totalVisitors} total visitor${totalVisitors !== 1 ? "s" : ""} across all variants`}
+          </p>
+        );
+      })()}
+
       <div className="flex flex-col gap-2">
         {experiment.variants.map((v) => {
-          const eventSummary = Object.entries(v.event_counts ?? {})
-            .map(([type, n]) => `${type}: ${n}`)
-            .join(", ");
+          const primaryCount =
+            experiment.primary_metric != null
+              ? (v.event_counts?.[experiment.primary_metric] ?? 0)
+              : null;
+          const otherEvents = Object.entries(v.event_counts ?? {}).filter(
+            ([type]) => type !== experiment.primary_metric,
+          );
 
           return (
             <div
@@ -938,12 +957,28 @@ function ExperimentCard({
                     </span>
                   )}
                 </div>
-                <div className="flex gap-4 mt-1 flex-wrap text-xs text-gray-500">
-                  <span>{v.assignment_count} assigned</span>
-                  <span>{typeof v.conversion_rate === "number"
-                    ? `${(v.conversion_rate * 100).toFixed(1)}%`
-                    : "—"} conversion</span>
-                  {eventSummary && <span>{eventSummary}</span>}
+                <div className="flex gap-4 mt-1.5 flex-wrap text-xs text-gray-500">
+                  <span>
+                    <span className="font-semibold text-gray-700">{v.assignment_count}</span>
+                    {" visitors"}
+                  </span>
+                  {primaryCount !== null && (
+                    <span>
+                      <span className="font-semibold text-gray-700">{primaryCount}</span>
+                      {` ${experiment.primary_metric ?? "events"} `}
+                      <span className="text-gray-400">
+                        ({typeof v.conversion_rate === "number"
+                          ? `${(v.conversion_rate * 100).toFixed(1)}%`
+                          : "—"})
+                      </span>
+                    </span>
+                  )}
+                  {primaryCount === null && typeof v.conversion_rate === "number" && (
+                    <span>{(v.conversion_rate * 100).toFixed(1)}% conversion</span>
+                  )}
+                  {otherEvents.map(([type, n]) => (
+                    <span key={type} className="text-gray-400">{type}: {n}</span>
+                  ))}
                 </div>
               </div>
               {experiment.status !== "winner_picked" && (
@@ -953,7 +988,7 @@ function ExperimentCard({
                   onClick={() => handlePickWinner(v.variant_id)}
                   className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[rgb(255,55,1)] text-white hover:opacity-90 transition-opacity disabled:opacity-50 shrink-0"
                 >
-                  Pick winner
+                  Make winner
                 </button>
               )}
             </div>
