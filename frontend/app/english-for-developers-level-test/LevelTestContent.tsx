@@ -1063,12 +1063,16 @@ export default function LevelTestContent({
     setResult(r);
     setPhase("result");
     saveResult(r, cpl);
+    const token = (session as { accessToken?: string } | null)?.accessToken;
     fetch(`${apiUrl}/api/v1/experiments/track`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
       body: JSON.stringify({
         event_type: "level_test_complete",
-        anon_id: anonId || null,
+        anon_id: token ? null : (anonId || null),
       }),
     }).catch(() => {});
   }
