@@ -584,6 +584,14 @@ export default function LessonPage() {
     } catch {
       // best-effort
     }
+    fetch(`${apiUrl}/api/v1/experiments/track`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session?.accessToken}`,
+      },
+      body: JSON.stringify({ event_type: "lesson_complete" }),
+    }).catch(() => {});
   };
 
   const handleSkip = () => {
