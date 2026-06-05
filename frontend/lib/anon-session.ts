@@ -4,10 +4,14 @@ import { useSyncExternalStore } from "react";
 
 const ANON_SESSION_KEY = "lingua-e-anon-id";
 
-/** Read the anonymous A1 session id from localStorage. */
+/** Return the anon session id, creating and persisting one if absent. */
 function readAnonSessionId(): string {
   if (typeof window === "undefined") return "";
-  return window.localStorage.getItem(ANON_SESSION_KEY) ?? "";
+  const existing = window.localStorage.getItem(ANON_SESSION_KEY);
+  if (existing) return existing;
+  const id = crypto.randomUUID();
+  window.localStorage.setItem(ANON_SESSION_KEY, id);
+  return id;
 }
 
 /** Subscribe to localStorage changes for the anon session id key.
