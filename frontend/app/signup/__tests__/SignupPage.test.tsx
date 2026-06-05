@@ -63,11 +63,14 @@ async function submitForm(
 function mockRegisterResponse(status: number, body: object) {
   vi.stubGlobal(
     "fetch",
-    vi.fn().mockResolvedValueOnce({
-      ok: status >= 200 && status < 300,
-      status,
-      json: () => Promise.resolve(body),
-    })
+    vi.fn()
+      .mockResolvedValueOnce({
+        ok: status >= 200 && status < 300,
+        status,
+        json: () => Promise.resolve(body),
+      })
+      // experiments/track fire-and-forget called on successful signup
+      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({}) })
   );
 }
 
@@ -223,14 +226,17 @@ describe("SignupPage", () => {
       const anonId = "11111111-1111-4111-8111-111111111111";
       localStorage.setItem("lingua-e-anon-id", anonId);
       try {
-        const fetchSpy = vi.fn().mockResolvedValueOnce({
-          ok: true,
-          status: 201,
-          json: () => Promise.resolve({
-            access_token: "tok",
-            user: { id: "1", email: "anon@example.com", subscription_status: "free" },
-          }),
-        });
+        const fetchSpy = vi.fn()
+          .mockResolvedValueOnce({
+            ok: true,
+            status: 201,
+            json: () => Promise.resolve({
+              access_token: "tok",
+              user: { id: "1", email: "anon@example.com", subscription_status: "free" },
+            }),
+          })
+          // experiments/track fire-and-forget
+          .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({}) });
         vi.stubGlobal("fetch", fetchSpy);
         mockSignIn.mockResolvedValueOnce({ error: null, ok: true });
         const { user } = setup();
@@ -249,17 +255,20 @@ describe("SignupPage", () => {
       }
     });
 
-    it("omits anon_session_id from the register payload when localStorage has no key", async () => {
+    it("includes a generated anon_session_id in the register payload even when localStorage had no prior key", async () => {
       // Make sure no leftover value from a previous test is around.
       localStorage.removeItem("lingua-e-anon-id");
-      const fetchSpy = vi.fn().mockResolvedValueOnce({
-        ok: true,
-        status: 201,
-        json: () => Promise.resolve({
-          access_token: "tok",
-          user: { id: "1", email: "noanon@example.com", subscription_status: "free" },
-        }),
-      });
+      const fetchSpy = vi.fn()
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 201,
+          json: () => Promise.resolve({
+            access_token: "tok",
+            user: { id: "1", email: "noanon@example.com", subscription_status: "free" },
+          }),
+        })
+        // experiments/track fire-and-forget
+        .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({}) });
       vi.stubGlobal("fetch", fetchSpy);
       mockSignIn.mockResolvedValueOnce({ error: null, ok: true });
       const { user } = setup();
@@ -272,7 +281,9 @@ describe("SignupPage", () => {
 
       await waitFor(() => expect(fetchSpy).toHaveBeenCalled());
       const body = JSON.parse(fetchSpy.mock.calls[0][1].body as string);
-      expect(body.anon_session_id).toBeUndefined();
+      // useAnonSessionId auto-generates a UUID when localStorage has no prior key
+      expect(typeof body.anon_session_id).toBe("string");
+      expect(body.anon_session_id).toMatch(/^[0-9a-f-]{36}$/);
     });
 
     it("submit button is disabled while the request is in flight", async () => {
@@ -341,7 +352,7 @@ describe("SignupPage", () => {
       }
     });
 
-    it("OAuth forms have an empty anon_session_id hidden field when localStorage has no key", async () => {
+    it("OAuth forms always have a non-empty anon_session_id hidden field (auto-generated when localStorage has no prior key)", async () => {
       localStorage.removeItem("lingua-e-anon-id");
       setup();
       await waitFor(() => {
@@ -350,7 +361,8 @@ describe("SignupPage", () => {
         );
         expect(hiddenInputs).toHaveLength(2);
         hiddenInputs.forEach((input) => {
-          expect(input.value).toBe("");
+          // useAnonSessionId auto-generates a UUID so this is always non-empty
+          expect(input.value).toMatch(/^[0-9a-f-]{36}$/);
         });
       });
     });

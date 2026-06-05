@@ -642,6 +642,9 @@ describe("finish screen", () => {
     // Mock the /complete call
     fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({}) } as Response);
 
+    // Mock the fire-and-forget /experiments/track call inside completeLesson()
+    fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({}) } as Response);
+
     render(<LessonPage />);
 
     for (let i = 0; i < total; i++) {

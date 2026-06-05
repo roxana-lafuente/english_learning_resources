@@ -36,6 +36,13 @@ vi.stubGlobal("sessionStorage", mockSessionStorage);
 beforeEach(() => {
   vi.clearAllMocks();
   mockSessionStorage.clear();
+  // Clear all cookies to prevent contamination between tests.
+  document.cookie.split("; ").forEach((c) => {
+    const key = c.split("=")[0];
+    if (key) {
+      document.cookie = `${key}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+    }
+  });
   // Default: no session, no anon id.
   mockUseSession.mockReturnValue({ data: null });
   mockUseAnonSessionId.mockReturnValue("");
@@ -71,8 +78,9 @@ describe("useExperiment", () => {
     });
   });
 
-  it("uses the cached sessionStorage value without calling fetch", async () => {
-    sessionStorageStore["experiment:cached-exp"] = "cached_variant";
+  it("uses the cached cookie value without calling fetch", async () => {
+    // The hook caches via cookie (not sessionStorage).
+    document.cookie = "exp_assign_cached-exp=cached_variant; path=/";
     mockUseSession.mockReturnValue({
       data: { accessToken: "tok123" },
     });
@@ -179,7 +187,7 @@ describe("useExperiment", () => {
     expect(body.anon_id).toBe("anon-123");
   });
 
-  it("non-2xx response does not poison sessionStorage cache", async () => {
+  it("non-2xx response does not poison the cookie cache", async () => {
     mockUseSession.mockReturnValue({
       data: { accessToken: "tok123" },
     });
@@ -193,7 +201,10 @@ describe("useExperiment", () => {
       expect(result.current.variant).toBe("control");
     });
 
-    expect(mockSessionStorage.setItem).not.toHaveBeenCalled();
-    expect(mockSessionStorage.getItem("experiment:test-exp")).toBeNull();
+    // Cookie must not have been set on a failed response.
+    const cookieValue = document.cookie
+      .split("; ")
+      .find((c) => c.startsWith("exp_assign_test-exp="));
+    expect(cookieValue).toBeUndefined();
   });
 });
