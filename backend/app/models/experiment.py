@@ -72,12 +72,13 @@ class Experiment(Base):
         "ExperimentVariant",
         back_populates="experiment",
         order_by="ExperimentVariant.created_at",
+        passive_deletes=True,
     )
     assignments: Mapped[List["ExperimentAssignment"]] = relationship(
-        "ExperimentAssignment", back_populates="experiment"
+        "ExperimentAssignment", back_populates="experiment", passive_deletes=True
     )
     events: Mapped[List["ExperimentEvent"]] = relationship(
-        "ExperimentEvent", back_populates="experiment"
+        "ExperimentEvent", back_populates="experiment", passive_deletes=True
     )
 
 
@@ -104,10 +105,10 @@ class ExperimentVariant(Base):
         "Experiment", back_populates="variants"
     )
     assignments: Mapped[List["ExperimentAssignment"]] = relationship(
-        "ExperimentAssignment", back_populates="variant"
+        "ExperimentAssignment", back_populates="variant", passive_deletes=True
     )
     events: Mapped[List["ExperimentEvent"]] = relationship(
-        "ExperimentEvent", back_populates="variant"
+        "ExperimentEvent", back_populates="variant", passive_deletes=True
     )
 
 

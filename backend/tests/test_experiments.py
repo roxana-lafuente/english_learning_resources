@@ -811,3 +811,36 @@ def test_user_context_returned_in_list_experiments(
     assert r.status_code == 200
     found = next(e for e in r.json() if e["slug"] == exp.slug)
     assert found["user_context"] == "logged_in"
+
+
+def test_delete_experiment_removes_it(admin_client: TestClient, db: Session) -> None:
+    """DELETE /admin/experiments/{slug} removes the experiment and its variants."""
+    exp = Experiment(
+        slug="to-delete",
+        name="To Delete",
+        status=ExperimentStatus.STOPPED,
+        user_context=ExperimentUserContext.ALL,
+    )
+    db.add(exp)
+    db.flush()
+    db.add(
+        ExperimentVariant(
+            experiment_id=exp.id, name="control", is_control=True, weight=100
+        )
+    )
+    db.flush()
+
+    r = admin_client.delete("/api/v1/admin/experiments/to-delete")
+    assert r.status_code == 204
+
+    r2 = admin_client.get("/api/v1/admin/experiments")
+    slugs = [e["slug"] for e in r2.json()]
+    assert "to-delete" not in slugs
+
+
+def test_delete_experiment_not_found_returns_404(
+    admin_client: TestClient,
+) -> None:
+    """DELETE /admin/experiments/{slug} returns 404 for unknown slugs."""
+    r = admin_client.delete("/api/v1/admin/experiments/does-not-exist")
+    assert r.status_code == 404
