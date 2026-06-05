@@ -1046,11 +1046,6 @@ export default function AdminAnalyticsPage() {
   const [slugManuallyEdited, setSlugManuallyEdited] = useState(false);
   const [createPrimaryMetric, setCreatePrimaryMetric] = useState("");
   const [createUserContext, setCreateUserContext] = useState<"logged_in" | "logged_out" | "all">("all");
-  type VariantRow = { name: string; weight: number; is_control: boolean };
-  const [createVariants, setCreateVariants] = useState<VariantRow[]>([
-    { name: "control", weight: 50, is_control: true },
-    { name: "variant_a", weight: 50, is_control: false },
-  ]);
   const [createError, setCreateError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -1908,10 +1903,6 @@ export default function AdminAnalyticsPage() {
                     setSlugManuallyEdited(false);
                     setCreatePrimaryMetric("");
                     setCreateUserContext("all");
-                    setCreateVariants([
-                      { name: "control", weight: 50, is_control: true },
-                      { name: "variant_a", weight: 50, is_control: false },
-                    ]);
                     setCreateError(null);
                     setCreatingExperiment(false);
                   }
@@ -2002,54 +1993,6 @@ export default function AdminAnalyticsPage() {
                       <option value="logged_out">Logged-out users only</option>
                     </select>
                   </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
-                      Variants
-                    </label>
-                    <div className="flex flex-col gap-2">
-                      {createVariants.map((variant, i) => (
-                        <div key={i} className="flex items-center gap-2">
-                          <input
-                            type="text"
-                            value={variant.name}
-                            onChange={(e) => {
-                              const next = [...createVariants];
-                              next[i] = { ...next[i], name: e.target.value };
-                              setCreateVariants(next);
-                            }}
-                            placeholder="Variant name"
-                            className="flex-1 rounded-xl border-2 border-gray-200 px-3 py-2 text-sm focus:outline-none focus:border-[rgb(255,55,1)]"
-                          />
-                          <input
-                            type="number"
-                            value={variant.weight}
-                            min={1}
-                            onChange={(e) => {
-                              const next = [...createVariants];
-                              next[i] = { ...next[i], weight: Number(e.target.value) };
-                              setCreateVariants(next);
-                            }}
-                            className="w-20 rounded-xl border-2 border-gray-200 px-3 py-2 text-sm text-center focus:outline-none focus:border-[rgb(255,55,1)]"
-                          />
-                          <label className="flex items-center gap-1 text-xs text-gray-500 cursor-pointer select-none">
-                            <input
-                              type="checkbox"
-                              checked={variant.is_control}
-                              onChange={(e) => {
-                                const next = createVariants.map((v, j) => ({
-                                  ...v,
-                                  is_control: j === i ? e.target.checked : false,
-                                }));
-                                setCreateVariants(next);
-                              }}
-                              className="rounded"
-                            />
-                            Control
-                          </label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
                   {createError && (
                     <p className="text-sm text-red-500">{createError}</p>
                   )}
@@ -2069,22 +2012,6 @@ export default function AdminAnalyticsPage() {
                         setCreatingExperiment(false);
                         return;
                       }
-                      if (createVariants.some((v) => !v.name.trim())) {
-                        setCreateError("All variant names are required.");
-                        setCreatingExperiment(false);
-                        return;
-                      }
-                      const controls = createVariants.filter((v) => v.is_control);
-                      if (controls.length !== 1) {
-                        setCreateError("Exactly one variant must be marked as control.");
-                        setCreatingExperiment(false);
-                        return;
-                      }
-                      if (createVariants.some((v) => v.weight < 1)) {
-                        setCreateError("All variant weights must be at least 1.");
-                        setCreatingExperiment(false);
-                        return;
-                      }
                       try {
                         const res = await fetch(`${apiUrl}/api/v1/admin/experiments`, {
                           method: "POST",
@@ -2097,11 +2024,10 @@ export default function AdminAnalyticsPage() {
                             name: createName,
                             primary_metric: createPrimaryMetric || undefined,
                             user_context: createUserContext,
-                            variants: createVariants.map((v) => ({
-                              name: v.name,
-                              is_control: v.is_control,
-                              weight: v.weight,
-                            })),
+                            variants: [
+                              { name: "control", is_control: true, weight: 50 },
+                              { name: "treatment", is_control: false, weight: 50 },
+                            ],
                           }),
                         });
                         if (res.status === 409) {
@@ -2120,10 +2046,6 @@ export default function AdminAnalyticsPage() {
                         setSlugManuallyEdited(false);
                         setCreatePrimaryMetric("");
                         setCreateUserContext("all");
-                        setCreateVariants([
-                          { name: "control", weight: 50, is_control: true },
-                          { name: "variant_a", weight: 50, is_control: false },
-                        ]);
                       } finally {
                         setCreatingExperiment(false);
                       }
