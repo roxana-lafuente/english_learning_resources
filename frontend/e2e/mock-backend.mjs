@@ -28,6 +28,13 @@ function readBody(req) {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Mutable experiment state (reset between tests via POST /e2e/reset)
+// ---------------------------------------------------------------------------
+let expStatus = "stopped";
+let expAssignments = { control: 0, treatment: 0 };
+let expAnonAssignments = {}; // anon_id -> variant_name
+
 const server = http.createServer(async (req, res) => {
   // Add CORS headers
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -344,6 +351,72 @@ const server = http.createServer(async (req, res) => {
     // Unknown exercise
     res.writeHead(404, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ detail: "Exercise not found" }));
+    return;
+  }
+
+  // ---------------------------------------------------------------------------
+  // A/B experiment endpoints
+  // ---------------------------------------------------------------------------
+
+  // POST /e2e/reset — reset experiment state between tests
+  if (req.method === "POST" && req.url === "/e2e/reset") {
+    expStatus = "stopped";
+    expAssignments = { control: 0, treatment: 0 };
+    expAnonAssignments = {};
+    res.writeHead(200);
+    res.end("ok");
+    return;
+  }
+
+  // POST /e2e/set-status — set experiment running/stopped
+  if (req.method === "POST" && req.url === "/e2e/set-status") {
+    const body = JSON.parse(await readBody(req));
+    expStatus = body.status;
+    res.writeHead(200);
+    res.end("ok");
+    return;
+  }
+
+  // GET /e2e/stats — return assignment counts for assertions
+  if (req.method === "GET" && req.url === "/e2e/stats") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ assignments: expAssignments }));
+    return;
+  }
+
+  // POST /api/v1/experiments/assign
+  if (req.method === "POST" && req.url === "/api/v1/experiments/assign") {
+    const body = JSON.parse(await readBody(req));
+    const { anon_id } = body;
+
+    if (expStatus !== "running") {
+      // Stopped: return control but do not record an assignment.
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ variant_name: "control" }));
+      return;
+    }
+
+    // Idempotent: return the same variant if already assigned.
+    if (expAnonAssignments[anon_id]) {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ variant_name: expAnonAssignments[anon_id] }));
+      return;
+    }
+
+    // Assign: anon_ids containing "treatment" get treatment, everything else control.
+    const variant = anon_id && anon_id.includes("treatment") ? "treatment" : "control";
+    expAnonAssignments[anon_id] = variant;
+    expAssignments[variant] = (expAssignments[variant] ?? 0) + 1;
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ variant_name: variant }));
+    return;
+  }
+
+  // POST /api/v1/experiments/event
+  if (req.method === "POST" && req.url === "/api/v1/experiments/event") {
+    res.writeHead(204);
+    res.end();
     return;
   }
 
