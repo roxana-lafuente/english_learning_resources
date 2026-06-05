@@ -95,6 +95,25 @@ function SignupPageContent() {
       return;
     }
 
+    // Fire sign_up conversion for every experiment the user was enrolled in.
+    // Must happen before signIn() because anonSessionId becomes irrelevant
+    // once the session is replaced by an authenticated one.
+    const experimentSlugs = document.cookie
+      .split("; ")
+      .filter((c) => c.startsWith("exp_assign_"))
+      .map((c) => c.split("=")[0].replace("exp_assign_", ""));
+    for (const slug of experimentSlugs) {
+      fetch(`${apiUrl}/api/v1/experiments/event`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          experiment_slug: slug,
+          event_type: "sign_up",
+          anon_id: storedAnonId,
+        }),
+      }).catch(() => {});
+    }
+
     // Account created — sign in immediately
     const result = await signIn("credentials", {
       email,
