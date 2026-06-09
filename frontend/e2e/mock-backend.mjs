@@ -95,6 +95,41 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // POST /api/v1/auth/forgot-password
+  if (req.method === "POST" && req.url === "/api/v1/auth/forgot-password") {
+    // Always 200 regardless of whether the email is registered.
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ message: "ok" }));
+    return;
+  }
+
+  // POST /api/v1/auth/reset-password
+  if (req.method === "POST" && req.url === "/api/v1/auth/reset-password") {
+    const { token, new_password } = JSON.parse(await readBody(req));
+
+    if (token === "expired-reset-token") {
+      res.writeHead(422, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ detail: "Reset link has expired." }));
+      return;
+    }
+
+    if (token !== "valid-reset-token") {
+      res.writeHead(422, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ detail: "Invalid reset link." }));
+      return;
+    }
+
+    if (!new_password || new_password.length < 8) {
+      res.writeHead(422, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ detail: [{ type: "value_error", loc: ["body", "new_password"], msg: "Password must be at least 8 characters." }] }));
+      return;
+    }
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ message: "ok" }));
+    return;
+  }
+
   // POST /api/v1/auth/register
   if (req.method === "POST" && req.url === "/api/v1/auth/register") {
     const { email, password, name } = JSON.parse(await readBody(req));
