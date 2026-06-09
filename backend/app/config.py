@@ -18,7 +18,7 @@ SYSTEMEIO_TOKEN: str = os.environ.get("SYSTEMEIO_TOKEN", "")
 SENTRY_DSN: str = os.environ.get("SENTRY_DSN", "")
 
 RESEND_API_KEY: str = os.environ.get("RESEND_API_KEY", "")
-APP_URL: str = os.environ.get("NEXT_PUBLIC_APP_URL", "http://localhost:3000")
+APP_URL: str = os.environ.get("NEXT_PUBLIC_SITE_URL", "http://localhost:3000")
 
 GA4_PROPERTY_ID: str = os.environ.get("GA4_PROPERTY_ID", "")
 GOOGLE_APPLICATION_CREDENTIALS: str = os.environ.get(
