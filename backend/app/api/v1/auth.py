@@ -1,3 +1,4 @@
+import logging
 import secrets
 from datetime import datetime, timedelta, timezone
 
@@ -22,6 +23,12 @@ from app.schemas.auth import (
 )
 from app.services.auth import create_access_token, hash_password, verify_password
 from app.services.systemeio import add_contact
+
+logger = logging.getLogger(__name__)
+
+# Set once at import time; the key never changes at runtime.
+if config.RESEND_API_KEY:
+    resend.api_key = config.RESEND_API_KEY
 
 TRIAL_DAYS = 7
 
@@ -229,18 +236,20 @@ def forgot_password(
 
     reset_url = f"{config.APP_URL}/reset-password?token={token}"
     if config.RESEND_API_KEY:
-        resend.api_key = config.RESEND_API_KEY
-        resend.Emails.send(
-            {
-                "from": "noreply@roxanalafuente.com",
-                "to": user.email,
-                "subject": "Reset your Lingua-e password",
-                "html": (
-                    f'<p>Click <a href="{reset_url}">here</a> to reset your '
-                    "password. Link expires in 1 hour.</p>"
-                ),
-            }
-        )
+        try:
+            resend.Emails.send(
+                {
+                    "from": "noreply@roxanalafuente.com",
+                    "to": user.email,
+                    "subject": "Reset your Lingua-e password",
+                    "html": (
+                        f'<p>Click <a href="{reset_url}">here</a> to reset your '
+                        "password. Link expires in 1 hour.</p>"
+                    ),
+                }
+            )
+        except Exception:
+            logger.exception("Failed to send password reset email to %s", user.email)
 
     return {"message": "ok"}
 

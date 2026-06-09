@@ -118,7 +118,7 @@ class User(Base, TimestampMixin):
 
     # Password reset (email/password users only; single-use, 1-hour expiry)
     password_reset_token: Mapped[Optional[str]] = mapped_column(
-        String(255), nullable=True
+        String(255), nullable=True, unique=True, index=True
     )
     password_reset_expires: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True

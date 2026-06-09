@@ -127,7 +127,8 @@
       "Bash(curl -sL https://lingua-e.com/sitemap.xml)",
       "Bash(mkdir -p ~/.config/lingua-e)",
       "Bash(mv /Users/rlafuente/Code/linguae-v2/lingua-e-496914-e649b97161e5.json ~/.config/lingua-e/google-indexing-key.json)",
-      "Bash(git reset:*)"
+      "Bash(git reset:*)",
+      "Bash(.venv/bin/mypy app/)"
     ]
   }
 }

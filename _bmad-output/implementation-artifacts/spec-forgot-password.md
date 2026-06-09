@@ -2,7 +2,7 @@
 title: 'Forgot Password'
 type: 'feature'
 created: '2026-06-09'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'a1729f4271293c0fe8c33685a29030e833877ea1'
 context: []
 ---

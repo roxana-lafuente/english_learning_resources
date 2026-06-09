@@ -82,5 +82,18 @@ New tab in `frontend/app/nomad/page.tsx` showing experiment list, per-variant as
 
 ---
 
+## From: forgot-password — review findings (2026-06-09)
+
+### [SECURITY] No rate limiting on `POST /forgot-password`
+Any caller can POST a valid email in a tight loop, flooding the target inbox with reset emails and running up Resend API costs. Fix: add a per-email cooldown (e.g. skip issuing a new token if one was issued in the last 60 seconds, or add IP-based rate limiting via a middleware).
+
+### [SECURITY] Token overwrite / no cooldown guard
+Each `/forgot-password` request unconditionally overwrites any existing in-flight token. An attacker who knows the target email can keep requesting resets, making every link the victim receives dead on arrival. Fix: if an unexpired token already exists, skip issuing a new one.
+
+### [SECURITY] Timing side-channel on `/forgot-password`
+The early-return path (unknown email / OAuth-only user) skips the DB write and Resend call, making it measurably faster than the password-user path. A timing-aware attacker can use this to enumerate registered emails despite the 200 response. Fix: perform a constant-time dummy operation (e.g. a discarded `secrets.token_urlsafe(32)` call) before returning on the fast path.
+
+---
+
 ### [INFRA] `fl_score >= 0` database constraint missing
 `User.fl_score` has no `CheckConstraint` preventing negative values. Pre-existing. Fix: add `CheckConstraint("fl_score >= 0", name="ck_users_fl_score_non_negative")` to the `User` model and migrate.

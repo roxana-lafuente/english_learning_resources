@@ -9,13 +9,10 @@ function ForgotPasswordContent() {
   const [email, setEmail] = useState("");
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setPending(true);
-    setError(null);
-
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
     try {
       await fetch(`${apiUrl}/api/v1/auth/forgot-password`, {
@@ -26,7 +23,8 @@ function ForgotPasswordContent() {
       // Always show success to prevent email enumeration.
       setSent(true);
     } catch {
-      setError(T.auth.errorGeneric);
+      // Network failure: still show success — never leak whether an email exists.
+      setSent(true);
     } finally {
       setPending(false);
     }
@@ -51,15 +49,6 @@ function ForgotPasswordContent() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            {error && (
-              <div
-                role="alert"
-                className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600"
-              >
-                {error}
-              </div>
-            )}
-
             <div>
               <label
                 htmlFor="email"
