@@ -1,18 +1,22 @@
 import secrets
 from datetime import datetime, timedelta, timezone
 
+import resend
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app import config
 from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.referral import Referral
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.user import OAuthProvider, SubscriptionStatus, User
 from app.schemas.auth import (
+    ForgotPasswordRequest,
     LoginRequest,
     OAuthSignInRequest,
     RegisterRequest,
+    ResetPasswordRequest,
     TokenResponse,
     UserOut,
 )
@@ -202,3 +206,71 @@ def oauth_signin(
 @router.get("/me", response_model=UserOut)
 def me(current_user: User = Depends(get_current_user)) -> UserOut:
     return UserOut.model_validate(current_user)
+
+
+@router.post("/forgot-password", status_code=status.HTTP_200_OK)
+def forgot_password(
+    request: ForgotPasswordRequest,
+    db: Session = Depends(get_db),
+) -> dict[str, str]:
+    """Send a password-reset email if the address belongs to a password user.
+
+    Always returns 200 to prevent user enumeration.
+    """
+    user = db.query(User).filter(User.email == request.email).first()
+    if user is None or not user.password_hash:
+        # Unknown email or OAuth-only user: return 200 silently.
+        return {"message": "ok"}
+
+    token = secrets.token_urlsafe(32)
+    user.password_reset_token = token
+    user.password_reset_expires = datetime.now(timezone.utc) + timedelta(hours=1)
+    db.commit()
+
+    reset_url = f"{config.APP_URL}/reset-password?token={token}"
+    if config.RESEND_API_KEY:
+        resend.api_key = config.RESEND_API_KEY
+        resend.Emails.send(
+            {
+                "from": "noreply@roxanalafuente.com",
+                "to": user.email,
+                "subject": "Reset your Lingua-e password",
+                "html": (
+                    f'<p>Click <a href="{reset_url}">here</a> to reset your '
+                    "password. Link expires in 1 hour.</p>"
+                ),
+            }
+        )
+
+    return {"message": "ok"}
+
+
+@router.post("/reset-password", status_code=status.HTTP_200_OK)
+def reset_password(
+    request: ResetPasswordRequest,
+    db: Session = Depends(get_db),
+) -> dict[str, str]:
+    """Validate a reset token and update the user's password."""
+    user = db.query(User).filter(User.password_reset_token == request.token).first()
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Invalid reset link.",
+        )
+
+    if user.password_reset_expires is None or datetime.now(timezone.utc) > (
+        user.password_reset_expires.replace(tzinfo=timezone.utc)
+        if user.password_reset_expires.tzinfo is None
+        else user.password_reset_expires
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Reset link has expired.",
+        )
+
+    user.password_hash = hash_password(request.new_password)
+    user.password_reset_token = None
+    user.password_reset_expires = None
+    db.commit()
+
+    return {"message": "ok"}

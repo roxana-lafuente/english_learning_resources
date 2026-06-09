@@ -141,6 +141,15 @@ export default function LoginPage() {
             />
           </div>
 
+          <div className="flex justify-end">
+            <Link
+              href="/forgot-password"
+              className="text-sm text-[rgb(255,55,1)] hover:underline"
+            >
+              {T.auth.forgotPasswordLink}
+            </Link>
+          </div>
+
           <button
             type="submit"
             disabled={pending}

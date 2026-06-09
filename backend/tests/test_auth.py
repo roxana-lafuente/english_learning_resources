@@ -5,6 +5,9 @@ inside endpoints uses SAVEPOINTs instead of a real commit — the outer
 transaction is rolled back after every test.
 """
 
+import secrets
+from datetime import datetime
+
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
@@ -691,6 +694,202 @@ class TestMe:
             headers={"Authorization": f"Bearer {token}"},
         )
         assert response.status_code == 401
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/auth/forgot-password
+# ---------------------------------------------------------------------------
+
+
+class TestForgotPassword:
+    def test_known_password_user_returns_200(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        _create_user(auth_db, "fp-known@example.com", password="pass1234")
+
+        response = auth_client.post(
+            "/api/v1/auth/forgot-password",
+            json={"email": "fp-known@example.com"},
+        )
+        assert response.status_code == 200
+
+    def test_unknown_email_returns_200(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/forgot-password",
+            json={"email": "nobody@example.com"},
+        )
+        assert response.status_code == 200
+
+    def test_oauth_only_user_returns_200_no_token(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        user = _create_user(
+            auth_db,
+            "fp-oauth@example.com",
+            provider=OAuthProvider.GOOGLE,
+            provider_account_id="g-fp",
+        )
+
+        response = auth_client.post(
+            "/api/v1/auth/forgot-password",
+            json={"email": "fp-oauth@example.com"},
+        )
+        assert response.status_code == 200
+        # No token should be set for OAuth-only users.
+        auth_db.refresh(user)
+        assert user.password_reset_token is None
+
+    def test_stores_reset_token_for_password_user(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        user = _create_user(auth_db, "fp-token@example.com", password="pass1234")
+
+        auth_client.post(
+            "/api/v1/auth/forgot-password",
+            json={"email": "fp-token@example.com"},
+        )
+        auth_db.refresh(user)
+        assert user.password_reset_token is not None
+        assert len(user.password_reset_token) > 10
+
+    def test_token_expiry_is_set_in_future(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        from datetime import timezone
+
+        user = _create_user(auth_db, "fp-expiry@example.com", password="pass1234")
+
+        auth_client.post(
+            "/api/v1/auth/forgot-password",
+            json={"email": "fp-expiry@example.com"},
+        )
+        auth_db.refresh(user)
+        assert user.password_reset_expires is not None
+        from datetime import datetime
+
+        now = datetime.now(timezone.utc)
+        expires = (
+            user.password_reset_expires.replace(tzinfo=timezone.utc)
+            if user.password_reset_expires.tzinfo is None
+            else user.password_reset_expires
+        )
+        assert expires > now
+
+
+# ---------------------------------------------------------------------------
+# POST /api/v1/auth/reset-password
+# ---------------------------------------------------------------------------
+
+
+class TestResetPassword:
+    def _setup_user_with_token(
+        self, auth_db: Session, email: str, password: str = "pass1234"
+    ) -> tuple[User, str]:
+        from datetime import timedelta, timezone
+
+        user = _create_user(auth_db, email, password=password)
+        token = secrets.token_urlsafe(32)
+        user.password_reset_token = token
+        user.password_reset_expires = datetime.now(timezone.utc) + timedelta(hours=1)
+        auth_db.flush()
+        return user, token
+
+    def test_valid_token_resets_password(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        user, token = self._setup_user_with_token(auth_db, "rp-valid@example.com")
+
+        response = auth_client.post(
+            "/api/v1/auth/reset-password",
+            json={"token": token, "new_password": "newpass1234"},
+        )
+        assert response.status_code == 200
+
+        auth_db.refresh(user)
+        from app.services.auth import verify_password as vp
+
+        assert vp("newpass1234", user.password_hash)  # type: ignore[arg-type]
+
+    def test_valid_token_clears_reset_fields(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        user, token = self._setup_user_with_token(auth_db, "rp-clear@example.com")
+
+        auth_client.post(
+            "/api/v1/auth/reset-password",
+            json={"token": token, "new_password": "newpass1234"},
+        )
+        auth_db.refresh(user)
+        assert user.password_reset_token is None
+        assert user.password_reset_expires is None
+
+    def test_invalid_token_returns_422(self, auth_client: TestClient) -> None:
+        response = auth_client.post(
+            "/api/v1/auth/reset-password",
+            json={"token": "garbage-token-xyz", "new_password": "newpass1234"},
+        )
+        assert response.status_code == 422
+        assert response.json()["detail"] == "Invalid reset link."
+
+    def test_expired_token_returns_422(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        from datetime import timedelta, timezone
+
+        user = _create_user(auth_db, "rp-expired@example.com", password="pass1234")
+        token = secrets.token_urlsafe(32)
+        user.password_reset_token = token
+        # Set expiry 2 hours in the past
+        user.password_reset_expires = datetime.now(timezone.utc) - timedelta(hours=2)
+        auth_db.flush()
+
+        response = auth_client.post(
+            "/api/v1/auth/reset-password",
+            json={"token": token, "new_password": "newpass1234"},
+        )
+        assert response.status_code == 422
+        assert response.json()["detail"] == "Reset link has expired."
+
+    def test_weak_password_returns_422(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        _, token = self._setup_user_with_token(auth_db, "rp-weak@example.com")
+
+        response = auth_client.post(
+            "/api/v1/auth/reset-password",
+            json={"token": token, "new_password": "abc"},
+        )
+        assert response.status_code == 422
+
+    def test_digits_only_password_returns_422(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        _, token = self._setup_user_with_token(auth_db, "rp-digits@example.com")
+
+        response = auth_client.post(
+            "/api/v1/auth/reset-password",
+            json={"token": token, "new_password": "12345678"},
+        )
+        assert response.status_code == 422
+
+    def test_token_cannot_be_reused(
+        self, auth_client: TestClient, auth_db: Session
+    ) -> None:
+        _, token = self._setup_user_with_token(auth_db, "rp-reuse@example.com")
+
+        # First use succeeds
+        r1 = auth_client.post(
+            "/api/v1/auth/reset-password",
+            json={"token": token, "new_password": "newpass1234"},
+        )
+        assert r1.status_code == 200
+
+        # Second use fails — token has been cleared
+        r2 = auth_client.post(
+            "/api/v1/auth/reset-password",
+            json={"token": token, "new_password": "anotherpass1"},
+        )
+        assert r2.status_code == 422
 
 
 # ---------------------------------------------------------------------------

@@ -116,6 +116,14 @@ class User(Base, TimestampMixin):
         UUID(as_uuid=True), nullable=True, index=True
     )
 
+    # Password reset (email/password users only; single-use, 1-hour expiry)
+    password_reset_token: Mapped[Optional[str]] = mapped_column(
+        String(255), nullable=True
+    )
+    password_reset_expires: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
     # Referral programme
     referral_code: Mapped[Optional[str]] = mapped_column(
         String(20), unique=True, nullable=True
