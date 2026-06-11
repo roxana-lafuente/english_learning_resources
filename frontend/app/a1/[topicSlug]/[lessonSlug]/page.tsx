@@ -184,7 +184,7 @@ export default async function A1LessonPage({
 
   const data = await fetchLessonData(topicSlug, lessonSlug);
 
-  if (!data) {
+  if (!data || data.exercises.length === 0) {
     notFound();
   }
 

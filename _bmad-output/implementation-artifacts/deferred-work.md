@@ -95,5 +95,18 @@ The early-return path (unknown email / OAuth-only user) skips the DB write and R
 
 ---
 
+---
+
+## From: a1-free-for-logged-in-users (2026-06-11)
+
+### [SECURITY] `list_lesson_exercises` has no premium gate
+`GET /api/v1/topics/{slug}/lessons/{lesson}/exercises` returns exercise payloads with no `is_premium` check. A free user who knows a premium lesson slug (cached URL, shared link) gets real content back with 200, bypassing the 403 on `list_lessons`. Pre-existing; not caused by this change. Fix: add the same `is_premium` guard from `list_lessons` to `list_lesson_exercises`.
+
+### [SECURITY] `complete_lesson` has no premium gate
+`POST /api/v1/topics/{slug}/lessons/{lesson}/complete` has no `is_premium` check. A free user who reaches a premium lesson can earn XP and trigger level-ups. Pre-existing. Fix: add a premium gate mirroring `list_lessons`.
+
+### [PRODUCT] `_is_level_complete` counts premium topics — free users at A2+ can never level up
+`_is_level_complete` counts all topics at the user's current level, including premium ones. A free user at A2 (or any level above A1) cannot complete the premium topics they cannot access, so they will never satisfy the 60% threshold and never level up. Pre-existing hole — the "all A1 is free" design sidesteps this for A1 users specifically, but it applies to every other level. Fix: exclude premium topics from `_is_level_complete` when the user is on a free plan, or count only non-premium topics toward the level-up threshold.
+
 ### [INFRA] `fl_score >= 0` database constraint missing
 `User.fl_score` has no `CheckConstraint` preventing negative values. Pre-existing. Fix: add `CheckConstraint("fl_score >= 0", name="ck_users_fl_score_non_negative")` to the `User` model and migrate.
