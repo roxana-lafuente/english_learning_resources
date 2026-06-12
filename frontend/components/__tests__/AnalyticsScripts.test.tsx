@@ -15,21 +15,35 @@ vi.mock("next/script", () => ({
 }));
 
 describe("AnalyticsScripts", () => {
-  it("renders no scripts when consent is null (not yet decided)", () => {
-    mockUseCookieConsent.mockReturnValue({ consent: null });
-    const { container } = render(<AnalyticsScripts />);
-    expect(container.firstChild).toBeNull();
-  });
-
-  it("renders no scripts when analytics consent is rejected", () => {
+  it("renders no scripts in non-production environment", () => {
+    // NODE_ENV is 'test' by default in Vitest
     mockUseCookieConsent.mockReturnValue({
-      consent: { version: 1, essential: true, analytics: false },
+      consent: { version: 1, essential: true, analytics: true },
     });
     const { container } = render(<AnalyticsScripts />);
     expect(container.firstChild).toBeNull();
   });
 
-  it("renders GA and Clarity scripts when analytics consent is accepted", () => {
+  it("renders no scripts when consent is null (not yet decided)", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    mockUseCookieConsent.mockReturnValue({ consent: null });
+    const { container } = render(<AnalyticsScripts />);
+    expect(container.firstChild).toBeNull();
+    vi.unstubAllEnvs();
+  });
+
+  it("renders no scripts when analytics consent is rejected", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    mockUseCookieConsent.mockReturnValue({
+      consent: { version: 1, essential: true, analytics: false },
+    });
+    const { container } = render(<AnalyticsScripts />);
+    expect(container.firstChild).toBeNull();
+    vi.unstubAllEnvs();
+  });
+
+  it("renders GA and Clarity scripts when analytics consent is accepted in production", () => {
+    vi.stubEnv("NODE_ENV", "production");
     mockUseCookieConsent.mockReturnValue({
       consent: { version: 1, essential: true, analytics: true },
     });
@@ -38,5 +52,6 @@ describe("AnalyticsScripts", () => {
     expect(scripts.length).toBe(3);
     expect(scripts.some((s) => s.dataset.id === "google-analytics")).toBe(true);
     expect(scripts.some((s) => s.dataset.id === "microsoft-clarity")).toBe(true);
+    vi.unstubAllEnvs();
   });
 });
