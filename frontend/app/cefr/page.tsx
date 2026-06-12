@@ -2,13 +2,13 @@ import CefrContent from "./CefrContent";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CEFR Levels",
+  title: "What is CEFR? English Levels A1 to C2 for Developers",
   description:
-    "Understand the CEFR language scale from A1 (Beginner) to C2 (Proficient). See the grammar, vocabulary, and developer topics covered at each level in Lingua-e.",
+    "Understand CEFR English levels from A1 to C2. See what each level means for a developer, and how to test your English level for free.",
   openGraph: {
-    title: "CEFR Levels | Lingua-e",
+    title: "What is CEFR? English Levels A1 to C2 for Developers | Lingua-e",
     description:
-      "Understand the CEFR language scale from A1 (Beginner) to C2 (Proficient). See the grammar, vocabulary, and developer topics covered at each level in Lingua-e.",
+      "Understand CEFR English levels from A1 to C2. See what each level means for a developer, and how to test your English level for free.",
   },
 };
 

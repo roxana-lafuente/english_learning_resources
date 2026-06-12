@@ -141,7 +141,7 @@ const LEVELS = [
 const content = {
   en: {
     back: "← Back",
-    title: "CEFR Levels",
+    title: "What is CEFR? English levels A1 to C2 for developers",
     intro:
       "CEFR (Common European Framework of Reference for Languages) is the international standard for measuring language ability. Every lesson in Lingua-e is mapped to a level, so you always know where you stand and what to work on next.",
     comingSoon: "Coming soon",

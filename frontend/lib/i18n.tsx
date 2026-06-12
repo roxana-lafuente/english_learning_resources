@@ -233,6 +233,15 @@ const en = {
     jobAdVocabularyTitle: "Job Ad Vocabulary Every Developer Should Know",
     jobAdVocabularyDescription:
       "The words you keep running into on LinkedIn and tech job boards: greenfield, IC, OTE, RSUs, vesting cliff, hands-on, and more. What they mean and how recruiters use them.",
+    englishForDevelopersTitle: "English for Developers: How to Practice the English You Use at Work",
+    englishForDevelopersDescription:
+      "Why generic English courses fail developers, and how to practice the 5 situations that matter most: standups, code reviews, 1:1s, incidents, and technical docs.",
+    codigosEnInglesTitle: "Coding Terms in English: The Developer's Spanish-to-English Glossary",
+    codigosEnInglesDescription:
+      "The most common dev terms in English explained for Spanish-speaking developers: PR, WIP, LGTM, deploy, staging, standup, sprint, and 15 more with usage examples.",
+    cefrForDevelopersTitle: "CEFR for Developers: Which English Level Do You Need for Your Tech Career?",
+    cefrForDevelopersDescription:
+      "Which CEFR level do you need for a remote job, an international team, or FAANG? A practical guide for software developers with a roadmap to improve.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -957,6 +966,15 @@ const es: Translations = {
     jobAdVocabularyTitle: "Vocabulario de ofertas de empleo que todo developer debería conocer",
     jobAdVocabularyDescription:
       "Las palabras que te encuentras una y otra vez en LinkedIn y portales de empleo: greenfield, IC, OTE, RSUs, vesting cliff, hands-on y más. Qué significan y cómo las usan los recruiters.",
+    englishForDevelopersTitle: "Inglés para developers: cómo practicar el inglés que usas en el trabajo",
+    englishForDevelopersDescription:
+      "Por qué los cursos de inglés genéricos no funcionan para developers y cómo practicar las 5 situaciones que más importan: standups, code reviews, 1:1s, incidentes y docs técnicos.",
+    codigosEnInglesTitle: "Códigos en inglés: glosario técnico para developers hispanohablantes",
+    codigosEnInglesDescription:
+      "Los términos de desarrollo más comunes en inglés explicados para developers hispanohablantes: PR, WIP, LGTM, deploy, staging, standup, sprint y 15 más con ejemplos de uso.",
+    cefrForDevelopersTitle: "CEFR para developers: qué nivel de inglés necesitas para tu carrera en tech",
+    cefrForDevelopersDescription:
+      "¿Qué nivel CEFR necesitas para un trabajo remoto, un equipo internacional o una empresa tipo FAANG? Guía práctica para developers con un plan de mejora.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

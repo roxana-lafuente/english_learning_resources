@@ -87,6 +87,27 @@ export default function BlogContent() {
       tag: T.blog.tagVocabulary,
       date: "2026-05-13",
     },
+    {
+      slug: "/english-for-developers",
+      title: T.blog.englishForDevelopersTitle,
+      description: T.blog.englishForDevelopersDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-09",
+    },
+    {
+      slug: "/codigos-en-ingles",
+      title: T.blog.codigosEnInglesTitle,
+      description: T.blog.codigosEnInglesDescription,
+      tag: T.blog.tagVocabulary,
+      date: "2026-06-10",
+    },
+    {
+      slug: "/cefr-for-developers",
+      title: T.blog.cefrForDevelopersTitle,
+      description: T.blog.cefrForDevelopersDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-11",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
