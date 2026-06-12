@@ -1,6 +1,6 @@
 """set_a1_topics_not_premium
 
-Revision ID: a2b3c4d5e6f7
+Revision ID: c2d3e4f5a6b8
 Revises: 7ed52b939bf2
 Create Date: 2026-06-11 00:00:00.000000
 
@@ -11,7 +11,7 @@ from typing import Sequence, Union
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision: str = "a2b3c4d5e6f7"
+revision: str = "c2d3e4f5a6b8"
 down_revision: Union[str, None] = "7ed52b939bf2"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
