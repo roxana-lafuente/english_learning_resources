@@ -61,7 +61,7 @@ const content = {
   en: {
     back: "← Back",
     eyebrow: "Developer English guide",
-    title: "Scrum Meetings in English",
+    title: "Scrum English: vocabulary for every ceremony",
     subtitle:
       "Every Scrum ceremony explained: what it is, who attends, what questions get asked, and the vocabulary you need to participate with confidence.",
     labelDuration: "Duration",

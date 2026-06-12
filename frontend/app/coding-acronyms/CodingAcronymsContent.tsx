@@ -176,7 +176,7 @@ const content = {
   en: {
     back: "← Back",
     eyebrow: "Developer English guide",
-    title: "Coding Acronyms Every Developer Should Know",
+    title: "Coding acronyms in English: LGTM, WIP, PR and more",
     subtitle:
       "A practical reference of the most common acronyms used in software teams, from code reviews to standups. Learn what they mean and how to use them naturally in English.",
     categories: [

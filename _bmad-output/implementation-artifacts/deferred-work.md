@@ -110,3 +110,13 @@ The early-return path (unknown email / OAuth-only user) skips the DB write and R
 
 ### [INFRA] `fl_score >= 0` database constraint missing
 `User.fl_score` has no `CheckConstraint` preventing negative values. Pre-existing. Fix: add `CheckConstraint("fl_score >= 0", name="ck_users_fl_score_non_negative")` to the `User` model and migrate.
+
+---
+
+## From: seo-keyword-analysis (2026-06-11)
+
+### [SEO] New blog content targeting core keywords
+Write 2–3 new blog article pages: one targeting "english for developers" / "learn english for developers" (pillar page explaining the product and linking to all topics), one targeting "codigos en ingles" / "códigos en inglés" (bilingual Spanish-language article for the target audience), and optionally one on "CEFR for developers". Each needs a new Next.js route, sitemap entry, and internal links from relevant existing pages.
+
+### [SEO] More free A1 exercises to deepen topical authority
+Expand seed data in `backend/scripts/exercises/` for A1 lessons with thin content (zero or near-zero exercises), particularly the sprint-review topic. More exercises per lesson improves content depth signals and eliminates remaining soft 404 candidates. Target: every A1 lesson has at least 5 exercises.

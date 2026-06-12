@@ -23,11 +23,11 @@ const SITE_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lingua-e: English for Software Developers",
+    default: "Lingua-e: Free English for Software Developers",
     template: "%s | Lingua-e",
   },
   description:
-    "Learn the English you actually need at work: code reviews, standups, technical writing, and more. Built for Spanish-speaking software developers.",
+    "Interactive English lessons for software developers. Practice standups, code reviews, and technical conversations. Free, no sign-up required.",
   openGraph: {
     siteName: "Lingua-e",
     type: "website",

@@ -2,13 +2,13 @@ import CodingAcronymsContent from "./CodingAcronymsContent";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Coding Acronyms Every Developer Should Know",
+  title: "Coding Acronyms in English: LGTM, WIP, PR and More",
   description:
-    "A practical reference of the most common acronyms used in software teams: WIP, LGTM, AFK, ASAP, TBD, and many more. Meanings, usage examples, and context for each.",
+    "The most common coding acronyms used in software teams: LGTM, WIP, PR, AFK, and more. Meanings, usage examples, and context for Spanish-speaking developers.",
   openGraph: {
-    title: "Coding Acronyms Every Developer Should Know | Lingua-e",
+    title: "Coding Acronyms in English: LGTM, WIP, PR and More | Lingua-e",
     description:
-      "A practical reference of the most common acronyms used in software teams: WIP, LGTM, AFK, ASAP, TBD, and many more. Meanings, usage examples, and context for each.",
+      "The most common coding acronyms used in software teams: LGTM, WIP, PR, AFK, and more. Meanings, usage examples, and context for Spanish-speaking developers.",
   },
 };
 

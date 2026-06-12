@@ -8,7 +8,7 @@ const baseUrl =
 const apiUrl =
   process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-const lastModified = new Date("2026-05-22T00:00:00.000Z");
+const lastModified = new Date("2026-06-11T00:00:00.000Z");
 
 type ChangeFreq = MetadataRoute.Sitemap[0]["changeFrequency"];
 

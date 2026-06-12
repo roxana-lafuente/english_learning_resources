@@ -13,13 +13,13 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Lingua-e: English for Software Developers",
+  title: "Lingua-e: Free English for Software Developers",
   description:
-    "Practice the English you actually use at work: code reviews, standups, technical writing, and one-on-ones. Designed for Spanish-speaking software developers.",
+    "Interactive English lessons built for software developers. Practice standups, code reviews, and technical conversations. Free, no sign-up required.",
   openGraph: {
-    title: "Lingua-e: English for Software Developers",
+    title: "Lingua-e: Free English for Software Developers",
     description:
-      "Practice the English you actually use at work: code reviews, standups, technical writing, and one-on-ones. Designed for Spanish-speaking software developers.",
+      "Interactive English lessons built for software developers. Practice standups, code reviews, and technical conversations. Free, no sign-up required.",
   },
 };
 

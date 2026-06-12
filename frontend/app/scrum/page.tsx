@@ -2,13 +2,13 @@ import ScrumContent from "./ScrumContent";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Scrum Meetings in English",
+  title: "Scrum English: Vocabulary for Every Ceremony",
   description:
-    "A practical guide to every Scrum ceremony in English: daily standup, sprint planning, sprint review, retrospective, and backlog refinement. Vocabulary, phrases, and tips for developers.",
+    "The essential Scrum vocabulary in English: daily standup, sprint planning, sprint review, and retrospective. Phrases and examples for developers.",
   openGraph: {
-    title: "Scrum Meetings in English | Lingua-e",
+    title: "Scrum English: Vocabulary for Every Ceremony | Lingua-e",
     description:
-      "A practical guide to every Scrum ceremony in English: daily standup, sprint planning, sprint review, retrospective, and backlog refinement. Vocabulary, phrases, and tips for developers.",
+      "The essential Scrum vocabulary in English: daily standup, sprint planning, sprint review, and retrospective. Phrases and examples for developers.",
   },
 };
 
