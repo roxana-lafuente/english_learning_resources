@@ -108,6 +108,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-11",
     },
+    {
+      slug: "/code-review-comments",
+      title: T.blog.codeReviewCommentsTitle,
+      description: T.blog.codeReviewCommentsDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-13",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

@@ -242,6 +242,9 @@ const en = {
     cefrForDevelopersTitle: "CEFR for Developers: Which English Level Do You Need for Your Tech Career?",
     cefrForDevelopersDescription:
       "Which CEFR level do you need for a remote job, an international team, or FAANG? A practical guide for software developers with a roadmap to improve.",
+    codeReviewCommentsTitle: "Code Review Comments in English: Orders, Suggestions, and What Blocks a Merge",
+    codeReviewCommentsDescription:
+      "How to write pull request comments that are clear and professional: the difference between orders and suggestions, blocking vs nice-to-have, and when to ask for a separate PR.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -975,6 +978,9 @@ const es: Translations = {
     cefrForDevelopersTitle: "CEFR para developers: qué nivel de inglés necesitas para tu carrera en tech",
     cefrForDevelopersDescription:
       "¿Qué nivel CEFR necesitas para un trabajo remoto, un equipo internacional o una empresa tipo FAANG? Guía práctica para developers con un plan de mejora.",
+    codeReviewCommentsTitle: "Comentarios en code reviews en inglés: órdenes, sugerencias y qué bloquea un merge",
+    codeReviewCommentsDescription:
+      "Cómo escribir comentarios en pull requests que sean claros y profesionales: la diferencia entre órdenes y sugerencias, blocking vs nice-to-have, y cuándo pedir un PR separado.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",
