@@ -129,6 +129,13 @@ export default function BlogContent() {
       tag: T.blog.tagVocabulary,
       date: "2026-06-12",
     },
+    {
+      slug: "/solid-principles",
+      title: T.blog.solidPrinciplesTitle,
+      description: T.blog.solidPrinciplesDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-15",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

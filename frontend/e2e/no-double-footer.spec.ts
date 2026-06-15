@@ -29,6 +29,7 @@ const PUBLIC_PAGES = [
   "/job-ad-vocabulary",
   "/privacy",
   "/terms",
+  "/solid-principles",
 ];
 
 // Authenticated pages that render their own footer.

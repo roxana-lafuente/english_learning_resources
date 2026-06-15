@@ -251,6 +251,9 @@ const en = {
     standupPhrasesTitle: "50 English Phrases for Your Daily Standup",
     standupPhrasesDescription:
       "A ready-to-use phrase bank for software developers: what you did yesterday, what you are doing today, what is coming up, and how to communicate blockers in English.",
+    solidPrinciplesTitle: "SOLID Principles Explained in English: A Guide for Developers",
+    solidPrinciplesDescription:
+      "What each SOLID letter stands for, what it means in plain English, and Python code examples showing the difference between SOLID and non-SOLID code.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -993,6 +996,9 @@ const es: Translations = {
     standupPhrasesTitle: "50 frases en inglés para tu daily standup",
     standupPhrasesDescription:
       "Un banco de frases listas para usar para developers: lo que hiciste ayer, lo que harás hoy, lo que viene después y cómo comunicar blockers en inglés.",
+    solidPrinciplesTitle: "Principios SOLID explicados en inglés: guía para developers",
+    solidPrinciplesDescription:
+      "Qué significa cada letra de SOLID, cómo explicarlo en inglés sencillo y ejemplos de código Python que muestran la diferencia entre código SOLID y no SOLID.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",
