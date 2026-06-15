@@ -122,6 +122,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-14",
     },
+    {
+      slug: "/standup-phrases",
+      title: T.blog.standupPhrasesTitle,
+      description: T.blog.standupPhrasesDescription,
+      tag: T.blog.tagVocabulary,
+      date: "2026-06-12",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

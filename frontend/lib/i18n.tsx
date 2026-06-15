@@ -248,6 +248,9 @@ const en = {
     emailsInEnglishTitle: "Writing Professional Emails in English: A Guide for Software Developers",
     emailsInEnglishDescription:
       "How to write work emails in English that are clear, polite, and professional: access requests, follow-ups, bug reports to stakeholders, escalations, and what to avoid.",
+    standupPhrasesTitle: "50 English Phrases for Your Daily Standup",
+    standupPhrasesDescription:
+      "A ready-to-use phrase bank for software developers: what you did yesterday, what you are doing today, what is coming up, and how to communicate blockers in English.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -987,6 +990,9 @@ const es: Translations = {
     emailsInEnglishTitle: "Cómo escribir emails profesionales en inglés: guía para developers",
     emailsInEnglishDescription:
       "Cómo escribir emails de trabajo en inglés que sean claros, educados y profesionales: solicitudes de acceso, seguimientos, bugs para stakeholders, escalaciones y qué evitar.",
+    standupPhrasesTitle: "50 frases en inglés para tu daily standup",
+    standupPhrasesDescription:
+      "Un banco de frases listas para usar para developers: lo que hiciste ayer, lo que harás hoy, lo que viene después y cómo comunicar blockers en inglés.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",
