@@ -245,6 +245,9 @@ const en = {
     codeReviewCommentsTitle: "Code Review Comments in English: Orders, Suggestions, and What Blocks a Merge",
     codeReviewCommentsDescription:
       "How to write pull request comments that are clear and professional: the difference between orders and suggestions, blocking vs nice-to-have, and when to ask for a separate PR.",
+    emailsInEnglishTitle: "Writing Professional Emails in English: A Guide for Software Developers",
+    emailsInEnglishDescription:
+      "How to write work emails in English that are clear, polite, and professional: access requests, follow-ups, bug reports to stakeholders, escalations, and what to avoid.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -981,6 +984,9 @@ const es: Translations = {
     codeReviewCommentsTitle: "Comentarios en code reviews en inglés: órdenes, sugerencias y qué bloquea un merge",
     codeReviewCommentsDescription:
       "Cómo escribir comentarios en pull requests que sean claros y profesionales: la diferencia entre órdenes y sugerencias, blocking vs nice-to-have, y cuándo pedir un PR separado.",
+    emailsInEnglishTitle: "Cómo escribir emails profesionales en inglés: guía para developers",
+    emailsInEnglishDescription:
+      "Cómo escribir emails de trabajo en inglés que sean claros, educados y profesionales: solicitudes de acceso, seguimientos, bugs para stakeholders, escalaciones y qué evitar.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

@@ -115,6 +115,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-13",
     },
+    {
+      slug: "/emails-in-english",
+      title: T.blog.emailsInEnglishTitle,
+      description: T.blog.emailsInEnglishDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-14",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
