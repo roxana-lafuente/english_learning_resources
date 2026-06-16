@@ -136,6 +136,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-15",
     },
+    {
+      slug: "/ingles-para-programadores",
+      title: T.blog.inglesProgramadoresTitle,
+      description: T.blog.inglesProgramadoresDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-16",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

@@ -30,6 +30,7 @@ const PUBLIC_PAGES = [
   "/privacy",
   "/terms",
   "/solid-principles",
+  "/ingles-para-programadores",
 ];
 
 // Authenticated pages that render their own footer.

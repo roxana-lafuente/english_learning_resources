@@ -254,6 +254,9 @@ const en = {
     solidPrinciplesTitle: "SOLID Principles Explained in English: A Guide for Developers",
     solidPrinciplesDescription:
       "What each SOLID letter stands for, what it means in plain English, and Python code examples showing the difference between SOLID and non-SOLID code.",
+    inglesProgramadoresTitle: "English for Programmers: The Complete Guide to Working at International Companies",
+    inglesProgramadoresDescription:
+      "Everything you need to use English confidently as a developer: daily standups, pull requests, emails, technical interviews, and the vocabulary that actually comes up at work.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -999,6 +1002,9 @@ const es: Translations = {
     solidPrinciplesTitle: "Principios SOLID explicados en inglés: guía para developers",
     solidPrinciplesDescription:
       "Qué significa cada letra de SOLID, cómo explicarlo en inglés sencillo y ejemplos de código Python que muestran la diferencia entre código SOLID y no SOLID.",
+    inglesProgramadoresTitle: "Inglés para Programadores: La Guía Completa para Trabajar en Empresas Internacionales",
+    inglesProgramadoresDescription:
+      "Todo lo que necesitas para usar el inglés con confianza como developer: standups, pull requests, emails, entrevistas técnicas y el vocabulario que realmente aparece en el trabajo.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",
