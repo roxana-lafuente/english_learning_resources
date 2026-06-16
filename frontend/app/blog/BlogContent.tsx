@@ -143,6 +143,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-16",
     },
+    {
+      slug: "/como-explicar-un-bug",
+      title: T.blog.comoExplicarUnBugTitle,
+      description: T.blog.comoExplicarUnBugDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-05-20",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

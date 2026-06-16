@@ -257,6 +257,9 @@ const en = {
     inglesProgramadoresTitle: "English for Programmers: The Complete Guide to Working at International Companies",
     inglesProgramadoresDescription:
       "Everything you need to use English confidently as a developer: daily standups, pull requests, emails, technical interviews, and the vocabulary that actually comes up at work.",
+    comoExplicarUnBugTitle: "How to Explain a Bug in English",
+    comoExplicarUnBugDescription:
+      "The vocabulary and phrases you need to explain bugs clearly in standups, Jira tickets, Slack, and to non-technical people. With a full ticket template and a vocabulary table.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -1005,6 +1008,9 @@ const es: Translations = {
     inglesProgramadoresTitle: "Inglés para Programadores: La Guía Completa para Trabajar en Empresas Internacionales",
     inglesProgramadoresDescription:
       "Todo lo que necesitas para usar el inglés con confianza como developer: standups, pull requests, emails, entrevistas técnicas y el vocabulario que realmente aparece en el trabajo.",
+    comoExplicarUnBugTitle: "Cómo Explicar un Bug en Inglés",
+    comoExplicarUnBugDescription:
+      "El vocabulario y las frases que necesitas para explicar bugs con claridad en standups, tickets de Jira, Slack y a personas no técnicas. Con plantilla de ticket completa y tabla de vocabulario.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",
