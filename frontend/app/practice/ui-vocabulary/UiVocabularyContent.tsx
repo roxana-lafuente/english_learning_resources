@@ -28,18 +28,20 @@ interface Part {
 
 const BOX_W = 120;
 const BOX_H = 28;
-const SVG_W = 700;
+// SVG is wider than the browser mockup so label boxes sit in the margins
+// Browser occupies x=140..840 (700 wide); labels live at x=5..125 (left) and x=850..970 (right)
+const SVG_W = 975;
 const SVG_H = 500;
 
 const PARTS: Part[] = [
-  { id: "search",   cx: 500, cy: 52,  lx: 565, ly: 38,  side: "right" },
-  { id: "tab",      cx: 195, cy: 110, lx: 5,   ly: 88,  side: "left"  },
-  { id: "label",    cx: 175, cy: 172, lx: 5,   ly: 155, side: "left"  },
-  { id: "input",    cx: 390, cy: 172, lx: 565, ly: 155, side: "right" },
-  { id: "dropdown", cx: 390, cy: 228, lx: 565, ly: 212, side: "right" },
-  { id: "checkbox", cx: 168, cy: 282, lx: 5,   ly: 265, side: "left"  },
-  { id: "sidebar",  cx: 65,  cy: 320, lx: 5,   ly: 325, side: "left"  },
-  { id: "button",   cx: 340, cy: 435, lx: 565, ly: 420, side: "right" },
+  { id: "search",   cx: 640, cy: 52,  lx: 850, ly: 38,  side: "right" },
+  { id: "tab",      cx: 335, cy: 110, lx: 5,   ly: 88,  side: "left"  },
+  { id: "label",    cx: 315, cy: 172, lx: 5,   ly: 155, side: "left"  },
+  { id: "input",    cx: 530, cy: 172, lx: 850, ly: 155, side: "right" },
+  { id: "dropdown", cx: 530, cy: 228, lx: 850, ly: 212, side: "right" },
+  { id: "checkbox", cx: 308, cy: 282, lx: 5,   ly: 265, side: "left"  },
+  { id: "sidebar",  cx: 205, cy: 320, lx: 5,   ly: 325, side: "left"  },
+  { id: "button",   cx: 480, cy: 437, lx: 850, ly: 420, side: "right" },
 ];
 
 const WORDS_EN: Record<PartId, string> = {
@@ -158,98 +160,93 @@ export default function UiVocabularyContent() {
           <div className="relative w-full" style={{ aspectRatio: `${SVG_W} / ${SVG_H}` }}>
             <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} className="absolute inset-0 w-full h-full" aria-hidden="true">
 
-              {/* ── Browser chrome (y=0–35) ── */}
-              <rect x="0" y="0" width="700" height="35" rx="0" fill="#e8eaed" />
-              {/* Traffic lights */}
-              <circle cx="14" cy="17" r="5" fill="#ff5f57" />
-              <circle cx="28" cy="17" r="5" fill="#febc2e" />
-              <circle cx="42" cy="17" r="5" fill="#28c840" />
-              {/* Address bar */}
-              <rect x="75" y="9" width="500" height="17" rx="8" fill="white" stroke="#d1d5db" strokeWidth="0.5" />
-              <text x="99" y="21" fontFamily="system-ui,sans-serif" fontSize="7.5" fill="#5f6368">🔒  app.example.com/dashboard</text>
+              {/* ── Browser mockup — shifted 140px right so labels fit in margins ── */}
+              <g transform="translate(140, 0)">
 
-              {/* ── App navbar (y=35–70) ── */}
-              <rect x="0" y="35" width="700" height="35" fill="#1e293b" />
-              <text x="20" y="57" fontFamily="system-ui,sans-serif" fontSize="12" fontWeight="700" fill="white">AppName</text>
-              {/* Nav links */}
-              <text x="300" y="57" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8" textAnchor="middle">Home</text>
-              <text x="350" y="57" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8" textAnchor="middle">Projects</text>
-              <text x="400" y="57" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8" textAnchor="middle">Team</text>
-              {/* Search bar */}
-              <rect x="430" y="45" width="160" height="18" rx="9" fill="#334155" stroke="#475569" strokeWidth="0.5" />
-              <circle cx="444" cy="54" r="4" fill="none" stroke="#64748b" strokeWidth="1.2" />
-              <line x1="447" y1="57" x2="450" y2="60" stroke="#64748b" strokeWidth="1.2" />
-              <text x="452" y="57" fontFamily="system-ui,sans-serif" fontSize="8" fill="#64748b">Search...</text>
-              {/* Avatar */}
-              <circle cx="685" cy="52" r="11" fill="#475569" />
-              <text x="685" y="56" fontFamily="system-ui,sans-serif" fontSize="7" fill="white" textAnchor="middle">RG</text>
+                {/* Browser chrome (y=0–35) */}
+                <rect x="0" y="0" width="700" height="35" fill="#e8eaed" />
+                <circle cx="14" cy="17" r="5" fill="#ff5f57" />
+                <circle cx="28" cy="17" r="5" fill="#febc2e" />
+                <circle cx="42" cy="17" r="5" fill="#28c840" />
+                <rect x="75" y="9" width="500" height="17" rx="8" fill="white" stroke="#d1d5db" strokeWidth="0.5" />
+                <text x="99" y="21" fontFamily="system-ui,sans-serif" fontSize="7.5" fill="#5f6368">🔒  app.example.com/dashboard</text>
 
-              {/* ── Left sidebar (x=0–130, y=70–500) ── */}
-              <rect x="0" y="70" width="130" height="430" fill="#f8fafc" />
-              <line x1="130" y1="70" x2="130" y2="500" stroke="#e2e8f0" strokeWidth="1" />
-              {/* Active item: Dashboard */}
-              <rect x="8" y="83" width="114" height="26" rx="4" fill="#eff6ff" />
-              <rect x="14" y="89" width="14" height="14" rx="2" fill="#3b82f6" />
-              <text x="34" y="100" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#1d4ed8" fontWeight="600">Dashboard</text>
-              {/* Other sidebar items */}
-              <rect x="14" y="112" width="14" height="14" rx="2" fill="#cbd5e1" />
-              <text x="34" y="123" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#64748b">Analytics</text>
-              <rect x="14" y="140" width="14" height="14" rx="2" fill="#cbd5e1" />
-              <text x="34" y="151" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#64748b">Projects</text>
-              <rect x="14" y="168" width="14" height="14" rx="2" fill="#cbd5e1" />
-              <text x="34" y="179" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#64748b">Team</text>
-              <rect x="14" y="196" width="14" height="14" rx="2" fill="#cbd5e1" />
-              <text x="34" y="207" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#64748b">Settings</text>
+                {/* App navbar (y=35–70) */}
+                <rect x="0" y="35" width="700" height="35" fill="#1e293b" />
+                <text x="20" y="57" fontFamily="system-ui,sans-serif" fontSize="12" fontWeight="700" fill="white">AppName</text>
+                <text x="300" y="57" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8" textAnchor="middle">Home</text>
+                <text x="350" y="57" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8" textAnchor="middle">Projects</text>
+                <text x="400" y="57" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8" textAnchor="middle">Team</text>
+                {/* Search bar */}
+                <rect x="430" y="45" width="160" height="18" rx="9" fill="#334155" stroke="#475569" strokeWidth="0.5" />
+                <circle cx="444" cy="54" r="4" fill="none" stroke="#64748b" strokeWidth="1.2" />
+                <line x1="447" y1="57" x2="450" y2="60" stroke="#64748b" strokeWidth="1.2" />
+                <text x="452" y="57" fontFamily="system-ui,sans-serif" fontSize="8" fill="#64748b">Search...</text>
+                {/* Avatar */}
+                <circle cx="685" cy="52" r="11" fill="#475569" />
+                <text x="685" y="56" fontFamily="system-ui,sans-serif" fontSize="7" fill="white" textAnchor="middle">RG</text>
 
-              {/* ── Tab bar (x=130–700, y=70–105) ── */}
-              <rect x="130" y="70" width="570" height="35" fill="white" />
-              <line x1="130" y1="105" x2="700" y2="105" stroke="#e2e8f0" strokeWidth="1" />
-              {/* Tab 1 active */}
-              <rect x="138" y="78" width="72" height="27" rx="4" fill="white" />
-              <line x1="138" y1="104" x2="210" y2="104" stroke="#3b82f6" strokeWidth="2" />
-              <text x="174" y="95" fontFamily="system-ui,sans-serif" fontSize="9" fill="#1e293b" fontWeight="600" textAnchor="middle">Profile</text>
-              {/* Other tabs */}
-              <text x="248" y="95" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8">Settings</text>
-              <text x="310" y="95" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8">Billing</text>
-              <text x="368" y="95" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8">Security</text>
+                {/* Left sidebar (x=0–130, y=70–500) */}
+                <rect x="0" y="70" width="130" height="430" fill="#f8fafc" />
+                <line x1="130" y1="70" x2="130" y2="500" stroke="#e2e8f0" strokeWidth="1" />
+                <rect x="8" y="83" width="114" height="26" rx="4" fill="#eff6ff" />
+                <rect x="14" y="89" width="14" height="14" rx="2" fill="#3b82f6" />
+                <text x="34" y="100" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#1d4ed8" fontWeight="600">Dashboard</text>
+                <rect x="14" y="112" width="14" height="14" rx="2" fill="#cbd5e1" />
+                <text x="34" y="123" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#64748b">Analytics</text>
+                <rect x="14" y="140" width="14" height="14" rx="2" fill="#cbd5e1" />
+                <text x="34" y="151" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#64748b">Projects</text>
+                <rect x="14" y="168" width="14" height="14" rx="2" fill="#cbd5e1" />
+                <text x="34" y="179" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#64748b">Team</text>
+                <rect x="14" y="196" width="14" height="14" rx="2" fill="#cbd5e1" />
+                <text x="34" y="207" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#64748b">Settings</text>
 
-              {/* ── Main content area (x=130–700, y=105–500) ── */}
-              <rect x="130" y="105" width="570" height="395" fill="white" />
-              {/* Section heading */}
-              <text x="160" y="140" fontFamily="system-ui,sans-serif" fontSize="13" fontWeight="700" fill="#0f172a">Edit Profile</text>
-              <text x="160" y="156" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#64748b">Update your personal details.</text>
+                {/* Tab bar (x=130–700, y=70–105) */}
+                <rect x="130" y="70" width="570" height="35" fill="white" />
+                <line x1="130" y1="105" x2="700" y2="105" stroke="#e2e8f0" strokeWidth="1" />
+                <rect x="138" y="78" width="72" height="27" rx="4" fill="white" />
+                <line x1="138" y1="104" x2="210" y2="104" stroke="#3b82f6" strokeWidth="2" />
+                <text x="174" y="95" fontFamily="system-ui,sans-serif" fontSize="9" fill="#1e293b" fontWeight="600" textAnchor="middle">Profile</text>
+                <text x="248" y="95" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8">Settings</text>
+                <text x="310" y="95" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8">Billing</text>
+                <text x="368" y="95" fontFamily="system-ui,sans-serif" fontSize="9" fill="#94a3b8">Security</text>
 
-              {/* Row 1: Label + Input (Full name) */}
-              <text x="160" y="176" fontFamily="system-ui,sans-serif" fontSize="9" fontWeight="600" fill="#374151">Full name</text>
-              <rect x="278" y="162" width="220" height="25" rx="5" fill="white" stroke="#d1d5db" strokeWidth="1" />
-              <text x="288" y="178" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#9ca3af">Jane Smith</text>
+                {/* Main content area (x=130–700, y=105–500) */}
+                <rect x="130" y="105" width="570" height="395" fill="white" />
+                <text x="160" y="140" fontFamily="system-ui,sans-serif" fontSize="13" fontWeight="700" fill="#0f172a">Edit Profile</text>
+                <text x="160" y="156" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#64748b">Update your personal details.</text>
 
-              {/* Row 2: Label + Dropdown (Country) */}
-              <text x="160" y="231" fontFamily="system-ui,sans-serif" fontSize="9" fontWeight="600" fill="#374151">Country</text>
-              <rect x="278" y="218" width="220" height="25" rx="5" fill="white" stroke="#d1d5db" strokeWidth="1" />
-              <text x="288" y="234" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#374151">Spain</text>
-              {/* Dropdown chevron */}
-              <path d="M 486 228 L 491 233 L 496 228" fill="none" stroke="#9ca3af" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                {/* Row 1: Label + Input */}
+                <text x="160" y="176" fontFamily="system-ui,sans-serif" fontSize="9" fontWeight="600" fill="#374151">Full name</text>
+                <rect x="278" y="162" width="220" height="25" rx="5" fill="white" stroke="#d1d5db" strokeWidth="1" />
+                <text x="288" y="178" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#9ca3af">Jane Smith</text>
 
-              {/* Row 3: Checkbox + text */}
-              <rect x="160" y="272" width="14" height="14" rx="3" fill="#3b82f6" stroke="#3b82f6" strokeWidth="1" />
-              {/* Checkmark */}
-              <path d="M 163 279 L 166 282 L 171 276" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              <text x="182" y="282" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#374151">Receive email notifications</text>
+                {/* Row 2: Label + Dropdown */}
+                <text x="160" y="231" fontFamily="system-ui,sans-serif" fontSize="9" fontWeight="600" fill="#374151">Country</text>
+                <rect x="278" y="218" width="220" height="25" rx="5" fill="white" stroke="#d1d5db" strokeWidth="1" />
+                <text x="288" y="234" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#374151">Spain</text>
+                <path d="M 486 228 L 491 233 L 496 228" fill="none" stroke="#9ca3af" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
 
-              {/* Divider */}
-              <line x1="160" y1="315" x2="560" y2="315" stroke="#f1f5f9" strokeWidth="1" />
+                {/* Row 3: Checkbox */}
+                <rect x="160" y="272" width="14" height="14" rx="3" fill="#3b82f6" stroke="#3b82f6" strokeWidth="1" />
+                <path d="M 163 279 L 166 282 L 171 276" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <text x="182" y="282" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#374151">Receive email notifications</text>
 
-              {/* Row 4: Label + Input (Job title) */}
-              <text x="160" y="341" fontFamily="system-ui,sans-serif" fontSize="9" fontWeight="600" fill="#374151">Job title</text>
-              <rect x="278" y="328" width="220" height="25" rx="5" fill="white" stroke="#d1d5db" strokeWidth="1" />
-              <text x="288" y="343" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#9ca3af">Software Engineer</text>
+                {/* Divider */}
+                <line x1="160" y1="315" x2="560" y2="315" stroke="#f1f5f9" strokeWidth="1" />
 
-              {/* Button */}
-              <rect x="278" y="423" width="120" height="28" rx="6" fill="#3b82f6" />
-              <text x="338" y="441" fontFamily="system-ui,sans-serif" fontSize="9" fontWeight="600" fill="white" textAnchor="middle">Save changes</text>
+                {/* Row 4: Label + Input */}
+                <text x="160" y="341" fontFamily="system-ui,sans-serif" fontSize="9" fontWeight="600" fill="#374151">Job title</text>
+                <rect x="278" y="328" width="220" height="25" rx="5" fill="white" stroke="#d1d5db" strokeWidth="1" />
+                <text x="288" y="343" fontFamily="system-ui,sans-serif" fontSize="8.5" fill="#9ca3af">Software Engineer</text>
 
-              {/* ── Connector lines (label box to dot) ── */}
+                {/* Button */}
+                <rect x="278" y="423" width="120" height="28" rx="6" fill="#3b82f6" />
+                <text x="338" y="441" fontFamily="system-ui,sans-serif" fontSize="9" fontWeight="600" fill="white" textAnchor="middle">Save changes</text>
+
+              </g>{/* end translate group */}
+
+              {/* ── Connector lines (label box edge → dot) ── */}
               {PARTS.map((part) => {
                 const lineX = part.side === "right" ? part.lx : part.lx + BOX_W;
                 const lineY = part.ly + BOX_H / 2;
