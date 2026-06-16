@@ -8,7 +8,7 @@ const baseUrl =
 const apiUrl =
   process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-const lastModified = new Date("2026-06-11T00:00:00.000Z");
+const lastModified = new Date("2026-06-16T00:00:00.000Z");
 
 type ChangeFreq = MetadataRoute.Sitemap[0]["changeFrequency"];
 
@@ -100,6 +100,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/english-for-developers", "monthly", 0.8],
     ["/codigos-en-ingles", "monthly", 0.8],
     ["/cefr-for-developers", "monthly", 0.8],
+    ["/code-review-comments", "monthly", 0.8],
+    ["/emails-in-english", "monthly", 0.8],
+    ["/standup-phrases", "monthly", 0.8],
+    ["/solid-principles", "monthly", 0.8],
+    ["/ingles-para-programadores", "monthly", 0.9],
+    ["/como-explicar-un-bug", "monthly", 0.8],
 
     // Practice hubs (TENSE_ORDER lives in app/practice/verb-tenses/data.ts;
     // keep this list in sync with it).

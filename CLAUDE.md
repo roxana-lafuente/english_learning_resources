@@ -178,6 +178,31 @@ For A1 lessons, the learner only knows the words explicitly listed in the lesson
 
 ---
 
+## Adding a blog article
+
+Blog articles live at top-level routes (e.g. `/code-review-comments`), not under `/blog/`. Every new article requires updating **four places** — do not skip any:
+
+1. `frontend/app/<slug>/page.tsx` — page shell with SEO `metadata` and JSON-LD schemas (Article + BreadcrumbList).
+2. `frontend/app/<slug>/<SlugName>Content.tsx` — the bilingual `content` object (`en` + `es`) with the full article text. The title and description are defined **here** (as `content.en.title` etc.) AND again in i18n.tsx — both must stay in sync.
+3. `frontend/lib/i18n.tsx` — add `<slugCamelCase>Title` and `<slugCamelCase>Description` in **both** the `en` and `es` `blog` blocks. These power the blog listing card.
+4. `frontend/app/blog/BlogContent.tsx` — add an entry to the `POSTS` array with `slug`, `title: T.blog.<key>Title`, `description: T.blog.<key>Description`, `tag`, and `date`.
+5. `frontend/app/sitemap.ts` — add `["/<slug>", "monthly", 0.8]` and update `lastModified`.
+6. `frontend/app/providers.tsx` — add `"/<slug>"` to the `PUBLIC_FOOTER_PATHS` array. **This is the double-footer bug**: authenticated users see two footers if this is missing, because `AppShell` renders a Footer for any path not in this list, and the article's `Content.tsx` already renders its own Footer.
+
+The title/description duplication between `Content.tsx` and `i18n.tsx` is intentional: `i18n.tsx` drives the blog listing, `Content.tsx` drives the article page itself.
+
+---
+
+## Double-footer bug (read this before creating any new page)
+
+`AppShell` in `frontend/app/providers.tsx` renders a `<Footer />` for **every authenticated user on every route**, EXCEPT routes listed in `PUBLIC_FOOTER_PATHS`. Public pages (blog articles, landing pages, etc.) render their own `<Footer />` inside their `Content.tsx`. If the route is missing from `PUBLIC_FOOTER_PATHS`, authenticated users see two footers.
+
+**The rule:** any page whose `Content.tsx` renders `<Footer />` must be in `PUBLIC_FOOTER_PATHS`.
+
+Whenever you create a new page that includes `<Footer />` in its component tree, add its path to `PUBLIC_FOOTER_PATHS` in `frontend/app/providers.tsx` immediately. Do not wait until it is reported as a bug.
+
+---
+
 ## Copy and content
 
 - Never use em dashes (—) in any user-facing text. Replace with a colon, comma, or reword the sentence.

@@ -108,6 +108,48 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-11",
     },
+    {
+      slug: "/code-review-comments",
+      title: T.blog.codeReviewCommentsTitle,
+      description: T.blog.codeReviewCommentsDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-13",
+    },
+    {
+      slug: "/emails-in-english",
+      title: T.blog.emailsInEnglishTitle,
+      description: T.blog.emailsInEnglishDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-14",
+    },
+    {
+      slug: "/standup-phrases",
+      title: T.blog.standupPhrasesTitle,
+      description: T.blog.standupPhrasesDescription,
+      tag: T.blog.tagVocabulary,
+      date: "2026-06-12",
+    },
+    {
+      slug: "/solid-principles",
+      title: T.blog.solidPrinciplesTitle,
+      description: T.blog.solidPrinciplesDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-15",
+    },
+    {
+      slug: "/ingles-para-programadores",
+      title: T.blog.inglesProgramadoresTitle,
+      description: T.blog.inglesProgramadoresDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-16",
+    },
+    {
+      slug: "/como-explicar-un-bug",
+      title: T.blog.comoExplicarUnBugTitle,
+      description: T.blog.comoExplicarUnBugDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-05-20",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

@@ -242,6 +242,24 @@ const en = {
     cefrForDevelopersTitle: "CEFR for Developers: Which English Level Do You Need for Your Tech Career?",
     cefrForDevelopersDescription:
       "Which CEFR level do you need for a remote job, an international team, or FAANG? A practical guide for software developers with a roadmap to improve.",
+    codeReviewCommentsTitle: "Code Review Comments in English: Orders, Suggestions, and What Blocks a Merge",
+    codeReviewCommentsDescription:
+      "How to write pull request comments that are clear and professional: the difference between orders and suggestions, blocking vs nice-to-have, and when to ask for a separate PR.",
+    emailsInEnglishTitle: "Writing Professional Emails in English: A Guide for Software Developers",
+    emailsInEnglishDescription:
+      "How to write work emails in English that are clear, polite, and professional: access requests, follow-ups, bug reports to stakeholders, escalations, and what to avoid.",
+    standupPhrasesTitle: "50 English Phrases for Your Daily Standup",
+    standupPhrasesDescription:
+      "A ready-to-use phrase bank for software developers: what you did yesterday, what you are doing today, what is coming up, and how to communicate blockers in English.",
+    solidPrinciplesTitle: "SOLID Principles Explained in English: A Guide for Developers",
+    solidPrinciplesDescription:
+      "What each SOLID letter stands for, what it means in plain English, and Python code examples showing the difference between SOLID and non-SOLID code.",
+    inglesProgramadoresTitle: "English for Programmers: The Complete Guide to Working at International Companies",
+    inglesProgramadoresDescription:
+      "Everything you need to use English confidently as a developer: daily standups, pull requests, emails, technical interviews, and the vocabulary that actually comes up at work.",
+    comoExplicarUnBugTitle: "How to Explain a Bug in English",
+    comoExplicarUnBugDescription:
+      "The vocabulary and phrases you need to explain bugs clearly in standups, Jira tickets, Slack, and to non-technical people. With a full ticket template and a vocabulary table.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -975,6 +993,24 @@ const es: Translations = {
     cefrForDevelopersTitle: "CEFR para developers: qué nivel de inglés necesitas para tu carrera en tech",
     cefrForDevelopersDescription:
       "¿Qué nivel CEFR necesitas para un trabajo remoto, un equipo internacional o una empresa tipo FAANG? Guía práctica para developers con un plan de mejora.",
+    codeReviewCommentsTitle: "Comentarios en code reviews en inglés: órdenes, sugerencias y qué bloquea un merge",
+    codeReviewCommentsDescription:
+      "Cómo escribir comentarios en pull requests que sean claros y profesionales: la diferencia entre órdenes y sugerencias, blocking vs nice-to-have, y cuándo pedir un PR separado.",
+    emailsInEnglishTitle: "Cómo escribir emails profesionales en inglés: guía para developers",
+    emailsInEnglishDescription:
+      "Cómo escribir emails de trabajo en inglés que sean claros, educados y profesionales: solicitudes de acceso, seguimientos, bugs para stakeholders, escalaciones y qué evitar.",
+    standupPhrasesTitle: "50 frases en inglés para tu daily standup",
+    standupPhrasesDescription:
+      "Un banco de frases listas para usar para developers: lo que hiciste ayer, lo que harás hoy, lo que viene después y cómo comunicar blockers en inglés.",
+    solidPrinciplesTitle: "Principios SOLID explicados en inglés: guía para developers",
+    solidPrinciplesDescription:
+      "Qué significa cada letra de SOLID, cómo explicarlo en inglés sencillo y ejemplos de código Python que muestran la diferencia entre código SOLID y no SOLID.",
+    inglesProgramadoresTitle: "Inglés para Programadores: La Guía Completa para Trabajar en Empresas Internacionales",
+    inglesProgramadoresDescription:
+      "Todo lo que necesitas para usar el inglés con confianza como developer: standups, pull requests, emails, entrevistas técnicas y el vocabulario que realmente aparece en el trabajo.",
+    comoExplicarUnBugTitle: "Cómo Explicar un Bug en Inglés",
+    comoExplicarUnBugDescription:
+      "El vocabulario y las frases que necesitas para explicar bugs con claridad en standups, tickets de Jira, Slack y a personas no técnicas. Con plantilla de ticket completa y tabla de vocabulario.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",
