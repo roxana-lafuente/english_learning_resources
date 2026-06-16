@@ -430,7 +430,7 @@ export default function ComputerVocabContent() {
                 return (
                   <line key={part.id}
                     x1={lineX} y1={lineY} x2={part.cx} y2={part.cy}
-                    stroke="#c8c8c8" strokeWidth="1.2" strokeDasharray="4 3"
+                    stroke="rgb(255,55,1)" strokeWidth="1.2" strokeDasharray="4 3"
                   />
                 );
               })}

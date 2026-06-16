@@ -12,7 +12,6 @@ type PartId =
   | "screen"
   | "headset"
   | "microphone"
-  | "key"
   | "keyboard"
   | "mouse"
   | "mousepad";
@@ -35,9 +34,8 @@ const PARTS: Part[] = [
   { id: "webcam",     cx: 350, cy: 18,  lx: 565, ly: 6,   side: "right" },
   { id: "screen",     cx: 350, cy: 120, lx: 565, ly: 75,  side: "right" },
   { id: "headset",    cx: 87,  cy: 295, lx: 5,   ly: 220, side: "left"  },
-  { id: "microphone", cx: 165, cy: 375, lx: 5,   ly: 275, side: "left"  },
-  { id: "key",        cx: 267, cy: 342, lx: 5,   ly: 335, side: "left"  },
-  { id: "keyboard",   cx: 345, cy: 368, lx: 565, ly: 310, side: "right" },
+  { id: "microphone", cx: 165, cy: 375, lx: 5,   ly: 420, side: "left"  },
+  { id: "keyboard",   cx: 345, cy: 368, lx: 565, ly: 278, side: "right" },
   { id: "mouse",      cx: 535, cy: 368, lx: 565, ly: 365, side: "right" },
   { id: "mousepad",   cx: 520, cy: 430, lx: 565, ly: 420, side: "right" },
 ];
@@ -47,14 +45,13 @@ const WORDS_EN: Record<PartId, string> = {
   screen:     "Screen",
   headset:    "Headset",
   microphone: "Microphone",
-  key:        "Key",
-  keyboard:   "Keyboard",
+keyboard:   "Keyboard",
   mouse:      "Mouse",
   mousepad:   "Mousepad",
 };
 
 const WORD_BANK_ORDER: PartId[] = [
-  "keyboard", "mouse", "screen", "headset", "key", "mousepad", "webcam", "microphone",
+  "keyboard", "mouse", "screen", "headset", "mousepad", "webcam", "microphone",
 ];
 
 const content = {
@@ -279,7 +276,7 @@ export default function ComputerPartsContent() {
                 return (
                   <line key={part.id}
                     x1={lineX} y1={lineY} x2={part.cx} y2={part.cy}
-                    stroke="#c8c8c8" strokeWidth="1.2" strokeDasharray="4 3"
+                    stroke="rgb(255,55,1)" strokeWidth="1.2" strokeDasharray="4 3"
                   />
                 );
               })}
