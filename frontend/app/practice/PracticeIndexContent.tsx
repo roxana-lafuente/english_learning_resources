@@ -25,6 +25,13 @@ const content = {
         tag: "Vocabulary",
         count: "30 words · 30 exercises",
       },
+      {
+        slug: "/practice/computer-parts",
+        title: "Computer Parts",
+        description: "Label the parts of a desktop computer setup: screen, keyboard, mouse, webcam, headset, microphone, and more.",
+        tag: "Vocabulary",
+        count: "8 parts · 1 exercise",
+      },
     ],
   },
   es: {
@@ -45,6 +52,13 @@ const content = {
         description: "Practica 30 palabras esenciales del mundo del desarrollo. Aprende el lenguaje de los code reviews, sprints, git y arquitectura.",
         tag: "Vocabulario",
         count: "30 palabras · 30 ejercicios",
+      },
+      {
+        slug: "/practice/computer-parts",
+        title: "Partes de la computadora",
+        description: "Etiqueta las partes de una computadora de escritorio: pantalla, teclado, mouse, webcam, auriculares, micrófono y más.",
+        tag: "Vocabulario",
+        count: "8 partes · 1 ejercicio",
       },
     ],
   },
