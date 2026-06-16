@@ -263,6 +263,9 @@ const en = {
     oneOnOneEnInglesTitle: "How to Talk to Your Manager in English in 1-on-1s",
     oneOnOneEnInglesDescription:
       "Phrases and strategies for developers to make the most of their 1-on-1 meetings in English: status updates, asking for feedback, discussing blockers, and asking for a promotion.",
+    duolingoInglesTecnicoTitle: "Why Duolingo Is Not Improving Your Technical English",
+    duolingoInglesTecnicoDescription:
+      "Duolingo is good for beginners, but it does not teach the English you need as a developer. Learn why and what to do instead to actually improve your technical English.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -1017,6 +1020,9 @@ const es: Translations = {
     oneOnOneEnInglesTitle: "Cómo Hablar con tu Manager en Inglés en las 1-1",
     oneOnOneEnInglesDescription:
       "Frases y estrategias para developers hispanohablantes: cómo dar un update, pedir feedback, hablar de bloqueos y pedir una promoción en inglés.",
+    duolingoInglesTecnicoTitle: "Por Qué Duolingo No Está Mejorando Tu Inglés Técnico",
+    duolingoInglesTecnicoDescription:
+      "Duolingo es bueno para principiantes, pero no enseña el inglés que necesitas como developer. Descubre por qué y qué hacer en cambio para mejorar tu inglés técnico de verdad.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

@@ -157,6 +157,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-16",
     },
+    {
+      slug: "/duolingo-ingles-tecnico",
+      title: T.blog.duolingoInglesTecnicoTitle,
+      description: T.blog.duolingoInglesTecnicoDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-17",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

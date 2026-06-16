@@ -107,6 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/ingles-para-programadores", "monthly", 0.9],
     ["/como-explicar-un-bug", "monthly", 0.8],
     ["/one-on-one-en-ingles", "monthly", 0.8],
+    ["/duolingo-ingles-tecnico", "monthly", 0.9],
 
     // Practice hubs (TENSE_ORDER lives in app/practice/verb-tenses/data.ts;
     // keep this list in sync with it).
