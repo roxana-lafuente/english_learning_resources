@@ -32,6 +32,13 @@ const content = {
         tag: "Vocabulary",
         count: "8 parts · 1 exercise",
       },
+      {
+        slug: "/practice/ui-vocabulary",
+        title: "Parts of a Screen",
+        description: "Learn the English names for UI elements: search bar, button, dropdown, checkbox, input, sidebar and more.",
+        tag: "Vocabulary",
+        count: "8 parts · 1 exercise",
+      },
     ],
   },
   es: {
@@ -57,6 +64,13 @@ const content = {
         slug: "/practice/computer-parts",
         title: "Partes de la computadora",
         description: "Etiqueta las partes de una computadora de escritorio: pantalla, teclado, mouse, webcam, auriculares, micrófono y más.",
+        tag: "Vocabulario",
+        count: "8 partes · 1 ejercicio",
+      },
+      {
+        slug: "/practice/ui-vocabulary",
+        title: "Partes de una pantalla",
+        description: "Aprende los nombres en inglés de los elementos de una interfaz: search bar, button, dropdown, checkbox, input, sidebar y más.",
         tag: "Vocabulario",
         count: "8 partes · 1 ejercicio",
       },

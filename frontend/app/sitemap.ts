@@ -120,6 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/practice/computer-vocabulary", "monthly", 0.7],
     ["/practice/github-vocabulary", "monthly", 0.7],
     ["/practice/computer-parts", "monthly", 0.7],
+    ["/practice/ui-vocabulary", "monthly", 0.7],
     ...(
       [
         "present-simple",
