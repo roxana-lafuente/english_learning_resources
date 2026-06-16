@@ -32,6 +32,7 @@ const PUBLIC_PAGES = [
   "/solid-principles",
   "/ingles-para-programadores",
   "/como-explicar-un-bug",
+  "/one-on-one-en-ingles",
 ];
 
 // Authenticated pages that render their own footer.

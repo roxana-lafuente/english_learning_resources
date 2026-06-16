@@ -260,6 +260,9 @@ const en = {
     comoExplicarUnBugTitle: "How to Explain a Bug in English",
     comoExplicarUnBugDescription:
       "The vocabulary and phrases you need to explain bugs clearly in standups, Jira tickets, Slack, and to non-technical people. With a full ticket template and a vocabulary table.",
+    oneOnOneEnInglesTitle: "How to Talk to Your Manager in English in 1-on-1s",
+    oneOnOneEnInglesDescription:
+      "Phrases and strategies for developers to make the most of their 1-on-1 meetings in English: status updates, asking for feedback, discussing blockers, and asking for a promotion.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -1011,6 +1014,9 @@ const es: Translations = {
     comoExplicarUnBugTitle: "Cómo Explicar un Bug en Inglés",
     comoExplicarUnBugDescription:
       "El vocabulario y las frases que necesitas para explicar bugs con claridad en standups, tickets de Jira, Slack y a personas no técnicas. Con plantilla de ticket completa y tabla de vocabulario.",
+    oneOnOneEnInglesTitle: "Cómo Hablar con tu Manager en Inglés en las 1-1",
+    oneOnOneEnInglesDescription:
+      "Frases y estrategias para developers hispanohablantes: cómo dar un update, pedir feedback, hablar de bloqueos y pedir una promoción en inglés.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

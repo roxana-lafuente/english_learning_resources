@@ -352,6 +352,7 @@ const content = {
     seeAlsoTitle: "Related Articles",
     seeAlsoLinks: [
       { href: "/standup-phrases", label: "50 English Phrases for Your Daily Standup" },
+      { href: "/one-on-one-en-ingles", label: "How to Talk to Your Manager in English in 1-on-1s" },
       { href: "/code-review-comments", label: "Code Review Comments in English" },
       { href: "/coding-interviews", label: "Coding Interview Questions Every Developer Should Know" },
       { href: "/cefr-for-developers", label: "CEFR for Developers: Which English Level Do You Need?" },
@@ -702,6 +703,7 @@ const content = {
     seeAlsoTitle: "Artículos relacionados",
     seeAlsoLinks: [
       { href: "/standup-phrases", label: "50 frases en inglés para tu daily standup" },
+      { href: "/one-on-one-en-ingles", label: "Cómo hablar con tu manager en inglés en las 1-1" },
       { href: "/code-review-comments", label: "Comentarios en code reviews en inglés" },
       { href: "/coding-interviews", label: "Preguntas de entrevistas de coding que todo developer debería conocer" },
       { href: "/cefr-for-developers", label: "CEFR para developers: qué nivel de inglés necesitas" },
