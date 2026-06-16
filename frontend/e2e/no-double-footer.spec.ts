@@ -36,6 +36,7 @@ const PUBLIC_PAGES = [
   "/duolingo-ingles-tecnico",
   "/negotiating-deadlines-in-english",
   "/behavioral-interview-questions",
+  "/technical-interview-questions",
 ];
 
 // Authenticated pages that render their own footer.

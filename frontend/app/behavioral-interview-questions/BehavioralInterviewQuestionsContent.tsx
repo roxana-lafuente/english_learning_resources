@@ -255,6 +255,11 @@ const content: { en: LangContent; es: LangContent } = {
     relatedTitle: "Related Articles",
     relatedLinks: [
       {
+        href: "/technical-interview-questions",
+        label: "10 Technical Interview Questions Every Developer Should Know How to Answer in English",
+        tag: "Guide",
+      },
+      {
         href: "/coding-interviews",
         label: "Coding Interview Questions Every Developer Should Know",
         tag: "Guide",
@@ -262,11 +267,6 @@ const content: { en: LangContent; es: LangContent } = {
       {
         href: "/ingles-para-programadores",
         label: "English for Programmers: The Complete Guide",
-        tag: "Guide",
-      },
-      {
-        href: "/cefr-for-developers",
-        label: "CEFR Levels for Developers: What Level Do You Need?",
         tag: "Guide",
       },
     ],
@@ -479,6 +479,11 @@ const content: { en: LangContent; es: LangContent } = {
     relatedTitle: "Artículos relacionados",
     relatedLinks: [
       {
+        href: "/technical-interview-questions",
+        label: "10 preguntas de entrevistas técnicas que todo developer debe saber responder en inglés",
+        tag: "Guía",
+      },
+      {
         href: "/coding-interviews",
         label: "Preguntas de entrevistas técnicas que todo developer debería conocer",
         tag: "Guía",
@@ -486,11 +491,6 @@ const content: { en: LangContent; es: LangContent } = {
       {
         href: "/ingles-para-programadores",
         label: "Inglés para Programadores: La Guía Completa",
-        tag: "Guía",
-      },
-      {
-        href: "/cefr-for-developers",
-        label: "Niveles CEFR para Developers: ¿Qué nivel necesitas?",
         tag: "Guía",
       },
     ],

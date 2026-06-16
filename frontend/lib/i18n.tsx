@@ -274,6 +274,10 @@ const en = {
       "The 10 Most Frequently Asked Behavioral Interview Questions (and How to Answer Them in English)",
     behavioralInterviewQuestionsDescription:
       "The 10 most common behavioral interview questions with example answers in English, key phrases to remember, and common mistakes to avoid. For Spanish-speaking developers.",
+    technicalInterviewQuestionsTitle:
+      "10 Technical Interview Questions Every Developer Should Know How to Answer in English",
+    technicalInterviewQuestionsDescription:
+      "10 common technical interview questions with example answers in English and key vocabulary. Learn what interviewers are really looking for. For Spanish-speaking developers.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -1039,6 +1043,10 @@ const es: Translations = {
       "Las 10 Preguntas Más Frecuentes en Entrevistas de Comportamiento (y Cómo Responderlas en Inglés)",
     behavioralInterviewQuestionsDescription:
       "Las 10 preguntas más comunes en entrevistas de comportamiento con respuestas de ejemplo en inglés, frases clave y errores frecuentes que evitar. Para developers hispanohablantes.",
+    technicalInterviewQuestionsTitle:
+      "10 Preguntas de Entrevistas Técnicas que Todo Developer Debe Saber Responder en Inglés",
+    technicalInterviewQuestionsDescription:
+      "10 preguntas técnicas de entrevistas con respuestas de ejemplo en inglés y vocabulario clave. Aprende qué buscan realmente los entrevistadores. Para developers hispanohablantes.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

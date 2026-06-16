@@ -178,6 +178,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-19",
     },
+    {
+      slug: "/technical-interview-questions",
+      title: T.blog.technicalInterviewQuestionsTitle,
+      description: T.blog.technicalInterviewQuestionsDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-20",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
