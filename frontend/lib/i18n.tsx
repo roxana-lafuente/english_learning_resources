@@ -270,6 +270,10 @@ const en = {
       "How to Negotiate Deadlines in English: Phrases and Strategies for Developers",
     negotiatingDeadlinesDescription:
       "Learn how to push back on unrealistic deadlines, flag risks early, ask for more time, and negotiate scope in professional English. Exact phrases for developers.",
+    behavioralInterviewQuestionsTitle:
+      "The 10 Most Frequently Asked Behavioral Interview Questions (and How to Answer Them in English)",
+    behavioralInterviewQuestionsDescription:
+      "The 10 most common behavioral interview questions with example answers in English, key phrases to remember, and common mistakes to avoid. For Spanish-speaking developers.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -1031,6 +1035,10 @@ const es: Translations = {
       "Cómo Negociar Plazos en Inglés: Frases y Estrategias para Developers",
     negotiatingDeadlinesDescription:
       "Aprende a rechazar plazos poco realistas, avisar riesgos a tiempo, pedir más tiempo y negociar el alcance en inglés profesional. Frases exactas para developers.",
+    behavioralInterviewQuestionsTitle:
+      "Las 10 Preguntas Más Frecuentes en Entrevistas de Comportamiento (y Cómo Responderlas en Inglés)",
+    behavioralInterviewQuestionsDescription:
+      "Las 10 preguntas más comunes en entrevistas de comportamiento con respuestas de ejemplo en inglés, frases clave y errores frecuentes que evitar. Para developers hispanohablantes.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

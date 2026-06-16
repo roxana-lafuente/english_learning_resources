@@ -171,6 +171,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-18",
     },
+    {
+      slug: "/behavioral-interview-questions",
+      title: T.blog.behavioralInterviewQuestionsTitle,
+      description: T.blog.behavioralInterviewQuestionsDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-19",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

@@ -406,14 +406,14 @@ export default function CodingInterviewsContent() {
                 </p>
               </Link>
               <Link
-                href="/coding-acronyms"
+                href="/behavioral-interview-questions"
                 className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all"
               >
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">
-                  Vocabulary
+                  Guide
                 </p>
                 <p className="text-[15px] font-semibold text-neutral-900">
-                  Coding Acronyms Every Developer Should Know
+                  The 10 Most Common Technical Interview Questions in English
                 </p>
               </Link>
             </div>

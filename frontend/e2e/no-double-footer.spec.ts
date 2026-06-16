@@ -35,6 +35,7 @@ const PUBLIC_PAGES = [
   "/one-on-one-en-ingles",
   "/duolingo-ingles-tecnico",
   "/negotiating-deadlines-in-english",
+  "/behavioral-interview-questions",
 ];
 
 // Authenticated pages that render their own footer.
