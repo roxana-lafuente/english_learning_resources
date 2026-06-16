@@ -44,6 +44,45 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is the difference between an order and a suggestion in code review comments?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Orders use imperative form like 'Change this', while suggestions use questions like 'Could you change this?' Questions invite collaboration and sound more professional.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What words signal a blocking comment in code review?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Use 'Blocking:', 'Must fix:', or 'This needs to be fixed before merging' to mark issues that prevent the PR from being merged.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is a nit in code review?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A nit is a tiny, optional style preference that will never block a merge. Use 'Nit:' followed by the suggestion to mark minor issues.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How should I respond to code review comments I disagree with?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Explain your perspective: 'I see your point, but I went with this approach because...' or ask for clarification rather than dismissing the feedback.",
+      },
+    },
+  ],
+};
+
 export default function CodeReviewCommentsPage() {
   return (
     <>
@@ -54,6 +93,10 @@ export default function CodeReviewCommentsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <CodeReviewCommentsContent />
     </>

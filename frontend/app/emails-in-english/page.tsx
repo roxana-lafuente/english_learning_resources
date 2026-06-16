@@ -43,6 +43,45 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What should I include in an access request email?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "State who you are, why you need access, and what exactly you need. Be specific: 'Could you add me to the payments-team group in AWS?'",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "When should I use Best regards instead of Thanks in a work email?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Use 'Best regards' for external contacts or first contact with someone more formal. Use 'Thanks' when asking for help or someone is assisting you.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What email phrase should I avoid when escalating a blocked task?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Avoid 'Please advise' as it sounds cold. Instead ask specifically: 'Could you help unblock the database migration approval?'",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I follow up on an unanswered email professionally?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Send one brief follow-up that assumes good faith: 'Just following up on my email from Monday. Let me know if you need any additional context.'",
+      },
+    },
+  ],
+};
+
 export default function EmailsInEnglishPage() {
   return (
     <>
@@ -53,6 +92,10 @@ export default function EmailsInEnglishPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <EmailsInEnglishContent />
     </>

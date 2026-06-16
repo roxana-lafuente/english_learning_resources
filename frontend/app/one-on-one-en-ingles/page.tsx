@@ -43,6 +43,45 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "How should I give a status update in a 1-on-1?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Connect your work to results. Instead of 'I worked on the payment service' say 'I finished the refactor and it reduced the error rate by 30%.'",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I ask for feedback from my manager?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "'I would love your feedback on how I handled X' or 'What is one thing I could improve this quarter?' These phrases show a growth mindset.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I raise a blocker to my manager without sounding like I am complaining?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Always bring a proposed solution: 'We are blocked on design specs. I think a weekly sync could help. Would you be open to setting that up?'",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What phrase works for asking for a promotion in a 1-on-1?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "'I have been taking on more responsibilities. I would like to talk about what it would take to move to the next level.'",
+      },
+    },
+  ],
+};
+
 export default function OneOnOneEnInglesPage() {
   return (
     <>
@@ -53,6 +92,10 @@ export default function OneOnOneEnInglesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <OneOnOneEnInglesContent />
     </>

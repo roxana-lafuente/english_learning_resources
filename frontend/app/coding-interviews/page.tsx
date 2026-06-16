@@ -43,6 +43,29 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What should I focus on in a recruiter screen call?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Keep your introduction under two minutes. Focus on your current role, relevant experience, and why you are looking for a new opportunity.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I answer Tell me about yourself without rambling?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Use the STAR method and keep it under two minutes. Focus on specific examples and results, not generic traits like 'I am a hard worker.'",
+      },
+    },
+  ],
+};
+
 export default function CodingInterviewsPage() {
   return (
     <>
@@ -53,6 +76,10 @@ export default function CodingInterviewsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <CodingInterviewsContent />
     </>
