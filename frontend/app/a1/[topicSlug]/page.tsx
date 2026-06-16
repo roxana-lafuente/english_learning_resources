@@ -18,6 +18,11 @@ interface A1LessonListOut {
 const apiUrl =
   process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.NEXTAUTH_URL ??
+  "https://www.lingua-e.com";
+
 async function getLessons(topicSlug: string): Promise<A1LessonListOut | null> {
   try {
     const res = await fetch(`${apiUrl}/api/v1/a1/topics/${topicSlug}/lessons`, {
@@ -87,8 +92,22 @@ export default async function A1TopicPage({
 
   if (!data || !data.lessons) notFound();
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}` },
+      { "@type": "ListItem", position: 2, name: "A1 English", item: `${SITE_URL}/en/a1` },
+      { "@type": "ListItem", position: 3, name: data.topic_title, item: `${SITE_URL}/en/a1/${topicSlug}` },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <Header />
       <A1TopicContent
         topicSlug={topicSlug}

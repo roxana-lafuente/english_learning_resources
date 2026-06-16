@@ -188,6 +188,17 @@ export default async function A1LessonPage({
     notFound();
   }
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}` },
+      { "@type": "ListItem", position: 2, name: "A1 English", item: `${SITE_URL}/en/a1` },
+      { "@type": "ListItem", position: 3, name: data.topicTitle, item: `${SITE_URL}/en/a1/${topicSlug}` },
+      { "@type": "ListItem", position: 4, name: data.lessonTitle, item: `${SITE_URL}/en/a1/${topicSlug}/${lessonSlug}` },
+    ],
+  };
+
   const learningResourceSchema = {
     "@context": "https://schema.org",
     "@type": "LearningResource",
@@ -208,6 +219,10 @@ export default async function A1LessonPage({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(learningResourceSchema) }}
