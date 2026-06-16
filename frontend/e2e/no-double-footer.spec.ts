@@ -34,6 +34,7 @@ const PUBLIC_PAGES = [
   "/como-explicar-un-bug",
   "/one-on-one-en-ingles",
   "/duolingo-ingles-tecnico",
+  "/negotiating-deadlines-in-english",
 ];
 
 // Authenticated pages that render their own footer.

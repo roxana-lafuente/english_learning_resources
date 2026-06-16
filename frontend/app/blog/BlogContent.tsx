@@ -164,6 +164,13 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-17",
     },
+    {
+      slug: "/negotiating-deadlines-in-english",
+      title: T.blog.negotiatingDeadlinesTitle,
+      description: T.blog.negotiatingDeadlinesDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-18",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

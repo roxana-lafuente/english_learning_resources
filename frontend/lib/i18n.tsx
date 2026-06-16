@@ -266,6 +266,10 @@ const en = {
     duolingoInglesTecnicoTitle: "Why Duolingo Is Not Improving Your Technical English",
     duolingoInglesTecnicoDescription:
       "Duolingo is good for beginners, but it does not teach the English you need as a developer. Learn why and what to do instead to actually improve your technical English.",
+    negotiatingDeadlinesTitle:
+      "How to Negotiate Deadlines in English: Phrases and Strategies for Developers",
+    negotiatingDeadlinesDescription:
+      "Learn how to push back on unrealistic deadlines, flag risks early, ask for more time, and negotiate scope in professional English. Exact phrases for developers.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -1023,6 +1027,10 @@ const es: Translations = {
     duolingoInglesTecnicoTitle: "Por Qué Duolingo No Está Mejorando Tu Inglés Técnico",
     duolingoInglesTecnicoDescription:
       "Duolingo es bueno para principiantes, pero no enseña el inglés que necesitas como developer. Descubre por qué y qué hacer en cambio para mejorar tu inglés técnico de verdad.",
+    negotiatingDeadlinesTitle:
+      "Cómo Negociar Plazos en Inglés: Frases y Estrategias para Developers",
+    negotiatingDeadlinesDescription:
+      "Aprende a rechazar plazos poco realistas, avisar riesgos a tiempo, pedir más tiempo y negociar el alcance en inglés profesional. Frases exactas para developers.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

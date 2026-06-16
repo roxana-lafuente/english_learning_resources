@@ -357,6 +357,7 @@ const content = {
     seeAlsoLinks: [
       { href: "/scrum", label: "Scrum English: full standup, sprint planning, retrospective guide" },
       { href: "/one-on-one-en-ingles", label: "How to Talk to Your Manager in English in 1-on-1s" },
+      { href: "/negotiating-deadlines-in-english", label: "How to Negotiate Deadlines in English" },
       { href: "/english-for-developers", label: "English for Developers: the complete guide" },
       { href: "/code-review-comments", label: "Code review comments in English" },
       { href: "/emails-in-english", label: "Writing professional emails in English" },
@@ -692,6 +693,7 @@ const content = {
     seeAlsoLinks: [
       { href: "/scrum", label: "Inglés para Scrum: standup completo, sprint planning, retrospectiva" },
       { href: "/one-on-one-en-ingles", label: "Cómo hablar con tu manager en inglés en las 1-1" },
+      { href: "/negotiating-deadlines-in-english", label: "Cómo negociar plazos en inglés" },
       { href: "/english-for-developers", label: "Inglés para developers: la guía completa" },
       { href: "/code-review-comments", label: "Comentarios en code reviews en inglés" },
       { href: "/emails-in-english", label: "Cómo escribir emails profesionales en inglés" },

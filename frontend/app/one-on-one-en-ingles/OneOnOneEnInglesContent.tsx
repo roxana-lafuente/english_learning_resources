@@ -204,6 +204,7 @@ const content = {
       { href: "/ingles-para-programadores", label: "English for Programmers: The Complete Guide" },
       { href: "/code-review-comments", label: "Code Review Comments in English" },
       { href: "/emails-in-english", label: "Writing Professional Emails in English" },
+      { href: "/negotiating-deadlines-in-english", label: "How to Negotiate Deadlines in English" },
     ],
   },
 
@@ -396,6 +397,7 @@ const content = {
       { href: "/ingles-para-programadores", label: "Inglés para Programadores: La Guía Completa" },
       { href: "/code-review-comments", label: "Comentarios en code reviews en inglés" },
       { href: "/emails-in-english", label: "Cómo escribir emails profesionales en inglés" },
+      { href: "/negotiating-deadlines-in-english", label: "Cómo negociar plazos en inglés" },
     ],
   },
 };
