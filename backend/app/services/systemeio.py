@@ -343,6 +343,9 @@ def add_challenge_contact(email: str, name: str) -> None:
                     "Systeme.io contact creation returned no ID for %s", email
                 )
                 return
+            logger.info(
+                "Systeme.io challenge contact created id=%s for %s", contact_id, email
+            )
         elif resp.status_code == 422:
             contact_id = _find_contact_id(email, token)
             if not contact_id:
@@ -350,6 +353,11 @@ def add_challenge_contact(email: str, name: str) -> None:
                     "Systeme.io: contact exists but could not be found for %s", email
                 )
                 return
+            logger.info(
+                "Systeme.io challenge contact already exists id=%s for %s",
+                contact_id,
+                email,
+            )
             if fields:
                 _patch_contact_fields(int(contact_id), fields, token)
         else:
@@ -363,8 +371,10 @@ def add_challenge_contact(email: str, name: str) -> None:
         logger.exception("Failed to add challenge contact to Systeme.io for %s", email)
         return
 
+    logger.info("Systeme.io applying challenge tags to contact id=%s", contact_id)
     if contact_id:
         _apply_challenge_tags(int(contact_id), token)
+    logger.info("Systeme.io challenge tags applied to contact id=%s", contact_id)
 
 
 def delete_contact(email: str) -> None:
