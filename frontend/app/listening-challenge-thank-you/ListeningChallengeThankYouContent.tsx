@@ -117,14 +117,14 @@ export default function ListeningChallengeThankYouContent() {
       {/* Special offer */}
       <section className="bg-white py-16 px-4">
         <div className="max-w-3xl mx-auto">
-          <div className="flex flex-col md:flex-row gap-10 items-center">
-            <div className="flex-shrink-0 w-full md:w-56">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <div>
               <Image
                 src="/udemy.png"
                 alt="Inglés para Programadores en Udemy"
-                width={224}
-                height={280}
-                className="rounded-2xl object-cover w-full md:w-56"
+                width={600}
+                height={400}
+                className="rounded-2xl object-cover w-full"
               />
             </div>
             <div className="flex flex-col gap-4">
