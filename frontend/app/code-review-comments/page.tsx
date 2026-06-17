@@ -1,12 +1,25 @@
-import CodeReviewCommentsContent, { content } from "./CodeReviewCommentsContent";
+import CodeReviewCommentsContent from "./CodeReviewCommentsContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "Code Review Comments in English: Orders, Suggestions, and What Actually Blocks a Merge",
+    description:
+      "How to write pull request comments that are clear, professional, and do not accidentally sound rude or confusing.",
+  },
+  es: {
+    title: "Comentarios en code reviews en inglés: órdenes, sugerencias y qué bloquea un merge",
+    description:
+      "Cómo escribir comentarios en pull requests que sean claros, profesionales y no suenen accidentalmente bruscos o confusos.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

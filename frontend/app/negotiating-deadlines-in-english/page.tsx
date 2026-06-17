@@ -1,12 +1,25 @@
-import NegotiatingDeadlinesContent, { content } from "./NegotiatingDeadlinesContent";
+import NegotiatingDeadlinesContent from "./NegotiatingDeadlinesContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "How to Negotiate Deadlines in English: Phrases and Strategies for Developers",
+    description:
+      "Deadlines are negotiable. Most developers do not know how to push back without sounding difficult. This guide gives you the exact phrases to use.",
+  },
+  es: {
+    title: "Cómo Negociar Plazos en Inglés: Frases y Estrategias para Developers",
+    description:
+      "Los plazos son negociables. La mayoría de los developers no saben cómo rechazarlos sin parecer difíciles. Esta guía te da las frases exactas que necesitas.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

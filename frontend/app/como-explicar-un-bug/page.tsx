@@ -1,12 +1,25 @@
-import ComoExplicarUnBugContent, { content } from "./ComoExplicarUnBugContent";
+import ComoExplicarUnBugContent from "./ComoExplicarUnBugContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "How to Explain a Bug in English",
+    description:
+      "The vocabulary, sentence structures, and templates you need to explain bugs clearly in standups, tickets, Slack, and code reviews.",
+  },
+  es: {
+    title: "Cómo Explicar un Bug en Inglés",
+    description:
+      "El vocabulario, las estructuras y las plantillas que necesitas para explicar bugs con claridad en standups, tickets, Slack y code reviews.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

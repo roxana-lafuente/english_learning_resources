@@ -1,12 +1,25 @@
-import CodingInterviewsContent, { content } from "./CodingInterviewsContent";
+import CodingInterviewsContent from "./CodingInterviewsContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "Coding Interview Questions Every Developer Should Know",
+    description:
+      "A practical guide to the most common questions in each type of developer interview: recruiter screen, coding challenge, system design, and cultural fit. With tips on how to answer them in English.",
+  },
+  es: {
+    title: "Preguntas de entrevistas técnicas que todo developer debería conocer",
+    description:
+      "Una guía práctica de las preguntas más comunes en cada tipo de entrevista de desarrollo: llamada con el recruiter, coding challenge, diseño de sistemas y cultural fit. Con consejos sobre cómo responderlas en inglés.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

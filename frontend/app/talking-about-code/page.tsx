@@ -1,12 +1,25 @@
-import TalkingAboutCodeContent, { content } from "./TalkingAboutCodeContent";
+import TalkingAboutCodeContent from "./TalkingAboutCodeContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "How to Talk About Code in English",
+    description:
+      "Whether you're doing a code review, pairing with a colleague, presenting a PR, or explaining a bug in a standup, you need specific language to describe what code does and why. This guide covers the verbs, patterns, and phrases that make code explanations clear and professional.",
+  },
+  es: {
+    title: "Cómo hablar sobre código en inglés",
+    description:
+      "Ya sea en una code review, haciendo pair programming, presentando un PR o explicando un bug en el standup, necesitas vocabulario específico para describir qué hace el código y por qué. Esta guía cubre los verbos, patrones y frases que hacen que las explicaciones de código sean claras y profesionales.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

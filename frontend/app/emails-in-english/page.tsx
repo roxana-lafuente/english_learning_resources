@@ -1,12 +1,25 @@
-import EmailsInEnglishContent, { content } from "./EmailsInEnglishContent";
+import EmailsInEnglishContent from "./EmailsInEnglishContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "Writing Professional Emails in English: A Guide for Software Developers",
+    description:
+      "How to write emails that are clear, polite, and appropriate for your workplace, whether you are following up on a PR, escalating a bug, or asking for help.",
+  },
+  es: {
+    title: "Cómo escribir emails profesionales en inglés: guía para developers",
+    description:
+      "Cómo escribir emails claros, educados y apropiados para tu entorno laboral, tanto si haces un follow-up de un PR como si escalas un bug o pides ayuda.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

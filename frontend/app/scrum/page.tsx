@@ -1,12 +1,25 @@
-import ScrumContent, { content } from "./ScrumContent";
+import ScrumContent from "./ScrumContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "Scrum English: vocabulary for every ceremony",
+    description:
+      "Every Scrum ceremony explained: what it is, who attends, what questions get asked, and the vocabulary you need to participate with confidence.",
+  },
+  es: {
+    title: "Reuniones Scrum en inglés",
+    description:
+      "Cada ceremonia Scrum explicada: qué es, quién asiste, qué preguntas se hacen y el vocabulario que necesitas para participar con confianza.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

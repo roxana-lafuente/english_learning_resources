@@ -1,12 +1,25 @@
-import CefrContent, { content } from "./CefrContent";
+import CefrContent from "./CefrContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "What is CEFR? English levels A1 to C2 for developers",
+    description:
+      "CEFR (Common European Framework of Reference for Languages) is the international standard for measuring language ability. Every lesson in Lingua-e is mapped to a level, so you always know where you stand and what to work on next.",
+  },
+  es: {
+    title: "Niveles CEFR",
+    description:
+      "El CEFR (Marco Común Europeo de Referencia para las Lenguas) es el estándar internacional para medir el nivel de idioma. Cada lección en Lingua-e está mapeada a un nivel, para que siempre sepas dónde estás y en qué trabajar a continuación.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.intro ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

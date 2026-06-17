@@ -1,12 +1,25 @@
-import SystemDesignVocabularyContent, { content } from "./SystemDesignVocabularyContent";
+import SystemDesignVocabularyContent from "./SystemDesignVocabularyContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "System Design Vocabulary Every Developer Should Know",
+    description:
+      "The key concepts, terms, and tradeoffs that come up in every system design interview. Learn what they mean and how to use them confidently in English.",
+  },
+  es: {
+    title: "Vocabulario de diseño de sistemas que todo developer debería conocer",
+    description:
+      "Los conceptos clave, términos y tradeoffs que aparecen en todas las entrevistas de diseño de sistemas. Aprende qué significan y cómo usarlos con confianza en inglés.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

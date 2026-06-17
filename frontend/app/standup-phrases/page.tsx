@@ -1,12 +1,25 @@
-import StandupPhrasesContent, { content } from "./StandupPhrasesContent";
+import StandupPhrasesContent from "./StandupPhrasesContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "50 English Phrases You Can Use Today in Your Daily Standup",
+    description:
+      "A ready-to-use phrase bank organized by situation. Each phrase is a template: replace the blanks with your own task, feature, or ticket.",
+  },
+  es: {
+    title: "50 frases en inglés que puedes usar hoy mismo en tu daily standup",
+    description:
+      "Un banco de frases listas para usar, organizadas por situación. Cada frase es una plantilla: reemplaza los espacios con tu propia tarea, feature o ticket.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

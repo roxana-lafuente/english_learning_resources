@@ -1,14 +1,29 @@
-import TechnicalInterviewQuestionsContent, { content } from "./TechnicalInterviewQuestionsContent";
+import TechnicalInterviewQuestionsContent from "./TechnicalInterviewQuestionsContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
 const SITE_URL = "https://lingua-e.com";
 
+const META = {
+  en: {
+    title:
+      "10 Technical Interview Questions Every Developer Should Know How to Answer in English",
+    description:
+      "You know the concepts. The challenge is explaining them clearly, using the right vocabulary, and sounding confident while thinking out loud. This guide gives you the example answers and vocabulary you need.",
+  },
+  es: {
+    title:
+      "10 Preguntas de Entrevistas Técnicas que Todo Developer Debe Saber Responder en Inglés",
+    description:
+      "Ya sabes los conceptos. El desafío es explicarlos con claridad, usar el vocabulario correcto y sonar seguro mientras piensas en voz alta. Esta guía te da las respuestas de ejemplo y el vocabulario que necesitas.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   const canonical =
     locale === "es"
       ? `${SITE_URL}/es/technical-interview-questions`

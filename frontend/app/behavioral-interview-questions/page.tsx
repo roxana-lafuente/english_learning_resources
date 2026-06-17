@@ -1,14 +1,27 @@
-import BehavioralInterviewQuestionsContent, { content } from "./BehavioralInterviewQuestionsContent";
+import BehavioralInterviewQuestionsContent from "./BehavioralInterviewQuestionsContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
 const SITE_URL = "https://lingua-e.com";
 
+const META = {
+  en: {
+    title: "The 10 Most Frequently Asked Behavioral Interview Questions (and How to Answer Them in English)",
+    description:
+      "Behavioral interviews are hard enough in your native language. This guide gives you the 10 most common questions with example answers in English that you can adapt and practice.",
+  },
+  es: {
+    title: "Las 10 Preguntas Más Frecuentes en Entrevistas de Comportamiento (y Cómo Responderlas en Inglés)",
+    description:
+      "Las entrevistas de comportamiento ya son difíciles en tu idioma. Esta guía te da las 10 preguntas más comunes con respuestas de ejemplo en inglés que puedes adaptar y practicar.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   const canonical =
     locale === "es"
       ? `${SITE_URL}/es/behavioral-interview-questions`

@@ -1,12 +1,25 @@
-import EnglishForDevelopersContent, { content } from "./EnglishForDevelopersContent";
+import EnglishForDevelopersContent from "./EnglishForDevelopersContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "English for Developers: How to Practice the English You Use at Work",
+    description:
+      "Generic English courses teach you how to order coffee and describe your family. Here is what developers actually need, and how to practice it.",
+  },
+  es: {
+    title: "Inglés para developers: cómo practicar el inglés que usas en el trabajo",
+    description:
+      "Los cursos genéricos de inglés te enseñan a pedir un café y describir tu familia. Esto es lo que los developers realmente necesitan, y cómo practicarlo.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

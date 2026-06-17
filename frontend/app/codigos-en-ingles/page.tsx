@@ -1,12 +1,25 @@
-import CodigosEnInglesContent, { content } from "./CodigosEnInglesContent";
+import CodigosEnInglesContent from "./CodigosEnInglesContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "Coding Terms in English: The Developer's Spanish-to-English Glossary",
+    description:
+      "If you learned to code in Spanish, these are the terms you encounter every day at work in English teams. Here is what they mean and how to use them.",
+  },
+  es: {
+    title: "Códigos en inglés: glosario técnico para developers hispanohablantes",
+    description:
+      "Si aprendiste a programar en español, estos son los términos que encuentras cada día en equipos que trabajan en inglés. Esto es lo que significan y cómo usarlos.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

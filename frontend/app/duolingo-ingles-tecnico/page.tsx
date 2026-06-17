@@ -1,12 +1,25 @@
-import DuolingoInglesTecnicoContent, { content } from "./DuolingoInglesTecnicoContent";
+import DuolingoInglesTecnicoContent from "./DuolingoInglesTecnicoContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "Why Duolingo Is Not Improving Your Technical English",
+    description:
+      "You have a streak. You complete every lesson. But you still freeze in standups and code reviews. Here is why Duolingo is not the right tool for a developer's English goals.",
+  },
+  es: {
+    title: "Por Qué Duolingo No Está Mejorando Tu Inglés Técnico",
+    description:
+      "Tienes racha. Completas cada lección. Pero en el standup y el code review todavía te bloqueas. Aquí está el motivo por el que Duolingo no es la herramienta adecuada para los objetivos de inglés de un developer.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

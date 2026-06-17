@@ -1,12 +1,25 @@
-import JobAdVocabularyContent, { content } from "./JobAdVocabularyContent";
+import JobAdVocabularyContent from "./JobAdVocabularyContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "Job Ad Vocabulary Every Developer Should Know",
+    description:
+      "The words you keep running into on LinkedIn and tech job boards. Learn what greenfield, IC, OTE, RSUs, and vesting actually mean so the next time you read a job ad, nothing is in code.",
+  },
+  es: {
+    title: "Vocabulario de ofertas de empleo que todo developer debería conocer",
+    description:
+      "Las palabras con las que te encuentras una y otra vez en LinkedIn y en portales de empleo. Aprende qué significan greenfield, IC, OTE, RSUs y vesting para que la próxima oferta no esté escrita en clave.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

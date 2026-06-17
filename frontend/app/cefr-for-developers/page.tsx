@@ -1,12 +1,25 @@
-import CefrForDevelopersContent, { content } from "./CefrForDevelopersContent";
+import CefrForDevelopersContent from "./CefrForDevelopersContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "CEFR for Developers: Which English Level Do You Need for Your Tech Career?",
+    description:
+      "CEFR is the international standard for measuring English ability. But what do A1, B2, or C1 actually mean for a developer's day-to-day work? Here is the practical answer.",
+  },
+  es: {
+    title: "CEFR para developers: qué nivel de inglés necesitas para tu carrera en tech",
+    description:
+      "El CEFR es el estándar internacional para medir el nivel de inglés. Pero, ¿qué significa A1, B2 o C1 para el trabajo diario de un developer? Aquí tienes la respuesta práctica.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

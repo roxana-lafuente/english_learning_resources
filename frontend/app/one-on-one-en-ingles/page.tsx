@@ -1,12 +1,25 @@
-import OneOnOneEnInglesContent, { content } from "./OneOnOneEnInglesContent";
+import OneOnOneEnInglesContent from "./OneOnOneEnInglesContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "How to Talk to Your Manager in English in 1-on-1s",
+    description:
+      "The language you need to give updates, ask for feedback, raise problems, and grow your career in English.",
+  },
+  es: {
+    title: "Cómo Hablar con tu Manager en Inglés en las 1-1",
+    description:
+      "El lenguaje que necesitas para dar updates, pedir feedback, hablar de problemas y hacer crecer tu carrera en inglés.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

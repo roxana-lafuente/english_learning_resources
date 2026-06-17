@@ -1,12 +1,25 @@
-import PhrasalVerbsContent, { content } from "./PhrasalVerbsContent";
+import PhrasalVerbsContent from "./PhrasalVerbsContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "Phrasal Verbs for Developers",
+    description:
+      "Phrasal verbs are everywhere in English tech conversations, but they can be hard to learn because their meaning is rarely obvious from the individual words. This guide covers the most common ones in software teams, grouped by the context where you'll hear them.",
+  },
+  es: {
+    title: "Phrasal verbs para developers",
+    description:
+      "Los phrasal verbs están en todas las conversaciones técnicas en inglés, pero pueden ser difíciles de aprender porque su significado rara vez se deduce de las palabras que los forman. Esta guía cubre los más comunes en equipos de software, agrupados por el contexto en el que los escucharás.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

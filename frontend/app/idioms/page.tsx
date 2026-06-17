@@ -1,12 +1,25 @@
-import IdiomsContent, { content } from "./IdiomsContent";
+import IdiomsContent from "./IdiomsContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "English Idioms Used in Tech Teams",
+    description:
+      "Idioms are fixed expressions whose meaning cannot be guessed from the individual words. They're everywhere in English tech conversations, and not knowing them can make meetings and Slack threads confusing. This guide covers the most common ones, grouped by the situations where you'll hear them.",
+  },
+  es: {
+    title: "Expresiones idiomáticas en equipos de tech",
+    description:
+      "Los idioms son expresiones fijas cuyo significado no se puede deducir de las palabras que las forman. Están en todas las conversaciones técnicas en inglés, y no conocerlos puede hacer que las reuniones y los mensajes de Slack sean confusos. Esta guía cubre los más comunes, agrupados por las situaciones en las que los escucharás.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

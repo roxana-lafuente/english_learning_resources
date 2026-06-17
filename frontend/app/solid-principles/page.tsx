@@ -1,12 +1,25 @@
-import SolidPrinciplesContent, { content } from "./SolidPrinciplesContent";
+import SolidPrinciplesContent from "./SolidPrinciplesContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "SOLID Principles Explained in English: A Guide for Developers",
+    description:
+      "What each letter stands for, what it means in plain English, and Python code examples showing the difference between SOLID and non-SOLID code.",
+  },
+  es: {
+    title: "Principios SOLID explicados en inglés: guía para developers",
+    description:
+      "Qué significa cada letra, cómo explicarlo en inglés sencillo y ejemplos de código Python que muestran la diferencia entre código SOLID y no SOLID.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,

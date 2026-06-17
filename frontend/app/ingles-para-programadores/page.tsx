@@ -1,12 +1,25 @@
-import InglesProgramadoresContent, { content } from "./InglesProgramadoresContent";
+import InglesProgramadoresContent from "./InglesProgramadoresContent";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 
+const META = {
+  en: {
+    title: "English for Programmers: The Complete Guide to Working at International Companies",
+    description:
+      "Everything you need to know to use English confidently as a software developer, from daily standups to technical interviews.",
+  },
+  es: {
+    title: "Inglés para Programadores: La Guía Completa para Trabajar en Empresas Internacionales",
+    description:
+      "Todo lo que necesitas saber para usar el inglés con confianza como developer, desde el daily standup hasta las entrevistas técnicas.",
+  },
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale] ?? content.en;
-  const title = c.title;
-  const description = c.subtitle ?? "";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  const title = m.title;
+  const description = m.description;
   return {
     title,
     description,
