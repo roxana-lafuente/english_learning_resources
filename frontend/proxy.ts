@@ -5,7 +5,6 @@ const DEFAULT_LOCALE: Locale = "en";
 const COOKIE_NAME = "lingua-e-locale";
 
 const RETIRED_PATHS = new Set([
-  "/listening-challenge",
   "/listening-challenge-day-1-pronunciation",
   "/listening-challenge-day-5-fill-the-phrases",
   "/freebie",

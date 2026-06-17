@@ -260,6 +260,24 @@ const en = {
     comoExplicarUnBugTitle: "How to Explain a Bug in English",
     comoExplicarUnBugDescription:
       "The vocabulary and phrases you need to explain bugs clearly in standups, Jira tickets, Slack, and to non-technical people. With a full ticket template and a vocabulary table.",
+    oneOnOneEnInglesTitle: "How to Talk to Your Manager in English in 1-on-1s",
+    oneOnOneEnInglesDescription:
+      "Phrases and strategies for developers to make the most of their 1-on-1 meetings in English: status updates, asking for feedback, discussing blockers, and asking for a promotion.",
+    duolingoInglesTecnicoTitle: "Why Duolingo Is Not Improving Your Technical English",
+    duolingoInglesTecnicoDescription:
+      "Duolingo is good for beginners, but it does not teach the English you need as a developer. Learn why and what to do instead to actually improve your technical English.",
+    negotiatingDeadlinesTitle:
+      "How to Negotiate Deadlines in English: Phrases and Strategies for Developers",
+    negotiatingDeadlinesDescription:
+      "Learn how to push back on unrealistic deadlines, flag risks early, ask for more time, and negotiate scope in professional English. Exact phrases for developers.",
+    behavioralInterviewQuestionsTitle:
+      "The 10 Most Frequently Asked Behavioral Interview Questions (and How to Answer Them in English)",
+    behavioralInterviewQuestionsDescription:
+      "The 10 most common behavioral interview questions with example answers in English, key phrases to remember, and common mistakes to avoid. For Spanish-speaking developers.",
+    technicalInterviewQuestionsTitle:
+      "10 Technical Interview Questions Every Developer Should Know How to Answer in English",
+    technicalInterviewQuestionsDescription:
+      "10 common technical interview questions with example answers in English and key vocabulary. Learn what interviewers are really looking for. For Spanish-speaking developers.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -1011,6 +1029,24 @@ const es: Translations = {
     comoExplicarUnBugTitle: "Cómo Explicar un Bug en Inglés",
     comoExplicarUnBugDescription:
       "El vocabulario y las frases que necesitas para explicar bugs con claridad en standups, tickets de Jira, Slack y a personas no técnicas. Con plantilla de ticket completa y tabla de vocabulario.",
+    oneOnOneEnInglesTitle: "Cómo Hablar con tu Manager en Inglés en las 1-1",
+    oneOnOneEnInglesDescription:
+      "Frases y estrategias para developers hispanohablantes: cómo dar un update, pedir feedback, hablar de bloqueos y pedir una promoción en inglés.",
+    duolingoInglesTecnicoTitle: "Por Qué Duolingo No Está Mejorando Tu Inglés Técnico",
+    duolingoInglesTecnicoDescription:
+      "Duolingo es bueno para principiantes, pero no enseña el inglés que necesitas como developer. Descubre por qué y qué hacer en cambio para mejorar tu inglés técnico de verdad.",
+    negotiatingDeadlinesTitle:
+      "Cómo Negociar Plazos en Inglés: Frases y Estrategias para Developers",
+    negotiatingDeadlinesDescription:
+      "Aprende a rechazar plazos poco realistas, avisar riesgos a tiempo, pedir más tiempo y negociar el alcance en inglés profesional. Frases exactas para developers.",
+    behavioralInterviewQuestionsTitle:
+      "Las 10 Preguntas Más Frecuentes en Entrevistas de Comportamiento (y Cómo Responderlas en Inglés)",
+    behavioralInterviewQuestionsDescription:
+      "Las 10 preguntas más comunes en entrevistas de comportamiento con respuestas de ejemplo en inglés, frases clave y errores frecuentes que evitar. Para developers hispanohablantes.",
+    technicalInterviewQuestionsTitle:
+      "10 Preguntas de Entrevistas Técnicas que Todo Developer Debe Saber Responder en Inglés",
+    technicalInterviewQuestionsDescription:
+      "10 preguntas técnicas de entrevistas con respuestas de ejemplo en inglés y vocabulario clave. Aprende qué buscan realmente los entrevistadores. Para developers hispanohablantes.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

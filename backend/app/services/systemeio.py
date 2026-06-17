@@ -12,6 +12,7 @@ _API_URL = "https://api.systeme.io/api/contacts"
 _TAGS_URL = "https://api.systeme.io/api/tags"
 _TAG_LINGUAE_APP = "Linguae-App"
 _TAG_INTERESTED = "Interested-In-English-For-Developers"
+_TAG_CHALLENGE = "English-Mastery-Listening-Challenge"
 
 # Cached tag IDs keyed by tag name — populated on first use.
 _tag_ids: dict[str, int] = {}
@@ -276,6 +277,104 @@ def resubscribe_contact(email: str) -> None:
         return
 
     _apply_tag(contact_id, token)
+
+
+def _apply_challenge_tags(contact_id: int, token: str) -> None:
+    """Apply the challenge tags onto a contact."""
+    for tag_name in (_TAG_CHALLENGE, _TAG_INTERESTED):
+        tag_id = _get_or_create_tag_id(token, tag_name)
+        if not tag_id:
+            continue
+        try:
+            resp = httpx.post(
+                f"{_API_URL}/{contact_id}/tags",
+                json={"tagId": tag_id},
+                headers={"X-API-Key": token, "Content-Type": "application/json"},
+                timeout=10,
+            )
+            if resp.status_code not in (200, 201, 204):
+                logger.warning(
+                    "Systeme.io tag apply (%s) returned %s: %s",
+                    tag_name,
+                    resp.status_code,
+                    resp.text[:200],
+                )
+        except Exception:
+            logger.exception(
+                "Failed to apply tag '%s' to Systeme.io contact id=%s",
+                tag_name,
+                contact_id,
+            )
+
+
+def add_challenge_contact(email: str, name: str) -> None:
+    """Create/upsert a challenge lead in Systeme.io and apply challenge tags.
+
+    Does not create a Lingua-e user account. Mirrors add_contact but applies
+    _TAG_CHALLENGE + _TAG_INTERESTED instead of _TAG_LINGUAE_APP + _TAG_INTERESTED.
+    """
+    token = _get_token()
+    if not token:
+        return
+
+    fields: list[dict] = []
+    parts = name.strip().split()
+    if parts:
+        fields.append({"slug": "first_name", "value": parts[0]})
+        if len(parts) > 1:
+            fields.append({"slug": "surname", "value": " ".join(parts[1:])})
+
+    payload: dict = {"email": email}
+    if fields:
+        payload["fields"] = fields
+
+    contact_id: int | None = None
+    try:
+        resp = httpx.post(
+            _API_URL,
+            json=payload,
+            headers={"X-API-Key": token, "Content-Type": "application/json"},
+            timeout=10,
+        )
+        if resp.status_code in (200, 201):
+            contact_id = resp.json().get("id")
+            if not contact_id:
+                logger.warning(
+                    "Systeme.io contact creation returned no ID for %s", email
+                )
+                return
+            logger.info(
+                "Systeme.io challenge contact created id=%s for %s", contact_id, email
+            )
+        elif resp.status_code == 422:
+            contact_id = _find_contact_id(email, token)
+            if not contact_id:
+                logger.warning(
+                    "Systeme.io: contact exists but could not be found for %s", email
+                )
+                return
+            logger.info(
+                "Systeme.io challenge contact already exists id=%s for %s",
+                contact_id,
+                email,
+            )
+            if fields:
+                _patch_contact_fields(int(contact_id), fields, token)
+        else:
+            logger.warning(
+                "Systeme.io contact creation returned %s: %s",
+                resp.status_code,
+                resp.text[:200],
+            )
+            return
+    except Exception:
+        logger.exception("Failed to add challenge contact to Systeme.io for %s", email)
+        return
+
+    logger.info("Systeme.io applying challenge tags to contact id=%s", contact_id)
+    if contact_id:
+        _apply_challenge_tags(int(contact_id), token)
+    logger.info("Systeme.io challenge tags applied to contact id=%s", contact_id)
 
 
 def delete_contact(email: str) -> None:

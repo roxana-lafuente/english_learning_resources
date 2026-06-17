@@ -150,6 +150,41 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-05-20",
     },
+    {
+      slug: "/one-on-one-en-ingles",
+      title: T.blog.oneOnOneEnInglesTitle,
+      description: T.blog.oneOnOneEnInglesDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-16",
+    },
+    {
+      slug: "/duolingo-ingles-tecnico",
+      title: T.blog.duolingoInglesTecnicoTitle,
+      description: T.blog.duolingoInglesTecnicoDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-17",
+    },
+    {
+      slug: "/negotiating-deadlines-in-english",
+      title: T.blog.negotiatingDeadlinesTitle,
+      description: T.blog.negotiatingDeadlinesDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-18",
+    },
+    {
+      slug: "/behavioral-interview-questions",
+      title: T.blog.behavioralInterviewQuestionsTitle,
+      description: T.blog.behavioralInterviewQuestionsDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-19",
+    },
+    {
+      slug: "/technical-interview-questions",
+      title: T.blog.technicalInterviewQuestionsTitle,
+      description: T.blog.technicalInterviewQuestionsDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-06-20",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

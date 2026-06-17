@@ -34,6 +34,45 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is the difference between a Sprint Review and a Sprint Retrospective?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sprint Review focuses on what you completed and stakeholder feedback on the product. Retrospective focuses on how the team worked and what to improve next sprint.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What should I say when a story is not ready to estimate in backlog refinement?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "'We cannot estimate this without knowing the expected behavior' or 'This story needs more detail, we do not have the mockups yet.'",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I push back on an unrealistic sprint goal?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "'I am not confident we can finish this in one sprint' or 'We should commit to less and deliver than overpromise and miss.'",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does it mean when work carries forward in Scrum?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Work not completed in the current sprint that moves to the next sprint. Say: 'We ran into a blocker and this story is carrying forward.'",
+      },
+    },
+  ],
+};
+
 export default function ScrumPage() {
   return (
     <>
@@ -44,6 +83,10 @@ export default function ScrumPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <ScrumContent />
     </>

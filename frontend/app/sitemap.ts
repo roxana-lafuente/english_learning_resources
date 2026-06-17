@@ -106,6 +106,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/solid-principles", "monthly", 0.8],
     ["/ingles-para-programadores", "monthly", 0.9],
     ["/como-explicar-un-bug", "monthly", 0.8],
+    ["/one-on-one-en-ingles", "monthly", 0.8],
+    ["/duolingo-ingles-tecnico", "monthly", 0.9],
+    ["/negotiating-deadlines-in-english", "monthly", 0.8],
+    ["/behavioral-interview-questions", "monthly", 0.9],
+    ["/technical-interview-questions", "monthly", 0.9],
+    ["/listening-challenge", "monthly", 0.9],
 
     // Practice hubs (TENSE_ORDER lives in app/practice/verb-tenses/data.ts;
     // keep this list in sync with it).
@@ -114,6 +120,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/practice/developer-vocabulary", "monthly", 0.8],
     ["/practice/computer-vocabulary", "monthly", 0.7],
     ["/practice/github-vocabulary", "monthly", 0.7],
+    ["/practice/computer-parts", "monthly", 0.7],
+    ["/practice/ui-vocabulary", "monthly", 0.7],
     ...(
       [
         "present-simple",
