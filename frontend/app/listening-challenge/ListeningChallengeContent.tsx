@@ -300,7 +300,7 @@ export default function ListeningChallengeContent() {
             Frequently Asked Questions
           </p>
           <h2 className="text-2xl font-bold text-neutral-900 mb-8">
-            What you need to know before signing up
+            What you <span className="text-[rgb(255,55,1)]">need to know</span> before signing up
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {FAQ.map((item) => (
