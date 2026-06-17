@@ -1,7 +1,8 @@
 "use client";
 
 import Footer from "@/components/layout/Footer";
-import Header from "@/components/layout/Header";
+import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
@@ -104,11 +105,45 @@ export default function ListeningChallengeContent() {
 
   return (
     <>
-      <Header />
+      {/* Funnel header: logo only */}
+      <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-[#f8d7cc]">
+        <div className="flex h-20 items-center justify-center px-4">
+          <Link href="/">
+            <Image
+              src="/logo.svg"
+              alt="Lingua-e"
+              width={0}
+              height={0}
+              sizes="100vw"
+              style={{ width: "auto", height: "52px" }}
+              priority
+            />
+          </Link>
+        </div>
+      </header>
 
       {/* Hero */}
-      <section className="bg-white pt-20 pb-16 px-4">
-        <div className="max-w-2xl mx-auto text-center">
+      <section className="relative bg-white pt-20 pb-16 px-4 overflow-hidden">
+        {/* Dot grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, rgba(255,55,1,0.2) 1.5px, transparent 1.5px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        {/* Fade dots toward the centre */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 75% 65% at 50% 50%, rgba(255,255,255,0.92), transparent 80%)",
+          }}
+        />
+        <div className="relative max-w-2xl mx-auto text-center">
           <p className="text-sm font-semibold uppercase tracking-widest text-[rgb(255,55,1)] mb-3">
             Free 5-day challenge
           </p>
