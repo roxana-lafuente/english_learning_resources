@@ -296,10 +296,10 @@ export default function ListeningChallengeContent() {
       {/* FAQ */}
       <section className="bg-neutral-50 py-16 px-4">
         <div className="max-w-3xl mx-auto">
-          <p className="text-sm font-semibold uppercase tracking-widest text-[rgb(255,55,1)] mb-3">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[rgb(255,55,1)] mb-3 text-center">
             Frequently Asked Questions
           </p>
-          <h2 className="text-2xl font-bold text-neutral-900 mb-8">
+          <h2 className="text-2xl font-bold text-neutral-900 mb-8 text-center">
             What you <span className="text-[rgb(255,55,1)]">need to know</span> before signing up
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
