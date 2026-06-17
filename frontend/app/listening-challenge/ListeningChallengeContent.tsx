@@ -219,19 +219,21 @@ export default function ListeningChallengeContent() {
       </section>
 
       {/* How it works */}
-      <section className="bg-neutral-50 py-16 px-4">
+      <section className="bg-[rgb(255,243,238)] py-16 px-4">
         <div className="max-w-2xl mx-auto">
           <h2 className="text-2xl font-bold text-neutral-900 mb-8">How it works</h2>
-          <ol className="space-y-4">
+          <ul className="space-y-4">
             {HOW_IT_WORKS.map((item, i) => (
               <li key={i} className="flex gap-4">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[rgb(255,55,1)] text-white text-sm font-bold flex items-center justify-center">
-                  {i + 1}
+                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[rgb(255,55,1)] text-white flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" width={14} height={14}>
+                    <path d="M5 13l4 4L19 7" />
+                  </svg>
                 </span>
                 <p className="text-neutral-700 pt-0.5">{item}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
