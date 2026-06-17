@@ -10,18 +10,36 @@ import Topics from "@/components/landing/Topics";
 import WhoItsFor from "@/components/landing/WhoItsFor";
 import { auth } from "@/lib/auth";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Lingua-e: Free English for Software Developers",
-  description:
-    "Interactive English lessons built for software developers. Practice standups, code reviews, and technical conversations. Free, no sign-up required.",
-  openGraph: {
+const META = {
+  en: {
     title: "Lingua-e: Free English for Software Developers",
     description:
       "Interactive English lessons built for software developers. Practice standups, code reviews, and technical conversations. Free, no sign-up required.",
   },
+  es: {
+    title: "Lingua-e: Inglés gratis para desarrolladores de software",
+    description:
+      "Lecciones de inglés interactivas creadas para desarrolladores de software. Practica standups, revisiones de código y conversaciones técnicas. Gratis, sin registro.",
+  },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = await headers();
+  const locale = headersList.get("x-locale") ?? "en";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  return {
+    title: m.title,
+    description: m.description,
+    openGraph: {
+      title: m.title,
+      description: m.description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 export default async function HomePage() {
   const session = await auth();

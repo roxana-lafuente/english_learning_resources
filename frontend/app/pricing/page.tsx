@@ -1,16 +1,34 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import PricingContent from "./PricingContent";
 
-export const metadata: Metadata = {
-  title: "Pricing: English for Developers",
-  description:
-    "Simple pricing for English learners who are software developers. Start free with A1 exercises, or go Pro for full access to A1-A2 content, unlimited exercises, and progress tracking.",
-  openGraph: {
-    title: "Pricing: English for Developers | Lingua-e",
+const META = {
+  en: {
+    title: "Pricing: English for Developers",
     description:
       "Simple pricing for English learners who are software developers. Start free with A1 exercises, or go Pro for full access to A1-A2 content, unlimited exercises, and progress tracking.",
   },
+  es: {
+    title: "Precios: Inglés para desarrolladores",
+    description:
+      "Precios simples para desarrolladores que aprenden inglés. Empieza gratis con ejercicios A1, o pasa a Pro para acceder a todo el contenido A1-A2, ejercicios ilimitados y seguimiento de tu progreso.",
+  },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = await headers();
+  const locale = headersList.get("x-locale") ?? "en";
+  const m = META[locale as "en" | "es"] ?? META.en;
+  return {
+    title: m.title,
+    description: m.description,
+    openGraph: {
+      title: m.title,
+      description: m.description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const faqSchema = {
   "@context": "https://schema.org",

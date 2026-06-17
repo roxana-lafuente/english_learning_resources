@@ -1,10 +1,18 @@
 import AccountContent from "./AccountContent";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 
-export const metadata: Metadata = {
-  title: "Account",
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = await headers();
+  const locale = headersList.get("x-locale") ?? "en";
+  return {
+    title: "Account",
+    robots: { index: false },
+    openGraph: {
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 export default function AccountPage() {
   return <AccountContent />;
