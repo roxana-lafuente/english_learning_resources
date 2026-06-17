@@ -244,7 +244,7 @@ export default function ListeningChallengeContent() {
       {/* How it works */}
       <section className="bg-[rgb(255,243,238)] py-16 px-4">
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold text-neutral-900 mb-8">How it works</h2>
+          <h2 className="text-2xl font-bold text-neutral-900 mb-8">How does the <span className="text-[rgb(255,55,1)]">challenge</span> work?</h2>
           <ul className="space-y-4">
             {HOW_IT_WORKS.map((item, i) => (
               <li key={i} className="flex gap-4">
