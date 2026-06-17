@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
-  const c = content[locale];
+  const c = content[locale] ?? content.en;
   const title = c.title;
   const description = c.subtitle ?? "";
   return {

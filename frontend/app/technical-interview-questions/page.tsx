@@ -1,21 +1,31 @@
-import TechnicalInterviewQuestionsContent from "./TechnicalInterviewQuestionsContent";
+import TechnicalInterviewQuestionsContent, { content } from "./TechnicalInterviewQuestionsContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title:
-    "10 Technical Interview Questions Every Developer Should Know How to Answer in English",
-  description:
-    "10 common technical interview questions with example answers in English, key vocabulary, and what the interviewer is really looking for. Designed for Spanish-speaking developers.",
-  openGraph: {
-    title:
-      "10 Technical Interview Questions Every Developer Should Know | Lingua-e",
-    description:
-      "10 common technical interview questions with example answers in English, key vocabulary, and what the interviewer is really looking for. Designed for Spanish-speaking developers.",
-  },
-  alternates: {
-    canonical: "https://lingua-e.com/technical-interview-questions",
-  },
-};
+const SITE_URL = "https://lingua-e.com";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale] ?? content.en;
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  const canonical =
+    locale === "es"
+      ? `${SITE_URL}/es/technical-interview-questions`
+      : `${SITE_URL}/en/technical-interview-questions`;
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+    alternates: {
+      canonical,
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

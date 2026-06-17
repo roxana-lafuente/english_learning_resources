@@ -42,7 +42,7 @@ type LangContent = {
   relatedLinks: { href: string; label: string; tag: string }[];
 };
 
-const content: { en: LangContent; es: LangContent } = {
+export const content: { en: LangContent; es: LangContent } = {
   en: {
     back: "← Back",
     eyebrow: "Technical interview English",
