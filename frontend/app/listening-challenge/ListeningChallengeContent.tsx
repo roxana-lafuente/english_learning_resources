@@ -171,7 +171,7 @@ export default function ListeningChallengeContent() {
             Free 5-day challenge
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4 leading-tight">
-            Better English Listening Skills in Just 5 Days
+            Better English <span className="text-[rgb(255,55,1)]">Listening Skills</span> in Just 5 Days
           </h1>
           <p className="text-xl text-neutral-600 mb-3">
             Open doors to international projects and bigger paychecks
