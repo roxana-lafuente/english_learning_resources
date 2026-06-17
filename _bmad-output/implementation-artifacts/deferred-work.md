@@ -118,5 +118,23 @@ The early-return path (unknown email / OAuth-only user) skips the DB write and R
 ### [SEO] New blog content targeting core keywords
 Write 2–3 new blog article pages: one targeting "english for developers" / "learn english for developers" (pillar page explaining the product and linking to all topics), one targeting "codigos en ingles" / "códigos en inglés" (bilingual Spanish-language article for the target audience), and optionally one on "CEFR for developers". Each needs a new Next.js route, sitemap entry, and internal links from relevant existing pages.
 
+---
+
+## From: listening-challenge-landing (2026-06-16)
+
+### [FEATURE] Build `/listening-challenge-thank-you` page
+The challenge form redirects to this route on success. It doesn't exist yet — currently a 404. Build a simple confirmation page: "You're in! Check your inbox on Monday." Add to `PUBLIC_FOOTER_PATHS` and sitemap.
+
+### [SECURITY] No rate limiting on `POST /api/v1/challenge/subscribe`
+Public, unauthenticated endpoint with no IP throttling or CAPTCHA. A bot can flood Systeme.io contacts and exhaust API quota. No rate-limiting infrastructure exists in the project yet. Fix when adding shared rate-limit middleware.
+
+### [RELIABILITY] `_tag_ids` module cache has no concurrency lock
+Module-level dict shared across background tasks. Concurrent submissions can trigger simultaneous tag-creation attempts (handled by the 422 retry path), adding extra Systeme.io round-trips under burst load. Pre-existing pattern from `add_contact`. Fix with a threading lock if this becomes a measurable issue.
+
+### [PRIVACY] Email address logged at INFO level in challenge endpoint
+`backend/app/api/v1/challenge.py:33` logs the submitter's email in plain text. Email is PII. Downgrade to DEBUG or hash before logging.
+
+---
+
 ### [SEO] More free A1 exercises to deepen topical authority
 Expand seed data in `backend/scripts/exercises/` for A1 lessons with thin content (zero or near-zero exercises), particularly the sprint-review topic. More exercises per lesson improves content depth signals and eliminates remaining soft 404 candidates. Target: every A1 lesson has at least 5 exercises.

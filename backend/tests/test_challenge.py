@@ -18,10 +18,8 @@ class TestChallengeSubscribe:
             )
         assert res.status_code == 201
         assert res.json() == {"status": "ok"}
-        # Background task was registered — the mock is not called synchronously
-        # by TestClient unless run_in_background is forced; verify it was queued
-        # by checking no error was raised and the endpoint responded correctly.
-        _ = mock_fn  # referenced to satisfy linter
+        # TestClient runs BackgroundTasks synchronously before returning.
+        mock_fn.assert_called_once_with("dev@example.com", "Ana Lopez")
 
     def test_valid_single_name(self) -> None:
         with patch("app.api.v1.challenge.add_challenge_contact"):

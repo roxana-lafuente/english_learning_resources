@@ -328,6 +328,7 @@ def add_challenge_contact(email: str, name: str) -> None:
     if fields:
         payload["fields"] = fields
 
+    contact_id: int | None = None
     try:
         resp = httpx.post(
             _API_URL,
@@ -362,7 +363,8 @@ def add_challenge_contact(email: str, name: str) -> None:
         logger.exception("Failed to add challenge contact to Systeme.io for %s", email)
         return
 
-    _apply_challenge_tags(int(contact_id), token)
+    if contact_id:
+        _apply_challenge_tags(int(contact_id), token)
 
 
 def delete_contact(email: str) -> None:

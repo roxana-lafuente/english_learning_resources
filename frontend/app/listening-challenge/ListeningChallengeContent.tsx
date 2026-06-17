@@ -3,7 +3,7 @@
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const HOW_IT_WORKS = [
   "We begin this challenge the Monday following your sign-up.",
@@ -48,6 +48,7 @@ function validateEmail(value: string): boolean {
 
 export default function ListeningChallengeContent() {
   const router = useRouter();
+  const submittingRef = useRef(false);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -77,6 +78,8 @@ export default function ListeningChallengeContent() {
     e.preventDefault();
     setSubmitError("");
     if (!validate()) return;
+    if (submittingRef.current) return;
+    submittingRef.current = true;
 
     setSubmitting(true);
     try {
@@ -95,6 +98,7 @@ export default function ListeningChallengeContent() {
       setSubmitError("Something went wrong, please try again");
     } finally {
       setSubmitting(false);
+      submittingRef.current = false;
     }
   }
 
