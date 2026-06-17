@@ -11,6 +11,7 @@ from sentry_sdk.integrations.starlette import StarletteIntegration
 
 from app import config
 from app.api.v1.a1 import router as a1_router
+from app.api.v1.challenge import router as challenge_router
 from app.api.v1.experiments import router as experiments_router
 from app.api.v1.admin import router as admin_router
 from app.api.v1.auth import router as auth_router
@@ -61,6 +62,7 @@ app.add_middleware(
 
 app.include_router(a1_router)
 app.include_router(admin_router)
+app.include_router(challenge_router)
 app.include_router(churn_router)
 app.include_router(auth_router)
 app.include_router(feedback_router)
