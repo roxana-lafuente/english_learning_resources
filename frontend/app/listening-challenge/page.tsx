@@ -2,13 +2,13 @@ import ListeningChallengeContent from "./ListeningChallengeContent";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Better English Listening Skills in Just 5 Days",
+  title: "English Listening Mastery Challenge for Software Developers - Sign Up",
   description:
-    "Open doors to international projects and bigger paychecks. Join the free 5-day English listening challenge for software developers.",
+    "This free English Listening challenge is designed to help you prepare for working in an international environment as a Software Developer.",
   openGraph: {
-    title: "Better English Listening Skills in Just 5 Days | Lingua-e",
+    title: "English Listening Mastery Challenge for Software Developers - Sign Up",
     description:
-      "Open doors to international projects and bigger paychecks. Join the free 5-day English listening challenge for software developers.",
+      "This free English Listening challenge is designed to help you prepare for working in an international environment as a Software Developer.",
   },
 };
 
