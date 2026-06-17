@@ -132,7 +132,7 @@ export default function ListeningChallengeThankYouContent() {
                 Special offer
               </span>
               <h2 className="text-xl font-bold text-neutral-900 leading-snug">
-                Si te ganan los nervios al hablar en la daily stand-up meeting, en este curso te
+                Si te ganan los <span className="text-[rgb(255,55,1)]">nervios al hablar en la daily stand-up meeting</span>, en este curso te
                 enseño a expresarte en inglés con confianza
               </h2>
               <p className="text-sm text-neutral-600 leading-relaxed">
