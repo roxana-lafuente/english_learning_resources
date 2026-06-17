@@ -141,7 +141,7 @@ export default function ListeningChallengeThankYouContent() {
                 usar y cómo responder sin quedarte en blanco.
               </p>
               <a
-                href="https://www.udemy.com/course/ingles-para-programadores/"
+                href="https://www.udemy.com/course/daily-standup-de-0-a-master-ingles-para-programadores/?referralCode=F5C8C6115499A3825A1F"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="self-start bg-[rgb(255,55,1)] hover:bg-[rgb(220,44,0)] text-white font-semibold py-3 px-6 rounded-lg transition-colors text-sm"
