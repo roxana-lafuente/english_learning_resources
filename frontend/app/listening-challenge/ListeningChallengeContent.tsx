@@ -16,13 +16,6 @@ const HOW_IT_WORKS = [
   "Don't get discouraged if this is too difficult; practice makes perfect.",
 ];
 
-const STATS = [
-  { value: "5", label: "companies" },
-  { value: "3", label: "countries" },
-  { value: "8+", label: "years of experience" },
-  { value: "4", label: "languages" },
-  { value: "2", label: "continents" },
-];
 
 const FAQ = [
   {
@@ -239,26 +232,26 @@ export default function ListeningChallengeContent() {
 
       {/* About */}
       <section className="bg-white py-16 px-4">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold text-neutral-900 mb-6">About your instructor</h2>
-          <p className="text-neutral-700 mb-10 leading-relaxed">
-            I am a Software Developer with 8 years of experience working in three different
-            countries: Argentina, Germany, and The Netherlands. I have worked for prominent
-            companies such as Intel, Electronic Arts, Booking.com, and Yelp. After a successful
-            career as a Software Developer, I am now pursuing my entrepreneurial dreams of being
-            my own boss. I would love to share what I have learned during my engineering career
-            to help make your international software career a success.
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-            {STATS.map((s) => (
-              <div
-                key={s.label}
-                className="text-center bg-neutral-50 rounded-xl py-4 px-2"
-              >
-                <p className="text-2xl font-bold text-[rgb(255,55,1)]">{s.value}</p>
-                <p className="text-xs text-neutral-500 mt-1">{s.label}</p>
-              </div>
-            ))}
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-2xl font-bold text-neutral-900 mb-8">About your instructor</h2>
+          <div className="flex flex-col md:flex-row gap-10 items-start">
+            <div className="flex-shrink-0 w-full md:w-56">
+              <Image
+                src="/roxyblog.png"
+                alt="Roxana Lafuente"
+                width={224}
+                height={280}
+                className="rounded-2xl object-cover w-full md:w-56"
+              />
+            </div>
+            <p className="text-neutral-700 leading-relaxed">
+              I am a Software Developer with 8 years of experience working in three different
+              countries: Argentina, Germany, and The Netherlands. I have worked for prominent
+              companies such as Intel, Electronic Arts, Booking.com, and Yelp. After a successful
+              career as a Software Developer, I am now pursuing my entrepreneurial dreams of being
+              my own boss. I would love to share what I have learned during my engineering career
+              to help make your international software career a success.
+            </p>
           </div>
         </div>
       </section>
