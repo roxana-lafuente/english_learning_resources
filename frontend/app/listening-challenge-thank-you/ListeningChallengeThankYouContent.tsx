@@ -119,13 +119,19 @@ export default function ListeningChallengeThankYouContent() {
         <div className="max-w-3xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <div>
-              <Image
-                src="/udemy.png"
-                alt="Inglés para Programadores en Udemy"
-                width={600}
-                height={400}
-                className="rounded-2xl object-cover w-full"
-              />
+              <a
+                href="https://www.udemy.com/course/daily-standup-de-0-a-master-ingles-para-programadores/?referralCode=F5C8C6115499A3825A1F"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src="/udemy.png"
+                  alt="Inglés para Programadores en Udemy"
+                  width={600}
+                  height={400}
+                  className="rounded-2xl object-cover w-full hover:opacity-90 transition-opacity"
+                />
+              </a>
             </div>
             <div className="flex flex-col gap-4">
               <span className="inline-block self-start text-xs font-bold uppercase tracking-widest text-[rgb(255,55,1)] border border-[rgb(255,55,1)] rounded-full px-3 py-1">
