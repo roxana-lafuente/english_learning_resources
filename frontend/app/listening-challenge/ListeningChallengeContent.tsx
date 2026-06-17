@@ -274,14 +274,21 @@ export default function ListeningChallengeContent() {
                 className="rounded-2xl object-cover w-full md:w-56"
               />
             </div>
-            <p className="text-neutral-700 leading-relaxed">
-              I am a Software Developer with 8 years of experience working in three different
-              countries: Argentina, Germany, and The Netherlands. I have worked for prominent
-              companies such as Intel, Electronic Arts, Booking.com, and Yelp. After a successful
-              career as a Software Developer, I am now pursuing my entrepreneurial dreams of being
-              my own boss. I would love to share what I have learned during my engineering career
-              to help make your international software career a success.
-            </p>
+            <div className="space-y-4 text-neutral-700 leading-relaxed">
+              <p>
+                I am a Software Developer with 8 years of experience working in three different
+                countries: Argentina, Germany, and The Netherlands.
+              </p>
+              <p>
+                I have worked for prominent companies such as Intel, Electronic Arts, Booking.com,
+                and Yelp.
+              </p>
+              <p>
+                After a successful career as a Software Developer, I am now pursuing my
+                entrepreneurial dreams. I would love to share what I have learned to help make
+                your international software career a success.
+              </p>
+            </div>
           </div>
         </div>
       </section>
