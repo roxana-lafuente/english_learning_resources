@@ -6,6 +6,36 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
+function FaqItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border border-neutral-200 rounded-xl bg-white overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left"
+      >
+        <span className="text-sm font-semibold text-neutral-900">{q}</span>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          width={16}
+          height={16}
+          className={`flex-shrink-0 text-[rgb(255,55,1)] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+      {open && (
+        <p className="px-5 pb-4 text-sm text-neutral-600 leading-relaxed">{a}</p>
+      )}
+    </div>
+  );
+}
+
 const HOW_IT_WORKS = [
   "We begin this challenge the Monday following your sign-up.",
   "The challenge lasts for 5 days. Each day, you will receive an email with a new English listening exercise.",
@@ -258,16 +288,13 @@ export default function ListeningChallengeContent() {
 
       {/* FAQ */}
       <section className="bg-neutral-50 py-16 px-4">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl font-bold text-neutral-900 mb-8">
             What you need to know before signing up
           </h2>
-          <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {FAQ.map((item) => (
-              <div key={item.q}>
-                <h3 className="text-base font-semibold text-neutral-900 mb-1">{item.q}</h3>
-                <p className="text-neutral-600">{item.a}</p>
-              </div>
+              <FaqItem key={item.q} q={item.q} a={item.a} />
             ))}
           </div>
         </div>
