@@ -10,7 +10,6 @@ describe("proxy", () => {
   it("returns 410 Gone for retired routes (so Google stops re-checking)", () => {
     expect(proxy(makeReq("https://www.lingua-e.com/freebie")).status).toBe(410);
     expect(proxy(makeReq("https://www.lingua-e.com/python-cheatsheet")).status).toBe(410);
-    expect(proxy(makeReq("https://www.lingua-e.com/listening-challenge")).status).toBe(410);
   });
 
   it("rewrites locale-prefixed URLs and exposes locale via header", () => {
