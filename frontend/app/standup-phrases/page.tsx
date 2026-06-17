@@ -1,16 +1,22 @@
-import StandupPhrasesContent from "./StandupPhrasesContent";
+import StandupPhrasesContent, { content } from "./StandupPhrasesContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "50 English Phrases for Your Daily Standup",
-  description:
-    "A ready-to-use phrase bank for software developers: what you did yesterday, what you are doing today, what is coming up, and how to communicate blockers in English.",
-  openGraph: {
-    title: "50 English Phrases for Your Daily Standup | Lingua-e",
-    description:
-      "A ready-to-use phrase bank for software developers: what you did yesterday, what you are doing today, what is coming up, and how to communicate blockers in English.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

@@ -1,16 +1,22 @@
-import OneOnOneEnInglesContent from "./OneOnOneEnInglesContent";
+import OneOnOneEnInglesContent, { content } from "./OneOnOneEnInglesContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "How to Talk to Your Manager in English in 1-on-1s",
-  description:
-    "Phrases and strategies for Spanish-speaking developers to make the most of their 1-on-1 meetings in English: status updates, asking for feedback, discussing blockers, and asking for a promotion.",
-  openGraph: {
-    title: "How to Talk to Your Manager in English in 1-on-1s | Lingua-e",
-    description:
-      "Phrases and strategies for Spanish-speaking developers to make the most of their 1-on-1 meetings in English: status updates, asking for feedback, discussing blockers, and asking for a promotion.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

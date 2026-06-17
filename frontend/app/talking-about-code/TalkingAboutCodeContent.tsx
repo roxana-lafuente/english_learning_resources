@@ -201,7 +201,7 @@ const PHRASES: Phrase[] = [
   },
 ];
 
-const content = {
+export const content = {
   en: {
     back: "← Back",
     eyebrow: "Developer English guide",

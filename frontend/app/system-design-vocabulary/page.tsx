@@ -1,16 +1,22 @@
-import SystemDesignVocabularyContent from "./SystemDesignVocabularyContent";
+import SystemDesignVocabularyContent, { content } from "./SystemDesignVocabularyContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "System Design Vocabulary Every Developer Should Know",
-  description:
-    "The key concepts, terms, and tradeoffs that come up in every system design interview: load balancers, caching, CAP theorem, consistency, latency, and more.",
-  openGraph: {
-    title: "System Design Vocabulary Every Developer Should Know | Lingua-e",
-    description:
-      "The key concepts, terms, and tradeoffs that come up in every system design interview: load balancers, caching, CAP theorem, consistency, latency, and more.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

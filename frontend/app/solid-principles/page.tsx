@@ -1,16 +1,22 @@
-import SolidPrinciplesContent from "./SolidPrinciplesContent";
+import SolidPrinciplesContent, { content } from "./SolidPrinciplesContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "SOLID Principles Explained in English: A Guide for Developers",
-  description:
-    "What each SOLID letter stands for, what it means in plain English, and Python code examples showing the difference between SOLID and non-SOLID code.",
-  openGraph: {
-    title: "SOLID Principles Explained in English: A Guide for Developers | Lingua-e",
-    description:
-      "What each SOLID letter stands for, what it means in plain English, and Python code examples showing the difference between SOLID and non-SOLID code.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

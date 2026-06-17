@@ -198,7 +198,7 @@ const CATEGORIES: Category[] = [
   },
 ];
 
-const content = {
+export const content = {
   en: {
     back: "← Back",
     eyebrow: "Developer English guide",

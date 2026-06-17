@@ -1,16 +1,22 @@
-import EmailsInEnglishContent from "./EmailsInEnglishContent";
+import EmailsInEnglishContent, { content } from "./EmailsInEnglishContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Writing Professional Emails in English: A Guide for Software Developers",
-  description:
-    "How to write work emails in English that are clear, polite, and professional: access requests, follow-ups, bug reports to stakeholders, escalations, and what to avoid.",
-  openGraph: {
-    title: "Writing Professional Emails in English: A Guide for Software Developers | Lingua-e",
-    description:
-      "How to write work emails in English that are clear, polite, and professional: access requests, follow-ups, bug reports to stakeholders, escalations, and what to avoid.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

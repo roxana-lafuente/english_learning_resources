@@ -138,7 +138,7 @@ const LEVELS = [
   },
 ];
 
-const content = {
+export const content = {
   en: {
     back: "← Back",
     title: "What is CEFR? English levels A1 to C2 for developers",

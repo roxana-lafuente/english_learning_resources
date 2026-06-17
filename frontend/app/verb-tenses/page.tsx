@@ -1,16 +1,22 @@
-import VerbTensesContent from "./VerbTensesContent";
+import VerbTensesContent, { content } from "./VerbTensesContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "English Verb Tenses for Developers",
-  description:
-    "The seven most important English verb tenses explained with real developer examples: standups, code reviews, retrospectives, and more.",
-  openGraph: {
-    title: "English Verb Tenses for Developers | Lingua-e",
-    description:
-      "The seven most important English verb tenses explained with real developer examples: standups, code reviews, retrospectives, and more.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.intro ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

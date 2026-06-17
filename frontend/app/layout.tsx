@@ -20,32 +20,35 @@ const SITE_URL =
   process.env.NEXTAUTH_URL ??
   "https://www.lingua-e.com";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Lingua-e: Free English for Software Developers",
-    template: "%s | Lingua-e",
-  },
-  description:
-    "Interactive English lessons for software developers. Practice standups, code reviews, and technical conversations. Free, no sign-up required.",
-  openGraph: {
-    siteName: "Lingua-e",
-    type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Lingua-e: English for Software Developers",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["/og-image.png"],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: "Lingua-e: Free English for Software Developers",
+      template: "%s | Lingua-e",
+    },
+    description:
+      "Interactive English lessons for software developers. Practice standups, code reviews, and technical conversations. Free, no sign-up required.",
+    openGraph: {
+      siteName: "Lingua-e",
+      type: "website",
+      locale: locale === "es" ? "es_ES" : "en_US",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Lingua-e: English for Software Developers",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: ["/og-image.png"],
+    },
+  };
+}
 
 const organizationSchema = {
   "@context": "https://schema.org",

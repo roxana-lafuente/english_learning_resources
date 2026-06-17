@@ -1,16 +1,22 @@
-import CefrForDevelopersContent from "./CefrForDevelopersContent";
+import CefrForDevelopersContent, { content } from "./CefrForDevelopersContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "CEFR for Developers: Which English Level Do You Need for Your Tech Career?",
-  description:
-    "Which CEFR level do you need for a remote job, an international team, or FAANG? A practical guide for software developers with a roadmap to improve.",
-  openGraph: {
-    title: "CEFR for Developers: Which English Level Do You Need for Your Tech Career? | Lingua-e",
-    description:
-      "Which CEFR level do you need for a remote job, an international team, or FAANG? A practical guide for software developers with a roadmap to improve.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

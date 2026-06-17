@@ -1,17 +1,22 @@
-import ComoExplicarUnBugContent from "./ComoExplicarUnBugContent";
+import ComoExplicarUnBugContent, { content } from "./ComoExplicarUnBugContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "How to Explain a Bug in English: Vocabulary and Phrases for Developers",
-  description:
-    "Learn how to explain bugs clearly in English: in standups, Slack, Jira tickets, and to non-technical people. Vocabulary table, example phrases, and a full ticket template.",
-  openGraph: {
-    title:
-      "How to Explain a Bug in English: Vocabulary and Phrases for Developers | Lingua-e",
-    description:
-      "Learn how to explain bugs clearly in English: in standups, Slack, Jira tickets, and to non-technical people. Vocabulary table, example phrases, and a full ticket template.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

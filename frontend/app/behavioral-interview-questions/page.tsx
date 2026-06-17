@@ -1,21 +1,31 @@
-import BehavioralInterviewQuestionsContent from "./BehavioralInterviewQuestionsContent";
+import BehavioralInterviewQuestionsContent, { content } from "./BehavioralInterviewQuestionsContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title:
-    "The 10 Most Frequently Asked Behavioral Interview Questions (and How to Answer Them in English)",
-  description:
-    "The 10 most common behavioral interview questions with example answers in English, key phrases to remember, and common mistakes to avoid. Designed for Spanish-speaking developers.",
-  openGraph: {
-    title:
-      "The 10 Most Frequently Asked Behavioral Interview Questions | Lingua-e",
-    description:
-      "The 10 most common behavioral interview questions with example answers in English, key phrases to remember, and common mistakes to avoid. Designed for Spanish-speaking developers.",
-  },
-  alternates: {
-    canonical: "https://lingua-e.com/behavioral-interview-questions",
-  },
-};
+const SITE_URL = "https://lingua-e.com";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  const canonical =
+    locale === "es"
+      ? `${SITE_URL}/es/behavioral-interview-questions`
+      : `${SITE_URL}/en/behavioral-interview-questions`;
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+    alternates: {
+      canonical,
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

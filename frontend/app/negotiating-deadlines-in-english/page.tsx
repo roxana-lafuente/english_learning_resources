@@ -1,16 +1,22 @@
-import NegotiatingDeadlinesContent from "./NegotiatingDeadlinesContent";
+import NegotiatingDeadlinesContent, { content } from "./NegotiatingDeadlinesContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "How to Negotiate Deadlines in English: Phrases and Strategies for Developers",
-  description:
-    "Learn how to push back on unrealistic deadlines, flag risks early, ask for more time, and negotiate scope in professional English. Exact phrases for Spanish-speaking developers.",
-  openGraph: {
-    title: "How to Negotiate Deadlines in English | Lingua-e",
-    description:
-      "Learn how to push back on unrealistic deadlines, flag risks early, ask for more time, and negotiate scope in professional English. Exact phrases for Spanish-speaking developers.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

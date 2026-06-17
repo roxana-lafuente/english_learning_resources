@@ -26,7 +26,7 @@ interface Section {
   subsections: Subsection[];
 }
 
-const content = {
+export const content = {
   en: {
     back: "← Back",
     eyebrow: "Daily standup English guide",

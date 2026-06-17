@@ -1,16 +1,22 @@
-import InglesProgramadoresContent from "./InglesProgramadoresContent";
+import InglesProgramadoresContent, { content } from "./InglesProgramadoresContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Inglés para Programadores: Guía Completa para Empresas Internacionales | Lingua-e",
-  description:
-    "Todo lo que necesitas para usar el inglés como developer: standups, pull requests, emails, entrevistas técnicas y vocabulario técnico. La guía completa de inglés para programadores.",
-  openGraph: {
-    title: "Inglés para Programadores: Guía Completa para Empresas Internacionales | Lingua-e",
-    description:
-      "Todo lo que necesitas para usar el inglés como developer: standups, pull requests, emails, entrevistas técnicas y vocabulario técnico. La guía completa de inglés para programadores.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

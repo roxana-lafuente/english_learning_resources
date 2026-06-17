@@ -1,16 +1,22 @@
-import CefrContent from "./CefrContent";
+import CefrContent, { content } from "./CefrContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "What is CEFR? English Levels A1 to C2 for Developers",
-  description:
-    "Understand CEFR English levels from A1 to C2. See what each level means for a developer, and how to test your English level for free.",
-  openGraph: {
-    title: "What is CEFR? English Levels A1 to C2 for Developers | Lingua-e",
-    description:
-      "Understand CEFR English levels from A1 to C2. See what each level means for a developer, and how to test your English level for free.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.intro ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

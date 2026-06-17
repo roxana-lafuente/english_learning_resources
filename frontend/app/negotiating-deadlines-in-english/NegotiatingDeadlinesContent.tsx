@@ -13,7 +13,7 @@ type BeforeAfterItem = {
   note: string;
 };
 
-const content = {
+export const content = {
   en: {
     back: "← Back",
     eyebrow: "English for developers: deadlines and timelines",

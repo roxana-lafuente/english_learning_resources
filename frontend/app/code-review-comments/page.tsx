@@ -1,17 +1,22 @@
-import CodeReviewCommentsContent from "./CodeReviewCommentsContent";
+import CodeReviewCommentsContent, { content } from "./CodeReviewCommentsContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Code Review Comments in English: Orders, Suggestions, and What Blocks a Merge",
-  description:
-    "How to write pull request comments that are clear and professional: the difference between orders and suggestions, blocking vs nice-to-have, and how to handle scope creep.",
-  openGraph: {
-    title:
-      "Code Review Comments in English: Orders, Suggestions, and What Blocks a Merge | Lingua-e",
-    description:
-      "How to write pull request comments that are clear and professional: the difference between orders and suggestions, blocking vs nice-to-have, and how to handle scope creep.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

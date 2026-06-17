@@ -57,7 +57,7 @@ const MEETINGS = [
   },
 ];
 
-const content = {
+export const content = {
   en: {
     back: "← Back",
     eyebrow: "Developer English guide",

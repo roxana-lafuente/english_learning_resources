@@ -14,7 +14,7 @@ type PhraseGroup = {
 
 type ChecklistItem = string;
 
-const content = {
+export const content = {
   en: {
     back: "← Back",
     eyebrow: "English for developers: 1-on-1 meetings",

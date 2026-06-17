@@ -1,16 +1,22 @@
-import TalkingAboutCodeContent from "./TalkingAboutCodeContent";
+import TalkingAboutCodeContent, { content } from "./TalkingAboutCodeContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "How to Talk About Code in English",
-  description:
-    "Learn how to explain, present, and discuss code in English: the verbs developers use to describe what code does, sentence patterns for walkthroughs, and phrases for code reviews and pair programming.",
-  openGraph: {
-    title: "How to Talk About Code in English | Lingua-e",
-    description:
-      "Learn how to explain, present, and discuss code in English: the verbs developers use to describe what code does, sentence patterns for walkthroughs, and phrases for code reviews and pair programming.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

@@ -83,7 +83,7 @@ const TENSES = [
   },
 ];
 
-const content = {
+export const content = {
   en: {
     back: "← Back to Blog",
     eyebrow: "Grammar guide",

@@ -43,7 +43,7 @@ const CATEGORIES = {
   agile: { en: "Agile and teamwork", es: "Ágil y trabajo en equipo" },
 };
 
-const content = {
+export const content = {
   en: {
     back: "← Back",
     eyebrow: "Developer English guide",

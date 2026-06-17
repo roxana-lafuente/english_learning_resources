@@ -7,7 +7,7 @@ import Header from "@/components/layout/Header";
 import { useLang } from "@/lib/i18n";
 import Link from "next/link";
 
-const content = {
+export const content = {
   en: {
     back: "← Back",
     eyebrow: "Design principles in English",

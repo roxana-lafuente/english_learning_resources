@@ -1,16 +1,22 @@
-import ScrumContent from "./ScrumContent";
+import ScrumContent, { content } from "./ScrumContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Scrum English: Vocabulary for Every Ceremony",
-  description:
-    "The essential Scrum vocabulary in English: daily standup, sprint planning, sprint review, and retrospective. Phrases and examples for developers.",
-  openGraph: {
-    title: "Scrum English: Vocabulary for Every Ceremony | Lingua-e",
-    description:
-      "The essential Scrum vocabulary in English: daily standup, sprint planning, sprint review, and retrospective. Phrases and examples for developers.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

@@ -1,17 +1,22 @@
-import DuolingoInglesTecnicoContent from "./DuolingoInglesTecnicoContent";
+import DuolingoInglesTecnicoContent, { content } from "./DuolingoInglesTecnicoContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Por Qué Duolingo No Mejora Tu Inglés Técnico: Guía para Developers",
-  description:
-    "Duolingo es bueno para principiantes, pero no enseña el inglés que necesitas como developer. Descubre por qué y qué hacer en cambio para mejorar tu inglés técnico.",
-  openGraph: {
-    title:
-      "Por Qué Duolingo No Mejora Tu Inglés Técnico | Lingua-e",
-    description:
-      "Duolingo es bueno para principiantes, pero no enseña el inglés que necesitas como developer. Descubre por qué y qué hacer en cambio para mejorar tu inglés técnico.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

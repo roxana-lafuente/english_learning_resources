@@ -1,16 +1,22 @@
-import CodingAcronymsContent from "./CodingAcronymsContent";
+import CodingAcronymsContent, { content } from "./CodingAcronymsContent";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Coding Acronyms in English: LGTM, WIP, PR and More",
-  description:
-    "The most common coding acronyms used in software teams: LGTM, WIP, PR, AFK, and more. Meanings, usage examples, and context for Spanish-speaking developers.",
-  openGraph: {
-    title: "Coding Acronyms in English: LGTM, WIP, PR and More | Lingua-e",
-    description:
-      "The most common coding acronyms used in software teams: LGTM, WIP, PR, AFK, and more. Meanings, usage examples, and context for Spanish-speaking developers.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = ((await headers()).get("x-locale") ?? "en") as "en" | "es";
+  const c = content[locale];
+  const title = c.title;
+  const description = c.subtitle ?? "";
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Lingua-e`,
+      description,
+      locale: locale === "es" ? "es_ES" : "en_US",
+    },
+  };
+}
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
