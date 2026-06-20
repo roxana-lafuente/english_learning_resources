@@ -74,7 +74,7 @@ const articleSchema = {
     "The 10 most common behavioral interview questions with example answers in English, key phrases to remember, and common mistakes to avoid. Designed for Spanish-speaking developers.",
   url: "https://lingua-e.com/behavioral-interview-questions",
   datePublished: "2026-06-19",
-  dateModified: "2026-06-19",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
@@ -86,6 +86,50 @@ const articleSchema = {
     url: "https://lingua-e.com",
   },
   inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/technical-interview-questions",
+    "https://lingua-e.com/coding-interviews",
+    "https://lingua-e.com/standup-phrases",
+  ],
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Answer Behavioral Interview Questions in English",
+  description:
+    "A step-by-step guide to answering behavioral interview questions in English using the STAR method.",
+  step: [
+    {
+      "@type": "HowToStep",
+      name: "Understand the question type",
+      text: "Recognize that behavioral questions start with 'Tell me about a time when...' or 'Give me an example of...' and require a real story from your experience.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Use the STAR method",
+      text: "Structure your answer: Situation (set the context), Task (your responsibility), Action (what you specifically did), Result (the outcome, ideally with numbers).",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Start with your current or most recent role",
+      text: "Open with: 'In my previous role as...' or 'When I was working at...' to immediately establish credibility.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Use 'I' not 'we'",
+      text: "Interviewers want to know your contribution. Say 'I refactored the module' not 'We refactored the module'.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Close with a quantified result",
+      text: "End with: 'As a result, we reduced deployment time by 40%' or 'The bug was resolved within two hours and no data was lost'.",
+    },
+  ],
 };
 
 const faqSchema = {
@@ -129,6 +173,10 @@ export default function BehavioralInterviewQuestionsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
       <script
         type="application/ld+json"

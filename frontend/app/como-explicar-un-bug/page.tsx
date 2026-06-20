@@ -53,13 +53,23 @@ const articleSchema = {
     "Learn how to explain bugs clearly in English: in standups, Slack, Jira tickets, and to non-technical people. Vocabulary table, example phrases, and a full ticket template.",
   url: "https://lingua-e.com/como-explicar-un-bug",
   datePublished: "2026-05-20",
-  dateModified: "2026-05-20",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/talking-about-code",
+    "https://lingua-e.com/standup-phrases",
+    "https://lingua-e.com/code-review-comments",
+  ],
 };
 
 const faqSchema = {

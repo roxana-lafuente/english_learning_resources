@@ -53,13 +53,23 @@ const articleSchema = {
     "What each SOLID letter stands for, what it means in plain English, and Python code examples showing the difference between SOLID and non-SOLID code.",
   url: "https://lingua-e.com/solid-principles",
   datePublished: "2026-06-15",
-  dateModified: "2026-06-15",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/system-design-vocabulary",
+    "https://lingua-e.com/talking-about-code",
+    "https://lingua-e.com/technical-interview-questions",
+  ],
 };
 
 const faqSchema = {

@@ -53,13 +53,23 @@ const articleSchema = {
     "How to write pull request comments that are clear and professional: the difference between orders and suggestions, blocking vs nice-to-have, and how to handle scope creep.",
   url: "https://lingua-e.com/code-review-comments",
   datePublished: "2026-06-13",
-  dateModified: "2026-06-13",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/coding-acronyms",
+    "https://lingua-e.com/talking-about-code",
+    "https://lingua-e.com/phrasal-verbs",
+  ],
 };
 
 const faqSchema = {

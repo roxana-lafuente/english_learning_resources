@@ -53,13 +53,23 @@ const articleSchema = {
     "A practical guide to the most common questions in each type of developer interview: recruiter screen, coding challenge, system design, and cultural fit. With tips on how to answer them in English.",
   url: "https://lingua-e.com/coding-interviews",
   datePublished: "2026-04-30",
-  dateModified: "2026-04-30",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/technical-interview-questions",
+    "https://lingua-e.com/behavioral-interview-questions",
+    "https://lingua-e.com/system-design-vocabulary",
+  ],
 };
 
 const faqSchema = {

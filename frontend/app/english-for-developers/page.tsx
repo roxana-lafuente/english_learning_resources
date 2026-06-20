@@ -53,13 +53,23 @@ const articleSchema = {
     "Why generic English courses fail developers, and how to practice the 5 situations that matter: standups, code reviews, 1:1s, incidents, and technical docs.",
   url: "https://lingua-e.com/english-for-developers",
   datePublished: "2026-06-09",
-  dateModified: "2026-06-09",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/cefr-for-developers",
+    "https://lingua-e.com/cefr",
+    "https://lingua-e.com/coding-acronyms",
+  ],
 };
 
 const faqSchema = {

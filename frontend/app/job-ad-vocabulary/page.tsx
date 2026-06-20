@@ -53,13 +53,23 @@ const articleSchema = {
     "The words you keep running into on LinkedIn and tech job boards: greenfield, IC, OTE, RSUs, vesting cliff, hands-on, and more. What they mean and how recruiters use them.",
   url: "https://lingua-e.com/job-ad-vocabulary",
   datePublished: "2026-05-13",
-  dateModified: "2026-05-13",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/technical-interview-questions",
+    "https://lingua-e.com/behavioral-interview-questions",
+    "https://lingua-e.com/cefr-for-developers",
+  ],
 };
 
 const definedTermSetSchema = {

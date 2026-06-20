@@ -53,13 +53,23 @@ const articleSchema = {
     "Learn how to push back on unrealistic deadlines, flag risks early, ask for more time, and negotiate scope in professional English. Exact phrases for Spanish-speaking developers.",
   url: "https://lingua-e.com/negotiating-deadlines-in-english",
   datePublished: "2026-06-18",
-  dateModified: "2026-06-18",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/emails-in-english",
+    "https://lingua-e.com/one-on-one-en-ingles",
+    "https://lingua-e.com/standup-phrases",
+  ],
 };
 
 const faqSchema = {

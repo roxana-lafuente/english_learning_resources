@@ -48,9 +48,23 @@ const articleSchema = {
     "Learn how to explain, present, and discuss code in English: the verbs developers use to describe what code does, sentence patterns for walkthroughs, and phrases for code reviews and pair programming.",
   url: "https://lingua-e.com/talking-about-code",
   datePublished: "2026-04-21",
-  dateModified: "2026-04-27",
-  author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  dateModified: "2026-06-20",
+  author: {
+    "@type": "Person",
+    name: "Roxana Lafuente",
+    url: "https://www.roxanalafuente.com",
+  },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/code-review-comments",
+    "https://lingua-e.com/coding-acronyms",
+    "https://lingua-e.com/standup-phrases",
+  ],
 };
 
 const faqSchema = {

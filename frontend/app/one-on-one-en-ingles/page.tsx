@@ -53,13 +53,23 @@ const articleSchema = {
     "Phrases and strategies for Spanish-speaking developers to make the most of their 1-on-1 meetings in English: status updates, asking for feedback, discussing blockers, and asking for a promotion.",
   url: "https://lingua-e.com/one-on-one-en-ingles",
   datePublished: "2026-06-16",
-  dateModified: "2026-06-16",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/standup-phrases",
+    "https://lingua-e.com/behavioral-interview-questions",
+    "https://lingua-e.com/negotiating-deadlines-in-english",
+  ],
 };
 
 const faqSchema = {

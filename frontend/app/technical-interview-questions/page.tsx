@@ -88,6 +88,50 @@ const articleSchema = {
     url: "https://lingua-e.com",
   },
   inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/behavioral-interview-questions",
+    "https://lingua-e.com/system-design-vocabulary",
+    "https://lingua-e.com/coding-interviews",
+  ],
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Answer Technical Interview Questions in English",
+  description:
+    "How to structure and deliver clear technical answers in English during a developer interview.",
+  step: [
+    {
+      "@type": "HowToStep",
+      name: "Think out loud",
+      text: "Say: 'Let me think through this. My first instinct is...' Silence is worse than thinking out loud.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "State your assumptions",
+      text: "Say: 'I am assuming we need to optimize for read speed rather than write speed' before diving into a solution.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Start with the simple solution",
+      text: "Describe the naive approach first, then say: 'We could improve this by...' to show you can think incrementally.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Use precise vocabulary",
+      text: "Use terms like 'race condition', 'idempotent', 'eventual consistency', and 'horizontal scaling' to signal domain fluency.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Summarize your answer",
+      text: "Close with: 'To summarize: I would use X because Y, with the trade-off that Z.' This shows structured thinking.",
+    },
+  ],
 };
 
 const faqSchema = {
@@ -131,6 +175,10 @@ export default function TechnicalInterviewQuestionsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
       <script
         type="application/ld+json"

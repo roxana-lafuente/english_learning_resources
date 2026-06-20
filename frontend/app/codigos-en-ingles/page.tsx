@@ -53,7 +53,7 @@ const articleSchema = {
     "The most common dev terms in English for Spanish-speaking developers: PR, WIP, LGTM, deploy, staging, standup, sprint, and 15 more with usage examples.",
   url: "https://lingua-e.com/codigos-en-ingles",
   datePublished: "2026-06-10",
-  dateModified: "2026-06-10",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
@@ -61,6 +61,15 @@ const articleSchema = {
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
   inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/coding-acronyms",
+    "https://lingua-e.com/talking-about-code",
+    "https://lingua-e.com/code-review-comments",
+  ],
 };
 
 export default function CodigosEnInglesPage() {

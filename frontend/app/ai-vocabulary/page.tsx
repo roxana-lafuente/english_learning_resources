@@ -48,9 +48,23 @@ const articleSchema = {
     "A practical glossary of AI and machine learning terms used in software teams: LLM, token, context window, RAG, hallucination, fine-tuning, and more. Clear definitions with real developer examples.",
   url: "https://lingua-e.com/ai-vocabulary",
   datePublished: "2026-04-21",
-  dateModified: "2026-04-27",
-  author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  dateModified: "2026-06-20",
+  author: {
+    "@type": "Person",
+    name: "Roxana Lafuente",
+    url: "https://www.roxanalafuente.com",
+  },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/system-design-vocabulary",
+    "https://lingua-e.com/talking-about-code",
+    "https://lingua-e.com/solid-principles",
+  ],
 };
 
 const definedTermSetSchema = {

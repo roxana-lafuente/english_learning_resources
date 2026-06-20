@@ -53,13 +53,23 @@ const articleSchema = {
     "A ready-to-use phrase bank for software developers: what you did yesterday, what you are doing today, what is coming up, and how to communicate blockers in English.",
   url: "https://lingua-e.com/standup-phrases",
   datePublished: "2026-06-12",
-  dateModified: "2026-06-12",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/scrum",
+    "https://lingua-e.com/coding-acronyms",
+    "https://lingua-e.com/phrasal-verbs",
+  ],
 };
 
 const faqSchema = {

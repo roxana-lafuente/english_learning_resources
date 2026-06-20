@@ -48,9 +48,23 @@ const articleSchema = {
     "The most common English idioms in software and tech work: boil the ocean, low hanging fruit, wear many hats, move the needle, and more. Plain explanations and real examples from developer conversations.",
   url: "https://lingua-e.com/idioms",
   datePublished: "2026-04-21",
-  dateModified: "2026-04-27",
-  author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  dateModified: "2026-06-20",
+  author: {
+    "@type": "Person",
+    name: "Roxana Lafuente",
+    url: "https://www.roxanalafuente.com",
+  },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/phrasal-verbs",
+    "https://lingua-e.com/standup-phrases",
+    "https://lingua-e.com/coding-acronyms",
+  ],
 };
 
 const definedTermSetSchema = {

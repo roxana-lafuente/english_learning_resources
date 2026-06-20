@@ -48,9 +48,23 @@ const articleSchema = {
     "The seven most important English verb tenses explained with real developer examples: standups, code reviews, retrospectives, and more.",
   url: "https://lingua-e.com/verb-tenses",
   datePublished: "2026-04-21",
-  dateModified: "2026-04-27",
-  author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  dateModified: "2026-06-20",
+  author: {
+    "@type": "Person",
+    name: "Roxana Lafuente",
+    url: "https://www.roxanalafuente.com",
+  },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/cefr",
+    "https://lingua-e.com/english-for-developers",
+    "https://lingua-e.com/talking-about-code",
+  ],
 };
 
 const faqSchema = {

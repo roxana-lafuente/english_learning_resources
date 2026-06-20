@@ -53,13 +53,23 @@ const articleSchema = {
     "How to write work emails in English that are clear, polite, and professional: access requests, follow-ups, bug reports to stakeholders, escalations, and what to avoid.",
   url: "https://lingua-e.com/emails-in-english",
   datePublished: "2026-06-14",
-  dateModified: "2026-06-14",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/standup-phrases",
+    "https://lingua-e.com/negotiating-deadlines-in-english",
+    "https://lingua-e.com/one-on-one-en-ingles",
+  ],
 };
 
 const faqSchema = {

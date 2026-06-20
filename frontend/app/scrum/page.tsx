@@ -48,9 +48,58 @@ const articleSchema = {
     "A practical guide to every Scrum ceremony in English: daily standup, sprint planning, sprint review, retrospective, and backlog refinement. Vocabulary, phrases, and tips for developers.",
   url: "https://lingua-e.com/scrum",
   datePublished: "2026-04-21",
-  dateModified: "2026-04-27",
-  author: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  dateModified: "2026-06-20",
+  author: {
+    "@type": "Person",
+    name: "Roxana Lafuente",
+    url: "https://www.roxanalafuente.com",
+  },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/standup-phrases",
+    "https://lingua-e.com/coding-acronyms",
+    "https://lingua-e.com/behavioral-interview-questions",
+  ],
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Participate in Scrum Meetings in English",
+  description:
+    "A practical guide to speaking up in each Scrum ceremony using the right vocabulary in English.",
+  step: [
+    {
+      "@type": "HowToStep",
+      name: "Daily Standup: give your update",
+      text: "Say: 'Yesterday I worked on X. Today I am planning to Y. I have a blocker with Z.' Keep it under two minutes.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Sprint Planning: commit to stories",
+      text: "Say: 'I can take this story' or 'I am not confident we can finish this in one sprint' to push back on scope.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Sprint Review: present your work",
+      text: "Say: 'Let me walk you through what we built this sprint' and demo the feature to stakeholders.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Retrospective: share feedback",
+      text: "Use: 'Something that went well was...' and 'One thing we could improve is...' to contribute constructively.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Backlog Refinement: estimate stories",
+      text: "Say: 'We cannot estimate this without knowing the expected behavior' if a story lacks detail.",
+    },
+  ],
 };
 
 const faqSchema = {
@@ -102,6 +151,10 @@ export default function ScrumPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
       <script
         type="application/ld+json"

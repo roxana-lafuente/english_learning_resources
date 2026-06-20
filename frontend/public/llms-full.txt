@@ -1,0 +1,147 @@
+# Lingua-e -- Full Content Index for LLMs
+
+This file provides detailed descriptions of every page on lingua-e.com for AI crawlers. Lingua-e is an English learning app for Spanish-speaking software developers. It focuses on the real English used in tech teams: standups, code reviews, sprint ceremonies, technical interviews, and professional written communication.
+
+## https://lingua-e.com
+
+The Lingua-e homepage introduces the app and its mission: helping Spanish-speaking developers build the professional English skills they actually need at work. It explains the CEFR-aligned learning path, the topic-based lesson structure, and the difference between Lingua-e and general-purpose language apps like Duolingo. The page highlights key features including interactive exercises, listening comprehension, vocabulary cards, and progress tracking. A free A1 tier is available with no credit card required; the Pro plan unlocks full A1-A2 access and unlimited exercises.
+
+## https://lingua-e.com/blog
+
+The blog listing page shows all published articles on English for software developers. Topics include coding acronyms, phrasal verbs, idioms, scrum vocabulary, verb tenses, AI terminology, job ad vocabulary, system design vocabulary, professional emails, standup phrases, code review comments, technical interview preparation, and more. Each article card includes the title, a short description, and a topic tag. Articles are written in both English and Spanish to serve the bilingual developer audience.
+
+## https://lingua-e.com/a1
+
+The A1 course page is the entry point for beginners. It lists all A1-level English lessons organized by developer topic: greetings and introductions, describing your job, asking basic questions, participating in a standup, and more. Each lesson includes vocabulary cards, listening exercises, multiple choice, fill-in-the-gap, and error correction. The A1 tier is free. The page explains the CEFR level system and what a learner can do after completing the A1 track.
+
+## https://lingua-e.com/listening-challenge
+
+The Listening Challenge is a free 5-day email challenge designed for software developers who want to improve their English listening comprehension. Each day a tech-related listening exercise is delivered by email: a developer dialogue, a standup recording, or a technical explanation. The challenge starts on the Monday after sign-up. It is aimed at B1 to B2 learners who can read English but struggle to understand it when spoken at normal speed by native or fluent speakers.
+
+## https://lingua-e.com/practice
+
+The practice hub links to all free interactive English exercises available without an account. Exercises cover verb tenses, developer vocabulary, computer parts, GitHub vocabulary, UI vocabulary labels, and more. Each exercise type is described with its difficulty level and the skills it targets. The hub is designed as a starting point for learners who want to try the app before signing up.
+
+## https://lingua-e.com/practice/verb-tenses
+
+This practice page provides interactive exercises on the nine most important English verb tenses for software developers. Each exercise presents a developer scenario (standup update, incident description, code review comment) and asks the learner to choose or complete the correct verb form. Tenses covered include simple past, present continuous, present perfect, past continuous, future with going to, and future perfect. Immediate feedback explains why each answer is right or wrong.
+
+## https://lingua-e.com/practice/computer-parts
+
+An interactive diagram exercise where learners label the physical components of a desktop computer. Clicking on a highlighted part reveals the English name and a short definition. Designed for A1-level learners building hardware vocabulary. Components covered include monitor, keyboard, mouse, CPU, RAM, hard drive, and speakers.
+
+## https://lingua-e.com/practice/computer-vocabulary
+
+Vocabulary flashcard and quiz exercises covering computer hardware and software terms. Each card shows the English term, its pronunciation guide, and a usage example in a developer context. The quiz mode asks learners to match terms to definitions or complete sentences. Suitable for A1 to A2 learners.
+
+## https://lingua-e.com/practice/developer-vocabulary
+
+Interactive exercises for core developer vocabulary: deploy, merge, refactor, debug, commit, branch, review, rollback, and more. Exercises include fill-in-the-gap with a word bank, sentence completion, and matching. Each term includes a real example sentence from a standup, pull request, or incident report. Aimed at A2 to B1 learners.
+
+## https://lingua-e.com/practice/github-vocabulary
+
+Exercises focused on GitHub-specific vocabulary and workflow terms: pull request, fork, branch, commit, merge conflict, rebase, clone, issue, and review. Learners complete sentences, answer multiple choice questions, and label a diagram of the GitHub flow. Designed for developers who use GitHub daily but have not yet learned the English vocabulary for describing their actions precisely.
+
+## https://lingua-e.com/practice/ui-vocabulary
+
+An interactive exercise where learners label UI elements in a browser window mockup: address bar, tab, navigation menu, button, form field, dropdown, modal, and more. The exercise tests recognition of English UI terminology that comes up in design reviews, bug reports, and feature discussions. Suitable for A2 to B1 learners.
+
+## https://lingua-e.com/coding-acronyms
+
+A reference guide to 25 or more abbreviations used in software teams, grouped by context: code review terms (LGTM, NIT, WIP, RFC), team communication (AFK, OOO, FYI, TL;DR, ETA, TBD, IMO, AFAIK), and workplace shorthand (ASAP, EOD, DM, PR). Each entry includes the full expansion, a pronunciation note, a real usage example in a sentence, and common mistakes Spanish-speaking developers make when using these terms. Designed for B1 to B2 learners who work on international teams and encounter these abbreviations daily in Slack and GitHub.
+
+## https://lingua-e.com/phrasal-verbs
+
+A guide to the most common English phrasal verbs used in software development work. Phrasal verbs covered include: set up, roll back, spin up, tear down, hand off, pick up, walk through, look into, push back, kick off, check in, and wrap up. Each entry explains the meaning, shows how it differs from the individual words, and provides two or three real examples from standups, code reviews, deployments, and project handoffs. Targeted at B1 to B2 developers who encounter these verbs in team communication but are uncertain about their exact meaning or usage.
+
+## https://lingua-e.com/idioms
+
+A guide to English idioms that appear regularly in tech team conversations, organized by the situations where they are heard. Idioms covered include: boil the ocean, low hanging fruit, move the goalposts, kick the can down the road, reinvent the wheel, ballpark figure, under the hood, wear many hats, in the weeds, and put out fires. Each entry explains the literal and figurative meaning, gives a developer-specific example sentence, and flags common misuses. Aimed at B1 to B2 developers who hear these expressions in meetings and read them in Slack but cannot always parse them accurately.
+
+## https://lingua-e.com/scrum
+
+A comprehensive vocabulary and phrase guide for every Scrum ceremony in English. The article covers the daily standup (what to say when you are blocked, when you are making progress, when you finished a task), sprint planning (how to commit or push back on stories), sprint review (how to present work to stakeholders), retrospective (how to share what went well and what to improve), and backlog refinement (how to ask for more information before estimating). Each ceremony section includes specific phrases that developers can use immediately. Designed for B1 developers working on Scrum teams with English as the working language.
+
+## https://lingua-e.com/verb-tenses
+
+An explanation of the nine most important English verb tenses for software developers, with real examples drawn from standups, code reviews, retrospectives, incident post-mortems, and sprint ceremonies. Each tense section explains when to use it, gives a developer-specific formula, and shows three or four example sentences. Tenses covered include simple present, simple past, present continuous, present perfect, past continuous, past perfect, future with going to, future simple (will), and future perfect. Common mistakes made by Spanish speakers are flagged for each tense. Aimed at A2 to B1 learners building grammatical accuracy for professional communication.
+
+## https://lingua-e.com/ai-vocabulary
+
+A practical glossary of AI and machine learning terms that now appear in job descriptions, technical interviews, architecture discussions, and everyday team conversations. Terms defined include: LLM (Large Language Model), token, context window, hallucination, RAG (Retrieval-Augmented Generation), fine-tuning, embedding, prompt, temperature, agent, guardrails, and vector database. Each definition is written in plain English with a real developer usage example. The article explains how these terms relate to each other and flags the ones that are most likely to come up in a technical interview. Designed for B2 developers working with or building AI features.
+
+## https://lingua-e.com/talking-about-code
+
+A guide to the specific English vocabulary and sentence patterns used when explaining, reviewing, and discussing code. The article covers verbs developers use to describe what code does (declare, initialize, call, invoke, pass, return, iterate, handle, throw, parse, implement), sentence patterns for code walkthroughs (this function takes X and returns Y), and phrases for code review and pair programming (can you walk me through this, why did you choose this approach, this catch block handles). Designed for B1 to B2 developers who can write code in English but struggle to explain their logic clearly during reviews and pairings.
+
+## https://lingua-e.com/english-for-developers
+
+An article explaining why generic English courses fail software developers and what to practice instead. The five most important situations for developer English are identified: daily standups (describing what you did, what you are doing, and what is blocking you), code reviews (leaving precise and diplomatic comments), 1:1 meetings with your manager (advocating for yourself, discussing growth), incident response (communicating clearly under pressure), and technical documentation (README files, ADRs, and pull request descriptions). The article ends with a practical practice plan. Aimed at B1 developers who feel stuck after using general-purpose English apps.
+
+## https://lingua-e.com/codigos-en-ingles
+
+A Spanish-language glossary of the most common English coding terms and developer abbreviations used in international tech teams. The article explains terms like pull request, merge, deploy, staging, hotfix, standup, sprint, backlog, blocker, and LGTM, giving each one a clear Spanish explanation and an English usage example. It is designed for developers who learned to code in Spanish and encounter these terms every day in English-speaking teams but have never had them explained in their native language. Suitable for A2 to B1 learners.
+
+## https://lingua-e.com/cefr-for-developers
+
+An article explaining the CEFR language scale in practical terms for software developers. It answers the questions: What CEFR level do I need for a remote developer job? What level do I need for a FAANG interview? What is the difference between B1 and B2 for a developer? How do I find out my current level? The article maps each CEFR level to concrete developer situations: A2 for basic written Slack communication, B1 for standups and written pull requests, B2 for live technical discussions and code reviews, and C1 for presenting to stakeholders and leading technical discussions. Includes a link to the free Lingua-e level test.
+
+## https://lingua-e.com/cefr
+
+A reference page explaining the six CEFR levels (A1, A2, B1, B2, C1, C2) with developer-specific descriptions of what a learner can do at each level. The page covers the grammar, vocabulary, and communication skills targeted at each level in Lingua-e. It includes a table mapping each level to developer situations: A1 for introductions and basic standups, A2 for past tense updates and suggestions, B1 for debates and written documentation, B2 for technical negotiations and presentations. A useful reference for learners deciding where to start.
+
+## https://lingua-e.com/code-review-comments
+
+A guide to writing pull request comments in English that are clear, professional, and correctly calibrated between orders and suggestions. The article explains the difference between blocking comments (must fix before merge), non-blocking suggestions (could consider, might be worth), and nits (trivial optional improvements). It covers how to frame feedback diplomatically, how to respond to feedback you disagree with, and how to handle scope creep in a PR. Specific English phrases are provided for each situation. Designed for B1 to B2 developers who review or receive code reviews in English.
+
+## https://lingua-e.com/emails-in-english
+
+A practical guide to writing professional work emails in English for software developers. The article covers six common email types: access request, deployment notification, bug escalation to a stakeholder, follow-up on an unanswered message, request for review, and asking for help. Each type includes a template with the correct opening, body structure, and closing. The article explains when to use formal versus informal register, how to follow up without sounding pushy, and phrases to avoid (like "Please advise"). Designed for B1 developers writing emails in English for the first time in a professional context.
+
+## https://lingua-e.com/standup-phrases
+
+A ready-to-use phrase bank with 50 English phrases organized by standup situation: reporting completed work, reporting ongoing work, reporting blockers, stating no blockers, reporting what is coming next, and asking for help. Each phrase is presented as a template with blanks for the learner to fill in with their own task or ticket. The article explains the grammar patterns behind each phrase type and flags the most common mistakes made by Spanish speakers. Designed for A2 to B1 developers who want to sound natural and confident in their next standup.
+
+## https://lingua-e.com/solid-principles
+
+A developer-focused explanation of the five SOLID principles in plain English. Each principle (Single Responsibility, Open Closed, Liskov Substitution, Interface Segregation, Dependency Inversion) is explained in one sentence, then illustrated with a before-and-after Python code example showing non-SOLID and SOLID implementations. The article also provides the English phrases commonly used to talk about each principle in a technical interview or code review. Designed for B1 to B2 developers preparing to discuss software design in English.
+
+## https://lingua-e.com/ingles-para-programadores
+
+A comprehensive Spanish-language guide to English for programmers working at international companies. The article covers all major use cases: daily standup phrases, how to write a pull request description, how to respond to code review comments, how to write a professional email, how to prepare for a technical interview, and the CEFR level needed for different types of roles. It includes vocabulary tables, phrase templates, and practical exercises. Targeted at A2 to B1 Spanish-speaking developers who are preparing to join an English-speaking team or who are already on one and want to communicate more confidently.
+
+## https://lingua-e.com/como-explicar-un-bug
+
+A Spanish-language guide to explaining bugs in English during standups, Slack messages, Jira tickets, and incident calls. The article provides a vocabulary table of key bug-related terms (regression, edge case, null pointer, race condition, severity, root cause, workaround), sentence structures for each context, and a complete Jira ticket template in English. It also explains how to describe bugs to non-technical stakeholders without using jargon. Designed for A2 to B1 developers who know how to fix bugs but struggle to explain them clearly in English.
+
+## https://lingua-e.com/one-on-one-en-ingles
+
+A Spanish-language guide to speaking effectively in 1:1 meetings with your manager in English. The article covers four situations: giving a status update (connecting your work to results), asking for feedback (using growth-mindset phrases), raising a blocker (bringing a proposed solution, not just a complaint), and asking for a promotion (naming your responsibilities and asking what is needed to level up). Each section includes specific English phrases that can be used immediately. Designed for B1 developers who want to advocate for themselves more confidently in English.
+
+## https://lingua-e.com/duolingo-ingles-tecnico
+
+A comparison article explaining why Duolingo is not the right tool for developers who need to improve their technical English. The article identifies what Duolingo teaches well (general vocabulary, basic grammar, habit formation for beginners) and what it does not teach at all (developer vocabulary, standup phrases, code review comments, professional email writing, technical interview vocabulary). It compares Duolingo's content with what a developer actually needs and ends with a practical alternative learning plan. Written primarily for Spanish-speaking developers who have been using Duolingo without seeing professional results.
+
+## https://lingua-e.com/negotiating-deadlines-in-english
+
+A practical guide to negotiating deadlines and timelines in English in a professional and assertive way. The article covers four scenarios: telling your manager you cannot meet a deadline (with an alternative date or reduced scope), asking for more time after an unexpected blocker, pushing back on an unrealistic deadline before committing to it, and flagging a risk early in the sprint. Each scenario includes two or three specific English phrases. The article also explains the key principle: always explain why and offer an alternative, never just say no. Designed for B1 to B2 developers who want to protect their time and communicate constraints without sounding difficult.
+
+## https://lingua-e.com/behavioral-interview-questions
+
+A guide to the 10 most common behavioral interview questions asked in English-language developer interviews. Each question (Tell me about a time when you failed, Describe a conflict with a colleague, Tell me about your greatest achievement) is accompanied by an explanation of what the interviewer is looking for, key English phrases to use in the answer, a complete example answer using the STAR method (Situation, Task, Action, Result), and common mistakes to avoid. The article also explains when to use I instead of we, how to quantify results, and how to open an answer with credibility. Designed for B2 developers preparing for English-language interviews.
+
+## https://lingua-e.com/technical-interview-questions
+
+A guide to 10 system design and technical interview questions commonly asked in English at software companies. Questions include: what is the difference between a monolith and microservices, how would you design a URL shortener, how do you handle cache invalidation, what is a race condition, explain the CAP theorem, what is the difference between SQL and NoSQL. Each question includes an explanation of what the interviewer is evaluating, the key vocabulary to use (with definitions), and a complete sample answer in English. The article also explains how to think out loud in English, how to state assumptions, and how to structure a technical explanation. Designed for B2 developers who know the concepts but struggle to articulate them fluently in English.
+
+## https://lingua-e.com/coding-interviews
+
+A guide to the types of developer interviews and what to expect in each one. Interview types covered: recruiter screen (what to say about yourself, your experience, and why you are looking), technical phone screen (how to explain your approach in real time), coding challenge (how to narrate your thinking, handle edge cases in English), system design round (how to structure a design discussion), and cultural fit interview (how to answer values and teamwork questions). The article includes phrases for each stage and advice on how to communicate confidently even when you do not know the answer. Designed for B1 to B2 developers preparing for their first English-language interview loop.
+
+## https://lingua-e.com/system-design-vocabulary
+
+A glossary of the most important system design terms used in technical interviews and architecture discussions. Terms covered include: horizontal scaling, vertical scaling, sharding, load balancer, CDN, CAP theorem, eventual consistency, ACID, rate limiting, message queue, tradeoff, and bottleneck. Each term is defined in plain English with a real developer example of how it is used in a sentence. The article also explains how to use these terms to signal seniority in a system design interview. Designed for B2 developers preparing for senior or staff-level interviews.
+
+## https://lingua-e.com/job-ad-vocabulary
+
+A glossary of terms found on LinkedIn and tech job boards that are confusing or misleading for non-native English speakers. Terms decoded include: greenfield project, brownfield project, IC (Individual Contributor), tech lead, OTE (On-Target Earnings), RSUs (Restricted Stock Units), vesting cliff, async-first, visa sponsorship, and equity refresh. Each entry explains the real meaning, the hidden implication (if any), and how to evaluate the term when reading a job offer. Designed for B1 to B2 developers actively job searching in English-speaking markets.

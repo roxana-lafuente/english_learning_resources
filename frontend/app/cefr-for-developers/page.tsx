@@ -53,13 +53,23 @@ const articleSchema = {
     "Which CEFR level do you need for a remote job, an international team, or FAANG? A practical guide for software developers with a roadmap to improve.",
   url: "https://lingua-e.com/cefr-for-developers",
   datePublished: "2026-06-11",
-  dateModified: "2026-06-11",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/cefr",
+    "https://lingua-e.com/english-for-developers",
+    "https://lingua-e.com/technical-interview-questions",
+  ],
 };
 
 const faqSchema = {

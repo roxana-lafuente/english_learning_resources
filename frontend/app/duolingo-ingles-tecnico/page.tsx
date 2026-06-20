@@ -53,13 +53,23 @@ const articleSchema = {
     "Duolingo es bueno para principiantes, pero no enseña el inglés que necesitas como developer. Descubre por qué y qué hacer en cambio para mejorar tu inglés técnico.",
   url: "https://lingua-e.com/duolingo-ingles-tecnico",
   datePublished: "2026-06-17",
-  dateModified: "2026-06-17",
+  dateModified: "2026-06-20",
   author: {
     "@type": "Person",
     name: "Roxana Lafuente",
     url: "https://www.roxanalafuente.com",
   },
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+  inLanguage: ["en", "es"],
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".prose p:first-of-type"],
+  },
+  relatedLink: [
+    "https://lingua-e.com/cefr-for-developers",
+    "https://lingua-e.com/english-for-developers",
+    "https://lingua-e.com/coding-acronyms",
+  ],
 };
 
 const faqSchema = {
