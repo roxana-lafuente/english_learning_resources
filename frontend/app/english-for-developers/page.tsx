@@ -62,6 +62,45 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Why do generic English courses not work for software developers?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Generic English courses are designed for tourists and students. They teach vocabulary for restaurants, airports, and small talk. Developers need different English: explaining a bug in a standup, pushing back on a design decision in a code review, describing a production incident, and writing pull request descriptions. No phrasebook teaches that.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What are the most important English situations for software developers?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The five situations where developer English matters most are: daily standups (describing what you did, what you are doing, and what is blocking you), code reviews (leaving precise and diplomatic comments), 1:1 meetings with your manager (advocating for yourself and discussing growth), incident response (communicating clearly under pressure), and technical documentation (README files, ADRs, and pull request descriptions).",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How can a developer improve their English fluency faster?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Fluency comes from repeated exposure to the same contexts, not from studying grammar rules. The fastest path for developers is to practice the exact sentences, patterns, and vocabulary used in their actual work: standup phrases, code review comments, and technical vocabulary. Context-specific practice builds automatic recall far faster than general vocabulary drills.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What English phrases do I need for a daily standup?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "For a daily standup, you need phrases for three things: reporting what you did yesterday ('I finished the authentication refactor and opened a PR for review'), reporting what you are doing today ('Today I am starting the password reset flow'), and reporting blockers ('I am blocked on the third-party API credentials, I need access from the DevOps team'). The standup is structured, so a small set of phrases covers most situations.",
+      },
+    },
+  ],
+};
+
 export default function EnglishForDevelopersPage() {
   return (
     <>
@@ -72,6 +111,10 @@ export default function EnglishForDevelopersPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <EnglishForDevelopersContent />
     </>

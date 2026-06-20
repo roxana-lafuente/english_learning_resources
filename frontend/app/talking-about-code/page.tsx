@@ -53,6 +53,45 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What verbs do developers use to describe what code does in English?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The most common verbs are: declare (to introduce a variable or function), initialize (to set an initial value), call or invoke (to execute a function), pass (to provide an argument), return (to send a value back), iterate or loop through (to go through a collection), check or validate (to verify a condition), handle (to deal with an error or edge case), throw (to raise an exception), and parse (to read and interpret structured data).",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I explain a function in English during a code review?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Use the verb pattern 'This function [verb] [object]': 'This function initializes the database connection and sets the default timeout.' or 'This middleware is called on every request before it reaches the route handler.' For explaining what happens when something goes wrong: 'This catch block handles the case where the external API is unreachable.'",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does 'implement' mean in an English code review?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "In English code reviews, 'implement' means to provide the actual code for an interface, abstract class, or function signature. Example: 'The PaymentService class implements the IPaymentProvider interface.' It is also used more generally to mean 'build' or 'write the code for': 'We implemented a rate limiter on the login endpoint.'",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I ask someone to explain their code in English?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Common ways to ask for a code explanation in English include: 'Can you walk me through how this works?', 'What does this function do exactly?', 'Can you explain the logic here?', and 'Why did you choose this approach over X?'. These are natural phrases in code reviews and pair programming sessions.",
+      },
+    },
+  ],
+};
+
 export default function TalkingAboutCodePage() {
   return (
     <>
@@ -63,6 +102,10 @@ export default function TalkingAboutCodePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <TalkingAboutCodeContent />
     </>

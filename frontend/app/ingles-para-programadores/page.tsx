@@ -62,6 +62,45 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What English phrases do developers need for daily standups?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "For daily standups, developers need three sets of phrases: reporting yesterday ('I finished the login page yesterday', 'I wrapped up the authentication refactor'), reporting today ('Today I am working on the payment integration', 'I am picking up the bug in the checkout flow'), and reporting blockers ('I am blocked on the third-party API credentials', 'No blockers on my end'). These patterns cover the vast majority of standup situations.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I write a professional pull request description in English?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A good pull request description explains what the change does, why it was needed, and any relevant context for the reviewer. Example: 'This PR adds a rate limiter to the forgot-password endpoint. Without it, an attacker can flood a target inbox with reset emails.' Aim for short, precise sentences. Use the present tense to describe what the code does and the past tense to explain the problem that motivated the change.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What English do I need for a technical interview at an international company?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "For a technical interview, you need vocabulary to describe your approach to a problem, explain tradeoffs, ask clarifying questions, and walk through your solution step by step. Key phrases include: 'My initial approach would be...', 'One tradeoff here is...', 'Could you clarify whether...', and 'Let me walk you through the algorithm.' Practicing these patterns out loud before the interview reduces hesitation under pressure.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Which English level is needed to work at an international tech company?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "For a remote role with mostly written communication, B1 is the practical minimum. For daily spoken English in standups, code reviews, and 1:1 meetings, B2 is needed. For senior roles at large US or UK companies, strong B2 to C1 allows you to present to stakeholders, lead technical discussions, and communicate persuasively under pressure.",
+      },
+    },
+  ],
+};
+
 export default function InglesProgramadoresPage() {
   return (
     <>
@@ -72,6 +111,10 @@ export default function InglesProgramadoresPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <InglesProgramadoresContent />
     </>

@@ -53,6 +53,113 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const definedTermSetSchema = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  name: "Phrasal Verbs for Software Developers",
+  description: "Common English phrasal verbs used in software teams: code reviews, deployments, collaboration, and project management",
+  url: "https://lingua-e.com/phrasal-verbs",
+  hasDefinedTerm: [
+    {
+      "@type": "DefinedTerm",
+      name: "set up",
+      description: "To install and configure something so it is ready to use. Example: 'Can you set up the local environment before the new developer starts on Monday?'",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "roll back",
+      description: "To revert a deployment or change to a previous working version. Example: 'The release broke the checkout flow, so we had to roll back to last week's build.'",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "spin up",
+      description: "To start or launch an instance, service, or environment. Example: 'We can spin up a new staging environment for the client demo.'",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "tear down",
+      description: "To shut down and remove an environment or infrastructure. Example: 'Remember to tear down the test cluster when you are done.'",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "hand off",
+      description: "To transfer responsibility for a task or project to someone else. Example: 'She is handing off the feature to the backend team now that the API is done.'",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "pick up",
+      description: "To take on a task or continue work that someone else left. Example: 'Can someone pick up this ticket? The original dev is out this week.'",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "walk through",
+      description: "To explain something step by step. Example: 'Can you walk me through how the authentication flow works?'",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "look into",
+      description: "To investigate or research something. Example: 'I will look into why the tests are failing on the CI server.'",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "push back",
+      description: "To resist, delay, or disagree with a decision. Example: 'The engineering team pushed back on the timeline, two weeks is not enough for this feature.'",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "kick off",
+      description: "To start a project, sprint, or meeting. Example: 'We are kicking off the new sprint on Monday with a planning session.'",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What does 'roll back' mean in software development?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "To roll back means to revert a deployment or code change to a previous working version. Developers use it when a release causes a problem in production. Example: \"The release broke the checkout flow, so we had to roll back to last week's build.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the difference between 'hand off' and 'pick up' in a dev team?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "To hand off means to transfer responsibility for a task to someone else. To pick up means to take on a task, often one someone else left. Example: \"She's handing off the feature to the backend team\" vs \"Can someone pick up this ticket? The original dev is out this week.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does 'spin up' mean in a cloud or DevOps context?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "To spin up means to start or launch an instance, service, or environment. It comes from the idea of spinning up a disk. Developers use it for cloud instances, containers, and environments. Example: \"We can spin up a new staging environment for the client demo.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do you use 'walk through' in a code review?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "To walk through means to explain something step by step. In code reviews and pair programming sessions, a developer might say: \"Can you walk me through how the authentication flow works?\" It signals that you want a full explanation, not just an answer.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does 'push back' mean in a team meeting?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "To push back means to resist, delay, or disagree with a decision. It is a professional and common way to express disagreement in English without being confrontational. Example: \"The engineering team pushed back on the timeline, two weeks is not enough for this feature.\"",
+      },
+    },
+  ],
+};
+
 export default function PhrasalVerbsPage() {
   return (
     <>
@@ -63,6 +170,14 @@ export default function PhrasalVerbsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <PhrasalVerbsContent />
     </>

@@ -53,6 +53,113 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const definedTermSetSchema = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  name: "English Idioms Used in Tech Teams",
+  description: "Common English idioms heard in software development meetings, standups, and project discussions",
+  url: "https://lingua-e.com/idioms",
+  hasDefinedTerm: [
+    {
+      "@type": "DefinedTerm",
+      name: "boil the ocean",
+      description: "To try to do something so large or complex that it is practically impossible. Used as a warning against over-scoping a project or sprint.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "low hanging fruit",
+      description: "Tasks or improvements that are easy to achieve and deliver quick wins with minimal effort.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "move the goalposts",
+      description: "To change the requirements or criteria for success after work has already started.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "kick the can down the road",
+      description: "To postpone dealing with a problem rather than solving it now. Often used when describing technical debt deferral.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "reinvent the wheel",
+      description: "To waste time building something that already exists instead of using an existing solution or library.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "ballpark figure",
+      description: "A rough estimate, not a precise number. Used when asked for a timeline or effort estimate before a full analysis.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "under the hood",
+      description: "The internal workings of a system, not visible to end users. Used when describing implementation changes.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "wear many hats",
+      description: "To have multiple roles or responsibilities at the same time. Common at startups.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "in the weeds",
+      description: "Deeply focused on details, or overwhelmed by the complexity of a task.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "put out fires",
+      description: "To spend time dealing with urgent problems rather than planned work. Often used after a production incident.",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What does 'boil the ocean' mean in a project meeting?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "'Boil the ocean' means trying to do something so large or complex that it is practically impossible. It is used as a warning against over-scoping a project or sprint. Example: \"We only have two weeks. Let's not boil the ocean, pick the three features that matter most.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is 'low hanging fruit' in a software team?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "'Low hanging fruit' refers to tasks or improvements that are easy to achieve and deliver quick wins with minimal effort. Developers use it to prioritize simple fixes before tackling bigger problems. Example: \"Before we tackle the big migration, let's fix the low hanging fruit: the slow queries on the dashboard.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does 'move the goalposts' mean in a software project?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "'Move the goalposts' means changing the requirements or criteria for success after work has already started. It is typically used to express frustration with scope changes. Example: \"The client keeps moving the goalposts. We agreed on the scope two weeks ago and now they want a mobile app too.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does 'under the hood' mean in tech?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "'Under the hood' refers to the internal workings of a system that are not visible to end users. Developers use it when explaining implementation changes that do not affect the interface. Example: \"The UI looks the same but we completely replaced the rendering engine under the hood.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does 'wear many hats' mean at a startup?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "'Wear many hats' means having multiple roles or responsibilities at the same time. It is especially common at startups where team members cover several functions. Example: \"At a startup you often wear many hats: I'm writing code in the morning and talking to clients in the afternoon.\"",
+      },
+    },
+  ],
+};
+
 export default function IdiomsPage() {
   return (
     <>
@@ -63,6 +170,14 @@ export default function IdiomsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <IdiomsContent />
     </>

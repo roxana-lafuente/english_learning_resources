@@ -50,11 +50,33 @@ async function getTopics(): Promise<A1Topic[]> {
   }
 }
 
+const courseSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: "A1 English for Software Developers",
+  description: "Free beginner English lessons for Spanish-speaking software developers. Learn vocabulary and phrases for standups, code reviews, and team communication, starting from zero.",
+  provider: {
+    "@type": "Organization",
+    name: "Lingua-e",
+    url: "https://www.lingua-e.com",
+  },
+  educationalLevel: "Beginner (CEFR A1)",
+  inLanguage: "en",
+  teaches: "English communication skills for software developers: standups, code reviews, technical vocabulary, professional phrases",
+  courseMode: "online",
+  isAccessibleForFree: true,
+  url: "https://www.lingua-e.com/a1",
+};
+
 export default async function A1IndexPage() {
   const topics = await getTopics();
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+      />
       <Header />
       <A1IndexContent topics={topics} />
     </>

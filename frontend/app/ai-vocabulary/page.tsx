@@ -53,6 +53,123 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const definedTermSetSchema = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  name: "AI and Machine Learning Vocabulary for Software Developers",
+  description: "Key AI and ML terms used in software development: models, prompting, RAG, embeddings, agents, and more",
+  url: "https://lingua-e.com/ai-vocabulary",
+  hasDefinedTerm: [
+    {
+      "@type": "DefinedTerm",
+      name: "LLM",
+      description: "Large Language Model. An AI model trained on large amounts of text to understand and generate language. Examples include GPT-4, Claude, and Gemini.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "token",
+      description: "The basic unit an LLM processes, roughly a word or word fragment. Models have limits on how many tokens they can handle at once, called the context window.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "context window",
+      description: "The maximum amount of text a model can read and remember during a single interaction, measured in tokens. Text outside the window is not seen by the model.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "hallucination",
+      description: "When an AI model generates text that is confident and fluent but factually incorrect or completely made up.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "RAG",
+      description: "Retrieval-Augmented Generation. A technique that retrieves relevant documents from a database and adds them to the prompt so the model can answer based on real data.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "fine-tuning",
+      description: "Further training a pre-trained model on a smaller, specific dataset to improve its performance on a particular task or domain.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "embedding",
+      description: "A numerical vector representation of text. Similar content produces similar embeddings, making them useful for semantic search and comparison.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "prompt",
+      description: "The input you send to a model: a question, instruction, or piece of text that guides the model's response.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "temperature",
+      description: "A setting that controls how random or creative a model's output is. Low temperature produces predictable output; high temperature produces more varied output.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "agent",
+      description: "An AI system that can take a sequence of actions, such as calling tools or browsing the web, to complete a goal rather than just generating a single response.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "guardrails",
+      description: "Rules, filters, or checks applied to model input or output to prevent harmful, off-topic, or policy-violating responses.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "vector database",
+      description: "A database optimized for storing and searching embeddings by similarity rather than exact matches.",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is an LLM?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "LLM stands for Large Language Model. It is a type of AI model trained on large amounts of text data to understand and generate language. GPT-4, Claude, and Gemini are all examples of LLMs. Developers use LLMs to build features like chatbots, code assistants, and document summarizers.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does hallucination mean in AI?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "In AI, hallucination means the model generates text that is confident and fluent but factually incorrect or completely made up. It is a key risk when using LLMs for tasks that require accuracy. Example: the model might hallucinate a function that does not exist in an SDK. Always verify AI-generated code before shipping.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is RAG in the context of AI development?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "RAG stands for Retrieval-Augmented Generation. It is a technique that combines a search step with generation: relevant documents are retrieved from a database and added to the prompt so the model can answer based on real data. RAG reduces hallucinations and avoids the need to retrain the model on new information.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is a context window in an LLM?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A context window is the maximum amount of text, measured in tokens, that a model can read and remember during a single interaction. Text outside the context window is not seen by the model. If a document is too long to fit in the context window, developers chunk it into smaller pieces before sending it to the model.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the difference between fine-tuning and RAG?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Fine-tuning means further training a pre-trained model on a specific dataset to change its behavior or style. RAG means retrieving external data at inference time and adding it to the prompt. Fine-tuning changes the model's weights permanently; RAG provides context on each request without modifying the model. RAG is cheaper and easier to update; fine-tuning is better for changing tone or format.",
+      },
+    },
+  ],
+};
+
 export default function AIVocabularyPage() {
   return (
     <>
@@ -63,6 +180,14 @@ export default function AIVocabularyPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <AIVocabularyContent />
     </>

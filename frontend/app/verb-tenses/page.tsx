@@ -53,6 +53,45 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Which English verb tense should I use in a daily standup?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Use past simple for what you did yesterday (\"I fixed the bug\"), present continuous for what you are doing today (\"I am refactoring the auth module\"), and going to or present continuous for future plans. Present perfect is useful when the exact time does not matter: \"I have opened a PR for review.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the difference between present perfect and past simple in English?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Past simple refers to a completed action at a specific point in the past: \"I fixed the bug yesterday.\" Present perfect connects the past to the present: \"I have fixed the bug\" (it is done and relevant now). In standups, use past simple when you mention a specific time (yesterday, this morning) and present perfect when the time is not the point.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "When do developers use future perfect in English?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Future perfect describes an action that will be completed before a specific future point. Developers use it for sprint commitments and deadlines: \"By Friday, we will have shipped all the features in the milestone.\" or \"By the time you review this PR, I will have addressed all the comments.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I talk about something that was in progress when an incident happened?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Use past continuous for the action in progress and past simple for the interrupting event: \"I was reviewing a PR when the server went down.\" or \"The team was deploying the new release when the alert triggered.\" This tense is essential for incident post-mortems.",
+      },
+    },
+  ],
+};
+
 export default function VerbTensesPage() {
   return (
     <>
@@ -63,6 +102,10 @@ export default function VerbTensesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <VerbTensesContent />
     </>

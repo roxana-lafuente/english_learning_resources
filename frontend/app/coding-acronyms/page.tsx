@@ -53,6 +53,123 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const definedTermSetSchema = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  name: "Coding Acronyms Used in Software Teams",
+  description: "Common abbreviations used in software development: code reviews, standups, project management, and team chat",
+  url: "https://lingua-e.com/coding-acronyms",
+  hasDefinedTerm: [
+    {
+      "@type": "DefinedTerm",
+      name: "LGTM",
+      description: "Looks Good To Me. Used in code reviews to signal approval and readiness to merge.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "WIP",
+      description: "Work In Progress. Used to mark pull requests or tasks that are not yet ready for review or merging.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "NIT",
+      description: "Nitpick. A minor, optional suggestion in a code review that is not a blocker.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "RFC",
+      description: "Request For Comments. Used when proposing an idea or change and inviting feedback from the team.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "AFK",
+      description: "Away From Keyboard. Used in Slack or chat to indicate you are temporarily unavailable.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "OOO",
+      description: "Out Of Office. Used to indicate you are on vacation or unavailable for an extended period.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "TL;DR",
+      description: "Too Long; Didn't Read. A short summary placed at the top or bottom of a long message or document.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "AFAIK",
+      description: "As Far As I Know. Used when sharing information you believe to be true but cannot fully confirm.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "ETA",
+      description: "Estimated Time of Arrival. In software teams, the expected time a task, fix, or release will be ready.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "TBD",
+      description: "To Be Determined. Used when a decision or detail has not yet been finalized.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "IMO",
+      description: "In My Opinion. Used to flag a personal view rather than a statement of fact.",
+    },
+    {
+      "@type": "DefinedTerm",
+      name: "FYI",
+      description: "For Your Information. Used to share information without requiring action from the recipient.",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What does LGTM mean in a code review?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "LGTM stands for Looks Good To Me. It is used in code reviews to signal approval. When a reviewer writes LGTM, it means the code is ready to merge. Example: \"The logic is solid and tests pass. LGTM, merging.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does WIP mean on a pull request?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "WIP stands for Work In Progress. A WIP pull request is not ready for review. It is opened early to get early feedback, share progress, or prevent someone else from working on the same thing. Example: \"WIP: don't merge yet, I'm still refactoring the auth flow.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the difference between AFAIK and IIRC in Slack?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "AFAIK means As Far As I Know, used when you are sharing information you believe to be true but cannot fully confirm. IIRC means If I Recall Correctly, used when relying on memory. Example: \"AFAIK the rate limit is 100 requests per minute\" vs \"IIRC we disabled that feature flag last quarter.\"",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does ETA mean in a software team context?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "ETA stands for Estimated Time of Arrival, but in software teams it means the expected time something will be done. \"What's the ETA on the hotfix?\" means \"When will the hotfix be ready?\" It is used for releases, fixes, responses, and feature delivery.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does NIT mean in a code review comment?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "NIT stands for Nitpick. It signals that the comment is minor and optional, not a blocker. Reviewers use it to suggest small stylistic or naming improvements without requiring the author to make the change before merging. Example: \"NIT: rename this variable to something more descriptive.\"",
+      },
+    },
+  ],
+};
+
 export default function CodingAcronymsPage() {
   return (
     <>
@@ -63,6 +180,14 @@ export default function CodingAcronymsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <CodingAcronymsContent />
     </>

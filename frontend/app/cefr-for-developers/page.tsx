@@ -62,6 +62,45 @@ const articleSchema = {
   publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What CEFR level do I need for a remote developer job?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "For a remote job at a local or regional company where communication is mostly written (Slack, pull requests, Jira), B1 is enough. You can write clear messages and understand technical documentation at B1. For a fully international team with daily spoken English in standups and code reviews, B2 is the practical minimum.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What English level do I need for a FAANG interview?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "For FAANG or large US and UK tech companies, you need strong B2 as a minimum to get through the door. Beyond daily communication, you will need to present to stakeholders, lead technical discussions, and write documents that reach dozens of engineers. C1 is where participation becomes comfortable rather than effortful.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the difference between B1 and B2 English for a developer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "At B1, you can handle most everyday work situations in writing and can participate in simple spoken interactions. At B2, you can debate ideas, handle nuance, express complex thoughts with precision, and manage real-time conversations without major effort. B1 will get you through written pull requests and Jira tickets; B2 is what you need when meetings and disagreements happen live.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I find out my current English level as a developer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "You can take the free Lingua-e English level test at lingua-e.com/english-for-developers-level-test. It covers reading comprehension and vocabulary in real developer contexts: pull request comments, standup phrases, and technical documentation. The test takes about 10 minutes and gives you an instant result mapped to the CEFR scale.",
+      },
+    },
+  ],
+};
+
 export default function CefrForDevelopersPage() {
   return (
     <>
@@ -72,6 +111,10 @@ export default function CefrForDevelopersPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <CefrForDevelopersContent />
     </>

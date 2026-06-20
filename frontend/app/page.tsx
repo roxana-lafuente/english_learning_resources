@@ -41,11 +41,58 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Lingua-e",
+  url: "https://www.lingua-e.com",
+  description: "English learning app for software developers. Practice standups, code reviews, and technical conversations in English.",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: "https://www.lingua-e.com/blog?q={search_term_string}",
+    },
+    "query-input": "required name=search_term_string",
+  },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Lingua-e",
+  url: "https://www.lingua-e.com",
+  logo: "https://www.lingua-e.com/logo.svg",
+  description: "Lingua-e teaches English communication skills to Spanish-speaking software developers through interactive exercises focused on real developer scenarios: standups, code reviews, sprint ceremonies, and technical discussions.",
+  founder: {
+    "@type": "Person",
+    name: "Roxana Lafuente",
+    url: "https://www.roxanalafuente.com",
+  },
+  knowsAbout: [
+    "English for software developers",
+    "Technical English communication",
+    "Developer standup meetings",
+    "Code review English",
+    "CEFR English levels",
+    "English for programmers",
+  ],
+  sameAs: [],
+};
+
 export default async function HomePage() {
   const session = await auth();
   if (session) redirect("/learn");
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
       <Header />
       <main className="flex-1">
         <HomepageHeroLoader />
