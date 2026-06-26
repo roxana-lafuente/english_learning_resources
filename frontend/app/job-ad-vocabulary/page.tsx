@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/job-ad-vocabulary",
+      languages: {
+        "en": "https://www.lingua-e.com/en/job-ad-vocabulary",
+        "es": "https://www.lingua-e.com/es/job-ad-vocabulary",
+        "x-default": "https://www.lingua-e.com/en/job-ad-vocabulary",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/behavioral-interview-questions",
     "https://lingua-e.com/cefr-for-developers",
   ],
+  about: [
+    { "@type": "Thing", "name": "Tech job advertisement vocabulary" },
+    { "@type": "Thing", "name": "Developer compensation terms" },
+    { "@type": "Thing", "name": "Software job listing English" },
+    { "@type": "Thing", "name": "Equity and RSU vocabulary" },
+  ],
+  keywords: "job ad vocabulary developers, greenfield project meaning, IC individual contributor, OTE meaning job offer, RSUs vesting explained, async-first company, visa sponsorship tech, equity refresh meaning, brownfield project",
+  articleBody: "Tech job ads use terms like IC (Individual Contributor, meaning no people management), OTE (On-Target Earnings, total pay including variable), RSUs (Restricted Stock Units that vest over time), and greenfield (brand-new codebase with no existing constraints). Not knowing these makes it hard to evaluate whether a role is right for you.",
 };
 
 const definedTermSetSchema = {

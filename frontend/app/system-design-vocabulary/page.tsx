@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/system-design-vocabulary",
+      languages: {
+        "en": "https://www.lingua-e.com/en/system-design-vocabulary",
+        "es": "https://www.lingua-e.com/es/system-design-vocabulary",
+        "x-default": "https://www.lingua-e.com/en/system-design-vocabulary",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/solid-principles",
     "https://lingua-e.com/talking-about-code",
   ],
+  about: [
+    { "@type": "Thing", "name": "System design vocabulary" },
+    { "@type": "Thing", "name": "Distributed systems terminology" },
+    { "@type": "Thing", "name": "Architecture interview English" },
+    { "@type": "Thing", "name": "Scalability concepts English" },
+  ],
+  keywords: "system design vocabulary, CAP theorem English, horizontal scaling meaning, load balancer interview, eventual consistency explained, sharding database, ACID properties, rate limiting system design, message queue interview",
+  articleBody: "In system design interviews, every design decision involves tradeoffs: using the word 'tradeoff' correctly signals seniority. The CAP theorem states that a distributed system can only guarantee two of three properties: Consistency, Availability, and Partition tolerance. In practice the choice is between consistency and availability.",
 };
 
 const definedTermSetSchema = {

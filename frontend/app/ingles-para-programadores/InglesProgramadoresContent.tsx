@@ -349,6 +349,14 @@ export const content = {
       },
     ],
 
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "GitHub, Stack Overflow, most documentation, and open-source projects are in English: it is the shared language of global software development.",
+      "The six situations where developers need English most: standups, meetings, pull requests, emails, technical vocabulary, and interviews.",
+      "Accent and perfection are not the goal: the goal is being able to participate, contribute, and grow in the global developer ecosystem.",
+      "Developer English is different from tourist English: you need standup phrases, PR vocabulary, and incident communication, not restaurant phrases.",
+      "Repeated exposure to the same professional contexts builds fluency faster than grammar drills.",
+    ],
     seeAlsoTitle: "Related Articles",
     seeAlsoLinks: [
       { href: "/standup-phrases", label: "50 English Phrases for Your Daily Standup" },
@@ -701,6 +709,14 @@ export const content = {
       },
     ],
 
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "GitHub, Stack Overflow, la mayoría de la documentación y los proyectos open source están en inglés: es el idioma común del desarrollo de software global.",
+      "Las seis situaciones donde los developers más necesitan inglés: standups, reuniones, pull requests, emails, vocabulario técnico y entrevistas.",
+      "No se trata de acento ni de perfección: se trata de poder participar, contribuir y crecer en el ecosistema global de developers.",
+      "El inglés para developers es diferente al inglés para turistas: necesitas frases de standup, vocabulario de PR y comunicación de incidentes, no frases de restaurante.",
+      "La exposición repetida a los mismos contextos profesionales construye la fluidez más rápido que los ejercicios de gramática.",
+    ],
     seeAlsoTitle: "Artículos relacionados",
     seeAlsoLinks: [
       { href: "/standup-phrases", label: "50 frases en inglés para tu daily standup" },
@@ -734,7 +750,19 @@ export default function InglesProgramadoresContent() {
             {C.eyebrow}
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
-          <p className="text-xl text-gray-500 leading-relaxed mb-16">{C.subtitle}</p>
+          <p className="text-xl text-gray-500 leading-relaxed mb-8">{C.subtitle}</p>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-10">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Intro */}
           <section className="mb-16">

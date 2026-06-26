@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/duolingo-ingles-tecnico",
+      languages: {
+        "en": "https://www.lingua-e.com/en/duolingo-ingles-tecnico",
+        "es": "https://www.lingua-e.com/es/duolingo-ingles-tecnico",
+        "x-default": "https://www.lingua-e.com/en/duolingo-ingles-tecnico",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/english-for-developers",
     "https://lingua-e.com/coding-acronyms",
   ],
+  about: [
+    { "@type": "Thing", "name": "Duolingo limitations for developers" },
+    { "@type": "Thing", "name": "Technical English learning" },
+    { "@type": "Thing", "name": "Developer English courses" },
+    { "@type": "Thing", "name": "English learning for programmers" },
+  ],
+  keywords: "Duolingo ingles tecnico, alternativa Duolingo programadores, ingles tecnico developers, por que Duolingo no funciona, aprender ingles trabajo tech, ingles standup, curso ingles programadores, Duolingo nivel developer",
+  articleBody: "Duolingo enseña vocabulario general como comida y viajes, pero un developer necesita inglés para standups, pull requests, code reviews y entrevistas técnicas. Duolingo rara vez lleva a los estudiantes más allá del nivel A2, y ninguna de sus lecciones cubre el vocabulario técnico que se usa a diario en equipos de software.",
 };
 
 const faqSchema = {

@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/verb-tenses",
+      languages: {
+        "en": "https://www.lingua-e.com/en/verb-tenses",
+        "es": "https://www.lingua-e.com/es/verb-tenses",
+        "x-default": "https://www.lingua-e.com/en/verb-tenses",
+      },
+    },
   };
 }
 
@@ -65,6 +73,14 @@ const articleSchema = {
     "https://lingua-e.com/english-for-developers",
     "https://lingua-e.com/talking-about-code",
   ],
+  about: [
+    { "@type": "Thing", "name": "English verb tenses" },
+    { "@type": "Thing", "name": "Grammar for software developers" },
+    { "@type": "Thing", "name": "Technical English communication" },
+    { "@type": "Thing", "name": "Standup meeting English" },
+  ],
+  keywords: "English verb tenses developers, present perfect standup, past simple code review, future tense sprint, grammar for developers, ESL programmers, English tenses examples, developer English grammar",
+  articleBody: "For standups, use past simple for completed work ('I fixed the bug'), present continuous for ongoing work ('I am refactoring the auth module'), and present perfect when the exact time does not matter ('I have opened a PR for review'). Choosing the right tense signals fluency immediately.",
 };
 
 const faqSchema = {

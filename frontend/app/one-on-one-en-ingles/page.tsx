@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/one-on-one-en-ingles",
+      languages: {
+        "en": "https://www.lingua-e.com/en/one-on-one-en-ingles",
+        "es": "https://www.lingua-e.com/es/one-on-one-en-ingles",
+        "x-default": "https://www.lingua-e.com/en/one-on-one-en-ingles",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/behavioral-interview-questions",
     "https://lingua-e.com/negotiating-deadlines-in-english",
   ],
+  about: [
+    { "@type": "Thing", "name": "1-on-1 meetings in English" },
+    { "@type": "Thing", "name": "Manager communication for developers" },
+    { "@type": "Thing", "name": "Career growth English phrases" },
+    { "@type": "Thing", "name": "Professional English workplace" },
+  ],
+  keywords: "one on one English, 1-1 meeting manager English, feedback request English, promotion conversation English, blocker manager English, status update 1-1, developer career English, growth mindset phrases",
+  articleBody: "In a 1-on-1, connect your work to results: instead of 'I worked on the payment service', say 'I finished the refactor and it reduced the error rate by 30%.' When raising a blocker, always bring a proposed solution so you sound proactive rather than complaining.",
 };
 
 const faqSchema = {

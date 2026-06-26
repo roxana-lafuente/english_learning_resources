@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/standup-phrases",
+      languages: {
+        "en": "https://www.lingua-e.com/en/standup-phrases",
+        "es": "https://www.lingua-e.com/es/standup-phrases",
+        "x-default": "https://www.lingua-e.com/en/standup-phrases",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/coding-acronyms",
     "https://lingua-e.com/phrasal-verbs",
   ],
+  about: [
+    { "@type": "Thing", "name": "Daily standup phrases" },
+    { "@type": "Thing", "name": "Agile meeting English" },
+    { "@type": "Thing", "name": "Developer English vocabulary" },
+    { "@type": "Thing", "name": "Blocker reporting phrases" },
+  ],
+  keywords: "standup phrases English, daily scrum phrases, blocker English standup, in progress standup, reporting work English, developer standup vocabulary, I finished phrase, no blockers phrase, English standup templates",
+  articleBody: "The daily standup has three parts, each with its own phrase pattern. Report completion: 'I finished the X yesterday.' Report current work: 'Today I am working on Y.' Report blockers: 'I am blocked waiting for Z.' A small set of phrase templates covers nearly every standup situation.",
 };
 
 const faqSchema = {

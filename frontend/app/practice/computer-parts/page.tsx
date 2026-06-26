@@ -30,6 +30,55 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.lingua-e.com" },
+    { "@type": "ListItem", position: 2, name: "Practice", item: "https://www.lingua-e.com/practice" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Computer Parts Vocabulary Practice",
+      item: "https://www.lingua-e.com/practice/computer-parts",
+    },
+  ],
+};
+
+const learningResourceSchema = {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  name: "Computer Parts Vocabulary Practice",
+  description:
+    "Learn the English names for desktop computer parts. Interactive labelling exercise: mouse, keyboard, screen, webcam, headset, microphone and more.",
+  url: "https://www.lingua-e.com/practice/computer-parts",
+  inLanguage: ["en", "es"],
+  educationalLevel: "A1",
+  teaches: [
+    "Desktop computer parts names in English",
+    "Peripheral device vocabulary: mouse, keyboard, screen, webcam",
+    "Audio equipment names in English: headset, microphone, speakers",
+  ],
+  provider: {
+    "@type": "Organization",
+    name: "Lingua-e",
+    url: "https://www.lingua-e.com",
+  },
+  isAccessibleForFree: true,
+};
+
 export default function ComputerPartsPage() {
-  return <ComputerPartsContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(learningResourceSchema) }}
+      />
+      <ComputerPartsContent />
+    </>
+  );
 }

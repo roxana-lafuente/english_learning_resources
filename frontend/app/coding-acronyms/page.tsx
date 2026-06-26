@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/coding-acronyms",
+      languages: {
+        "en": "https://www.lingua-e.com/en/coding-acronyms",
+        "es": "https://www.lingua-e.com/es/coding-acronyms",
+        "x-default": "https://www.lingua-e.com/en/coding-acronyms",
+      },
+    },
   };
 }
 
@@ -65,6 +73,14 @@ const articleSchema = {
     "https://lingua-e.com/scrum",
     "https://lingua-e.com/standup-phrases",
   ],
+  about: [
+    { "@type": "Thing", "name": "Software development acronyms" },
+    { "@type": "Thing", "name": "Code review vocabulary" },
+    { "@type": "Thing", "name": "Developer team communication" },
+    { "@type": "Thing", "name": "Technical English abbreviations" },
+  ],
+  keywords: "coding acronyms, LGTM meaning, WIP pull request, NIT code review, AFAIK meaning, ETA software, developer abbreviations, tech team acronyms, programming slang",
+  articleBody: "LGTM (Looks Good To Me) signals approval in a code review. WIP (Work In Progress) marks a pull request not yet ready to merge. NIT signals a minor optional suggestion. These acronyms are used daily in English-speaking software teams and not knowing them creates confusion.",
 };
 
 const definedTermSetSchema = {

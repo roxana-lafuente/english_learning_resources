@@ -205,6 +205,14 @@ export const content = {
     title: "English Idioms Used in Tech Teams",
     subtitle:
       "Idioms are fixed expressions whose meaning cannot be guessed from the individual words. They're everywhere in English tech conversations, and not knowing them can make meetings and Slack threads confusing. This guide covers the most common ones, grouped by the situations where you'll hear them.",
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "'Boil the ocean' warns against trying to do something impossibly large. Use it to push back on over-scoping.",
+      "'Low hanging fruit' describes easy wins that should be tackled before bigger problems.",
+      "'Move the goalposts' expresses frustration when requirements change after work has started.",
+      "'Under the hood' refers to internal implementation details not visible to end users.",
+      "'Put out fires' describes spending time on urgent issues instead of planned work, common after incidents.",
+    ],
     categories: [
       {
         id: "scope-and-planning",
@@ -232,6 +240,14 @@ export const content = {
     title: "Expresiones idiomáticas en equipos de tech",
     subtitle:
       "Los idioms son expresiones fijas cuyo significado no se puede deducir de las palabras que las forman. Están en todas las conversaciones técnicas en inglés, y no conocerlos puede hacer que las reuniones y los mensajes de Slack sean confusos. Esta guía cubre los más comunes, agrupados por las situaciones en las que los escucharás.",
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "'Boil the ocean' advierte contra intentar hacer algo imposiblemente grande. Úsalo para rechazar un alcance excesivo.",
+      "'Low hanging fruit' describe logros fáciles que deben atacarse antes que los problemas grandes.",
+      "'Move the goalposts' expresa frustración cuando los requisitos cambian después de que el trabajo ha comenzado.",
+      "'Under the hood' se refiere a los detalles de implementación interna que los usuarios finales no ven.",
+      "'Put out fires' describe pasar el tiempo en problemas urgentes en lugar del trabajo planificado.",
+    ],
     categories: [
       {
         id: "scope-and-planning",
@@ -285,6 +301,19 @@ export default function IdiomsContent() {
         </div>
 
         <div className="mx-auto max-w-3xl px-6 py-20 space-y-24">
+          {/* Key Takeaways */}
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 !mt-0 !mb-0">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-[15px] text-neutral-700">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {C.categories.map((cat, i) => {
             const shared = CATEGORIES[i];
             return (

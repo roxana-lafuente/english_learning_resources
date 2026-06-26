@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/ingles-para-programadores",
+      languages: {
+        "en": "https://www.lingua-e.com/en/ingles-para-programadores",
+        "es": "https://www.lingua-e.com/es/ingles-para-programadores",
+        "x-default": "https://www.lingua-e.com/en/ingles-para-programadores",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/english-for-developers",
     "https://lingua-e.com/coding-acronyms",
   ],
+  about: [
+    { "@type": "Thing", "name": "Inglés para programadores" },
+    { "@type": "Thing", "name": "English for international tech companies" },
+    { "@type": "Thing", "name": "Developer English for Spanish speakers" },
+    { "@type": "Thing", "name": "Technical English career skills" },
+  ],
+  keywords: "ingles para programadores, ingles tecnico developers, ingles empresas internacionales, standup ingles, pull request descripcion ingles, entrevista tecnica ingles, nivel ingles trabajo remoto, vocabulario developer ingles",
+  articleBody: "Para usar el inglés con confianza como developer necesitas dominar cinco situaciones: el daily standup, las code reviews, los emails profesionales, las entrevistas técnicas y la documentación. Practicar las frases exactas de cada contexto genera automatismo más rápido que estudiar gramática general.",
 };
 
 const faqSchema = {

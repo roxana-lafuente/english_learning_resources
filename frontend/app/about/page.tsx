@@ -30,6 +30,38 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Roxana Lafuente",
+  url: "https://www.roxanalafuente.com",
+  sameAs: ["https://www.roxanalafuente.com"],
+  knowsAbout: [
+    "English for software developers",
+    "Technical English communication",
+    "CEFR English levels",
+    "Developer standup meetings",
+    "Code review communication",
+    "Software development",
+    "Language teaching",
+    "Interactive learning design",
+  ],
+  worksFor: {
+    "@type": "Organization",
+    name: "Lingua-e",
+    url: "https://www.lingua-e.com",
+  },
+  jobTitle: "Founder",
+};
+
 export default function AboutPage() {
-  return <AboutContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      />
+      <AboutContent />
+    </>
+  );
 }

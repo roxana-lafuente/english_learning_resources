@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/scrum",
+      languages: {
+        "en": "https://www.lingua-e.com/en/scrum",
+        "es": "https://www.lingua-e.com/es/scrum",
+        "x-default": "https://www.lingua-e.com/en/scrum",
+      },
+    },
   };
 }
 
@@ -65,6 +73,14 @@ const articleSchema = {
     "https://lingua-e.com/coding-acronyms",
     "https://lingua-e.com/behavioral-interview-questions",
   ],
+  about: [
+    { "@type": "Thing", "name": "Scrum ceremonies" },
+    { "@type": "Thing", "name": "Agile methodology" },
+    { "@type": "Thing", "name": "English for software teams" },
+    { "@type": "Thing", "name": "Developer meeting vocabulary" },
+  ],
+  keywords: "Scrum English, daily standup phrases, sprint planning English, retrospective vocabulary, Agile meetings English, developer English, sprint review phrases, backlog refinement",
+  articleBody: "Every Scrum ceremony has a specific vocabulary and structure. For the daily standup, developers say: Yesterday I worked on X, today I am planning to Y, and I have a blocker with Z. Knowing the right phrases for each ceremony makes participation natural and confident.",
 };
 
 const howToSchema = {

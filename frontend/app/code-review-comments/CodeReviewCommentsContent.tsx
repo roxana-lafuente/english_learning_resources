@@ -17,6 +17,15 @@ export const content = {
     introBody:
       'Leaving a code review comment sounds simple. You see an issue, you write a note, the other developer fixes it. But the language you use changes everything.\n\nThere is a big difference between "Change this to black" and "Could you change this to black?" One sounds like a command from a senior to a junior. The other is a professional suggestion between colleagues. In English, that distinction matters a lot, and it is easy to get wrong if you learned English without focusing on professional contexts.',
 
+    keyTakeaways: [
+      "Use question form ('Could you rename this?') for suggestions, not imperative commands.",
+      "Prefix blocking issues with 'Blocking:' or 'Must fix:' so the author knows what prevents merging.",
+      "Use 'Nit:' to mark minor, optional style preferences that will never block a merge.",
+      "When out-of-scope issues appear, flag them without blocking: 'This could be a follow-up ticket.'",
+      "When you receive many comments, respond to each professionally. It shows more about your skills than the original code.",
+    ],
+    keyTakeawaysTitle: "Key Takeaways",
+
     sectionToneTitle: "Orders vs suggestions: the difference that changes everything",
     sectionToneBody:
       "English has many ways to make a request without making it feel like a demand. When you write code review comments, you almost always want to avoid the imperative form.\n\nThere are two main techniques. The first is turning the feedback into a question: \"Could you rename this?\" The second is stating the reason without using a command: \"This should be removed before merging because it will show up in production logs.\" Both work. Questions invite collaboration; statements with reasons explain the why without demanding action.\n\nHere is how the same feedback sounds as an order and as a softer alternative:",
@@ -174,6 +183,15 @@ export const content = {
       "Cómo escribir comentarios en pull requests que sean claros, profesionales y no suenen accidentalmente bruscos o confusos.",
     introBody:
       'Dejar un comentario en un code review parece sencillo. Ves un problema, escribes una nota, el otro developer lo arregla. Pero el lenguaje que usas lo cambia todo.\n\nHay una gran diferencia entre "Change this to black" y "Could you change this to black?" Uno suena como una orden de un senior a un junior. El otro es una sugerencia profesional entre compañeros. En inglés, esa distinción importa mucho, y es fácil equivocarse si aprendiste inglés sin enfocarte en contextos profesionales.',
+
+    keyTakeaways: [
+      "Usa la forma de pregunta ('Could you rename this?') para sugerencias, no el imperativo.",
+      "Antepón 'Blocking:' o 'Must fix:' a los problemas que impiden el merge.",
+      "Usa 'Nit:' para preferencias de estilo menores y opcionales que nunca bloquean un merge.",
+      "Cuando aparecen problemas fuera del alcance del PR, señálalos sin bloquear: 'This could be a follow-up ticket.'",
+      "Cuando recibes muchos comentarios, responde a cada uno de forma profesional.",
+    ],
+    keyTakeawaysTitle: "Puntos clave",
 
     sectionToneTitle: "Órdenes vs alternativas: la diferencia que lo cambia todo",
     sectionToneBody:
@@ -356,6 +374,19 @@ export default function CodeReviewCommentsContent() {
               </p>
             ))}
           </section>
+
+          {/* Key Takeaways */}
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-8">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-[15px] text-neutral-700">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Section 1: Orders vs Suggestions */}
           <section className="mb-16">

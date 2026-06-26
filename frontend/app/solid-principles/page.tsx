@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/solid-principles",
+      languages: {
+        "en": "https://www.lingua-e.com/en/solid-principles",
+        "es": "https://www.lingua-e.com/es/solid-principles",
+        "x-default": "https://www.lingua-e.com/en/solid-principles",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/talking-about-code",
     "https://lingua-e.com/technical-interview-questions",
   ],
+  about: [
+    { "@type": "Thing", "name": "SOLID principles in software design" },
+    { "@type": "Thing", "name": "Object-oriented programming English" },
+    { "@type": "Thing", "name": "Software architecture vocabulary" },
+    { "@type": "Thing", "name": "Technical interview preparation English" },
+  ],
+  keywords: "SOLID principles explained, single responsibility principle, open closed principle, Liskov substitution, interface segregation, dependency inversion, SOLID Python, OOP English, software design principles",
+  articleBody: "SOLID stands for five object-oriented design principles: Single Responsibility (one reason to change per class), Open/Closed (open for extension, closed for modification), Liskov Substitution (subclasses must be substitutable), Interface Segregation (no unused dependencies), and Dependency Inversion (depend on abstractions, not implementations).",
 };
 
 const faqSchema = {

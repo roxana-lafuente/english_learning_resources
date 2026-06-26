@@ -52,6 +52,13 @@ export const content = {
       "If you learned to code in Spanish, these are the terms you encounter every day at work in English teams. Here is what they mean and how to use them.",
     introBody:
       "Software development is done mostly in English: the documentation, the pull requests, the Slack messages, the commit history. Even if your team is Spanish-speaking, the tools and workflows are English-first.\n\nThis glossary covers the 20 terms that come up most often in day-to-day developer work. For each one: the English term, the Spanish meaning, and a realistic usage example.",
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Software development is English-first: documentation, pull requests, commit messages, and most tools use English by default.",
+      "PR, WIP, LGTM, deploy, staging, and standup are the terms you will encounter most in your first weeks on an international team.",
+      "Knowing what a word means is different from knowing how to use it in a sentence: context matters.",
+      "CI/CD, on call, scope creep, and hotfix are concepts without direct Spanish equivalents: learn them in English.",
+    ],
     labelSpanishMeaning: "In Spanish",
     labelExample: "Example",
     seeAlsoTitle: "Want to go deeper?",
@@ -69,6 +76,13 @@ export const content = {
       "Si aprendiste a programar en español, estos son los términos que encuentras cada día en equipos que trabajan en inglés. Esto es lo que significan y cómo usarlos.",
     introBody:
       "El desarrollo de software se hace principalmente en inglés: la documentación, los pull requests, los mensajes de Slack, el historial de commits. Aunque tu equipo sea hispanohablante, las herramientas y los flujos de trabajo son en inglés primero.\n\nEste glosario cubre los 20 términos que aparecen con más frecuencia en el trabajo diario de un developer. Para cada uno: el término en inglés, su significado en español y un ejemplo de uso realista.",
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "El desarrollo de software es inglés primero: la documentación, los pull requests, los commits y la mayoría de herramientas usan inglés por defecto.",
+      "PR, WIP, LGTM, deploy, staging y standup son los términos que más encontrarás en tus primeras semanas en un equipo internacional.",
+      "Saber lo que significa una palabra es diferente a saber usarla en una frase: el contexto importa.",
+      "CI/CD, on call, scope creep y hotfix son conceptos sin equivalente directo en español: apréndelos en inglés.",
+    ],
     labelSpanishMeaning: "En español",
     labelExample: "Ejemplo",
     seeAlsoTitle: "¿Quieres profundizar más?",
@@ -103,7 +117,19 @@ export default function CodigosEnInglesContent() {
             {C.eyebrow}
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
-          <p className="text-xl text-gray-500 leading-relaxed mb-12">{C.subtitle}</p>
+          <p className="text-xl text-gray-500 leading-relaxed mb-8">{C.subtitle}</p>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-8">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="mb-12">
             {C.introBody.split("\n\n").map((para, i) => (

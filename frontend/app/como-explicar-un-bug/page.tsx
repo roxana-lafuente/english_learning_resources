@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/como-explicar-un-bug",
+      languages: {
+        "en": "https://www.lingua-e.com/en/como-explicar-un-bug",
+        "es": "https://www.lingua-e.com/es/como-explicar-un-bug",
+        "x-default": "https://www.lingua-e.com/en/como-explicar-un-bug",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/standup-phrases",
     "https://lingua-e.com/code-review-comments",
   ],
+  about: [
+    { "@type": "Thing", "name": "Bug reporting in English" },
+    { "@type": "Thing", "name": "Software debugging communication" },
+    { "@type": "Thing", "name": "Incident description vocabulary" },
+    { "@type": "Thing", "name": "Technical English for developers" },
+  ],
+  keywords: "explain bug English, bug report English, regression meaning, severity levels English, bug ticket template, explain error English, steps to reproduce English, Jira bug English, developer bug vocabulary",
+  articleBody: "A good bug report in English has five parts: what you expected to happen, what actually happened, steps to reproduce, environment or context, and severity or impact. For non-technical stakeholders, remove jargon and focus on user impact: 'The checkout button stops working when the cart has more than 10 items.'",
 };
 
 const faqSchema = {

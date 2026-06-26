@@ -193,6 +193,14 @@ export const content = {
       { href: "/standup-phrases", label: "50 phrases for your daily standup" },
       { href: "/coding-acronyms", label: "Developer acronyms and abbreviations" },
     ],
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Duolingo builds a daily habit and is useful from A0 to A1, but it was designed for tourists, not developers.",
+      "The vocabulary gap is the core problem: terms like pull request, regression, and merge conflict do not appear in Duolingo.",
+      "Duolingo trains recognition (choosing the right answer); your job requires production (speaking and writing under pressure).",
+      "Most developers plateau at A2-B1 because Duolingo keeps them in the beginner loop. Reaching B2 requires practicing developer-specific situations.",
+      "Use Duolingo for 20% of your practice as a warm-up habit. Spend 80% on standup phrases, code review comments, and technical vocabulary.",
+    ],
   },
 
   es: {
@@ -380,6 +388,14 @@ export const content = {
       { href: "/standup-phrases", label: "50 frases para tu daily standup" },
       { href: "/coding-acronyms", label: "Acrónimos y abreviaciones de developers" },
     ],
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Duolingo construye un hábito diario y es útil de A0 a A1, pero fue diseñado para turistas, no para developers.",
+      "La brecha de vocabulario es el problema central: términos como pull request, regression y merge conflict no aparecen en Duolingo.",
+      "Duolingo entrena el reconocimiento (elegir la respuesta correcta); tu trabajo requiere producción (hablar y escribir bajo presión).",
+      "La mayoría de los developers se estancan en A2-B1 porque Duolingo los mantiene en el bucle de principiante. Llegar a B2 requiere practicar situaciones específicas de developer.",
+      "Usa Duolingo para el 20% de tu práctica como hábito de calentamiento. Dedica el 80% a frases de standup, comentarios de code review y vocabulario técnico.",
+    ],
   },
 };
 
@@ -439,7 +455,20 @@ export default function DuolingoInglesTecnicoContent() {
             {C.eyebrow}
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
-          <p className="text-xl text-gray-500 leading-relaxed mb-16">{C.subtitle}</p>
+          <p className="text-xl text-gray-500 leading-relaxed mb-10">{C.subtitle}</p>
+
+          {/* Key Takeaways */}
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-16">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Intro */}
           <section className="mb-16">

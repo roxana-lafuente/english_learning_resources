@@ -228,6 +228,14 @@ export const content = {
           "Ready-to-use phrases for live situations: presenting your code, reviewing someone else's, or explaining a decision in a meeting.",
       },
     ],
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Use the pattern 'This function [verb] [object]' to explain any piece of code: 'This function validates the request body.'",
+      "Key verbs: declare, initialize, call/invoke, pass, return, iterate, check/validate, handle, throw, parse.",
+      "To ask for an explanation: 'Can you walk me through how this works?' or 'Can you explain the logic here?'",
+      "To explain a workaround: 'This is a bit of a workaround because the third-party library does not support X.'",
+      "In pair programming, prefer 'What if we tried X?' over 'Do it like this.' Invite collaboration.",
+    ],
     labelWhen: "When to use it",
   },
   es: {
@@ -255,6 +263,14 @@ export const content = {
         description:
           "Frases listas para usar en situaciones reales: presentar tu código, revisar el de alguien más o explicar una decisión en una reunión.",
       },
+    ],
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Usa el patrón 'This function [verbo] [objeto]' para explicar cualquier código: 'This function validates the request body.'",
+      "Verbos clave: declare, initialize, call/invoke, pass, return, iterate, check/validate, handle, throw, parse.",
+      "Para pedir una explicación: 'Can you walk me through how this works?' o 'Can you explain the logic here?'",
+      "Para explicar un workaround: 'This is a bit of a workaround because the third-party library does not support X.'",
+      "En pair programming, prefiere 'What if we tried X?' sobre 'Do it like this.' Invita a la colaboración.",
     ],
     labelWhen: "Cuándo usarlo",
   },

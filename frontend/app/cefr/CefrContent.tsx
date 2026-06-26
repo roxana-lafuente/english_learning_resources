@@ -144,6 +144,14 @@ export const content = {
     title: "What is CEFR? English levels A1 to C2 for developers",
     intro:
       "CEFR (Common European Framework of Reference for Languages) is the international standard for measuring language ability. Every lesson in Lingua-e is mapped to a level, so you always know where you stand and what to work on next.",
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "CEFR has six levels: A1 and A2 (beginner), B1 and B2 (intermediate), C1 and C2 (advanced).",
+      "For a remote job with mostly written communication (Slack, PRs), B1 is enough.",
+      "For daily spoken English in standups and code reviews, B2 is the practical minimum.",
+      "For FAANG or roles presenting to stakeholders, you need strong B2 to C1.",
+      "Every lesson in Lingua-e is mapped to a CEFR level and a specific developer topic.",
+    ],
     comingSoon: "Coming soon",
     levels: {
       A1: { label: "Beginner", description: "You can introduce yourself, name your job, and handle the most basic work interactions using simple words and short sentences." },
@@ -157,6 +165,14 @@ export const content = {
   es: {
     back: "← Volver",
     title: "Niveles CEFR",
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "El CEFR tiene seis niveles: A1 y A2 (principiante), B1 y B2 (intermedio), C1 y C2 (avanzado).",
+      "Para un trabajo remoto con comunicación mayormente escrita (Slack, PRs), el B1 es suficiente.",
+      "Para el inglés hablado diario en standups y code reviews, el B2 es el mínimo práctico.",
+      "Para FAANG o roles con presentaciones a stakeholders, necesitas un B2 alto o C1.",
+      "Cada lección en Lingua-e está mapeada a un nivel CEFR y a un tema específico de developer.",
+    ],
     intro:
       "El CEFR (Marco Común Europeo de Referencia para las Lenguas) es el estándar internacional para medir el nivel de idioma. Cada lección en Lingua-e está mapeada a un nivel, para que siempre sepas dónde estás y en qué trabajar a continuación.",
     comingSoon: "Próximamente",
@@ -191,6 +207,18 @@ export default function CefrContent() {
             <p className="text-[18px] text-neutral-600 leading-relaxed max-w-2xl">
               {C.intro}
             </p>
+          </div>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-8">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-[15px] text-neutral-700">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="space-y-8">

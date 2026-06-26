@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/english-for-developers",
+      languages: {
+        "en": "https://www.lingua-e.com/en/english-for-developers",
+        "es": "https://www.lingua-e.com/es/english-for-developers",
+        "x-default": "https://www.lingua-e.com/en/english-for-developers",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/cefr",
     "https://lingua-e.com/coding-acronyms",
   ],
+  about: [
+    { "@type": "Thing", "name": "Technical English for developers" },
+    { "@type": "Thing", "name": "English language learning for programmers" },
+    { "@type": "Thing", "name": "Professional English communication" },
+    { "@type": "Thing", "name": "ESL software engineers" },
+  ],
+  keywords: "English for developers, technical English practice, developer English course, ESL programmers, English for software engineers, standup English, code review English, professional English developers",
+  articleBody: "Generic English courses fail developers because they teach vocabulary for restaurants and airports, not for standups, code reviews, and technical documentation. Fluency for developers comes from practicing the exact contexts you use at work: standup phrases, PR descriptions, and incident reports.",
 };
 
 const faqSchema = {

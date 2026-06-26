@@ -77,6 +77,14 @@ export const content = {
       { label: "Coding acronyms", href: "/coding-acronyms", description: "LGTM, WIP, PR, AFK and more: the abbreviations you see every day in pull requests and Slack." },
       { label: "Coding interview questions", href: "/coding-interviews", description: "The questions you will face in every interview type, with tips on how to answer them in English." },
     ],
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Generic English courses teach restaurant and airport vocabulary: developers need standup, code review, incident response, and documentation English.",
+      "The 5 situations where developer English matters most: daily standup, code review, 1:1 with your manager, incident response, and technical documentation.",
+      "Fluency comes from repeated exposure to the same contexts, not from studying grammar rules.",
+      "The more you practice the exact sentences and vocabulary you use at work, the faster your brain learns to produce them automatically.",
+      "Context-specific practice beats generic vocabulary drills every time for professional fluency.",
+    ],
     labelExample: "Example",
     labelSeeAlso: "See also",
   },
@@ -149,6 +157,14 @@ export const content = {
       { label: "Siglas de programación", href: "/coding-acronyms", description: "LGTM, WIP, PR, AFK y más: las abreviaturas que ves cada día en pull requests y Slack." },
       { label: "Preguntas de entrevistas técnicas", href: "/coding-interviews", description: "Las preguntas que encontrarás en cada tipo de entrevista, con consejos para responderlas en inglés." },
     ],
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Los cursos genéricos de inglés enseñan vocabulario de restaurantes y aeropuertos: los developers necesitan inglés para standups, code reviews, respuesta a incidentes y documentación.",
+      "Las 5 situaciones donde el inglés para developers más importa: standup diario, code review, 1:1 con tu manager, respuesta a incidentes y documentación técnica.",
+      "La fluidez viene de la exposición repetida a los mismos contextos, no de estudiar reglas gramaticales.",
+      "Cuanto más practiques las frases y el vocabulario exactos que usas en el trabajo, más rápido aprende tu cerebro a producirlos de forma automática.",
+      "La práctica en contexto supera siempre a los ejercicios de vocabulario genérico para alcanzar la fluidez profesional.",
+    ],
     labelExample: "Ejemplo",
     labelSeeAlso: "Ver también",
   },
@@ -171,7 +187,19 @@ export default function EnglishForDevelopersContent() {
             {C.eyebrow}
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
-          <p className="text-xl text-gray-500 leading-relaxed mb-16">{C.subtitle}</p>
+          <p className="text-xl text-gray-500 leading-relaxed mb-8">{C.subtitle}</p>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-10">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Section 1: Why generic courses fail */}
           <section className="mb-16">

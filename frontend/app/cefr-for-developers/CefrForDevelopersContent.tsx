@@ -65,6 +65,14 @@ export const content = {
     sectionImproveLink: "Start free A1 English lessons for developers",
     sectionImproveLinkHref: "/a1",
     labelMinLevel: "Minimum level",
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "B2 is the practical minimum for international teams where standups and code reviews happen in English daily.",
+      "B1 is sufficient for remote roles where most communication is written (Slack, pull requests, Jira).",
+      "CEFR measures what you can do with the language, not just grammar knowledge.",
+      "FAANG and Big Tech roles require strong B2 or C1 for presentations and stakeholder communication.",
+      "Developer-specific practice (standups, code reviews, technical docs) improves your level faster than generic grammar exercises.",
+    ],
   },
   es: {
     back: "← Volver",
@@ -123,6 +131,14 @@ export const content = {
     sectionImproveLink: "Empezar las lecciones A1 de inglés para developers gratis",
     sectionImproveLinkHref: "/a1",
     labelMinLevel: "Nivel mínimo",
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "B2 es el mínimo práctico para equipos internacionales donde los standups y code reviews ocurren en inglés a diario.",
+      "B1 es suficiente para roles remotos donde la mayor parte de la comunicación es escrita (Slack, pull requests, Jira).",
+      "El CEFR mide lo que puedes hacer con el idioma, no solo el conocimiento gramatical.",
+      "Los roles en FAANG y Big Tech requieren un B2 sólido o C1 para presentaciones y comunicación con stakeholders.",
+      "La práctica específica para developers (standups, code reviews, docs técnicos) mejora tu nivel más rápido que los ejercicios de gramática genéricos.",
+    ],
   },
 };
 
@@ -143,7 +159,19 @@ export default function CefrForDevelopersContent() {
             {C.eyebrow}
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
-          <p className="text-xl text-gray-500 leading-relaxed mb-16">{C.subtitle}</p>
+          <p className="text-xl text-gray-500 leading-relaxed mb-8">{C.subtitle}</p>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-12">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* CEFR quick summary */}
           <section className="mb-12">

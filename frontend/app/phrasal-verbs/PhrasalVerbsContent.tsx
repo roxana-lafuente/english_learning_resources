@@ -214,6 +214,14 @@ export const content = {
           "Common when discussing timelines, blockers, releases, and how the work is going.",
       },
     ],
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Phrasal verbs cannot be guessed from their individual words: 'roll back' means to revert, not to move backward.",
+      "'Set up' means to install and configure; 'tear down' means to shut down and remove.",
+      "'Hand off' transfers responsibility to someone else; 'pick up' means to take on a task someone else left.",
+      "'Push back' is a professional way to express disagreement or resistance without sounding confrontational.",
+      "'Walk through' means to explain something step by step, commonly used in code reviews and demos.",
+    ],
     labelDefinition: "Meaning",
     labelExample: "Example",
   },
@@ -223,6 +231,14 @@ export const content = {
     title: "Phrasal verbs para developers",
     subtitle:
       "Los phrasal verbs están en todas las conversaciones técnicas en inglés, pero pueden ser difíciles de aprender porque su significado rara vez se deduce de las palabras que los forman. Esta guía cubre los más comunes en equipos de software, agrupados por el contexto en el que los escucharás.",
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Los phrasal verbs no se pueden deducir de sus palabras individuales: 'roll back' significa revertir, no retroceder.",
+      "'Set up' significa instalar y configurar; 'tear down' significa apagar y eliminar.",
+      "'Hand off' transfiere la responsabilidad a otra persona; 'pick up' significa tomar una tarea que otra persona dejó.",
+      "'Push back' es una forma profesional de expresar desacuerdo o resistencia sin sonar confrontacional.",
+      "'Walk through' significa explicar algo paso a paso, común en code reviews y demos.",
+    ],
     categories: [
       {
         id: "code-and-development",
@@ -278,6 +294,19 @@ export default function PhrasalVerbsContent() {
         </div>
 
         <div className="mx-auto max-w-3xl px-6 py-20 space-y-24">
+          {/* Key Takeaways */}
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 !mt-0 !mb-0">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-[15px] text-neutral-700">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {C.categories.map((cat, i) => {
             const shared = CATEGORIES[i];
             return (

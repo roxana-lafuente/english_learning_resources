@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/codigos-en-ingles",
+      languages: {
+        "en": "https://www.lingua-e.com/en/codigos-en-ingles",
+        "es": "https://www.lingua-e.com/es/codigos-en-ingles",
+        "x-default": "https://www.lingua-e.com/en/codigos-en-ingles",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/talking-about-code",
     "https://lingua-e.com/code-review-comments",
   ],
+  about: [
+    { "@type": "Thing", "name": "Technical vocabulary Spanish to English" },
+    { "@type": "Thing", "name": "Programming terms in English" },
+    { "@type": "Thing", "name": "English for Spanish-speaking developers" },
+    { "@type": "Thing", "name": "Software development glossary" },
+  ],
+  keywords: "codigos en ingles, terminos programacion ingles, glosario developer español ingles, pull request español, deploy en ingles, standup ingles, vocabulario tecnico ingles, programacion en ingles",
+  articleBody: "Si aprendiste a programar en español, las palabras del trabajo diario como deploy, pull request, standup y sprint pueden ser confusas en contexto. Este glosario cubre los 20 términos más usados en equipos de software que trabajan en inglés.",
 };
 
 export default function CodigosEnInglesPage() {

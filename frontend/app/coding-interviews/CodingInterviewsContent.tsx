@@ -243,6 +243,14 @@ export const content = {
       "A practical guide to the most common questions in each type of developer interview: recruiter screen, coding challenge, system design, and cultural fit. With tips on how to answer them in English.",
     date: "April 30, 2026",
     labelTip: "Tip",
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Developer interviews have four stages: recruiter screen, coding challenge, system design, and cultural fit.",
+      "In coding challenges, how clearly you explain your reasoning matters as much as the solution itself.",
+      "System design interviews have no single correct answer: interviewers evaluate your ability to reason about trade-offs.",
+      "Cultural fit questions require specific examples from your experience, not generic answers.",
+      "Prepare answers in English for the most common recruiter questions before your first call.",
+    ],
     sections: [
       {
         id: "recruiter",
@@ -278,6 +286,14 @@ export const content = {
       "Una guía práctica de las preguntas más comunes en cada tipo de entrevista de desarrollo: llamada con el recruiter, coding challenge, diseño de sistemas y cultural fit. Con consejos sobre cómo responderlas en inglés.",
     date: "30 de abril de 2026",
     labelTip: "Consejo",
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Las entrevistas de developers tienen cuatro fases: llamada con el recruiter, coding challenge, diseño de sistemas y cultural fit.",
+      "En los coding challenges, la claridad con la que explicas tu razonamiento importa tanto como la solución en sí.",
+      "Las entrevistas de diseño de sistemas no tienen una única respuesta correcta: los entrevistadores evalúan tu capacidad para razonar sobre trade-offs.",
+      "Las preguntas de cultural fit requieren ejemplos concretos de tu experiencia, no respuestas genéricas.",
+      "Prepara respuestas en inglés para las preguntas más comunes del recruiter antes de tu primera llamada.",
+    ],
     sections: [
       {
         id: "recruiter",
@@ -338,6 +354,17 @@ export default function CodingInterviewsContent() {
         </div>
 
         <div className="mx-auto max-w-3xl px-6 py-20 space-y-24">
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 -mt-8 mb-0">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           {C.sections.map((section, i) => {
             const questions = SECTIONS[i].questions;
             return (

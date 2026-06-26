@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/emails-in-english",
+      languages: {
+        "en": "https://www.lingua-e.com/en/emails-in-english",
+        "es": "https://www.lingua-e.com/es/emails-in-english",
+        "x-default": "https://www.lingua-e.com/en/emails-in-english",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/negotiating-deadlines-in-english",
     "https://lingua-e.com/one-on-one-en-ingles",
   ],
+  about: [
+    { "@type": "Thing", "name": "Professional email writing for developers" },
+    { "@type": "Thing", "name": "Business English emails" },
+    { "@type": "Thing", "name": "Workplace communication English" },
+    { "@type": "Thing", "name": "Developer professional writing" },
+  ],
+  keywords: "professional emails English developers, work email phrases, follow up email English, escalation email, access request email, formal email closing, developer email templates, workplace email English",
+  articleBody: "Professional emails in English follow clear patterns. For access requests: state who you are, why you need access, and exactly what you need. For follow-ups: assume good faith and keep it short. Avoid 'Please advise' as it sounds cold; ask specifically instead.",
 };
 
 const faqSchema = {

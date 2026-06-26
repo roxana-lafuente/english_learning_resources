@@ -212,6 +212,14 @@ export const content = {
     title: "AI Vocabulary Every Developer Should Know",
     subtitle:
       "AI has introduced a wave of new terminology that now appears in job descriptions, technical interviews, architecture discussions, and everyday team conversations. This guide explains the most important terms clearly, with real examples from software development work.",
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "LLM (Large Language Model) is the category that includes GPT-4, Claude, and Gemini.",
+      "Hallucination means the model generates confident but factually incorrect content. Always verify AI-generated code.",
+      "RAG (Retrieval-Augmented Generation) reduces hallucinations by grounding answers in real documents.",
+      "The context window is the maximum text a model can read at once. Text outside it is invisible to the model.",
+      "Fine-tuning changes the model permanently; RAG adds context at runtime without modifying the model.",
+    ],
     categories: [
       {
         id: "understanding-models",
@@ -239,6 +247,14 @@ export const content = {
     title: "Vocabulario de IA que todo developer debería conocer",
     subtitle:
       "La IA ha introducido una ola de terminología nueva que ahora aparece en descripciones de trabajo, entrevistas técnicas, discusiones de arquitectura y conversaciones cotidianas del equipo. Esta guía explica los términos más importantes con claridad y con ejemplos reales del trabajo de desarrollo de software.",
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "LLM (Large Language Model) es la categoría que incluye GPT-4, Claude y Gemini.",
+      "Hallucination significa que el modelo genera contenido con confianza pero factualmente incorrecto. Verifica siempre el código generado por IA.",
+      "RAG (Retrieval-Augmented Generation) reduce las alucinaciones fundamentando las respuestas en documentos reales.",
+      "La ventana de contexto es el máximo texto que un modelo puede leer a la vez. El texto fuera de ella es invisible para el modelo.",
+      "El fine-tuning cambia el modelo de forma permanente; RAG añade contexto en tiempo de ejecución sin modificar el modelo.",
+    ],
     categories: [
       {
         id: "understanding-models",
@@ -292,6 +308,19 @@ export default function AIVocabularyContent() {
         </div>
 
         <div className="mx-auto max-w-3xl px-6 py-20 space-y-24">
+          {/* Key Takeaways */}
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 !mt-0 !mb-0">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-[15px] text-neutral-700">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {C.categories.map((cat, i) => {
             const shared = CATEGORIES[i];
             return (

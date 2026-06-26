@@ -23,6 +23,8 @@ type LangContent = {
   subtitle: string;
   date: string;
   introBody: string[];
+  keyTakeawaysTitle: string;
+  keyTakeaways: string[];
   sectionQuestionsTitle: string;
   sectionQuestionsSubtitle: string;
   labelLookingFor: string;
@@ -58,6 +60,14 @@ export const content: { en: LangContent; es: LangContent } = {
     introBody: [
       "Technical interviews are hard enough in your native language. In English, you have to solve the problem AND explain your thinking clearly. Most developers practice the coding part but not the explanation.",
       "The result: you freeze when asked to 'walk me through your solution,' even though you know the answer. This article fixes that. For each of the 10 most common questions, you get: what the interviewer is really looking for, an example answer you can adapt, key phrases to remember, and the most common mistake to avoid.",
+    ],
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Behavioral interviews test how you communicate as much as what you did. Clear structure matters more than impressive content.",
+      "The STAR method (Situation, Task, Action, Result) is the single most effective framework for answering 'Tell me about a time...' questions.",
+      "Always quantify your results when possible. '60% faster' is far more convincing than 'much faster'.",
+      "Silence is costly in live interviews. Use filler phrases to keep thinking out loud while you work.",
+      "Preparing 5 to 7 strong stories from your experience lets you adapt them to almost any behavioral question.",
     ],
     sectionQuestionsTitle: "The 10 Most Common Behavioral Interview Questions",
     sectionQuestionsSubtitle: "Las 10 preguntas más comunes en entrevistas de comportamiento",
@@ -282,6 +292,14 @@ export const content: { en: LangContent; es: LangContent } = {
     introBody: [
       "Las entrevistas de comportamiento ya son difíciles en tu idioma. En inglés, tienes que resolver el problema Y explicar tu razonamiento con claridad. La mayoría de los developers practican la parte de código, pero no la explicación.",
       "El resultado: te quedas bloqueado cuando te piden que 'camines por tu solución', aunque sepas la respuesta. Este artículo lo resuelve. Para cada una de las 10 preguntas más comunes, tienes: qué busca realmente el entrevistador, una respuesta de ejemplo que puedes adaptar, frases clave para recordar y el error más común que debes evitar.",
+    ],
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Las entrevistas de comportamiento evalúan cómo te comunicas tanto como lo que hiciste. La estructura clara importa más que el contenido impresionante.",
+      "El método STAR (Situación, Tarea, Acción, Resultado) es el marco más efectivo para responder preguntas del tipo 'Cuéntame sobre una vez que...'.",
+      "Cuantifica tus resultados siempre que puedas. 'Un 60% más rápido' es mucho más convincente que 'mucho más rápido'.",
+      "El silencio es costoso en las entrevistas en directo. Usa frases de relleno para seguir pensando en voz alta mientras trabajas.",
+      "Preparar 5 a 7 historias sólidas de tu experiencia te permite adaptarlas a casi cualquier pregunta de comportamiento.",
     ],
     sectionQuestionsTitle: "The 10 Most Common Behavioral Interview Questions",
     sectionQuestionsSubtitle: "Las 10 preguntas más comunes en entrevistas de comportamiento",

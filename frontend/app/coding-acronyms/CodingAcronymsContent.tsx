@@ -179,6 +179,14 @@ export const content = {
     title: "Coding acronyms in English: LGTM, WIP, PR and more",
     subtitle:
       "A practical reference of the most common acronyms used in software teams, from code reviews to standups. Learn what they mean and how to use them naturally in English.",
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "LGTM (Looks Good To Me) is the standard approval signal in a code review.",
+      "WIP (Work In Progress) marks a pull request that is not ready to review or merge.",
+      "NIT signals a minor, optional comment that will never block a merge.",
+      "ETA in a software team means 'When will this be ready?' not a travel arrival time.",
+      "AFAIK and IIRC both soften a statement when you are not 100% sure about the facts.",
+    ],
     categories: [
       {
         id: "code-review",
@@ -214,6 +222,14 @@ export const content = {
     title: "Siglas de programación que todo developer debería conocer",
     subtitle:
       "Una referencia práctica de las siglas más usadas en equipos de software, desde code reviews hasta standups. Aprende qué significan y cómo usarlas con naturalidad en inglés.",
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "LGTM (Looks Good To Me) es la señal estándar de aprobación en un code review.",
+      "WIP (Work In Progress) marca un pull request que todavía no está listo para revisar o mergear.",
+      "NIT señala un comentario menor y opcional que nunca bloqueará un merge.",
+      "ETA en un equipo de software significa 'para cuándo estará listo esto', no una hora de llegada.",
+      "AFAIK e IIRC sirven para suavizar una afirmación cuando no estás 100% seguro de los datos.",
+    ],
     categories: [
       {
         id: "code-review",
@@ -275,6 +291,19 @@ export default function CodingAcronymsContent() {
         </div>
 
         <div className="mx-auto max-w-3xl px-6 py-20 space-y-24">
+          {/* Key Takeaways */}
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 !mt-0 !mb-0">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-[15px] text-neutral-700">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {C.categories.map((cat, i) => {
             const shared = CATEGORIES[i];
             return (

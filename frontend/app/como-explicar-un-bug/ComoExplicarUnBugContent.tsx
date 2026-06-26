@@ -18,6 +18,15 @@ export const content = {
     introBody:
       "Bugs block the team. And unclear bug reports block the team even longer.\n\nWhen you work on an international team, you need to explain a bug in English quickly and precisely. Whether it is a 15-second standup update, a Jira ticket, or a Slack message to a senior engineer, the words you choose matter.\n\nThis guide gives you the vocabulary and sentence structures to explain bugs like a professional.",
 
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Every bug explanation has five parts: what you expected, what happened, where it occurs, how to reproduce it, and its severity.",
+      "Use severity labels (P0, P1, P2) to help your team prioritize without drama.",
+      "When talking to non-technical stakeholders, describe the user impact, not the technical cause.",
+      "In standups, name the type of bug and its current status: investigating, reproduced, or fixed.",
+      "Specific language beats vague language: 'null reference in CartService.checkout()' beats 'there is a bug in the code'.",
+    ],
+
     sectionAnatomyTitle: "The anatomy of a bug report",
     sectionAnatomySubtitle: "Partes de un buen reporte de bug",
     sectionAnatomyBody:
@@ -365,6 +374,15 @@ export const content = {
 
     introBody:
       "Los bugs bloquean al equipo. Y los reportes poco claros bloquean al equipo todavía más tiempo.\n\nCuando trabajas en un equipo internacional, necesitas explicar un bug en inglés de forma rápida y precisa. Ya sea en un standup de 15 segundos, un ticket de Jira o un mensaje de Slack a un senior engineer, las palabras que eliges importan.\n\nEsta guía te da el vocabulario y las estructuras para explicar bugs como un profesional.",
+
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Todo reporte de bug tiene cinco partes: qué esperabas, qué pasó, dónde ocurre, cómo reproducirlo y su gravedad.",
+      "Usa etiquetas de severidad (P0, P1, P2) para ayudar a tu equipo a priorizar sin dramatismos.",
+      "Al hablar con stakeholders no técnicos, describe el impacto para el usuario, no la causa técnica.",
+      "En los standups, nombra el tipo de bug y su estado actual: investigando, reproducido o arreglado.",
+      "El lenguaje específico supera al vago: 'null reference in CartService.checkout()' es mejor que 'hay un bug en el código'.",
+    ],
 
     sectionAnatomyTitle: "The anatomy of a bug report",
     sectionAnatomySubtitle: "Partes de un buen reporte de bug",
@@ -761,7 +779,19 @@ export default function ComoExplicarUnBugContent() {
             {C.eyebrow}
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
-          <p className="text-xl text-gray-500 leading-relaxed mb-16">{C.subtitle}</p>
+          <p className="text-xl text-gray-500 leading-relaxed mb-8">{C.subtitle}</p>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-10">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Intro */}
           <section className="mb-16">

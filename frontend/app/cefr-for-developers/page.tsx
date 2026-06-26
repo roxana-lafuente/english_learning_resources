@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/cefr-for-developers",
+      languages: {
+        "en": "https://www.lingua-e.com/en/cefr-for-developers",
+        "es": "https://www.lingua-e.com/es/cefr-for-developers",
+        "x-default": "https://www.lingua-e.com/en/cefr-for-developers",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/english-for-developers",
     "https://lingua-e.com/technical-interview-questions",
   ],
+  about: [
+    { "@type": "Thing", "name": "CEFR English levels for developers" },
+    { "@type": "Thing", "name": "Tech career English requirements" },
+    { "@type": "Thing", "name": "B2 English for remote work" },
+    { "@type": "Thing", "name": "Developer English proficiency" },
+  ],
+  keywords: "CEFR for developers, English level remote job, B2 English tech career, FAANG English level, developer English requirement, C1 English programmer, CEFR scale software engineer, international tech job English",
+  articleBody: "For a remote developer job with mostly written communication, B1 is enough. For an international team with daily spoken English in standups and code reviews, B2 is the practical minimum. For FAANG or roles presenting to stakeholders, strong B2 to C1 is needed.",
 };
 
 const faqSchema = {

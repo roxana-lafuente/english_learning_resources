@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/ai-vocabulary",
+      languages: {
+        "en": "https://www.lingua-e.com/en/ai-vocabulary",
+        "es": "https://www.lingua-e.com/es/ai-vocabulary",
+        "x-default": "https://www.lingua-e.com/en/ai-vocabulary",
+      },
+    },
   };
 }
 
@@ -65,6 +73,14 @@ const articleSchema = {
     "https://lingua-e.com/talking-about-code",
     "https://lingua-e.com/solid-principles",
   ],
+  about: [
+    { "@type": "Thing", "name": "Artificial intelligence vocabulary" },
+    { "@type": "Thing", "name": "Machine learning terminology" },
+    { "@type": "Thing", "name": "LLM and generative AI concepts" },
+    { "@type": "Thing", "name": "English for AI developers" },
+  ],
+  keywords: "AI vocabulary developers, LLM meaning, RAG retrieval augmented generation, hallucination AI, context window tokens, fine-tuning vs RAG, vector database, AI terms explained, machine learning glossary",
+  articleBody: "AI has introduced terms like LLM (Large Language Model), RAG (Retrieval-Augmented Generation), hallucination, and context window into everyday developer conversations. RAG reduces hallucinations by retrieving real data at inference time rather than relying solely on training data.",
 };
 
 const definedTermSetSchema = {

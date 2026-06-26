@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/negotiating-deadlines-in-english",
+      languages: {
+        "en": "https://www.lingua-e.com/en/negotiating-deadlines-in-english",
+        "es": "https://www.lingua-e.com/es/negotiating-deadlines-in-english",
+        "x-default": "https://www.lingua-e.com/en/negotiating-deadlines-in-english",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/one-on-one-en-ingles",
     "https://lingua-e.com/standup-phrases",
   ],
+  about: [
+    { "@type": "Thing", "name": "Deadline negotiation in English" },
+    { "@type": "Thing", "name": "Professional English for developers" },
+    { "@type": "Thing", "name": "Workplace negotiation skills" },
+    { "@type": "Thing", "name": "Risk communication English" },
+  ],
+  keywords: "negotiating deadlines English, push back deadline English, asking more time English, scope negotiation developer, professional English deadline, unrealistic deadline phrase, sprint deadline phrases, flag risk English",
+  articleBody: "Deadlines are negotiable, but most developers do not know the phrases to push back without sounding difficult. The key is to acknowledge the deadline, give a clear reason, and propose an alternative: 'I want to be realistic with you rather than commit to something I cannot deliver. Can we talk about scope or timeline?'",
 };
 
 const faqSchema = {

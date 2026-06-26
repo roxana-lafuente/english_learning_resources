@@ -198,6 +198,14 @@ export const content = {
     labelSituation: "Situation",
     labelPhrase: "Phrase",
 
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "The 1-on-1 is the most career-impactful meeting of the week: what you say directly affects promotions, feedback, and visibility.",
+      "Most developers say 'everything is fine' in 1-on-1s and miss a weekly opportunity to advocate for themselves.",
+      "Use the 1-on-1 to share updates, ask for feedback, raise blockers, and discuss your growth goals explicitly.",
+      "Phrases like 'I would like to talk about what it would take to move to the next level' are professional and expected in English-speaking companies.",
+      "Consistency matters: one good 1-on-1 is less valuable than showing up prepared every single week.",
+    ],
     seeAlsoTitle: "Related Articles",
     seeAlsoLinks: [
       { href: "/standup-phrases", label: "50 English Phrases for Your Daily Standup" },
@@ -391,6 +399,14 @@ export const content = {
     labelSituation: "Situación",
     labelPhrase: "Frase",
 
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "La 1-1 es la reunión más importante para tu carrera: lo que dices afecta directamente a los ascensos, el feedback y tu visibilidad.",
+      "La mayoría de los developers dicen 'todo bien' en las 1-1s y pierden una oportunidad semanal de posicionarse.",
+      "Usa la 1-1 para compartir actualizaciones, pedir feedback, plantear blockers y hablar de tus objetivos de crecimiento de forma explícita.",
+      "Frases como 'I would like to talk about what it would take to move to the next level' son profesionales y habituales en empresas de habla inglesa.",
+      "La constancia importa: una buena 1-1 vale menos que aparecer preparado cada semana.",
+    ],
     seeAlsoTitle: "Artículos relacionados",
     seeAlsoLinks: [
       { href: "/standup-phrases", label: "50 frases en inglés para tu daily standup" },
@@ -422,7 +438,19 @@ export default function OneOnOneEnInglesContent() {
             {C.eyebrow}
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
-          <p className="text-xl text-gray-500 leading-relaxed mb-16">{C.subtitle}</p>
+          <p className="text-xl text-gray-500 leading-relaxed mb-8">{C.subtitle}</p>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-10">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Intro */}
           <section className="mb-16">

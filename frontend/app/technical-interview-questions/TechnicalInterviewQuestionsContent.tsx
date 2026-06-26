@@ -40,6 +40,8 @@ type LangContent = {
   tips: string[];
   relatedTitle: string;
   relatedLinks: { href: string; label: string; tag: string }[];
+  keyTakeawaysTitle: string;
+  keyTakeaways: string[];
 };
 
 export const content: { en: LangContent; es: LangContent } = {
@@ -263,6 +265,14 @@ export const content: { en: LangContent; es: LangContent } = {
         tag: "Guide",
       },
     ],
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Technical interviews at international companies are conducted entirely in English: the challenge is not just knowing the answer but explaining it clearly.",
+      "What to say when you do not know the answer: 'I have not worked with X directly, but my understanding is...' is better than silence.",
+      "Interviewers evaluate how you reason and communicate, not just whether you know a definition: think out loud.",
+      "Use specific vocabulary like 'time complexity', 'trade-off', 'scalability', and 'single responsibility' to signal engineering maturity.",
+      "Prepare 2-3 strong examples from your own experience to answer system design and behavioral variants of any technical question.",
+    ],
   },
 
   es: {
@@ -485,6 +495,14 @@ export const content: { en: LangContent; es: LangContent } = {
         tag: "Guía",
       },
     ],
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Las entrevistas técnicas en empresas internacionales se realizan completamente en inglés: el desafío no es solo saber la respuesta, sino explicarla con claridad.",
+      "Qué decir cuando no sabes la respuesta: 'I have not worked with X directly, but my understanding is...' es mejor que el silencio.",
+      "Los entrevistadores evalúan cómo razonas y te comunicas, no solo si conoces una definición: piensa en voz alta.",
+      "Usa vocabulario específico como 'time complexity', 'trade-off', 'scalability' y 'single responsibility' para demostrar madurez como ingeniero.",
+      "Prepara 2 o 3 ejemplos sólidos de tu propia experiencia para responder variantes de diseño de sistemas y preguntas conductuales.",
+    ],
   },
 };
 
@@ -518,6 +536,19 @@ export default function TechnicalInterviewQuestionsContent() {
         </div>
 
         <div className="mx-auto max-w-3xl px-6 py-20">
+          {/* Key Takeaways */}
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-10 -mt-8">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Intro */}
           <section className="mb-16">
             {C.introBody.map((para, i) => (

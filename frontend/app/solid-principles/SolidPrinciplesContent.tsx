@@ -394,6 +394,14 @@ test_service = UserService(db=PostgreSQLDatabase())`,
     labelSituation: "Situation",
     labelPhrases: "Phrases",
 
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "SOLID is an acronym for five design principles: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion.",
+      "These terms come up in English-language pull requests, code reviews, and technical interviews: 'This violates SRP' or 'We should follow the Open/Closed Principle here.'",
+      "Single Responsibility: each class or module should have one reason to change.",
+      "Open/Closed: code should be open for extension but closed for modification.",
+      "Dependency Inversion: depend on abstractions, not concrete implementations.",
+    ],
     seeAlsoTitle: "Keep learning",
     seeAlsoLinks: [
       { href: "/code-review-comments", label: "Code Review Comments in English: Orders, Suggestions, and What Blocks a Merge" },
@@ -788,6 +796,14 @@ test_service = UserService(db=PostgreSQLDatabase())`,
     labelSituation: "Situación",
     labelPhrases: "Frases",
 
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "SOLID es un acrónimo de cinco principios de diseño: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation y Dependency Inversion.",
+      "Estos términos aparecen en pull requests, code reviews y entrevistas técnicas en inglés: 'This violates SRP' o 'We should follow the Open/Closed Principle here.'",
+      "Single Responsibility: cada clase o módulo debe tener una sola razón para cambiar.",
+      "Open/Closed: el código debe estar abierto a la extensión pero cerrado a la modificación.",
+      "Dependency Inversion: depende de abstracciones, no de implementaciones concretas.",
+    ],
     seeAlsoTitle: "Sigue aprendiendo",
     seeAlsoLinks: [
       { href: "/code-review-comments", label: "Comentarios en code reviews en inglés: órdenes, sugerencias y qué bloquea un merge" },
@@ -898,7 +914,19 @@ export default function SolidPrinciplesContent() {
             {C.eyebrow}
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
-          <p className="text-xl text-gray-500 leading-relaxed mb-16">{C.subtitle}</p>
+          <p className="text-xl text-gray-500 leading-relaxed mb-8">{C.subtitle}</p>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-10">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Intro */}
           <section className="mb-16">

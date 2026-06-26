@@ -37,7 +37,12 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: locale === "es" ? "es_ES" : "en_US",
     },
     alternates: {
-      canonical,
+      canonical: "https://www.lingua-e.com/technical-interview-questions",
+      languages: {
+        "en": "https://www.lingua-e.com/en/technical-interview-questions",
+        "es": "https://www.lingua-e.com/es/technical-interview-questions",
+        "x-default": "https://www.lingua-e.com/en/technical-interview-questions",
+      },
     },
   };
 }
@@ -97,6 +102,14 @@ const articleSchema = {
     "https://lingua-e.com/system-design-vocabulary",
     "https://lingua-e.com/coding-interviews",
   ],
+  about: [
+    { "@type": "Thing", "name": "Technical interview questions English" },
+    { "@type": "Thing", "name": "Software engineering interview vocabulary" },
+    { "@type": "Thing", "name": "System design interview English" },
+    { "@type": "Thing", "name": "Developer interview preparation" },
+  ],
+  keywords: "technical interview questions English, developer interview vocabulary, system design interview phrases, monolith vs microservices interview, cache invalidation English, database transactions interview, think out loud interview, technical interview tips",
+  articleBody: "In technical interviews, thinking out loud is essential: say 'Let me think through this. My first instinct is...' before diving into an answer. State your assumptions, start with the simplest solution, and use precise vocabulary like 'race condition', 'idempotent', and 'horizontal scaling' to signal domain fluency.",
 };
 
 const howToSchema = {

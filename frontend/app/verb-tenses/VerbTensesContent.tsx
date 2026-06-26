@@ -90,6 +90,14 @@ export const content = {
     title: "English Verb Tenses for Developers",
     intro:
       "Understanding verb tenses is the difference between sounding fluent and sounding hesitant. These are the nine essential English tenses with real examples from standups, code reviews, and retrospectives.",
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Use past simple in standups for completed work: 'I fixed the bug yesterday.'",
+      "Use present continuous for ongoing work: 'I am refactoring the auth module.'",
+      "Use present perfect when the exact time does not matter: 'I have opened a PR for review.'",
+      "Use past continuous for incidents: 'I was reviewing a PR when the server went down.'",
+      "Use future perfect for sprint commitments: 'By Friday, we will have shipped all the features.'",
+    ],
     practiceLabel: "Practice these tenses",
     practiceLink: "/practice/verb-tenses",
     practiceDesc: "Free interactive exercises to test what you've learned.",
@@ -149,6 +157,14 @@ export const content = {
     title: "Los tiempos verbales en inglés para developers",
     intro:
       "Entender los tiempos verbales es la diferencia entre sonar fluido y sonar inseguro. Estos son los nueve tiempos esenciales del inglés con ejemplos reales de standups, code reviews y retrospectivas.",
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Usa el pasado simple en el standup para trabajo completado: 'I fixed the bug yesterday.'",
+      "Usa el presente continuo para trabajo en curso: 'I am refactoring the auth module.'",
+      "Usa el presente perfecto cuando el momento exacto no importa: 'I have opened a PR for review.'",
+      "Usa el pasado continuo para incidentes: 'I was reviewing a PR when the server went down.'",
+      "Usa el futuro perfecto para compromisos de sprint: 'By Friday, we will have shipped all the features.'",
+    ],
     practiceLabel: "Practica estos tiempos",
     practiceLink: "/practice/verb-tenses",
     practiceDesc: "Ejercicios interactivos gratuitos para poner a prueba lo que aprendiste.",
@@ -244,6 +260,19 @@ export default function VerbTensesContent() {
             >
               {C.practiceLabel} →
             </Link>
+          </div>
+
+          {/* Key Takeaways */}
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-8">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-[15px] text-neutral-700">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Tense sections */}

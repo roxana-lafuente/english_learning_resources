@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/code-review-comments",
+      languages: {
+        "en": "https://www.lingua-e.com/en/code-review-comments",
+        "es": "https://www.lingua-e.com/es/code-review-comments",
+        "x-default": "https://www.lingua-e.com/en/code-review-comments",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/talking-about-code",
     "https://lingua-e.com/phrasal-verbs",
   ],
+  about: [
+    { "@type": "Thing", "name": "Code review communication" },
+    { "@type": "Thing", "name": "Pull request comments English" },
+    { "@type": "Thing", "name": "Professional feedback in software teams" },
+    { "@type": "Thing", "name": "Developer English writing" },
+  ],
+  keywords: "code review comments English, blocking PR comment, nit code review, pull request feedback, LGTM review, professional code review language, developer feedback English, PR approval phrases",
+  articleBody: "The difference between an order and a suggestion in code review can change how your teammates feel about working with you. Use questions ('Could you change this?') for suggestions and reserve imperative form ('Change this') only for blocking issues. Prefix minor optional comments with 'Nit:' so the author knows they are not blockers.",
 };
 
 const faqSchema = {

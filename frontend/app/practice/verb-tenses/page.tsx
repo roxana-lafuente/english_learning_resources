@@ -30,6 +30,62 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.lingua-e.com" },
+    { "@type": "ListItem", position: 2, name: "Practice", item: "https://www.lingua-e.com/practice" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Verb Tenses Practice",
+      item: "https://www.lingua-e.com/practice/verb-tenses",
+    },
+  ],
+};
+
+const learningResourceSchema = {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  name: "Verb Tenses Practice for Developers",
+  description:
+    "Practice the 9 essential English verb tenses with free interactive exercises built around real developer conversations.",
+  url: "https://www.lingua-e.com/practice/verb-tenses",
+  inLanguage: ["en", "es"],
+  educationalLevel: "A1, A2, B1",
+  teaches: [
+    "Present simple in English",
+    "Past simple in English",
+    "Future tenses in English",
+    "Present perfect in English",
+    "Present continuous in English",
+    "Past continuous in English",
+    "Past perfect in English",
+    "Future perfect in English",
+    "Conditional tenses in English",
+    "English verb tenses in developer context",
+  ],
+  provider: {
+    "@type": "Organization",
+    name: "Lingua-e",
+    url: "https://www.lingua-e.com",
+  },
+  isAccessibleForFree: true,
+};
+
 export default function VerbTensesIndexPage() {
-  return <VerbTensesIndexContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(learningResourceSchema) }}
+      />
+      <VerbTensesIndexContent />
+    </>
+  );
 }

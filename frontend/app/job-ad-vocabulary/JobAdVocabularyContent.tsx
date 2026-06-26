@@ -331,6 +331,14 @@ export const content = {
           "Tech job ads often describe their interview loop briefly: \"recruiter screen, technical screen, onsite\". Knowing what each stage actually involves helps you prepare and avoid surprises.",
       },
     ],
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Greenfield, IC, OTE, RSUs, and vesting cliff are standard terms in English-language tech job ads: not knowing them puts you at a disadvantage before the first call.",
+      "OTE (On-Target Earnings) is always higher than base salary: it includes bonuses you receive only if you hit specific targets.",
+      "A vesting cliff means you receive nothing until you have been at the company for a set period, usually one year.",
+      "Requirements labeled 'hands-on', 'proficient', or 'familiarity with' signal very different levels of expected expertise.",
+      "Async-first and IC roles have specific implications for how you work: understand them before accepting an offer.",
+    ],
   },
   es: {
     back: "← Volver",
@@ -378,6 +386,14 @@ export const content = {
           "Las ofertas tech describen brevemente su proceso: \"recruiter screen, technical screen, onsite\". Saber qué implica cada fase te ayuda a prepararte y a evitar sorpresas.",
       },
     ],
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Greenfield, IC, OTE, RSUs y vesting cliff son términos estándar en las ofertas de empleo tech en inglés: no conocerlos te pone en desventaja antes de la primera llamada.",
+      "El OTE (On-Target Earnings) siempre es mayor que el salario base: incluye bonos que solo cobras si alcanzas objetivos específicos.",
+      "El vesting cliff significa que no recibes nada hasta que llevas un tiempo fijo en la empresa, normalmente un año.",
+      "Los requisitos etiquetados como 'hands-on', 'proficient' o 'familiarity with' señalan niveles de experiencia muy diferentes.",
+      "Los roles async-first y IC tienen implicaciones específicas sobre cómo trabajas: entiéndelas antes de aceptar una oferta.",
+    ],
   },
 } as const;
 
@@ -412,6 +428,17 @@ export default function JobAdVocabularyContent() {
         </div>
 
         <div className="mx-auto max-w-3xl px-6 py-20 space-y-24">
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 -mt-8 mb-0">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           {C.sections.map((section, i) => {
             const terms = SECTIONS[i].terms;
             return (

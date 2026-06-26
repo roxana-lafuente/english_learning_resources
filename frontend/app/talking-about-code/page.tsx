@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/talking-about-code",
+      languages: {
+        "en": "https://www.lingua-e.com/en/talking-about-code",
+        "es": "https://www.lingua-e.com/es/talking-about-code",
+        "x-default": "https://www.lingua-e.com/en/talking-about-code",
+      },
+    },
   };
 }
 
@@ -65,6 +73,14 @@ const articleSchema = {
     "https://lingua-e.com/coding-acronyms",
     "https://lingua-e.com/standup-phrases",
   ],
+  about: [
+    { "@type": "Thing", "name": "Code explanation in English" },
+    { "@type": "Thing", "name": "Code review communication" },
+    { "@type": "Thing", "name": "Developer English vocabulary" },
+    { "@type": "Thing", "name": "Technical presentation skills" },
+  ],
+  keywords: "talking about code English, code review phrases, explain code English, developer verbs English, walk through code, pair programming English, PR description English, technical communication developers",
+  articleBody: "When explaining code in English, use the verb pattern 'This function [verb] [object]': 'This function initializes the database connection.' The most common verbs are: declare, initialize, call, invoke, pass, return, iterate, check, validate, handle, throw, and parse.",
 };
 
 const faqSchema = {

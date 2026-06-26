@@ -30,6 +30,56 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.lingua-e.com" },
+    { "@type": "ListItem", position: 2, name: "Practice", item: "https://www.lingua-e.com/practice" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Computer Vocabulary Practice",
+      item: "https://www.lingua-e.com/practice/computer-vocabulary",
+    },
+  ],
+};
+
+const learningResourceSchema = {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  name: "Computer Vocabulary Practice",
+  description:
+    "Learn the English names for laptop and computer parts. Interactive labelling exercise: match the words to the correct parts of the computer.",
+  url: "https://www.lingua-e.com/practice/computer-vocabulary",
+  inLanguage: ["en", "es"],
+  educationalLevel: "A1",
+  teaches: [
+    "Computer hardware vocabulary in English",
+    "Laptop parts names in English",
+    "Software vocabulary for developers",
+    "Technology terminology in English",
+  ],
+  provider: {
+    "@type": "Organization",
+    name: "Lingua-e",
+    url: "https://www.lingua-e.com",
+  },
+  isAccessibleForFree: true,
+};
+
 export default function ComputerVocabularyPage() {
-  return <ComputerVocabContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(learningResourceSchema) }}
+      />
+      <ComputerVocabContent />
+    </>
+  );
 }

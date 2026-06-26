@@ -17,6 +17,14 @@ export const content = {
     introBody:
       "Developers write more emails than they think. Access requests, status updates, bug reports to non-technical stakeholders, follow-ups on unanswered questions, escalations. Each one is a small professional moment.\n\nIn English, the difference between a good email and a bad one is rarely about grammar. It is about tone: how direct you are, how you open, how you close, and whether the other person feels respected. These are things you pick up slowly if nobody teaches them to you explicitly.",
 
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "In English emails, tone matters more than grammar: how direct you are, how you open, and whether the reader feels respected.",
+      "Subject lines determine whether your email gets read today or next week: be specific, not vague.",
+      "Phrases like 'As per my last email' and 'Please advise' sound passive-aggressive or cold in English, even when translated literally.",
+      "Before replying to someone outside your immediate team, check whether you are the right person to send that email.",
+      "Ask for one thing per email: multiple requests get the lowest-priority item resolved last.",
+    ],
     sectionEmailsTitle: "The emails developers actually write",
     emailTypes: [
       {
@@ -161,6 +169,14 @@ export const content = {
     introBody:
       "Los developers escriben más emails de los que creen. Solicitudes de acceso, actualizaciones de estado, reportes de bugs para stakeholders no técnicos, seguimientos de preguntas sin respuesta, escalaciones. Cada uno es un pequeño momento profesional.\n\nEn inglés, la diferencia entre un buen email y uno malo rara vez es de gramática. Es de tono: lo directo que eres, cómo abres, cómo cierras y si la otra persona se siente respetada. Estas cosas se aprenden despacio si nadie te las enseña de forma explícita.",
 
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "En los emails en inglés, el tono importa más que la gramática: lo directo que eres, cómo abres y si el lector se siente respetado.",
+      "El asunto determina si tu email se lee hoy o la semana que viene: sé específico, no vago.",
+      "Frases como 'As per my last email' y 'Please advise' suenan pasivo-agresivas o frías en inglés, aunque se traduzcan literalmente.",
+      "Antes de responder a alguien fuera de tu equipo inmediato, comprueba si eres la persona adecuada para enviar ese email.",
+      "Pide una sola cosa por email: las solicitudes múltiples hacen que el asunto de menor prioridad se resuelva el último.",
+    ],
     sectionEmailsTitle: "Los emails que los developers escriben de verdad",
     emailTypes: [
       {
@@ -318,7 +334,19 @@ export default function EmailsInEnglishContent() {
             {C.eyebrow}
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
-          <p className="text-xl text-gray-500 leading-relaxed mb-16">{C.subtitle}</p>
+          <p className="text-xl text-gray-500 leading-relaxed mb-8">{C.subtitle}</p>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-10">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Intro */}
           <section className="mb-16">

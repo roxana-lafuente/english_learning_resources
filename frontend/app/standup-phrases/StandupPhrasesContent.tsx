@@ -353,6 +353,14 @@ export const content = {
         ],
       },
     ] as Section[],
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "The standup has three parts: what you did yesterday, what you are doing today, and what is blocking you.",
+      "Specific language makes you sound senior: 'I finished the authentication refactor and opened a PR' beats 'I worked on the auth stuff'.",
+      "Blockers should name the cause: 'I am blocked waiting for the API credentials from the infra team' is more useful than 'I am blocked'.",
+      "Use 'I am still working on...' to signal ongoing work without making it sound like you are stuck.",
+      "Templates help when you are nervous: fill in the blanks rather than improvising from scratch every morning.",
+    ],
     seeAlsoTitle: "Keep learning",
     seeAlsoLinks: [
       { href: "/scrum", label: "Scrum English: full standup, sprint planning, retrospective guide" },
@@ -689,6 +697,14 @@ export const content = {
         ],
       },
     ] as Section[],
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "El standup tiene tres partes: qué hiciste ayer, qué haces hoy y qué te bloquea.",
+      "El lenguaje específico suena a senior: 'I finished the authentication refactor and opened a PR' supera a 'I worked on the auth stuff'.",
+      "Los blockers deben nombrar la causa: 'I am blocked waiting for the API credentials from the infra team' es más útil que 'I am blocked'.",
+      "Usa 'I am still working on...' para indicar trabajo en curso sin parecer que estás atascado.",
+      "Las plantillas ayudan cuando estás nervioso: rellena los huecos en lugar de improvisar desde cero cada mañana.",
+    ],
     seeAlsoTitle: "Sigue aprendiendo",
     seeAlsoLinks: [
       { href: "/scrum", label: "Inglés para Scrum: standup completo, sprint planning, retrospectiva" },
@@ -743,7 +759,19 @@ export default function StandupPhrasesContent() {
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
           <p className="text-xl text-gray-500 leading-relaxed mb-2">{C.subtitle}</p>
-          <p className="text-sm text-gray-400 mb-16">{totalPhrases} phrases</p>
+          <p className="text-sm text-gray-400 mb-8">{totalPhrases} phrases</p>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-10">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Intro */}
           <section className="mb-16">

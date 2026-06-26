@@ -299,6 +299,14 @@ export const content = {
           "The words that separate a junior answer from a senior one. Using these terms correctly — and knowing what they imply — signals that you think in systems.",
       },
     ],
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "System design vocabulary separates junior from senior answers in interviews: using these terms correctly signals that you think in systems.",
+      "Horizontal scaling (adding more servers) vs. vertical scaling (making the server bigger): distinct concepts with very different cost and ceiling implications.",
+      "CAP theorem: a distributed system can only guarantee two of three properties (Consistency, Availability, Partition tolerance) simultaneously.",
+      "A load balancer distributes traffic across multiple servers: it is the standard entry point for high-availability systems.",
+      "Caching, sharding, and rate limiting are the three most common scaling mechanisms asked about in system design interviews.",
+    ],
   },
   es: {
     back: "← Volver",
@@ -346,6 +354,14 @@ export const content = {
           "Las palabras que separan una respuesta junior de una senior. Usar estos términos correctamente y saber lo que implican señala que piensas en sistemas.",
       },
     ],
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "El vocabulario de diseño de sistemas es lo que separa una respuesta junior de una senior en las entrevistas: usar estos términos correctamente señala que piensas en sistemas.",
+      "Horizontal scaling (añadir más servidores) vs. vertical scaling (hacer el servidor más grande): son conceptos distintos con implicaciones de coste y límite muy diferentes.",
+      "CAP theorem: un sistema distribuido solo puede garantizar dos de tres propiedades (Consistency, Availability, Partition tolerance) simultáneamente.",
+      "Un load balancer distribuye el tráfico entre múltiples servidores: es el punto de entrada estándar para sistemas de alta disponibilidad.",
+      "Caching, sharding y rate limiting son los tres mecanismos de escala más preguntados en entrevistas de diseño de sistemas.",
+    ],
   },
 } as const;
 
@@ -380,6 +396,17 @@ export default function SystemDesignVocabularyContent() {
         </div>
 
         <div className="mx-auto max-w-3xl px-6 py-20 space-y-24">
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 -mt-8 mb-0">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           {C.sections.map((section, i) => {
             const terms = SECTIONS[i].terms;
             return (

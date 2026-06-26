@@ -64,6 +64,14 @@ export const content = {
     title: "Scrum English: vocabulary for every ceremony",
     subtitle:
       "Every Scrum ceremony explained: what it is, who attends, what questions get asked, and the vocabulary you need to participate with confidence.",
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Each Scrum ceremony has its own vocabulary: knowing it lets you participate immediately.",
+      "Daily standup structure: yesterday I did X, today I will do Y, I have a blocker with Z.",
+      "In sprint planning, push back on unrealistic scope: 'I am not confident we can finish this in one sprint.'",
+      "In retrospectives, be specific: 'We did not flag blockers early enough' is more useful than 'communication was bad.'",
+      "In backlog refinement, signal unclear stories: 'We cannot estimate this without knowing the expected behavior.'",
+    ],
     labelDuration: "Duration",
     labelFrequency: "Frequency",
     labelWhoAttends: "Who attends",
@@ -181,6 +189,14 @@ export const content = {
     title: "Reuniones Scrum en inglés",
     subtitle:
       "Cada ceremonia Scrum explicada: qué es, quién asiste, qué preguntas se hacen y el vocabulario que necesitas para participar con confianza.",
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Cada ceremonia Scrum tiene su propio vocabulario: conocerlo te permite participar de inmediato.",
+      "Estructura del standup diario: ayer hice X, hoy haré Y, tengo un bloqueo con Z.",
+      "En el sprint planning, rechaza el alcance irreal: 'No estoy seguro de que podamos terminar esto en un sprint.'",
+      "En las retrospectivas, sé específico: 'No señalamos los bloqueos a tiempo' es más útil que 'la comunicación fue mala.'",
+      "En el refinamiento del backlog, señala las historias poco claras: 'No podemos estimar esto sin conocer el comportamiento esperado.'",
+    ],
     labelDuration: "Duración",
     labelFrequency: "Frecuencia",
     labelWhoAttends: "Quién asiste",
@@ -321,6 +337,19 @@ export default function ScrumContent() {
         </div>
 
         <div className="mx-auto max-w-3xl px-6 py-20 space-y-24">
+          {/* Key Takeaways */}
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 !mt-0 !mb-0">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-[15px] text-neutral-700">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {C.meetings.map((meeting, i) => {
             const shared = MEETINGS[i];
             return (

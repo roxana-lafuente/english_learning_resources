@@ -56,6 +56,23 @@ const organizationSchema = {
   name: "Lingua-e",
   url: SITE_URL,
   logo: `${SITE_URL}/logo.svg`,
+  description:
+    "Lingua-e teaches English communication skills to Spanish-speaking software developers through interactive exercises focused on real developer scenarios: standups, code reviews, sprint ceremonies, and technical discussions.",
+  founder: {
+    "@type": "Person",
+    name: "Roxana Lafuente",
+    url: "https://www.roxanalafuente.com",
+  },
+  knowsAbout: [
+    "English for software developers",
+    "Technical English communication",
+    "Developer standup meetings",
+    "Code review English",
+    "CEFR English levels",
+    "English for programmers",
+    "Sprint ceremonies in English",
+    "Technical interview English",
+  ],
   sameAs: [],
 };
 

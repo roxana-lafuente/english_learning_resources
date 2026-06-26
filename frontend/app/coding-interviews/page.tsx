@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/coding-interviews",
+      languages: {
+        "en": "https://www.lingua-e.com/en/coding-interviews",
+        "es": "https://www.lingua-e.com/es/coding-interviews",
+        "x-default": "https://www.lingua-e.com/en/coding-interviews",
+      },
+    },
   };
 }
 
@@ -70,6 +78,14 @@ const articleSchema = {
     "https://lingua-e.com/behavioral-interview-questions",
     "https://lingua-e.com/system-design-vocabulary",
   ],
+  about: [
+    { "@type": "Thing", "name": "Coding interview process" },
+    { "@type": "Thing", "name": "Developer interview types" },
+    { "@type": "Thing", "name": "Technical interview English" },
+    { "@type": "Thing", "name": "Recruiter screen English" },
+  ],
+  keywords: "coding interview questions, recruiter screen English, coding challenge interview, system design interview, cultural fit questions, developer interview guide, how to answer tell me about yourself, technical interview types",
+  articleBody: "Developer interviews have four distinct stages: the recruiter screen (keep your introduction under two minutes), the coding challenge (think out loud and start simple), the system design interview (name tradeoffs explicitly), and the cultural fit interview (use the STAR method with specific examples and numbers).",
 };
 
 const faqSchema = {

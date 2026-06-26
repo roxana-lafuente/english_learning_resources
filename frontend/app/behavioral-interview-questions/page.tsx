@@ -35,7 +35,12 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: locale === "es" ? "es_ES" : "en_US",
     },
     alternates: {
-      canonical,
+      canonical: "https://www.lingua-e.com/behavioral-interview-questions",
+      languages: {
+        "en": "https://www.lingua-e.com/en/behavioral-interview-questions",
+        "es": "https://www.lingua-e.com/es/behavioral-interview-questions",
+        "x-default": "https://www.lingua-e.com/en/behavioral-interview-questions",
+      },
     },
   };
 }
@@ -95,6 +100,14 @@ const articleSchema = {
     "https://lingua-e.com/coding-interviews",
     "https://lingua-e.com/standup-phrases",
   ],
+  about: [
+    { "@type": "Thing", "name": "Behavioral interview questions" },
+    { "@type": "Thing", "name": "STAR method interview English" },
+    { "@type": "Thing", "name": "Job interview English for developers" },
+    { "@type": "Thing", "name": "Software engineer interview preparation" },
+  ],
+  keywords: "behavioral interview questions English, STAR method interview, tell me about yourself developer, behavioral questions software engineer, interview phrases English, developer job interview, conflict at work interview, leadership interview question",
+  articleBody: "Behavioral interview questions start with 'Tell me about a time when...' and require a real story from your experience. Use the STAR method: Situation (set the context), Task (your responsibility), Action (what you specifically did), and Result (the outcome, ideally with numbers). Always say 'I' not 'we' to make your contribution clear.",
 };
 
 const howToSchema = {

@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/cefr",
+      languages: {
+        "en": "https://www.lingua-e.com/en/cefr",
+        "es": "https://www.lingua-e.com/es/cefr",
+        "x-default": "https://www.lingua-e.com/en/cefr",
+      },
+    },
   };
 }
 
@@ -65,6 +73,14 @@ const articleSchema = {
     "https://lingua-e.com/english-for-developers",
     "https://lingua-e.com/verb-tenses",
   ],
+  about: [
+    { "@type": "Thing", "name": "CEFR language levels" },
+    { "@type": "Thing", "name": "English for software developers" },
+    { "@type": "Thing", "name": "Language learning for programmers" },
+    { "@type": "Thing", "name": "Professional English proficiency" },
+  ],
+  keywords: "CEFR levels, A1 B1 B2 C1 English, English for developers, language levels explained, developer English, CEFR scale, software engineer English, ESL developers",
+  articleBody: "CEFR (Common European Framework of Reference for Languages) maps language ability to six levels from A1 to C2. For developers, B2 is the practical minimum for international teams with daily spoken English in standups and code reviews.",
 };
 
 const faqSchema = {

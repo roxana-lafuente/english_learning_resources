@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/phrasal-verbs",
+      languages: {
+        "en": "https://www.lingua-e.com/en/phrasal-verbs",
+        "es": "https://www.lingua-e.com/es/phrasal-verbs",
+        "x-default": "https://www.lingua-e.com/en/phrasal-verbs",
+      },
+    },
   };
 }
 
@@ -65,6 +73,14 @@ const articleSchema = {
     "https://lingua-e.com/standup-phrases",
     "https://lingua-e.com/talking-about-code",
   ],
+  about: [
+    { "@type": "Thing", "name": "Phrasal verbs in technology" },
+    { "@type": "Thing", "name": "English for software developers" },
+    { "@type": "Thing", "name": "Developer vocabulary" },
+    { "@type": "Thing", "name": "Technical English idioms" },
+  ],
+  keywords: "phrasal verbs developers, roll back meaning, spin up cloud, set up environment, hand off task, pick up ticket, walk through code, push back deadline, developer English",
+  articleBody: "Phrasal verbs like 'roll back', 'spin up', 'hand off', and 'kick off' appear constantly in developer conversations but their meaning is rarely obvious from the individual words. Knowing them lets you follow standups, code reviews, and project meetings without hesitation.",
 };
 
 const definedTermSetSchema = {

@@ -28,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       locale: locale === "es" ? "es_ES" : "en_US",
     },
+    alternates: {
+      canonical: "https://www.lingua-e.com/idioms",
+      languages: {
+        "en": "https://www.lingua-e.com/en/idioms",
+        "es": "https://www.lingua-e.com/es/idioms",
+        "x-default": "https://www.lingua-e.com/en/idioms",
+      },
+    },
   };
 }
 
@@ -65,6 +73,14 @@ const articleSchema = {
     "https://lingua-e.com/standup-phrases",
     "https://lingua-e.com/coding-acronyms",
   ],
+  about: [
+    { "@type": "Thing", "name": "English idioms in technology" },
+    { "@type": "Thing", "name": "Software team communication" },
+    { "@type": "Thing", "name": "Business English idioms" },
+    { "@type": "Thing", "name": "Developer English expressions" },
+  ],
+  keywords: "English idioms tech teams, boil the ocean meaning, low hanging fruit software, move the goalposts, under the hood meaning, wear many hats startup, developer idioms, technical English",
+  articleBody: "Tech teams use idioms like 'boil the ocean' (trying to do something impossibly large), 'low hanging fruit' (easy wins), and 'under the hood' (internal implementation) constantly in meetings and Slack. Not knowing these expressions makes conversations confusing even when your grammar is strong.",
 };
 
 const definedTermSetSchema = {

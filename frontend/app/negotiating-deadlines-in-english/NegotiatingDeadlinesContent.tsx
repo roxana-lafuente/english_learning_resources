@@ -173,6 +173,14 @@ export const content = {
     labelAfter: "Say",
     labelNote: "Why it works",
 
+    keyTakeawaysTitle: "Key Takeaways",
+    keyTakeaways: [
+      "Never say no without offering an alternative: a new date, reduced scope, or a reprioritization.",
+      "The key rule: always explain why you cannot meet the deadline and give a concrete path forward.",
+      "\"I can do it by Friday if we remove the API integration, or by Wednesday with full scope\" sounds senior. \"I cannot do it\" sounds junior.",
+      "Flag risks early, before the deadline: the earlier you raise it, the more options everyone has.",
+      "Asking for more time is a professional skill: managers, product owners, and senior engineers do it regularly.",
+    ],
     seeAlsoTitle: "Related Articles",
     seeAlsoLinks: [
       { href: "/one-on-one-en-ingles", label: "How to Talk to Your Manager in English in 1-on-1s" },
@@ -340,6 +348,14 @@ export const content = {
     labelAfter: "Di",
     labelNote: "Por qué funciona",
 
+    keyTakeawaysTitle: "Puntos clave",
+    keyTakeaways: [
+      "Nunca digas que no sin ofrecer una alternativa: una nueva fecha, un alcance reducido o una repriorización.",
+      "La regla clave: siempre explica por qué no puedes cumplir el plazo y da un camino concreto hacia adelante.",
+      "'I can do it by Friday if we remove the API integration, or by Wednesday with full scope' suena a senior. 'I cannot do it' suena a junior.",
+      "Avisa los riesgos pronto, antes del plazo: cuanto antes lo plantees, más opciones tienen todos.",
+      "Pedir más tiempo es una habilidad profesional: los managers, los product owners y los ingenieros senior lo hacen regularmente.",
+    ],
     seeAlsoTitle: "Artículos relacionados",
     seeAlsoLinks: [
       { href: "/one-on-one-en-ingles", label: "Cómo hablar con tu manager en inglés en las 1-1" },
@@ -432,7 +448,19 @@ export default function NegotiatingDeadlinesContent() {
             {C.eyebrow}
           </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">{C.title}</h1>
-          <p className="text-xl text-gray-500 leading-relaxed mb-16">{C.subtitle}</p>
+          <p className="text-xl text-gray-500 leading-relaxed mb-8">{C.subtitle}</p>
+
+          <div className="bg-orange-50 border border-[rgb(255,55,1)] rounded-2xl p-6 mb-10">
+            <h3 className="text-[16px] font-bold text-[#1a1a1a] mb-4">{C.keyTakeawaysTitle}</h3>
+            <ul className="space-y-2">
+              {C.keyTakeaways.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgb(255,55,1)] shrink-0" />
+                  <span className="text-[15px] text-[#1a1a1a]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Intro */}
           <section className="mb-16">
