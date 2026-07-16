@@ -156,6 +156,29 @@ Privacy: `anon_session_id` is a random UUID, not PII. Still, document its retent
 
 <!-- Move completed items here with their completion date. -->
 
+### [CONTENT-001] Pillar article: inglés para programadores
+- Priority: P0
+- Status: done
+- Owner: seo-writer
+- Created: 2026-06-16 by seo-writer
+- Completed: 2026-06-16
+- Type: content
+
+**Target keyword:** ingles para programadores
+
+**What shipped**
+- `frontend/app/ingles-para-programadores/page.tsx` — SEO metadata + Article + BreadcrumbList JSON-LD. Priority 0.9 (pillar).
+- `frontend/app/ingles-para-programadores/InglesProgramadoresContent.tsx` — Full bilingual pillar article linking to all 9 vocabulary articles, standup-phrases, code-review-comments, emails-in-english, coding-interviews, cefr-for-developers, cefr, verb-tenses, english-for-developers, english-for-developers-level-test, and all 4 practice pages.
+- `frontend/lib/i18n.tsx` — Added `inglesProgramadoresTitle` and `inglesProgramadoresDescription` in both `en` and `es` blog blocks.
+- `frontend/app/blog/BlogContent.tsx` — New entry in POSTS array, date 2026-06-16.
+- `frontend/app/sitemap.ts` — Added `/ingles-para-programadores` at priority 0.9; updated lastModified to 2026-06-16.
+- `frontend/app/providers.tsx` — Added to PUBLIC_FOOTER_PATHS (double-footer fix).
+- `frontend/e2e/no-double-footer.spec.ts` — Added to PUBLIC_PAGES smoke test list.
+
+**Gates**
+- tsc --noEmit: pass (0 errors)
+- eslint: pass (0 errors, 5 pre-existing warnings)
+
 ### [BUG-011] A1 signup nudge "Continue anyway" button restarts the same exercises
 - Priority: P1 | Status: done | Completed: 2026-05-05
 - Owner: orchestrator (inline fix)
