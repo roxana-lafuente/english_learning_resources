@@ -151,7 +151,8 @@
       "Bash(.venv/bin/alembic current:*)",
       "Bash(.venv/bin/uvicorn app.main:app:*)",
       "Bash(curl:*)",
-      "Bash(.venv/bin/mypy:*)"
+      "Bash(.venv/bin/mypy:*)",
+      "Bash(gh pr:*)"
     ]
   }
 }

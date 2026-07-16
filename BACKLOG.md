@@ -37,6 +37,27 @@ Priority guide:
 
 <!-- Backend / frontend feature work goes here. All open stories shipped in this batch. -->
 
+### [STORY-003] Centralize all writes to User.subscription_status through sync_access_level
+- Priority: P1
+- Status: done
+- Owner: full-stack-developer
+- Created: 2026-07-16 by full-stack-developer
+- Completed: 2026-07-16
+- Type: story
+
+**Context / why this matters**
+`User.subscription_status` was written with hardcoded enum values from 6 scattered call sites. Any code path that forgets to update the field, or writes the wrong value, silently diverges from the subscriptions table. The lazy-sync safety net only fired on authenticated HTTP requests, not webhooks or background jobs.
+
+**Acceptance criteria**
+- [x] `sync_access_level(user, db)` added to `app/services/subscriptions.py`
+- [x] Lazy-sync block in `app/dependencies/auth.py` replaced with `sync_access_level` call
+- [x] `app/api/v1/auth.py` `_start_trial` replaced with `sync_access_level` after flush
+- [x] `app/api/v1/payments.py` three direct assignments (activate, suspended webhook, activated webhook) replaced
+- [x] `app/api/v1/exercises.py` `_extend_trial` direct assignment replaced
+- [x] `app/api/v1/testimonials.py` `_grant_trial` direct assignment replaced
+- [x] No stray direct `user.subscription_status = X` assignments remain (except User creation defaults and bulk expire_trials update)
+- [x] ruff check: pass, mypy: pass, pytest: 2697 passed
+
 ## Bugs
 
 <!-- QA agent and users log defects here. All open bugs shipped in this batch. -->
