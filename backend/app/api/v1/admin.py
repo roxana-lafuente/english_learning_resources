@@ -1161,6 +1161,7 @@ class AnonSessionDay(BaseModel):
 class TrafficOut(BaseModel):
     sources: list[TrafficSourceRow]
     total_users: int
+    users_by_language: dict[str, int]  # "es" | "en" | "unknown" → count
     # Anonymous (pre-signup) activity
     anon_sessions_total: int
     anon_sessions_last_30d: int
@@ -1189,6 +1190,17 @@ def get_traffic(
         .order_by(func.count(User.id).desc())
         .all()
     )
+
+    # ---- UI language breakdown (native_language field) ---------------------
+    lang_rows = (
+        db.query(User.native_language, func.count(User.id))
+        .group_by(User.native_language)
+        .all()
+    )
+    users_by_language: dict[str, int] = {"es": 0, "en": 0, "unknown": 0}
+    for lang, cnt in lang_rows:
+        key = lang.value if lang is not None else "unknown"
+        users_by_language[key] = users_by_language.get(key, 0) + cnt
 
     # ---- Anonymous (pre-signup) session metrics ----------------------------
     anon_sessions_total: int = (
@@ -1243,6 +1255,7 @@ def get_traffic(
     return TrafficOut(
         sources=[TrafficSourceRow(source=r.source, count=r.user_count) for r in rows],
         total_users=total_users,
+        users_by_language=users_by_language,
         anon_sessions_total=anon_sessions_total,
         anon_sessions_last_30d=anon_sessions_last_30d,
         anon_attempts_last_30d=anon_attempts_last_30d,

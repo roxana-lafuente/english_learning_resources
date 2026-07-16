@@ -133,6 +133,7 @@ type AnonSessionDay = { date: string; sessions: number };
 type TrafficData = {
   sources: TrafficSourceRow[];
   total_users: number;
+  users_by_language: Record<string, number>;
   anon_sessions_total: number;
   anon_sessions_last_30d: number;
   anon_attempts_last_30d: number;
@@ -1418,6 +1419,30 @@ export default function AdminAnalyticsPage() {
                 </div>
               )}
             </div>
+            {trafficData && (
+              <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6 mb-4">
+                <h2 className="text-lg font-bold text-gray-900 mb-1">UI language</h2>
+                <p className="text-sm text-gray-400 mb-4">Which language registered users have selected in the app.</p>
+                <div className="grid grid-cols-3 gap-4">
+                  {[
+                    { key: "es", label: "Spanish" },
+                    { key: "en", label: "English" },
+                    { key: "unknown", label: "Not set" },
+                  ].map(({ key, label }) => {
+                    const count = trafficData.users_by_language[key] ?? 0;
+                    const pct = trafficData.total_users > 0 ? Math.round(count / trafficData.total_users * 100) : 0;
+                    return (
+                      <StatCard
+                        key={key}
+                        label={label}
+                        value={count}
+                        pctLabel={`${pct}%`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             {data && (
               <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6 mb-4">
                 <h2 className="text-lg font-bold text-gray-900 mb-1">Users by level</h2>
