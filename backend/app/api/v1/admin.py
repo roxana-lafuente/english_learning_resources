@@ -67,9 +67,9 @@ class AdminAnalyticsOut(BaseModel):
 
     # --- Learning Engagement ---
     total_users: int
-    dau: int  # distinct users with an attempt today
-    wau: int  # distinct users with an attempt in the last 7 days
-    mau: int  # distinct users with an attempt in the last 30 days
+    dau: int  # distinct users who practiced today
+    wau: int  # distinct users who practiced in the last 7 days
+    mau: int  # distinct users who practiced in the last 30 days
     new_users_last_30d: int
     d7_retention_pct: float  # 0–100, 1 decimal place
     d14_retention_pct: float  # 0–100, 1 decimal place
@@ -190,7 +190,10 @@ def get_analytics(
     # ---- Total users -------------------------------------------------------
     total_users: int = db.query(func.count(User.id)).scalar() or 0
 
-    # ---- DAU / WAU / MAU ---------------------------------------------------
+    # ---- DAU / WAU / MAU (practice-based) ------------------------------------
+    # Counts users who completed at least one exercise in the window.
+    # Login-only sessions are intentionally excluded — these measure learning
+    # activity, not just visits.
     dau: int = (
         db.query(func.count(func.distinct(Attempt.user_id)))
         .filter(func.date(func.timezone("UTC", Attempt.attempted_at)) == today)

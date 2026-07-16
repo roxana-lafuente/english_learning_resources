@@ -1023,9 +1023,9 @@ function ExperimentCard({
 // Tooltip copy
 // ---------------------------------------------------------------------------
 
-const DAU_TOOLTIP = `Daily Active Users\n\nNumber of distinct users who completed at least one exercise today.`;
-const WAU_TOOLTIP = `Weekly Active Users\n\nNumber of distinct users who completed at least one exercise in the last 7 days.`;
-const MAU_TOOLTIP = `Monthly Active Users\n\nNumber of distinct users who completed at least one exercise in the last 30 days.`;
+const DAU_TOOLTIP = `Daily Practice Users\n\nDistinct users who completed at least one exercise today.\n\nLogin-only sessions are not counted — this measures learning activity.`;
+const WAU_TOOLTIP = `Weekly Practice Users\n\nDistinct users who completed at least one exercise in the last 7 days.\n\nLogin-only sessions are not counted — this measures learning activity.`;
+const MAU_TOOLTIP = `Monthly Practice Users\n\nDistinct users who completed at least one exercise in the last 30 days.\n\nLogin-only sessions are not counted — this measures learning activity.`;
 
 const DAU_MAU_TOOLTIP = `DAU / MAU — Daily Stickiness\n\nOf all users active this month, how many come back every day.\n\nGreen: >20% — strong daily habit\nOrange: 10–20% — room to improve\nRed: <10% — most monthly users are not returning daily`;
 
@@ -1420,9 +1420,9 @@ export default function AdminAnalyticsPage() {
                 }
                 tooltip="Median (and mean) attempts per user who has completed at least one exercise. Scoped to active users so the long tail of never-active signups doesn't bury the signal. Median is the typical user; mean is inflated by power users."
               />
-              <StatCard label="DAU" value={data.dau} pctLabel={`${pct(data.dau, data.total_users)}%`} sub="Today" tooltip={DAU_TOOLTIP} />
-              <StatCard label="WAU" value={data.wau} pctLabel={`${pct(data.wau, data.total_users)}%`} sub="Last 7 days" tooltip={WAU_TOOLTIP} />
-              <StatCard label="MAU" value={data.mau} pctLabel={`${pct(data.mau, data.total_users)}%`} sub="Last 30 days" tooltip={MAU_TOOLTIP} />
+              <StatCard label="DAU" value={data.dau} pctLabel={`${pct(data.dau, data.total_users)}%`} sub="Practiced today" tooltip={DAU_TOOLTIP} />
+              <StatCard label="WAU" value={data.wau} pctLabel={`${pct(data.wau, data.total_users)}%`} sub="Practiced last 7d" tooltip={WAU_TOOLTIP} />
+              <StatCard label="MAU" value={data.mau} pctLabel={`${pct(data.mau, data.total_users)}%`} sub="Practiced last 30d" tooltip={MAU_TOOLTIP} />
             </div>
             {/* Row 2: engagement ratios */}
             <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-8">
