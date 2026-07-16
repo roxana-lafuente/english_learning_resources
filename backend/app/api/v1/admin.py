@@ -12,6 +12,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field, field_validator, model_validator
+import sqlalchemy as sa
 from sqlalchemy import case, exc as sa_exc, extract, func, select as sa_select, union
 from sqlalchemy.orm import Session
 
@@ -31,7 +32,6 @@ from app.models.experiment import (
 from app.models.feedback import Feedback
 from app.models.lesson import Lesson
 from app.models.payment import Payment, PaymentStatus
-from app.models.progress import UserProgress
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.testimonial import Testimonial
 from app.models.topic import Topic
@@ -1155,49 +1155,79 @@ def get_completion(
     db: Session = Depends(get_db),
     _admin: User = Depends(get_admin_user),
 ) -> CompletionOut:
-    """Return lesson/topic completion rates from user_progress."""
-    overall_started: int = (
-        db.query(func.count(func.distinct(UserProgress.lesson_id))).scalar() or 0
-    )
-    overall_completed: int = (
-        db.query(func.count(func.distinct(UserProgress.lesson_id)))
-        .filter(UserProgress.completed.is_(True))
-        .scalar()
-        or 0
-    )
-    overall_completion_pct = (
-        round(overall_completed / overall_started * 100, 1) if overall_started else 0.0
+    """Return lesson/topic completion rates derived from attempts."""
+
+    # Step 1: exercise IDs that have at least one correct attempt
+    correct_ex_ids_sq = (
+        sa_select(Attempt.exercise_id)
+        .where(Attempt.is_correct.is_(True))
+        .distinct()
+        .subquery()
     )
 
-    # Per-topic aggregation:
-    # lessons_total   = count of lessons in topic
-    # lessons_started = count of lessons that have at least one UserProgress row
-    # lessons_completed = count of lessons with at least one completed UserProgress
-    # avg_score       = average score over completed UserProgress rows for topic
-    topic_rows = (
+    # Step 2: for each lesson, count total exercises and how many are "correct"
+    lesson_ex_counts = (
         db.query(
+            Exercise.lesson_id.label("lesson_id"),
+            func.count(Exercise.id).label("total_ex"),
+            func.sum(
+                case(
+                    (Exercise.id.in_(sa_select(correct_ex_ids_sq.c.exercise_id)), 1),
+                    else_=0,
+                )
+            ).label("correct_ex"),
+        )
+        .group_by(Exercise.lesson_id)
+        .subquery()
+    )
+
+    # Step 3: started = any attempt exists; completed = all exercises correct
+    started_lessons_sq = (
+        sa_select(Exercise.lesson_id)
+        .join(Attempt, Attempt.exercise_id == Exercise.id)
+        .distinct()
+        .subquery()
+    )
+
+    completed_lessons_sq = (
+        sa_select(lesson_ex_counts.c.lesson_id)
+        .where(lesson_ex_counts.c.correct_ex == lesson_ex_counts.c.total_ex)
+        .where(lesson_ex_counts.c.total_ex > 0)
+        .subquery()
+    )
+
+    # Step 4: per-topic aggregation (with Topic.id for avg_score lookup)
+    topic_rows_with_id = (
+        db.query(
+            Topic.id.label("topic_id"),
             Topic.title.label("topic_title"),
             Topic.level.label("level"),
             Topic.is_premium.label("is_premium"),
             func.count(func.distinct(Lesson.id)).label("lessons_total"),
-            func.count(func.distinct(UserProgress.lesson_id)).label("lessons_started"),
             func.count(
                 func.distinct(
                     case(
-                        (UserProgress.completed.is_(True), UserProgress.lesson_id),
+                        (
+                            Lesson.id.in_(sa_select(started_lessons_sq.c.lesson_id)),
+                            Lesson.id,
+                        ),
+                        else_=None,
+                    )
+                )
+            ).label("lessons_started"),
+            func.count(
+                func.distinct(
+                    case(
+                        (
+                            Lesson.id.in_(sa_select(completed_lessons_sq.c.lesson_id)),
+                            Lesson.id,
+                        ),
                         else_=None,
                     )
                 )
             ).label("lessons_completed"),
-            func.avg(
-                case(
-                    (UserProgress.completed.is_(True), UserProgress.score),
-                    else_=None,
-                )
-            ).label("avg_score"),
         )
         .join(Lesson, Lesson.topic_id == Topic.id)
-        .outerjoin(UserProgress, UserProgress.lesson_id == Lesson.id)
         .group_by(
             Topic.id, Topic.title, Topic.level, Topic.is_premium, Topic.order_index
         )
@@ -1205,14 +1235,48 @@ def get_completion(
         .all()
     )
 
+    # Step 5: avg_score per topic — for started lessons (any attempt), score = correct_ex/total_ex * 100.
+    # Using started (not completed) avoids the trivially-100% result that comes from
+    # filtering to lessons where correct_ex == total_ex.
+    started_lesson_scores = (
+        db.query(
+            Lesson.topic_id.label("topic_id"),
+            (
+                func.cast(lesson_ex_counts.c.correct_ex, sa.Float)
+                / func.cast(lesson_ex_counts.c.total_ex, sa.Float)
+                * 100
+            ).label("score"),
+        )
+        .join(lesson_ex_counts, lesson_ex_counts.c.lesson_id == Lesson.id)
+        .filter(Lesson.id.in_(sa_select(started_lessons_sq.c.lesson_id)))
+        .filter(lesson_ex_counts.c.total_ex > 0)
+        .subquery()
+    )
+    avg_score_rows = (
+        db.query(
+            started_lesson_scores.c.topic_id,
+            func.avg(started_lesson_scores.c.score).label("avg_score"),
+        )
+        .group_by(started_lesson_scores.c.topic_id)
+        .all()
+    )
+    avg_score_by_topic = {r.topic_id: float(r.avg_score) for r in avg_score_rows}
+
+    # Step 6: overall stats
+    overall_started = sum(r.lessons_started or 0 for r in topic_rows_with_id)
+    overall_completed = sum(r.lessons_completed or 0 for r in topic_rows_with_id)
+    overall_completion_pct = (
+        round(overall_completed / overall_started * 100, 1) if overall_started else 0.0
+    )
+
+    # Step 7: assemble response
     topics = []
-    for row in topic_rows:
+    for row in topic_rows_with_id:
         started: int = row.lessons_started or 0
         completed: int = row.lessons_completed or 0
         pct = round(completed / started * 100, 1) if started else 0.0
-        avg_score = (
-            round(float(row.avg_score), 1) if row.avg_score is not None else None
-        )
+        raw_avg = avg_score_by_topic.get(row.topic_id)
+        avg_score = round(raw_avg, 1) if raw_avg is not None else None
         topics.append(
             TopicCompletionRow(
                 topic_title=row.topic_title,
