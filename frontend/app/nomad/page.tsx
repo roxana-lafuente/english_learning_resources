@@ -1367,9 +1367,9 @@ export default function AdminAnalyticsPage() {
                 }
                 tooltip="Median (and mean) attempts per user who has completed at least one exercise. Scoped to active users so the long tail of never-active signups doesn't bury the signal. Median is the typical user; mean is inflated by power users."
               />
-              <StatCard label="DAU" value={data.dau} sub="Today" tooltip={DAU_TOOLTIP} />
-              <StatCard label="WAU" value={data.wau} sub="Last 7 days" tooltip={WAU_TOOLTIP} />
-              <StatCard label="MAU" value={data.mau} sub="Last 30 days" tooltip={MAU_TOOLTIP} />
+              <StatCard label="DAU" value={data.dau} pctLabel={`${pct(data.dau, data.total_users)}%`} sub="Today" tooltip={DAU_TOOLTIP} />
+              <StatCard label="WAU" value={data.wau} pctLabel={`${pct(data.wau, data.total_users)}%`} sub="Last 7 days" tooltip={WAU_TOOLTIP} />
+              <StatCard label="MAU" value={data.mau} pctLabel={`${pct(data.mau, data.total_users)}%`} sub="Last 30 days" tooltip={MAU_TOOLTIP} />
             </div>
             {/* Row 2: engagement ratios */}
             <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-8">
