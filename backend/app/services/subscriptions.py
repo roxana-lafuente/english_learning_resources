@@ -10,6 +10,43 @@ from app.models.user import SubscriptionStatus, User
 logger = logging.getLogger(__name__)
 
 
+def sync_access_level(user: User, db: Session) -> None:
+    """Derive the correct subscription_status from the subscriptions table and
+    write it to user.subscription_status if it differs.
+
+    Must be called after the relevant Subscription row has been flushed.
+    Must NOT call db.commit() — the caller owns the transaction.
+    """
+    now = datetime.now(timezone.utc)
+    paid = (
+        db.query(Subscription)
+        .filter(
+            Subscription.user_id == user.id,
+            Subscription.status.in_(  # type: ignore[union-attr]
+                [SubscriptionStatusEnum.ACTIVE, SubscriptionStatusEnum.CANCELED]
+            ),
+            (Subscription.status == SubscriptionStatusEnum.ACTIVE)
+            | (Subscription.end_date > now),  # type: ignore[operator]
+        )
+        .first()
+    )
+    if paid:
+        correct = SubscriptionStatus.PAID
+    else:
+        trial = (
+            db.query(Subscription)
+            .filter(
+                Subscription.user_id == user.id,
+                Subscription.status == SubscriptionStatusEnum.TRIAL,
+                Subscription.end_date > now,  # type: ignore[operator]
+            )
+            .first()
+        )
+        correct = SubscriptionStatus.TRIAL if trial else SubscriptionStatus.FREE
+    if user.subscription_status != correct:
+        user.subscription_status = correct
+
+
 def expire_trials(db: Session) -> int:
     """Downgrade TRIAL users whose trial end_date has passed to FREE.
 

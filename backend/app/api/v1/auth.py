@@ -23,7 +23,7 @@ from app.schemas.auth import (
     UserOut,
 )
 from app.services.auth import create_access_token, hash_password, verify_password
-from app.services.subscriptions import expire_trials
+from app.services.subscriptions import expire_trials, sync_access_level
 from app.services.systemeio import add_contact
 
 logger = logging.getLogger(__name__)
@@ -57,7 +57,8 @@ def _start_trial(db: Session, user: User) -> None:
             end_date=now + timedelta(days=TRIAL_DAYS),
         )
     )
-    user.subscription_status = SubscriptionStatus.TRIAL
+    db.flush()
+    sync_access_level(user, db)
 
 
 def _attach_referral(db: Session, new_user: User, referred_by: str) -> None:

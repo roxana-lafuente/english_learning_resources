@@ -12,7 +12,8 @@ from app.dependencies.auth import get_current_user
 from app.models.attempt import Attempt
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.testimonial import Testimonial
-from app.models.user import SubscriptionStatus, User
+from app.models.user import User
+from app.services.subscriptions import sync_access_level
 
 REWARD_DAYS = 30
 QUALIFY_ATTEMPTS = 10  # minimum attempts before the banner is shown
@@ -72,9 +73,8 @@ def _grant_trial(user: User, db: Session) -> None:
                 end_date=now + timedelta(days=REWARD_DAYS),
             )
         )
-
-    if user.subscription_status == SubscriptionStatus.FREE:
-        user.subscription_status = SubscriptionStatus.TRIAL
+    db.flush()
+    sync_access_level(user, db)
 
 
 @router.get("/published", response_model=list[PublishedTestimonialOut])

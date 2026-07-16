@@ -1,5 +1,4 @@
 import uuid
-from datetime import datetime, timezone
 from typing import Optional
 
 from fastapi import Depends, HTTPException, status
@@ -7,9 +6,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models.subscription import Subscription, SubscriptionStatusEnum
-from app.models.user import SubscriptionStatus, User
+from app.models.user import User
 from app.services.auth import decode_access_token
+from app.services.subscriptions import sync_access_level
 
 security = HTTPBearer()
 optional_security = HTTPBearer(auto_error=False)
@@ -40,46 +39,9 @@ def get_current_user(
         )
 
     # Lazy sync: keep subscription_status in step with the subscriptions table.
-    #   ACTIVE paypal sub           → PAID
-    #   CANCELED paypal sub, in-period → PAID  (they paid for this time)
-    #   TRIAL sub, still valid      → TRIAL
-    #   anything else               → FREE
-    if user.subscription_status in (
-        SubscriptionStatus.PAID,
-        SubscriptionStatus.TRIAL,
-    ):
-        now = datetime.now(timezone.utc)
-        paid_access = (
-            db.query(Subscription)
-            .filter(
-                Subscription.user_id == user.id,
-                Subscription.status.in_(  # type: ignore[union-attr]
-                    [SubscriptionStatusEnum.ACTIVE, SubscriptionStatusEnum.CANCELED]
-                ),
-            )
-            .filter(
-                # ACTIVE: no end_date required; CANCELED: end_date must be future
-                (Subscription.status == SubscriptionStatusEnum.ACTIVE)
-                | (Subscription.end_date > now)  # type: ignore[operator]
-            )
-            .first()
-        )
-        if paid_access:
-            correct = SubscriptionStatus.PAID
-        else:
-            trial_sub = (
-                db.query(Subscription)
-                .filter(
-                    Subscription.user_id == user.id,
-                    Subscription.status == SubscriptionStatusEnum.TRIAL,
-                    Subscription.end_date > now,  # type: ignore[operator]
-                )
-                .first()
-            )
-            correct = SubscriptionStatus.TRIAL if trial_sub else SubscriptionStatus.FREE
-        if user.subscription_status != correct:
-            user.subscription_status = correct
-            db.commit()
+    sync_access_level(user, db)
+    if user in db.dirty:
+        db.commit()
 
     return user
 

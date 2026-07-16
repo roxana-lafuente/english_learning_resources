@@ -221,13 +221,28 @@ class TestSubmitTestimonial:
     def test_paid_user_status_unchanged_after_testimonial(
         self, auth_db: Session
     ) -> None:
-        """A PAID user who submits a testimonial stays PAID (not downgraded to TRIAL)."""
+        """A PAID user who submits a testimonial stays PAID (not downgraded to TRIAL).
+
+        The user must have an ACTIVE subscription row so that sync_access_level
+        derives PAID from the subscriptions table.
+        """
+        now = datetime.now(timezone.utc)
         user = User(
             id=uuid.uuid4(),
             email=f"paid-{uuid.uuid4()}@example.com",
             subscription_status=SubscriptionStatus.PAID,
         )
         auth_db.add(user)
+        auth_db.flush()
+        auth_db.add(
+            Subscription(
+                user_id=user.id,
+                status=SubscriptionStatusEnum.ACTIVE,
+                provider="paypal",
+                provider_subscription_id=f"sub-{user.id}",
+                start_date=now - timedelta(days=10),
+            )
+        )
         auth_db.flush()
 
         client = _client_for(auth_db, user)

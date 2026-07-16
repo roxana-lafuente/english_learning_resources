@@ -16,7 +16,7 @@ from app.models.lesson import Lesson
 from app.models.referral import Referral
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.translation import Translation, TranslationLanguage
-from app.models.user import CEFRLevel, NativeLanguage, SubscriptionStatus, User
+from app.models.user import CEFRLevel, NativeLanguage, User
 from app.schemas.exercise import (
     ExerciseListOut,
     ExerciseOut,
@@ -26,6 +26,7 @@ from app.schemas.exercise import (
 )
 from app.services.exercise import multiple_choice_correct_text, validate_answer
 from app.services.scoring import award_exercise
+from app.services.subscriptions import sync_access_level
 
 REFERRAL_REWARD_DAYS = 7
 
@@ -45,9 +46,10 @@ def _extend_trial(user_id: uuid.UUID, db: Session, now: datetime) -> bool:
         return False
     base = max(trial_sub.end_date, now) if trial_sub.end_date else now
     trial_sub.end_date = base + timedelta(days=REFERRAL_REWARD_DAYS)
+    db.flush()
     owner = db.query(User).filter(User.id == user_id).first()
-    if owner and owner.subscription_status == SubscriptionStatus.FREE:
-        owner.subscription_status = SubscriptionStatus.TRIAL
+    if owner:
+        sync_access_level(owner, db)
     return True
 
 

@@ -138,3 +138,13 @@ Module-level dict shared across background tasks. Concurrent submissions can tri
 
 ### [SEO] More free A1 exercises to deepen topical authority
 Expand seed data in `backend/scripts/exercises/` for A1 lessons with thin content (zero or near-zero exercises), particularly the sprint-review topic. More exercises per lesson improves content depth signals and eliminates remaining soft 404 candidates. Target: every A1 lesson has at least 5 exercises.
+
+---
+
+## From: centralize-subscription-status-writes — review findings (2026-07-16)
+
+### [PERFORMANCE] FREE users now get 2 extra DB queries per request
+Previously the lazy-sync guard in `get_current_user` was gated on `if user.subscription_status in (PAID, TRIAL)`, so FREE users bypassed all subscription queries. After the refactor, `sync_access_level` runs unconditionally for all users. A FREE user with no subscriptions now executes 2 extra queries per authenticated request. Fix: add `if user.subscription_status == SubscriptionStatus.FREE: return` early-exit to `sync_access_level`, or re-add the status guard in `auth.py:get_current_user` before calling `sync_access_level`.
+
+### [EDGE CASE] PAST_DUE + valid TRIAL → user gets TRIAL instead of FREE
+If a user somehow has both a PAST_DUE subscription and a still-valid TRIAL subscription, `sync_access_level` will grant TRIAL access (because PAST_DUE is not in the PAID query filter, and the TRIAL query succeeds). This combination cannot occur in the normal payment flow — a user who subscribed would not have an active TRIAL row — but a manual data fix or future feature could create it. Fix: add PAST_DUE to a short-circuit that forces FREE, or document the invariant that TRIAL rows must be cleaned up on first payment.

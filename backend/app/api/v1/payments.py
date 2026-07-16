@@ -13,7 +13,8 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.payment import Payment, PaymentStatus
 from app.models.subscription import Subscription, SubscriptionStatusEnum
-from app.models.user import SubscriptionStatus, User
+from app.models.user import User
+from app.services.subscriptions import sync_access_level
 from app.services.systemeio import resubscribe_contact, unsubscribe_contact
 
 logger = logging.getLogger(__name__)
@@ -148,7 +149,7 @@ async def activate_subscription(
             currency=last_payment.get("amount", {}).get("currency_code", "USD"),
         )
 
-    current_user.subscription_status = SubscriptionStatus.PAID
+    sync_access_level(current_user, db)
     db.commit()
 
     background_tasks.add_task(resubscribe_contact, current_user.email)
@@ -391,9 +392,10 @@ async def paypal_webhook(
             )
             if sub:
                 sub.status = SubscriptionStatusEnum.PAST_DUE
+                db.flush()
                 user = db.query(User).filter(User.id == sub.user_id).first()
                 if user:
-                    user.subscription_status = SubscriptionStatus.FREE
+                    sync_access_level(user, db)
                 db.commit()
                 logger.info(
                     "Subscription %s suspended — user downgraded to free", sub_id
@@ -432,9 +434,10 @@ async def paypal_webhook(
             )
             if sub and sub.status != SubscriptionStatusEnum.ACTIVE:
                 sub.status = SubscriptionStatusEnum.ACTIVE
+                db.flush()
                 user = db.query(User).filter(User.id == sub.user_id).first()
                 if user:
-                    user.subscription_status = SubscriptionStatus.PAID
+                    sync_access_level(user, db)
                 db.commit()
 
     return {"status": "ok"}
