@@ -33,6 +33,9 @@ class NativeLanguage(str, enum.Enum):
     EN = "en"
 
 
+# Derived access level used for content gating. Written only by
+# sync_access_level() in app/services/subscriptions.py, which reads the
+# Subscription table (SubscriptionStatusEnum) as the source of truth.
 class SubscriptionStatus(str, enum.Enum):
     FREE = "free"
     TRIAL = "trial"

@@ -14,6 +14,9 @@ if TYPE_CHECKING:
     from .user import User
 
 
+# Payment lifecycle states for a Subscription row. Not to be confused with
+# User.subscription_status (SubscriptionStatus: FREE/TRIAL/PAID), which is the
+# derived access level used for content gating.
 class SubscriptionStatusEnum(str, enum.Enum):
     TRIAL = "trial"
     ACTIVE = "active"
@@ -21,6 +24,9 @@ class SubscriptionStatusEnum(str, enum.Enum):
     PAST_DUE = "past_due"
 
 
+# Tracks the payment lifecycle of a user's subscription contract with the
+# payment provider (PayPal). User.subscription_status is derived from this
+# table by sync_access_level() — do not write User.subscription_status directly.
 class Subscription(Base, TimestampMixin):
     __tablename__ = "subscriptions"
 
