@@ -1318,6 +1318,27 @@ export default function AdminAnalyticsPage() {
                 <p className="text-xs text-gray-400 pt-2">{trafficData.total_users} total users</p>
               </div>
             )}
+            {/* Users by CEFR level */}
+            {data && (
+              <div className="mt-6">
+                <h2 className="text-lg font-bold text-gray-900 mb-1">Users by level</h2>
+                <p className="text-sm text-gray-400 mb-4">CEFR level set at signup or after level test.</p>
+                <div className="grid grid-cols-2 md:grid-cols-7 gap-4">
+                  {["A1", "A2", "B1", "B2", "C1", "C2", "unknown"].map((lvl) => {
+                    const count = data.users_by_level[lvl] ?? 0;
+                    const pct = data.total_users > 0 ? `${Math.round(count / data.total_users * 100)}%` : "0%";
+                    return (
+                      <StatCard
+                        key={lvl}
+                        label={lvl === "unknown" ? "Not set" : lvl}
+                        value={count}
+                        pctLabel={pct}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -1412,21 +1433,6 @@ export default function AdminAnalyticsPage() {
                 sub="Cohort: signed up 42-21 days ago"
                 health={d7RetentionHealth(data.d21_retention_pct)}
               />
-            </div>
-            {/* Users by CEFR level */}
-            <div className="grid grid-cols-2 md:grid-cols-7 gap-4 mb-4">
-              {["A1", "A2", "B1", "B2", "C1", "C2", "unknown"].map((lvl) => {
-                const count = data.users_by_level[lvl] ?? 0;
-                const pct = data.total_users > 0 ? `${Math.round(count / data.total_users * 100)}%` : "0%";
-                return (
-                  <StatCard
-                    key={lvl}
-                    label={lvl === "unknown" ? "Not set" : lvl}
-                    value={count}
-                    pctLabel={pct}
-                  />
-                );
-              })}
             </div>
             {/* Charts */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
