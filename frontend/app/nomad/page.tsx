@@ -1278,9 +1278,9 @@ export default function AdminAnalyticsPage() {
 
   const TABS = [
     { id: "traffic", label: "Traffic" },
+    { id: "conversion", label: "Conversion" },
     { id: "usage", label: "Lingua-e usage" },
     { id: "content", label: "Content" },
-    { id: "conversion", label: "Conversion" },
     { id: "churn", label: "Churn" },
     { id: "actions", label: "Actions" },
     { id: "feedback", label: "Feedback" },
