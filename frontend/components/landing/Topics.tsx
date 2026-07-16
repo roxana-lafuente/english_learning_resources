@@ -69,7 +69,7 @@ export default function Topics() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
           {items.map((item, i) => (
             <Link
-              key={item.title}
+              key={i}
               href={TOPIC_HREFS[i]}
               className="block bg-white rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
