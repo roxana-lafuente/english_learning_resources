@@ -278,6 +278,22 @@ const en = {
       "10 Technical Interview Questions Every Developer Should Know How to Answer in English",
     technicalInterviewQuestionsDescription:
       "10 common technical interview questions with example answers in English and key vocabulary. Learn what interviewers are really looking for. For Spanish-speaking developers.",
+    inglesParaElStandupTitle:
+      "How to Survive Your Daily Standup in English: A Practical Guide for Developers",
+    inglesParaElStandupDescription:
+      "A survival guide for Spanish-speaking developers who need to speak in English standups every day. What to say, common mistakes, and how to handle moments when you do not understand.",
+    emailsDeTrabajoTitle:
+      "Work Emails Every Developer Needs to Write in English",
+    emailsDeTrabajoDescription:
+      "Access requests, deployment notifications, incident reports, code review requests, blocked task escalations, sprint updates. Real developer email examples you can adapt today.",
+    expresionesTecnicasTitle:
+      "20 Technical Expressions Developers Hear Every Day in English",
+    expresionesTecnicasDescription:
+      "Rabbit holes, yak shaving, bike-shedding, spikes, ship it. The idiomatic expressions and informal tech jargon that confuse non-native English speakers in meetings and Slack, with examples and Spanish translations.",
+    entrevistasTecnicasTitle:
+      "How to Ace a Technical Interview in English: Scripts for Every Stage",
+    entrevistasTecnicasDescription:
+      "Exact phrases for introducing yourself, thinking out loud while coding, asking for clarification, handling questions you do not know, and negotiating salary. For Spanish-speaking developers.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -1047,6 +1063,22 @@ const es: Translations = {
       "10 Preguntas de Entrevistas Técnicas que Todo Developer Debe Saber Responder en Inglés",
     technicalInterviewQuestionsDescription:
       "10 preguntas técnicas de entrevistas con respuestas de ejemplo en inglés y vocabulario clave. Aprende qué buscan realmente los entrevistadores. Para developers hispanohablantes.",
+    inglesParaElStandupTitle:
+      "Inglés para el Standup: Guía de Supervivencia para Developers Hispanohablantes",
+    inglesParaElStandupDescription:
+      "Guía práctica para developers hispanohablantes que necesitan hablar en inglés en el standup diario. Qué decir, errores comunes y cómo salir del paso cuando no entiendes algo.",
+    emailsDeTrabajoTitle:
+      "Emails de Trabajo en Inglés para Programadores: Los 6 Tipos que Escribes Todos los Días",
+    emailsDeTrabajoDescription:
+      "Solicitudes de acceso, notificaciones de despliegue, reportes de incidentes, peticiones de code review, escalación de bloqueos y actualizaciones de sprint. Ejemplos reales de emails en inglés que puedes adaptar hoy.",
+    expresionesTecnicasTitle:
+      "20 Expresiones Técnicas en Inglés que los Programadores Escuchan Todos los Días",
+    expresionesTecnicasDescription:
+      "Rabbit holes, yak shaving, bike-shedding, spikes, ship it. Las expresiones idiomáticas y la jerga técnica informal en inglés que confunden a los hablantes no nativos en reuniones y en Slack, con ejemplos y traducción al español.",
+    entrevistasTecnicasTitle:
+      "Cómo superar una entrevista técnica en inglés: guiones para cada etapa",
+    entrevistasTecnicasDescription:
+      "Frases exactas para presentarte, pensar en voz alta mientras programas, pedir aclaraciones, manejar preguntas que no sabes responder y negociar el salario. Para developers hispanohablantes.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

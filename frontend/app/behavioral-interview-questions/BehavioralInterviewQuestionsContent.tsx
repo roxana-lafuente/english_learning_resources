@@ -270,8 +270,8 @@ export const content: { en: LangContent; es: LangContent } = {
         tag: "Guide",
       },
       {
-        href: "/coding-interviews",
-        label: "Coding Interview Questions Every Developer Should Know",
+        href: "/entrevistas-tecnicas-programacion-en-ingles",
+        label: "How to Ace a Technical Interview in English: Scripts for Every Stage",
         tag: "Guide",
       },
       {
@@ -502,8 +502,8 @@ export const content: { en: LangContent; es: LangContent } = {
         tag: "Guía",
       },
       {
-        href: "/coding-interviews",
-        label: "Preguntas de entrevistas técnicas que todo developer debería conocer",
+        href: "/entrevistas-tecnicas-programacion-en-ingles",
+        label: "Cómo superar una entrevista técnica en inglés: guiones para cada etapa",
         tag: "Guía",
       },
       {

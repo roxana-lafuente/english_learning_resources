@@ -363,6 +363,7 @@ export const content = {
     ],
     seeAlsoTitle: "Keep learning",
     seeAlsoLinks: [
+      { href: "/ingles-para-el-standup", label: "Standup English survival guide: what to say and how to handle moments when you do not understand" },
       { href: "/scrum", label: "Scrum English: full standup, sprint planning, retrospective guide" },
       { href: "/one-on-one-en-ingles", label: "How to Talk to Your Manager in English in 1-on-1s" },
       { href: "/negotiating-deadlines-in-english", label: "How to Negotiate Deadlines in English" },
@@ -707,6 +708,7 @@ export const content = {
     ],
     seeAlsoTitle: "Sigue aprendiendo",
     seeAlsoLinks: [
+      { href: "/ingles-para-el-standup", label: "Guía de supervivencia para el standup en inglés: qué decir y cómo salir del paso cuando no entiendes" },
       { href: "/scrum", label: "Inglés para Scrum: standup completo, sprint planning, retrospectiva" },
       { href: "/one-on-one-en-ingles", label: "Cómo hablar con tu manager en inglés en las 1-1" },
       { href: "/negotiating-deadlines-in-english", label: "Cómo negociar plazos en inglés" },

@@ -411,25 +411,25 @@ export default function CodingInterviewsContent() {
             <h2 className="text-[20px] font-bold text-neutral-900 mb-6">Related articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <Link
-                href="/talking-about-code"
+                href="/entrevistas-tecnicas-programacion-en-ingles"
                 className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all"
               >
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">
                   Guide
                 </p>
                 <p className="text-[15px] font-semibold text-neutral-900">
-                  How to Talk About Code in English
+                  How to Ace a Technical Interview in English: Scripts for Every Stage
                 </p>
               </Link>
               <Link
-                href="/idioms"
+                href="/behavioral-interview-questions"
                 className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all"
               >
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">
-                  Vocabulary
+                  Guide
                 </p>
                 <p className="text-[15px] font-semibold text-neutral-900">
-                  English Idioms Used in Tech Teams
+                  The 10 Most Frequently Asked Behavioral Interview Questions
                 </p>
               </Link>
               <Link

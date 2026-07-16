@@ -185,6 +185,34 @@ export default function BlogContent() {
       tag: T.blog.tagGuide,
       date: "2026-06-20",
     },
+    {
+      slug: "/ingles-para-el-standup",
+      title: T.blog.inglesParaElStandupTitle,
+      description: T.blog.inglesParaElStandupDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-07-15",
+    },
+    {
+      slug: "/emails-de-trabajo-de-programadores-en-ingles",
+      title: T.blog.emailsDeTrabajoTitle,
+      description: T.blog.emailsDeTrabajoDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-07-15",
+    },
+    {
+      slug: "/expresiones-tecnicas-programacion-en-ingles",
+      title: T.blog.expresionesTecnicasTitle,
+      description: T.blog.expresionesTecnicasDescription,
+      tag: T.blog.tagVocabulary,
+      date: "2026-07-15",
+    },
+    {
+      slug: "/entrevistas-tecnicas-programacion-en-ingles",
+      title: T.blog.entrevistasTecnicasTitle,
+      description: T.blog.entrevistasTecnicasDescription,
+      tag: T.blog.tagGuide,
+      date: "2026-07-15",
+    },
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (

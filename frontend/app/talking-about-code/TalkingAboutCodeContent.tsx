@@ -412,6 +412,10 @@ export default function TalkingAboutCodeContent() {
                 <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Grammar</p>
                 <p className="text-[15px] font-semibold text-neutral-900">English Verb Tenses for Developers</p>
               </Link>
+              <Link href="/expresiones-tecnicas-programacion-en-ingles" className="block rounded-xl border border-neutral-200 p-5 hover:border-[rgb(255,55,1)] hover:shadow-sm transition-all">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-[rgb(255,55,1)] mb-2">Vocabulary</p>
+                <p className="text-[15px] font-semibold text-neutral-900">Technical Expressions Developers Use Every Day in English</p>
+              </Link>
             </div>
           </div>
           <BlogCTA />

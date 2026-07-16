@@ -359,6 +359,7 @@ export const content = {
     ],
     seeAlsoTitle: "Related Articles",
     seeAlsoLinks: [
+      { href: "/ingles-para-el-standup", label: "Standup English Survival Guide: What to Say and How to Handle Moments When You Do Not Understand" },
       { href: "/standup-phrases", label: "50 English Phrases for Your Daily Standup" },
       { href: "/one-on-one-en-ingles", label: "How to Talk to Your Manager in English in 1-on-1s" },
       { href: "/code-review-comments", label: "Code Review Comments in English" },
@@ -719,6 +720,7 @@ export const content = {
     ],
     seeAlsoTitle: "Artículos relacionados",
     seeAlsoLinks: [
+      { href: "/ingles-para-el-standup", label: "Guía de supervivencia para el standup en inglés: qué decir y cómo salir del paso" },
       { href: "/standup-phrases", label: "50 frases en inglés para tu daily standup" },
       { href: "/one-on-one-en-ingles", label: "Cómo hablar con tu manager en inglés en las 1-1" },
       { href: "/code-review-comments", label: "Comentarios en code reviews en inglés" },

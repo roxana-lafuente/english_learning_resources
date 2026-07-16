@@ -45,6 +45,102 @@ Priority guide:
 
 <!-- SEO writer agent logs blog post ideas and tracks drafts here. -->
 
+### [CONTENT-005] Technical interviews in English, Spanish-slug, practical scripts
+- Priority: P1
+- Status: done
+- Owner: seo-writer
+- Created: 2026-07-15 by seo-writer
+- Completed: 2026-07-15
+- Type: content
+
+**Target keyword:** entrevistas técnicas en inglés programación / inglés para entrevistas de trabajo programador / cómo preparar una entrevista técnica en inglés
+
+**What shipped**
+- `frontend/app/entrevistas-tecnicas-programacion-en-ingles/page.tsx` — SEO metadata + Article + BreadcrumbList + FAQPage JSON-LD.
+- `frontend/app/entrevistas-tecnicas-programacion-en-ingles/EntrevistasTecnicasContent.tsx` — Full bilingual article: 5 phrase sections (intro, clarification, thinking out loud, don't know, salary negotiation), live coding-challenge script with Python code block, 5 common mistakes, 10-row vocabulary table, related articles.
+- `frontend/lib/i18n.tsx` — Added `entrevistasTecnicasTitle` and `entrevistasTecnicasDescription` in both `en` and `es` blog blocks.
+- `frontend/app/blog/BlogContent.tsx` — New entry in POSTS array, date 2026-07-15, tag Guide.
+- `frontend/app/sitemap.ts` — Added `/entrevistas-tecnicas-programacion-en-ingles` at priority 0.8.
+- `frontend/app/providers.tsx` — Added to PUBLIC_FOOTER_PATHS (double-footer fix).
+- `frontend/e2e/no-double-footer.spec.ts` — Added to PUBLIC_PAGES smoke test list.
+- Cross-links: new article links to `/coding-interviews`, `/behavioral-interview-questions`, `/ingles-para-programadores`; `/coding-interviews` and `/behavioral-interview-questions` both link back to the new article.
+
+**Gates**
+- tsc --noEmit: pass (0 errors)
+- eslint: pass (0 errors, 7 pre-existing warnings)
+
+### [CONTENT-004] Technical expressions and dev team jargon in English (Spanish-slug)
+- Priority: P1
+- Status: done
+- Owner: seo-writer
+- Created: 2026-07-15 by seo-writer
+- Completed: 2026-07-15
+- Type: content
+
+**Target keyword:** expresiones técnicas en inglés para programadores / expresiones en inglés programación / frases técnicas en inglés desarrollo de software
+
+**What shipped**
+- `frontend/app/expresiones-tecnicas-programacion-en-ingles/page.tsx` — SEO metadata + Article + BreadcrumbList + FAQPage JSON-LD.
+- `frontend/app/expresiones-tecnicas-programacion-en-ingles/ExpresionesTecnicasContent.tsx` — Full bilingual article covering 12 idiomatic tech expressions (rabbit hole, yak shaving, bike-shedding, spike, ship it, blocked, take offline, tech debt, rubber duck debugging, good enough, north star, greenfield), 10-row vocabulary table, 5 usage tips, related articles.
+- `frontend/lib/i18n.tsx` — Added `expresionesTecnicasTitle` and `expresionesTecnicasDescription` in both `en` and `es` blog blocks.
+- `frontend/app/blog/BlogContent.tsx` — New entry in POSTS array, date 2026-07-15, tag Vocabulary.
+- `frontend/app/sitemap.ts` — Added `/expresiones-tecnicas-programacion-en-ingles` at priority 0.8.
+- `frontend/app/providers.tsx` — Added to PUBLIC_FOOTER_PATHS (double-footer fix).
+- `frontend/e2e/no-double-footer.spec.ts` — Added to PUBLIC_PAGES smoke test list.
+- Cross-links: new article links to `/phrasal-verbs`, `/talking-about-code`, `/ingles-para-programadores`; `/phrasal-verbs` and `/talking-about-code` both link back to the new article.
+
+**Gates**
+- tsc --noEmit: pass (0 errors)
+- eslint: pass (0 errors, 7 pre-existing warnings)
+
+### [CONTENT-003] Developer work emails in English (Spanish-slug)
+- Priority: P1
+- Status: done
+- Owner: seo-writer
+- Created: 2026-07-15 by seo-writer
+- Completed: 2026-07-15
+- Type: content
+
+**Target keyword:** emails de trabajo en ingles / emails de programadores en ingles / como escribir emails en ingles para trabajo
+
+**What shipped**
+- `frontend/app/emails-de-trabajo-de-programadores-en-ingles/page.tsx` — SEO metadata + Article + BreadcrumbList + FAQPage JSON-LD.
+- `frontend/app/emails-de-trabajo-de-programadores-en-ingles/EmailsDeTrabajoContent.tsx` — Full bilingual article covering 6 developer email scenarios with complete copyable examples: access requests, deployment notifications, incident reports, code review requests, blocked task escalations, sprint updates. Includes 10-row vocabulary table, 4-item common-mistakes section, 5 tips, and related articles.
+- `frontend/lib/i18n.tsx` — Added `emailsDeTrabajoTitle` and `emailsDeTrabajoDescription` in both `en` and `es` blog blocks.
+- `frontend/app/blog/BlogContent.tsx` — New entry in POSTS array, date 2026-07-15.
+- `frontend/app/sitemap.ts` — Added `/emails-de-trabajo-de-programadores-en-ingles` at priority 0.8.
+- `frontend/app/providers.tsx` — Added to PUBLIC_FOOTER_PATHS (double-footer fix).
+- `frontend/e2e/no-double-footer.spec.ts` — Added to PUBLIC_PAGES smoke test list.
+- Cross-links: new article links to `/emails-in-english`, `/ingles-para-programadores`, `/standup-phrases`.
+
+**Gates**
+- tsc --noEmit: pass (0 errors)
+- eslint: pass (0 errors, 7 pre-existing warnings)
+
+### [CONTENT-002] Spanish-slug standup survival guide
+- Priority: P1
+- Status: done
+- Owner: seo-writer
+- Created: 2026-07-15 by seo-writer
+- Completed: 2026-07-15
+- Type: content
+
+**Target keyword:** inglés para el standup / standup en inglés / cómo hablar en el standup en inglés
+
+**What shipped**
+- `frontend/app/ingles-para-el-standup/page.tsx` — SEO metadata + Article + BreadcrumbList + FAQ JSON-LD.
+- `frontend/app/ingles-para-el-standup/InglesParaElStandupContent.tsx` — Full bilingual survival-guide article: 3-part standup structure, exact phrases by section, real standup script, 4 common mistakes with corrections, 5 clarification-request patterns, 10-row vocabulary table, 5 quick tips, related articles.
+- `frontend/lib/i18n.tsx` — Added `inglesParaElStandupTitle` and `inglesParaElStandupDescription` in both `en` and `es` blog blocks.
+- `frontend/app/blog/BlogContent.tsx` — New entry in POSTS array, date 2026-07-15.
+- `frontend/app/sitemap.ts` — Added `/ingles-para-el-standup` at priority 0.8; updated lastModified to 2026-07-15.
+- `frontend/app/providers.tsx` — Added to PUBLIC_FOOTER_PATHS (double-footer fix).
+- `frontend/e2e/no-double-footer.spec.ts` — Added to PUBLIC_PAGES smoke test list.
+- Cross-links: `/standup-phrases` and `/ingles-para-programadores` both now link to the new article; new article links to `/standup-phrases`, `/ingles-para-programadores`, `/code-review-comments`.
+
+**Gates**
+- tsc --noEmit: pass (0 errors)
+- eslint: pass (0 errors, 7 pre-existing warnings)
+
 ## Insights
 
 <!-- Data scientist agent logs data-driven proposals here, which the PM agent promotes into Stories. -->

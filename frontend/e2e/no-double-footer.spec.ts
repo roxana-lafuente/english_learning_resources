@@ -37,6 +37,10 @@ const PUBLIC_PAGES = [
   "/negotiating-deadlines-in-english",
   "/behavioral-interview-questions",
   "/technical-interview-questions",
+  "/ingles-para-el-standup",
+  "/emails-de-trabajo-de-programadores-en-ingles",
+  "/expresiones-tecnicas-programacion-en-ingles",
+  "/entrevistas-tecnicas-programacion-en-ingles",
 ];
 
 // Authenticated pages that render their own footer.
