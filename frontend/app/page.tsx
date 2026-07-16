@@ -15,14 +15,14 @@ import { redirect } from "next/navigation";
 
 const META = {
   en: {
-    title: "Lingua-e: Free English for Software Developers",
+    title: "Free English Practice for Software Developers | Lingua-e",
     description:
-      "Interactive English lessons built for software developers. Practice standups, code reviews, and technical conversations. Free, no sign-up required.",
+      "Practise English for real developer situations: standups, code reviews, sprint ceremonies. Interactive exercises, free, no sign-up required.",
   },
   es: {
-    title: "Lingua-e: Inglés gratis para desarrolladores de software",
+    title: "Practica inglés gratis para desarrolladores de software | Lingua-e",
     description:
-      "Lecciones de inglés interactivas creadas para desarrolladores de software. Practica standups, revisiones de código y conversaciones técnicas. Gratis, sin registro.",
+      "Practica inglés en situaciones reales de desarrollo: standups, revisiones de código, ceremonias de sprint. Ejercicios interactivos, gratis, sin registro.",
   },
 };
 
