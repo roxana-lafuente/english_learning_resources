@@ -141,6 +141,13 @@ Expand seed data in `backend/scripts/exercises/` for A1 lessons with thin conten
 
 ---
 
+## From: drop-last-login-date — review findings (2026-07-16)
+
+### [FEATURE] Registration endpoint does not create a LoginEvent
+`register()` in `backend/app/api/v1/auth.py` never writes a `LoginEvent` row, while both `login()` and `oauth_signin()` do. A user who signs up and then immediately hits an authenticated endpoint has no login event on record. Pre-existing asymmetry, not caused by the `last_login_date` removal. Fix: add `db.add(LoginEvent(user_id=user.id, logged_in_at=now))` to the registration path before commit.
+
+---
+
 ## From: centralize-subscription-status-writes — review findings (2026-07-16)
 
 ### [PERFORMANCE] FREE users now get 2 extra DB queries per request
