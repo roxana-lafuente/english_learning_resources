@@ -1397,7 +1397,7 @@ export default function AdminAnalyticsPage() {
               )}
             </div>
             {data && (
-              <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+              <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6 mb-4">
                 <h2 className="text-lg font-bold text-gray-900 mb-1">Users by level</h2>
                 <p className="text-sm text-gray-400 mb-4">CEFR level set at signup or after level test.</p>
                 <div className="grid grid-cols-2 md:grid-cols-7 gap-4">
