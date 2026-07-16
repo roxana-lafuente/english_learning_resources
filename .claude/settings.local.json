@@ -128,7 +128,30 @@
       "Bash(mkdir -p ~/.config/lingua-e)",
       "Bash(mv /Users/rlafuente/Code/linguae-v2/lingua-e-496914-e649b97161e5.json ~/.config/lingua-e/google-indexing-key.json)",
       "Bash(git reset:*)",
-      "Bash(.venv/bin/mypy app/)"
+      "Bash(.venv/bin/mypy app/)",
+      "Bash(NEXT_PUBLIC_API_URL=http://localhost:9999 API_URL=http://localhost:9999 AUTH_SECRET=playwright-test-secret AUTH_URL=http://localhost:3001 GOOGLE_CLIENT_ID=test GOOGLE_CLIENT_SECRET=test MICROSOFT_CLIENT_ID=test MICROSOFT_CLIENT_SECRET=test MICROSOFT_TENANT_ID=common npx next dev -p 3001)",
+      "Bash(echo \"started PID $!\")",
+      "Bash(curl -s http://localhost:3001)",
+      "Bash(curl -s http://localhost:3001/login)",
+      "Bash(kill 82732)",
+      "Bash(.venv/bin/alembic heads:*)",
+      "Bash(git -C /Users/rlafuente/Code/linguae-v2 status --short)",
+      "Bash(git -C /Users/rlafuente/Code/linguae-v2 branch --show-current)",
+      "Bash(lsof -ti:3000)",
+      "Bash(curl -s http://localhost:8000/api/v1/a1/topics)",
+      "Read(//tmp/**)",
+      "Bash(git:*)",
+      "Bash(.venv/bin/mypy .)",
+      "Bash(.venv/bin/mypy app/api/v1/challenge.py app/services/systemeio.py)",
+      "Bash(TEST_DATABASE_URL=postgresql://postgres:root@localhost:5432/linguae_test .venv/bin/pytest tests/test_challenge.py -v)",
+      "Bash(code:*)",
+      "WebFetch(domain:freebie.lingua-e.com)",
+      "WebFetch(domain:developer.systeme.io)",
+      "WebSearch",
+      "Bash(.venv/bin/alembic current:*)",
+      "Bash(.venv/bin/uvicorn app.main:app:*)",
+      "Bash(curl:*)",
+      "Bash(.venv/bin/mypy:*)"
     ]
   }
 }
