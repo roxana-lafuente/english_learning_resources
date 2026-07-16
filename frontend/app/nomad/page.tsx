@@ -121,7 +121,17 @@ type ChurnData = {
 };
 
 type TrafficSourceRow = { source: string; count: number };
-type TrafficData = { sources: TrafficSourceRow[]; total_users: number };
+type AnonSessionDay = { date: string; sessions: number };
+type TrafficData = {
+  sources: TrafficSourceRow[];
+  total_users: number;
+  anon_sessions_total: number;
+  anon_sessions_last_30d: number;
+  anon_attempts_last_30d: number;
+  anon_avg_attempts_per_session: number | null;
+  anon_correct_rate_pct: number | null;
+  anon_sessions_by_day: AnonSessionDay[];
+};
 
 type TopicCompletionRow = {
   topic_title: string;
@@ -1404,6 +1414,68 @@ export default function AdminAnalyticsPage() {
                     );
                   })}
                 </div>
+              </div>
+            )}
+            {trafficData && (
+              <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+                <h2 className="text-lg font-bold text-gray-900 mb-1">Anonymous (pre-signup) activity</h2>
+                <p className="text-sm text-gray-400 mb-6">
+                  How much free-tier users practice before creating an account. Each session is a unique browser visiting the free A1 lessons.
+                </p>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                  <StatCard
+                    label="Total sessions"
+                    value={trafficData.anon_sessions_total}
+                    sub="All time"
+                  />
+                  <StatCard
+                    label="Sessions (30d)"
+                    value={trafficData.anon_sessions_last_30d}
+                    sub="Unique browsers"
+                  />
+                  <StatCard
+                    label="Avg attempts / session"
+                    value={trafficData.anon_avg_attempts_per_session ?? "—"}
+                    sub="Last 30 days"
+                    health={
+                      trafficData.anon_avg_attempts_per_session === null ? undefined :
+                      trafficData.anon_avg_attempts_per_session >= 5 ? "green" :
+                      trafficData.anon_avg_attempts_per_session >= 2 ? "orange" : "red"
+                    }
+                  />
+                  <StatCard
+                    label="Correct rate"
+                    value={trafficData.anon_correct_rate_pct !== null ? `${trafficData.anon_correct_rate_pct}%` : "—"}
+                    sub="Last 30 days"
+                    health={
+                      trafficData.anon_correct_rate_pct === null ? undefined :
+                      trafficData.anon_correct_rate_pct >= 60 ? "green" :
+                      trafficData.anon_correct_rate_pct >= 40 ? "orange" : "red"
+                    }
+                  />
+                </div>
+                <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Daily anonymous sessions (last 30 days)</h3>
+                {trafficData.anon_sessions_by_day.every((d) => d.sessions === 0) ? (
+                  <p className="text-sm text-gray-400">No anonymous activity yet.</p>
+                ) : (
+                  <div className="flex items-end gap-0.5 h-20">
+                    {trafficData.anon_sessions_by_day.map((d) => {
+                      const maxSessions = Math.max(...trafficData.anon_sessions_by_day.map((x) => x.sessions), 1);
+                      const heightPct = (d.sessions / maxSessions) * 100;
+                      return (
+                        <div key={d.date} className="flex-1 flex flex-col items-center justify-end h-full group relative">
+                          <div
+                            className="w-full bg-[rgb(255,55,1)] rounded-t opacity-70 group-hover:opacity-100 transition-opacity"
+                            style={{ height: `${heightPct}%`, minHeight: d.sessions > 0 ? "2px" : "0" }}
+                          />
+                          <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] rounded px-1.5 py-0.5 opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-10">
+                            {d.date}: {d.sessions}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
           </>

@@ -29,6 +29,7 @@ from app.models.experiment import (
     ExperimentUserContext,
     ExperimentVariant,
 )
+from app.models.anonymous_attempt import AnonymousAttempt
 from app.models.feedback import Feedback
 from app.models.lesson import Lesson
 from app.models.referral import Referral
@@ -1101,9 +1102,21 @@ class TrafficSourceRow(BaseModel):
     count: int
 
 
+class AnonSessionDay(BaseModel):
+    date: str  # "YYYY-MM-DD"
+    sessions: int
+
+
 class TrafficOut(BaseModel):
     sources: list[TrafficSourceRow]
     total_users: int
+    # Anonymous (pre-signup) activity
+    anon_sessions_total: int
+    anon_sessions_last_30d: int
+    anon_attempts_last_30d: int
+    anon_avg_attempts_per_session: float | None  # null if no sessions
+    anon_correct_rate_pct: float | None  # null if no attempts
+    anon_sessions_by_day: list[AnonSessionDay]  # last 30 days
 
 
 @router.get("/traffic", response_model=TrafficOut)
@@ -1112,6 +1125,10 @@ def get_traffic(
     _admin: User = Depends(get_admin_user),
 ) -> TrafficOut:
     """Return user counts grouped by utm_source, sorted descending."""
+    now = datetime.now(timezone.utc)
+    today = now.date()
+    window_30 = now - timedelta(days=30)
+
     total_users: int = db.query(func.count(User.id)).scalar() or 0
 
     source_expr = func.coalesce(User.utm_source, "direct").label("source")
@@ -1122,9 +1139,65 @@ def get_traffic(
         .all()
     )
 
+    # ---- Anonymous (pre-signup) session metrics ----------------------------
+    anon_sessions_total: int = (
+        db.query(func.count(func.distinct(AnonymousAttempt.session_id))).scalar() or 0
+    )
+
+    anon_30_row = (
+        db.query(
+            func.count(func.distinct(AnonymousAttempt.session_id)).label("sessions"),
+            func.count(AnonymousAttempt.id).label("attempts"),
+            func.sum(case((AnonymousAttempt.is_correct.is_(True), 1), else_=0)).label(
+                "correct"
+            ),
+        )
+        .filter(AnonymousAttempt.attempted_at >= window_30)
+        .one()
+    )
+    anon_sessions_last_30d: int = int(anon_30_row.sessions or 0)
+    anon_attempts_last_30d: int = int(anon_30_row.attempts or 0)
+    anon_correct_last_30d: int = int(anon_30_row.correct or 0)
+
+    anon_avg_attempts_per_session: float | None = (
+        round(anon_attempts_last_30d / anon_sessions_last_30d, 1)
+        if anon_sessions_last_30d
+        else None
+    )
+    anon_correct_rate_pct: float | None = (
+        round(anon_correct_last_30d / anon_attempts_last_30d * 100, 1)
+        if anon_attempts_last_30d
+        else None
+    )
+
+    # Daily distinct anonymous sessions for the last 30 days
+    anon_day_rows = (
+        db.query(
+            func.date(func.timezone("UTC", AnonymousAttempt.attempted_at)).label("day"),
+            func.count(func.distinct(AnonymousAttempt.session_id)).label("sessions"),
+        )
+        .filter(AnonymousAttempt.attempted_at >= window_30)
+        .group_by(func.date(func.timezone("UTC", AnonymousAttempt.attempted_at)))
+        .all()
+    )
+    anon_day_lookup = {r.day: r.sessions for r in anon_day_rows}
+    anon_sessions_by_day = [
+        AnonSessionDay(
+            date=_date_str(today - timedelta(days=29 - i)),
+            sessions=anon_day_lookup.get(today - timedelta(days=29 - i), 0),
+        )
+        for i in range(30)
+    ]
+
     return TrafficOut(
         sources=[TrafficSourceRow(source=r.source, count=r.user_count) for r in rows],
         total_users=total_users,
+        anon_sessions_total=anon_sessions_total,
+        anon_sessions_last_30d=anon_sessions_last_30d,
+        anon_attempts_last_30d=anon_attempts_last_30d,
+        anon_avg_attempts_per_session=anon_avg_attempts_per_session,
+        anon_correct_rate_pct=anon_correct_rate_pct,
+        anon_sessions_by_day=anon_sessions_by_day,
     )
 
 
