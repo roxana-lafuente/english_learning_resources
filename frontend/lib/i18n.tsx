@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 
 export type Lang = "en" | "es";
 
@@ -1590,6 +1591,7 @@ export function LanguageProvider({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+  const { data: session, status } = useSession();
   const langFromPath = pathname.match(/^\/(en|es)(\/|$)/)?.[1] as Lang | undefined;
   const [lang, setLangState] = useState<Lang>(langFromPath ?? "en");
 
@@ -1620,6 +1622,18 @@ export function LanguageProvider({
   function setLang(l: Lang) {
     setLangState(l);
     localStorage.setItem("ui-lang", l);
+    // Persist to backend so the native_language field stays in sync.
+    if (status === "authenticated" && session?.accessToken) {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+      fetch(`${apiUrl}/api/v1/users/me`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${(session as { accessToken?: string }).accessToken ?? ""}`,
+        },
+        body: JSON.stringify({ native_language: l }),
+      }).catch(() => {});
+    }
     // Navigate to the same page with the new locale prefix, stripping any existing one.
     const stripped = pathname.replace(/^\/(en|es)/, "") || "/";
     router.push(`/${l}${stripped}`);
