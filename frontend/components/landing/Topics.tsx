@@ -33,6 +33,15 @@ const TOPIC_ICONS = [
 
 const TOPIC_LEVELS = ["A1 – A2", "A1 – A2", "A1 – A2", "A2", "A2", "A2"];
 
+const TOPIC_HREFS = [
+  "/a1/daily-standup-a1",
+  "/a1/talking-about-code-a1",
+  "/a1/sprint-review-a1",
+  "/signup",
+  "/signup",
+  "/signup",
+];
+
 export default function Topics() {
   const T = useT();
   const items = T.topicsSection.items;
@@ -59,9 +68,10 @@ export default function Topics() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
           {items.map((item, i) => (
-            <div
+            <Link
               key={item.title}
-              className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              href={TOPIC_HREFS[i]}
+              className="block bg-white rounded-2xl border-2 border-[#f8d7cc] p-8 hover:border-[rgb(255,55,1)] hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
               <div className="flex items-center gap-3 mb-2">
                 <div className="[&>div]:mb-0">
@@ -79,7 +89,7 @@ export default function Topics() {
                   {TOPIC_LEVELS[i]}
                 </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
         <p className="text-center text-[17px] text-neutral-500">
