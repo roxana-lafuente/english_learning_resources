@@ -9,7 +9,6 @@ from .base import Base, TimestampMixin, new_uuid
 
 if TYPE_CHECKING:
     from .exercise import Exercise
-    from .progress import UserProgress
     from .topic import Topic
 
 
@@ -34,9 +33,6 @@ class Lesson(Base, TimestampMixin):
     exercises: Mapped[List["Exercise"]] = relationship(
         back_populates="lesson",
         cascade="all, delete-orphan",
-    )
-    user_progress: Mapped[List["UserProgress"]] = relationship(
-        back_populates="lesson", cascade="all, delete-orphan"
     )
 
     __table_args__ = (

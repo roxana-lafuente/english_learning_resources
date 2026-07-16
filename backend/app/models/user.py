@@ -13,7 +13,6 @@ if TYPE_CHECKING:
     from .attempt import Attempt
     from .feedback import Feedback
     from .payment import Payment
-    from .progress import UserProgress
     from .referral import Referral
     from .subscription import Subscription
     from .testimonial import Testimonial
@@ -135,9 +134,6 @@ class User(Base, TimestampMixin):
         back_populates="user", cascade="all, delete-orphan"
     )
     payments: Mapped[List["Payment"]] = relationship(
-        back_populates="user", cascade="all, delete-orphan"
-    )
-    progress: Mapped[List["UserProgress"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
     attempts: Mapped[List["Attempt"]] = relationship(

@@ -17,7 +17,6 @@ from .testimonial import Testimonial
 from .exercise import Exercise, ExerciseType
 from .lesson import Lesson
 from .payment import Payment, PaymentStatus
-from .progress import UserProgress
 from .subscription import Subscription, SubscriptionStatusEnum
 from .topic import Topic
 from .translation import Translation, TranslationField, TranslationLanguage
@@ -41,7 +40,6 @@ __all__ = [
     "Translation",
     "TranslationLanguage",
     "TranslationField",
-    "UserProgress",
     "AnonymousAttempt",
     "Experiment",
     "ExperimentVariant",
