@@ -9,7 +9,6 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.dependencies.auth import get_current_user, get_optional_user
-from app.models.activity import PracticeEvent
 from app.models.attempt import Attempt
 from app.models.exercise import Exercise, ExerciseType
 from app.models.lesson import Lesson
@@ -260,7 +259,6 @@ def submit_answer(
         attempted_at=now,
     )
     db.add(attempt)
-    db.add(PracticeEvent(user_id=current_user.id, practiced_at=now))
     if is_first_attempt:
         _maybe_reward_referral(current_user, db)
     award_exercise(current_user, db)

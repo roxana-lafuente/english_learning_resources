@@ -1,4 +1,4 @@
-"""Login and practice event history tables for retention analytics."""
+"""Login event history table for retention analytics."""
 
 import uuid
 from datetime import datetime
@@ -28,25 +28,4 @@ class LoginEvent(Base):
     __table_args__ = (
         Index("ix_login_events_user_id", "user_id"),
         Index("ix_login_events_logged_in_at", "logged_in_at"),
-    )
-
-
-class PracticeEvent(Base):
-    __tablename__ = "practice_events"
-
-    id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), primary_key=True, default=new_uuid
-    )
-    user_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True),
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
-    )
-    practiced_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False
-    )
-
-    __table_args__ = (
-        Index("ix_practice_events_user_id", "user_id"),
-        Index("ix_practice_events_practiced_at", "practiced_at"),
     )

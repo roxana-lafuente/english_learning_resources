@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.dependencies.auth import get_admin_user
-from app.models.activity import LoginEvent, PracticeEvent
+from app.models.activity import LoginEvent
 from app.models.attempt import Attempt
 from app.models.exercise import Exercise
 from app.models.experiment import (
@@ -222,7 +222,7 @@ def get_analytics(
 
     # ---- Retention helper --------------------------------------------------
     # "Active" = logged in OR practiced within the retention window.
-    # Union of login_events + practice_events + attempts (for historical data).
+    # Union of login_events + attempts.
     def _retained_count(
         cohort_start: datetime, cohort_end: datetime, since: datetime
     ) -> int:
@@ -230,11 +230,8 @@ def get_analytics(
         login_ids = sa_select(LoginEvent.user_id).where(
             LoginEvent.logged_in_at >= since
         )
-        practice_ids = sa_select(PracticeEvent.user_id).where(
-            PracticeEvent.practiced_at >= since
-        )
         attempt_ids = sa_select(Attempt.user_id).where(Attempt.attempted_at >= since)
-        active_ids = union(login_ids, practice_ids, attempt_ids).subquery()
+        active_ids = union(login_ids, attempt_ids).subquery()
 
         return (
             db.query(func.count(func.distinct(User.id)))
