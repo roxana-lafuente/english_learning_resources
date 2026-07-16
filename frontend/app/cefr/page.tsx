@@ -4,14 +4,14 @@ import type { Metadata } from "next";
 
 const META = {
   en: {
-    title: "What is CEFR? English levels A1 to C2 for developers",
+    title: "CEFR Levels for Software Developers Explained: A1 to C2",
     description:
-      "CEFR (Common European Framework of Reference for Languages) is the international standard for measuring language ability. Every lesson in Lingua-e is mapped to a level, so you always know where you stand and what to work on next.",
+      "CEFR is the international standard for measuring English ability. Learn what A1 to C2 means in practice, what you can do at each level, and which level you need to work in English as a software developer.",
   },
   es: {
-    title: "Niveles CEFR",
+    title: "Niveles CEFR para desarrolladores explicados: de A1 a C2",
     description:
-      "El CEFR (Marco Común Europeo de Referencia para las Lenguas) es el estándar internacional para medir el nivel de idioma. Cada lección en Lingua-e está mapeada a un nivel, para que siempre sepas dónde estás y en qué trabajar a continuación.",
+      "El CEFR es el estándar internacional para medir el nivel de inglés. Descubre qué significa cada nivel de A1 a C2, qué puedes hacer en cada uno y qué nivel necesitas para trabajar en inglés como desarrollador.",
   },
 };
 
