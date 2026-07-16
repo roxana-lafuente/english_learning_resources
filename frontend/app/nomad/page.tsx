@@ -140,6 +140,22 @@ type CompletionData = {
   topics: TopicCompletionRow[];
 };
 
+type ReferralWeekRow = { week: string; count: number };
+type TopReferrerRow = {
+  email: string;
+  referral_count: number;
+  rewarded_count: number;
+};
+type ReferralData = {
+  total_referrers: number;
+  total_referrals: number;
+  referral_rate_pct: number;
+  rewarded_count: number;
+  reward_redemption_rate_pct: number;
+  referrals_by_week: ReferralWeekRow[];
+  top_referrers: TopReferrerRow[];
+};
+
 type AnalyticsData = {
   generated_at: string;
   total_users: number;
@@ -1044,7 +1060,7 @@ export default function AdminAnalyticsPage() {
   const router = useRouter();
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-  const [activeTab, setActiveTab] = useState<"traffic" | "usage" | "conversion" | "actions" | "churn" | "content" | "feedback" | "experiments">("traffic");
+  const [activeTab, setActiveTab] = useState<"traffic" | "usage" | "conversion" | "actions" | "churn" | "content" | "feedback" | "experiments" | "referral">("traffic");
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -1064,6 +1080,8 @@ export default function AdminAnalyticsPage() {
   const [trafficError, setTrafficError] = useState(false);
   const [completionData, setCompletionData] = useState<CompletionData | null>(null);
   const [completionLoading, setCompletionLoading] = useState(false);
+  const [referralData, setReferralData] = useState<ReferralData | null>(null);
+  const [referralLoading, setReferralLoading] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [creatingExperiment, setCreatingExperiment] = useState(false);
   const [createName, setCreateName] = useState("");
@@ -1235,6 +1253,22 @@ export default function AdminAnalyticsPage() {
       .finally(() => setCompletionLoading(false));
   }, [status, session, apiUrl, activeTab, completionData, completionLoading]);
 
+  useEffect(() => {
+    if (status !== "authenticated" || activeTab !== "referral" || referralData || referralLoading) return;
+    setReferralLoading(true);
+    async function fetchReferral() {
+      try {
+        const res = await fetch(`${apiUrl}/api/v1/admin/referral`, {
+          headers: { Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}` },
+        });
+        if (res.ok) setReferralData(await res.json());
+      } finally {
+        setReferralLoading(false);
+      }
+    }
+    fetchReferral();
+  }, [status, session, apiUrl, activeTab, referralData, referralLoading]);
+
   if (status === "loading" || (status === "authenticated" && loading)) {
     return (
       <div className="min-h-screen bg-[#f8f5f0] flex items-center justify-center">
@@ -1282,6 +1316,7 @@ export default function AdminAnalyticsPage() {
     { id: "usage", label: "Lingua-e usage" },
     { id: "content", label: "Content" },
     { id: "churn", label: "Churn" },
+    { id: "referral", label: "Referral" },
     { id: "actions", label: "Actions" },
     { id: "feedback", label: "Feedback" },
     { id: "experiments", label: "A/B Tests" },
@@ -1957,6 +1992,96 @@ export default function AdminAnalyticsPage() {
               </div>
             )}
           </section>
+        )}
+
+        {/* Tab: Referral */}
+        {activeTab === "referral" && (
+          <div className="flex flex-col gap-8">
+            {referralLoading && (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
+              </div>
+            )}
+            {referralData && (
+              <>
+                {/* Summary stat cards */}
+                <section>
+                  <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Overview</h2>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <StatCard label="Total referrals" value={referralData.total_referrals} />
+                    <StatCard label="Referring users" value={referralData.total_referrers} />
+                    <StatCard
+                      label="Referral rate"
+                      value={`${referralData.referral_rate_pct}%`}
+                      sub="of all users"
+                      health={referralData.referral_rate_pct >= 10 ? "green" : referralData.referral_rate_pct >= 3 ? "orange" : "red"}
+                    />
+                    <StatCard
+                      label="Reward redemption"
+                      value={`${referralData.reward_redemption_rate_pct}%`}
+                      sub={`${referralData.rewarded_count} rewards earned`}
+                      health={referralData.reward_redemption_rate_pct >= 50 ? "green" : referralData.reward_redemption_rate_pct >= 20 ? "orange" : "red"}
+                    />
+                  </div>
+                </section>
+
+                {/* Referrals per week */}
+                <section>
+                  <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Referrals per week (last 8 weeks)</h2>
+                  <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-5">
+                    {referralData.referrals_by_week.length === 0 ? (
+                      <p className="text-sm text-gray-400">No referrals yet.</p>
+                    ) : (
+                      <div className="flex flex-col gap-2">
+                        {referralData.referrals_by_week.map((row) => {
+                          const max = Math.max(...referralData.referrals_by_week.map((r) => r.count), 1);
+                          const pct = (row.count / max) * 100;
+                          return (
+                            <div key={row.week} className="flex items-center gap-3">
+                              <span className="text-xs text-gray-400 w-16 shrink-0">{row.week}</span>
+                              <div className="flex-1 bg-[#f8d7cc] rounded-full h-2">
+                                <div className="bg-[rgb(255,55,1)] h-2 rounded-full" style={{ width: `${pct}%` }} />
+                              </div>
+                              <span className="text-xs tabular-nums text-gray-600 w-6 text-right">{row.count}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </section>
+
+                {/* Top referrers */}
+                <section>
+                  <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Top referrers</h2>
+                  <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] overflow-hidden">
+                    {referralData.top_referrers.length === 0 ? (
+                      <p className="text-sm text-gray-400 p-5">No referrals yet.</p>
+                    ) : (
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="border-b border-[#f8d7cc]">
+                            <th className="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase tracking-wide">User</th>
+                            <th className="text-right py-3 px-4 text-xs font-semibold text-gray-400 uppercase tracking-wide">Referrals</th>
+                            <th className="text-right py-3 px-4 text-xs font-semibold text-gray-400 uppercase tracking-wide">Rewards earned</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {referralData.top_referrers.map((r, i) => (
+                            <tr key={r.email} className={i % 2 === 0 ? "bg-white" : "bg-[#fdf8f6]"}>
+                              <td className="py-2 px-4 text-gray-700">{r.email}</td>
+                              <td className="py-2 px-4 text-right tabular-nums font-semibold text-gray-800">{r.referral_count}</td>
+                              <td className="py-2 px-4 text-right tabular-nums text-gray-600">{r.rewarded_count}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                  </div>
+                </section>
+              </>
+            )}
+          </div>
         )}
 
         {/* Tab: Actions */}

@@ -31,6 +31,7 @@ from app.models.experiment import (
 )
 from app.models.feedback import Feedback
 from app.models.lesson import Lesson
+from app.models.referral import Referral
 from app.models.payment import Payment, PaymentStatus
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.testimonial import Testimonial
@@ -1150,6 +1151,27 @@ class CompletionOut(BaseModel):
     topics: list[TopicCompletionRow]
 
 
+class ReferralWeekRow(BaseModel):
+    week: str  # "YYYY-WW" ISO week label
+    count: int
+
+
+class TopReferrerRow(BaseModel):
+    email: str
+    referral_count: int
+    rewarded_count: int
+
+
+class ReferralOut(BaseModel):
+    total_referrers: int
+    total_referrals: int
+    referral_rate_pct: float  # total_referrers / total_users * 100, 1dp
+    rewarded_count: int
+    reward_redemption_rate_pct: float  # rewarded / total_referrals * 100, 1dp
+    referrals_by_week: list[ReferralWeekRow]  # last 8 calendar weeks, ascending
+    top_referrers: list[TopReferrerRow]  # top 10 by referral_count
+
+
 @router.get("/completion", response_model=CompletionOut)
 def get_completion(
     db: Session = Depends(get_db),
@@ -1295,4 +1317,90 @@ def get_completion(
         overall_completed=overall_completed,
         overall_completion_pct=overall_completion_pct,
         topics=topics,
+    )
+
+
+@router.get("/referral", response_model=ReferralOut)
+def get_referral(
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> ReferralOut:
+    """Return referral programme metrics."""
+    now = datetime.now(tz=timezone.utc)
+
+    total_users: int = db.query(func.count(User.id)).scalar() or 0
+    total_referrals: int = db.query(func.count(Referral.id)).scalar() or 0
+    total_referrers: int = (
+        db.query(func.count(func.distinct(Referral.referrer_id))).scalar() or 0
+    )
+    rewarded_count: int = (
+        db.query(func.count(Referral.id))
+        .filter(Referral.rewarded_at.isnot(None))
+        .scalar()
+        or 0
+    )
+
+    referral_rate_pct = (
+        round(total_referrers / total_users * 100, 1) if total_users else 0.0
+    )
+    reward_redemption_rate_pct = (
+        round(rewarded_count / total_referrals * 100, 1) if total_referrals else 0.0
+    )
+
+    # Referrals per ISO week — last 8 calendar weeks
+    cutoff = now - timedelta(weeks=8)
+    week_rows = (
+        db.query(
+            func.to_char(Referral.created_at, "IYYY-IW").label("week"),
+            func.count(Referral.id).label("count"),
+        )
+        .filter(Referral.created_at >= cutoff)
+        .group_by(func.to_char(Referral.created_at, "IYYY-IW"))
+        .order_by(func.to_char(Referral.created_at, "IYYY-IW"))
+        .all()
+    )
+    week_lookup = {r.week: r.count for r in week_rows}
+
+    # Build the last 8 ISO weeks in ascending order, filling gaps with 0.
+    referrals_by_week: list[ReferralWeekRow] = []
+    for weeks_ago in range(7, -1, -1):
+        week_dt = now - timedelta(weeks=weeks_ago)
+        iso_year, iso_week, _ = week_dt.isocalendar()
+        label = f"{iso_year}-{iso_week:02d}"
+        referrals_by_week.append(
+            ReferralWeekRow(week=label, count=week_lookup.get(label, 0))
+        )
+
+    # Top 10 referrers by referral count
+    top_rows = (
+        db.query(
+            User.email.label("email"),
+            func.count(Referral.id).label("referral_count"),
+            func.sum(case((Referral.rewarded_at.isnot(None), 1), else_=0)).label(
+                "rewarded_count"
+            ),
+        )
+        .join(User, Referral.referrer_id == User.id)
+        .group_by(User.email)
+        .order_by(func.count(Referral.id).desc())
+        .limit(10)
+        .all()
+    )
+    top_referrers = [
+        TopReferrerRow(
+            email=r.email,
+            referral_count=r.referral_count,
+            rewarded_count=int(r.rewarded_count or 0),
+        )
+        for r in top_rows
+    ]
+
+    return ReferralOut(
+        total_referrers=total_referrers,
+        total_referrals=total_referrals,
+        referral_rate_pct=referral_rate_pct,
+        rewarded_count=rewarded_count,
+        reward_redemption_rate_pct=reward_redemption_rate_pct,
+        referrals_by_week=referrals_by_week,
+        top_referrers=top_referrers,
     )
