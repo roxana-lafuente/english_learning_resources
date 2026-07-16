@@ -295,6 +295,10 @@ const en = {
       "How to Ace a Technical Interview in English: Scripts for Every Stage",
     entrevistasTecnicasDescription:
       "Exact phrases for introducing yourself, thinking out loud while coding, asking for clarification, handling questions you do not know, and negotiating salary. For Spanish-speaking developers.",
+    inglesTecnicoProgramadoresTitle:
+      "Technical English for Programmers: Error Messages, API Docs, Code Comments, and Jargon",
+    inglesTecnicoProgramadoresDescription:
+      "A practical vocabulary guide for Spanish-speaking developers who read error messages, API documentation, and code comments in English every day. Includes a 16-term jargon glossary.",
     ctaHeading: "Ready to practice your English at work?",
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
@@ -1080,6 +1084,10 @@ const es: Translations = {
       "Cómo superar una entrevista técnica en inglés: guiones para cada etapa",
     entrevistasTecnicasDescription:
       "Frases exactas para presentarte, pensar en voz alta mientras programas, pedir aclaraciones, manejar preguntas que no sabes responder y negociar el salario. Para developers hispanohablantes.",
+    inglesTecnicoProgramadoresTitle:
+      "Inglés Técnico para Programadores: Mensajes de Error, Docs de APIs, Comentarios y Jerga",
+    inglesTecnicoProgramadoresDescription:
+      "Guía práctica de vocabulario para developers hispanohablantes que leen mensajes de error, documentación de APIs y comentarios de código en inglés todos los días. Incluye un glosario de 16 términos de jerga.",
     ctaHeading: "¿Listo para practicar tu inglés en el trabajo?",
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",

@@ -155,3 +155,14 @@ Previously the lazy-sync guard in `get_current_user` was gated on `if user.subsc
 
 ### [EDGE CASE] PAST_DUE + valid TRIAL → user gets TRIAL instead of FREE
 If a user somehow has both a PAST_DUE subscription and a still-valid TRIAL subscription, `sync_access_level` will grant TRIAL access (because PAST_DUE is not in the PAID query filter, and the TRIAL query succeeds). This combination cannot occur in the normal payment flow — a user who subscribed would not have an active TRIAL row — but a manual data fix or future feature could create it. Fix: add PAST_DUE to a short-circuit that forces FREE, or document the invariant that TRIAL rows must be cleaned up on first payment.
+
+## From: ingles-tecnico-para-programadores — review findings (2026-07-16)
+
+### [SEO] No twitter card metadata in article page.tsx files
+No `twitter` key in `generateMetadata()` in any blog article `page.tsx`. Pre-existing pattern across the codebase — not introduced by this change. If Twitter/X link previews are important, add `twitter: { card: "summary_large_image", ... }` to all article pages in a single pass.
+
+### [SEO] Missing `faqSchema` and `speakable` structured data on new article
+`ingles-tecnico-para-programadores/page.tsx` lacks the `faqSchema` JSON-LD block and `speakable` property in `articleSchema` that some other articles include. Pre-existing inconsistency across articles — worth standardizing in a dedicated SEO schema audit pass.
+
+### [SEO] Inconsistent URL domain in JSON-LD structured data (lingua-e.com vs www.lingua-e.com)
+`generateMetadata()` uses `https://www.lingua-e.com/...` for canonical/alternates but JSON-LD schemas use `https://lingua-e.com/...` (no www). Pre-existing across all articles. Fix: standardize all structured data URLs to `https://www.lingua-e.com/` in a single audit pass.

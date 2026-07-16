@@ -359,6 +359,7 @@ export const content = {
     ],
     seeAlsoTitle: "Related Articles",
     seeAlsoLinks: [
+      { href: "/ingles-tecnico-para-programadores", label: "Technical English for Programmers: Error Messages, API Docs, Code Comments, and Jargon" },
       { href: "/ingles-para-el-standup", label: "Standup English Survival Guide: What to Say and How to Handle Moments When You Do Not Understand" },
       { href: "/standup-phrases", label: "50 English Phrases for Your Daily Standup" },
       { href: "/one-on-one-en-ingles", label: "How to Talk to Your Manager in English in 1-on-1s" },
@@ -720,6 +721,7 @@ export const content = {
     ],
     seeAlsoTitle: "Artículos relacionados",
     seeAlsoLinks: [
+      { href: "/ingles-tecnico-para-programadores", label: "Inglés Técnico para Programadores: Mensajes de Error, Docs de APIs, Comentarios y Jerga" },
       { href: "/ingles-para-el-standup", label: "Guía de supervivencia para el standup en inglés: qué decir y cómo salir del paso" },
       { href: "/standup-phrases", label: "50 frases en inglés para tu daily standup" },
       { href: "/one-on-one-en-ingles", label: "Cómo hablar con tu manager en inglés en las 1-1" },
