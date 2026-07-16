@@ -1,5 +1,18 @@
 import "@testing-library/jest-dom";
 
+// LanguageProvider calls useSession() to sync language preferences for
+// authenticated users. Tests that don't care about auth shouldn't need to
+// wrap every render in <SessionProvider />. This default mock returns an
+// unauthenticated session; individual test files can override via vi.mock().
+vi.mock("next-auth/react", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("next-auth/react")>();
+  return {
+    ...actual,
+    useSession: vi.fn(() => ({ data: null, status: "unauthenticated" })),
+    SessionProvider: ({ children }: { children: React.ReactNode }) => children,
+  };
+});
+
 // jsdom in this environment doesn't expose a working localStorage — provide one.
 const localStorageStore: Record<string, string> = {};
 const localStorageMock: Storage = {
