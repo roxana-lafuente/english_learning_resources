@@ -147,7 +147,6 @@ def login(request: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse
         )
     expire_trials(db)
     now = datetime.now(timezone.utc)
-    user.last_login_date = now
     db.add(LoginEvent(user_id=user.id, logged_in_at=now))
     db.commit()
     db.refresh(user)
@@ -211,7 +210,6 @@ def oauth_signin(
 
     expire_trials(db)
     now = datetime.now(timezone.utc)
-    user.last_login_date = now
     db.add(LoginEvent(user_id=user.id, logged_in_at=now))
     db.commit()
     db.refresh(user)

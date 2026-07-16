@@ -243,19 +243,6 @@ class TestLogin:
         )
         assert response.status_code == 401
 
-    def test_login_updates_last_login_date(
-        self, auth_client: TestClient, auth_db: Session
-    ) -> None:
-        user = _create_user(auth_db, "dates@example.com", password="pass")
-        assert user.last_login_date is None
-
-        auth_client.post(
-            "/api/v1/auth/login",
-            json={"email": "dates@example.com", "password": "pass"},
-        )
-        auth_db.refresh(user)
-        assert user.last_login_date is not None
-
 
 # ---------------------------------------------------------------------------
 # POST /api/v1/auth/oauth-signin
