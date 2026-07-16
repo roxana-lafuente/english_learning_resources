@@ -1086,3 +1086,40 @@ def delete_experiment(
         )
     db.delete(experiment)
     db.commit()
+
+
+# ---------------------------------------------------------------------------
+# Traffic
+# ---------------------------------------------------------------------------
+
+
+class TrafficSourceRow(BaseModel):
+    source: str
+    count: int
+
+
+class TrafficOut(BaseModel):
+    sources: list[TrafficSourceRow]
+    total_users: int
+
+
+@router.get("/traffic", response_model=TrafficOut)
+def get_traffic(
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> TrafficOut:
+    """Return user counts grouped by utm_source, sorted descending."""
+    total_users: int = db.query(func.count(User.id)).scalar() or 0
+
+    source_expr = func.coalesce(User.utm_source, "direct").label("source")
+    rows = (
+        db.query(source_expr, func.count(User.id).label("user_count"))
+        .group_by(source_expr)
+        .order_by(func.count(User.id).desc())
+        .all()
+    )
+
+    return TrafficOut(
+        sources=[TrafficSourceRow(source=r.source, count=r.user_count) for r in rows],
+        total_users=total_users,
+    )

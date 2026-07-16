@@ -120,6 +120,9 @@ type ChurnData = {
   at_risk_users: AtRiskUser[];
 };
 
+type TrafficSourceRow = { source: string; count: number };
+type TrafficData = { sources: TrafficSourceRow[]; total_users: number };
+
 type AnalyticsData = {
   generated_at: string;
   total_users: number;
@@ -1024,7 +1027,7 @@ export default function AdminAnalyticsPage() {
   const router = useRouter();
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-  const [activeTab, setActiveTab] = useState<"usage" | "conversion" | "actions" | "churn" | "content" | "feedback" | "experiments">("usage");
+  const [activeTab, setActiveTab] = useState<"traffic" | "usage" | "conversion" | "actions" | "churn" | "content" | "feedback" | "experiments">("traffic");
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -1039,6 +1042,9 @@ export default function AdminAnalyticsPage() {
   const [userFeedbackLoading, setUserFeedbackLoading] = useState(false);
   const [experiments, setExperiments] = useState<ExperimentItem[] | null>(null);
   const [experimentsLoading, setExperimentsLoading] = useState(false);
+  const [trafficData, setTrafficData] = useState<TrafficData | null>(null);
+  const [trafficLoading, setTrafficLoading] = useState(false);
+  const [trafficError, setTrafficError] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [creatingExperiment, setCreatingExperiment] = useState(false);
   const [createName, setCreateName] = useState("");
@@ -1186,6 +1192,18 @@ export default function AdminAnalyticsPage() {
       .finally(() => setExperimentsLoading(false));
   }, [status, session, apiUrl, activeTab, experiments, experimentsLoading]);
 
+  useEffect(() => {
+    if (status !== "authenticated" || activeTab !== "traffic" || trafficData || trafficLoading || trafficError) return;
+    setTrafficLoading(true);
+    fetch(`${apiUrl}/api/v1/admin/traffic`, {
+      headers: { Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}` },
+    })
+      .then((r) => { if (!r.ok) throw new Error("fetch failed"); return r.json(); })
+      .then(setTrafficData)
+      .catch(() => setTrafficError(true))
+      .finally(() => setTrafficLoading(false));
+  }, [status, session, apiUrl, activeTab, trafficData, trafficLoading, trafficError]);
+
   if (status === "loading" || (status === "authenticated" && loading)) {
     return (
       <div className="min-h-screen bg-[#f8f5f0] flex items-center justify-center">
@@ -1228,6 +1246,7 @@ export default function AdminAnalyticsPage() {
   const mauTotalPct = pct(data.mau, data.total_users);
 
   const TABS = [
+    { id: "traffic", label: "Traffic" },
     { id: "usage", label: "Lingua-e usage" },
     { id: "conversion", label: "Conversion" },
     { id: "churn", label: "Churn" },
@@ -1263,6 +1282,44 @@ export default function AdminAnalyticsPage() {
             </button>
           ))}
         </div>
+
+        {/* Tab: Traffic */}
+        {activeTab === "traffic" && (
+          <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+            <h2 className="text-lg font-bold text-gray-900 mb-1">Traffic sources</h2>
+            <p className="text-sm text-gray-400 mb-6">How users found Lingua-e, based on utm_source at signup.</p>
+            {trafficLoading ? (
+              <div className="flex justify-center py-12">
+                <div className="w-6 h-6 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
+              </div>
+            ) : !trafficData || trafficData.sources.length === 0 ? (
+              <p className="text-gray-400 text-center py-12">No data yet.</p>
+            ) : (
+              <div className="space-y-3">
+                {trafficData.sources.map((row) => {
+                  const pctVal = trafficData.total_users > 0 ? (row.count / trafficData.total_users) * 100 : 0;
+                  return (
+                    <div key={row.source}>
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-sm font-medium text-gray-700 capitalize">{row.source}</span>
+                        <span className="text-sm tabular-nums text-gray-500">
+                          {row.count} <span className="text-gray-300">·</span> {pctVal.toFixed(1)}%
+                        </span>
+                      </div>
+                      <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-[rgb(255,55,1)] rounded-full"
+                          style={{ width: `${pctVal}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+                <p className="text-xs text-gray-400 pt-2">{trafficData.total_users} total users</p>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Tab: Lingua-e usage */}
         {activeTab === "usage" && (
