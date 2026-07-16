@@ -12,11 +12,12 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field, field_validator, model_validator
-from sqlalchemy import case, exc as sa_exc, extract, func
+from sqlalchemy import case, exc as sa_exc, extract, func, select as sa_select, union
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.dependencies.auth import get_admin_user
+from app.models.activity import LoginEvent, PracticeEvent
 from app.models.attempt import Attempt
 from app.models.exercise import Exercise
 from app.models.experiment import (
@@ -211,9 +212,36 @@ def get_analytics(
         db.query(func.count(User.id)).filter(User.created_at >= window_30).scalar() or 0
     )
 
+    # ---- Retention helper --------------------------------------------------
+    # "Active" = logged in OR practiced within the retention window.
+    # Union of login_events + practice_events + attempts (for historical data).
+    def _retained_count(
+        cohort_start: datetime, cohort_end: datetime, since: datetime
+    ) -> int:
+        """Count users from cohort who were active (login or practice) since `since`."""
+        login_ids = sa_select(LoginEvent.user_id).where(
+            LoginEvent.logged_in_at >= since
+        )
+        practice_ids = sa_select(PracticeEvent.user_id).where(
+            PracticeEvent.practiced_at >= since
+        )
+        attempt_ids = sa_select(Attempt.user_id).where(Attempt.attempted_at >= since)
+        active_ids = union(login_ids, practice_ids, attempt_ids).subquery()
+
+        return (
+            db.query(func.count(func.distinct(User.id)))
+            .filter(
+                User.created_at >= cohort_start,
+                User.created_at < cohort_end,
+                User.id.in_(sa_select(active_ids.c.user_id)),
+            )
+            .scalar()
+            or 0
+        )
+
     # ---- D7 retention ------------------------------------------------------
     # Cohort: users who signed up 14–7 days ago.
-    # Retained: those who also made an attempt in the last 7 days.
+    # Retained: those who logged in or practiced in the last 7 days.
     cohort_start = now - timedelta(days=14)
     cohort_end = now - timedelta(days=7)
     cohort_size: int = (
@@ -222,24 +250,12 @@ def get_analytics(
         .scalar()
         or 0
     )
-    retained: int = 0
-    if cohort_size > 0:
-        retained = (
-            db.query(func.count(func.distinct(Attempt.user_id)))
-            .join(User, User.id == Attempt.user_id)
-            .filter(
-                User.created_at >= cohort_start,
-                User.created_at < cohort_end,
-                Attempt.attempted_at >= window_7,
-            )
-            .scalar()
-            or 0
-        )
+    retained = _retained_count(cohort_start, cohort_end, window_7) if cohort_size else 0
     d7_retention_pct = round(retained / cohort_size * 100, 1) if cohort_size else 0.0
 
     # ---- D14 retention -----------------------------------------------------
     # Cohort: users who signed up 28–14 days ago.
-    # Retained: those who also made an attempt in the last 14 days.
+    # Retained: those who logged in or practiced in the last 14 days.
     window_14 = now - timedelta(days=14)
     cohort14_start = now - timedelta(days=28)
     cohort14_size: int = (
@@ -248,26 +264,16 @@ def get_analytics(
         .scalar()
         or 0
     )
-    retained14: int = 0
-    if cohort14_size > 0:
-        retained14 = (
-            db.query(func.count(func.distinct(Attempt.user_id)))
-            .join(User, User.id == Attempt.user_id)
-            .filter(
-                User.created_at >= cohort14_start,
-                User.created_at < window_14,
-                Attempt.attempted_at >= window_14,
-            )
-            .scalar()
-            or 0
-        )
+    retained14 = (
+        _retained_count(cohort14_start, window_14, window_14) if cohort14_size else 0
+    )
     d14_retention_pct = (
         round(retained14 / cohort14_size * 100, 1) if cohort14_size else 0.0
     )
 
     # ---- D21 retention -----------------------------------------------------
     # Cohort: users who signed up 42–21 days ago.
-    # Retained: those who also made an attempt in the last 21 days.
+    # Retained: those who logged in or practiced in the last 21 days.
     window_21 = now - timedelta(days=21)
     cohort21_start = now - timedelta(days=42)
     cohort21_size: int = (
@@ -276,19 +282,9 @@ def get_analytics(
         .scalar()
         or 0
     )
-    retained21: int = 0
-    if cohort21_size > 0:
-        retained21 = (
-            db.query(func.count(func.distinct(Attempt.user_id)))
-            .join(User, User.id == Attempt.user_id)
-            .filter(
-                User.created_at >= cohort21_start,
-                User.created_at < window_21,
-                Attempt.attempted_at >= window_21,
-            )
-            .scalar()
-            or 0
-        )
+    retained21 = (
+        _retained_count(cohort21_start, window_21, window_21) if cohort21_size else 0
+    )
     d21_retention_pct = (
         round(retained21 / cohort21_size * 100, 1) if cohort21_size else 0.0
     )

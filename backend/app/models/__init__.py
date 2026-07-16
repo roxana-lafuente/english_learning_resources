@@ -1,3 +1,4 @@
+from .activity import LoginEvent, PracticeEvent
 from .anonymous_attempt import AnonymousAttempt
 from .experiment import (
     Experiment,
@@ -53,4 +54,6 @@ __all__ = [
     "Referral",
     "SiteStat",
     "Testimonial",
+    "LoginEvent",
+    "PracticeEvent",
 ]

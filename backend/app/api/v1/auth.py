@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app import config
 from app.database import get_db
 from app.dependencies.auth import get_current_user
+from app.models.activity import LoginEvent
 from app.models.referral import Referral
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.user import OAuthProvider, SubscriptionStatus, User
@@ -144,7 +145,9 @@ def login(request: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse
             detail="Invalid credentials",
         )
     expire_trials(db)
-    user.last_login_date = datetime.now(timezone.utc)
+    now = datetime.now(timezone.utc)
+    user.last_login_date = now
+    db.add(LoginEvent(user_id=user.id, logged_in_at=now))
     db.commit()
     db.refresh(user)
     token = create_access_token({"sub": str(user.id)})
@@ -206,7 +209,9 @@ def oauth_signin(
         user.name = request.name
 
     expire_trials(db)
-    user.last_login_date = datetime.now(timezone.utc)
+    now = datetime.now(timezone.utc)
+    user.last_login_date = now
+    db.add(LoginEvent(user_id=user.id, logged_in_at=now))
     db.commit()
     db.refresh(user)
     token = create_access_token({"sub": str(user.id)})
