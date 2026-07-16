@@ -123,6 +123,23 @@ type ChurnData = {
 type TrafficSourceRow = { source: string; count: number };
 type TrafficData = { sources: TrafficSourceRow[]; total_users: number };
 
+type TopicCompletionRow = {
+  topic_title: string;
+  level: string | null;
+  is_premium: boolean;
+  lessons_total: number;
+  lessons_started: number;
+  lessons_completed: number;
+  completion_pct: number;
+  avg_score: number | null;
+};
+type CompletionData = {
+  overall_started: number;
+  overall_completed: number;
+  overall_completion_pct: number;
+  topics: TopicCompletionRow[];
+};
+
 type AnalyticsData = {
   generated_at: string;
   total_users: number;
@@ -1045,6 +1062,8 @@ export default function AdminAnalyticsPage() {
   const [trafficData, setTrafficData] = useState<TrafficData | null>(null);
   const [trafficLoading, setTrafficLoading] = useState(false);
   const [trafficError, setTrafficError] = useState(false);
+  const [completionData, setCompletionData] = useState<CompletionData | null>(null);
+  const [completionLoading, setCompletionLoading] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [creatingExperiment, setCreatingExperiment] = useState(false);
   const [createName, setCreateName] = useState("");
@@ -1203,6 +1222,18 @@ export default function AdminAnalyticsPage() {
       .catch(() => setTrafficError(true))
       .finally(() => setTrafficLoading(false));
   }, [status, session, apiUrl, activeTab, trafficData, trafficLoading, trafficError]);
+
+  useEffect(() => {
+    if (status !== "authenticated" || activeTab !== "content" || completionData || completionLoading) return;
+    setCompletionLoading(true);
+    fetch(`${apiUrl}/api/v1/admin/completion`, {
+      headers: { Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}` },
+    })
+      .then((r) => { if (!r.ok) throw new Error("fetch failed"); return r.json(); })
+      .then(setCompletionData)
+      .catch(() => {})
+      .finally(() => setCompletionLoading(false));
+  }, [status, session, apiUrl, activeTab, completionData, completionLoading]);
 
   if (status === "loading" || (status === "authenticated" && loading)) {
     return (
@@ -1724,6 +1755,83 @@ export default function AdminAnalyticsPage() {
         {/* Tab: Content */}
         {activeTab === "content" && (
           <div className="flex flex-col gap-8">
+            {/* Lesson / topic completion */}
+            <section>
+              <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                Lesson completion
+              </h2>
+              {completionLoading && (
+                <div className="flex items-center justify-center py-10">
+                  <div className="w-6 h-6 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
+                </div>
+              )}
+              {completionData && (
+                <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+                  {/* Overall summary */}
+                  <div className="flex items-center gap-6 mb-6 pb-4 border-b border-gray-100">
+                    <div>
+                      <p className="text-3xl font-bold text-[rgb(255,55,1)]">{completionData.overall_completion_pct}%</p>
+                      <p className="text-xs text-gray-400 mt-0.5">Overall completion rate</p>
+                    </div>
+                    <div className="text-sm text-gray-500">
+                      <span className="font-semibold text-gray-700">{completionData.overall_completed}</span> lessons completed out of{" "}
+                      <span className="font-semibold text-gray-700">{completionData.overall_started}</span> started
+                    </div>
+                  </div>
+                  {/* Per-topic table */}
+                  {completionData.topics.length === 0 ? (
+                    <p className="text-sm text-gray-400">No lesson progress recorded yet.</p>
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="text-left text-xs text-gray-400 uppercase tracking-wide border-b border-gray-100">
+                            <th className="pb-2 pr-4 font-medium">Topic</th>
+                            <th className="pb-2 pr-4 font-medium text-center">Level</th>
+                            <th className="pb-2 pr-4 font-medium text-right">Lessons</th>
+                            <th className="pb-2 pr-4 font-medium text-right">Started</th>
+                            <th className="pb-2 pr-4 font-medium text-right">Completed</th>
+                            <th className="pb-2 pr-4 font-medium text-right">Rate</th>
+                            <th className="pb-2 font-medium text-right">Avg score</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-gray-50">
+                          {completionData.topics.map((row) => (
+                            <tr key={row.topic_title} className="hover:bg-gray-50">
+                              <td className="py-2 pr-4 font-medium text-gray-800">
+                                {row.topic_title}
+                                {row.is_premium && (
+                                  <span className="ml-2 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700">PRO</span>
+                                )}
+                              </td>
+                              <td className="py-2 pr-4 text-center">
+                                {row.level ? (
+                                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#f8d7cc] text-[rgb(255,55,1)]">{row.level}</span>
+                                ) : (
+                                  <span className="text-gray-300">—</span>
+                                )}
+                              </td>
+                              <td className="py-2 pr-4 text-right tabular-nums text-gray-600">{row.lessons_total}</td>
+                              <td className="py-2 pr-4 text-right tabular-nums text-gray-600">{row.lessons_started}</td>
+                              <td className="py-2 pr-4 text-right tabular-nums text-gray-600">{row.lessons_completed}</td>
+                              <td className="py-2 pr-4 text-right tabular-nums font-semibold" style={{
+                                color: row.completion_pct >= 60 ? "rgb(22,163,74)" : row.completion_pct >= 30 ? "rgb(234,179,8)" : "rgb(239,68,68)"
+                              }}>
+                                {row.lessons_started === 0 ? <span className="text-gray-300 font-normal">—</span> : `${row.completion_pct}%`}
+                              </td>
+                              <td className="py-2 text-right tabular-nums text-gray-600">
+                                {row.avg_score !== null ? `${row.avg_score}` : <span className="text-gray-300">—</span>}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
+
             {exerciseFeedbackLoading && (
               <div className="flex items-center justify-center py-10">
                 <div className="w-6 h-6 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />

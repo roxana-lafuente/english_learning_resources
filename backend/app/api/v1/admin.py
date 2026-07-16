@@ -29,9 +29,12 @@ from app.models.experiment import (
     ExperimentVariant,
 )
 from app.models.feedback import Feedback
+from app.models.lesson import Lesson
 from app.models.payment import Payment, PaymentStatus
+from app.models.progress import UserProgress
 from app.models.subscription import Subscription, SubscriptionStatusEnum
 from app.models.testimonial import Testimonial
+from app.models.topic import Topic
 from app.models.user import CEFRLevel, SubscriptionStatus, User
 from app.services.google_analytics import fetch_bounce_rate, fetch_funnel_visitors
 
@@ -1118,4 +1121,111 @@ def get_traffic(
     return TrafficOut(
         sources=[TrafficSourceRow(source=r.source, count=r.user_count) for r in rows],
         total_users=total_users,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Lesson / topic completion
+# ---------------------------------------------------------------------------
+
+
+class TopicCompletionRow(BaseModel):
+    topic_title: str
+    level: str | None
+    is_premium: bool
+    lessons_total: int
+    lessons_started: int  # distinct lessons with at least one progress row
+    lessons_completed: int  # distinct lessons with completed=True
+    completion_pct: float  # 0–100
+    avg_score: float | None  # average score across completed lessons, or null
+
+
+class CompletionOut(BaseModel):
+    overall_started: int  # total lesson-starts across all users
+    overall_completed: int  # total lesson-completions across all users
+    overall_completion_pct: float
+    topics: list[TopicCompletionRow]
+
+
+@router.get("/completion", response_model=CompletionOut)
+def get_completion(
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> CompletionOut:
+    """Return lesson/topic completion rates from user_progress."""
+    overall_started: int = (
+        db.query(func.count(func.distinct(UserProgress.lesson_id))).scalar() or 0
+    )
+    overall_completed: int = (
+        db.query(func.count(func.distinct(UserProgress.lesson_id)))
+        .filter(UserProgress.completed.is_(True))
+        .scalar()
+        or 0
+    )
+    overall_completion_pct = (
+        round(overall_completed / overall_started * 100, 1) if overall_started else 0.0
+    )
+
+    # Per-topic aggregation:
+    # lessons_total   = count of lessons in topic
+    # lessons_started = count of lessons that have at least one UserProgress row
+    # lessons_completed = count of lessons with at least one completed UserProgress
+    # avg_score       = average score over completed UserProgress rows for topic
+    topic_rows = (
+        db.query(
+            Topic.title.label("topic_title"),
+            Topic.level.label("level"),
+            Topic.is_premium.label("is_premium"),
+            func.count(func.distinct(Lesson.id)).label("lessons_total"),
+            func.count(func.distinct(UserProgress.lesson_id)).label("lessons_started"),
+            func.count(
+                func.distinct(
+                    case(
+                        (UserProgress.completed.is_(True), UserProgress.lesson_id),
+                        else_=None,
+                    )
+                )
+            ).label("lessons_completed"),
+            func.avg(
+                case(
+                    (UserProgress.completed.is_(True), UserProgress.score),
+                    else_=None,
+                )
+            ).label("avg_score"),
+        )
+        .join(Lesson, Lesson.topic_id == Topic.id)
+        .outerjoin(UserProgress, UserProgress.lesson_id == Lesson.id)
+        .group_by(
+            Topic.id, Topic.title, Topic.level, Topic.is_premium, Topic.order_index
+        )
+        .order_by(Topic.order_index)
+        .all()
+    )
+
+    topics = []
+    for row in topic_rows:
+        started: int = row.lessons_started or 0
+        completed: int = row.lessons_completed or 0
+        pct = round(completed / started * 100, 1) if started else 0.0
+        avg_score = (
+            round(float(row.avg_score), 1) if row.avg_score is not None else None
+        )
+        topics.append(
+            TopicCompletionRow(
+                topic_title=row.topic_title,
+                level=row.level.value if row.level else None,
+                is_premium=row.is_premium,
+                lessons_total=row.lessons_total or 0,
+                lessons_started=started,
+                lessons_completed=completed,
+                completion_pct=pct,
+                avg_score=avg_score,
+            )
+        )
+
+    return CompletionOut(
+        overall_started=overall_started,
+        overall_completed=overall_completed,
+        overall_completion_pct=overall_completion_pct,
+        topics=topics,
     )
