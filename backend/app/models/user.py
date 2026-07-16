@@ -69,9 +69,6 @@ class User(Base, TimestampMixin):
         Integer, default=0, nullable=False, server_default="0"
     )
 
-    last_practice_date: Mapped[Optional[datetime]] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
     buyer_intent_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
