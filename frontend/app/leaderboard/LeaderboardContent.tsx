@@ -80,7 +80,7 @@ export default function LeaderboardPage() {
             <div className="flex justify-center py-20">
               <div className="w-8 h-8 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
             </div>
-          ) : entries.length === 0 ? (
+          ) : entries.length === 0 || (period === "weekly" && !entries.some((e) => e.is_me)) ? (
             <p className="text-neutral-400 text-center py-20">{T.leaderboard.noScores}</p>
           ) : (
             <div className="flex flex-col gap-3">

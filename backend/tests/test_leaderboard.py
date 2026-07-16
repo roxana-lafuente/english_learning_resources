@@ -230,9 +230,9 @@ class TestWeeklyLeaderboard:
 
         resp = client.get("/api/v1/leaderboard?period=weekly")
 
-        scores = {e["display_name"]: e["fl_score"] for e in resp.json()["entries"]}
-        assert scores["active"] > 0
-        assert scores["stale"] == 0
+        names = [e["display_name"] for e in resp.json()["entries"]]
+        assert "active" in names
+        assert "stale" not in names
         app.dependency_overrides.clear()
 
     def test_incorrect_attempts_not_counted(self, auth_db: Session) -> None:
@@ -243,12 +243,9 @@ class TestWeeklyLeaderboard:
 
         resp = client.get("/api/v1/leaderboard?period=weekly")
 
-        score = next(
-            e["fl_score"]
-            for e in resp.json()["entries"]
-            if e["display_name"] == "wrong"
-        )
-        assert score == 0
+        # User with only incorrect attempts has 0 score and is excluded from the weekly ranking
+        names = [e["display_name"] for e in resp.json()["entries"]]
+        assert "wrong" not in names
         app.dependency_overrides.clear()
 
     def test_score_equals_correct_attempts_times_level_base(

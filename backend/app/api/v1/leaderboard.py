@@ -129,6 +129,11 @@ def _query_weekly(db: Session) -> list[_RankedRow]:
     ]
 
 
+def _filter_weekly(rows: list[_RankedRow]) -> list[_RankedRow]:
+    """Keep only users with a positive weekly score."""
+    return [r for r in rows if r.score > 0]
+
+
 def _ranked_rows(period: str, db: Session) -> list[_RankedRow]:
     """Return the full ranked list, from cache or DB."""
     cached = _get_cached(period)
@@ -195,6 +200,8 @@ def get_leaderboard(
     current_user: User | None = Depends(get_optional_user),
 ) -> LeaderboardOut:
     rows = _ranked_rows(period, db)
+    if period == "weekly":
+        rows = _filter_weekly(rows)
     return LeaderboardOut(entries=_personalize(rows, current_user))
 
 
