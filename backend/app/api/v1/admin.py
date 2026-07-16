@@ -692,6 +692,57 @@ def unpublish_testimonial(
 
 
 # ---------------------------------------------------------------------------
+# Exercise success rate by type
+# ---------------------------------------------------------------------------
+
+
+class ExerciseTypeStatRow(BaseModel):
+    exercise_type: str
+    total_attempts: int
+    correct_attempts: int
+    success_rate_pct: float  # 0–100, 1dp
+
+
+class ExerciseTypeStatsOut(BaseModel):
+    rows: list[ExerciseTypeStatRow]  # sorted by success_rate_pct ascending
+
+
+@router.get("/exercise-type-stats", response_model=ExerciseTypeStatsOut)
+def get_exercise_type_stats(
+    db: Session = Depends(get_db),
+    _admin: User = Depends(get_admin_user),
+) -> ExerciseTypeStatsOut:
+    """Return attempt counts and success rate grouped by exercise type."""
+    raw = (
+        db.query(
+            Exercise.type.label("exercise_type"),
+            func.count(Attempt.id).label("total_attempts"),
+            func.sum(case((Attempt.is_correct.is_(True), 1), else_=0)).label(
+                "correct_attempts"
+            ),
+        )
+        .join(Attempt, Attempt.exercise_id == Exercise.id)
+        .group_by(Exercise.type)
+        .all()
+    )
+    rows = sorted(
+        [
+            ExerciseTypeStatRow(
+                exercise_type=r.exercise_type,
+                total_attempts=r.total_attempts,
+                correct_attempts=int(r.correct_attempts or 0),
+                success_rate_pct=round(
+                    int(r.correct_attempts or 0) / r.total_attempts * 100, 1
+                ),
+            )
+            for r in raw
+        ],
+        key=lambda x: x.success_rate_pct,
+    )
+    return ExerciseTypeStatsOut(rows=rows)
+
+
+# ---------------------------------------------------------------------------
 # Exercise feedback (thumbs up / down)
 # ---------------------------------------------------------------------------
 

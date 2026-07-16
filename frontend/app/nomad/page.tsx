@@ -120,6 +120,14 @@ type ChurnData = {
   at_risk_users: AtRiskUser[];
 };
 
+type ExerciseTypeStatRow = {
+  exercise_type: string;
+  total_attempts: number;
+  correct_attempts: number;
+  success_rate_pct: number;
+};
+type ExerciseTypeStatsData = { rows: ExerciseTypeStatRow[] };
+
 type TrafficSourceRow = { source: string; count: number };
 type AnonSessionDay = { date: string; sessions: number };
 type TrafficData = {
@@ -1090,6 +1098,8 @@ export default function AdminAnalyticsPage() {
   const [trafficError, setTrafficError] = useState(false);
   const [completionData, setCompletionData] = useState<CompletionData | null>(null);
   const [completionLoading, setCompletionLoading] = useState(false);
+  const [exerciseTypeStats, setExerciseTypeStats] = useState<ExerciseTypeStatsData | null>(null);
+  const [exerciseTypeStatsLoading, setExerciseTypeStatsLoading] = useState(false);
   const [referralData, setReferralData] = useState<ReferralData | null>(null);
   const [referralLoading, setReferralLoading] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
@@ -1262,6 +1272,18 @@ export default function AdminAnalyticsPage() {
       .catch(() => {})
       .finally(() => setCompletionLoading(false));
   }, [status, session, apiUrl, activeTab, completionData, completionLoading]);
+
+  useEffect(() => {
+    if (status !== "authenticated" || activeTab !== "content" || exerciseTypeStats || exerciseTypeStatsLoading) return;
+    setExerciseTypeStatsLoading(true);
+    fetch(`${apiUrl}/api/v1/admin/exercise-type-stats`, {
+      headers: { Authorization: `Bearer ${(session as { accessToken?: string })?.accessToken ?? ""}` },
+    })
+      .then((r) => { if (!r.ok) throw new Error("fetch failed"); return r.json(); })
+      .then(setExerciseTypeStats)
+      .catch(() => {})
+      .finally(() => setExerciseTypeStatsLoading(false));
+  }, [status, session, apiUrl, activeTab, exerciseTypeStats, exerciseTypeStatsLoading]);
 
   useEffect(() => {
     if (status !== "authenticated" || activeTab !== "referral" || referralData || referralLoading) return;
@@ -1933,6 +1955,54 @@ export default function AdminAnalyticsPage() {
                           ))}
                         </tbody>
                       </table>
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
+
+            {/* Exercise success rate by type */}
+            <section>
+              <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                Success rate by exercise type
+              </h2>
+              {exerciseTypeStatsLoading && (
+                <div className="flex items-center justify-center py-10">
+                  <div className="w-6 h-6 rounded-full border-4 border-[rgb(255,55,1)] border-t-transparent animate-spin" />
+                </div>
+              )}
+              {exerciseTypeStats && (
+                <div className="bg-white rounded-2xl border-2 border-[#f8d7cc] p-6">
+                  {exerciseTypeStats.rows.length === 0 ? (
+                    <p className="text-sm text-gray-400">No attempt data yet.</p>
+                  ) : (
+                    <div className="flex flex-col gap-3">
+                      {exerciseTypeStats.rows.map((row) => {
+                        const health =
+                          row.success_rate_pct >= 70 ? "rgb(16,185,129)" :
+                          row.success_rate_pct >= 50 ? "rgb(245,158,11)" :
+                          "rgb(239,68,68)";
+                        return (
+                          <div key={row.exercise_type}>
+                            <div className="flex items-center justify-between mb-1">
+                              <span className="text-sm font-medium text-gray-700">
+                                {row.exercise_type.replace(/_/g, " ")}
+                              </span>
+                              <span className="text-sm tabular-nums text-gray-500">
+                                <span className="font-semibold" style={{ color: health }}>{row.success_rate_pct}%</span>
+                                <span className="text-gray-300 mx-1">·</span>
+                                {row.correct_attempts}/{row.total_attempts} attempts
+                              </span>
+                            </div>
+                            <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
+                              <div
+                                className="h-full rounded-full transition-all"
+                                style={{ width: `${row.success_rate_pct}%`, backgroundColor: health }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
