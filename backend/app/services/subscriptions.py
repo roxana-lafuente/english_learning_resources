@@ -33,16 +33,28 @@ def sync_access_level(user: User, db: Session) -> None:
     if paid:
         correct = SubscriptionStatus.PAID
     else:
-        trial = (
+        # A PAST_DUE subscription (failed payment) blocks TRIAL access.
+        past_due = (
             db.query(Subscription)
             .filter(
                 Subscription.user_id == user.id,
-                Subscription.status == SubscriptionStatusEnum.TRIAL,
-                Subscription.end_date > now,  # type: ignore[operator]
+                Subscription.status == SubscriptionStatusEnum.PAST_DUE,
             )
             .first()
         )
-        correct = SubscriptionStatus.TRIAL if trial else SubscriptionStatus.FREE
+        if past_due:
+            correct = SubscriptionStatus.FREE
+        else:
+            trial = (
+                db.query(Subscription)
+                .filter(
+                    Subscription.user_id == user.id,
+                    Subscription.status == SubscriptionStatusEnum.TRIAL,
+                    Subscription.end_date > now,  # type: ignore[operator]
+                )
+                .first()
+            )
+            correct = SubscriptionStatus.TRIAL if trial else SubscriptionStatus.FREE
     if user.subscription_status != correct:
         user.subscription_status = correct
 

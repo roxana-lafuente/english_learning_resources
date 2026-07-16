@@ -6,7 +6,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models.user import User
+from app.models.user import SubscriptionStatus, User
 from app.services.auth import decode_access_token
 from app.services.subscriptions import sync_access_level
 
@@ -39,9 +39,11 @@ def get_current_user(
         )
 
     # Lazy sync: keep subscription_status in step with the subscriptions table.
-    sync_access_level(user, db)
-    if user in db.dirty:
-        db.commit()
+    # FREE users have no subscription row to check — skip the queries.
+    if user.subscription_status != SubscriptionStatus.FREE:
+        sync_access_level(user, db)
+        if user in db.dirty:
+            db.commit()
 
     return user
 
