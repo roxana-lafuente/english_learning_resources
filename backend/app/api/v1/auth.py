@@ -22,6 +22,7 @@ from app.schemas.auth import (
     UserOut,
 )
 from app.services.auth import create_access_token, hash_password, verify_password
+from app.services.subscriptions import expire_trials
 from app.services.systemeio import add_contact
 
 logger = logging.getLogger(__name__)
@@ -142,6 +143,7 @@ def login(request: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid credentials",
         )
+    expire_trials(db)
     user.last_login_date = datetime.now(timezone.utc)
     db.commit()
     db.refresh(user)
@@ -203,6 +205,7 @@ def oauth_signin(
     if request.name and not user.name:
         user.name = request.name
 
+    expire_trials(db)
     user.last_login_date = datetime.now(timezone.utc)
     db.commit()
     db.refresh(user)

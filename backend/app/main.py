@@ -1,6 +1,8 @@
 import logging
 import os
 import traceback
+from contextlib import asynccontextmanager
+from typing import AsyncGenerator
 
 import sentry_sdk
 from fastapi import FastAPI, Request
@@ -28,6 +30,8 @@ from app.api.v1.progress import router as progress_router
 from app.api.v1.streaks import router as streaks_router
 from app.api.v1.topics import router as topics_router
 from app.api.v1.users import router as users_router
+from app.database import SessionLocal
+from app.services.subscriptions import expire_trials
 
 if config.SENTRY_DSN:
     sentry_sdk.init(
@@ -37,9 +41,23 @@ if config.SENTRY_DSN:
         send_default_pii=False,
     )
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+    db = SessionLocal()
+    try:
+        expire_trials(db)
+    except Exception:
+        logging.exception("Error expiring trials on startup")
+    finally:
+        db.close()
+    yield
+
+
 app = FastAPI(
     title="Lingua-e API",
     version="0.1.0",
+    lifespan=lifespan,
 )
 
 _raw_origins = os.getenv("ALLOWED_ORIGINS", "")
