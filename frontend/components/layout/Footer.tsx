@@ -77,6 +77,7 @@ export default function Footer() {
           <ul className="space-y-3 text-[16px] text-neutral-400">
             <li><a href="https://www.udemy.com/course/daily-standup-de-0-a-master-ingles-para-programadores/?referralCode=F5C8C6115499A3825A1F" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{T.footer.udemyCourse}</a></li>
             <li><Link href="/blog" className="hover:text-white transition-colors">{T.footer.blog}</Link></li>
+            <li><Link href="/glosario" className="hover:text-white transition-colors">{T.footer.glossary}</Link></li>
           </ul>
         </div>
 
