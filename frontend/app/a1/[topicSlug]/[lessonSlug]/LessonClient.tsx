@@ -560,7 +560,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
   };
 
   const renderInline = (text: string) => {
-    const parts = text.split(/(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*.*?\*)/g);
+    const parts = text.split(/(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*.*?\*|`[^`]+`)/g);
     return parts.map((part, i) => {
       if (part.startsWith("***") && part.endsWith("***")) {
         return <strong key={i}><em>{part.slice(3, -3)}</em></strong>;
@@ -568,21 +568,60 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
         return <strong key={i}>{part.slice(2, -2)}</strong>;
       } else if (part.startsWith("*") && part.endsWith("*")) {
         return <em key={i}>{part.slice(1, -1)}</em>;
+      } else if (part.startsWith("`") && part.endsWith("`")) {
+        return <code key={i} className="bg-neutral-100 px-1 rounded text-[0.85em] font-mono">{part.slice(1, -1)}</code>;
       }
       return part;
     });
   };
 
-  const renderFormattedText = (text: string) => {
+  const renderFormattedText = (text: string, skipTables = false) => {
     if (!text) return null;
     const paragraphs = text.split(/\n\n+/);
+    const parseCells = (line: string) =>
+      line.split("|").slice(1, -1).map((cell) => cell.trim());
     return (
       <>
-        {paragraphs.map((para, i) => (
-          <p key={i} className={i > 0 ? "mt-3" : ""}>
-            {renderInline(para)}
-          </p>
-        ))}
+        {paragraphs.map((para, i) => {
+          const lines = para.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("|"));
+          if (lines.length >= 2) {
+            if (skipTables) return null;
+            const rows = lines.filter((l) => !/^\|[-: |]+\|$/.test(l));
+            const [headerRow, ...bodyRows] = rows;
+            const headers = parseCells(headerRow);
+            return (
+              <div key={i} className={i > 0 ? "mt-3 overflow-x-auto" : "overflow-x-auto"}>
+                <table className="w-full text-sm border-collapse">
+                  <thead>
+                    <tr>
+                      {headers.map((h, j) => (
+                        <th key={j} className="text-left font-semibold py-1.5 px-3 border-b border-neutral-200">
+                          {renderInline(h)}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {bodyRows.map((row, j) => (
+                      <tr key={j} className={j % 2 === 0 ? "bg-neutral-50" : ""}>
+                        {parseCells(row).map((cell, k) => (
+                          <td key={k} className="py-1.5 px-3 border-b border-neutral-100">
+                            {renderInline(cell)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          }
+          return (
+            <p key={i} className={i > 0 ? "mt-3" : ""}>
+              {renderInline(para)}
+            </p>
+          );
+        })}
       </>
     );
   };
@@ -956,7 +995,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
                     )}
                     {lang === "es" && currentExercise.translation?.content && (
                       <div className="text-[15px] text-neutral-500 italic leading-relaxed mt-4 border-l-4 border-neutral-100 pl-4">
-                        {renderFormattedText(currentExercise.translation.content)}
+                        {renderFormattedText(currentExercise.translation.content, true)}
                       </div>
                     )}
                     {(lang === "es"
