@@ -6816,12 +6816,19 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "order_index": 3.0,
                 "type": ExerciseType.THEORY,
                 "question": "More symbols",
-                "content": "| Symbol | Name |\n|--------|------|\n| `*` | asterisk |\n| `&` | ampersand |\n| `|` | pipe |\n| `#` | hash |\n| `@` | at sign |\n| `/` | forward slash |\n| `\\` | backslash |\n| `!` | exclamation mark |",
-                "options": {"examples": []},
+                "content": "These symbols appear constantly in code. Knowing their names helps you communicate clearly with your team.\n\n| Symbol | Name |\n|--------|------|\n| `*` | asterisk |\n| `&` | ampersand |\n| `|` | pipe |\n| `#` | hash |\n| `@` | at sign |\n| `/` | forward slash |\n| `\\` | backslash |\n| `!` | exclamation mark |",
+                "options": {
+                    "examples": [
+                        {
+                            "sentence": "In Python, use `#` to write a comment: `# This is a comment`.",
+                            "note": "The hash symbol starts a comment in Python, Ruby, and shell scripts.",
+                        }
+                    ]
+                },
                 "translations": {
                     "es": {
                         "question": "Más símbolos",
-                        "content": "| Símbolo | Nombre |\n|---------|--------|\n| `*` | asterisk |\n| `&` | ampersand |\n| `|` | pipe |\n| `#` | hash |\n| `@` | at sign |\n| `/` | forward slash |\n| `\\` | backslash |\n| `!` | exclamation mark |",
+                        "content": "Estos símbolos aparecen constantemente en el código. Conocer sus nombres te ayuda a comunicarte con claridad con tu equipo.\n\n| Símbolo | Nombre |\n|---------|--------|\n| `*` | asterisk |\n| `&` | ampersand |\n| `|` | pipe |\n| `#` | hash |\n| `@` | at sign |\n| `/` | forward slash |\n| `\\` | backslash |\n| `!` | exclamation mark |",
                     }
                 },
             },
