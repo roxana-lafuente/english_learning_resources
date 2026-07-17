@@ -626,6 +626,291 @@ export const TERMS: GlosarioTerm[] = [
       example: "The deployment to staging failed because of a missing environment variable.",
     },
   },
+  {
+    slug: "amend",
+    category: "git",
+    related: ["commit", "rebase", "squash", "diff", "stash"],
+    wordForms: [
+      {
+        form: "amend",
+        partOfSpeech: "verb (infinitive)",
+        en: "To modify the most recent commit",
+        es: "Modificar el commit mas reciente",
+        example: "You can amend the last commit to fix a typo.",
+      },
+      {
+        form: "amended",
+        partOfSpeech: "past tense",
+        en: "Already modified the last commit",
+        es: "Ya modificado el ultimo commit",
+        example: "She amended the commit before pushing.",
+      },
+      {
+        form: "amending",
+        partOfSpeech: "gerund",
+        en: "In the process of modifying the last commit",
+        es: "En proceso de modificar el ultimo commit",
+        example: "Amending a pushed commit will rewrite history.",
+      },
+    ],
+    en: {
+      word: "amend",
+      definition:
+        "To modify the most recent commit, changing its message, author, or content. Amending rewrites the last commit in place rather than creating a new one. Avoid amending commits that have already been pushed to a shared branch.",
+      example: "Run git commit --amend to fix a typo in your last commit message.",
+    },
+    es: {
+      word: "amend",
+      definition:
+        "Modificar el commit mas reciente, cambiando su mensaje, autor o contenido. Hacer un amend reescribe el ultimo commit en lugar de crear uno nuevo. Evita hacer amend en commits que ya se subieron a una rama compartida.",
+      example: "Run git commit --amend to fix a typo in your last commit message.",
+    },
+  },
+  {
+    slug: "cherry-pick",
+    category: "git",
+    related: ["commit", "branch", "merge", "rebase", "patch"],
+    wordForms: [
+      {
+        form: "cherry-pick",
+        partOfSpeech: "verb (infinitive)",
+        en: "To apply a specific commit onto another branch",
+        es: "Aplicar un commit especifico a otra rama",
+        example: "Cherry-pick the fix instead of merging the whole branch.",
+      },
+      {
+        form: "cherry-picked",
+        partOfSpeech: "past tense",
+        en: "Already applied a specific commit to another branch",
+        es: "Ya aplicado un commit especifico a otra rama",
+        example: "The patch was cherry-picked into the release branch.",
+      },
+      {
+        form: "cherry-picking",
+        partOfSpeech: "gerund",
+        en: "In the process of applying a specific commit",
+        es: "En proceso de aplicar un commit especifico",
+        example: "Cherry-picking is useful for backporting bug fixes.",
+      },
+    ],
+    en: {
+      word: "cherry-pick",
+      definition:
+        "To apply a specific commit from one branch onto another, without merging the entire branch. Useful for backporting a bug fix to an older release without pulling in unrelated changes.",
+      example: "We cherry-picked the security fix onto the release branch.",
+    },
+    es: {
+      word: "cherry-pick",
+      definition:
+        "Aplicar un commit especifico de una rama a otra, sin fusionar la rama completa. Util cuando quieres un cambio concreto sin traer todos los demas commits de esa rama.",
+      example: "We cherry-picked the security fix onto the release branch.",
+    },
+  },
+  {
+    slug: "commit-message",
+    category: "git",
+    related: ["commit", "diff", "squash", "amend", "repository"],
+    en: {
+      word: "commit message",
+      definition:
+        "The short text description attached to a commit that explains what changed and why. A good commit message makes the project history easy to read and helps teammates understand your intent without reading the diff.",
+      example: "Write a clear commit message so your teammates understand what the change does.",
+    },
+    es: {
+      word: "commit message",
+      definition:
+        "El texto corto adjunto a un commit que explica que cambio y por que. Un buen commit message hace que el historial del proyecto sea facil de leer y ayuda a los companeros a entender la intencion sin leer el diff.",
+      example: "Write a clear commit message so your teammates understand what the change does.",
+    },
+  },
+  {
+    slug: "detached-head",
+    category: "git",
+    related: ["checkout", "commit", "branch", "rebase", "tag"],
+    en: {
+      word: "detached HEAD",
+      definition:
+        "A Git state where HEAD points directly to a commit instead of to a branch. Any commits made in this state are not attached to a branch and can be lost if you switch away without creating a new branch first.",
+      example: "You are in detached HEAD state after checking out a specific tag.",
+    },
+    es: {
+      word: "detached HEAD",
+      definition:
+        "Un estado de Git donde HEAD apunta directamente a un commit en lugar de a una rama. Los commits creados en este estado no estan asociados a una rama y pueden perderse si cambias de contexto sin crear una rama nueva primero.",
+      example: "You are in detached HEAD state after checking out a specific tag.",
+    },
+  },
+  {
+    slug: "origin",
+    category: "git",
+    related: ["remote", "push", "pull", "fork", "upstream"],
+    en: {
+      word: "origin",
+      definition:
+        "The default name Git gives to the remote repository a project was cloned from. When you run git push or git pull without specifying a remote, Git uses origin by default.",
+      example: "Run git push origin main to push your changes to the default remote.",
+    },
+    es: {
+      word: "origin",
+      definition:
+        "El nombre por defecto que Git le da al repositorio remoto del que se clono el proyecto. Cuando ejecutas git push o git pull sin especificar un remoto, Git usa origin por defecto.",
+      example: "Run git push origin main to push your changes to the default remote.",
+    },
+  },
+  {
+    slug: "pull",
+    category: "git",
+    related: ["push", "merge", "remote", "origin", "upstream"],
+    wordForms: [
+      {
+        form: "pull",
+        partOfSpeech: "verb (infinitive)",
+        en: "To fetch and merge remote changes into the current branch",
+        es: "Obtener y fusionar cambios remotos en la rama actual",
+        example: "Pull the latest changes before you start coding.",
+      },
+      {
+        form: "pulled",
+        partOfSpeech: "past tense",
+        en: "Already fetched and merged remote changes",
+        es: "Ya obtenidos y fusionados los cambios remotos",
+        example: "I pulled the changes and ran the tests.",
+      },
+      {
+        form: "pulling",
+        partOfSpeech: "gerund",
+        en: "In the process of fetching and merging remote changes",
+        es: "En proceso de obtener y fusionar cambios remotos",
+        example: "Pulling takes longer when there are many new commits.",
+      },
+    ],
+    en: {
+      word: "pull",
+      definition:
+        "To fetch changes from a remote repository and merge them into the current branch. git pull is shorthand for running git fetch followed by git merge. Pull regularly to avoid large merge conflicts.",
+      example: "Pull the latest changes before you start working to avoid conflicts.",
+    },
+    es: {
+      word: "pull",
+      definition:
+        "Obtener cambios de un repositorio remoto y fusionarlos en la rama actual. git pull es una combinacion de git fetch seguido de git merge. Hacer pull con frecuencia evita conflictos grandes.",
+      example: "Pull the latest changes before you start working to avoid conflicts.",
+    },
+  },
+  {
+    slug: "push",
+    category: "git",
+    related: ["pull", "remote", "origin", "branch", "commit"],
+    wordForms: [
+      {
+        form: "push",
+        partOfSpeech: "verb (infinitive)",
+        en: "To upload local commits to a remote repository",
+        es: "Subir commits locales a un repositorio remoto",
+        example: "Push your branch when you are ready for review.",
+      },
+      {
+        form: "pushed",
+        partOfSpeech: "past tense",
+        en: "Already uploaded commits to the remote",
+        es: "Ya subidos los commits al remoto",
+        example: "I pushed the fix five minutes ago.",
+      },
+      {
+        form: "pushing",
+        partOfSpeech: "gerund",
+        en: "In the process of uploading commits to the remote",
+        es: "En proceso de subir commits al remoto",
+        example: "Pushing to main directly is not allowed in this repo.",
+      },
+    ],
+    en: {
+      word: "push",
+      definition:
+        "To upload local commits to a remote repository. Pushing makes your changes visible to teammates and can trigger CI/CD pipelines. Avoid force-pushing to shared branches as it rewrites history for everyone.",
+      example: "Push your branch and open a pull request when you are ready for review.",
+    },
+    es: {
+      word: "push",
+      definition:
+        "Subir commits locales a un repositorio remoto. Hacer push hace que tus cambios sean visibles para el equipo y puede activar los pipelines de CI/CD. Evita el force push en ramas compartidas, ya que reescribe el historial para todos.",
+      example: "Push your branch and open a pull request when you are ready for review.",
+    },
+  },
+  {
+    slug: "remote",
+    category: "git",
+    related: ["origin", "push", "pull", "fork", "upstream"],
+    en: {
+      word: "remote",
+      definition:
+        "A version of a Git repository hosted on a server such as GitHub or GitLab. Remotes allow multiple developers to share and synchronize code. A project can have multiple remotes; the most common is called origin.",
+      example: "Add a remote to connect your local repository to the one on GitHub.",
+    },
+    es: {
+      word: "remote",
+      definition:
+        "Una version de un repositorio Git alojada en un servidor como GitHub o GitLab. Los remotos permiten que varios desarrolladores compartan y sincronicen codigo. Un proyecto puede tener multiples remotos; el mas comun se llama origin.",
+      example: "Add a remote to connect your local repository to the one on GitHub.",
+    },
+  },
+  {
+    slug: "tag",
+    category: "git",
+    related: ["release", "commit", "branch", "deployment", "hotfix"],
+    wordForms: [
+      {
+        form: "tag",
+        partOfSpeech: "verb (infinitive)",
+        en: "To mark a specific commit with a name",
+        es: "Marcar un commit especifico con un nombre",
+        example: "Tag the commit when you cut a release.",
+      },
+      {
+        form: "tagged",
+        partOfSpeech: "past tense",
+        en: "Already marked with a tag",
+        es: "Ya marcado con un tag",
+        example: "We tagged v2.0 after the deployment was confirmed.",
+      },
+      {
+        form: "tagging",
+        partOfSpeech: "gerund",
+        en: "In the process of marking a commit with a name",
+        es: "En proceso de marcar un commit con un nombre",
+        example: "Tagging triggers the release pipeline automatically.",
+      },
+    ],
+    en: {
+      word: "tag",
+      definition:
+        "A named pointer to a specific commit, typically used to mark a release version. Unlike branches, tags do not move when new commits are added. Tags are often used in CI/CD pipelines to trigger deployments.",
+      example: "We tag every production release so we can roll back to any version.",
+    },
+    es: {
+      word: "tag",
+      definition:
+        "Un puntero con nombre a un commit especifico, usado tipicamente para marcar una version de lanzamiento. A diferencia de las ramas, los tags no se mueven cuando se agregan nuevos commits. Los tags se usan frecuentemente en pipelines de CI/CD para activar despliegues.",
+      example: "We tag every production release so we can roll back to any version.",
+    },
+  },
+  {
+    slug: "upstream",
+    category: "git",
+    related: ["remote", "origin", "fork", "pull", "push"],
+    en: {
+      word: "upstream",
+      definition:
+        "The original repository that a fork was created from, or the remote branch that a local branch tracks. Keeping your fork in sync with upstream ensures you are building on the latest code from the source project.",
+      example: "Add the original repo as upstream so you can pull the latest changes into your fork.",
+    },
+    es: {
+      word: "upstream",
+      definition:
+        "El repositorio original del que se creo un fork, o la rama remota que sigue una rama local. Mantener tu fork sincronizado con upstream asegura que estas construyendo sobre el codigo mas reciente del proyecto fuente.",
+      example: "Add the original repo as upstream so you can pull the latest changes into your fork.",
+    },
+  },
 
   // ── debugging ────────────────────────────────────────────────────────────
   {
