@@ -696,6 +696,7 @@ export default function LessonPage() {
         if (ch === "|" && !inCode) { cells.push(current); current = ""; }
         else current += ch;
       }
+      cells.push(current);
       return cells.slice(1, -1).map((c) => c.trim());
     };
     return (
