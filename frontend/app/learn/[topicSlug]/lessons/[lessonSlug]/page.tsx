@@ -687,8 +687,17 @@ export default function LessonPage() {
   const renderFormattedText = (text: string, skipTables = false) => {
     if (!text) return null;
     const paragraphs = text.split(/\n\n+/);
-    const parseCells = (line: string) =>
-      line.split("|").slice(1, -1).map((cell) => cell.trim());
+    const parseCells = (line: string) => {
+      const cells: string[] = [];
+      let current = "";
+      let inCode = false;
+      for (const ch of line) {
+        if (ch === "`") inCode = !inCode;
+        if (ch === "|" && !inCode) { cells.push(current); current = ""; }
+        else current += ch;
+      }
+      return cells.slice(1, -1).map((c) => c.trim());
+    };
     return (
       <>
         {paragraphs.map((para, i) => {
