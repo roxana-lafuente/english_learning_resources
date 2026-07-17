@@ -6773,6 +6773,144 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
         ],
+        "Code punctuation": [
+            {
+                "order_index": 1.0,
+                "type": ExerciseType.THEORY,
+                "question": "Symbols in programming",
+                "content": "Every character in code has a name in English. Knowing these names lets you read code out loud, follow code reviews, and understand documentation.\n\n| Symbol | Name |\n|--------|------|\n| `{}` | curly braces |\n| `[]` | square brackets |\n| `()` | parentheses |\n| `;` | semicolon |\n| `:` | colon |\n| `.` | dot |\n| `,` | comma |\n| `_` | underscore |",
+                "options": {"examples": []},
+                "translations": {
+                    "es": {
+                        "question": "Símbolos en programación",
+                        "content": "Cada carácter en el código tiene un nombre en inglés. Conocer estos nombres te permite leer código en voz alta, seguir code reviews y entender documentación.\n\n| Símbolo | Nombre |\n|---------|--------|\n| `{}` | curly braces |\n| `[]` | square brackets |\n| `()` | parentheses |\n| `;` | semicolon |\n| `:` | colon |\n| `.` | dot |\n| `,` | comma |\n| `_` | underscore |",
+                    }
+                },
+            },
+            {
+                "order_index": 2.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each symbol to its English name.",
+                "options": {
+                    "pairs": [
+                        {"left": "{ }", "right": "curly braces"},
+                        {"left": "[ ]", "right": "square brackets"},
+                        {"left": "( )", "right": "parentheses"},
+                        {"left": ";", "right": "semicolon"},
+                        {"left": ":", "right": "colon"},
+                        {"left": "_", "right": "underscore"},
+                    ]
+                },
+                "translations": {
+                    "es": {"question": "Une cada símbolo con su nombre en inglés."}
+                },
+            },
+            {
+                "order_index": 3.0,
+                "type": ExerciseType.THEORY,
+                "question": "More symbols",
+                "content": "| Symbol | Name |\n|--------|------|\n| `*` | asterisk |\n| `&` | ampersand |\n| `\\|` | pipe |\n| `#` | hash |\n| `@` | at sign |\n| `/` | forward slash |\n| `\\\\` | backslash |\n| `!` | exclamation mark |",
+                "options": {"examples": []},
+                "translations": {
+                    "es": {
+                        "question": "Más símbolos",
+                        "content": "| Símbolo | Nombre |\n|---------|--------|\n| `*` | asterisk |\n| `&` | ampersand |\n| `\\|` | pipe |\n| `#` | hash |\n| `@` | at sign |\n| `/` | forward slash |\n| `\\\\` | backslash |\n| `!` | exclamation mark |",
+                    }
+                },
+            },
+            {
+                "order_index": 4.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each symbol to its English name: operators and special characters.",
+                "options": {
+                    "pairs": [
+                        {"left": "*", "right": "asterisk"},
+                        {"left": "&", "right": "ampersand"},
+                        {"left": "|", "right": "pipe"},
+                        {"left": "#", "right": "hash"},
+                        {"left": "@", "right": "at sign"},
+                        {"left": "!", "right": "exclamation mark"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Une cada símbolo con su nombre en inglés: operadores y caracteres especiales."
+                    }
+                },
+            },
+            {
+                "order_index": 5.0,
+                "type": ExerciseType.THEORY,
+                "question": "Quotes and slashes",
+                "content": "| Symbol | Name |\n|--------|------|\n| `\"` | double quote |\n| `'` | single quote |\n| `` ` `` | backtick |\n| `/` | forward slash |\n| `\\\\` | backslash |\n| `<` | less-than sign |\n| `>` | greater-than sign |\n| `=` | equals sign |",
+                "options": {"examples": []},
+                "translations": {
+                    "es": {
+                        "question": "Comillas y barras",
+                        "content": "| Símbolo | Nombre |\n|---------|--------|\n| `\"` | double quote |\n| `'` | single quote |\n| `` ` `` | backtick |\n| `/` | forward slash |\n| `\\\\` | backslash |\n| `<` | less-than sign |\n| `>` | greater-than sign |\n| `=` | equals sign |",
+                    }
+                },
+            },
+            {
+                "order_index": 6.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each symbol to its English name: quotes and slashes.",
+                "options": {
+                    "pairs": [
+                        {"left": '"', "right": "double quote"},
+                        {"left": "'", "right": "single quote"},
+                        {"left": "`", "right": "backtick"},
+                        {"left": "/", "right": "forward slash"},
+                        {"left": "\\", "right": "backslash"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Une cada símbolo con su nombre en inglés: comillas y barras."
+                    }
+                },
+            },
+            {
+                "order_index": 7.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each symbol to its English name: comparison and arithmetic.",
+                "options": {
+                    "pairs": [
+                        {"left": "<", "right": "less-than sign"},
+                        {"left": ">", "right": "greater-than sign"},
+                        {"left": "=", "right": "equals sign"},
+                        {"left": "+", "right": "plus sign"},
+                        {"left": "-", "right": "hyphen"},
+                        {"left": "%", "right": "percent sign"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Une cada símbolo con su nombre en inglés: comparación y aritmética."
+                    }
+                },
+            },
+            {
+                "order_index": 8.0,
+                "type": ExerciseType.MATCHING,
+                "question": "Match each symbol to its English name: punctuation and remaining symbols.",
+                "options": {
+                    "pairs": [
+                        {"left": ".", "right": "dot"},
+                        {"left": ",", "right": "comma"},
+                        {"left": "?", "right": "question mark"},
+                        {"left": "$", "right": "dollar sign"},
+                        {"left": "^", "right": "caret"},
+                        {"left": "~", "right": "tilde"},
+                    ]
+                },
+                "translations": {
+                    "es": {
+                        "question": "Une cada símbolo con su nombre en inglés: puntuación y símbolos restantes."
+                    }
+                },
+            },
+        ],
     },
     "Daily standup": {
         "Blockers": [

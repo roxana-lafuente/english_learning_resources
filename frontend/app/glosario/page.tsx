@@ -41,6 +41,12 @@ const CATEGORY_ORDER: Category[] = [
   "syntax",
   "keywords",
   "code-actions",
+  "data-structures",
+  "algorithms",
+  "quality",
+  "engineering",
+  "distributed-systems",
+  "experimentation",
 ];
 
 const CATEGORY_LABELS: Record<Category, string> = {
@@ -68,6 +74,12 @@ const CATEGORY_LABELS: Record<Category, string> = {
   syntax: "Sintaxis y conceptos",
   keywords: "Palabras clave",
   "code-actions": "Acciones de codigo",
+  "data-structures": "Estructuras de datos",
+  algorithms: "Algoritmos",
+  quality: "Calidad del software",
+  engineering: "Buenas practicas de ingenieria",
+  "distributed-systems": "Sistemas distribuidos",
+  experimentation: "Datos y experimentacion",
 };
 
 export default function GlosarioPage() {

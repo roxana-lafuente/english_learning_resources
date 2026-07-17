@@ -32,7 +32,13 @@ export interface GlosarioTerm {
     | "symbols"
     | "syntax"
     | "keywords"
-    | "code-actions";
+    | "code-actions"
+    | "data-structures"
+    | "algorithms"
+    | "quality"
+    | "engineering"
+    | "distributed-systems"
+    | "experimentation";
   related: string[];
   wordForms?: WordForm[];
   en: { word: string; definition: string; example: string };
@@ -1957,7 +1963,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "queue",
-    category: "data",
+    category: "data-structures",
     related: ["process", "thread", "server", "api", "async"],
     en: {
       word: "queue",
@@ -3535,7 +3541,7 @@ export const TERMS: GlosarioTerm[] = [
   // ── cs ───────────────────────────────────────────────────────────────────
   {
     slug: "heap",
-    category: "cs",
+    category: "data-structures",
     related: ["stack", "memory", "pointer", "runtime", "algorithm"],
     en: {
       word: "heap",
@@ -3552,7 +3558,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "linked-list",
-    category: "cs",
+    category: "data-structures",
     related: ["node", "array", "list", "tree", "pointer"],
     en: {
       word: "linked list",
@@ -3569,7 +3575,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "node",
-    category: "cs",
+    category: "data-structures",
     related: ["tree", "linked-list", "graph", "pointer", "array"],
     en: {
       word: "node",
@@ -3586,7 +3592,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "set",
-    category: "cs",
+    category: "data-structures",
     related: ["array", "list", "dictionary", "hash", "algorithm"],
     en: {
       word: "set",
@@ -3603,7 +3609,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "sorting",
-    category: "cs",
+    category: "algorithms",
     related: ["algorithm", "array", "list", "searching", "iteration"],
     en: {
       word: "sorting",
@@ -3620,7 +3626,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "searching",
-    category: "cs",
+    category: "algorithms",
     related: ["algorithm", "array", "tree", "sorting", "hash"],
     en: {
       word: "searching",
@@ -3736,7 +3742,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "array",
-    category: "cs",
+    category: "data-structures",
     related: ["list", "tuple", "stack", "dictionary", "iteration"],
     en: {
       word: "array",
@@ -3753,7 +3759,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "list",
-    category: "cs",
+    category: "data-structures",
     related: ["array", "tuple", "stack", "dictionary", "iteration"],
     en: {
       word: "list",
@@ -3770,7 +3776,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "dictionary",
-    category: "cs",
+    category: "data-structures",
     related: ["hash", "array", "list", "object", "json"],
     en: {
       word: "dictionary",
@@ -3787,7 +3793,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "tuple",
-    category: "cs",
+    category: "data-structures",
     related: ["array", "list", "dictionary", "variable", "function"],
     en: {
       word: "tuple",
@@ -3805,7 +3811,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "stack",
-    category: "cs",
+    category: "data-structures",
     related: ["recursion", "array", "list", "queue", "algorithm"],
     en: {
       word: "stack",
@@ -3823,7 +3829,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "tree",
-    category: "cs",
+    category: "data-structures",
     related: ["graph", "algorithm", "recursion", "array", "pointer"],
     en: {
       word: "tree",
@@ -3840,7 +3846,7 @@ export const TERMS: GlosarioTerm[] = [
   },
   {
     slug: "graph",
-    category: "cs",
+    category: "data-structures",
     related: ["tree", "algorithm", "array", "recursion", "pointer"],
     en: {
       word: "graph",
@@ -7904,6 +7910,2285 @@ export const TERMS: GlosarioTerm[] = [
       word: "validate",
       definition: "Comprobar que un valor, entrada o estructura de datos cumple el formato y las restricciones esperadas. La validacion ocurre tanto en el cliente (para UX) como en el servidor (para seguridad).",
       example: "if (!email.includes('@')) { throw new Error('Invalid email'); }",
+    },
+  },
+  // ── data structures ──────────────────────────────────────────────────────
+  {
+    slug: "deque",
+    category: "data-structures",
+    related: ["queue", "stack", "array", "linked-list"],
+    en: {
+      word: "deque",
+      definition: "Short for double-ended queue. A data structure that allows inserting and removing elements from both the front and the back in O(1) time. Combines the behaviors of a stack and a queue.",
+      example: "Use a deque to implement a sliding-window algorithm where you add to one end and remove from the other.",
+    },
+    es: {
+      word: "deque",
+      definition: "Abreviatura de double-ended queue (cola de doble extremo). Una estructura de datos que permite insertar y eliminar elementos tanto por el frente como por el final en tiempo O(1). Combina los comportamientos de una pila y una cola.",
+      example: "Use a deque to implement a sliding-window algorithm where you add to one end and remove from the other.",
+    },
+  },
+  {
+    slug: "vector",
+    category: "data-structures",
+    related: ["array", "list", "stack", "dynamic-array"],
+    en: {
+      word: "vector",
+      definition: "A dynamic array that can grow and shrink automatically. In C++ std::vector is the standard resizable array; in Java it is a thread-safe alternative to ArrayList. In most contexts, vector and dynamic array are synonyms.",
+      example: "std::vector<int> scores; scores.push_back(95); // grows automatically",
+    },
+    es: {
+      word: "vector",
+      definition: "Un array dinamico que puede crecer y reducirse automaticamente. En C++ std::vector es el array redimensionable estandar; en Java es una alternativa thread-safe a ArrayList. En la mayoria de contextos, vector y array dinamico son sinonimos.",
+      example: "std::vector<int> scores; scores.push_back(95); // grows automatically",
+    },
+  },
+  {
+    slug: "hash-map",
+    category: "data-structures",
+    related: ["hash-table", "dictionary", "hash", "map", "hash-set"],
+    en: {
+      word: "hash map",
+      definition: "A data structure that maps keys to values using a hash function for O(1) average lookup. HashMap is the class name in Java; other languages call the same concept a dictionary, map, or associative array.",
+      example: "HashMap<String, Integer> wordCount = new HashMap<>(); // Java hash map",
+    },
+    es: {
+      word: "hash map",
+      definition: "Una estructura de datos que asocia claves a valores usando una funcion hash para busquedas O(1) en promedio. HashMap es el nombre de la clase en Java; otros lenguajes llaman al mismo concepto diccionario, mapa o array asociativo.",
+      example: "HashMap<String, Integer> wordCount = new HashMap<>(); // Java hash map",
+    },
+  },
+  {
+    slug: "hash-table",
+    category: "data-structures",
+    related: ["hash-map", "hash", "dictionary", "hash-set", "array"],
+    en: {
+      word: "hash table",
+      definition: "The underlying data structure that implements hash maps and hash sets. It uses a hash function to compute an index into an array of buckets. Collisions are handled with chaining (linked lists) or open addressing.",
+      example: "The hash table resizes when the load factor exceeds 0.75 to maintain O(1) performance.",
+    },
+    es: {
+      word: "hash table",
+      definition: "La estructura de datos subyacente que implementa los hash maps y hash sets. Usa una funcion hash para calcular un indice en un array de cubetas. Las colisiones se manejan con encadenamiento (listas enlazadas) o direccionamiento abierto.",
+      example: "The hash table resizes when the load factor exceeds 0.75 to maintain O(1) performance.",
+    },
+  },
+  {
+    slug: "hash-set",
+    category: "data-structures",
+    related: ["set", "hash-table", "hash-map", "hash"],
+    en: {
+      word: "hash set",
+      definition: "A set implementation backed by a hash table, providing O(1) average time for add, remove, and contains operations. Elements must be hashable. HashSet is the class name in Java; Python's built-in set uses the same principle.",
+      example: "HashSet<String> seen = new HashSet<>(); if (seen.contains(id)) { /* duplicate */ }",
+    },
+    es: {
+      word: "hash set",
+      definition: "Una implementacion de set respaldada por una tabla hash, que proporciona tiempo O(1) promedio para las operaciones de agregar, eliminar y comprobar pertenencia. Los elementos deben ser hasheables. HashSet es el nombre de la clase en Java; el set integrado de Python usa el mismo principio.",
+      example: "HashSet<String> seen = new HashSet<>(); if (seen.contains(id)) { /* duplicate */ }",
+    },
+  },
+  {
+    slug: "binary-tree",
+    category: "data-structures",
+    related: ["tree", "node", "binary-search-tree", "heap", "recursion"],
+    en: {
+      word: "binary tree",
+      definition: "A tree data structure where each node has at most two children, called left and right. Binary trees are the basis for binary search trees, heaps, and many parsing algorithms.",
+      example: "A balanced binary tree with n nodes has height O(log n), enabling fast operations.",
+    },
+    es: {
+      word: "binary tree",
+      definition: "Una estructura de datos en arbol donde cada nodo tiene como maximo dos hijos, llamados izquierdo y derecho. Los arboles binarios son la base de los arboles de busqueda binaria, los heaps y muchos algoritmos de analisis.",
+      example: "A balanced binary tree with n nodes has height O(log n), enabling fast operations.",
+    },
+  },
+  {
+    slug: "binary-search-tree",
+    category: "data-structures",
+    related: ["binary-tree", "tree", "node", "binary-search", "avl-tree"],
+    en: {
+      word: "binary search tree",
+      definition: "A binary tree where each node's left subtree contains only values smaller than the node and the right subtree contains only larger values. This property enables O(log n) search, insert, and delete in a balanced tree.",
+      example: "Insert 5, 3, 7 into a BST: 3 goes left of 5, 7 goes right — searching for 7 takes two steps.",
+    },
+    es: {
+      word: "binary search tree",
+      definition: "Un arbol binario donde el subarbol izquierdo de cada nodo contiene solo valores menores que el nodo y el subarbol derecho solo valores mayores. Esta propiedad permite busqueda, insercion y eliminacion en O(log n) en un arbol balanceado.",
+      example: "Insert 5, 3, 7 into a BST: 3 goes left of 5, 7 goes right — searching for 7 takes two steps.",
+    },
+  },
+  {
+    slug: "avl-tree",
+    category: "data-structures",
+    related: ["binary-search-tree", "red-black-tree", "tree", "node", "recursion"],
+    en: {
+      word: "AVL tree",
+      definition: "A self-balancing binary search tree where the heights of the two child subtrees of any node differ by at most one. Named after inventors Adelson-Velsky and Landis. Guarantees O(log n) operations by rebalancing via rotations after insertions and deletions.",
+      example: "An AVL tree rebalances itself after each insert to keep height O(log n).",
+    },
+    es: {
+      word: "AVL tree",
+      definition: "Un arbol de busqueda binaria autobalanceado donde las alturas de los dos subarboles hijos de cualquier nodo difieren en como maximo uno. Nombrado en honor a sus inventores Adelson-Velsky y Landis. Garantiza operaciones O(log n) rebalanceandose mediante rotaciones tras inserciones y eliminaciones.",
+      example: "An AVL tree rebalances itself after each insert to keep height O(log n).",
+    },
+  },
+  {
+    slug: "red-black-tree",
+    category: "data-structures",
+    related: ["avl-tree", "binary-search-tree", "tree", "node"],
+    en: {
+      word: "red-black tree",
+      definition: "A self-balancing binary search tree where each node carries an extra bit (red or black) used to enforce balance rules. Guarantees O(log n) worst-case for search, insert, and delete. Used internally by Java's TreeMap and C++'s std::map.",
+      example: "Java's TreeMap uses a red-black tree to keep keys sorted with O(log n) operations.",
+    },
+    es: {
+      word: "red-black tree",
+      definition: "Un arbol de busqueda binaria autobalanceado donde cada nodo lleva un bit extra (rojo o negro) usado para aplicar reglas de balance. Garantiza O(log n) en el peor caso para busqueda, insercion y eliminacion. Se usa internamente en el TreeMap de Java y en std::map de C++.",
+      example: "Java's TreeMap uses a red-black tree to keep keys sorted with O(log n) operations.",
+    },
+  },
+  {
+    slug: "b-tree",
+    category: "data-structures",
+    related: ["tree", "binary-search-tree", "node", "index", "database"],
+    en: {
+      word: "B-tree",
+      definition: "A self-balancing search tree designed for systems that read and write large blocks of data (like disks). Each node can have many children, keeping the tree shallow. Database indexes and file systems widely use B-trees and their variant B+ trees.",
+      example: "PostgreSQL uses B-tree indexes by default because they support range queries efficiently.",
+    },
+    es: {
+      word: "B-tree",
+      definition: "Un arbol de busqueda autobalanceado disenado para sistemas que leen y escriben grandes bloques de datos (como discos). Cada nodo puede tener muchos hijos, manteniendo el arbol poco profundo. Los indices de bases de datos y los sistemas de archivos usan ampliamente los B-trees y su variante B+ tree.",
+      example: "PostgreSQL uses B-tree indexes by default because they support range queries efficiently.",
+    },
+  },
+  {
+    slug: "trie",
+    category: "data-structures",
+    related: ["tree", "node", "string", "binary-search-tree", "hash-map"],
+    en: {
+      word: "trie",
+      definition: "A tree data structure used for storing strings where each edge represents a character. Also called a prefix tree. Enables O(m) lookup where m is the word length, regardless of how many strings are stored. Used in autocomplete, spell checkers, and IP routing.",
+      example: "An autocomplete feature uses a trie to find all words that start with the typed prefix.",
+    },
+    es: {
+      word: "trie",
+      definition: "Una estructura de datos en arbol usada para almacenar strings donde cada arista representa un caracter. Tambien llamado arbol de prefijos. Permite busquedas O(m) donde m es la longitud de la palabra, independientemente de cuantos strings esten almacenados. Se usa en autocompletado, correctores ortograficos y enrutamiento IP.",
+      example: "An autocomplete feature uses a trie to find all words that start with the typed prefix.",
+    },
+  },
+  {
+    slug: "edge",
+    category: "data-structures",
+    related: ["graph", "vertex", "node", "directed-graph", "weighted-graph"],
+    en: {
+      word: "edge",
+      definition: "A connection between two vertices in a graph. Edges can be directed (one-way) or undirected (two-way), and can carry a weight (cost). In a road map graph, an edge represents a road between two cities.",
+      example: "The graph has an edge from node A to node B with weight 5 — meaning traveling A to B costs 5.",
+    },
+    es: {
+      word: "edge",
+      definition: "Una conexion entre dos vertices en un grafo. Las aristas pueden ser dirigidas (en un sentido) o no dirigidas (en ambos sentidos), y pueden llevar un peso (coste). En un grafo de mapa de carreteras, una arista representa una carretera entre dos ciudades.",
+      example: "The graph has an edge from node A to node B with weight 5 — meaning traveling A to B costs 5.",
+    },
+  },
+  {
+    slug: "vertex",
+    category: "data-structures",
+    related: ["graph", "edge", "node", "directed-graph", "weighted-graph"],
+    en: {
+      word: "vertex",
+      definition: "A fundamental unit of a graph, also called a node. Vertices represent entities (cities, users, web pages) and edges represent relationships between them. The plural is vertices.",
+      example: "Each user in a social network is a vertex; each friendship is an edge.",
+    },
+    es: {
+      word: "vertex",
+      definition: "La unidad fundamental de un grafo, tambien llamada nodo. Los vertices representan entidades (ciudades, usuarios, paginas web) y las aristas representan relaciones entre ellos. El plural es vertices.",
+      example: "Each user in a social network is a vertex; each friendship is an edge.",
+    },
+  },
+  {
+    slug: "directed-graph",
+    category: "data-structures",
+    related: ["graph", "edge", "vertex", "weighted-graph", "tree"],
+    en: {
+      word: "directed graph",
+      definition: "A graph where each edge has a direction, going from one vertex to another but not necessarily back. Also called a digraph. Used to model one-way relationships like web links, task dependencies, and Twitter follows.",
+      example: "A task dependency graph is directed: task B depends on A, but A does not depend on B.",
+    },
+    es: {
+      word: "directed graph",
+      definition: "Un grafo donde cada arista tiene una direccion, yendo de un vertice a otro pero no necesariamente de vuelta. Tambien llamado digrafo. Se usa para modelar relaciones unidireccionales como enlaces web, dependencias de tareas y seguimientos en Twitter.",
+      example: "A task dependency graph is directed: task B depends on A, but A does not depend on B.",
+    },
+  },
+  {
+    slug: "weighted-graph",
+    category: "data-structures",
+    related: ["graph", "edge", "directed-graph", "vertex", "algorithm"],
+    en: {
+      word: "weighted graph",
+      definition: "A graph where each edge carries a numeric weight representing a cost, distance, or capacity. Shortest-path algorithms like Dijkstra's operate on weighted graphs to find the minimum-cost route between vertices.",
+      example: "A flight-route graph is weighted: each edge carries the distance in kilometers between airports.",
+    },
+    es: {
+      word: "weighted graph",
+      definition: "Un grafo donde cada arista lleva un peso numerico que representa un coste, distancia o capacidad. Los algoritmos de camino mas corto como el de Dijkstra operan sobre grafos ponderados para encontrar la ruta de minimo coste entre vertices.",
+      example: "A flight-route graph is weighted: each edge carries the distance in kilometers between airports.",
+    },
+  },
+  {
+    slug: "priority-queue",
+    category: "data-structures",
+    related: ["queue", "heap", "sorting", "algorithm"],
+    en: {
+      word: "priority queue",
+      definition: "A queue where each element has a priority and the element with the highest (or lowest) priority is always dequeued first, regardless of insertion order. Usually implemented with a heap. Used in Dijkstra's algorithm, task schedulers, and event simulation.",
+      example: "A priority queue processes the highest-priority support ticket first, not the oldest one.",
+    },
+    es: {
+      word: "priority queue",
+      definition: "Una cola donde cada elemento tiene una prioridad y el elemento con mayor (o menor) prioridad siempre se extrae primero, independientemente del orden de insercion. Normalmente se implementa con un heap. Se usa en el algoritmo de Dijkstra, planificadores de tareas y simulacion de eventos.",
+      example: "A priority queue processes the highest-priority support ticket first, not the oldest one.",
+    },
+  },
+  {
+    slug: "bloom-filter",
+    category: "data-structures",
+    related: ["hash-table", "hash", "set", "hash-set"],
+    en: {
+      word: "bloom filter",
+      definition: "A space-efficient probabilistic data structure that tests whether an element is a member of a set. It can return false positives (saying an item is present when it is not) but never false negatives. Used in databases, caches, and spam filters to avoid expensive lookups.",
+      example: "Chrome uses a bloom filter to quickly check if a URL might be malicious before doing a full lookup.",
+    },
+    es: {
+      word: "bloom filter",
+      definition: "Una estructura de datos probabilistica y eficiente en espacio que comprueba si un elemento pertenece a un conjunto. Puede devolver falsos positivos (decir que un elemento esta presente cuando no lo esta) pero nunca falsos negativos. Se usa en bases de datos, cachés y filtros de spam para evitar consultas costosas.",
+      example: "Chrome uses a bloom filter to quickly check if a URL might be malicious before doing a full lookup.",
+    },
+  },
+  {
+    slug: "circular-buffer",
+    category: "data-structures",
+    related: ["queue", "array", "deque", "buffer"],
+    en: {
+      word: "circular buffer",
+      definition: "A fixed-size buffer that wraps around when it reaches the end, overwriting the oldest data. Also called a ring buffer. Commonly used in audio processing, logging, and producer-consumer scenarios where you always want the most recent N items.",
+      example: "A circular buffer of size 1024 keeps the last 1024 log entries without allocating more memory.",
+    },
+    es: {
+      word: "circular buffer",
+      definition: "Un buffer de tamano fijo que se reinicia cuando llega al final, sobreescribiendo los datos mas antiguos. Tambien llamado ring buffer. Se usa comunmente en procesamiento de audio, logging y escenarios productor-consumidor donde siempre se quieren los N elementos mas recientes.",
+      example: "A circular buffer of size 1024 keeps the last 1024 log entries without allocating more memory.",
+    },
+  },
+  {
+    slug: "sparse-matrix",
+    category: "data-structures",
+    related: ["array", "hash-map", "graph", "algorithm"],
+    en: {
+      word: "sparse matrix",
+      definition: "A matrix in which most elements are zero. Storing it as a full 2D array wastes memory, so sparse matrices are stored using compact formats (like a list of (row, col, value) triples) that only record non-zero entries. Common in machine learning, graph algorithms, and scientific computing.",
+      example: "A 1 million by 1 million adjacency matrix for a sparse graph is stored as a sparse matrix to avoid 1 TB of RAM.",
+    },
+    es: {
+      word: "sparse matrix",
+      definition: "Una matriz en la que la mayoria de los elementos son cero. Almacenarla como un array 2D completo desperdicia memoria, por lo que las matrices dispersas se almacenan usando formatos compactos (como una lista de triples (fila, columna, valor)) que solo registran las entradas no nulas. Es comun en machine learning, algoritmos de grafos y computacion cientifica.",
+      example: "A 1 million by 1 million adjacency matrix for a sparse graph is stored as a sparse matrix to avoid 1 TB of RAM.",
+    },
+  },
+  // ── algorithms ────────────────────────────────────────────────────────────
+  {
+    slug: "binary-search",
+    category: "algorithms",
+    related: ["searching", "array", "binary-search-tree", "sorting", "iteration"],
+    en: {
+      word: "binary search",
+      definition: "An algorithm that finds a target value in a sorted array by repeatedly halving the search range. Each step eliminates half the remaining elements, giving O(log n) time complexity. The array must be sorted for binary search to work.",
+      example: "Binary search on a sorted array of 1 million items takes at most 20 comparisons.",
+    },
+    es: {
+      word: "binary search",
+      definition: "Un algoritmo que encuentra un valor objetivo en un array ordenado dividiendo repetidamente el rango de busqueda a la mitad. Cada paso elimina la mitad de los elementos restantes, dando una complejidad temporal O(log n). El array debe estar ordenado para que la busqueda binaria funcione.",
+      example: "Binary search on a sorted array of 1 million items takes at most 20 comparisons.",
+    },
+  },
+  {
+    slug: "breadth-first-search",
+    category: "algorithms",
+    related: ["depth-first-search", "graph", "tree", "queue", "traversal"],
+    en: {
+      word: "breadth-first search",
+      definition: "A graph traversal algorithm that explores all neighbors of a node before moving to the next level. Uses a queue to track the next nodes to visit. BFS finds the shortest path in an unweighted graph and is used in social network friend suggestions.",
+      example: "BFS on a tree visits all nodes level by level: root first, then its children, then grandchildren.",
+    },
+    es: {
+      word: "breadth-first search",
+      definition: "Un algoritmo de recorrido de grafos que explora todos los vecinos de un nodo antes de pasar al siguiente nivel. Usa una cola para rastrear los proximos nodos a visitar. BFS encuentra el camino mas corto en un grafo no ponderado y se usa en sugerencias de amigos en redes sociales.",
+      example: "BFS on a tree visits all nodes level by level: root first, then its children, then grandchildren.",
+    },
+  },
+  {
+    slug: "depth-first-search",
+    category: "algorithms",
+    related: ["breadth-first-search", "graph", "tree", "stack", "recursion", "traversal"],
+    en: {
+      word: "depth-first search",
+      definition: "A graph traversal algorithm that explores as far as possible along a branch before backtracking. Can be implemented recursively or with an explicit stack. DFS is used for topological sorting, cycle detection, and maze solving.",
+      example: "DFS on a file system visits every file in a directory before moving to the next sibling directory.",
+    },
+    es: {
+      word: "depth-first search",
+      definition: "Un algoritmo de recorrido de grafos que explora todo lo posible a lo largo de una rama antes de retroceder. Puede implementarse recursivamente o con una pila explicita. DFS se usa para ordenamiento topologico, deteccion de ciclos y resolucion de laberintos.",
+      example: "DFS on a file system visits every file in a directory before moving to the next sibling directory.",
+    },
+  },
+  {
+    slug: "divide-and-conquer",
+    category: "algorithms",
+    related: ["recursion", "merge-sort", "quicksort", "binary-search", "algorithm"],
+    en: {
+      word: "divide and conquer",
+      definition: "An algorithm design strategy that breaks a problem into smaller subproblems of the same type, solves them recursively, and combines the results. Merge sort and quicksort are classic examples. The approach often yields O(n log n) or O(log n) time complexity.",
+      example: "Merge sort divides the array in half, sorts each half, then merges them — a classic divide and conquer approach.",
+    },
+    es: {
+      word: "divide and conquer",
+      definition: "Una estrategia de diseno de algoritmos que divide un problema en subproblemas mas pequenos del mismo tipo, los resuelve recursivamente y combina los resultados. Merge sort y quicksort son ejemplos clasicos. El enfoque suele dar complejidades temporales O(n log n) u O(log n).",
+      example: "Merge sort divides the array in half, sorts each half, then merges them — a classic divide and conquer approach.",
+    },
+  },
+  {
+    slug: "dynamic-programming",
+    category: "algorithms",
+    related: ["recursion", "algorithm", "divide-and-conquer", "iteration"],
+    en: {
+      word: "dynamic programming",
+      definition: "An optimization technique that solves problems by breaking them into overlapping subproblems and storing each subproblem's result to avoid redundant computation. Two approaches: top-down (memoization) and bottom-up (tabulation). Common in shortest-path, knapsack, and sequence-alignment problems.",
+      example: "Computing Fibonacci with DP stores each result: fib(n) = fib(n-1) + fib(n-2), computed only once.",
+    },
+    es: {
+      word: "dynamic programming",
+      definition: "Una tecnica de optimizacion que resuelve problemas dividiendolos en subproblemas solapados y almacenando el resultado de cada subproblema para evitar computos redundantes. Dos enfoques: top-down (memoizacion) y bottom-up (tabulacion). Comun en problemas de camino mas corto, mochila y alineamiento de secuencias.",
+      example: "Computing Fibonacci with DP stores each result: fib(n) = fib(n-1) + fib(n-2), computed only once.",
+    },
+  },
+  {
+    slug: "greedy-algorithm",
+    category: "algorithms",
+    related: ["algorithm", "dynamic-programming", "sorting", "graph"],
+    en: {
+      word: "greedy algorithm",
+      definition: "An algorithm that makes the locally optimal choice at each step with the hope of finding a global optimum. Greedy algorithms are simple and fast but do not always produce the best solution. Examples include Dijkstra's shortest path and Huffman encoding.",
+      example: "A greedy coin-change algorithm always picks the largest coin: for 36 cents it picks 25, then 10, then 1.",
+    },
+    es: {
+      word: "greedy algorithm",
+      definition: "Un algoritmo que toma la decision localmente optima en cada paso esperando encontrar un optimo global. Los algoritmos greedy son simples y rapidos pero no siempre producen la mejor solucion. Ejemplos: el camino mas corto de Dijkstra y la codificacion de Huffman.",
+      example: "A greedy coin-change algorithm always picks the largest coin: for 36 cents it picks 25, then 10, then 1.",
+    },
+  },
+  {
+    slug: "merge-sort",
+    category: "algorithms",
+    related: ["quicksort", "sorting", "divide-and-conquer", "recursion", "array"],
+    en: {
+      word: "merge sort",
+      definition: "A stable, comparison-based sorting algorithm that uses divide and conquer. It splits the array in half recursively until each piece has one element, then merges the sorted pieces. Always O(n log n) in best, average, and worst case, but requires O(n) extra memory.",
+      example: "Merge sort on [3, 1, 2]: split into [3] and [1, 2], sort each, merge into [1, 2, 3].",
+    },
+    es: {
+      word: "merge sort",
+      definition: "Un algoritmo de ordenamiento estable y basado en comparaciones que usa divide y venceras. Divide el array a la mitad recursivamente hasta que cada pieza tiene un elemento, luego fusiona las piezas ordenadas. Siempre O(n log n) en el mejor, promedio y peor caso, pero requiere O(n) de memoria extra.",
+      example: "Merge sort on [3, 1, 2]: split into [3] and [1, 2], sort each, merge into [1, 2, 3].",
+    },
+  },
+  {
+    slug: "quicksort",
+    category: "algorithms",
+    related: ["merge-sort", "sorting", "divide-and-conquer", "recursion", "array"],
+    en: {
+      word: "quicksort",
+      definition: "A fast, in-place sorting algorithm that selects a pivot element and partitions the array into elements smaller and larger than the pivot, then sorts each partition recursively. Average O(n log n), worst case O(n²) with a bad pivot. Used in most standard library sort implementations.",
+      example: "Quicksort with pivot 5 on [3, 8, 1, 5, 2]: partition into [3, 1, 2] and [8], then sort each.",
+    },
+    es: {
+      word: "quicksort",
+      definition: "Un algoritmo de ordenamiento rapido e in-place que selecciona un elemento pivot y particiona el array en elementos menores y mayores que el pivot, luego ordena cada particion recursivamente. Promedio O(n log n), peor caso O(n²) con un pivot malo. Usado en la mayoria de implementaciones de sort de librerias estandar.",
+      example: "Quicksort with pivot 5 on [3, 8, 1, 5, 2]: partition into [3, 1, 2] and [8], then sort each.",
+    },
+  },
+  {
+    slug: "traversal",
+    category: "algorithms",
+    related: ["tree", "graph", "depth-first-search", "breadth-first-search", "recursion", "iteration"],
+    en: {
+      word: "traversal",
+      definition: "The process of visiting every node or element in a data structure in a systematic order. Common tree traversals are in-order, pre-order, and post-order. Graph traversals include BFS and DFS. Traversal is often used to search, transform, or print every element.",
+      example: "In-order traversal of a BST visits nodes in ascending order: left, root, right.",
+    },
+    es: {
+      word: "traversal",
+      definition: "El proceso de visitar cada nodo o elemento de una estructura de datos en un orden sistematico. Los recorridos de arboles comunes son en-orden, pre-orden y post-orden. Los recorridos de grafos incluyen BFS y DFS. El traversal se usa frecuentemente para buscar, transformar o imprimir cada elemento.",
+      example: "In-order traversal of a BST visits nodes in ascending order: left, root, right.",
+    },
+  },
+  // ── quality ───────────────────────────────────────────────────────────────
+  {
+    slug: "availability",
+    category: "quality",
+    related: ["reliability", "fault-tolerance", "redundancy", "uptime", "replication"],
+    en: {
+      word: "availability",
+      definition: "The percentage of time a system is operational and accessible. Measured as uptime: 99.9% availability allows about 8.7 hours of downtime per year. High availability requires redundancy, load balancing, and failover mechanisms.",
+      example: "Our SLA guarantees 99.9% availability — no more than 8.7 hours of downtime per year.",
+    },
+    es: {
+      word: "availability",
+      definition: "El porcentaje de tiempo que un sistema esta operativo y accesible. Se mide como tiempo de actividad: una disponibilidad del 99,9% permite unas 8,7 horas de inactividad al ano. La alta disponibilidad requiere redundancia, balanceo de carga y mecanismos de failover.",
+      example: "Our SLA guarantees 99.9% availability — no more than 8.7 hours of downtime per year.",
+    },
+  },
+  {
+    slug: "compatibility",
+    category: "quality",
+    related: ["portability", "interoperability", "extensibility", "api"],
+    en: {
+      word: "compatibility",
+      definition: "The ability of software to work correctly with other systems, libraries, browsers, or older versions. Backward compatibility means existing code still works after an update; forward compatibility means new code works in older environments.",
+      example: "Check browser compatibility before shipping — the feature uses a CSS property that IE does not support.",
+    },
+    es: {
+      word: "compatibility",
+      definition: "La capacidad del software de funcionar correctamente con otros sistemas, librerias, navegadores o versiones anteriores. La compatibilidad hacia atras significa que el codigo existente sigue funcionando tras una actualizacion; la compatibilidad hacia adelante significa que el nuevo codigo funciona en entornos mas antiguos.",
+      example: "Check browser compatibility before shipping — the feature uses a CSS property that IE does not support.",
+    },
+  },
+  {
+    slug: "complexity",
+    category: "quality",
+    related: ["simplicity", "maintainability", "refactor", "readability"],
+    en: {
+      word: "complexity",
+      definition: "The degree of difficulty in understanding or changing a system. High complexity slows development and increases bugs. Measured formally through cyclomatic complexity (number of independent code paths) or cognitive complexity (how hard code is to read).",
+      example: "This function has cyclomatic complexity of 15 — break it into smaller pieces.",
+    },
+    es: {
+      word: "complexity",
+      definition: "El grado de dificultad para entender o cambiar un sistema. La alta complejidad ralentiza el desarrollo y aumenta los errores. Se mide formalmente mediante la complejidad ciclomatica (numero de caminos de codigo independientes) o la complejidad cognitiva (lo dificil que es leer el codigo).",
+      example: "This function has cyclomatic complexity of 15 — break it into smaller pieces.",
+    },
+  },
+  {
+    slug: "consistency",
+    category: "quality",
+    related: ["reliability", "correctness", "durability", "eventual-consistency"],
+    en: {
+      word: "consistency",
+      definition: "The property of a system behaving the same way given the same inputs. In databases (ACID), consistency means data remains valid after any transaction. In APIs, consistency means endpoints follow the same naming and structure conventions.",
+      example: "All API endpoints follow the same naming convention — consistency makes the API easier to learn.",
+    },
+    es: {
+      word: "consistency",
+      definition: "La propiedad de un sistema de comportarse igual ante las mismas entradas. En bases de datos (ACID), la consistencia significa que los datos permanecen validos tras cualquier transaccion. En APIs, la consistencia significa que los endpoints siguen las mismas convenciones de nombres y estructura.",
+      example: "All API endpoints follow the same naming convention — consistency makes the API easier to learn.",
+    },
+  },
+  {
+    slug: "correctness",
+    category: "quality",
+    related: ["testing", "reliability", "validation", "verification"],
+    en: {
+      word: "correctness",
+      definition: "The degree to which software behaves according to its specification. A correct program does what it is supposed to do for all valid inputs. Verified through tests, proofs, and formal methods.",
+      example: "Before shipping, we verified correctness by running the algorithm against 10,000 known test cases.",
+    },
+    es: {
+      word: "correctness",
+      definition: "El grado en que el software se comporta segun su especificacion. Un programa correcto hace lo que debe hacer para todas las entradas validas. Se verifica mediante pruebas, demostraciones y metodos formales.",
+      example: "Before shipping, we verified correctness by running the algorithm against 10,000 known test cases.",
+    },
+  },
+  {
+    slug: "durability",
+    category: "quality",
+    related: ["reliability", "consistency", "replication", "database"],
+    en: {
+      word: "durability",
+      definition: "In databases (ACID), durability guarantees that a committed transaction persists even if the system crashes. More broadly, durability describes how long a system or its data survives failures, power loss, or time.",
+      example: "Durability in PostgreSQL means a committed transaction survives a power failure — data is written to disk.",
+    },
+    es: {
+      word: "durability",
+      definition: "En bases de datos (ACID), la durabilidad garantiza que una transaccion confirmada persiste incluso si el sistema falla. De forma mas amplia, la durabilidad describe cuanto tiempo sobrevive un sistema o sus datos ante fallos, cortes de luz o el paso del tiempo.",
+      example: "Durability in PostgreSQL means a committed transaction survives a power failure — data is written to disk.",
+    },
+  },
+  {
+    slug: "efficiency",
+    category: "quality",
+    related: ["performance", "optimization", "complexity", "throughput"],
+    en: {
+      word: "efficiency",
+      definition: "The ability to accomplish a task using minimal resources — time, memory, CPU, or network bandwidth. An efficient algorithm produces the correct result faster or with less memory than a less efficient one.",
+      example: "The new algorithm is more efficient — it completes in O(n log n) instead of O(n²).",
+    },
+    es: {
+      word: "efficiency",
+      definition: "La capacidad de realizar una tarea usando el minimo de recursos: tiempo, memoria, CPU o ancho de banda. Un algoritmo eficiente produce el resultado correcto mas rapido o con menos memoria que uno menos eficiente.",
+      example: "The new algorithm is more efficient — it completes in O(n log n) instead of O(n²).",
+    },
+  },
+  {
+    slug: "extensibility",
+    category: "quality",
+    related: ["modularity", "flexibility", "design-pattern", "coupling"],
+    en: {
+      word: "extensibility",
+      definition: "How easily new features or capabilities can be added to a system without modifying existing code. Achieved through abstractions, interfaces, and principles like open/closed: open for extension, closed for modification.",
+      example: "The plugin architecture gives high extensibility — you can add new export formats without touching the core.",
+    },
+    es: {
+      word: "extensibility",
+      definition: "Con que facilidad se pueden agregar nuevas funcionalidades o capacidades a un sistema sin modificar el codigo existente. Se consigue mediante abstracciones, interfaces y principios como el de abierto/cerrado: abierto para la extension, cerrado para la modificacion.",
+      example: "The plugin architecture gives high extensibility — you can add new export formats without touching the core.",
+    },
+  },
+  {
+    slug: "fault-tolerance",
+    category: "quality",
+    related: ["reliability", "availability", "redundancy", "resilience", "failover"],
+    en: {
+      word: "fault tolerance",
+      definition: "The ability of a system to continue operating correctly even when some components fail. Achieved through redundancy, retries, circuit breakers, and graceful degradation. A fault-tolerant system fails safely rather than crashing entirely.",
+      example: "The distributed database is fault-tolerant — it continues serving requests even if one node goes down.",
+    },
+    es: {
+      word: "fault tolerance",
+      definition: "La capacidad de un sistema para seguir funcionando correctamente aunque algunos componentes fallen. Se consigue mediante redundancia, reintentos, circuit breakers y degradacion gradual. Un sistema tolerante a fallos falla de forma segura en lugar de caerse por completo.",
+      example: "The distributed database is fault-tolerant — it continues serving requests even if one node goes down.",
+    },
+  },
+  {
+    slug: "flexibility",
+    category: "quality",
+    related: ["extensibility", "configurability", "adaptability", "modularity"],
+    en: {
+      word: "flexibility",
+      definition: "How easily a system can be adapted to different requirements or environments without major rework. Flexibility includes both runtime configuration (changing behavior without code changes) and design-time extensibility.",
+      example: "The flexible configuration system lets teams switch between cloud providers by changing environment variables.",
+    },
+    es: {
+      word: "flexibility",
+      definition: "Con que facilidad puede adaptarse un sistema a distintos requisitos o entornos sin grandes reelaboraciones. La flexibilidad incluye la configuracion en tiempo de ejecucion (cambiar el comportamiento sin cambiar codigo) y la extensibilidad en tiempo de diseno.",
+      example: "The flexible configuration system lets teams switch between cloud providers by changing environment variables.",
+    },
+  },
+  {
+    slug: "maintainability",
+    category: "quality",
+    related: ["readability", "testability", "modularity", "technical-debt", "complexity"],
+    en: {
+      word: "maintainability",
+      definition: "How easily software can be understood, modified, and extended to fix bugs, add features, or adapt to changes. High maintainability requires readable code, clear structure, good documentation, and comprehensive tests.",
+      example: "High test coverage improves maintainability — developers can refactor with confidence that they have not broken anything.",
+    },
+    es: {
+      word: "maintainability",
+      definition: "Con que facilidad puede entenderse, modificarse y ampliarse el software para corregir errores, agregar funcionalidades o adaptarse a cambios. La alta mantenibilidad requiere codigo legible, estructura clara, buena documentacion y tests completos.",
+      example: "High test coverage improves maintainability — developers can refactor with confidence that they have not broken anything.",
+    },
+  },
+  {
+    slug: "modularity",
+    category: "quality",
+    related: ["coupling", "cohesion", "separation-of-concerns", "reusability", "extensibility"],
+    en: {
+      word: "modularity",
+      definition: "The degree to which a system is composed of separate, self-contained modules that can be developed, tested, and deployed independently. Reduces coupling and increases reusability and flexibility.",
+      example: "The modular architecture lets the team replace the payment provider without touching the order system.",
+    },
+    es: {
+      word: "modularity",
+      definition: "El grado en que un sistema esta compuesto por modulos separados e independientes que pueden desarrollarse, probarse y desplegarse de forma independiente. Reduce el acoplamiento y aumenta la reutilizabilidad y la flexibilidad.",
+      example: "The modular architecture lets the team replace the payment provider without touching the order system.",
+    },
+  },
+  {
+    slug: "observability",
+    category: "quality",
+    related: ["logging", "traceability", "monitoring", "performance", "debugging"],
+    en: {
+      word: "observability",
+      definition: "The ability to understand the internal state of a system from its external outputs — logs, metrics, and traces. A highly observable system makes it easy to diagnose production problems without deploying new code.",
+      example: "Good observability means you can answer 'what is happening right now?' by looking at dashboards and logs.",
+    },
+    es: {
+      word: "observability",
+      definition: "La capacidad de entender el estado interno de un sistema a partir de sus salidas externas: logs, metricas y trazas. Un sistema con alta observabilidad facilita el diagnostico de problemas en produccion sin necesidad de desplegar nuevo codigo.",
+      example: "Good observability means you can answer 'what is happening right now?' by looking at dashboards and logs.",
+    },
+  },
+  {
+    slug: "performance",
+    category: "quality",
+    related: ["efficiency", "scalability", "throughput", "latency", "optimization"],
+    en: {
+      word: "performance",
+      definition: "How fast and efficiently a system responds to requests under expected and peak load. Measured through response time, throughput, CPU usage, and memory consumption. Poor performance is often discovered through profiling and load testing.",
+      example: "We profiled the endpoint and found a slow query that was degrading performance under load.",
+    },
+    es: {
+      word: "performance",
+      definition: "La rapidez y eficiencia con que un sistema responde a peticiones bajo carga normal y maxima. Se mide mediante tiempo de respuesta, throughput, uso de CPU y consumo de memoria. El rendimiento deficiente suele detectarse mediante profiling y pruebas de carga.",
+      example: "We profiled the endpoint and found a slow query that was degrading performance under load.",
+    },
+  },
+  {
+    slug: "portability",
+    category: "quality",
+    related: ["compatibility", "interoperability", "docker", "environment"],
+    en: {
+      word: "portability",
+      definition: "The ease with which software can run on different platforms, operating systems, or environments with minimal changes. High portability means the same code works on macOS, Linux, and Windows without modification.",
+      example: "Docker improves portability — the same container image runs identically in development and production.",
+    },
+    es: {
+      word: "portability",
+      definition: "La facilidad con que el software puede ejecutarse en diferentes plataformas, sistemas operativos o entornos con cambios minimos. Alta portabilidad significa que el mismo codigo funciona en macOS, Linux y Windows sin modificaciones.",
+      example: "Docker improves portability — the same container image runs identically in development and production.",
+    },
+  },
+  {
+    slug: "readability",
+    category: "quality",
+    related: ["maintainability", "complexity", "documentation", "simplicity"],
+    en: {
+      word: "readability",
+      definition: "How easily a human can understand code. Readable code uses clear names, consistent formatting, and logical structure. Often considered more important than cleverness — code is read far more often than it is written.",
+      example: "Choose readability over brevity — future maintainers will thank you.",
+    },
+    es: {
+      word: "readability",
+      definition: "Con que facilidad puede entender un ser humano el codigo. El codigo legible usa nombres claros, formato consistente y estructura logica. A menudo se considera mas importante que la astucia: el codigo se lee mucho mas de lo que se escribe.",
+      example: "Choose readability over brevity — future maintainers will thank you.",
+    },
+  },
+  {
+    slug: "reliability",
+    category: "quality",
+    related: ["availability", "fault-tolerance", "correctness", "stability", "resilience"],
+    en: {
+      word: "reliability",
+      definition: "The ability of a system to perform its required functions without failure over a specified period. Reliability focuses on correct behavior over time, not just uptime. A reliable system does the right thing, consistently.",
+      example: "The payment service has high reliability — it has not lost a transaction in two years of production use.",
+    },
+    es: {
+      word: "reliability",
+      definition: "La capacidad de un sistema de realizar sus funciones requeridas sin fallos durante un periodo especificado. La fiabilidad se centra en el comportamiento correcto a lo largo del tiempo, no solo en el tiempo de actividad. Un sistema fiable hace lo correcto de forma consistente.",
+      example: "The payment service has high reliability — it has not lost a transaction in two years of production use.",
+    },
+  },
+  {
+    slug: "reusability",
+    category: "quality",
+    related: ["modularity", "dry", "abstraction", "coupling", "design-pattern"],
+    en: {
+      word: "reusability",
+      definition: "The degree to which code, components, or modules can be used in multiple places or applications without modification. Increases with clear abstractions, loose coupling, and well-defined interfaces.",
+      example: "The auth library has high reusability — it powers five different internal products.",
+    },
+    es: {
+      word: "reusability",
+      definition: "El grado en que el codigo, los componentes o los modulos pueden usarse en multiples lugares o aplicaciones sin modificacion. Aumenta con abstracciones claras, acoplamiento debil e interfaces bien definidas.",
+      example: "The auth library has high reusability — it powers five different internal products.",
+    },
+  },
+  {
+    slug: "robustness",
+    category: "quality",
+    related: ["fault-tolerance", "reliability", "error", "validation", "resilience"],
+    en: {
+      word: "robustness",
+      definition: "The ability of a system to handle errors, unexpected inputs, and edge cases gracefully without crashing. A robust system fails safely and gives meaningful error messages rather than silently producing wrong results.",
+      example: "The API is robust — it validates all inputs and returns helpful errors instead of crashing on bad data.",
+    },
+    es: {
+      word: "robustness",
+      definition: "La capacidad de un sistema de manejar errores, entradas inesperadas y casos extremos de forma elegante sin bloquearse. Un sistema robusto falla de forma segura y proporciona mensajes de error significativos en lugar de producir resultados incorrectos en silencio.",
+      example: "The API is robust — it validates all inputs and returns helpful errors instead of crashing on bad data.",
+    },
+  },
+  {
+    slug: "scalability",
+    category: "quality",
+    related: ["performance", "availability", "modularity", "load-balancer", "replication"],
+    wordForms: [
+      {
+        form: "scalable",
+        partOfSpeech: "adjective",
+        en: "Able to handle increased load by adding resources",
+        es: "Capaz de manejar mayor carga agregando recursos",
+        example: "The stateless design is scalable — just add more instances.",
+      },
+    ],
+    en: {
+      word: "scalability",
+      definition: "The ability of a system to handle increasing load by adding resources. Horizontal scalability means adding more servers; vertical scalability means upgrading existing hardware. Scalability is a key architectural goal for growing products.",
+      example: "The stateless API enables horizontal scalability — add more instances behind the load balancer as traffic grows.",
+    },
+    es: {
+      word: "scalability",
+      definition: "La capacidad de un sistema de manejar una carga creciente agregando recursos. La escalabilidad horizontal significa agregar mas servidores; la escalabilidad vertical significa mejorar el hardware existente. La escalabilidad es un objetivo arquitectonico clave para los productos en crecimiento.",
+      example: "The stateless API enables horizontal scalability — add more instances behind the load balancer as traffic grows.",
+    },
+  },
+  {
+    slug: "security",
+    category: "quality",
+    related: ["authentication", "authorization", "encryption", "vulnerability", "access-control"],
+    en: {
+      word: "security",
+      definition: "The protection of a system from unauthorized access, data breaches, and malicious attacks. Involves authentication, authorization, encryption, input validation, dependency patching, and following secure coding practices.",
+      example: "Security is a non-negotiable requirement — all API endpoints require authentication and all data is encrypted in transit.",
+    },
+    es: {
+      word: "security",
+      definition: "La proteccion de un sistema frente a accesos no autorizados, brechas de datos y ataques maliciosos. Implica autenticacion, autorizacion, cifrado, validacion de entradas, actualizacion de dependencias y seguir practicas de codigo seguro.",
+      example: "Security is a non-negotiable requirement — all API endpoints require authentication and all data is encrypted in transit.",
+    },
+  },
+  {
+    slug: "simplicity",
+    category: "quality",
+    related: ["complexity", "readability", "kiss", "maintainability"],
+    en: {
+      word: "simplicity",
+      definition: "The quality of being easy to understand and use, with no unnecessary complexity. Expressed in principles like KISS (Keep It Simple). Simple systems are easier to build, test, debug, and hand off to other developers.",
+      example: "Prefer the simple two-line solution over the clever one-liner — simplicity wins in the long run.",
+    },
+    es: {
+      word: "simplicity",
+      definition: "La cualidad de ser facil de entender y usar, sin complejidad innecesaria. Se expresa en principios como KISS (Keep It Simple). Los sistemas simples son mas faciles de construir, probar, depurar y transferir a otros desarrolladores.",
+      example: "Prefer the simple two-line solution over the clever one-liner — simplicity wins in the long run.",
+    },
+  },
+  {
+    slug: "stability",
+    category: "quality",
+    related: ["reliability", "robustness", "consistency", "availability"],
+    en: {
+      word: "stability",
+      definition: "How consistently a system behaves over time without unexpected crashes, regressions, or behavior changes. A stable system is predictable: the same inputs always produce the same outputs, and new releases do not break existing functionality.",
+      example: "The library has high stability — the public API has not changed across three major versions.",
+    },
+    es: {
+      word: "stability",
+      definition: "Con que consistencia se comporta un sistema a lo largo del tiempo sin caidas inesperadas, regresiones ni cambios de comportamiento. Un sistema estable es predecible: las mismas entradas siempre producen las mismas salidas, y las nuevas versiones no rompen la funcionalidad existente.",
+      example: "The library has high stability — the public API has not changed across three major versions.",
+    },
+  },
+  {
+    slug: "sustainability",
+    category: "quality",
+    related: ["maintainability", "technical-debt", "readability", "complexity"],
+    en: {
+      word: "sustainability",
+      definition: "The ability of a system or development process to continue long-term without accumulating so much technical debt that progress stalls. Sustainable software practices include realistic deadlines, regular refactoring, and good documentation.",
+      example: "The team adopted a sustainable pace — regular refactoring keeps technical debt low and the codebase healthy.",
+    },
+    es: {
+      word: "sustainability",
+      definition: "La capacidad de un sistema o proceso de desarrollo de continuar a largo plazo sin acumular tanta deuda tecnica que el progreso se detenga. Las practicas de software sostenible incluyen plazos realistas, refactorizacion regular y buena documentacion.",
+      example: "The team adopted a sustainable pace — regular refactoring keeps technical debt low and the codebase healthy.",
+    },
+  },
+  {
+    slug: "testability",
+    category: "quality",
+    related: ["maintainability", "dependency-injection", "modularity", "coupling", "coverage"],
+    en: {
+      word: "testability",
+      definition: "How easily software can be verified through automated tests. High testability usually means small, focused functions with clear inputs and outputs and minimal hidden dependencies. Dependency injection and loose coupling greatly improve testability.",
+      example: "Dependency injection improves testability — you can swap real services for mocks in unit tests.",
+    },
+    es: {
+      word: "testability",
+      definition: "Con que facilidad puede verificarse el software mediante pruebas automatizadas. Alta testeabilidad suele significar funciones pequenas y enfocadas con entradas y salidas claras y dependencias ocultas minimas. La inyeccion de dependencias y el acoplamiento debil mejoran enormemente la testeabilidad.",
+      example: "Dependency injection improves testability — you can swap real services for mocks in unit tests.",
+    },
+  },
+  {
+    slug: "traceability",
+    category: "quality",
+    related: ["observability", "logging", "audit", "debugging"],
+    en: {
+      word: "traceability",
+      definition: "The ability to track how requirements connect to code, tests, and deployments — and to follow a request through every service it touches at runtime. Distributed tracing tools like Jaeger and OpenTelemetry provide request-level traceability.",
+      example: "With distributed tracing, we have full traceability — we can see every service call a user request triggered.",
+    },
+    es: {
+      word: "traceability",
+      definition: "La capacidad de rastrear como los requisitos se conectan con el codigo, las pruebas y los despliegues, y de seguir una peticion por cada servicio que toca en tiempo de ejecucion. Las herramientas de trazabilidad distribuida como Jaeger y OpenTelemetry proporcionan trazabilidad a nivel de peticion.",
+      example: "With distributed tracing, we have full traceability — we can see every service call a user request triggered.",
+    },
+  },
+  {
+    slug: "usability",
+    category: "quality",
+    related: ["accessibility", "simplicity", "readability", "intuitive"],
+    en: {
+      word: "usability",
+      definition: "How easily and intuitively people can use a product to accomplish their goals. Good usability requires clear affordances, helpful error messages, consistent layout, and minimal friction. Evaluated through user research and usability testing.",
+      example: "Usability testing showed users were confused by the two-step form — we simplified it to a single step.",
+    },
+    es: {
+      word: "usability",
+      definition: "Con que facilidad e intuicion pueden usar las personas un producto para lograr sus objetivos. La buena usabilidad requiere senales claras, mensajes de error utiles, un diseno consistente y la minima friccion posible. Se evalua mediante investigacion de usuarios y pruebas de usabilidad.",
+      example: "Usability testing showed users were confused by the two-step form — we simplified it to a single step.",
+    },
+  },
+  {
+    slug: "accessibility",
+    category: "quality",
+    related: ["usability", "html", "dom", "frontend", "css"],
+    en: {
+      word: "accessibility",
+      definition: "The degree to which a product can be used by people with disabilities — visual, motor, and cognitive. Implemented through semantic HTML, ARIA attributes, keyboard navigation, and sufficient color contrast. Often abbreviated as a11y.",
+      example: "Screen readers need semantic HTML to work — accessibility requires proper heading structure and alt text on images.",
+    },
+    es: {
+      word: "accessibility",
+      definition: "El grado en que un producto puede ser usado por personas con discapacidad: visual, motora o cognitiva. Se implementa mediante HTML semantico, atributos ARIA, navegacion por teclado y contraste de color suficiente. A menudo se abrevia como a11y.",
+      example: "Screen readers need semantic HTML to work — accessibility requires proper heading structure and alt text on images.",
+    },
+  },
+  {
+    slug: "adaptability",
+    category: "quality",
+    related: ["flexibility", "extensibility", "configurability", "maintainability"],
+    en: {
+      word: "adaptability",
+      definition: "The ability of a system to adjust to changes in requirements, environment, or load without major rework. An adaptable system handles both predictable and unexpected changes gracefully, often through configuration and well-defined extension points.",
+      example: "The adaptable configuration system lets us switch payment providers by changing a single environment variable.",
+    },
+    es: {
+      word: "adaptability",
+      definition: "La capacidad de un sistema de ajustarse a cambios en los requisitos, el entorno o la carga sin grandes reelaboraciones. Un sistema adaptable maneja de forma elegante tanto los cambios predecibles como los inesperados, a menudo mediante configuracion y puntos de extension bien definidos.",
+      example: "The adaptable configuration system lets us switch payment providers by changing a single environment variable.",
+    },
+  },
+  {
+    slug: "auditability",
+    category: "quality",
+    related: ["traceability", "logging", "security", "compliance"],
+    en: {
+      word: "auditability",
+      definition: "The ability to trace and verify every action taken within a system, usually for compliance, security, or debugging. Requires complete, tamper-evident logs that record who did what and when. Essential in financial, healthcare, and government software.",
+      example: "The financial app requires full auditability — every record change is logged with the user ID and timestamp.",
+    },
+    es: {
+      word: "auditability",
+      definition: "La capacidad de rastrear y verificar cada accion realizada dentro de un sistema, normalmente para cumplimiento normativo, seguridad o depuracion. Requiere logs completos e inviolables que registren quien hizo que y cuando. Es esencial en software financiero, sanitario y gubernamental.",
+      example: "The financial app requires full auditability — every record change is logged with the user ID and timestamp.",
+    },
+  },
+  {
+    slug: "composability",
+    category: "quality",
+    related: ["modularity", "reusability", "composition", "coupling"],
+    en: {
+      word: "composability",
+      definition: "The ability to combine simple, well-defined components into more complex systems. High composability means components have clear interfaces and can be chained together like building blocks without unexpected side effects.",
+      example: "Unix pipes are composable — you can chain ls, grep, and sort without modifying any of them.",
+    },
+    es: {
+      word: "composability",
+      definition: "La capacidad de combinar componentes simples y bien definidos para formar sistemas mas complejos. Alta componibilidad significa que los componentes tienen interfaces claras y pueden encadenarse como bloques de construccion sin efectos secundarios inesperados.",
+      example: "Unix pipes are composable — you can chain ls, grep, and sort without modifying any of them.",
+    },
+  },
+  {
+    slug: "configurability",
+    category: "quality",
+    related: ["flexibility", "feature-flag", "environment", "adaptability"],
+    en: {
+      word: "configurability",
+      definition: "The degree to which a system's behavior can be changed without modifying code — through settings, feature flags, or environment variables. High configurability allows the same codebase to serve different environments and use cases.",
+      example: "Feature flags give high configurability — behavior can be toggled per user without a deployment.",
+    },
+    es: {
+      word: "configurability",
+      definition: "El grado en que el comportamiento de un sistema puede cambiarse sin modificar el codigo, mediante ajustes, feature flags o variables de entorno. Alta configurabilidad permite que la misma base de codigo sirva a diferentes entornos y casos de uso.",
+      example: "Feature flags give high configurability — behavior can be toggled per user without a deployment.",
+    },
+  },
+  {
+    slug: "interoperability",
+    category: "quality",
+    related: ["compatibility", "api", "protocol", "rest", "json"],
+    en: {
+      word: "interoperability",
+      definition: "The ability of different systems, services, or components to exchange and use information correctly. Achieved through standard protocols (REST, gRPC), data formats (JSON, XML), and open standards. Critical in microservice and third-party integration work.",
+      example: "The REST API and JSON format ensure interoperability with any client, regardless of programming language.",
+    },
+    es: {
+      word: "interoperability",
+      definition: "La capacidad de diferentes sistemas, servicios o componentes de intercambiar y usar informacion correctamente. Se consigue mediante protocolos estandar (REST, gRPC), formatos de datos (JSON, XML) y estandares abiertos. Es fundamental en el trabajo con microservicios e integraciones de terceros.",
+      example: "The REST API and JSON format ensure interoperability with any client, regardless of programming language.",
+    },
+  },
+  // ── engineering practices ─────────────────────────────────────────────────
+  {
+    slug: "code-duplication",
+    category: "engineering",
+    related: ["dry", "refactor", "maintainability", "code-smell"],
+    en: {
+      word: "code duplication",
+      definition: "The presence of identical or nearly identical code in multiple places, also called copy-paste code. Duplication makes maintenance harder because a bug fix must be applied in every copy. Eliminated by extracting shared logic into reusable functions or modules.",
+      example: "Extract the validation logic into a shared helper — removing code duplication means fixing a bug once fixes it everywhere.",
+    },
+    es: {
+      word: "code duplication",
+      definition: "La presencia de codigo identico o casi identico en multiples lugares, tambien llamado codigo copiado y pegado. La duplicacion hace que el mantenimiento sea mas dificil porque una correccion de error debe aplicarse en cada copia. Se elimina extrayendo la logica compartida en funciones o modulos reutilizables.",
+      example: "Extract the validation logic into a shared helper — removing code duplication means fixing a bug once fixes it everywhere.",
+    },
+  },
+  {
+    slug: "code-smell",
+    category: "engineering",
+    related: ["refactor", "maintainability", "complexity", "code-duplication"],
+    en: {
+      word: "code smell",
+      definition: "A surface indicator in source code that suggests a deeper problem. Common smells include long functions, too many parameters, deeply nested conditions, and duplicate code. Code smells do not always mean a bug exists, but they signal poor design that should be addressed.",
+      example: "A function with 10 parameters is a code smell — it probably has too many responsibilities.",
+    },
+    es: {
+      word: "code smell",
+      definition: "Un indicador superficial en el codigo fuente que sugiere un problema mas profundo. Los olores de codigo comunes incluyen funciones largas, demasiados parametros, condiciones muy anidadas y codigo duplicado. Los code smells no siempre indican un error, pero senalan un diseno deficiente que debe corregirse.",
+      example: "A function with 10 parameters is a code smell — it probably has too many responsibilities.",
+    },
+  },
+  {
+    slug: "coupling",
+    category: "engineering",
+    related: ["cohesion", "loose-coupling", "modularity", "dependency", "separation-of-concerns"],
+    en: {
+      word: "coupling",
+      definition: "The degree to which one module depends on another. High coupling makes code hard to change because modifying one module can break others. The goal is loose coupling: modules that interact through stable interfaces and know little about each other's internals.",
+      example: "Direct database calls in the UI layer create high coupling — introduce a service layer to decouple them.",
+    },
+    es: {
+      word: "coupling",
+      definition: "El grado en que un modulo depende de otro. El alto acoplamiento hace que el codigo sea dificil de cambiar porque modificar un modulo puede romper otros. El objetivo es el acoplamiento debil: modulos que interactuan a traves de interfaces estables y saben poco sobre los internos de los demas.",
+      example: "Direct database calls in the UI layer create high coupling — introduce a service layer to decouple them.",
+    },
+  },
+  {
+    slug: "cohesion",
+    category: "engineering",
+    related: ["coupling", "single-responsibility", "modularity", "separation-of-concerns"],
+    en: {
+      word: "cohesion",
+      definition: "The degree to which the elements inside a module belong together and serve a single purpose. A highly cohesive module does one thing well. Low cohesion — mixing unrelated responsibilities — makes code hard to understand, test, and reuse.",
+      example: "A class that handles both email sending and PDF generation has low cohesion — split it into two focused classes.",
+    },
+    es: {
+      word: "cohesion",
+      definition: "El grado en que los elementos dentro de un modulo pertenecen juntos y sirven a un unico proposito. Un modulo con alta cohesion hace una cosa bien. La baja cohesion, mezclar responsabilidades no relacionadas, hace que el codigo sea dificil de entender, probar y reutilizar.",
+      example: "A class that handles both email sending and PDF generation has low cohesion — split it into two focused classes.",
+    },
+  },
+  {
+    slug: "composition",
+    category: "engineering",
+    related: ["composability", "inheritance", "oop", "design-pattern", "coupling"],
+    en: {
+      word: "composition",
+      definition: "A design principle where complex behavior is built by combining simpler components, rather than through inheritance. 'Favor composition over inheritance' is a widely cited guideline from the Gang of Four design patterns book.",
+      example: "Instead of extending a base class, compose the object from smaller, focused components that can be swapped independently.",
+    },
+    es: {
+      word: "composition",
+      definition: "Un principio de diseno donde el comportamiento complejo se construye combinando componentes mas simples, en lugar de mediante herencia. 'Preferir la composicion sobre la herencia' es una directriz ampliamente citada del libro de patrones de diseno de la Banda de los Cuatro.",
+      example: "Instead of extending a base class, compose the object from smaller, focused components that can be swapped independently.",
+    },
+  },
+  {
+    slug: "convention",
+    category: "engineering",
+    related: ["consistency", "readability", "documentation", "dry"],
+    en: {
+      word: "convention",
+      definition: "An agreed-upon rule or style followed consistently across a codebase or team. Conventions cover naming (camelCase vs snake_case), file structure, commit message format, and more. Following conventions reduces cognitive load and eases onboarding.",
+      example: "By convention, React components are named in PascalCase — Button, not button or button-component.",
+    },
+    es: {
+      word: "convention",
+      definition: "Una regla o estilo acordado que se sigue de forma consistente en una base de codigo o equipo. Las convenciones cubren la nomenclatura (camelCase vs snake_case), la estructura de archivos, el formato de los mensajes de commit y mas. Seguir convenciones reduce la carga cognitiva y facilita la incorporacion de nuevos miembros.",
+      example: "By convention, React components are named in PascalCase — Button, not button or button-component.",
+    },
+  },
+  {
+    slug: "dependency-injection",
+    category: "engineering",
+    related: ["inversion-of-control", "coupling", "testability", "design-pattern", "loose-coupling"],
+    en: {
+      word: "dependency injection",
+      definition: "A design pattern where an object receives its dependencies from outside rather than creating them internally. Makes code more testable and loosely coupled by separating object construction from object use. Often abbreviated DI.",
+      example: "The service receives the database client via dependency injection — in tests, pass a mock client instead.",
+    },
+    es: {
+      word: "dependency injection",
+      definition: "Un patron de diseno donde un objeto recibe sus dependencias desde el exterior en lugar de crearlas internamente. Hace que el codigo sea mas testeable y con menor acoplamiento al separar la construccion del objeto de su uso. A menudo abreviado como DI.",
+      example: "The service receives the database client via dependency injection — in tests, pass a mock client instead.",
+    },
+  },
+  {
+    slug: "design-pattern",
+    category: "engineering",
+    related: ["solid", "coupling", "reusability", "composition", "inheritance"],
+    en: {
+      word: "design pattern",
+      definition: "A reusable solution to a commonly occurring problem in software design. Patterns are templates — not finished code — that describe a proven structure to adapt to your context. The most influential collection is the Gang of Four book: Singleton, Factory, Observer, Strategy, and more.",
+      example: "Use the Observer pattern to notify multiple subscribers when a user's status changes — no coupling between publisher and subscribers.",
+    },
+    es: {
+      word: "design pattern",
+      definition: "Una solucion reutilizable a un problema que se repite frecuentemente en el diseno de software. Los patrones son plantillas, no codigo terminado, que describen una estructura probada para adaptar a tu contexto. La coleccion mas influyente es el libro de la Banda de los Cuatro: Singleton, Factory, Observer, Strategy y mas.",
+      example: "Use the Observer pattern to notify multiple subscribers when a user's status changes — no coupling between publisher and subscribers.",
+    },
+  },
+  {
+    slug: "documentation",
+    category: "engineering",
+    related: ["readme", "changelog", "maintainability", "convention", "specification"],
+    en: {
+      word: "documentation",
+      definition: "Written explanations of how software works — API references, architecture guides, inline comments, and READMEs. Good documentation reduces onboarding time and preserves context for future maintainers. The best documentation explains the why, not just the what.",
+      example: "Without documentation, only the original author knows why this workaround exists.",
+    },
+    es: {
+      word: "documentation",
+      definition: "Explicaciones escritas de como funciona el software: referencias de API, guias de arquitectura, comentarios en linea y READMEs. La buena documentacion reduce el tiempo de incorporacion y preserva el contexto para los futuros mantenedores. La mejor documentacion explica el por que, no solo el que.",
+      example: "Without documentation, only the original author knows why this workaround exists.",
+    },
+  },
+  {
+    slug: "dry",
+    category: "engineering",
+    related: ["code-duplication", "reusability", "refactor", "single-responsibility"],
+    en: {
+      word: "DRY",
+      definition: "Short for Don't Repeat Yourself. A principle stating that every piece of knowledge should have a single, authoritative representation in a system. Violating DRY creates duplication that leads to inconsistency when one copy is updated and others are not.",
+      example: "Extract the tax calculation into a shared function — DRY means the logic lives in one place and is fixed once.",
+    },
+    es: {
+      word: "DRY",
+      definition: "Abreviatura de Don't Repeat Yourself (No te repitas). Un principio que establece que cada pieza de conocimiento debe tener una unica representacion autoritativa en un sistema. Violar DRY crea duplicacion que lleva a inconsistencias cuando una copia se actualiza y otras no.",
+      example: "Extract the tax calculation into a shared function — DRY means the logic lives in one place and is fixed once.",
+    },
+  },
+  {
+    slug: "fail-fast",
+    category: "engineering",
+    related: ["robustness", "validation", "error", "debugging"],
+    en: {
+      word: "fail fast",
+      definition: "A design principle where a system immediately reports an error when something unexpected happens, rather than continuing with invalid state. Fail-fast systems are easier to debug because errors surface close to their source, not in a distant caller.",
+      example: "Validate the config at startup and crash with a clear error message — fail fast prevents mysterious failures later.",
+    },
+    es: {
+      word: "fail fast",
+      definition: "Un principio de diseno donde un sistema reporta inmediatamente un error cuando ocurre algo inesperado, en lugar de continuar con un estado invalido. Los sistemas fail-fast son mas faciles de depurar porque los errores aparecen cerca de su origen, no en un llamador lejano.",
+      example: "Validate the config at startup and crash with a clear error message — fail fast prevents mysterious failures later.",
+    },
+  },
+  {
+    slug: "idempotency",
+    category: "engineering",
+    related: ["retry", "api", "rest", "http", "distributed-systems"],
+    wordForms: [
+      {
+        form: "idempotent",
+        partOfSpeech: "adjective",
+        en: "Producing the same result regardless of how many times applied",
+        es: "Que produce el mismo resultado independientemente de cuantas veces se aplique",
+        example: "PUT requests should be idempotent — applying the same update twice must not double-charge a user.",
+      },
+    ],
+    en: {
+      word: "idempotency",
+      definition: "The property of an operation that produces the same result whether applied once or many times. In HTTP, GET, PUT, and DELETE are idempotent; POST is usually not. Idempotent APIs are safe to retry on failure without risking double-execution.",
+      example: "Make the payment endpoint idempotent — retrying a duplicate request must not charge the user twice.",
+    },
+    es: {
+      word: "idempotency",
+      definition: "La propiedad de una operacion que produce el mismo resultado tanto si se aplica una como muchas veces. En HTTP, GET, PUT y DELETE son idempotentes; POST generalmente no lo es. Las APIs idempotentes son seguras de reintentar ante un fallo sin riesgo de doble ejecucion.",
+      example: "Make the payment endpoint idempotent — retrying a duplicate request must not charge the user twice.",
+    },
+  },
+  {
+    slug: "immutability",
+    category: "engineering",
+    related: ["immutable", "mutable", "functional-programming", "concurrency", "value-type"],
+    en: {
+      word: "immutability",
+      definition: "The practice or design property of not allowing data to change after creation. Immutable data is easier to reason about, inherently thread-safe, and free from accidental side effects. A core concept in functional programming and React state management.",
+      example: "Using immutable objects for shared state eliminates race conditions — no thread can modify what another is reading.",
+    },
+    es: {
+      word: "immutability",
+      definition: "La practica o propiedad de diseno de no permitir que los datos cambien tras su creacion. Los datos inmutables son mas faciles de razonar, son intrinsecamente thread-safe y estan libres de efectos secundarios accidentales. Es un concepto central en la programacion funcional y la gestion de estado en React.",
+      example: "Using immutable objects for shared state eliminates race conditions — no thread can modify what another is reading.",
+    },
+  },
+  {
+    slug: "inversion-of-control",
+    category: "engineering",
+    related: ["dependency-injection", "design-pattern", "framework", "coupling"],
+    en: {
+      word: "inversion of control",
+      definition: "A design principle where control of program flow and object creation is delegated to a framework or container rather than managed by the application code. Related to dependency injection. The framework calls your code, not the other way around. Often abbreviated IoC.",
+      example: "With IoC, you register a request handler and the framework calls it — you do not call the framework.",
+    },
+    es: {
+      word: "inversion of control",
+      definition: "Un principio de diseno donde el control del flujo del programa y la creacion de objetos se delega a un framework o contenedor en lugar de ser gestionado por el codigo de la aplicacion. Relacionado con la inyeccion de dependencias. El framework llama a tu codigo, no al reves. A menudo abreviado como IoC.",
+      example: "With IoC, you register a request handler and the framework calls it — you do not call the framework.",
+    },
+  },
+  {
+    slug: "kiss",
+    category: "engineering",
+    related: ["simplicity", "yagni", "overengineering", "complexity"],
+    en: {
+      word: "KISS",
+      definition: "Short for Keep It Simple, Stupid (or Keep It Simple and Straightforward). A design principle stating that simplicity should be a key goal and unnecessary complexity avoided. The simplest solution that correctly solves the problem is usually the best.",
+      example: "Don't over-engineer this — KISS: a plain dictionary lookup is simpler than building a custom state machine.",
+    },
+    es: {
+      word: "KISS",
+      definition: "Abreviatura de Keep It Simple, Stupid (o Keep It Simple and Straightforward, Mantelo simple y directo). Un principio de diseno que establece que la simplicidad debe ser un objetivo clave y evitar la complejidad innecesaria. La solucion mas simple que resuelve correctamente el problema suele ser la mejor.",
+      example: "Don't over-engineer this — KISS: a plain dictionary lookup is simpler than building a custom state machine.",
+    },
+  },
+  {
+    slug: "loose-coupling",
+    category: "engineering",
+    related: ["coupling", "cohesion", "dependency-injection", "modularity", "separation-of-concerns"],
+    en: {
+      word: "loose coupling",
+      definition: "A design goal where modules interact through stable, minimal interfaces and know as little as possible about each other's internals. Loose coupling makes it easy to swap, test, or modify one module without affecting others.",
+      example: "Event-based communication achieves loose coupling — the publisher does not know or care who listens.",
+    },
+    es: {
+      word: "loose coupling",
+      definition: "Un objetivo de diseno donde los modulos interactuan a traves de interfaces estables y minimas, y saben lo menos posible sobre los internos de los demas. El acoplamiento debil facilita intercambiar, probar o modificar un modulo sin afectar a los demas.",
+      example: "Event-based communication achieves loose coupling — the publisher does not know or care who listens.",
+    },
+  },
+  {
+    slug: "overengineering",
+    category: "engineering",
+    related: ["yagni", "kiss", "complexity", "technical-debt"],
+    en: {
+      word: "overengineering",
+      definition: "Building a solution that is more complex than the problem requires. Common causes include anticipating requirements that never arrive, adding flexibility 'just in case', or applying heavy patterns to simple problems. Overengineered code is hard to understand and maintain.",
+      example: "A plain REST API is fine — adding a message queue, GraphQL layer, and event sourcing is overengineering a simple CRUD app.",
+    },
+    es: {
+      word: "overengineering",
+      definition: "Construir una solucion mas compleja de lo que el problema requiere. Las causas comunes incluyen anticipar requisitos que nunca llegan, agregar flexibilidad 'por si acaso' o aplicar patrones pesados a problemas simples. El codigo sobrediseado es dificil de entender y mantener.",
+      example: "A plain REST API is fine — adding a message queue, GraphQL layer, and event sourcing is overengineering a simple CRUD app.",
+    },
+  },
+  {
+    slug: "separation-of-concerns",
+    category: "engineering",
+    related: ["single-responsibility", "modularity", "coupling", "cohesion", "solid"],
+    en: {
+      word: "separation of concerns",
+      definition: "A design principle that divides a system into distinct sections, each responsible for a specific concern. Each section handles one aspect (routing, business logic, data access) and does not mix in other responsibilities. Reduces coupling and improves maintainability.",
+      example: "Separation of concerns: the React component displays data only — fetching and transforming happens in a hook.",
+    },
+    es: {
+      word: "separation of concerns",
+      definition: "Un principio de diseno que divide un sistema en secciones distintas, cada una responsable de una preocupacion especifica. Cada seccion maneja un aspecto (enrutamiento, logica de negocio, acceso a datos) y no mezcla otras responsabilidades. Reduce el acoplamiento y mejora la mantenibilidad.",
+      example: "Separation of concerns: the React component displays data only — fetching and transforming happens in a hook.",
+    },
+  },
+  {
+    slug: "single-responsibility",
+    category: "engineering",
+    related: ["solid", "cohesion", "separation-of-concerns", "modularity", "coupling"],
+    en: {
+      word: "single responsibility",
+      definition: "A design principle stating that a class or module should have one, and only one, reason to change. Part of the SOLID principles. Keeps modules focused, easier to test, and less likely to break when adjacent features change.",
+      example: "This class sends emails AND validates addresses — split it. Single responsibility: one job per class.",
+    },
+    es: {
+      word: "single responsibility",
+      definition: "Un principio de diseno que establece que una clase o modulo debe tener una, y solo una, razon para cambiar. Forma parte de los principios SOLID. Mantiene los modulos enfocados, mas faciles de probar y menos propensos a romperse cuando cambian funcionalidades adyacentes.",
+      example: "This class sends emails AND validates addresses — split it. Single responsibility: one job per class.",
+    },
+  },
+  {
+    slug: "solid",
+    category: "engineering",
+    related: ["single-responsibility", "design-pattern", "coupling", "dependency-injection", "inheritance"],
+    en: {
+      word: "SOLID",
+      definition: "An acronym for five object-oriented design principles: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion. Following SOLID leads to code that is flexible, maintainable, and easy to test.",
+      example: "After the SOLID refactor, each class has one job and depends on interfaces — swapping implementations requires no changes upstream.",
+    },
+    es: {
+      word: "SOLID",
+      definition: "Un acronimo de cinco principios de diseno orientado a objetos: Responsabilidad Unica, Abierto/Cerrado, Sustitucion de Liskov, Segregacion de Interfaces e Inversion de Dependencias. Seguir SOLID produce codigo flexible, mantenible y facil de probar.",
+      example: "After the SOLID refactor, each class has one job and depends on interfaces — swapping implementations requires no changes upstream.",
+    },
+  },
+  {
+    slug: "technical-debt",
+    category: "engineering",
+    related: ["maintainability", "refactor", "sustainability", "complexity", "code-smell"],
+    en: {
+      word: "technical debt",
+      definition: "The accumulated cost of shortcuts, quick fixes, and deferred work in a codebase. Like financial debt, it accrues interest — the longer it is left, the more expensive it becomes to address. Managed by allocating regular time for refactoring and improvement.",
+      example: "We skipped writing tests to meet the deadline — that technical debt will slow every future feature in this area.",
+    },
+    es: {
+      word: "technical debt",
+      definition: "El coste acumulado de los atajos, las soluciones rapidas y el trabajo aplazado en una base de codigo. Como la deuda financiera, genera intereses: cuanto mas tiempo se deja, mas caro resulta abordarla. Se gestiona asignando tiempo regular a la refactorizacion y la mejora.",
+      example: "We skipped writing tests to meet the deadline — that technical debt will slow every future feature in this area.",
+    },
+  },
+  {
+    slug: "yagni",
+    category: "engineering",
+    related: ["kiss", "overengineering", "simplicity", "dry"],
+    en: {
+      word: "YAGNI",
+      definition: "Short for You Aren't Gonna Need It. A principle that says do not add functionality until it is actually needed. Avoid building features for hypothetical future requirements that may never arrive. Part of Extreme Programming (XP) practices.",
+      example: "Don't add the caching layer now — YAGNI. If performance becomes a problem, add it then with real data.",
+    },
+    es: {
+      word: "YAGNI",
+      definition: "Abreviatura de You Aren't Gonna Need It (No lo vas a necesitar). Un principio que dice que no se debe agregar funcionalidad hasta que sea realmente necesaria. Evita construir funcionalidades para requisitos futuros hipoteticos que quiza nunca lleguen. Forma parte de las practicas de Extreme Programming (XP).",
+      example: "Don't add the caching layer now — YAGNI. If performance becomes a problem, add it then with real data.",
+    },
+  },
+  // ── distributed systems ───────────────────────────────────────────────────
+  {
+    slug: "eventual-consistency",
+    category: "distributed-systems",
+    related: ["consistency", "availability", "replication", "partition", "durability"],
+    en: {
+      word: "eventual consistency",
+      definition: "A consistency model where a distributed system guarantees that, given no new updates, all nodes will eventually converge to the same value. Used in systems that prioritize availability over immediate consistency, such as many NoSQL databases and DNS.",
+      example: "In an eventually consistent system, reading your own write may return stale data for a few seconds after the write.",
+    },
+    es: {
+      word: "eventual consistency",
+      definition: "Un modelo de consistencia donde un sistema distribuido garantiza que, en ausencia de nuevas actualizaciones, todos los nodos convergeran eventualmente al mismo valor. Se usa en sistemas que priorizan la disponibilidad sobre la consistencia inmediata, como muchas bases de datos NoSQL y el DNS.",
+      example: "In an eventually consistent system, reading your own write may return stale data for a few seconds after the write.",
+    },
+  },
+  {
+    slug: "failover",
+    category: "distributed-systems",
+    related: ["availability", "fault-tolerance", "redundancy", "replication", "heartbeat"],
+    en: {
+      word: "failover",
+      definition: "The automatic or manual process of switching to a backup system, server, or component when the primary one fails. Failover is a key mechanism for achieving high availability and minimizing downtime.",
+      example: "The primary database went down, but automatic failover switched traffic to the replica within 30 seconds.",
+    },
+    es: {
+      word: "failover",
+      definition: "El proceso automatico o manual de cambiar a un sistema, servidor o componente de respaldo cuando el principal falla. El failover es un mecanismo clave para lograr alta disponibilidad y minimizar el tiempo de inactividad.",
+      example: "The primary database went down, but automatic failover switched traffic to the replica within 30 seconds.",
+    },
+  },
+  {
+    slug: "heartbeat",
+    category: "distributed-systems",
+    related: ["failover", "availability", "timeout", "monitoring"],
+    en: {
+      word: "heartbeat",
+      definition: "A periodic signal sent by a component to indicate it is still alive and functioning. If a heartbeat is not received within a timeout window, the system assumes the component has failed and triggers failover or alerts.",
+      example: "The load balancer removes a server from rotation if it misses three consecutive heartbeat checks.",
+    },
+    es: {
+      word: "heartbeat",
+      definition: "Una senal periodica enviada por un componente para indicar que sigue vivo y funcionando. Si no se recibe un heartbeat dentro del tiempo de espera configurado, el sistema asume que el componente ha fallado y activa el failover o las alertas.",
+      example: "The load balancer removes a server from rotation if it misses three consecutive heartbeat checks.",
+    },
+  },
+  {
+    slug: "leader-election",
+    category: "distributed-systems",
+    related: ["partition", "quorum", "replication", "consistency"],
+    en: {
+      word: "leader election",
+      definition: "A distributed systems algorithm that selects one node among many to act as the coordinator or primary for a given task. Necessary when only one node should perform an action at a time. Common in databases and cluster managers like ZooKeeper and etcd.",
+      example: "After the primary node crashed, the Raft consensus algorithm ran leader election and chose a new leader in under a second.",
+    },
+    es: {
+      word: "leader election",
+      definition: "Un algoritmo de sistemas distribuidos que selecciona un nodo entre varios para actuar como coordinador o primario para una tarea determinada. Necesario cuando solo un nodo debe realizar una accion a la vez. Comun en bases de datos y gestores de clústeres como ZooKeeper y etcd.",
+      example: "After the primary node crashed, the Raft consensus algorithm ran leader election and chose a new leader in under a second.",
+    },
+  },
+  {
+    slug: "partition",
+    category: "distributed-systems",
+    related: ["availability", "consistency", "leader-election", "quorum"],
+    en: {
+      word: "partition",
+      definition: "In distributed systems, a network partition occurs when some nodes cannot communicate with others due to a network failure. Part of the CAP theorem: during a partition, a system must choose between remaining consistent or remaining available.",
+      example: "During the network partition, the two data centers could not sync — the system chose availability over consistency.",
+    },
+    es: {
+      word: "partition",
+      definition: "En sistemas distribuidos, una particion de red ocurre cuando algunos nodos no pueden comunicarse con otros debido a un fallo de red. Forma parte del teorema CAP: durante una particion, un sistema debe elegir entre mantener la consistencia o mantener la disponibilidad.",
+      example: "During the network partition, the two data centers could not sync — the system chose availability over consistency.",
+    },
+  },
+  {
+    slug: "quorum",
+    category: "distributed-systems",
+    related: ["leader-election", "replication", "partition", "consistency"],
+    en: {
+      word: "quorum",
+      definition: "The minimum number of nodes in a distributed system that must agree on an operation for it to be considered valid. A majority quorum (e.g., 3 of 5 nodes) prevents split-brain scenarios during network partitions.",
+      example: "With 5 nodes, a quorum of 3 must acknowledge a write before it commits — this ensures the data survives two node failures.",
+    },
+    es: {
+      word: "quorum",
+      definition: "El numero minimo de nodos en un sistema distribuido que deben acordar una operacion para que sea considerada valida. Un quorum de mayoria (por ejemplo, 3 de 5 nodos) previene los escenarios de split-brain durante particiones de red.",
+      example: "With 5 nodes, a quorum of 3 must acknowledge a write before it commits — this ensures the data survives two node failures.",
+    },
+  },
+  {
+    slug: "redundancy",
+    category: "distributed-systems",
+    related: ["availability", "fault-tolerance", "replication", "failover"],
+    en: {
+      word: "redundancy",
+      definition: "Having duplicate components — servers, databases, network links — so that if one fails, another takes over. Redundancy is the foundation of high availability and fault tolerance. Deployed across multiple availability zones or regions for geographic resilience.",
+      example: "Deploy to at least two availability zones — redundancy ensures the app stays up if one zone has an outage.",
+    },
+    es: {
+      word: "redundancy",
+      definition: "Tener componentes duplicados, servidores, bases de datos, enlaces de red, de modo que si uno falla, otro toma el relevo. La redundancia es la base de la alta disponibilidad y la tolerancia a fallos. Se despliega en multiples zonas de disponibilidad o regiones para resiliencia geografica.",
+      example: "Deploy to at least two availability zones — redundancy ensures the app stays up if one zone has an outage.",
+    },
+  },
+  {
+    slug: "replication",
+    category: "distributed-systems",
+    related: ["redundancy", "durability", "consistency", "failover", "eventual-consistency"],
+    en: {
+      word: "replication",
+      definition: "The process of copying data from one node to multiple others to ensure durability and availability. Synchronous replication waits for all replicas to confirm before acknowledging a write; asynchronous replication lets replicas catch up later.",
+      example: "PostgreSQL replication keeps a standby in sync — if the primary fails, the standby can take over immediately.",
+    },
+    es: {
+      word: "replication",
+      definition: "El proceso de copiar datos de un nodo a varios otros para garantizar la durabilidad y la disponibilidad. La replicacion sincrona espera a que todas las replicas confirmen antes de reconocer una escritura; la replicacion asincrona deja que las replicas se pongan al dia mas tarde.",
+      example: "PostgreSQL replication keeps a standby in sync — if the primary fails, the standby can take over immediately.",
+    },
+  },
+  {
+    slug: "resilience",
+    category: "distributed-systems",
+    related: ["fault-tolerance", "reliability", "retry", "failover", "availability"],
+    en: {
+      word: "resilience",
+      definition: "The ability of a system to recover quickly from failures and continue operating. A resilient system uses retries, circuit breakers, fallbacks, timeouts, and graceful degradation to handle partial failures without a total outage.",
+      example: "The payment service is resilient — it retries with exponential backoff and falls back to a queued payment if the provider is down.",
+    },
+    es: {
+      word: "resilience",
+      definition: "La capacidad de un sistema de recuperarse rapidamente de los fallos y seguir funcionando. Un sistema resiliente usa reintentos, circuit breakers, alternativas, timeouts y degradacion gradual para manejar fallos parciales sin una interrupcion total.",
+      example: "The payment service is resilient — it retries with exponential backoff and falls back to a queued payment if the provider is down.",
+    },
+  },
+  {
+    slug: "retry",
+    category: "distributed-systems",
+    related: ["idempotency", "timeout", "resilience", "failover"],
+    en: {
+      word: "retry",
+      definition: "Repeating a failed operation automatically, usually after a delay, hoping a transient error resolves. Retries should be applied only to idempotent operations and should use exponential backoff with jitter to avoid thundering herd problems.",
+      example: "The API client retries on 503 errors: waits 1 second after the first failure, 2 after the second, 4 after the third.",
+    },
+    es: {
+      word: "retry",
+      definition: "Repetir una operacion fallida automaticamente, normalmente tras un retraso, esperando que un error transitorio se resuelva. Los reintentos deben aplicarse solo a operaciones idempotentes y deben usar backoff exponencial con jitter para evitar el problema del thundering herd.",
+      example: "The API client retries on 503 errors: waits 1 second after the first failure, 2 after the second, 4 after the third.",
+    },
+  },
+  // ── experimentation ───────────────────────────────────────────────────────
+  {
+    slug: "accuracy",
+    category: "experimentation",
+    related: ["precision", "correctness", "verification", "testing"],
+    en: {
+      word: "accuracy",
+      definition: "The degree to which a measurement, prediction, or result reflects the true value. In machine learning, accuracy is the fraction of correct predictions out of all predictions. High accuracy does not always mean a model is useful — check precision and recall too.",
+      example: "The model has 95% accuracy on the test set, but check precision and recall before shipping to production.",
+    },
+    es: {
+      word: "accuracy",
+      definition: "El grado en que una medicion, prediccion o resultado refleja el valor verdadero. En machine learning, la exactitud es la fraccion de predicciones correctas sobre el total. Alta exactitud no siempre significa que un modelo sea util: revisa tambien la precision y el recall.",
+      example: "The model has 95% accuracy on the test set, but check precision and recall before shipping to production.",
+    },
+  },
+  {
+    slug: "deterministic",
+    category: "experimentation",
+    related: ["nondeterministic", "reproducibility", "testing", "algorithm"],
+    en: {
+      word: "deterministic",
+      definition: "Describes an algorithm or system that always produces the same output given the same input and starting conditions. Deterministic behavior makes testing, debugging, and reproducibility straightforward.",
+      example: "Sorting algorithms must be deterministic — the same input array must always produce the same sorted result.",
+    },
+    es: {
+      word: "deterministic",
+      definition: "Describe un algoritmo o sistema que siempre produce la misma salida dadas las mismas entradas y condiciones iniciales. El comportamiento deterministico hace que las pruebas, la depuracion y la reproducibilidad sean sencillas.",
+      example: "Sorting algorithms must be deterministic — the same input array must always produce the same sorted result.",
+    },
+  },
+  {
+    slug: "nondeterministic",
+    category: "experimentation",
+    related: ["deterministic", "randomness", "concurrency", "testing"],
+    en: {
+      word: "nondeterministic",
+      definition: "Describes a system or algorithm whose outcome can vary even with the same input, due to randomness, concurrency, timing, or external state. Nondeterminism makes testing harder and is a common cause of flaky tests.",
+      example: "Tests that depend on the current time are nondeterministic — they may pass today and fail tomorrow.",
+    },
+    es: {
+      word: "nondeterministic",
+      definition: "Describe un sistema o algoritmo cuyo resultado puede variar incluso con la misma entrada, debido a la aleatoriedad, la concurrencia, el tiempo o el estado externo. El no determinismo hace que las pruebas sean mas dificiles y es una causa comun de los tests flaky.",
+      example: "Tests that depend on the current time are nondeterministic — they may pass today and fail tomorrow.",
+    },
+  },
+  {
+    slug: "reproducibility",
+    category: "experimentation",
+    related: ["deterministic", "verification", "testing", "sampling"],
+    en: {
+      word: "reproducibility",
+      definition: "The ability to get the same result by repeating an experiment or process under the same conditions. Reproducible builds, experiments, and tests increase confidence. Achieved by pinning dependency versions, fixing random seeds, and documenting environment setup.",
+      example: "Pin your dependency versions for reproducibility — the build should produce the same artifact every run.",
+    },
+    es: {
+      word: "reproducibility",
+      definition: "La capacidad de obtener el mismo resultado repitiendo un experimento o proceso en las mismas condiciones. Las compilaciones, experimentos y pruebas reproducibles aumentan la confianza. Se consigue fijando versiones de dependencias, semillas de aleatoriedad y documentando la configuracion del entorno.",
+      example: "Pin your dependency versions for reproducibility — the build should produce the same artifact every run.",
+    },
+  },
+  {
+    slug: "precision",
+    category: "experimentation",
+    related: ["accuracy", "recall", "sampling", "verification"],
+    en: {
+      word: "precision",
+      definition: "The consistency or exactness of repeated measurements. In machine learning, precision is the fraction of positive predictions that are actually correct — it measures how often the model is right when it says 'yes'. High precision means few false positives.",
+      example: "The spam filter has 99% precision — almost every email it flags as spam really is spam.",
+    },
+    es: {
+      word: "precision",
+      definition: "La consistencia o exactitud de mediciones repetidas. En machine learning, la precision es la fraccion de predicciones positivas que son realmente correctas: mide con que frecuencia el modelo tiene razon cuando dice 'si'. Alta precision significa pocos falsos positivos.",
+      example: "The spam filter has 99% precision — almost every email it flags as spam really is spam.",
+    },
+  },
+  {
+    slug: "randomness",
+    category: "experimentation",
+    related: ["nondeterministic", "sampling", "deterministic", "security"],
+    en: {
+      word: "randomness",
+      definition: "The lack of pattern or predictability in a sequence of values. In software, randomness is generated by pseudorandom number generators (PRNGs) seeded by entropy. True randomness requires hardware sources. Cryptographic operations require cryptographically secure randomness.",
+      example: "Use a cryptographically secure random number generator for session tokens — Math.random() is not random enough.",
+    },
+    es: {
+      word: "randomness",
+      definition: "La ausencia de patron o predictibilidad en una secuencia de valores. En software, la aleatoriedad la generan los generadores de numeros pseudoaleatorios (PRNG) inicializados con entropia. La verdadera aleatoriedad requiere fuentes de hardware. Las operaciones criptograficas necesitan aleatoriedad criptograficamente segura.",
+      example: "Use a cryptographically secure random number generator for session tokens — Math.random() is not random enough.",
+    },
+  },
+  {
+    slug: "sampling",
+    category: "experimentation",
+    related: ["accuracy", "precision", "deterministic", "benchmark"],
+    en: {
+      word: "sampling",
+      definition: "The process of selecting a representative subset of data from a larger population for analysis. Used when processing the full dataset is too expensive. The sample must be representative to produce valid, generalizable conclusions.",
+      example: "We sampled 1% of requests to measure latency distribution — large enough to be statistically significant.",
+    },
+    es: {
+      word: "sampling",
+      definition: "El proceso de seleccionar un subconjunto representativo de datos de una poblacion mas grande para su analisis. Se usa cuando procesar el conjunto de datos completo es demasiado costoso. La muestra debe ser representativa para producir conclusiones validas y generalizables.",
+      example: "We sampled 1% of requests to measure latency distribution — large enough to be statistically significant.",
+    },
+  },
+  {
+    slug: "verification",
+    category: "experimentation",
+    related: ["validation", "correctness", "testing", "deterministic"],
+    en: {
+      word: "verification",
+      definition: "Checking that a system or artifact meets its specified requirements. Distinct from validation: verification asks 'did we build the thing right?' while validation asks 'did we build the right thing?' Automated tests and code review are forms of verification.",
+      example: "Automated tests verify that the function returns the correct result for every specified input.",
+    },
+    es: {
+      word: "verification",
+      definition: "Comprobar que un sistema o artefacto cumple sus requisitos especificados. Distinto de la validacion: la verificacion pregunta '¿construimos bien la cosa?' mientras que la validacion pregunta '¿construimos la cosa correcta?' Las pruebas automatizadas y la revision de codigo son formas de verificacion.",
+      example: "Automated tests verify that the function returns the correct result for every specified input.",
+    },
+  },
+  // ── performance additions ─────────────────────────────────────────────────
+  {
+    slug: "concurrency",
+    category: "performance",
+    related: ["parallelism", "thread", "process", "async", "deadlock"],
+    en: {
+      word: "concurrency",
+      definition: "The ability to handle multiple tasks that overlap in time. Concurrent tasks may interleave on a single CPU (unlike parallelism, which requires simultaneous execution on multiple CPUs). Node.js handles concurrency via an event loop; languages like Go use goroutines.",
+      example: "Node.js handles concurrency with an event loop — thousands of requests are in progress at once without blocking threads.",
+    },
+    es: {
+      word: "concurrency",
+      definition: "La capacidad de manejar multiples tareas que se solapan en el tiempo. Las tareas concurrentes pueden intercalarse en un unico CPU (a diferencia del paralelismo, que requiere ejecucion simultanea en varios CPUs). Node.js maneja la concurrencia mediante un event loop; lenguajes como Go usan goroutines.",
+      example: "Node.js handles concurrency with an event loop — thousands of requests are in progress at once without blocking threads.",
+    },
+  },
+  {
+    slug: "lazy-loading",
+    category: "performance",
+    related: ["optimization", "performance", "memory", "rendering"],
+    en: {
+      word: "lazy loading",
+      definition: "A pattern that defers loading a resource until it is actually needed, rather than loading everything upfront. Reduces initial load time and memory usage. Used for images, JavaScript modules, database relations, and route components.",
+      example: "Product images use lazy loading — they load only when the user scrolls them into view.",
+    },
+    es: {
+      word: "lazy loading",
+      definition: "Un patron que difiere la carga de un recurso hasta que realmente se necesita, en lugar de cargar todo desde el principio. Reduce el tiempo de carga inicial y el uso de memoria. Se usa para imagenes, modulos JavaScript, relaciones de base de datos y componentes de ruta.",
+      example: "Product images use lazy loading — they load only when the user scrolls them into view.",
+    },
+  },
+  {
+    slug: "memory-usage",
+    category: "performance",
+    related: ["memory", "optimization", "performance", "profiler", "bottleneck"],
+    en: {
+      word: "memory usage",
+      definition: "The amount of RAM a program consumes at runtime. High memory usage can slow a system, cause garbage collection pauses, or trigger out-of-memory crashes. Profiling memory usage helps find leaks and unnecessary allocations.",
+      example: "Memory usage spikes to 4 GB during peak traffic — profile the heap to find and fix the memory leak.",
+    },
+    es: {
+      word: "memory usage",
+      definition: "La cantidad de RAM que consume un programa en tiempo de ejecucion. El alto uso de memoria puede ralentizar un sistema, causar pausas en la recoleccion de basura o provocar bloqueos por falta de memoria. Hacer profiling del uso de memoria ayuda a encontrar fugas y asignaciones innecesarias.",
+      example: "Memory usage spikes to 4 GB during peak traffic — profile the heap to find and fix the memory leak.",
+    },
+  },
+  {
+    slug: "parallelism",
+    category: "performance",
+    related: ["concurrency", "thread", "process", "cpu", "workload"],
+    en: {
+      word: "parallelism",
+      definition: "Executing multiple tasks at exactly the same time on separate CPU cores or machines. Parallelism requires true simultaneous execution, unlike concurrency which can be interleaved on a single core. Most effective for CPU-bound tasks like image processing or data transformation.",
+      example: "The image resizing job uses parallelism — each worker core processes a separate batch of images simultaneously.",
+    },
+    es: {
+      word: "parallelism",
+      definition: "Ejecutar multiples tareas exactamente al mismo tiempo en nucleos de CPU o maquinas separadas. El paralelismo requiere ejecucion verdaderamente simultanea, a diferencia de la concurrencia que puede intercalarse en un unico nucleo. Es mas efectivo para tareas intensivas en CPU como el procesamiento de imagenes o la transformacion de datos.",
+      example: "The image resizing job uses parallelism — each worker core processes a separate batch of images simultaneously.",
+    },
+  },
+  {
+    slug: "workload",
+    category: "performance",
+    related: ["throughput", "scalability", "latency", "benchmark", "concurrency"],
+    en: {
+      word: "workload",
+      definition: "The amount of work — requests, data, or computations — that a system must handle over a period of time. Understanding the workload helps design capacity, caching, and scaling strategies. Load testing simulates the expected workload to find bottlenecks before production.",
+      example: "The workload peaks at 10,000 requests per second during morning rush — the system must handle this load without degradation.",
+    },
+    es: {
+      word: "workload",
+      definition: "La cantidad de trabajo, peticiones, datos o calculos, que un sistema debe manejar en un periodo de tiempo. Entender la carga de trabajo ayuda a disenar estrategias de capacidad, caching y escalado. Las pruebas de carga simulan la carga de trabajo esperada para encontrar cuellos de botella antes de produccion.",
+      example: "The workload peaks at 10,000 requests per second during morning rush — the system must handle this load without degradation.",
+    },
+  },
+  // ── code review vocabulary ────────────────────────────────────────────────
+  {
+    slug: "clean",
+    category: "code-review",
+    related: ["readable", "simplicity", "refactor", "consistent"],
+    en: {
+      word: "clean",
+      definition: "Describes code that is easy to read, well-organized, free of dead code, and follows consistent conventions. 'Clean Code' is also the title of an influential book by Robert C. Martin. A common compliment in pull request reviews.",
+      example: "Nice — this is clean. The naming is clear and there is no dead code anywhere.",
+    },
+    es: {
+      word: "clean",
+      definition: "Describe el codigo que es facil de leer, bien organizado, libre de codigo muerto y que sigue convenciones consistentes. 'Clean Code' es tambien el titulo de un influyente libro de Robert C. Martin. Es un cumplido comun en las revisiones de pull requests.",
+      example: "Nice — this is clean. The naming is clear and there is no dead code anywhere.",
+    },
+  },
+  {
+    slug: "concise",
+    category: "code-review",
+    related: ["verbose", "readable", "simplicity", "clean"],
+    en: {
+      word: "concise",
+      definition: "Describes code or explanations that are brief without sacrificing clarity. Concise code expresses what it needs to with no unnecessary lines. The opposite of verbose. Used as praise in code reviews.",
+      example: "The solution is concise — ten lines that do exactly what is needed, nothing more.",
+    },
+    es: {
+      word: "concise",
+      definition: "Describe el codigo o las explicaciones que son breves sin sacrificar la claridad. El codigo conciso expresa lo que necesita sin lineas innecesarias. Es lo opuesto de verbose. Se usa como elogio en las revisiones de codigo.",
+      example: "The solution is concise — ten lines that do exactly what is needed, nothing more.",
+    },
+  },
+  {
+    slug: "consistent",
+    category: "code-review",
+    related: ["convention", "consistency", "readable", "clean"],
+    en: {
+      word: "consistent",
+      definition: "Following the same conventions, patterns, and style throughout a codebase. Consistent code looks like it was written by one person, even in a large team. Inconsistency is a common code review observation.",
+      example: "The naming is inconsistent — some functions use camelCase and others use snake_case. Pick one and stick to it.",
+    },
+    es: {
+      word: "consistent",
+      definition: "Que sigue las mismas convenciones, patrones y estilo en toda la base de codigo. El codigo consistente parece escrito por una sola persona, incluso en equipos grandes. La inconsistencia es una observacion frecuente en las revisiones de codigo.",
+      example: "The naming is inconsistent — some functions use camelCase and others use snake_case. Pick one and stick to it.",
+    },
+  },
+  {
+    slug: "elegant",
+    category: "code-review",
+    related: ["clean", "concise", "simplicity", "readable"],
+    en: {
+      word: "elegant",
+      definition: "Describes a solution that is clever, clean, and satisfying — achieving the goal in a notably simple or aesthetically pleasing way. Elegant code solves a hard problem without unnecessary complexity. High praise in a code review.",
+      example: "Elegant solution — using a set here avoids the nested loop entirely.",
+    },
+    es: {
+      word: "elegant",
+      definition: "Describe una solucion que es ingeniosa, limpia y satisfactoria: logra el objetivo de una manera notablemente simple o estetica. El codigo elegante resuelve un problema dificil sin complejidad innecesaria. Es un gran elogio en una revision de codigo.",
+      example: "Elegant solution — using a set here avoids the nested loop entirely.",
+    },
+  },
+  {
+    slug: "fragile",
+    category: "code-review",
+    related: ["robustness", "maintainability", "reliability", "technical-debt"],
+    en: {
+      word: "fragile",
+      definition: "Describes code that breaks easily when surrounding conditions change. Fragile code has hidden assumptions, relies on implicit ordering, or handles only the happy path. A warning flag in code reviews that signals the code needs hardening.",
+      example: "This parsing is fragile — it will break if the API adds a new field or changes the date format.",
+    },
+    es: {
+      word: "fragile",
+      definition: "Describe el codigo que se rompe facilmente cuando las condiciones circundantes cambian. El codigo fragil tiene supuestos ocultos, depende de un orden implicito o solo maneja el camino feliz. Es una advertencia en las revisiones de codigo que indica que el codigo necesita endurecerse.",
+      example: "This parsing is fragile — it will break if the API adds a new field or changes the date format.",
+    },
+  },
+  {
+    slug: "inefficient",
+    category: "code-review",
+    related: ["efficiency", "performance", "optimization", "bottleneck"],
+    en: {
+      word: "inefficient",
+      definition: "Describes code that uses more time, memory, or other resources than necessary. Commonly used to flag O(n²) algorithms, N+1 database query patterns, or unnecessary re-renders. Opposite of efficient.",
+      example: "This loop is inefficient — you're making one database query per item. Batch them into a single query.",
+    },
+    es: {
+      word: "inefficient",
+      definition: "Describe el codigo que usa mas tiempo, memoria u otros recursos de los necesarios. Se usa comunmente para senalar algoritmos O(n²), el patron de consultas N+1 en bases de datos o re-renderizados innecesarios. Es lo contrario de eficiente.",
+      example: "This loop is inefficient — you're making one database query per item. Batch them into a single query.",
+    },
+  },
+  {
+    slug: "intuitive",
+    category: "code-review",
+    related: ["usability", "readable", "clean", "convention"],
+    en: {
+      word: "intuitive",
+      definition: "Describes code or an interface that behaves in the way a developer or user would naturally expect, with no need for extra explanation. Intuitive APIs reduce the need for documentation lookups.",
+      example: "The API is intuitive — the endpoint names match what they do and the response structure is what you would expect.",
+    },
+    es: {
+      word: "intuitive",
+      definition: "Describe el codigo o una interfaz que se comporta de la manera que un desarrollador o usuario esperaria naturalmente, sin necesidad de explicaciones adicionales. Las APIs intuitivas reducen la necesidad de consultar documentacion.",
+      example: "The API is intuitive — the endpoint names match what they do and the response structure is what you would expect.",
+    },
+  },
+  {
+    slug: "misleading",
+    category: "code-review",
+    related: ["readable", "documentation", "convention", "clean"],
+    en: {
+      word: "misleading",
+      definition: "Describes a name, comment, or structure that implies something different from what the code actually does. Misleading code is worse than undocumented code because it actively sends the reader in the wrong direction.",
+      example: "The function is called getUser but it also creates one if it doesn't exist — that name is misleading.",
+    },
+    es: {
+      word: "misleading",
+      definition: "Describe un nombre, comentario o estructura que implica algo diferente de lo que el codigo realmente hace. El codigo que induce a error es peor que el codigo no documentado porque dirige activamente al lector en la direccion equivocada.",
+      example: "The function is called getUser but it also creates one if it doesn't exist — that name is misleading.",
+    },
+  },
+  {
+    slug: "redundant",
+    category: "code-review",
+    related: ["dry", "code-duplication", "unnecessary", "clean"],
+    en: {
+      word: "redundant",
+      definition: "Describes code, logic, or data that is duplicated or unnecessary because it adds no new information or behavior. Redundant code increases maintenance burden. Common code review comment.",
+      example: "This null check is redundant — the value is guaranteed to exist by the time we reach this line.",
+    },
+    es: {
+      word: "redundant",
+      definition: "Describe el codigo, la logica o los datos que estan duplicados o son innecesarios porque no agregan nueva informacion ni comportamiento. El codigo redundante aumenta la carga de mantenimiento. Es un comentario frecuente en las revisiones de codigo.",
+      example: "This null check is redundant — the value is guaranteed to exist by the time we reach this line.",
+    },
+  },
+  {
+    slug: "scalable",
+    category: "code-review",
+    related: ["scalability", "performance", "modularity", "efficiency"],
+    en: {
+      word: "scalable",
+      definition: "Describes a system or piece of code that can handle increased load or growing data by adding resources, without requiring a redesign. The adjective form of scalability. Used in code reviews to praise or warn about future growth.",
+      example: "This approach is not scalable — a full table scan will time out once the table reaches 10 million rows.",
+    },
+    es: {
+      word: "scalable",
+      definition: "Describe un sistema o fragmento de codigo que puede manejar mayor carga o datos crecientes agregando recursos, sin necesidad de rediseno. Es la forma adjetiva de scalability. Se usa en revisiones de codigo para elogiar o advertir sobre el crecimiento futuro.",
+      example: "This approach is not scalable — a full table scan will time out once the table reaches 10 million rows.",
+    },
+  },
+  {
+    slug: "unnecessary",
+    category: "code-review",
+    related: ["yagni", "redundant", "overengineering", "simplicity"],
+    en: {
+      word: "unnecessary",
+      definition: "More than what is needed for the task. Used in code reviews to flag dead code, unused imports, extra abstraction layers, or features built speculatively. Removing unnecessary code reduces complexity.",
+      example: "This abstraction layer is unnecessary — the function has exactly one caller and the indirection adds no value.",
+    },
+    es: {
+      word: "unnecessary",
+      definition: "Mas de lo que se necesita para la tarea. Se usa en revisiones de codigo para senalar codigo muerto, importaciones no usadas, capas de abstraccion extra o funcionalidades construidas especulativamente. Eliminar el codigo innecesario reduce la complejidad.",
+      example: "This abstraction layer is unnecessary — the function has exactly one caller and the indirection adds no value.",
+    },
+  },
+  {
+    slug: "verbose",
+    category: "code-review",
+    related: ["concise", "readable", "simplicity", "clean"],
+    en: {
+      word: "verbose",
+      definition: "Using more words, lines, or code than needed to express something. Verbose code is not necessarily wrong, but it can obscure intent and make reviewing harder. The opposite of concise. A gentle critique in code reviews.",
+      example: "This is verbose — replace those 12 lines with a single array.map() call.",
+    },
+    es: {
+      word: "verbose",
+      definition: "Usar mas palabras, lineas o codigo del necesario para expresar algo. El codigo verbose no es necesariamente incorrecto, pero puede oscurecer la intencion y dificultar la revision. Es lo contrario de concise. Es una critica suave en las revisiones de codigo.",
+      example: "This is verbose — replace those 12 lines with a single array.map() call.",
+    },
+  },
+  // ── agile / engineering workflow additions ────────────────────────────────
+  {
+    slug: "acceptance-criteria",
+    category: "agile",
+    related: ["requirement", "story", "test-case", "verification"],
+    en: {
+      word: "acceptance criteria",
+      definition: "Specific, testable conditions that a feature or user story must meet to be considered done. Written before development starts, in collaboration between product and engineering. Used by QA and product owners to verify the implementation is correct.",
+      example: "Acceptance criteria: the form must validate on submit and display inline errors — the current alert dialog does not satisfy this.",
+    },
+    es: {
+      word: "acceptance criteria",
+      definition: "Condiciones especificas y verificables que una funcionalidad o historia de usuario debe cumplir para considerarse terminada. Se escriben antes del desarrollo, en colaboracion entre producto e ingenieria. Las usa QA y el product owner para verificar que la implementacion es correcta.",
+      example: "Acceptance criteria: the form must validate on submit and display inline errors — the current alert dialog does not satisfy this.",
+    },
+  },
+  {
+    slug: "assumption",
+    category: "agile",
+    related: ["requirement", "estimation", "risk", "dependency"],
+    en: {
+      word: "assumption",
+      definition: "A belief taken as true without proof, used as a basis for a decision or design. Assumptions should be made explicit and validated early because incorrect assumptions cause rework. Common in estimation and architecture decisions.",
+      example: "We assumed users log in once per session, but analytics show many re-authenticate every visit — revisit the design.",
+    },
+    es: {
+      word: "assumption",
+      definition: "Una creencia que se toma como verdadera sin prueba, usada como base para una decision o un diseno. Los supuestos deben hacerse explicitos y validarse temprano, porque los supuestos incorrectos provocan retrabajos. Son comunes en la estimacion y las decisiones de arquitectura.",
+      example: "We assumed users log in once per session, but analytics show many re-authenticate every visit — revisit the design.",
+    },
+  },
+  {
+    slug: "estimation",
+    category: "agile",
+    related: ["story-points", "assumption", "sprint", "deadline"],
+    en: {
+      word: "estimation",
+      definition: "The process of predicting how long a task will take or how much effort it will require. Done in story points, hours, or t-shirt sizes. Estimations are probabilistic, not commitments. They improve with experience and better-defined requirements.",
+      example: "The team estimated the feature at 5 story points, but unforeseen complexity made it an 8.",
+    },
+    es: {
+      word: "estimation",
+      definition: "El proceso de predecir cuanto tiempo llevara una tarea o cuanto esfuerzo requerira. Se hace en story points, horas o tallas de camiseta. Las estimaciones son probabilisticas, no compromisos. Mejoran con la experiencia y requisitos mejor definidos.",
+      example: "The team estimated the feature at 5 story points, but unforeseen complexity made it an 8.",
+    },
+  },
+  {
+    slug: "feature-flag",
+    category: "agile",
+    related: ["deployment", "rollout", "configurability", "testing"],
+    en: {
+      word: "feature flag",
+      definition: "A conditional in code that enables or disables a feature at runtime, controlled by configuration without a deployment. Allows gradual rollouts, A/B testing, and instant rollbacks. Also called feature toggle or feature switch.",
+      example: "The new checkout flow is behind a feature flag — enable it for 10% of users first and monitor error rates.",
+    },
+    es: {
+      word: "feature flag",
+      definition: "Una condicion en el codigo que habilita o deshabilita una funcionalidad en tiempo de ejecucion, controlada por configuracion sin necesidad de un despliegue. Permite rollouts graduales, pruebas A/B y rollbacks instantaneos. Tambien llamado feature toggle o feature switch.",
+      example: "The new checkout flow is behind a feature flag — enable it for 10% of users first and monitor error rates.",
+    },
+  },
+  {
+    slug: "incident",
+    category: "agile",
+    related: ["postmortem", "rollback", "availability", "debugging", "monitoring"],
+    en: {
+      word: "incident",
+      definition: "An unplanned event that causes or could cause a degradation or outage of a service. Incidents are classified by severity (P0 being the most critical), trigger on-call alerts, require immediate response, and are followed by a postmortem.",
+      example: "A misconfigured deploy caused a P1 incident — the API returned 500 errors for 15 minutes before rollback.",
+    },
+    es: {
+      word: "incident",
+      definition: "Un evento no planificado que causa o podria causar una degradacion o interrupcion de un servicio. Los incidentes se clasifican por severidad (P0 siendo el mas critico), activan alertas de guardia, requieren respuesta inmediata y son seguidos por un postmortem.",
+      example: "A misconfigured deploy caused a P1 incident — the API returned 500 errors for 15 minutes before rollback.",
+    },
+  },
+  {
+    slug: "postmortem",
+    category: "agile",
+    related: ["incident", "root-cause", "reliability", "improvement"],
+    en: {
+      word: "postmortem",
+      definition: "A document written after an incident that analyzes what happened, why it happened, what the impact was, and what actions will prevent recurrence. Should be blameless and focus on systemic improvements rather than individual mistakes.",
+      example: "The postmortem identified the root cause: a missing index that caused timeouts under load. Action item: add the index and add a query-time alert.",
+    },
+    es: {
+      word: "postmortem",
+      definition: "Un documento escrito tras un incidente que analiza que ocurrio, por que ocurrio, cual fue el impacto y que acciones evitaran que se repita. Debe ser sin culpas y centrarse en mejoras sistemicas en lugar de errores individuales.",
+      example: "The postmortem identified the root cause: a missing index that caused timeouts under load. Action item: add the index and add a query-time alert.",
+    },
+  },
+  {
+    slug: "rollout",
+    category: "agile",
+    related: ["deployment", "feature-flag", "rollback", "incident"],
+    en: {
+      word: "rollout",
+      definition: "The process of gradually releasing a feature or change to users, often in stages (1%, 10%, 100%). A phased rollout allows monitoring for errors before full release and minimizes the blast radius of any problems.",
+      example: "We did a phased rollout — 1% of traffic first, then 10%, then full rollout after 24 hours with no errors.",
+    },
+    es: {
+      word: "rollout",
+      definition: "El proceso de lanzar gradualmente una funcionalidad o cambio a los usuarios, a menudo en etapas (1%, 10%, 100%). Un rollout por fases permite monitorear errores antes del lanzamiento completo y minimiza el impacto de cualquier problema.",
+      example: "We did a phased rollout — 1% of traffic first, then 10%, then full rollout after 24 hours with no errors.",
+    },
+  },
+  // ── data types ────────────────────────────────────────────────────────────
+  {
+    slug: "byte",
+    category: "syntax",
+    related: ["integer", "short", "long", "unsigned-integer"],
+    en: {
+      word: "byte",
+      definition: "A primitive type representing 8 bits of data. A signed byte holds values from -128 to 127; an unsigned byte holds 0 to 255. Used in low-level programming, binary protocols, and file I/O.",
+      example: "byte flags = 0b00001010; // stores a bitmask in 8 bits",
+    },
+    es: {
+      word: "byte",
+      definition: "Un tipo primitivo que representa 8 bits de datos. Un byte con signo almacena valores de -128 a 127; uno sin signo, de 0 a 255. Se usa en programacion de bajo nivel, protocolos binarios y E/S de archivos.",
+      example: "byte flags = 0b00001010; // stores a bitmask in 8 bits",
+    },
+  },
+  {
+    slug: "char",
+    category: "syntax",
+    related: ["string", "integer", "primitive-type"],
+    en: {
+      word: "char",
+      definition: "A primitive type that stores a single character, typically encoded as a Unicode value. In Java and C# a char is 16 bits; in C it is 8 bits. Several chars combined make a string.",
+      example: "char initial = 'A'; // stores the single character A",
+    },
+    es: {
+      word: "char",
+      definition: "Un tipo primitivo que almacena un solo caracter, normalmente codificado como un valor Unicode. En Java y C# un char tiene 16 bits; en C, 8 bits. Varios chars combinados forman un string.",
+      example: "char initial = 'A'; // stores the single character A",
+    },
+  },
+  {
+    slug: "double",
+    category: "syntax",
+    related: ["float", "number", "integer", "primitive-type"],
+    en: {
+      word: "double",
+      definition: "A 64-bit floating-point type that stores decimal numbers with high precision. 'Double' is short for double-precision. It is the default decimal type in Java and C#.",
+      example: "double price = 19.99; // 64-bit floating-point value",
+    },
+    es: {
+      word: "double",
+      definition: "Un tipo de punto flotante de 64 bits que almacena numeros decimales con alta precision. 'Double' es la abreviatura de doble precision. Es el tipo decimal por defecto en Java y C#.",
+      example: "double price = 19.99; // 64-bit floating-point value",
+    },
+  },
+  {
+    slug: "float",
+    category: "syntax",
+    related: ["double", "number", "integer", "primitive-type"],
+    en: {
+      word: "float",
+      definition: "A 32-bit floating-point type for storing decimal numbers. Floats use less memory than doubles but have lower precision. In JavaScript the 'number' type uses 64-bit floats internally.",
+      example: "float temperature = 36.6f; // 32-bit floating-point value",
+    },
+    es: {
+      word: "float",
+      definition: "Un tipo de punto flotante de 32 bits para almacenar numeros decimales. Los floats usan menos memoria que los doubles pero tienen menor precision. En JavaScript el tipo 'number' usa floats de 64 bits internamente.",
+      example: "float temperature = 36.6f; // 32-bit floating-point value",
+    },
+  },
+  {
+    slug: "integer",
+    category: "syntax",
+    related: ["long", "short", "byte", "float", "double", "number", "primitive-type"],
+    wordForms: [
+      {
+        form: "integer",
+        partOfSpeech: "noun",
+        en: "A whole-number data type",
+        es: "Un tipo de dato de numero entero",
+        example: "Declare an integer to count the number of retries.",
+      },
+      {
+        form: "int",
+        partOfSpeech: "noun (abbreviation)",
+        en: "Common short form of integer in code",
+        es: "Forma corta comun de integer en codigo",
+        example: "int count = 0;",
+      },
+    ],
+    en: {
+      word: "integer",
+      definition: "A whole-number type with no decimal part. In most languages 'int' is 32 bits and holds values from -2,147,483,648 to 2,147,483,647. Use 'long' when you need a larger range.",
+      example: "int retryCount = 3; // whole number, no decimal part",
+    },
+    es: {
+      word: "integer",
+      definition: "Un tipo de numero entero sin parte decimal. En la mayoria de lenguajes 'int' tiene 32 bits y almacena valores de -2.147.483.648 a 2.147.483.647. Usa 'long' cuando necesitas un rango mayor.",
+      example: "int retryCount = 3; // whole number, no decimal part",
+    },
+  },
+  {
+    slug: "long",
+    category: "syntax",
+    related: ["integer", "short", "byte", "primitive-type"],
+    en: {
+      word: "long",
+      definition: "A 64-bit integer type that holds larger values than a standard int. In Java and C# it ranges from about -9.2 to 9.2 quintillion. Use it for IDs, timestamps, or any count that could exceed 2 billion.",
+      example: "long timestamp = 1_716_000_000_000L; // milliseconds since epoch",
+    },
+    es: {
+      word: "long",
+      definition: "Un tipo entero de 64 bits que almacena valores mas grandes que un int estandar. En Java y C# va de aproximadamente -9,2 a 9,2 trillones. Usalo para IDs, timestamps o cualquier contador que pueda superar los 2000 millones.",
+      example: "long timestamp = 1_716_000_000_000L; // milliseconds since epoch",
+    },
+  },
+  {
+    slug: "number",
+    category: "syntax",
+    related: ["integer", "float", "double", "boolean", "string", "primitive-type"],
+    en: {
+      word: "number",
+      definition: "In JavaScript and TypeScript, 'number' is the single numeric type for both integers and floating-point values. It uses 64-bit IEEE 754 double precision under the hood.",
+      example: "const age: number = 30; // integers and decimals both use 'number'",
+    },
+    es: {
+      word: "number",
+      definition: "En JavaScript y TypeScript, 'number' es el unico tipo numerico tanto para enteros como para valores de punto flotante. Usa doble precision IEEE 754 de 64 bits internamente.",
+      example: "const age: number = 30; // integers and decimals both use 'number'",
+    },
+  },
+  {
+    slug: "short",
+    category: "syntax",
+    related: ["integer", "long", "byte", "primitive-type"],
+    en: {
+      word: "short",
+      definition: "A 16-bit integer type that holds values from -32,768 to 32,767. Shorts use less memory than ints and are useful when working with compact data formats or hardware registers.",
+      example: "short port = 8080; // port numbers fit in a 16-bit short",
+    },
+    es: {
+      word: "short",
+      definition: "Un tipo entero de 16 bits que almacena valores de -32.768 a 32.767. Los shorts usan menos memoria que los ints y son utiles al trabajar con formatos de datos compactos o registros de hardware.",
+      example: "short port = 8080; // port numbers fit in a 16-bit short",
+    },
+  },
+  {
+    slug: "unsigned-integer",
+    category: "syntax",
+    related: ["integer", "byte", "short", "long", "primitive-type"],
+    en: {
+      word: "unsigned integer",
+      definition: "An integer type that stores only non-negative values (0 and above). Because no bit is needed for the sign, it doubles the positive range compared to a signed integer of the same size.",
+      example: "uint32_t size = 4294967295u; // max value for a 32-bit unsigned integer",
+    },
+    es: {
+      word: "unsigned integer",
+      definition: "Un tipo entero que almacena solo valores no negativos (0 en adelante). Como no se necesita un bit para el signo, duplica el rango positivo respecto a un entero con signo del mismo tamano.",
+      example: "uint32_t size = 4294967295u; // max value for a 32-bit unsigned integer",
+    },
+  },
+  {
+    slug: "map",
+    category: "syntax",
+    related: ["dictionary", "set", "array", "object", "key"],
+    en: {
+      word: "map",
+      definition: "A collection that stores key-value pairs where each key is unique. You look up values by key in O(1) average time. In JavaScript the built-in Map object preserves insertion order and allows any type as a key.",
+      example: "const scores = new Map<string, number>(); scores.set('Alice', 95);",
+    },
+    es: {
+      word: "map",
+      definition: "Una coleccion que almacena pares clave-valor donde cada clave es unica. Se recuperan valores por clave en tiempo O(1) promedio. En JavaScript el objeto Map integrado conserva el orden de insercion y permite cualquier tipo como clave.",
+      example: "const scores = new Map<string, number>(); scores.set('Alice', 95);",
+    },
+  },
+  {
+    slug: "struct",
+    category: "syntax",
+    related: ["class", "object", "field", "record", "value-type"],
+    en: {
+      word: "struct",
+      definition: "A composite data type that groups related fields under one name, similar to a class but typically without methods. In C and Go, structs are value types. In C# a struct is also a value type, while a class is a reference type.",
+      example: "type Point struct { X int; Y int } // Go struct with two fields",
+    },
+    es: {
+      word: "struct",
+      definition: "Un tipo de dato compuesto que agrupa campos relacionados bajo un mismo nombre, similar a una clase pero tipicamente sin metodos. En C y Go, los structs son tipos por valor. En C# un struct tambien es un tipo por valor, mientras que una clase es un tipo por referencia.",
+      example: "type Point struct { X int; Y int } // Go struct with two fields",
+    },
+  },
+  {
+    slug: "union",
+    category: "syntax",
+    related: ["type", "type-annotation", "nullable", "optional"],
+    en: {
+      word: "union",
+      definition: "A type that can hold one of several specified types. In TypeScript a union is written with a pipe: string | number. In C and C++ a union is a memory structure where all members share the same address.",
+      example: "type ID = string | number; // ID can be either a string or a number",
+    },
+    es: {
+      word: "union",
+      definition: "Un tipo que puede contener uno de varios tipos especificados. En TypeScript un union se escribe con una barra: string | number. En C y C++ un union es una estructura de memoria donde todos los miembros comparten la misma direccion.",
+      example: "type ID = string | number; // ID can be either a string or a number",
+    },
+  },
+  {
+    slug: "coercion",
+    category: "syntax",
+    related: ["cast", "type", "convert", "union"],
+    en: {
+      word: "coercion",
+      definition: "Automatic or implicit conversion of a value from one type to another performed by the language at runtime. In JavaScript, adding a number to a string coerces the number into a string. Coercion can cause unexpected bugs.",
+      example: "console.log(1 + '2'); // '12' — JavaScript coerces 1 to a string",
+    },
+    es: {
+      word: "coercion",
+      definition: "Conversion automatica o implicita de un valor de un tipo a otro realizada por el lenguaje en tiempo de ejecucion. En JavaScript, sumar un numero a un string convierte el numero en string. La coercion puede causar bugs inesperados.",
+      example: "console.log(1 + '2'); // '12' — JavaScript coerces 1 to a string",
+    },
+  },
+  {
+    slug: "immutable",
+    category: "syntax",
+    related: ["mutable", "constant", "value-type", "string"],
+    en: {
+      word: "immutable",
+      definition: "Describes a value or object that cannot be changed after it is created. In JavaScript, strings and numbers are immutable primitives. Using immutable data structures makes code easier to reason about and avoids accidental side effects.",
+      example: "const point = Object.freeze({ x: 1, y: 2 }); // immutable object",
+    },
+    es: {
+      word: "immutable",
+      definition: "Describe un valor u objeto que no puede cambiar despues de ser creado. En JavaScript, los strings y numeros son primitivos inmutables. Usar estructuras de datos inmutables facilita razonar sobre el codigo y evita efectos secundarios accidentales.",
+      example: "const point = Object.freeze({ x: 1, y: 2 }); // immutable object",
+    },
+  },
+  {
+    slug: "mutable",
+    category: "syntax",
+    related: ["immutable", "variable", "reference-type", "object"],
+    en: {
+      word: "mutable",
+      definition: "Describes a value or object that can be changed after it is created. In JavaScript, objects and arrays are mutable by default. Mutable state shared across a program can make bugs harder to track down.",
+      example: "const list = [1, 2, 3]; list.push(4); // list is mutable",
+    },
+    es: {
+      word: "mutable",
+      definition: "Describe un valor u objeto que puede cambiar despues de ser creado. En JavaScript, los objetos y arrays son mutables por defecto. El estado mutable compartido en un programa puede dificultar la depuracion de errores.",
+      example: "const list = [1, 2, 3]; list.push(4); // list is mutable",
+    },
+  },
+  {
+    slug: "nullable",
+    category: "syntax",
+    related: ["null", "optional", "type", "type-annotation", "union"],
+    en: {
+      word: "nullable",
+      definition: "A type that can hold either a valid value or null. In TypeScript you express a nullable type as T | null. Explicitly marking a type as nullable makes it clear when the absence of a value is allowed.",
+      example: "let username: string | null = null; // nullable string",
+    },
+    es: {
+      word: "nullable",
+      definition: "Un tipo que puede contener un valor valido o null. En TypeScript se expresa un tipo nullable como T | null. Marcar explicitamente un tipo como nullable deja claro cuando se permite la ausencia de valor.",
+      example: "let username: string | null = null; // nullable string",
+    },
+  },
+  {
+    slug: "optional",
+    category: "syntax",
+    related: ["nullable", "null", "type", "type-annotation", "union"],
+    en: {
+      word: "optional",
+      definition: "A type or parameter that may or may not have a value, often expressed as T | undefined. In TypeScript, a property marked with ? is optional. In Swift and Kotlin, Optional is a built-in type that wraps a value or contains nothing.",
+      example: "function greet(name?: string) { } // name is optional — may be undefined",
+    },
+    es: {
+      word: "optional",
+      definition: "Un tipo o parametro que puede o no tener un valor, expresado frecuentemente como T | undefined. En TypeScript, una propiedad marcada con ? es opcional. En Swift y Kotlin, Optional es un tipo integrado que envuelve un valor o no contiene nada.",
+      example: "function greet(name?: string) { } // name is optional — may be undefined",
+    },
+  },
+  {
+    slug: "primitive-type",
+    category: "syntax",
+    related: ["reference-type", "value-type", "type", "boolean", "integer", "string", "null"],
+    en: {
+      word: "primitive type",
+      definition: "A basic built-in type that is not made up of other types. Examples include int, boolean, float, char, and string. Primitives are usually stored by value and have no methods of their own (though languages like JavaScript wrap them temporarily to allow method calls).",
+      example: "let n: number = 42; // number is a primitive type in TypeScript",
+    },
+    es: {
+      word: "primitive type",
+      definition: "Un tipo basico integrado que no esta compuesto de otros tipos. Ejemplos: int, boolean, float, char y string. Los primitivos suelen almacenarse por valor y no tienen metodos propios (aunque lenguajes como JavaScript los envuelven temporalmente para permitir llamadas a metodos).",
+      example: "let n: number = 42; // number is a primitive type in TypeScript",
+    },
+  },
+  {
+    slug: "reference-type",
+    category: "syntax",
+    related: ["value-type", "primitive-type", "object", "pointer", "mutable"],
+    en: {
+      word: "reference type",
+      definition: "A type whose variable holds a reference (address) pointing to the actual data in memory, not the data itself. Assigning a reference type copies the reference, so both variables point to the same object. In most languages, objects, arrays, and classes are reference types.",
+      example: "const a = { x: 1 }; const b = a; b.x = 2; // a.x is now 2 too",
+    },
+    es: {
+      word: "reference type",
+      definition: "Un tipo cuya variable almacena una referencia (direccion) que apunta a los datos reales en memoria, no los datos en si. Asignar un tipo por referencia copia la referencia, por lo que ambas variables apuntan al mismo objeto. En la mayoria de lenguajes, los objetos, arrays y clases son tipos por referencia.",
+      example: "const a = { x: 1 }; const b = a; b.x = 2; // a.x is now 2 too",
+    },
+  },
+  {
+    slug: "type-inference",
+    category: "syntax",
+    related: ["type", "type-annotation", "generic", "type-safety"],
+    en: {
+      word: "type inference",
+      definition: "The ability of a compiler or interpreter to automatically deduce the type of a variable from its assigned value, without needing an explicit type annotation. TypeScript, Kotlin, Go, and Rust all support type inference.",
+      example: "const name = 'Alice'; // TypeScript infers name has type string",
+    },
+    es: {
+      word: "type inference",
+      definition: "La capacidad de un compilador o interprete de deducir automaticamente el tipo de una variable a partir de su valor asignado, sin necesidad de una anotacion de tipo explicita. TypeScript, Kotlin, Go y Rust soportan inferencia de tipos.",
+      example: "const name = 'Alice'; // TypeScript infers name has type string",
+    },
+  },
+  {
+    slug: "type-safety",
+    category: "syntax",
+    related: ["type", "type-annotation", "type-inference", "cast", "coercion"],
+    en: {
+      word: "type safety",
+      definition: "A property of a language or program that prevents type errors by ensuring operations are only applied to compatible types. Statically typed languages like TypeScript enforce type safety at compile time; dynamically typed languages like JavaScript check at runtime (if at all).",
+      example: "// TypeScript catches this at compile time:\nconst n: number = 'hello'; // Error: Type 'string' is not assignable to type 'number'",
+    },
+    es: {
+      word: "type safety",
+      definition: "Una propiedad de un lenguaje o programa que previene errores de tipo asegurando que las operaciones solo se apliquen a tipos compatibles. Los lenguajes con tipado estatico como TypeScript aplican la seguridad de tipos en tiempo de compilacion; los de tipado dinamico como JavaScript comprueban en tiempo de ejecucion (si es que lo hacen).",
+      example: "// TypeScript catches this at compile time:\nconst n: number = 'hello'; // Error: Type 'string' is not assignable to type 'number'",
+    },
+  },
+  {
+    slug: "value-type",
+    category: "syntax",
+    related: ["reference-type", "primitive-type", "struct", "immutable", "copy"],
+    en: {
+      word: "value type",
+      definition: "A type whose variable holds the actual data directly. Assigning a value type copies the data, so changes to one variable do not affect another. Primitives like int and bool are value types. In C# structs are also value types.",
+      example: "int a = 5; int b = a; b = 10; // a is still 5 — copied by value",
+    },
+    es: {
+      word: "value type",
+      definition: "Un tipo cuya variable contiene los datos directamente. Asignar un tipo por valor copia los datos, por lo que los cambios en una variable no afectan a otra. Los primitivos como int y bool son tipos por valor. En C# los structs tambien son tipos por valor.",
+      example: "int a = 5; int b = a; b = 10; // a is still 5 — copied by value",
+    },
+  },
+  {
+    slug: "fieldset",
+    category: "frontend",
+    related: ["html", "form", "label", "accessibility", "dom"],
+    en: {
+      word: "fieldset",
+      definition: "An HTML element that groups related form controls together, visually and semantically. Combined with a <legend> element it gives the group a caption. Improves accessibility because screen readers announce the group name before each control inside it.",
+      example: "<fieldset><legend>Shipping address</legend>... inputs ...</fieldset>",
+    },
+    es: {
+      word: "fieldset",
+      definition: "Un elemento HTML que agrupa controles de formulario relacionados de forma visual y semantica. Combinado con un elemento <legend> le da un titulo al grupo. Mejora la accesibilidad porque los lectores de pantalla anuncian el nombre del grupo antes de cada control dentro de el.",
+      example: "<fieldset><legend>Shipping address</legend>... inputs ...</fieldset>",
+    },
+  },
+  {
+    slug: "union-find",
+    category: "data-structures",
+    related: ["graph", "set", "algorithm", "tree", "directed-graph"],
+    en: {
+      word: "union find",
+      definition: "A data structure that tracks a collection of elements partitioned into disjoint sets. Supports two operations: find (which set does an element belong to?) and union (merge two sets). Also called a disjoint set union (DSU). Used in graph algorithms like Kruskal's minimum spanning tree and cycle detection.",
+      example: "Union find detects a cycle in an undirected graph: if two vertices already share a root, adding an edge between them would create a cycle.",
+    },
+    es: {
+      word: "union find",
+      definition: "Una estructura de datos que rastrea una coleccion de elementos particionados en conjuntos disjuntos. Soporta dos operaciones: find (¿a que conjunto pertenece un elemento?) y union (fusionar dos conjuntos). Tambien llamado disjoint set union (DSU). Se usa en algoritmos de grafos como el arbol de expansion minima de Kruskal y la deteccion de ciclos.",
+      example: "Union find detects a cycle in an undirected graph: if two vertices already share a root, adding an edge between them would create a cycle.",
     },
   },
 ];
