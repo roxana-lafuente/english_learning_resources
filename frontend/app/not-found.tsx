@@ -1,4 +1,3 @@
-import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import Link from "next/link";
 
@@ -6,13 +5,13 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-white flex items-center">
-        <div className="mx-auto max-w-3xl px-6 py-24 w-full">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <main className="flex-1 bg-white flex items-start md:items-center">
+        <div className="w-full px-12 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
 
             {/* Left: magnifier icon */}
-            <div className="flex justify-center md:justify-end">
-              <div className="w-40 h-40 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center">
+            <div className="flex justify-center">
+              <div className="w-64 h-64 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -20,7 +19,7 @@ export default function NotFound() {
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="w-20 h-20 text-[rgb(255,55,1)]"
+                  className="w-32 h-32 text-[rgb(255,55,1)]"
                   aria-hidden="true"
                 >
                   <circle cx="11" cy="11" r="7" />
@@ -65,7 +64,6 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-      <Footer />
     </>
   );
 }

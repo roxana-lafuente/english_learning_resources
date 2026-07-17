@@ -68,7 +68,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
   // Strip locale prefix (/en, /es) so footer logic matches plain paths.
   const pathname = rawPathname.replace(/^\/(en|es)/, "") || "/";
   const showFooter =
-    status === "authenticated" &&
+    status !== "loading" &&
     !PUBLIC_FOOTER_PATHS.includes(pathname) &&
     !PUBLIC_FOOTER_PREFIXES.some((p) => pathname.startsWith(p));
 
