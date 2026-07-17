@@ -28,7 +28,11 @@ export interface GlosarioTerm {
     | "code-review"
     | "docs"
     | "performance"
-    | "soft-skills";
+    | "soft-skills"
+    | "symbols"
+    | "syntax"
+    | "keywords"
+    | "code-actions";
   related: string[];
   wordForms?: WordForm[];
   en: { word: string; definition: string; example: string };
@@ -5660,6 +5664,2246 @@ export const TERMS: GlosarioTerm[] = [
         "Un programa que ejecuta codigo fuente directamente, linea por linea, sin compilarlo primero. Python, Ruby y JavaScript (en el navegador) son lenguajes interpretados. Los interpretes son mas lentos que el codigo compilado pero mas faciles de ejecutar y probar.",
       example:
         "The Python interpreter executes the script from top to bottom without a compilation step.",
+    },
+  },
+
+  // ── symbols ──────────────────────────────────────────────────────────────
+  {
+    slug: "ampersand",
+    category: "symbols",
+    related: ["pipe-symbol", "operator"],
+    en: {
+      word: "ampersand",
+      definition: "The & character. In programming, it is used as a bitwise AND operator, a reference operator in C/C++, and to combine query parameters in URLs (e.g. ?foo=1&bar=2).",
+      example: "Use & in the URL to separate query parameters: ?page=1&limit=20.",
+    },
+    es: {
+      word: "ampersand",
+      definition: "El caracter &. En programacion se usa como operador AND a nivel de bits, como operador de referencia en C/C++, y para combinar parametros en URLs (por ejemplo, ?foo=1&bar=2).",
+      example: "Use & in the URL to separate query parameters: ?page=1&limit=20.",
+    },
+  },
+  {
+    slug: "apostrophe",
+    category: "symbols",
+    related: ["single-quote", "quotation-marks"],
+    en: {
+      word: "apostrophe",
+      definition: "The ' character. In prose it marks possession (user's) or contractions (don't). In code, it is identical in shape to a single quote and is used to delimit string literals in many languages.",
+      example: "The apostrophe in 'don't' replaces the missing letter o.",
+    },
+    es: {
+      word: "apostrophe",
+      definition: "El caracter '. En prosa marca posesion (user's) o contracciones (don't). En codigo tiene la misma forma que la comilla simple y se usa para delimitar cadenas de texto.",
+      example: "The apostrophe in 'don't' replaces the missing letter o.",
+    },
+  },
+  {
+    slug: "asterisk",
+    category: "symbols",
+    related: ["operator", "wildcard"],
+    en: {
+      word: "asterisk",
+      definition: "The * character. Developers say 'star' or 'asterisk'. Used as a multiplication operator, a wildcard in glob patterns, and a pointer dereference operator in C.",
+      example: "The glob pattern **/*.ts matches all TypeScript files in any subdirectory.",
+    },
+    es: {
+      word: "asterisk",
+      definition: "El caracter *. Los developers lo llaman 'star' o 'asterisk'. Se usa como operador de multiplicacion, comodin en patrones glob y operador de desreferencia de punteros en C.",
+      example: "The glob pattern **/*.ts matches all TypeScript files in any subdirectory.",
+    },
+  },
+  {
+    slug: "at-sign",
+    category: "symbols",
+    related: ["decorator"],
+    en: {
+      word: "at sign",
+      definition: "The @ character. In programming it introduces decorators in Python and TypeScript, and is part of every email address. Developers say 'at' when reading it aloud.",
+      example: "The @property decorator turns a method into a read-only attribute in Python.",
+    },
+    es: {
+      word: "at sign",
+      definition: "El caracter @. En programacion introduce decoradores en Python y TypeScript, y es parte de toda direccion de email. Los developers lo leen como 'at'.",
+      example: "The @property decorator turns a method into a read-only attribute in Python.",
+    },
+  },
+  {
+    slug: "backslash",
+    category: "symbols",
+    related: ["forward-slash", "escape"],
+    en: {
+      word: "backslash",
+      definition: "The \\ character. Used as an escape character in strings (e.g. \\n for newline, \\t for tab) and as a path separator on Windows. Not to be confused with the forward slash /.",
+      example: "Use \\n to insert a newline inside a string literal.",
+    },
+    es: {
+      word: "backslash",
+      definition: "El caracter \\. Se usa como caracter de escape en cadenas (por ejemplo, \\n para nueva linea, \\t para tabulacion) y como separador de rutas en Windows. No confundir con la barra diagonal /.",
+      example: "Use \\n to insert a newline inside a string literal.",
+    },
+  },
+  {
+    slug: "backtick",
+    category: "symbols",
+    related: ["string", "template-literal"],
+    en: {
+      word: "backtick",
+      definition: "The ` character. In JavaScript and TypeScript, backticks delimit template literals, which allow embedded expressions with ${} and multi-line strings.",
+      example: "const msg = `Hello, ${name}!`;",
+    },
+    es: {
+      word: "backtick",
+      definition: "El caracter `. En JavaScript y TypeScript, los backticks delimitan template literals, que permiten expresiones embebidas con ${} y cadenas de varias lineas.",
+      example: "const msg = `Hello, ${name}!`;",
+    },
+  },
+  {
+    slug: "caret",
+    category: "symbols",
+    related: ["operator"],
+    en: {
+      word: "caret",
+      definition: "The ^ character. Used as a bitwise XOR operator in most languages, and in regular expressions to anchor a match at the start of a string. In npm/package.json it also means 'compatible version'.",
+      example: "In regex, ^admin matches strings that start with 'admin'.",
+    },
+    es: {
+      word: "caret",
+      definition: "El caracter ^. Se usa como operador XOR a nivel de bits en la mayoria de lenguajes, y en expresiones regulares para anclar una coincidencia al inicio de una cadena. En npm/package.json tambien significa 'version compatible'.",
+      example: "In regex, ^admin matches strings that start with 'admin'.",
+    },
+  },
+  {
+    slug: "colon",
+    category: "symbols",
+    related: ["semicolon", "type-annotation"],
+    en: {
+      word: "colon",
+      definition: "The : character. In Python and Ruby it ends block headers (if x:). In TypeScript it separates a variable name from its type annotation (name: string). In JSON and object literals it separates keys from values.",
+      example: "const age: number = 30; // colon introduces the type annotation",
+    },
+    es: {
+      word: "colon",
+      definition: "El caracter :. En Python y Ruby cierra las cabeceras de bloque (if x:). En TypeScript separa el nombre de una variable de su anotacion de tipo (name: string). En JSON y objetos literales separa claves de valores.",
+      example: "const age: number = 30; // colon introduces the type annotation",
+    },
+  },
+  {
+    slug: "comma",
+    category: "symbols",
+    related: ["semicolon", "parameter"],
+    en: {
+      word: "comma",
+      definition: "The , character. In code, commas separate items in lists, arrays, function arguments, and object properties. Trailing commas (a comma after the last item) are allowed in modern JS/TS and reduce diff noise.",
+      example: "const colors = ['red', 'green', 'blue'];",
+    },
+    es: {
+      word: "comma",
+      definition: "El caracter ,. En codigo, las comas separan elementos en listas, arrays, argumentos de funciones y propiedades de objetos. Las comas finales (despues del ultimo elemento) estan permitidas en JS/TS moderno y reducen el ruido en los diffs.",
+      example: "const colors = ['red', 'green', 'blue'];",
+    },
+  },
+  {
+    slug: "curly-braces",
+    category: "symbols",
+    related: ["block", "object", "scope"],
+    en: {
+      word: "curly braces",
+      definition: "The { } characters, also called curly brackets or braces. They delimit blocks of code in most C-style languages, define object literals, and wrap destructuring patterns.",
+      example: "const { name, age } = user; // destructuring with curly braces",
+    },
+    es: {
+      word: "curly braces",
+      definition: "Los caracteres { }, tambien llamados llaves. Delimitan bloques de codigo en la mayoria de lenguajes de estilo C, definen objetos literales y envuelven patrones de desestructuracion.",
+      example: "const { name, age } = user; // destructuring with curly braces",
+    },
+  },
+  {
+    slug: "dash",
+    category: "symbols",
+    related: ["hyphen", "minus-sign", "underscore"],
+    en: {
+      word: "dash",
+      definition: "The - character when used in CSS property names, filenames, and URLs. Developers say 'dash' or 'hyphen' interchangeably in these contexts. For example, kebab-case uses dashes between words.",
+      example: "The CSS property background-color uses a dash between the two words.",
+    },
+    es: {
+      word: "dash",
+      definition: "El caracter - cuando se usa en nombres de propiedades CSS, nombres de archivos y URLs. Los developers usan 'dash' o 'hyphen' de forma intercambiable en estos contextos. Por ejemplo, kebab-case usa guiones entre palabras.",
+      example: "The CSS property background-color uses a dash between the two words.",
+    },
+  },
+  {
+    slug: "dollar-sign",
+    category: "symbols",
+    related: ["string", "backtick"],
+    en: {
+      word: "dollar sign",
+      definition: "The $ character. In shell scripts it prefixes variable names ($HOME). In JavaScript template literals it introduces interpolated expressions (${value}). In jQuery it the conventional alias for the library.",
+      example: "console.log(`Total: $${price}`); // first $ is literal, second starts interpolation",
+    },
+    es: {
+      word: "dollar sign",
+      definition: "El caracter $. En scripts de shell prefija nombres de variables ($HOME). En template literals de JavaScript introduce expresiones interpoladas (${value}). En jQuery es el alias convencional de la libreria.",
+      example: "console.log(`Total: $${price}`); // first $ is literal, second starts interpolation",
+    },
+  },
+  {
+    slug: "dot",
+    category: "symbols",
+    related: ["property", "method", "period"],
+    en: {
+      word: "dot",
+      definition: "The . character used in code to access properties and methods of an object. Developers say 'dot' when reading code aloud: 'user dot name' means user.name.",
+      example: "console.log(user.name); // dot accesses the name property",
+    },
+    es: {
+      word: "dot",
+      definition: "El caracter . usado en codigo para acceder a propiedades y metodos de un objeto. Los developers dicen 'dot' al leer codigo en voz alta: 'user dot name' significa user.name.",
+      example: "console.log(user.name); // dot accesses the name property",
+    },
+  },
+  {
+    slug: "double-quote",
+    category: "symbols",
+    related: ["single-quote", "quotation-marks", "string"],
+    en: {
+      word: "double quote",
+      definition: "The \" character. Used to delimit string literals in many languages (Java, C, Python). In JSON, all strings must use double quotes. In HTML, attribute values conventionally use double quotes.",
+      example: "const greeting = \"Hello, world!\";",
+    },
+    es: {
+      word: "double quote",
+      definition: "El caracter \". Se usa para delimitar cadenas de texto en muchos lenguajes (Java, C, Python). En JSON, todas las cadenas deben usar comillas dobles. En HTML, los valores de atributos usan comillas dobles por convencion.",
+      example: "const greeting = \"Hello, world!\";",
+    },
+  },
+  {
+    slug: "ellipsis",
+    category: "symbols",
+    related: ["spread", "rest", "array"],
+    en: {
+      word: "ellipsis",
+      definition: "The ... character sequence. In English prose it indicates omitted text. In JavaScript and TypeScript it is the spread operator (expands an array) and the rest operator (collects remaining arguments).",
+      example: "const merged = [...arr1, ...arr2]; // spread operator merges two arrays",
+    },
+    es: {
+      word: "ellipsis",
+      definition: "La secuencia de caracteres .... En prosa inglesa indica texto omitido. En JavaScript y TypeScript es el operador spread (expande un array) y el operador rest (recoge argumentos restantes).",
+      example: "const merged = [...arr1, ...arr2]; // spread operator merges two arrays",
+    },
+  },
+  {
+    slug: "equals-sign",
+    category: "symbols",
+    related: ["assignment", "operator"],
+    en: {
+      word: "equals sign",
+      definition: "The = character. A single = is the assignment operator (assigns a value to a variable). Two equals == means loose equality in JavaScript. Three equals === means strict equality. Not to be confused with mathematical equality.",
+      example: "let x = 5; // single equals assigns the value 5 to x",
+    },
+    es: {
+      word: "equals sign",
+      definition: "El caracter =. Un solo = es el operador de asignacion (asigna un valor a una variable). Dos iguales == significa igualdad laxa en JavaScript. Tres iguales === significa igualdad estricta. No confundir con la igualdad matematica.",
+      example: "let x = 5; // single equals assigns the value 5 to x",
+    },
+  },
+  {
+    slug: "exclamation-mark",
+    category: "symbols",
+    related: ["operator", "boolean"],
+    en: {
+      word: "exclamation mark",
+      definition: "The ! character, also called 'bang'. In most languages it is the logical NOT operator (!true is false). In TypeScript, a trailing ! is the non-null assertion operator.",
+      example: "if (!isLoggedIn) { redirect('/login'); }",
+    },
+    es: {
+      word: "exclamation mark",
+      definition: "El caracter !, tambien llamado 'bang'. En la mayoria de lenguajes es el operador NOT logico (!true es false). En TypeScript, un ! al final es el operador de asercion non-null.",
+      example: "if (!isLoggedIn) { redirect('/login'); }",
+    },
+  },
+  {
+    slug: "forward-slash",
+    category: "symbols",
+    related: ["backslash", "route", "operator"],
+    en: {
+      word: "forward slash",
+      definition: "The / character. Used as the division operator in arithmetic, as a path separator in file systems and URLs, and to delimit regular expression literals in JavaScript.",
+      example: "The route /api/users uses two forward slashes as path separators.",
+    },
+    es: {
+      word: "forward slash",
+      definition: "El caracter /. Se usa como operador de division en aritmetica, como separador de rutas en sistemas de archivos y URLs, y para delimitar expresiones regulares literales en JavaScript.",
+      example: "The route /api/users uses two forward slashes as path separators.",
+    },
+  },
+  {
+    slug: "greater-than",
+    category: "symbols",
+    related: ["less-than", "operator", "generic"],
+    en: {
+      word: "greater than",
+      definition: "The > character. Used as a comparison operator (5 > 3 is true), as the closing delimiter for generics (Array<string>), and in arrow functions (=>).",
+      example: "function identity<T>(value: T): T { return value; } // > closes the generic",
+    },
+    es: {
+      word: "greater than",
+      definition: "El caracter >. Se usa como operador de comparacion (5 > 3 es true), como delimitador de cierre de genericos (Array<string>) y en funciones flecha (=>).",
+      example: "function identity<T>(value: T): T { return value; } // > closes the generic",
+    },
+  },
+  {
+    slug: "hash-symbol",
+    category: "symbols",
+    related: ["comment"],
+    en: {
+      word: "hash",
+      definition: "The # character, also called 'pound sign' or 'number sign'. In Python and shell scripts it starts a comment. In CSS it introduces color hex codes and ID selectors. In URLs it marks the fragment identifier.",
+      example: "# This is a comment in Python and shell scripts",
+    },
+    es: {
+      word: "hash",
+      definition: "El caracter #, tambien llamado 'pound sign' o 'number sign'. En Python y scripts de shell inicia un comentario. En CSS introduce codigos de color hex y selectores de ID. En URLs marca el identificador de fragmento.",
+      example: "# This is a comment in Python and shell scripts",
+    },
+  },
+  {
+    slug: "hyphen",
+    category: "symbols",
+    related: ["dash", "minus-sign", "underscore"],
+    en: {
+      word: "hyphen",
+      definition: "The - character as used in compound words and naming conventions. Developers use hyphens in kebab-case (my-component), CSS class names, and package names. Identical in shape to a minus sign and a dash.",
+      example: "In kebab-case, words are joined with hyphens: my-react-component.",
+    },
+    es: {
+      word: "hyphen",
+      definition: "El caracter - tal como se usa en palabras compuestas y convenciones de nomenclatura. Los developers usan guiones en kebab-case (my-component), nombres de clases CSS y nombres de paquetes. Es identico en forma al signo menos y al dash.",
+      example: "In kebab-case, words are joined with hyphens: my-react-component.",
+    },
+  },
+  {
+    slug: "less-than",
+    category: "symbols",
+    related: ["greater-than", "operator", "generic"],
+    en: {
+      word: "less than",
+      definition: "The < character. Used as a comparison operator (3 < 5 is true), as the opening delimiter for generics (Array<string>), and to open HTML/JSX tags (<div>).",
+      example: "const items: Array<string> = []; // < opens the generic type parameter",
+    },
+    es: {
+      word: "less than",
+      definition: "El caracter <. Se usa como operador de comparacion (3 < 5 es true), como delimitador de apertura de genericos (Array<string>) y para abrir etiquetas HTML/JSX (<div>).",
+      example: "const items: Array<string> = []; // < opens the generic type parameter",
+    },
+  },
+  {
+    slug: "minus-sign",
+    category: "symbols",
+    related: ["plus-sign", "operator", "dash", "hyphen"],
+    en: {
+      word: "minus sign",
+      definition: "The - character used as an arithmetic subtraction operator. Developers say 'minus' when reading arithmetic expressions aloud.",
+      example: "const remaining = total - used; // minus sign subtracts used from total",
+    },
+    es: {
+      word: "minus sign",
+      definition: "El caracter - usado como operador aritmetico de resta. Los developers dicen 'minus' al leer expresiones aritmeticas en voz alta.",
+      example: "const remaining = total - used; // minus sign subtracts used from total",
+    },
+  },
+  {
+    slug: "parentheses",
+    category: "symbols",
+    related: ["curly-braces", "square-brackets", "function", "operator"],
+    en: {
+      word: "parentheses",
+      definition: "The ( ) characters, also called 'parens' for short. Used to call functions, group expressions to control precedence, and define parameters in function signatures.",
+      example: "Math.max(a, b) uses parentheses to pass arguments to the function.",
+    },
+    es: {
+      word: "parentheses",
+      definition: "Los caracteres ( ), tambien llamados 'parens'. Se usan para llamar funciones, agrupar expresiones para controlar la precedencia y definir parametros en firmas de funciones.",
+      example: "Math.max(a, b) uses parentheses to pass arguments to the function.",
+    },
+  },
+  {
+    slug: "percent-sign",
+    category: "symbols",
+    related: ["operator"],
+    en: {
+      word: "percent sign",
+      definition: "The % character. In most programming languages it is the modulo operator, which returns the remainder of a division. In URL encoding, % introduces encoded characters (%20 is a space).",
+      example: "if (index % 2 === 0) { /* even index */ } // % is the modulo operator",
+    },
+    es: {
+      word: "percent sign",
+      definition: "El caracter %. En la mayoria de lenguajes de programacion es el operador modulo, que devuelve el resto de una division. En codificacion de URLs, % introduce caracteres codificados (%20 es un espacio).",
+      example: "if (index % 2 === 0) { /* even index */ } // % is the modulo operator",
+    },
+  },
+  {
+    slug: "period",
+    category: "symbols",
+    related: ["dot", "ellipsis"],
+    en: {
+      word: "period",
+      definition: "The . character used in prose and grammar to end a sentence. In programming contexts the same character is called 'dot' when used for property access. Knowing both names helps in code review conversations.",
+      example: "End every English sentence with a period.",
+    },
+    es: {
+      word: "period",
+      definition: "El caracter . usado en prosa y gramatica para terminar una oracion. En contextos de programacion el mismo caracter se llama 'dot' cuando se usa para acceder a propiedades. Conocer ambos nombres ayuda en conversaciones de code review.",
+      example: "End every English sentence with a period.",
+    },
+  },
+  {
+    slug: "pipe-symbol",
+    category: "symbols",
+    related: ["operator", "union"],
+    en: {
+      word: "pipe",
+      definition: "The | character. In shell it pipes the output of one command into the next. In TypeScript it separates union type members (string | number). In most languages || is the logical OR operator.",
+      example: "type ID = string | number; // pipe separates union members",
+    },
+    es: {
+      word: "pipe",
+      definition: "El caracter |. En shell redirige la salida de un comando hacia el siguiente. En TypeScript separa los miembros de un tipo union (string | number). En la mayoria de lenguajes || es el operador OR logico.",
+      example: "type ID = string | number; // pipe separates union members",
+    },
+  },
+  {
+    slug: "plus-sign",
+    category: "symbols",
+    related: ["minus-sign", "operator"],
+    en: {
+      word: "plus sign",
+      definition: "The + character. Used as the addition operator for numbers and the concatenation operator for strings. In regex, + means 'one or more'. Developers say 'plus' when reading expressions aloud.",
+      example: "const full = firstName + ' ' + lastName; // + concatenates strings",
+    },
+    es: {
+      word: "plus sign",
+      definition: "El caracter +. Se usa como operador de suma para numeros y como operador de concatenacion para cadenas. En regex, + significa 'uno o mas'. Los developers dicen 'plus' al leer expresiones en voz alta.",
+      example: "const full = firstName + ' ' + lastName; // + concatenates strings",
+    },
+  },
+  {
+    slug: "question-mark",
+    category: "symbols",
+    related: ["operator", "optional-parameter"],
+    en: {
+      word: "question mark",
+      definition: "The ? character. In TypeScript it marks optional properties and parameters (name?: string). The ternary operator uses ? to separate the condition from the true branch. In URLs it starts the query string.",
+      example: "function greet(name?: string) {} // ? makes the parameter optional",
+    },
+    es: {
+      word: "question mark",
+      definition: "El caracter ?. En TypeScript marca propiedades y parametros opcionales (name?: string). El operador ternario usa ? para separar la condicion de la rama verdadera. En URLs inicia la cadena de consulta.",
+      example: "function greet(name?: string) {} // ? makes the parameter optional",
+    },
+  },
+  {
+    slug: "quotation-marks",
+    category: "symbols",
+    related: ["double-quote", "single-quote", "string"],
+    en: {
+      word: "quotation marks",
+      definition: "The general term for characters used to delimit quoted text. In programming this includes double quotes (\"), single quotes ('), and backticks (`). Each has different conventions depending on the language.",
+      example: "Python accepts both 'hello' and \"hello\" as string literals.",
+    },
+    es: {
+      word: "quotation marks",
+      definition: "El termino general para los caracteres usados para delimitar texto citado. En programacion incluye comillas dobles (\"), comillas simples (') y backticks (`). Cada uno tiene convenciones distintas segun el lenguaje.",
+      example: "Python accepts both 'hello' and \"hello\" as string literals.",
+    },
+  },
+  {
+    slug: "semicolon",
+    category: "symbols",
+    related: ["colon", "statement"],
+    en: {
+      word: "semicolon",
+      definition: "The ; character. In C, Java, and many other languages it terminates a statement. In JavaScript it is optional (automatic semicolon insertion exists), but many style guides require it. In CSS it separates declarations.",
+      example: "const x = 5; // semicolon ends the statement",
+    },
+    es: {
+      word: "semicolon",
+      definition: "El caracter ;. En C, Java y muchos otros lenguajes termina una sentencia. En JavaScript es opcional (existe la insercion automatica de punto y coma), pero muchas guias de estilo lo exigen. En CSS separa declaraciones.",
+      example: "const x = 5; // semicolon ends the statement",
+    },
+  },
+  {
+    slug: "single-quote",
+    category: "symbols",
+    related: ["double-quote", "quotation-marks", "string", "apostrophe"],
+    en: {
+      word: "single quote",
+      definition: "The ' character used to delimit string literals in many languages including Python, Ruby, and JavaScript. Identical in shape to an apostrophe. Many JS/TS style guides prefer single quotes over double quotes.",
+      example: "const lang = 'TypeScript'; // single quotes delimit the string",
+    },
+    es: {
+      word: "single quote",
+      definition: "El caracter ' usado para delimitar cadenas de texto en muchos lenguajes como Python, Ruby y JavaScript. Es identico en forma al apostrofo. Muchas guias de estilo de JS/TS prefieren comillas simples sobre comillas dobles.",
+      example: "const lang = 'TypeScript'; // single quotes delimit the string",
+    },
+  },
+  {
+    slug: "square-brackets",
+    category: "symbols",
+    related: ["array", "curly-braces", "parentheses"],
+    en: {
+      word: "square brackets",
+      definition: "The [ ] characters, also called 'brackets'. Used to define array literals, access elements by index (arr[0]), and in TypeScript to denote array types (string[]).",
+      example: "const first = items[0]; // square brackets access the first element",
+    },
+    es: {
+      word: "square brackets",
+      definition: "Los caracteres [ ], tambien llamados 'brackets'. Se usan para definir arrays literales, acceder a elementos por indice (arr[0]) y en TypeScript para denotar tipos de array (string[]).",
+      example: "const first = items[0]; // square brackets access the first element",
+    },
+  },
+  {
+    slug: "tilde",
+    category: "symbols",
+    related: ["operator"],
+    en: {
+      word: "tilde",
+      definition: "The ~ character. In most languages it is the bitwise NOT operator. In npm/package.json it means 'patch-compatible version'. In Unix-like systems ~ is shorthand for the home directory.",
+      example: "cd ~ takes you to your home directory in a Unix terminal.",
+    },
+    es: {
+      word: "tilde",
+      definition: "El caracter ~. En la mayoria de lenguajes es el operador NOT a nivel de bits. En npm/package.json significa 'version compatible en parche'. En sistemas tipo Unix ~ es un atajo para el directorio home.",
+      example: "cd ~ takes you to your home directory in a Unix terminal.",
+    },
+  },
+  {
+    slug: "underscore",
+    category: "symbols",
+    related: ["dash", "hyphen", "variable"],
+    en: {
+      word: "underscore",
+      definition: "The _ character. Used as a word separator in snake_case naming. A leading underscore (_name) conventionally signals a private or internal identifier. A standalone _ is often used as a throwaway variable.",
+      example: "const [value, _setValue] = useState(0); // _ marks the setter as unused",
+    },
+    es: {
+      word: "underscore",
+      definition: "El caracter _. Se usa como separador de palabras en snake_case. Un guion bajo al inicio (_name) senala convencionalmente un identificador privado o interno. Un _ solo se usa a menudo como variable desechable.",
+      example: "const [value, _setValue] = useState(0); // _ marks the setter as unused",
+    },
+  },
+
+  // ── syntax ───────────────────────────────────────────────────────────────
+  {
+    slug: "assignment",
+    category: "syntax",
+    related: ["variable", "constant", "equals-sign", "declaration"],
+    en: {
+      word: "assignment",
+      definition: "The operation of giving a variable a value using the = operator. After assignment, the variable holds that value until it is assigned again.",
+      example: "let count = 0; // assignment gives count the value 0",
+    },
+    es: {
+      word: "assignment",
+      definition: "La operacion de dar un valor a una variable usando el operador =. Tras la asignacion, la variable tiene ese valor hasta que se le asigne otro.",
+      example: "let count = 0; // assignment gives count the value 0",
+    },
+  },
+  {
+    slug: "attribute",
+    category: "syntax",
+    related: ["property", "field", "class"],
+    en: {
+      word: "attribute",
+      definition: "In object-oriented programming, an attribute is a named data value stored on an object or class instance. In HTML, attributes provide additional information about elements (e.g. class, id, href).",
+      example: "The href attribute on an <a> tag defines the link destination.",
+    },
+    es: {
+      word: "attribute",
+      definition: "En programacion orientada a objetos, un atributo es un valor de datos nombrado almacenado en un objeto o instancia de clase. En HTML, los atributos proporcionan informacion adicional sobre elementos (por ejemplo, class, id, href).",
+      example: "The href attribute on an <a> tag defines the link destination.",
+    },
+  },
+  {
+    slug: "block",
+    category: "syntax",
+    related: ["curly-braces", "scope", "statement"],
+    en: {
+      word: "block",
+      definition: "A group of statements enclosed in curly braces { } that is treated as a single unit. Blocks define the body of functions, if statements, loops, and other control structures. Variables declared inside a block are scoped to it.",
+      example: "if (isValid) { const result = process(); return result; } // the braces form a block",
+    },
+    es: {
+      word: "block",
+      definition: "Un grupo de sentencias encerradas en llaves { } que se trata como una unidad. Los bloques definen el cuerpo de funciones, sentencias if, bucles y otras estructuras de control. Las variables declaradas dentro de un bloque tienen ese alcance.",
+      example: "if (isValid) { const result = process(); return result; } // the braces form a block",
+    },
+  },
+  {
+    slug: "boolean",
+    category: "syntax",
+    related: ["type", "operator", "condition"],
+    en: {
+      word: "boolean",
+      definition: "A data type with only two possible values: true or false. Booleans are used in conditions, flags, and logical expressions. Named after mathematician George Boole.",
+      example: "const isActive: boolean = true;",
+    },
+    es: {
+      word: "boolean",
+      definition: "Un tipo de dato con solo dos valores posibles: true o false. Los booleanos se usan en condiciones, banderas y expresiones logicas. Nombrado en honor al matematico George Boole.",
+      example: "const isActive: boolean = true;",
+    },
+  },
+  {
+    slug: "call",
+    category: "syntax",
+    related: ["function", "method", "argument", "parentheses"],
+    wordForms: [
+      {
+        form: "call",
+        partOfSpeech: "verb (infinitive)",
+        en: "To invoke a function or method",
+        es: "Invocar una funcion o metodo",
+        example: "You need to call the function with the correct arguments.",
+      },
+      {
+        form: "called",
+        partOfSpeech: "past tense",
+        en: "Invoked a function or method",
+        es: "Invoco una funcion o metodo",
+        example: "The callback was called after the request completed.",
+      },
+      {
+        form: "calling",
+        partOfSpeech: "gerund",
+        en: "In the process of invoking a function",
+        es: "En proceso de invocar una funcion",
+        example: "Calling an async function without await can lead to unhandled promises.",
+      },
+    ],
+    en: {
+      word: "call",
+      definition: "To invoke a function or method so that it executes. You call a function by writing its name followed by parentheses containing any arguments.",
+      example: "console.log('hello'); // calling the log method on console",
+    },
+    es: {
+      word: "call",
+      definition: "Invocar una funcion o metodo para que se ejecute. Se llama a una funcion escribiendo su nombre seguido de parentesis con los argumentos.",
+      example: "console.log('hello'); // calling the log method on console",
+    },
+  },
+  {
+    slug: "cast",
+    category: "syntax",
+    related: ["type", "convert", "type-annotation"],
+    wordForms: [
+      {
+        form: "cast",
+        partOfSpeech: "verb (infinitive)",
+        en: "To convert a value to a different type",
+        es: "Convertir un valor a un tipo diferente",
+        example: "You can cast a number to a string using String(n).",
+      },
+      {
+        form: "cast",
+        partOfSpeech: "past tense",
+        en: "Converted a value to a different type",
+        es: "Convirtio un valor a un tipo diferente",
+        example: "The value was cast to an integer before the comparison.",
+      },
+      {
+        form: "casting",
+        partOfSpeech: "gerund",
+        en: "Converting a value to a different type",
+        es: "Convirtiendo un valor a un tipo diferente",
+        example: "Casting a float to an int truncates the decimal part.",
+      },
+    ],
+    en: {
+      word: "cast",
+      definition: "To convert a value from one type to another. In TypeScript the 'as' keyword performs a type cast. In other languages you use explicit cast syntax like (int) value.",
+      example: "const n = value as number; // TypeScript type cast using 'as'",
+    },
+    es: {
+      word: "cast",
+      definition: "Convertir un valor de un tipo a otro. En TypeScript la palabra clave 'as' realiza un cast de tipo. En otros lenguajes se usa sintaxis de cast explicita como (int) value.",
+      example: "const n = value as number; // TypeScript type cast using 'as'",
+    },
+  },
+  {
+    slug: "condition",
+    category: "syntax",
+    related: ["boolean", "if", "operator"],
+    en: {
+      word: "condition",
+      definition: "An expression that evaluates to true or false, used to control the flow of a program. Conditions appear in if statements, while loops, and ternary expressions.",
+      example: "if (age >= 18) { // age >= 18 is the condition }",
+    },
+    es: {
+      word: "condition",
+      definition: "Una expresion que se evalua como true o false, usada para controlar el flujo de un programa. Las condiciones aparecen en sentencias if, bucles while y expresiones ternarias.",
+      example: "if (age >= 18) { // age >= 18 is the condition }",
+    },
+  },
+  {
+    slug: "declaration",
+    category: "syntax",
+    related: ["variable", "constant", "function", "assignment"],
+    en: {
+      word: "declaration",
+      definition: "A statement that introduces a new name into a program, such as a variable, function, or class. In TypeScript, a declaration may also include a type annotation.",
+      example: "let username: string; // this is a variable declaration (no assignment yet)",
+    },
+    es: {
+      word: "declaration",
+      definition: "Una sentencia que introduce un nuevo nombre en un programa, como una variable, funcion o clase. En TypeScript, una declaracion puede incluir tambien una anotacion de tipo.",
+      example: "let username: string; // this is a variable declaration (no assignment yet)",
+    },
+  },
+  {
+    slug: "default-value",
+    category: "syntax",
+    related: ["parameter", "optional-parameter", "null"],
+    en: {
+      word: "default value",
+      definition: "A value that a parameter or variable takes when none is explicitly provided. In JavaScript and TypeScript, function parameters can have default values assigned with =.",
+      example: "function greet(name = 'World') { return `Hello, ${name}!`; }",
+    },
+    es: {
+      word: "default value",
+      definition: "El valor que toma un parametro o variable cuando no se proporciona ninguno explicitamente. En JavaScript y TypeScript, los parametros de funcion pueden tener valores por defecto asignados con =.",
+      example: "function greet(name = 'World') { return `Hello, ${name}!`; }",
+    },
+  },
+  {
+    slug: "field",
+    category: "syntax",
+    related: ["property", "attribute", "class", "object"],
+    en: {
+      word: "field",
+      definition: "A named piece of data stored in a class, struct, or database record. In object-oriented languages, fields hold the state of an object. In databases, a field is a column in a table.",
+      example: "class User { name: string; email: string; } // name and email are fields",
+    },
+    es: {
+      word: "field",
+      definition: "Un dato nombrado almacenado en una clase, estructura o registro de base de datos. En lenguajes orientados a objetos, los fields guardan el estado de un objeto. En bases de datos, un field es una columna de una tabla.",
+      example: "class User { name: string; email: string; } // name and email are fields",
+    },
+  },
+  {
+    slug: "generic",
+    category: "syntax",
+    related: ["type", "type-annotation", "less-than", "greater-than"],
+    en: {
+      word: "generic",
+      definition: "A way to write code that works with any type, using a type parameter as a placeholder. Generics allow you to create reusable, type-safe functions, classes, and interfaces.",
+      example: "function identity<T>(value: T): T { return value; } // T is the generic type parameter",
+    },
+    es: {
+      word: "generic",
+      definition: "Una forma de escribir codigo que funciona con cualquier tipo, usando un parametro de tipo como marcador de posicion. Los genericos permiten crear funciones, clases e interfaces reutilizables y con tipos seguros.",
+      example: "function identity<T>(value: T): T { return value; } // T is the generic type parameter",
+    },
+  },
+  {
+    slug: "import",
+    category: "syntax",
+    related: ["module", "export", "dependency"],
+    en: {
+      word: "import",
+      definition: "A statement that brings a module, function, class, or value from another file or package into the current file so it can be used.",
+      example: "import { useState } from 'react'; // imports useState from the react package",
+    },
+    es: {
+      word: "import",
+      definition: "Una sentencia que trae un modulo, funcion, clase o valor desde otro archivo o paquete al archivo actual para poder usarlo.",
+      example: "import { useState } from 'react'; // imports useState from the react package",
+    },
+  },
+  {
+    slug: "keyword",
+    category: "syntax",
+    related: ["statement", "declaration", "reserved-word"],
+    en: {
+      word: "keyword",
+      definition: "A reserved word in a programming language that has a special meaning and cannot be used as an identifier. Examples include if, else, return, class, and const.",
+      example: "You cannot use 'class' as a variable name because it is a keyword.",
+    },
+    es: {
+      word: "keyword",
+      definition: "Una palabra reservada en un lenguaje de programacion que tiene un significado especial y no puede usarse como identificador. Ejemplos: if, else, return, class y const.",
+      example: "You cannot use 'class' as a variable name because it is a keyword.",
+    },
+  },
+  {
+    slug: "literal",
+    category: "syntax",
+    related: ["value", "string", "boolean", "null"],
+    en: {
+      word: "literal",
+      definition: "A fixed value written directly in the source code, such as a number (42), string ('hello'), boolean (true), or array ([1, 2, 3]). Literals represent their own value without needing a variable.",
+      example: "const pi = 3.14159; // 3.14159 is a numeric literal",
+    },
+    es: {
+      word: "literal",
+      definition: "Un valor fijo escrito directamente en el codigo fuente, como un numero (42), cadena ('hello'), booleano (true) o array ([1, 2, 3]). Los literales representan su propio valor sin necesitar una variable.",
+      example: "const pi = 3.14159; // 3.14159 is a numeric literal",
+    },
+  },
+  {
+    slug: "null",
+    category: "syntax",
+    related: ["value", "default-value", "boolean"],
+    en: {
+      word: "null",
+      definition: "A special value meaning 'no value' or 'empty'. In many languages null represents the intentional absence of an object value. In TypeScript, null and undefined are distinct types.",
+      example: "let user: User | null = null; // null means no user is loaded yet",
+    },
+    es: {
+      word: "null",
+      definition: "Un valor especial que significa 'sin valor' o 'vacio'. En muchos lenguajes null representa la ausencia intencional de un valor de objeto. En TypeScript, null y undefined son tipos distintos.",
+      example: "let user: User | null = null; // null means no user is loaded yet",
+    },
+  },
+  {
+    slug: "operator",
+    category: "syntax",
+    related: ["expression", "boolean", "assignment", "equals-sign"],
+    en: {
+      word: "operator",
+      definition: "A symbol or keyword that performs an operation on one or more values. Common operators include arithmetic (+, -, *, /), comparison (===, !==, <, >), logical (&&, ||, !), and assignment (=).",
+      example: "const result = a + b; // + is the addition operator",
+    },
+    es: {
+      word: "operator",
+      definition: "Un simbolo o palabra clave que realiza una operacion sobre uno o mas valores. Los operadores comunes incluyen aritmeticos (+, -, *, /), de comparacion (===, !==, <, >), logicos (&&, ||, !) y de asignacion (=).",
+      example: "const result = a + b; // + is the addition operator",
+    },
+  },
+  {
+    slug: "optional-parameter",
+    category: "syntax",
+    related: ["parameter", "default-value", "question-mark"],
+    en: {
+      word: "optional parameter",
+      definition: "A function parameter that does not need to be provided by the caller. In TypeScript it is marked with a ? after the name. The function must handle the case where the value is undefined.",
+      example: "function log(message: string, level?: string) {} // level is optional",
+    },
+    es: {
+      word: "optional parameter",
+      definition: "Un parametro de funcion que no necesita ser proporcionado por quien llama. En TypeScript se marca con un ? despues del nombre. La funcion debe manejar el caso en que el valor sea undefined.",
+      example: "function log(message: string, level?: string) {} // level is optional",
+    },
+  },
+  {
+    slug: "property",
+    category: "syntax",
+    related: ["object", "field", "attribute", "dot"],
+    en: {
+      word: "property",
+      definition: "A named value associated with an object. Properties are accessed using dot notation (object.property) or bracket notation (object['property']).",
+      example: "console.log(user.name); // name is a property of the user object",
+    },
+    es: {
+      word: "property",
+      definition: "Un valor nombrado asociado a un objeto. Se accede a las propiedades usando notacion de punto (object.property) o notacion de corchetes (object['property']).",
+      example: "console.log(user.name); // name is a property of the user object",
+    },
+  },
+  {
+    slug: "return",
+    category: "syntax",
+    related: ["return-value", "function", "keyword"],
+    wordForms: [
+      {
+        form: "return",
+        partOfSpeech: "verb (infinitive)",
+        en: "To send a value back from a function to the caller",
+        es: "Devolver un valor desde una funcion al codigo que la llamo",
+        example: "The function should return the total price.",
+      },
+      {
+        form: "returned",
+        partOfSpeech: "past tense",
+        en: "Sent a value back from a function",
+        es: "Devolvio un valor desde una funcion",
+        example: "The API call returned a 200 status code.",
+      },
+      {
+        form: "returning",
+        partOfSpeech: "gerund",
+        en: "In the process of sending a value back",
+        es: "En proceso de devolver un valor",
+        example: "Returning early from a function avoids deep nesting.",
+      },
+    ],
+    en: {
+      word: "return",
+      definition: "The 'return' keyword exits a function and optionally sends a value back to the caller. Execution stops at the return statement and control passes back to where the function was called.",
+      example: "function add(a: number, b: number): number { return a + b; }",
+    },
+    es: {
+      word: "return",
+      definition: "La palabra clave 'return' sale de una funcion y opcionalmente devuelve un valor al codigo que la llamo. La ejecucion se detiene en la sentencia return y el control vuelve al lugar donde se llamo a la funcion.",
+      example: "function add(a: number, b: number): number { return a + b; }",
+    },
+  },
+  {
+    slug: "string",
+    category: "syntax",
+    related: ["type", "literal", "single-quote", "double-quote", "backtick"],
+    en: {
+      word: "string",
+      definition: "A data type that represents a sequence of characters, such as text. Strings are delimited by quotes (' ', \" \", or ` ` depending on the language) and are one of the most fundamental data types.",
+      example: "const name: string = 'Alice'; // 'Alice' is a string value",
+    },
+    es: {
+      word: "string",
+      definition: "Un tipo de dato que representa una secuencia de caracteres, como texto. Las cadenas se delimitan con comillas (' ', \" \" o ` ` segun el lenguaje) y son uno de los tipos de datos mas fundamentales.",
+      example: "const name: string = 'Alice'; // 'Alice' is a string value",
+    },
+  },
+  {
+    slug: "type-annotation",
+    category: "syntax",
+    related: ["type", "declaration", "colon", "generic"],
+    en: {
+      word: "type annotation",
+      definition: "Syntax that explicitly states the type of a variable, parameter, or return value. In TypeScript, type annotations use a colon followed by the type name.",
+      example: "function greet(name: string): string { return 'Hello, ' + name; }",
+    },
+    es: {
+      word: "type annotation",
+      definition: "Sintaxis que declara explicitamente el tipo de una variable, parametro o valor de retorno. En TypeScript, las anotaciones de tipo usan dos puntos seguidos del nombre del tipo.",
+      example: "function greet(name: string): string { return 'Hello, ' + name; }",
+    },
+  },
+  {
+    slug: "value",
+    category: "syntax",
+    related: ["variable", "literal", "assignment", "return-value"],
+    en: {
+      word: "value",
+      definition: "A piece of data that a variable holds or an expression evaluates to. Values have types (number, string, boolean, object, etc.) and can be passed to functions, stored in variables, or returned.",
+      example: "The expression 2 + 3 evaluates to the value 5.",
+    },
+    es: {
+      word: "value",
+      definition: "Un dato que una variable contiene o al que una expresion se evalua. Los valores tienen tipos (number, string, boolean, object, etc.) y pueden pasarse a funciones, almacenarse en variables o devolverse.",
+      example: "The expression 2 + 3 evaluates to the value 5.",
+    },
+  },
+
+  // ── keywords ─────────────────────────────────────────────────────────────
+  {
+    slug: "async",
+    category: "keywords",
+    related: ["await", "promise", "callback"],
+    en: {
+      word: "async",
+      definition: "A keyword that marks a function as asynchronous, meaning it can perform non-blocking operations. An async function always returns a Promise.",
+      example: "async function fetchUser(id: number) { return await api.get(id); }",
+    },
+    es: {
+      word: "async",
+      definition: "Una palabra clave que marca una funcion como asincrona, lo que significa que puede realizar operaciones no bloqueantes. Una funcion async siempre devuelve una Promise.",
+      example: "async function fetchUser(id: number) { return await api.get(id); }",
+    },
+  },
+  {
+    slug: "await",
+    category: "keywords",
+    related: ["async", "promise"],
+    en: {
+      word: "await",
+      definition: "A keyword used inside an async function to pause execution until a Promise resolves. Code after await runs only when the awaited operation finishes.",
+      example: "const user = await fetchUser(42); // waits for the promise to resolve",
+    },
+    es: {
+      word: "await",
+      definition: "Una palabra clave usada dentro de una funcion async para pausar la ejecucion hasta que una Promise se resuelva. El codigo despues de await solo se ejecuta cuando la operacion termina.",
+      example: "const user = await fetchUser(42); // waits for the promise to resolve",
+    },
+  },
+  {
+    slug: "break",
+    category: "keywords",
+    related: ["loop", "switch", "continue"],
+    en: {
+      word: "break",
+      definition: "A keyword that immediately exits the nearest enclosing loop or switch statement. Execution continues at the statement after the loop or switch.",
+      example: "for (const item of items) { if (item === target) break; }",
+    },
+    es: {
+      word: "break",
+      definition: "Una palabra clave que sale inmediatamente del bucle o sentencia switch mas cercano. La ejecucion continua en la sentencia siguiente al bucle o switch.",
+      example: "for (const item of items) { if (item === target) break; }",
+    },
+  },
+  {
+    slug: "case",
+    category: "keywords",
+    related: ["switch", "default", "break"],
+    en: {
+      word: "case",
+      definition: "A keyword used inside a switch statement to define a branch that runs when the switch expression matches the case value.",
+      example: "switch (status) { case 'ok': return 200; case 'error': return 500; }",
+    },
+    es: {
+      word: "case",
+      definition: "Una palabra clave usada dentro de una sentencia switch para definir una rama que se ejecuta cuando la expresion del switch coincide con el valor del case.",
+      example: "switch (status) { case 'ok': return 200; case 'error': return 500; }",
+    },
+  },
+  {
+    slug: "catch",
+    category: "keywords",
+    related: ["try", "finally", "throw", "exception", "error"],
+    en: {
+      word: "catch",
+      definition: "A keyword that defines a block of code to run if an error is thrown in the corresponding try block. The catch block receives the error object.",
+      example: "try { await fetch(url); } catch (err) { console.error(err); }",
+    },
+    es: {
+      word: "catch",
+      definition: "Una palabra clave que define un bloque de codigo que se ejecuta si se lanza un error en el bloque try correspondiente. El bloque catch recibe el objeto de error.",
+      example: "try { await fetch(url); } catch (err) { console.error(err); }",
+    },
+  },
+  {
+    slug: "const",
+    category: "keywords",
+    related: ["let", "var", "variable", "constant"],
+    en: {
+      word: "const",
+      definition: "A keyword that declares a block-scoped variable whose binding cannot be reassigned after initialization. The value itself may still be mutable (e.g. you can push to a const array).",
+      example: "const MAX_RETRIES = 3; // the binding MAX_RETRIES cannot be reassigned",
+    },
+    es: {
+      word: "const",
+      definition: "Una palabra clave que declara una variable de alcance de bloque cuya referencia no puede reasignarse tras la inicializacion. El valor en si puede seguir siendo mutable (por ejemplo, puedes hacer push en un array const).",
+      example: "const MAX_RETRIES = 3; // the binding MAX_RETRIES cannot be reassigned",
+    },
+  },
+  {
+    slug: "continue",
+    category: "keywords",
+    related: ["loop", "break", "for"],
+    en: {
+      word: "continue",
+      definition: "A keyword that skips the rest of the current loop iteration and jumps to the next one. Unlike break, continue does not exit the loop.",
+      example: "for (const n of numbers) { if (n < 0) continue; process(n); }",
+    },
+    es: {
+      word: "continue",
+      definition: "Una palabra clave que omite el resto de la iteracion actual del bucle y salta a la siguiente. A diferencia de break, continue no sale del bucle.",
+      example: "for (const n of numbers) { if (n < 0) continue; process(n); }",
+    },
+  },
+  {
+    slug: "default",
+    category: "keywords",
+    related: ["switch", "case", "default-value"],
+    en: {
+      word: "default",
+      definition: "A keyword with two main uses: in a switch statement it defines the branch that runs when no case matches; in ES modules it marks the default export of a file.",
+      example: "switch (role) { case 'admin': return true; default: return false; }",
+    },
+    es: {
+      word: "default",
+      definition: "Una palabra clave con dos usos principales: en una sentencia switch define la rama que se ejecuta cuando ningun case coincide; en modulos ES marca la exportacion por defecto de un archivo.",
+      example: "switch (role) { case 'admin': return true; default: return false; }",
+    },
+  },
+  {
+    slug: "else",
+    category: "keywords",
+    related: ["if", "condition", "boolean"],
+    en: {
+      word: "else",
+      definition: "A keyword that defines the block of code to run when the condition in the preceding if statement is false.",
+      example: "if (isLoggedIn) { showDashboard(); } else { showLogin(); }",
+    },
+    es: {
+      word: "else",
+      definition: "Una palabra clave que define el bloque de codigo que se ejecuta cuando la condicion de la sentencia if anterior es false.",
+      example: "if (isLoggedIn) { showDashboard(); } else { showLogin(); }",
+    },
+  },
+  {
+    slug: "enum",
+    category: "keywords",
+    related: ["type", "constant", "declaration"],
+    en: {
+      word: "enum",
+      definition: "A keyword that defines a set of named constant values. Enums make code more readable by replacing magic strings or numbers with descriptive names.",
+      example: "enum Direction { Up, Down, Left, Right }",
+    },
+    es: {
+      word: "enum",
+      definition: "Una palabra clave que define un conjunto de valores constantes nombrados. Los enums hacen el codigo mas legible reemplazando cadenas o numeros magicos por nombres descriptivos.",
+      example: "enum Direction { Up, Down, Left, Right }",
+    },
+  },
+  {
+    slug: "export",
+    category: "keywords",
+    related: ["import", "module"],
+    en: {
+      word: "export",
+      definition: "A keyword that makes a function, class, or variable available to other modules. A file can have multiple named exports and one default export.",
+      example: "export function add(a: number, b: number) { return a + b; }",
+    },
+    es: {
+      word: "export",
+      definition: "Una palabra clave que hace que una funcion, clase o variable este disponible para otros modulos. Un archivo puede tener multiples exportaciones nombradas y una exportacion por defecto.",
+      example: "export function add(a: number, b: number) { return a + b; }",
+    },
+  },
+  {
+    slug: "extends",
+    category: "keywords",
+    related: ["class", "interface", "inheritance"],
+    en: {
+      word: "extends",
+      definition: "A keyword used to create a subclass that inherits from a parent class, or to extend an interface. The subclass gains all properties and methods of the parent.",
+      example: "class Admin extends User { role = 'admin'; }",
+    },
+    es: {
+      word: "extends",
+      definition: "Una palabra clave usada para crear una subclase que hereda de una clase padre, o para extender una interfaz. La subclase obtiene todas las propiedades y metodos del padre.",
+      example: "class Admin extends User { role = 'admin'; }",
+    },
+  },
+  {
+    slug: "false",
+    category: "keywords",
+    related: ["true", "boolean", "condition"],
+    en: {
+      word: "false",
+      definition: "One of the two boolean literal values. Represents a logically false condition. In JavaScript, false is also a falsy value that makes if conditions fail.",
+      example: "const isEnabled = false; // the flag is turned off",
+    },
+    es: {
+      word: "false",
+      definition: "Uno de los dos valores literales booleanos. Representa una condicion logicamente falsa. En JavaScript, false tambien es un valor falsy que hace que las condiciones if fallen.",
+      example: "const isEnabled = false; // the flag is turned off",
+    },
+  },
+  {
+    slug: "finally",
+    category: "keywords",
+    related: ["try", "catch", "exception"],
+    en: {
+      word: "finally",
+      definition: "A keyword that defines a block of code that always runs after a try/catch block, regardless of whether an error was thrown. Used to clean up resources like open connections.",
+      example: "try { connect(); } catch (e) { log(e); } finally { disconnect(); }",
+    },
+    es: {
+      word: "finally",
+      definition: "Una palabra clave que define un bloque de codigo que siempre se ejecuta despues de un bloque try/catch, independientemente de si se lanzo un error. Se usa para liberar recursos como conexiones abiertas.",
+      example: "try { connect(); } catch (e) { log(e); } finally { disconnect(); }",
+    },
+  },
+  {
+    slug: "for",
+    category: "keywords",
+    related: ["loop", "while", "continue", "break", "iteration"],
+    en: {
+      word: "for",
+      definition: "A keyword that begins a loop. The classic for loop has an initializer, condition, and increment. Modern JavaScript also has for...of (iterates values) and for...in (iterates keys).",
+      example: "for (let i = 0; i < 10; i++) { console.log(i); }",
+    },
+    es: {
+      word: "for",
+      definition: "Una palabra clave que inicia un bucle. El bucle for clasico tiene un inicializador, condicion e incremento. JavaScript moderno tambien tiene for...of (itera valores) y for...in (itera claves).",
+      example: "for (let i = 0; i < 10; i++) { console.log(i); }",
+    },
+  },
+  {
+    slug: "if",
+    category: "keywords",
+    related: ["else", "condition", "boolean"],
+    en: {
+      word: "if",
+      definition: "A keyword that begins a conditional statement. The block after if runs only when the condition is true.",
+      example: "if (score > 90) { return 'A'; }",
+    },
+    es: {
+      word: "if",
+      definition: "Una palabra clave que inicia una sentencia condicional. El bloque despues de if solo se ejecuta cuando la condicion es true.",
+      example: "if (score > 90) { return 'A'; }",
+    },
+  },
+  {
+    slug: "implements",
+    category: "keywords",
+    related: ["interface", "class", "extends"],
+    en: {
+      word: "implements",
+      definition: "A TypeScript keyword that declares a class will fulfill all the requirements of an interface. If the class is missing any required member, TypeScript reports a compile error.",
+      example: "class EmailService implements INotifier { send(msg: string) { /* ... */ } }",
+    },
+    es: {
+      word: "implements",
+      definition: "Una palabra clave de TypeScript que declara que una clase cumplira todos los requisitos de una interfaz. Si a la clase le falta algun miembro requerido, TypeScript reporta un error de compilacion.",
+      example: "class EmailService implements INotifier { send(msg: string) { /* ... */ } }",
+    },
+  },
+  {
+    slug: "in",
+    category: "keywords",
+    related: ["for", "operator", "object"],
+    en: {
+      word: "in",
+      definition: "A keyword used in for...in loops to iterate over the enumerable keys of an object, and as an operator to check whether a property exists in an object.",
+      example: "if ('name' in user) { console.log(user.name); }",
+    },
+    es: {
+      word: "in",
+      definition: "Una palabra clave usada en bucles for...in para iterar sobre las claves enumerables de un objeto, y como operador para comprobar si una propiedad existe en un objeto.",
+      example: "if ('name' in user) { console.log(user.name); }",
+    },
+  },
+  {
+    slug: "let",
+    category: "keywords",
+    related: ["const", "var", "variable"],
+    en: {
+      word: "let",
+      definition: "A keyword that declares a block-scoped variable that can be reassigned. Prefer const when you do not need to reassign; use let only when the value must change.",
+      example: "let count = 0; count += 1; // let allows reassignment",
+    },
+    es: {
+      word: "let",
+      definition: "Una palabra clave que declara una variable de alcance de bloque que puede reasignarse. Prefiere const cuando no necesitas reasignar; usa let solo cuando el valor deba cambiar.",
+      example: "let count = 0; count += 1; // let allows reassignment",
+    },
+  },
+  {
+    slug: "new",
+    category: "keywords",
+    related: ["class", "instance", "constructor"],
+    en: {
+      word: "new",
+      definition: "A keyword that creates a new instance of a class or constructor function. It allocates memory, calls the constructor, and returns the new object.",
+      example: "const date = new Date(); // creates a new Date instance",
+    },
+    es: {
+      word: "new",
+      definition: "Una palabra clave que crea una nueva instancia de una clase o funcion constructora. Asigna memoria, llama al constructor y devuelve el nuevo objeto.",
+      example: "const date = new Date(); // creates a new Date instance",
+    },
+  },
+  {
+    slug: "private",
+    category: "keywords",
+    related: ["public", "protected", "class", "encapsulation"],
+    en: {
+      word: "private",
+      definition: "An access modifier keyword that restricts a class member to be accessible only within the class itself. In TypeScript it is enforced at compile time.",
+      example: "class BankAccount { private balance = 0; }",
+    },
+    es: {
+      word: "private",
+      definition: "Una palabra clave modificadora de acceso que restringe un miembro de clase para que solo sea accesible dentro de la propia clase. En TypeScript se aplica en tiempo de compilacion.",
+      example: "class BankAccount { private balance = 0; }",
+    },
+  },
+  {
+    slug: "protected",
+    category: "keywords",
+    related: ["private", "public", "class", "extends"],
+    en: {
+      word: "protected",
+      definition: "An access modifier keyword that allows a class member to be accessed within the class and its subclasses, but not from outside.",
+      example: "class Animal { protected name: string = ''; }",
+    },
+    es: {
+      word: "protected",
+      definition: "Una palabra clave modificadora de acceso que permite acceder a un miembro de clase dentro de la clase y sus subclases, pero no desde fuera.",
+      example: "class Animal { protected name: string = ''; }",
+    },
+  },
+  {
+    slug: "public",
+    category: "keywords",
+    related: ["private", "protected", "class"],
+    en: {
+      word: "public",
+      definition: "An access modifier keyword that makes a class member accessible from anywhere. In TypeScript all class members are public by default.",
+      example: "class User { public id: number = 0; }",
+    },
+    es: {
+      word: "public",
+      definition: "Una palabra clave modificadora de acceso que hace que un miembro de clase sea accesible desde cualquier lugar. En TypeScript todos los miembros de clase son publicos por defecto.",
+      example: "class User { public id: number = 0; }",
+    },
+  },
+  {
+    slug: "static",
+    category: "keywords",
+    related: ["class", "method", "property"],
+    en: {
+      word: "static",
+      definition: "A keyword that makes a class method or property belong to the class itself rather than to instances. Static members are accessed on the class, not on objects created from it.",
+      example: "class Config { static readonly VERSION = '1.0'; }",
+    },
+    es: {
+      word: "static",
+      definition: "Una palabra clave que hace que un metodo o propiedad de clase pertenezca a la clase en si y no a las instancias. Los miembros estaticos se acceden en la clase, no en objetos creados a partir de ella.",
+      example: "class Config { static readonly VERSION = '1.0'; }",
+    },
+  },
+  {
+    slug: "switch",
+    category: "keywords",
+    related: ["case", "default", "break", "condition"],
+    en: {
+      word: "switch",
+      definition: "A keyword that begins a multi-branch conditional statement. It evaluates an expression and jumps to the matching case label.",
+      example: "switch (day) { case 'Mon': startSprint(); break; }",
+    },
+    es: {
+      word: "switch",
+      definition: "Una palabra clave que inicia una sentencia condicional de multiples ramas. Evalua una expresion y salta a la etiqueta case correspondiente.",
+      example: "switch (day) { case 'Mon': startSprint(); break; }",
+    },
+  },
+  {
+    slug: "this",
+    category: "keywords",
+    related: ["class", "method", "object", "scope"],
+    en: {
+      word: "this",
+      definition: "A keyword that refers to the current object or execution context. Inside a class method, this refers to the instance. In arrow functions, this is inherited from the enclosing scope.",
+      example: "class Counter { count = 0; increment() { this.count += 1; } }",
+    },
+    es: {
+      word: "this",
+      definition: "Una palabra clave que hace referencia al objeto o contexto de ejecucion actual. Dentro de un metodo de clase, this se refiere a la instancia. En funciones flecha, this se hereda del alcance que la contiene.",
+      example: "class Counter { count = 0; increment() { this.count += 1; } }",
+    },
+  },
+  {
+    slug: "throw",
+    category: "keywords",
+    related: ["catch", "try", "exception", "error"],
+    en: {
+      word: "throw",
+      definition: "A keyword that raises an exception and transfers control to the nearest catch block. You can throw any value, but best practice is to throw an Error object.",
+      example: "if (!id) throw new Error('ID is required');",
+    },
+    es: {
+      word: "throw",
+      definition: "Una palabra clave que lanza una excepcion y transfiere el control al bloque catch mas cercano. Puedes lanzar cualquier valor, pero la mejor practica es lanzar un objeto Error.",
+      example: "if (!id) throw new Error('ID is required');",
+    },
+  },
+  {
+    slug: "true",
+    category: "keywords",
+    related: ["false", "boolean", "condition"],
+    en: {
+      word: "true",
+      definition: "One of the two boolean literal values. Represents a logically true condition. In JavaScript, true is a truthy value that makes if conditions pass.",
+      example: "const isReady = true; // the flag is turned on",
+    },
+    es: {
+      word: "true",
+      definition: "Uno de los dos valores literales booleanos. Representa una condicion logicamente verdadera. En JavaScript, true es un valor truthy que hace que las condiciones if pasen.",
+      example: "const isReady = true; // the flag is turned on",
+    },
+  },
+  {
+    slug: "try",
+    category: "keywords",
+    related: ["catch", "finally", "throw", "exception"],
+    en: {
+      word: "try",
+      definition: "A keyword that begins a block of code to test for errors. If an error is thrown inside the try block, execution jumps to the catch block.",
+      example: "try { const data = JSON.parse(input); } catch (e) { handleError(e); }",
+    },
+    es: {
+      word: "try",
+      definition: "Una palabra clave que inicia un bloque de codigo para detectar errores. Si se lanza un error dentro del bloque try, la ejecucion salta al bloque catch.",
+      example: "try { const data = JSON.parse(input); } catch (e) { handleError(e); }",
+    },
+  },
+  {
+    slug: "typeof",
+    category: "keywords",
+    related: ["type", "operator", "string"],
+    en: {
+      word: "typeof",
+      definition: "A JavaScript operator that returns a string indicating the type of a value at runtime. Possible results include 'string', 'number', 'boolean', 'object', 'function', and 'undefined'.",
+      example: "if (typeof value === 'string') { /* safe to call string methods */ }",
+    },
+    es: {
+      word: "typeof",
+      definition: "Un operador de JavaScript que devuelve una cadena indicando el tipo de un valor en tiempo de ejecucion. Los resultados posibles incluyen 'string', 'number', 'boolean', 'object', 'function' y 'undefined'.",
+      example: "if (typeof value === 'string') { /* safe to call string methods */ }",
+    },
+  },
+  {
+    slug: "var",
+    category: "keywords",
+    related: ["let", "const", "variable", "scope"],
+    en: {
+      word: "var",
+      definition: "An older JavaScript keyword for declaring variables. Unlike let and const, var is function-scoped (not block-scoped) and is hoisted to the top of its function. Prefer const or let in modern code.",
+      example: "// Avoid: var x = 5; // function-scoped, can cause bugs",
+    },
+    es: {
+      word: "var",
+      definition: "Una palabra clave antigua de JavaScript para declarar variables. A diferencia de let y const, var tiene alcance de funcion (no de bloque) y se eleva al inicio de su funcion. Prefiere const o let en codigo moderno.",
+      example: "// Avoid: var x = 5; // function-scoped, can cause bugs",
+    },
+  },
+  {
+    slug: "void",
+    category: "keywords",
+    related: ["return", "type", "null"],
+    en: {
+      word: "void",
+      definition: "In TypeScript, void is a type that represents a function that does not return a meaningful value. A function annotated as void may still return undefined.",
+      example: "function logMessage(msg: string): void { console.log(msg); }",
+    },
+    es: {
+      word: "void",
+      definition: "En TypeScript, void es un tipo que representa una funcion que no devuelve un valor significativo. Una funcion anotada como void puede devolver undefined.",
+      example: "function logMessage(msg: string): void { console.log(msg); }",
+    },
+  },
+  {
+    slug: "while",
+    category: "keywords",
+    related: ["loop", "for", "break", "condition"],
+    en: {
+      word: "while",
+      definition: "A keyword that begins a loop that continues executing as long as its condition is true. If the condition is false from the start, the body never runs.",
+      example: "while (queue.length > 0) { process(queue.shift()); }",
+    },
+    es: {
+      word: "while",
+      definition: "Una palabra clave que inicia un bucle que continua ejecutandose mientras su condicion sea true. Si la condicion es false desde el inicio, el cuerpo nunca se ejecuta.",
+      example: "while (queue.length > 0) { process(queue.shift()); }",
+    },
+  },
+  {
+    slug: "yield",
+    category: "keywords",
+    related: ["function", "iteration", "async"],
+    en: {
+      word: "yield",
+      definition: "A keyword used inside a generator function to pause execution and produce a value. The function resumes from the same point when the next value is requested.",
+      example: "function* range(n: number) { for (let i = 0; i < n; i++) yield i; }",
+    },
+    es: {
+      word: "yield",
+      definition: "Una palabra clave usada dentro de una funcion generadora para pausar la ejecucion y producir un valor. La funcion se reanuda desde el mismo punto cuando se solicita el siguiente valor.",
+      example: "function* range(n: number) { for (let i = 0; i < n; i++) yield i; }",
+    },
+  },
+
+  // ── code-actions ─────────────────────────────────────────────────────────
+  {
+    slug: "access",
+    category: "code-actions",
+    related: ["property", "dot", "square-brackets", "permission"],
+    wordForms: [
+      {
+        form: "access",
+        partOfSpeech: "verb (infinitive)",
+        en: "To read or retrieve a value from an object or data structure",
+        es: "Leer o recuperar un valor de un objeto o estructura de datos",
+        example: "You can access the property using dot notation.",
+      },
+      {
+        form: "accessed",
+        partOfSpeech: "past tense",
+        en: "Read or retrieved a value",
+        es: "Leyo o recupero un valor",
+        example: "The config file was accessed at startup.",
+      },
+      {
+        form: "accessing",
+        partOfSpeech: "gerund",
+        en: "Reading or retrieving a value",
+        es: "Leyendo o recuperando un valor",
+        example: "Accessing a null object throws a runtime error.",
+      },
+    ],
+    en: {
+      word: "access",
+      definition: "To read or retrieve a value from a variable, object property, array element, or external resource. Developers also talk about access permissions when discussing security.",
+      example: "Use user.name to access the name property of the user object.",
+    },
+    es: {
+      word: "access",
+      definition: "Leer o recuperar un valor de una variable, propiedad de objeto, elemento de array o recurso externo. Los developers tambien hablan de permisos de acceso en el contexto de seguridad.",
+      example: "Use user.name to access the name property of the user object.",
+    },
+  },
+  {
+    slug: "append",
+    category: "code-actions",
+    related: ["array", "string", "concatenate"],
+    wordForms: [
+      {
+        form: "append",
+        partOfSpeech: "verb (infinitive)",
+        en: "To add an element to the end of a list or string",
+        es: "Agregar un elemento al final de una lista o cadena",
+        example: "Append the new item to the end of the list.",
+      },
+      {
+        form: "appended",
+        partOfSpeech: "past tense",
+        en: "Added to the end",
+        es: "Agrego al final",
+        example: "The log entry was appended to the file.",
+      },
+      {
+        form: "appending",
+        partOfSpeech: "gerund",
+        en: "Adding to the end",
+        es: "Agregando al final",
+        example: "Appending to a file is safer than overwriting it.",
+      },
+    ],
+    en: {
+      word: "append",
+      definition: "To add an item to the end of a list, array, or string. In Python, list.append(item) adds an element. In the DOM, appendChild inserts a node at the end of a parent.",
+      example: "items.push(newItem); // push appends to the end of the array in JS",
+    },
+    es: {
+      word: "append",
+      definition: "Agregar un elemento al final de una lista, array o cadena. En Python, list.append(item) agrega un elemento. En el DOM, appendChild inserta un nodo al final de un padre.",
+      example: "items.push(newItem); // push appends to the end of the array in JS",
+    },
+  },
+  {
+    slug: "assign",
+    category: "code-actions",
+    related: ["variable", "assignment", "equals-sign"],
+    wordForms: [
+      {
+        form: "assign",
+        partOfSpeech: "verb (infinitive)",
+        en: "To give a variable a value",
+        es: "Dar un valor a una variable",
+        example: "Assign the result to a variable so you can use it later.",
+      },
+      {
+        form: "assigned",
+        partOfSpeech: "past tense",
+        en: "Gave a variable a value",
+        es: "Dio un valor a una variable",
+        example: "The ticket was assigned to the backend team.",
+      },
+      {
+        form: "assigning",
+        partOfSpeech: "gerund",
+        en: "Giving a variable a value",
+        es: "Dando un valor a una variable",
+        example: "Assigning a string to a number variable causes a type error.",
+      },
+    ],
+    en: {
+      word: "assign",
+      definition: "To give a value to a variable using the assignment operator =. After assigning, the variable holds that value until it is reassigned.",
+      example: "let total = 0; total = calculateTotal(); // assigning the result",
+    },
+    es: {
+      word: "assign",
+      definition: "Dar un valor a una variable usando el operador de asignacion =. Tras la asignacion, la variable tiene ese valor hasta que se le reasigne otro.",
+      example: "let total = 0; total = calculateTotal(); // assigning the result",
+    },
+  },
+  {
+    slug: "concatenate",
+    category: "code-actions",
+    related: ["string", "plus-sign", "append"],
+    wordForms: [
+      {
+        form: "concatenate",
+        partOfSpeech: "verb (infinitive)",
+        en: "To join strings or arrays end to end",
+        es: "Unir cadenas o arrays de extremo a extremo",
+        example: "Concatenate the first and last name with a space.",
+      },
+      {
+        form: "concatenated",
+        partOfSpeech: "past tense",
+        en: "Joined strings or arrays end to end",
+        es: "Unio cadenas o arrays de extremo a extremo",
+        example: "The two strings were concatenated into one.",
+      },
+      {
+        form: "concatenating",
+        partOfSpeech: "gerund",
+        en: "Joining strings or arrays end to end",
+        es: "Uniendo cadenas o arrays de extremo a extremo",
+        example: "Concatenating many strings in a loop is inefficient; prefer join().",
+      },
+    ],
+    en: {
+      word: "concatenate",
+      definition: "To join two or more strings or arrays end to end to produce a new one. In JavaScript use the + operator or template literals for strings, and concat() or the spread operator for arrays.",
+      example: "const fullName = firstName + ' ' + lastName; // concatenating strings",
+    },
+    es: {
+      word: "concatenate",
+      definition: "Unir dos o mas cadenas o arrays de extremo a extremo para producir uno nuevo. En JavaScript usa el operador + o template literals para cadenas, y concat() o el operador spread para arrays.",
+      example: "const fullName = firstName + ' ' + lastName; // concatenating strings",
+    },
+  },
+  {
+    slug: "convert",
+    category: "code-actions",
+    related: ["cast", "parse", "string", "type"],
+    wordForms: [
+      {
+        form: "convert",
+        partOfSpeech: "verb (infinitive)",
+        en: "To change a value from one type or format to another",
+        es: "Cambiar un valor de un tipo o formato a otro",
+        example: "Convert the string to a number before comparing.",
+      },
+      {
+        form: "converted",
+        partOfSpeech: "past tense",
+        en: "Changed a value to a different type or format",
+        es: "Cambio un valor a un tipo o formato diferente",
+        example: "The date was converted to ISO format before saving.",
+      },
+      {
+        form: "converting",
+        partOfSpeech: "gerund",
+        en: "Changing a value to a different type or format",
+        es: "Cambiando un valor a un tipo o formato diferente",
+        example: "Converting between time zones is error-prone without a library.",
+      },
+    ],
+    en: {
+      word: "convert",
+      definition: "To change a value from one type or format to another. Examples: converting a string to a number with parseInt(), or converting an object to JSON with JSON.stringify().",
+      example: "const n = parseInt('42', 10); // converts string '42' to number 42",
+    },
+    es: {
+      word: "convert",
+      definition: "Cambiar un valor de un tipo o formato a otro. Ejemplos: convertir una cadena a numero con parseInt(), o convertir un objeto a JSON con JSON.stringify().",
+      example: "const n = parseInt('42', 10); // converts string '42' to number 42",
+    },
+  },
+  {
+    slug: "declare",
+    category: "code-actions",
+    related: ["declaration", "variable", "function", "type-annotation"],
+    wordForms: [
+      {
+        form: "declare",
+        partOfSpeech: "verb (infinitive)",
+        en: "To introduce a new name (variable, function, type) into the program",
+        es: "Introducir un nuevo nombre (variable, funcion, tipo) en el programa",
+        example: "Declare the variable before you use it.",
+      },
+      {
+        form: "declared",
+        partOfSpeech: "past tense",
+        en: "Introduced a new name into the program",
+        es: "Introdujo un nuevo nombre en el programa",
+        example: "The function was declared at the top of the file.",
+      },
+      {
+        form: "declaring",
+        partOfSpeech: "gerund",
+        en: "Introducing a new name into the program",
+        es: "Introduciendo un nuevo nombre en el programa",
+        example: "Declaring a variable inside a loop creates a new binding each iteration.",
+      },
+    ],
+    en: {
+      word: "declare",
+      definition: "To introduce a new name such as a variable, function, or type into a program. Declaring reserves the name; assigning gives it a value.",
+      example: "const maxItems = 100; // declares and assigns a constant",
+    },
+    es: {
+      word: "declare",
+      definition: "Introducir un nuevo nombre como una variable, funcion o tipo en un programa. Declarar reserva el nombre; asignar le da un valor.",
+      example: "const maxItems = 100; // declares and assigns a constant",
+    },
+  },
+  {
+    slug: "delete",
+    category: "code-actions",
+    related: ["property", "object", "array"],
+    wordForms: [
+      {
+        form: "delete",
+        partOfSpeech: "verb (infinitive)",
+        en: "To remove a property, element, or record",
+        es: "Eliminar una propiedad, elemento o registro",
+        example: "Delete the key from the object before sending the response.",
+      },
+      {
+        form: "deleted",
+        partOfSpeech: "past tense",
+        en: "Removed a property, element, or record",
+        es: "Elimino una propiedad, elemento o registro",
+        example: "The record was deleted from the database.",
+      },
+      {
+        form: "deleting",
+        partOfSpeech: "gerund",
+        en: "Removing a property, element, or record",
+        es: "Eliminando una propiedad, elemento o registro",
+        example: "Deleting from the middle of an array requires a splice or filter.",
+      },
+    ],
+    en: {
+      word: "delete",
+      definition: "To remove a property from an object, an element from a data structure, or a record from a database. In JavaScript, the delete operator removes a property from an object.",
+      example: "delete user.password; // removes the password property from the object",
+    },
+    es: {
+      word: "delete",
+      definition: "Eliminar una propiedad de un objeto, un elemento de una estructura de datos o un registro de una base de datos. En JavaScript, el operador delete elimina una propiedad de un objeto.",
+      example: "delete user.password; // removes the password property from the object",
+    },
+  },
+  {
+    slug: "execute",
+    category: "code-actions",
+    related: ["call", "run", "process", "compiler"],
+    wordForms: [
+      {
+        form: "execute",
+        partOfSpeech: "verb (infinitive)",
+        en: "To run code or a command",
+        es: "Ejecutar codigo o un comando",
+        example: "The server will execute the query and return the results.",
+      },
+      {
+        form: "executed",
+        partOfSpeech: "past tense",
+        en: "Ran code or a command",
+        es: "Ejecuto codigo o un comando",
+        example: "The migration was executed successfully.",
+      },
+      {
+        form: "executing",
+        partOfSpeech: "gerund",
+        en: "Running code or a command",
+        es: "Ejecutando codigo o un comando",
+        example: "Executing multiple queries in parallel improves performance.",
+      },
+    ],
+    en: {
+      word: "execute",
+      definition: "To run a piece of code, script, query, or command. Developers say 'execute' when they want to be precise about code running, as opposed to just calling a function.",
+      example: "The database driver executes the SQL query and returns a result set.",
+    },
+    es: {
+      word: "execute",
+      definition: "Ejecutar un fragmento de codigo, script, consulta o comando. Los developers dicen 'execute' cuando quieren ser precisos sobre la ejecucion de codigo, en contraposicion a simplemente llamar a una funcion.",
+      example: "The database driver executes the SQL query and returns a result set.",
+    },
+  },
+  {
+    slug: "extend",
+    category: "code-actions",
+    related: ["extends", "class", "inheritance", "interface"],
+    wordForms: [
+      {
+        form: "extend",
+        partOfSpeech: "verb (infinitive)",
+        en: "To add functionality to an existing class or interface",
+        es: "Agregar funcionalidad a una clase o interfaz existente",
+        example: "Extend the base class to add new behavior.",
+      },
+      {
+        form: "extended",
+        partOfSpeech: "past tense",
+        en: "Added functionality to an existing class or interface",
+        es: "Agrego funcionalidad a una clase o interfaz existente",
+        example: "The Admin class extended User to inherit all base functionality.",
+      },
+      {
+        form: "extending",
+        partOfSpeech: "gerund",
+        en: "Adding functionality to an existing class or interface",
+        es: "Agregando funcionalidad a una clase o interfaz existente",
+        example: "Extending an interface is a common way to add fields in TypeScript.",
+      },
+    ],
+    en: {
+      word: "extend",
+      definition: "To create a new class or interface that inherits from an existing one, gaining all its members and adding new ones. In TypeScript both classes and interfaces can be extended.",
+      example: "class AdminUser extends User { isAdmin = true; }",
+    },
+    es: {
+      word: "extend",
+      definition: "Crear una nueva clase o interfaz que hereda de una existente, obteniendo todos sus miembros y agregando nuevos. En TypeScript tanto las clases como las interfaces pueden extenderse.",
+      example: "class AdminUser extends User { isAdmin = true; }",
+    },
+  },
+  {
+    slug: "fetch",
+    category: "code-actions",
+    related: ["request", "response", "async", "await", "endpoint"],
+    wordForms: [
+      {
+        form: "fetch",
+        partOfSpeech: "verb (infinitive)",
+        en: "To retrieve data from a server or external source",
+        es: "Recuperar datos de un servidor o fuente externa",
+        example: "Fetch the user data from the API before rendering the page.",
+      },
+      {
+        form: "fetched",
+        partOfSpeech: "past tense",
+        en: "Retrieved data from a server",
+        es: "Recupero datos de un servidor",
+        example: "The posts were fetched on the server side.",
+      },
+      {
+        form: "fetching",
+        partOfSpeech: "gerund",
+        en: "Retrieving data from a server",
+        es: "Recuperando datos de un servidor",
+        example: "Fetching data on every render is inefficient; use caching.",
+      },
+    ],
+    en: {
+      word: "fetch",
+      definition: "To retrieve data from a server or API. In JavaScript, the built-in fetch() function sends HTTP requests and returns a Promise. Developers also use 'fetch' as a general verb for any data retrieval.",
+      example: "const res = await fetch('/api/users'); const data = await res.json();",
+    },
+    es: {
+      word: "fetch",
+      definition: "Recuperar datos de un servidor o API. En JavaScript, la funcion incorporada fetch() envia peticiones HTTP y devuelve una Promise. Los developers tambien usan 'fetch' como verbo general para cualquier recuperacion de datos.",
+      example: "const res = await fetch('/api/users'); const data = await res.json();",
+    },
+  },
+  {
+    slug: "initialize",
+    category: "code-actions",
+    related: ["declaration", "assignment", "default-value", "constructor"],
+    wordForms: [
+      {
+        form: "initialize",
+        partOfSpeech: "verb (infinitive)",
+        en: "To set a variable or object to its starting value",
+        es: "Establecer una variable u objeto en su valor inicial",
+        example: "Initialize the counter to zero before the loop.",
+      },
+      {
+        form: "initialized",
+        partOfSpeech: "past tense",
+        en: "Set to a starting value",
+        es: "Establecio en un valor inicial",
+        example: "The database connection was initialized at startup.",
+      },
+      {
+        form: "initializing",
+        partOfSpeech: "gerund",
+        en: "Setting to a starting value",
+        es: "Estableciendo en un valor inicial",
+        example: "Initializing the state inside the constructor is a common pattern.",
+      },
+    ],
+    en: {
+      word: "initialize",
+      definition: "To set a variable, object, or system to its starting state or value. Initialization happens once, before the variable or object is used.",
+      example: "let count = 0; // initializing count to zero",
+    },
+    es: {
+      word: "initialize",
+      definition: "Establecer una variable, objeto o sistema en su estado o valor inicial. La inicializacion ocurre una vez, antes de que la variable u objeto se use.",
+      example: "let count = 0; // initializing count to zero",
+    },
+  },
+  {
+    slug: "instantiate",
+    category: "code-actions",
+    related: ["new", "class", "instance", "constructor"],
+    wordForms: [
+      {
+        form: "instantiate",
+        partOfSpeech: "verb (infinitive)",
+        en: "To create an instance of a class",
+        es: "Crear una instancia de una clase",
+        example: "Instantiate the service before calling its methods.",
+      },
+      {
+        form: "instantiated",
+        partOfSpeech: "past tense",
+        en: "Created an instance of a class",
+        es: "Creo una instancia de una clase",
+        example: "The controller was instantiated once per request.",
+      },
+      {
+        form: "instantiating",
+        partOfSpeech: "gerund",
+        en: "Creating an instance of a class",
+        es: "Creando una instancia de una clase",
+        example: "Instantiating too many objects in a loop can cause memory pressure.",
+      },
+    ],
+    en: {
+      word: "instantiate",
+      definition: "To create a specific object from a class using the new keyword. Each instance has its own copy of the instance properties defined in the class.",
+      example: "const srv = new UserService(); // instantiating UserService",
+    },
+    es: {
+      word: "instantiate",
+      definition: "Crear un objeto especifico a partir de una clase usando la palabra clave new. Cada instancia tiene su propia copia de las propiedades de instancia definidas en la clase.",
+      example: "const srv = new UserService(); // instantiating UserService",
+    },
+  },
+  {
+    slug: "iterate",
+    category: "code-actions",
+    related: ["loop", "for", "array", "iteration"],
+    wordForms: [
+      {
+        form: "iterate",
+        partOfSpeech: "verb (infinitive)",
+        en: "To go through each element of a collection one by one",
+        es: "Recorrer cada elemento de una coleccion uno por uno",
+        example: "Iterate over the list to find matching items.",
+      },
+      {
+        form: "iterated",
+        partOfSpeech: "past tense",
+        en: "Went through each element one by one",
+        es: "Recorrio cada elemento uno por uno",
+        example: "The function iterated over all rows in the table.",
+      },
+      {
+        form: "iterating",
+        partOfSpeech: "gerund",
+        en: "Going through each element one by one",
+        es: "Recorriendo cada elemento uno por uno",
+        example: "Iterating over large arrays can be slow; consider using indexes.",
+      },
+    ],
+    en: {
+      word: "iterate",
+      definition: "To go through each element in a collection (array, list, map, etc.) one at a time, typically using a for loop or a method like forEach.",
+      example: "users.forEach(user => sendEmail(user)); // iterates over the users array",
+    },
+    es: {
+      word: "iterate",
+      definition: "Recorrer cada elemento de una coleccion (array, lista, mapa, etc.) de uno en uno, tipicamente usando un bucle for o un metodo como forEach.",
+      example: "users.forEach(user => sendEmail(user)); // iterates over the users array",
+    },
+  },
+  {
+    slug: "parse",
+    category: "code-actions",
+    related: ["serialize", "string", "json", "convert"],
+    wordForms: [
+      {
+        form: "parse",
+        partOfSpeech: "verb (infinitive)",
+        en: "To analyze and convert a string or data into a structured format",
+        es: "Analizar y convertir una cadena o dato en un formato estructurado",
+        example: "Parse the JSON response before accessing its fields.",
+      },
+      {
+        form: "parsed",
+        partOfSpeech: "past tense",
+        en: "Analyzed and converted to a structured format",
+        es: "Analizo y convirtio a un formato estructurado",
+        example: "The request body was parsed as JSON automatically.",
+      },
+      {
+        form: "parsing",
+        partOfSpeech: "gerund",
+        en: "Analyzing and converting to a structured format",
+        es: "Analizando y convirtiendo a un formato estructurado",
+        example: "Parsing CSV files line by line is memory-efficient.",
+      },
+    ],
+    en: {
+      word: "parse",
+      definition: "To read a string or byte stream and convert it into a data structure the program can work with. Common examples: JSON.parse() converts a JSON string to an object; parseInt() converts a string to a number.",
+      example: "const config = JSON.parse(rawString); // parses JSON text into an object",
+    },
+    es: {
+      word: "parse",
+      definition: "Leer una cadena o flujo de bytes y convertirlo en una estructura de datos con la que el programa pueda trabajar. Ejemplos comunes: JSON.parse() convierte una cadena JSON en un objeto; parseInt() convierte una cadena en un numero.",
+      example: "const config = JSON.parse(rawString); // parses JSON text into an object",
+    },
+  },
+  {
+    slug: "render",
+    category: "code-actions",
+    related: ["component", "dom", "html", "state"],
+    wordForms: [
+      {
+        form: "render",
+        partOfSpeech: "verb (infinitive)",
+        en: "To generate and display UI from code or a template",
+        es: "Generar y mostrar interfaz de usuario a partir de codigo o una plantilla",
+        example: "React will render the component when its state changes.",
+      },
+      {
+        form: "rendered",
+        partOfSpeech: "past tense",
+        en: "Generated and displayed UI",
+        es: "Genero y mostro la interfaz de usuario",
+        example: "The page was rendered on the server and sent as HTML.",
+      },
+      {
+        form: "rendering",
+        partOfSpeech: "gerund",
+        en: "Generating and displaying UI",
+        es: "Generando y mostrando la interfaz de usuario",
+        example: "Rendering large lists without virtualization causes performance issues.",
+      },
+    ],
+    en: {
+      word: "render",
+      definition: "To generate the visual output of a component or page from code. In React, a component renders JSX. On the server, rendering produces HTML that is sent to the browser.",
+      example: "React re-renders a component whenever its props or state change.",
+    },
+    es: {
+      word: "render",
+      definition: "Generar la salida visual de un componente o pagina a partir de codigo. En React, un componente renderiza JSX. En el servidor, renderizar produce HTML que se envia al navegador.",
+      example: "React re-renders a component whenever its props or state change.",
+    },
+  },
+  {
+    slug: "serialize",
+    category: "code-actions",
+    related: ["parse", "json", "string", "convert"],
+    wordForms: [
+      {
+        form: "serialize",
+        partOfSpeech: "verb (infinitive)",
+        en: "To convert an object into a format that can be stored or transmitted",
+        es: "Convertir un objeto en un formato que pueda almacenarse o transmitirse",
+        example: "Serialize the response object before sending it over the network.",
+      },
+      {
+        form: "serialized",
+        partOfSpeech: "past tense",
+        en: "Converted to a storable or transmittable format",
+        es: "Convirtio a un formato almacenable o transmisible",
+        example: "The session data was serialized and stored in a cookie.",
+      },
+      {
+        form: "serializing",
+        partOfSpeech: "gerund",
+        en: "Converting to a storable or transmittable format",
+        es: "Convirtiendo a un formato almacenable o transmisible",
+        example: "Serializing circular references causes JSON.stringify() to throw.",
+      },
+    ],
+    en: {
+      word: "serialize",
+      definition: "To convert an in-memory data structure (object, list, etc.) into a format that can be stored or sent over a network, such as JSON or XML. The reverse operation is parsing or deserializing.",
+      example: "JSON.stringify(data) serializes the object to a JSON string.",
+    },
+    es: {
+      word: "serialize",
+      definition: "Convertir una estructura de datos en memoria (objeto, lista, etc.) a un formato que pueda almacenarse o enviarse por red, como JSON o XML. La operacion inversa es parsear o deserializar.",
+      example: "JSON.stringify(data) serializes the object to a JSON string.",
+    },
+  },
+  {
+    slug: "sort",
+    category: "code-actions",
+    related: ["array", "sorting", "iterate"],
+    wordForms: [
+      {
+        form: "sort",
+        partOfSpeech: "verb (infinitive)",
+        en: "To arrange elements in a defined order",
+        es: "Ordenar elementos en un orden definido",
+        example: "Sort the results alphabetically before displaying them.",
+      },
+      {
+        form: "sorted",
+        partOfSpeech: "past tense",
+        en: "Arranged in a defined order",
+        es: "Ordeno en un orden definido",
+        example: "The array was sorted in descending order.",
+      },
+      {
+        form: "sorting",
+        partOfSpeech: "gerund",
+        en: "Arranging elements in a defined order",
+        es: "Ordenando elementos en un orden definido",
+        example: "Sorting on the server is more efficient than sorting in the browser.",
+      },
+    ],
+    en: {
+      word: "sort",
+      definition: "To arrange elements of an array or list in a specific order (ascending, descending, or custom). In JavaScript, array.sort() sorts in place and accepts an optional comparator function.",
+      example: "items.sort((a, b) => a.name.localeCompare(b.name)); // sorts alphabetically",
+    },
+    es: {
+      word: "sort",
+      definition: "Ordenar elementos de un array o lista en un orden especifico (ascendente, descendente o personalizado). En JavaScript, array.sort() ordena en el lugar y acepta una funcion comparadora opcional.",
+      example: "items.sort((a, b) => a.name.localeCompare(b.name)); // sorts alphabetically",
+    },
+  },
+  {
+    slug: "store",
+    category: "code-actions",
+    related: ["variable", "database", "cache", "state"],
+    wordForms: [
+      {
+        form: "store",
+        partOfSpeech: "verb (infinitive)",
+        en: "To save a value in memory, a variable, or a database",
+        es: "Guardar un valor en memoria, una variable o una base de datos",
+        example: "Store the token in localStorage so it persists across sessions.",
+      },
+      {
+        form: "stored",
+        partOfSpeech: "past tense",
+        en: "Saved a value",
+        es: "Guardo un valor",
+        example: "The hashed password was stored in the database.",
+      },
+      {
+        form: "storing",
+        partOfSpeech: "gerund",
+        en: "Saving a value",
+        es: "Guardando un valor",
+        example: "Storing sensitive data in plain text is a security risk.",
+      },
+    ],
+    en: {
+      word: "store",
+      definition: "To save data in a variable, data structure, file, database, or cache so it can be retrieved later.",
+      example: "const cache = new Map(); cache.set(key, value); // stores the value",
+    },
+    es: {
+      word: "store",
+      definition: "Guardar datos en una variable, estructura de datos, archivo, base de datos o cache para poder recuperarlos despues.",
+      example: "const cache = new Map(); cache.set(key, value); // stores the value",
+    },
+  },
+  {
+    slug: "stringify",
+    category: "code-actions",
+    related: ["serialize", "json", "string", "parse"],
+    wordForms: [
+      {
+        form: "stringify",
+        partOfSpeech: "verb (infinitive)",
+        en: "To convert a value to its string representation",
+        es: "Convertir un valor a su representacion como cadena",
+        example: "Stringify the object before sending it in the request body.",
+      },
+      {
+        form: "stringified",
+        partOfSpeech: "past tense",
+        en: "Converted to a string",
+        es: "Convirtio a una cadena",
+        example: "The config was stringified and written to a file.",
+      },
+      {
+        form: "stringifying",
+        partOfSpeech: "gerund",
+        en: "Converting to a string",
+        es: "Convirtiendo a una cadena",
+        example: "Stringifying a circular object throws an error in JSON.stringify().",
+      },
+    ],
+    en: {
+      word: "stringify",
+      definition: "To convert a value to its string representation. JSON.stringify() is the most common example: it converts a JavaScript object into a JSON-formatted string.",
+      example: "const body = JSON.stringify({ name: 'Alice' }); // result: '{\"name\":\"Alice\"}'",
+    },
+    es: {
+      word: "stringify",
+      definition: "Convertir un valor a su representacion como cadena. JSON.stringify() es el ejemplo mas comun: convierte un objeto JavaScript en una cadena con formato JSON.",
+      example: "const body = JSON.stringify({ name: 'Alice' }); // result: '{\"name\":\"Alice\"}'",
+    },
+  },
+  {
+    slug: "traverse",
+    category: "code-actions",
+    related: ["tree", "graph", "iterate", "recursion"],
+    wordForms: [
+      {
+        form: "traverse",
+        partOfSpeech: "verb (infinitive)",
+        en: "To visit every node of a tree or graph",
+        es: "Visitar cada nodo de un arbol o grafo",
+        example: "Traverse the DOM tree to find all matching elements.",
+      },
+      {
+        form: "traversed",
+        partOfSpeech: "past tense",
+        en: "Visited every node",
+        es: "Visito cada nodo",
+        example: "The algorithm traversed the graph in depth-first order.",
+      },
+      {
+        form: "traversing",
+        partOfSpeech: "gerund",
+        en: "Visiting every node",
+        es: "Visitando cada nodo",
+        example: "Traversing a deeply nested object is a common interview problem.",
+      },
+    ],
+    en: {
+      word: "traverse",
+      definition: "To visit each node in a tree or graph data structure. Common traversal strategies include depth-first search (DFS) and breadth-first search (BFS).",
+      example: "Traverse the AST to find all function declarations in the source file.",
+    },
+    es: {
+      word: "traverse",
+      definition: "Visitar cada nodo en una estructura de datos de arbol o grafo. Las estrategias de recorrido comunes incluyen busqueda en profundidad (DFS) y busqueda en amplitud (BFS).",
+      example: "Traverse the AST to find all function declarations in the source file.",
+    },
+  },
+  {
+    slug: "validate",
+    category: "code-actions",
+    related: ["validation", "error", "input", "schema"],
+    wordForms: [
+      {
+        form: "validate",
+        partOfSpeech: "verb (infinitive)",
+        en: "To check that data meets the expected rules or format",
+        es: "Comprobar que los datos cumplen las reglas o formato esperado",
+        example: "Validate the email address before submitting the form.",
+      },
+      {
+        form: "validated",
+        partOfSpeech: "past tense",
+        en: "Checked that data met the expected rules",
+        es: "Comprobo que los datos cumplian las reglas esperadas",
+        example: "The input was validated on both client and server.",
+      },
+      {
+        form: "validating",
+        partOfSpeech: "gerund",
+        en: "Checking that data meets the expected rules",
+        es: "Comprobando que los datos cumplen las reglas esperadas",
+        example: "Validating on the server is required even if you validate on the client.",
+      },
+    ],
+    en: {
+      word: "validate",
+      definition: "To check that a value, input, or data structure meets the expected format and constraints. Validation happens on both the client (for UX) and the server (for security).",
+      example: "if (!email.includes('@')) { throw new Error('Invalid email'); }",
+    },
+    es: {
+      word: "validate",
+      definition: "Comprobar que un valor, entrada o estructura de datos cumple el formato y las restricciones esperadas. La validacion ocurre tanto en el cliente (para UX) como en el servidor (para seguridad).",
+      example: "if (!email.includes('@')) { throw new Error('Invalid email'); }",
     },
   },
 ];

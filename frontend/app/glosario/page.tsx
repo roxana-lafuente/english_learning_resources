@@ -37,6 +37,10 @@ const CATEGORY_ORDER: Category[] = [
   "docs",
   "performance",
   "soft-skills",
+  "symbols",
+  "syntax",
+  "keywords",
+  "code-actions",
 ];
 
 const CATEGORY_LABELS: Record<Category, string> = {
@@ -60,6 +64,10 @@ const CATEGORY_LABELS: Record<Category, string> = {
   docs: "Documentacion",
   performance: "Performance",
   "soft-skills": "Comunicacion y soft skills",
+  symbols: "Simbolos y puntuacion",
+  syntax: "Sintaxis y conceptos",
+  keywords: "Palabras clave",
+  "code-actions": "Acciones de codigo",
 };
 
 export default function GlosarioPage() {
