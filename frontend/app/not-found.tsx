@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main className="flex-1 min-h-screen bg-white flex items-center">
+      <main className="flex-1 bg-white flex items-center">
         <div className="mx-auto max-w-3xl px-6 py-24 w-full">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
