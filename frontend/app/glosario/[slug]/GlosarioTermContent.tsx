@@ -42,7 +42,9 @@ export default function GlosarioTermContent({ term }: { term: GlosarioTerm }) {
           </Link>
 
           <h1 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">
-            {`¿Qué significa "${term.en.word}" en programación?`}
+            {lang === "es"
+              ? `¿Qué significa "${term.en.word}" en programación?`
+              : `What does "${term.en.word}" mean in programming?`}
           </h1>
 
           <p className="text-xl text-gray-500 leading-relaxed mb-12">{intro[lang]}</p>
