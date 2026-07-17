@@ -19,7 +19,16 @@ export interface GlosarioTerm {
     | "programming"
     | "oop"
     | "cs"
-    | "general";
+    | "general"
+    | "testing"
+    | "frontend"
+    | "backend"
+    | "cloud"
+    | "agile"
+    | "code-review"
+    | "docs"
+    | "performance"
+    | "soft-skills";
   related: string[];
   wordForms?: WordForm[];
   en: { word: string; definition: string; example: string };
@@ -914,6 +923,211 @@ export const TERMS: GlosarioTerm[] = [
 
   // ── debugging ────────────────────────────────────────────────────────────
   {
+    slug: "crash",
+    category: "debugging",
+    related: ["bug", "exception", "stacktrace", "runtime", "error"],
+    en: {
+      word: "crash",
+      definition:
+        "A sudden, unexpected failure of a program that causes it to stop running. A crash can result from an unhandled exception, a segmentation fault, or running out of memory.",
+      example: "The app crashes when you submit the form with an empty email field.",
+    },
+    es: {
+      word: "crash",
+      definition:
+        "Un fallo repentino e inesperado de un programa que hace que deje de ejecutarse. Un crash puede ser el resultado de una excepcion no manejada, un segmentation fault o quedarse sin memoria.",
+      example: "The app crashes when you submit the form with an empty email field.",
+    },
+  },
+  {
+    slug: "error",
+    category: "debugging",
+    related: ["bug", "exception", "stacktrace", "warning", "crash"],
+    en: {
+      word: "error",
+      definition:
+        "A problem in code that prevents it from running correctly. Errors can be syntax errors (caught before execution), runtime errors (during execution), or logic errors (wrong output with no crash).",
+      example: "Fix the type error before running the tests.",
+    },
+    es: {
+      word: "error",
+      definition:
+        "Un problema en el codigo que impide que se ejecute correctamente. Los errores pueden ser errores de sintaxis (detectados antes de la ejecucion), errores de runtime (durante la ejecucion) o errores logicos (salida incorrecta sin crash).",
+      example: "Fix the type error before running the tests.",
+    },
+  },
+  {
+    slug: "fail",
+    category: "debugging",
+    related: ["error", "bug", "crash", "exception", "failure"],
+    wordForms: [
+      {
+        form: "fail",
+        partOfSpeech: "verb (infinitive)",
+        en: "To not work correctly or to not succeed",
+        es: "No funcionar correctamente o no tener exito",
+        example: "The test will fail if the API returns a 500 error.",
+      },
+      {
+        form: "failed",
+        partOfSpeech: "past tense",
+        en: "Did not work correctly",
+        es: "No funciono correctamente",
+        example: "The deployment failed because of a missing environment variable.",
+      },
+      {
+        form: "failing",
+        partOfSpeech: "gerund",
+        en: "Not working correctly or not succeeding",
+        es: "No funcionando correctamente o sin tener exito",
+        example: "Two tests are failing after the refactor.",
+      },
+    ],
+    en: {
+      word: "fail",
+      definition:
+        "To not work as expected or to not complete successfully. Tests fail when the output does not match the expected result. Deployments fail when there is a configuration error or a dependency is missing.",
+      example: "The build will fail if any test fails.",
+    },
+    es: {
+      word: "fail",
+      definition:
+        "No funcionar como se esperaba o no completarse con exito. Los tests fallan cuando la salida no coincide con el resultado esperado. Los deployments fallan cuando hay un error de configuracion o falta una dependencia.",
+      example: "The build will fail if any test fails.",
+    },
+  },
+  {
+    slug: "failure",
+    category: "debugging",
+    related: ["fail", "error", "bug", "crash", "root-cause"],
+    en: {
+      word: "failure",
+      definition:
+        "The state or event of something not working correctly. A failure can refer to a test failure, a system failure, or a deployment failure. Understanding a failure requires finding its root cause.",
+      example: "Investigate the failure before rolling back.",
+    },
+    es: {
+      word: "failure",
+      definition:
+        "El estado o evento de algo que no funciona correctamente. Un failure puede referirse a un fallo de test, un fallo del sistema o un fallo de deployment. Entender un failure requiere encontrar su causa raiz.",
+      example: "Investigate the failure before rolling back.",
+    },
+  },
+  {
+    slug: "fix",
+    category: "debugging",
+    related: ["bug", "error", "debug", "hotfix", "patch"],
+    wordForms: [
+      {
+        form: "fix",
+        partOfSpeech: "verb (infinitive)",
+        en: "To correct a bug or error",
+        es: "Corregir un bug o error",
+        example: "I need to fix the null reference error before the release.",
+      },
+      {
+        form: "fixed",
+        partOfSpeech: "past tense",
+        en: "Already corrected",
+        es: "Ya corregido",
+        example: "The bug was fixed in the last commit.",
+      },
+      {
+        form: "fixing",
+        partOfSpeech: "gerund",
+        en: "In the process of correcting a bug or error",
+        es: "En proceso de corregir un bug o error",
+        example: "I am fixing the authentication issue right now.",
+      },
+    ],
+    en: {
+      word: "fix",
+      definition:
+        "To correct a bug, error, or broken behavior in code. A fix resolves a specific problem and is typically delivered as a commit, patch, or hotfix.",
+      example: "Push the fix and redeploy so users can log in again.",
+    },
+    es: {
+      word: "fix",
+      definition:
+        "Corregir un bug, error o comportamiento roto en el codigo. Un fix resuelve un problema especifico y se entrega tipicamente como un commit, patch o hotfix.",
+      example: "Push the fix and redeploy so users can log in again.",
+    },
+  },
+  {
+    slug: "reproduce",
+    category: "debugging",
+    related: ["bug", "debug", "root-cause", "error", "stacktrace"],
+    wordForms: [
+      {
+        form: "reproduce",
+        partOfSpeech: "verb (infinitive)",
+        en: "To make a bug happen again consistently",
+        es: "Hacer que un bug ocurra de nuevo de forma consistente",
+        example: "Can you reproduce the bug with a simple test case?",
+      },
+      {
+        form: "reproduced",
+        partOfSpeech: "past tense",
+        en: "Successfully made the bug happen again",
+        es: "Logrado hacer que el bug ocurra de nuevo",
+        example: "I reproduced the crash with a minimal example.",
+      },
+      {
+        form: "reproducing",
+        partOfSpeech: "gerund",
+        en: "In the process of making a bug happen again",
+        es: "En proceso de hacer que un bug ocurra de nuevo",
+        example: "Reproducing the issue is the first step in debugging it.",
+      },
+    ],
+    en: {
+      word: "reproduce",
+      definition:
+        "To make a bug or error occur again in a controlled way. Reproducing a bug is the first step in debugging: if you cannot reproduce it, you cannot confirm you have fixed it.",
+      example: "Share the steps to reproduce the bug so the team can investigate.",
+    },
+    es: {
+      word: "reproduce",
+      definition:
+        "Hacer que un bug o error ocurra de nuevo de forma controlada. Reproducir un bug es el primer paso del debugging: si no puedes reproducirlo, no puedes confirmar que lo has solucionado.",
+      example: "Share the steps to reproduce the bug so the team can investigate.",
+    },
+  },
+  {
+    slug: "root-cause",
+    category: "debugging",
+    related: ["bug", "debug", "failure", "reproduce", "error"],
+    en: {
+      word: "root cause",
+      definition:
+        "The underlying, fundamental reason a bug or failure occurred. Fixing a symptom without addressing the root cause means the problem will likely reappear. Root cause analysis (RCA) is a structured approach to finding it.",
+      example: "The root cause of the outage was a misconfigured load balancer, not the application code.",
+    },
+    es: {
+      word: "root cause",
+      definition:
+        "La razon fundamental y subyacente por la que ocurrio un bug o fallo. Corregir un sintoma sin resolver la causa raiz significa que el problema probablemente volvera a aparecer. El analisis de causa raiz (RCA) es un enfoque estructurado para encontrarla.",
+      example: "The root cause of the outage was a misconfigured load balancer, not the application code.",
+    },
+  },
+  {
+    slug: "warning",
+    category: "debugging",
+    related: ["error", "log", "exception", "debug", "bug"],
+    en: {
+      word: "warning",
+      definition:
+        "A message indicating that something might be wrong or could cause problems, but does not stop the program from running. Warnings should not be ignored because they often point to real issues.",
+      example: "The compiler warning about unused variables should be fixed before the code review.",
+    },
+    es: {
+      word: "warning",
+      definition:
+        "Un mensaje que indica que algo podria estar mal o podria causar problemas, pero no impide que el programa se ejecute. Las advertencias no deben ignorarse porque a menudo senalan problemas reales.",
+      example: "The compiler warning about unused variables should be fixed before the code review.",
+    },
+  },
+  {
     slug: "bug",
     category: "debugging",
     related: ["debug", "exception", "stacktrace", "hotfix", "breakpoint"],
@@ -1130,6 +1344,125 @@ export const TERMS: GlosarioTerm[] = [
 
   // ── architecture ─────────────────────────────────────────────────────────
   {
+    slug: "architecture",
+    category: "architecture",
+    related: ["microservice", "monolith", "layer", "api", "service"],
+    en: {
+      word: "architecture",
+      definition:
+        "The high-level structure of a software system: how it is organized into components, how those components communicate, and what trade-offs were made. Common architectures include monolith, microservices, and serverless.",
+      example: "The team chose a microservices architecture to allow independent deployments.",
+    },
+    es: {
+      word: "architecture",
+      definition:
+        "La estructura de alto nivel de un sistema de software: como esta organizado en componentes, como se comunican esos componentes y que compromisos se tomaron. Las arquitecturas comunes incluyen monolito, microservicios y serverless.",
+      example: "The team chose a microservices architecture to allow independent deployments.",
+    },
+  },
+  {
+    slug: "layer",
+    category: "architecture",
+    related: ["architecture", "middleware", "api", "service", "abstraction"],
+    en: {
+      word: "layer",
+      definition:
+        "A logical separation of concerns in a system. Common layers in web applications include the presentation layer (UI), business logic layer, and data layer. Layers communicate through defined interfaces.",
+      example: "Keep database access in the data layer, not scattered across the business logic.",
+    },
+    es: {
+      word: "layer",
+      definition:
+        "Una separacion logica de responsabilidades en un sistema. Las capas comunes en aplicaciones web incluyen la capa de presentacion (UI), la capa de logica de negocio y la capa de datos. Las capas se comunican a traves de interfaces definidas.",
+      example: "Keep database access in the data layer, not scattered across the business logic.",
+    },
+  },
+  {
+    slug: "microservice",
+    category: "architecture",
+    related: ["monolith", "service", "api", "container", "architecture"],
+    en: {
+      word: "microservice",
+      definition:
+        "A small, independently deployable service that does one thing and communicates with other services over a network. Microservices allow teams to develop, deploy, and scale parts of a system independently.",
+      example: "The notification system is a separate microservice so it can be updated without touching the core API.",
+    },
+    es: {
+      word: "microservice",
+      definition:
+        "Un servicio pequeno y desplegable de forma independiente que hace una sola cosa y se comunica con otros servicios a traves de una red. Los microservicios permiten a los equipos desarrollar, desplegar y escalar partes de un sistema de forma independiente.",
+      example: "The notification system is a separate microservice so it can be updated without touching the core API.",
+    },
+  },
+  {
+    slug: "monolith",
+    category: "architecture",
+    related: ["microservice", "architecture", "service", "legacy", "refactor"],
+    en: {
+      word: "monolith",
+      definition:
+        "A software application where all components are part of a single deployable unit. Monoliths are simpler to develop and test initially but can become hard to scale and maintain as they grow.",
+      example: "We started with a monolith and are now splitting it into microservices.",
+    },
+    es: {
+      word: "monolith",
+      definition:
+        "Una aplicacion de software donde todos los componentes forman parte de una sola unidad desplegable. Los monolitos son mas simples de desarrollar y probar inicialmente pero pueden volverse dificiles de escalar y mantener a medida que crecen.",
+      example: "We started with a monolith and are now splitting it into microservices.",
+    },
+  },
+  {
+    slug: "service",
+    category: "architecture",
+    related: ["microservice", "api", "server", "middleware", "architecture"],
+    en: {
+      word: "service",
+      definition:
+        "A self-contained piece of software that provides specific functionality, accessible by other parts of the system through an API or message queue. In object-oriented code, a service class encapsulates business logic.",
+      example: "The email service handles all outgoing notifications across the application.",
+    },
+    es: {
+      word: "service",
+      definition:
+        "Una pieza de software autocontenida que proporciona funcionalidad especifica, accesible por otras partes del sistema a traves de una API o cola de mensajes. En codigo orientado a objetos, una clase de servicio encapsula la logica de negocio.",
+      example: "The email service handles all outgoing notifications across the application.",
+    },
+  },
+  {
+    slug: "service-mesh",
+    category: "architecture",
+    related: ["microservice", "kubernetes", "proxy", "architecture", "container"],
+    en: {
+      word: "service mesh",
+      definition:
+        "An infrastructure layer that manages communication between microservices. A service mesh handles load balancing, service discovery, encryption, and observability without requiring changes to application code.",
+      example: "The service mesh routes traffic between services and retries failed requests automatically.",
+    },
+    es: {
+      word: "service mesh",
+      definition:
+        "Una capa de infraestructura que gestiona la comunicacion entre microservicios. Un service mesh se encarga del balanceo de carga, el descubrimiento de servicios, el cifrado y la observabilidad sin requerir cambios en el codigo de la aplicacion.",
+      example: "The service mesh routes traffic between services and retries failed requests automatically.",
+    },
+  },
+  {
+    slug: "wrapper",
+    category: "architecture",
+    related: ["library", "api", "middleware", "module", "abstraction"],
+    en: {
+      word: "wrapper",
+      definition:
+        "A piece of code that surrounds another component or API to add functionality, simplify its interface, or adapt it to a different usage pattern. Wrappers are a common way to hide complexity.",
+      example: "We wrote a wrapper around the third-party SDK to make it easier to test.",
+    },
+    es: {
+      word: "wrapper",
+      definition:
+        "Un fragmento de codigo que rodea otro componente o API para agregar funcionalidad, simplificar su interfaz o adaptarlo a un patron de uso diferente. Los wrappers son una forma comun de ocultar complejidad.",
+      example: "We wrote a wrapper around the third-party SDK to make it easier to test.",
+    },
+  },
+  {
     slug: "api",
     category: "architecture",
     related: ["rest", "graphql", "sdk", "json", "authentication"],
@@ -1286,6 +1619,176 @@ export const TERMS: GlosarioTerm[] = [
   },
 
   // ── data ─────────────────────────────────────────────────────────────────
+  {
+    slug: "column",
+    category: "data",
+    related: ["table", "row", "schema", "database", "index"],
+    en: {
+      word: "column",
+      definition:
+        "A vertical field in a database table that holds values of a specific type for every row. Each column has a name and a data type (such as integer, text, or timestamp).",
+      example: "Add a created_at column to the users table to track when accounts were created.",
+    },
+    es: {
+      word: "column",
+      definition:
+        "Un campo vertical en una tabla de base de datos que contiene valores de un tipo especifico para cada fila. Cada columna tiene un nombre y un tipo de dato (como entero, texto o timestamp).",
+      example: "Add a created_at column to the users table to track when accounts were created.",
+    },
+  },
+  {
+    slug: "document",
+    category: "data",
+    related: ["nosql", "database", "schema", "json", "record"],
+    en: {
+      word: "document",
+      definition:
+        "In NoSQL databases like MongoDB, a document is a single record stored as a JSON-like object with key-value pairs. Documents can have nested fields and do not need to share the same structure.",
+      example: "Each user is stored as a document in the users collection.",
+    },
+    es: {
+      word: "document",
+      definition:
+        "En bases de datos NoSQL como MongoDB, un documento es un registro almacenado como un objeto similar a JSON con pares clave-valor. Los documentos pueden tener campos anidados y no necesitan compartir la misma estructura.",
+      example: "Each user is stored as a document in the users collection.",
+    },
+  },
+  {
+    slug: "migration",
+    category: "data",
+    related: ["schema", "database", "sql", "table", "column"],
+    en: {
+      word: "migration",
+      definition:
+        "A versioned script that changes the database schema: adding or removing tables, columns, or indexes. Migrations allow schema changes to be tracked in version control and applied consistently across environments.",
+      example: "Run the migration to add the new column before deploying the application update.",
+    },
+    es: {
+      word: "migration",
+      definition:
+        "Un script versionado que cambia el schema de la base de datos: agregando o eliminando tablas, columnas o indices. Las migraciones permiten que los cambios de schema se rastreen en control de versiones y se apliquen de forma consistente en todos los entornos.",
+      example: "Run the migration to add the new column before deploying the application update.",
+    },
+  },
+  {
+    slug: "nosql",
+    category: "data",
+    related: ["database", "document", "relational-database", "schema", "json"],
+    en: {
+      word: "NoSQL",
+      definition:
+        "A category of databases that do not use the traditional relational table model. NoSQL databases store data as documents, key-value pairs, graphs, or wide columns. They are often chosen for flexibility or scale.",
+      example: "We use a NoSQL database to store user events because the schema changes frequently.",
+    },
+    es: {
+      word: "NoSQL",
+      definition:
+        "Una categoria de bases de datos que no usan el modelo relacional de tablas tradicional. Las bases de datos NoSQL almacenan datos como documentos, pares clave-valor, grafos o columnas anchas. Se eligen frecuentemente por su flexibilidad o escala.",
+      example: "We use a NoSQL database to store user events because the schema changes frequently.",
+    },
+  },
+  {
+    slug: "record",
+    category: "data",
+    related: ["row", "table", "database", "schema", "query"],
+    en: {
+      word: "record",
+      definition:
+        "A single entry in a database table or dataset. In relational databases, a record corresponds to a row. The term is used broadly to mean any single stored unit of data.",
+      example: "The query returned 500 records matching the filter.",
+    },
+    es: {
+      word: "record",
+      definition:
+        "Una sola entrada en una tabla de base de datos o conjunto de datos. En bases de datos relacionales, un record corresponde a una fila. El termino se usa de forma amplia para referirse a cualquier unidad de datos almacenada.",
+      example: "The query returned 500 records matching the filter.",
+    },
+  },
+  {
+    slug: "relational-database",
+    category: "data",
+    related: ["database", "sql", "table", "schema", "nosql"],
+    en: {
+      word: "relational database",
+      definition:
+        "A database that organizes data into tables of rows and columns, with relationships between tables defined by foreign keys. SQL is the standard language for querying relational databases. Examples: PostgreSQL, MySQL, SQLite.",
+      example: "We use a relational database to store orders and products with foreign key constraints.",
+    },
+    es: {
+      word: "relational database",
+      definition:
+        "Una base de datos que organiza los datos en tablas de filas y columnas, con relaciones entre tablas definidas por claves foraneas. SQL es el lenguaje estandar para consultar bases de datos relacionales. Ejemplos: PostgreSQL, MySQL, SQLite.",
+      example: "We use a relational database to store orders and products with foreign key constraints.",
+    },
+  },
+  {
+    slug: "row",
+    category: "data",
+    related: ["column", "table", "record", "database", "query"],
+    en: {
+      word: "row",
+      definition:
+        "A horizontal entry in a database table representing a single record. Each row contains one value per column. A table with 1,000 rows has 1,000 records.",
+      example: "The UPDATE query modified three rows in the orders table.",
+    },
+    es: {
+      word: "row",
+      definition:
+        "Una entrada horizontal en una tabla de base de datos que representa un solo registro. Cada fila contiene un valor por columna. Una tabla con 1.000 filas tiene 1.000 registros.",
+      example: "The UPDATE query modified three rows in the orders table.",
+    },
+  },
+  {
+    slug: "sql",
+    category: "data",
+    related: ["database", "query", "relational-database", "schema", "table"],
+    en: {
+      word: "SQL",
+      definition:
+        "Structured Query Language. The standard language for interacting with relational databases. SQL lets you create tables, insert data, query records, update values, and delete rows using declarative statements.",
+      example: "Write a SQL query to find all users who signed up in the last 30 days.",
+    },
+    es: {
+      word: "SQL",
+      definition:
+        "Structured Query Language (Lenguaje de Consulta Estructurado). El lenguaje estandar para interactuar con bases de datos relacionales. SQL permite crear tablas, insertar datos, consultar registros, actualizar valores y borrar filas usando sentencias declarativas.",
+      example: "Write a SQL query to find all users who signed up in the last 30 days.",
+    },
+  },
+  {
+    slug: "table",
+    category: "data",
+    related: ["row", "column", "schema", "database", "sql"],
+    en: {
+      word: "table",
+      definition:
+        "A structured collection of data organized in rows and columns in a relational database. Each table represents one entity type (such as users, orders, or products). Tables are related to each other through foreign keys.",
+      example: "Create a separate table for tags and join it to the posts table.",
+    },
+    es: {
+      word: "table",
+      definition:
+        "Una coleccion estructurada de datos organizada en filas y columnas en una base de datos relacional. Cada tabla representa un tipo de entidad (como usuarios, pedidos o productos). Las tablas se relacionan entre si mediante claves foraneas.",
+      example: "Create a separate table for tags and join it to the posts table.",
+    },
+  },
+  {
+    slug: "transaction",
+    category: "data",
+    related: ["database", "sql", "query", "rollback", "schema"],
+    en: {
+      word: "transaction",
+      definition:
+        "A sequence of database operations that are executed as a single unit. Either all operations succeed (commit) or none of them take effect (rollback). Transactions ensure data consistency when multiple changes must happen together.",
+      example: "Wrap the payment and inventory update in a transaction so neither change is saved if one fails.",
+    },
+    es: {
+      word: "transaction",
+      definition:
+        "Una secuencia de operaciones de base de datos que se ejecutan como una sola unidad. O todas las operaciones tienen exito (commit) o ninguna tiene efecto (rollback). Las transacciones garantizan la consistencia de los datos cuando varios cambios deben ocurrir juntos.",
+      example: "Wrap the payment and inventory update in a transaction so neither change is saved if one fails.",
+    },
+  },
   {
     slug: "database",
     category: "data",
@@ -1469,6 +1972,261 @@ export const TERMS: GlosarioTerm[] = [
 
   // ── infrastructure ───────────────────────────────────────────────────────
   {
+    slug: "ci",
+    category: "infrastructure",
+    related: ["cd", "ci-cd", "pipeline", "deployment", "testing"],
+    en: {
+      word: "CI",
+      definition:
+        "Continuous Integration. The practice of automatically building and testing code every time a developer pushes a change. CI catches integration problems early, before they reach production.",
+      example: "The CI pipeline runs the test suite on every pull request.",
+    },
+    es: {
+      word: "CI",
+      definition:
+        "Continuous Integration (Integracion Continua). La practica de construir y probar automaticamente el codigo cada vez que un desarrollador sube un cambio. El CI detecta problemas de integracion temprano, antes de que lleguen a produccion.",
+      example: "The CI pipeline runs the test suite on every pull request.",
+    },
+  },
+  {
+    slug: "cd",
+    category: "infrastructure",
+    related: ["ci", "ci-cd", "pipeline", "deployment", "staging"],
+    en: {
+      word: "CD",
+      definition:
+        "Continuous Delivery or Continuous Deployment. Continuous Delivery means code is always in a deployable state and can be released with a manual trigger. Continuous Deployment goes further: every passing build is deployed automatically.",
+      example: "With CD enabled, every merge to main is deployed to production within minutes.",
+    },
+    es: {
+      word: "CD",
+      definition:
+        "Continuous Delivery o Continuous Deployment (Entrega Continua o Despliegue Continuo). Continuous Delivery significa que el codigo esta siempre en un estado desplegable y puede lanzarse con un activador manual. Continuous Deployment va mas alla: cada build exitoso se despliega automaticamente.",
+      example: "With CD enabled, every merge to main is deployed to production within minutes.",
+    },
+  },
+  {
+    slug: "ci-cd",
+    category: "infrastructure",
+    related: ["ci", "cd", "pipeline", "deployment", "environment"],
+    en: {
+      word: "CI/CD",
+      definition:
+        "The combination of Continuous Integration and Continuous Delivery or Deployment. A CI/CD pipeline automates the process of building, testing, and deploying code changes, reducing manual effort and the risk of human error.",
+      example: "Set up a CI/CD pipeline so every pull request is tested automatically and merges deploy themselves.",
+    },
+    es: {
+      word: "CI/CD",
+      definition:
+        "La combinacion de Continuous Integration y Continuous Delivery o Deployment. Un pipeline de CI/CD automatiza el proceso de construir, probar y desplegar cambios de codigo, reduciendo el esfuerzo manual y el riesgo de error humano.",
+      example: "Set up a CI/CD pipeline so every pull request is tested automatically and merges deploy themselves.",
+    },
+  },
+  {
+    slug: "environment",
+    category: "infrastructure",
+    related: ["production", "staging", "development", "local", "deployment"],
+    en: {
+      word: "environment",
+      definition:
+        "A configured system where an application runs. Common environments are local (your machine), development, staging, and production. Each environment may have different configuration, data, and access controls.",
+      example: "Test the change in the staging environment before pushing it to production.",
+    },
+    es: {
+      word: "environment",
+      definition:
+        "Un sistema configurado donde se ejecuta una aplicacion. Los entornos comunes son local (tu maquina), desarrollo, staging y produccion. Cada entorno puede tener configuracion, datos y controles de acceso diferentes.",
+      example: "Test the change in the staging environment before pushing it to production.",
+    },
+  },
+  {
+    slug: "production",
+    category: "infrastructure",
+    related: ["staging", "development", "environment", "deployment", "rollback"],
+    en: {
+      word: "production",
+      definition:
+        "The live environment where real users interact with the application. Changes to production have immediate impact, so they must be tested thoroughly before deployment. Abbreviated as 'prod'.",
+      example: "Never test untested changes directly in production.",
+    },
+    es: {
+      word: "production",
+      definition:
+        "El entorno en vivo donde los usuarios reales interactuan con la aplicacion. Los cambios en produccion tienen impacto inmediato, por lo que deben probarse exhaustivamente antes del despliegue. Se abrevia como 'prod'.",
+      example: "Never test untested changes directly in production.",
+    },
+  },
+  {
+    slug: "staging",
+    category: "infrastructure",
+    related: ["production", "development", "environment", "deployment", "ci-cd"],
+    en: {
+      word: "staging",
+      definition:
+        "An environment that mirrors production as closely as possible, used for final testing before a release. Staging lets you catch issues that only appear with production-like configuration or data volumes.",
+      example: "Deploy to staging first and have QA verify the feature before it goes to production.",
+    },
+    es: {
+      word: "staging",
+      definition:
+        "Un entorno que refleja la produccion lo mas fielmente posible, usado para pruebas finales antes de un lanzamiento. El staging permite detectar problemas que solo aparecen con configuracion o volumenes de datos similares a los de produccion.",
+      example: "Deploy to staging first and have QA verify the feature before it goes to production.",
+    },
+  },
+  {
+    slug: "development",
+    category: "infrastructure",
+    related: ["staging", "production", "environment", "local", "ci-cd"],
+    en: {
+      word: "development",
+      definition:
+        "The environment where new features are built and tested by developers. In the context of environments, 'development' (or 'dev') is a shared server environment that sits between local machines and staging.",
+      example: "The feature is deployed to development so the team can review it before staging.",
+    },
+    es: {
+      word: "development",
+      definition:
+        "El entorno donde los desarrolladores construyen y prueban nuevas funcionalidades. En el contexto de entornos, 'development' (o 'dev') es un entorno de servidor compartido que se encuentra entre las maquinas locales y el staging.",
+      example: "The feature is deployed to development so the team can review it before staging.",
+    },
+  },
+  {
+    slug: "local",
+    category: "infrastructure",
+    related: ["development", "environment", "server", "docker", "container"],
+    en: {
+      word: "local",
+      definition:
+        "Running on your own machine rather than on a remote server. Local development lets you make changes quickly without deploying. 'Run it locally' means starting the application on your computer.",
+      example: "Run the app locally with docker compose up before pushing your changes.",
+    },
+    es: {
+      word: "local",
+      definition:
+        "Ejecutandose en tu propia maquina en lugar de en un servidor remoto. El desarrollo local te permite hacer cambios rapidamente sin necesidad de desplegar. 'Ejecutarlo localmente' significa iniciar la aplicacion en tu computadora.",
+      example: "Run the app locally with docker compose up before pushing your changes.",
+    },
+  },
+  {
+    slug: "pipeline",
+    category: "infrastructure",
+    related: ["ci-cd", "ci", "cd", "deployment", "environment"],
+    en: {
+      word: "pipeline",
+      definition:
+        "An automated sequence of steps that transforms or processes something. In CI/CD, a pipeline runs steps like build, test, and deploy in order when code is pushed. In data engineering, a pipeline moves and transforms data.",
+      example: "The pipeline fails at the test step because a unit test is broken.",
+    },
+    es: {
+      word: "pipeline",
+      definition:
+        "Una secuencia automatizada de pasos que transforma o procesa algo. En CI/CD, un pipeline ejecuta pasos como build, test y deploy en orden cuando se sube codigo. En ingenieria de datos, un pipeline mueve y transforma datos.",
+      example: "The pipeline fails at the test step because a unit test is broken.",
+    },
+  },
+  {
+    slug: "pod",
+    category: "infrastructure",
+    related: ["kubernetes", "container", "docker", "deployment", "scaling"],
+    en: {
+      word: "pod",
+      definition:
+        "The smallest deployable unit in Kubernetes. A pod contains one or more containers that share the same network and storage. Kubernetes schedules and manages pods across the cluster.",
+      example: "Scale the deployment to three pods to handle the increased traffic.",
+    },
+    es: {
+      word: "pod",
+      definition:
+        "La unidad desplegable mas pequena en Kubernetes. Un pod contiene uno o mas contenedores que comparten la misma red y almacenamiento. Kubernetes programa y gestiona pods en todo el cluster.",
+      example: "Scale the deployment to three pods to handle the increased traffic.",
+    },
+  },
+  {
+    slug: "image",
+    category: "infrastructure",
+    related: ["docker", "container", "registry", "deployment", "build"],
+    en: {
+      word: "image",
+      definition:
+        "A read-only template that contains everything needed to run a container: the OS, runtime, application code, and dependencies. Images are built from a Dockerfile and stored in a registry.",
+      example: "Build the Docker image and push it to the registry before deploying.",
+    },
+    es: {
+      word: "image",
+      definition:
+        "Una plantilla de solo lectura que contiene todo lo necesario para ejecutar un contenedor: el sistema operativo, el runtime, el codigo de la aplicacion y las dependencias. Las imagenes se construyen desde un Dockerfile y se almacenan en un registry.",
+      example: "Build the Docker image and push it to the registry before deploying.",
+    },
+  },
+  {
+    slug: "registry",
+    category: "infrastructure",
+    related: ["image", "docker", "container", "deployment", "ci-cd"],
+    en: {
+      word: "registry",
+      definition:
+        "A storage service for container images. Registries let you push, pull, and version images. Common registries include Docker Hub, AWS ECR, and GitHub Container Registry.",
+      example: "Push the image to the registry so the deployment pipeline can pull and run it.",
+    },
+    es: {
+      word: "registry",
+      definition:
+        "Un servicio de almacenamiento para imagenes de contenedores. Los registries permiten subir, descargar y versionar imagenes. Los registries comunes incluyen Docker Hub, AWS ECR y GitHub Container Registry.",
+      example: "Push the image to the registry so the deployment pipeline can pull and run it.",
+    },
+  },
+  {
+    slug: "load-balancer",
+    category: "infrastructure",
+    related: ["server", "scaling", "kubernetes", "proxy", "deployment"],
+    en: {
+      word: "load balancer",
+      definition:
+        "A component that distributes incoming network traffic across multiple servers or pods. Load balancers improve availability and scalability by ensuring no single server is overwhelmed.",
+      example: "The load balancer routes each request to the least busy server.",
+    },
+    es: {
+      word: "load balancer",
+      definition:
+        "Un componente que distribuye el trafico de red entrante entre multiples servidores o pods. Los balanceadores de carga mejoran la disponibilidad y escalabilidad asegurando que ningun servidor individual quede saturado.",
+      example: "The load balancer routes each request to the least busy server.",
+    },
+  },
+  {
+    slug: "scaling",
+    category: "infrastructure",
+    related: ["load-balancer", "kubernetes", "server", "performance", "deployment"],
+    en: {
+      word: "scaling",
+      definition:
+        "Adjusting the capacity of a system to handle more (or less) load. Vertical scaling adds resources to a single server. Horizontal scaling adds more servers. Auto-scaling adjusts capacity automatically based on demand.",
+      example: "Horizontal scaling by adding more pods is safer than vertical scaling for this service.",
+    },
+    es: {
+      word: "scaling",
+      definition:
+        "Ajustar la capacidad de un sistema para manejar mas (o menos) carga. El escalado vertical agrega recursos a un solo servidor. El escalado horizontal agrega mas servidores. El auto-scaling ajusta la capacidad automaticamente segun la demanda.",
+      example: "Horizontal scaling by adding more pods is safer than vertical scaling for this service.",
+    },
+  },
+  {
+    slug: "virtual-machine",
+    category: "infrastructure",
+    related: ["server", "container", "docker", "cloud", "instance"],
+    en: {
+      word: "virtual machine",
+      definition:
+        "A software emulation of a physical computer that runs on top of a host machine. Virtual machines provide full isolation and can run different operating systems. Containers are lighter-weight alternatives to VMs.",
+      example: "Spin up a virtual machine in the cloud to test the installation script.",
+    },
+    es: {
+      word: "virtual machine",
+      definition:
+        "Una emulacion por software de una computadora fisica que se ejecuta sobre una maquina host. Las maquinas virtuales proporcionan aislamiento completo y pueden ejecutar diferentes sistemas operativos. Los contenedores son alternativas mas ligeras a las VMs.",
+      example: "Spin up a virtual machine in the cloud to test the installation script.",
+    },
+  },
+  {
     slug: "container",
     category: "infrastructure",
     related: ["docker", "kubernetes", "deployment", "server", "process"],
@@ -1590,6 +2348,176 @@ export const TERMS: GlosarioTerm[] = [
   },
 
   // ── networking ───────────────────────────────────────────────────────────
+  {
+    slug: "dns",
+    category: "networking",
+    related: ["ip-address", "http", "https", "server", "protocol"],
+    en: {
+      word: "DNS",
+      definition:
+        "Domain Name System. The internet's address book: it translates human-readable domain names (like lingua-e.com) into IP addresses that computers use to communicate. Without DNS, you would need to memorize IP addresses.",
+      example: "DNS propagation can take up to 48 hours after you update your domain records.",
+    },
+    es: {
+      word: "DNS",
+      definition:
+        "Domain Name System (Sistema de Nombres de Dominio). La agenda de direcciones de internet: traduce nombres de dominio legibles por humanos (como lingua-e.com) en direcciones IP que las computadoras usan para comunicarse. Sin DNS, tendrias que memorizar direcciones IP.",
+      example: "DNS propagation can take up to 48 hours after you update your domain records.",
+    },
+  },
+  {
+    slug: "ip-address",
+    category: "networking",
+    related: ["dns", "protocol", "server", "http", "socket"],
+    en: {
+      word: "IP address",
+      definition:
+        "A numerical label assigned to each device on a network. IPv4 addresses look like 192.168.1.1; IPv6 addresses are longer. IP addresses identify where to send data on a network.",
+      example: "Whitelist the server's IP address in the firewall rules.",
+    },
+    es: {
+      word: "IP address",
+      definition:
+        "Una etiqueta numerica asignada a cada dispositivo en una red. Las direcciones IPv4 tienen la forma 192.168.1.1; las direcciones IPv6 son mas largas. Las direcciones IP identifican a donde enviar datos en una red.",
+      example: "Whitelist the server's IP address in the firewall rules.",
+    },
+  },
+  {
+    slug: "latency",
+    category: "networking",
+    related: ["bandwidth", "timeout", "performance", "protocol", "server"],
+    en: {
+      word: "latency",
+      definition:
+        "The time it takes for data to travel from source to destination. High latency means slow responses. Network latency is measured in milliseconds and is affected by physical distance, routing, and congestion.",
+      example: "Users in South America experience higher latency because the servers are in the US.",
+    },
+    es: {
+      word: "latency",
+      definition:
+        "El tiempo que tarda en viajar un dato desde el origen hasta el destino. Una latencia alta significa respuestas lentas. La latencia de red se mide en milisegundos y se ve afectada por la distancia fisica, el enrutamiento y la congestion.",
+      example: "Users in South America experience higher latency because the servers are in the US.",
+    },
+  },
+  {
+    slug: "request",
+    category: "networking",
+    related: ["response", "http", "api", "rest", "cors"],
+    en: {
+      word: "request",
+      definition:
+        "A message sent by a client to a server asking for data or an action. An HTTP request includes a method (GET, POST, etc.), a URL, headers, and optionally a body.",
+      example: "The request timed out because the server took more than 30 seconds to respond.",
+    },
+    es: {
+      word: "request",
+      definition:
+        "Un mensaje enviado por un cliente a un servidor pidiendo datos o una accion. Una solicitud HTTP incluye un metodo (GET, POST, etc.), una URL, encabezados y opcionalmente un cuerpo.",
+      example: "The request timed out because the server took more than 30 seconds to respond.",
+    },
+  },
+  {
+    slug: "response",
+    category: "networking",
+    related: ["request", "http", "api", "rest", "json"],
+    en: {
+      word: "response",
+      definition:
+        "The message a server sends back after receiving a request. An HTTP response includes a status code (200, 404, 500, etc.), headers, and optionally a body containing data.",
+      example: "Check the response status code to know if the API call succeeded.",
+    },
+    es: {
+      word: "response",
+      definition:
+        "El mensaje que un servidor envia de vuelta despues de recibir una solicitud. Una respuesta HTTP incluye un codigo de estado (200, 404, 500, etc.), encabezados y opcionalmente un cuerpo con datos.",
+      example: "Check the response status code to know if the API call succeeded.",
+    },
+  },
+  {
+    slug: "route",
+    category: "networking",
+    related: ["api", "rest", "http", "endpoint", "middleware"],
+    en: {
+      word: "route",
+      definition:
+        "A URL path mapped to a handler function in a web application. Routes define what code runs when a specific URL is requested. For example, GET /users might be a route that returns a list of users.",
+      example: "Add a new route for the /reset-password endpoint.",
+    },
+    es: {
+      word: "route",
+      definition:
+        "Una ruta de URL mapeada a una funcion de manejo en una aplicacion web. Las rutas definen que codigo se ejecuta cuando se solicita una URL especifica. Por ejemplo, GET /users podria ser una ruta que devuelve una lista de usuarios.",
+      example: "Add a new route for the /reset-password endpoint.",
+    },
+  },
+  {
+    slug: "socket",
+    category: "networking",
+    related: ["websocket", "protocol", "server", "client", "ip-address"],
+    en: {
+      word: "socket",
+      definition:
+        "An endpoint for communication between two machines over a network. A socket is identified by an IP address and a port number. Web Sockets (WebSocket) are a higher-level protocol built on top of TCP sockets.",
+      example: "The server listens on port 8080 and accepts socket connections from clients.",
+    },
+    es: {
+      word: "socket",
+      definition:
+        "Un punto final para la comunicacion entre dos maquinas en una red. Un socket se identifica por una direccion IP y un numero de puerto. Los Web Sockets (WebSocket) son un protocolo de nivel superior construido sobre sockets TCP.",
+      example: "The server listens on port 8080 and accepts socket connections from clients.",
+    },
+  },
+  {
+    slug: "timeout",
+    category: "networking",
+    related: ["request", "latency", "server", "api", "error"],
+    en: {
+      word: "timeout",
+      definition:
+        "The maximum time allowed for an operation to complete before it is cancelled. If a server does not respond within the timeout period, the client gives up and returns an error. Timeouts prevent requests from waiting forever.",
+      example: "Set a reasonable timeout on API calls so the UI does not hang indefinitely.",
+    },
+    es: {
+      word: "timeout",
+      definition:
+        "El tiempo maximo permitido para que una operacion se complete antes de cancelarse. Si un servidor no responde dentro del periodo de timeout, el cliente abandona y devuelve un error. Los timeouts impiden que las solicitudes esperen para siempre.",
+      example: "Set a reasonable timeout on API calls so the UI does not hang indefinitely.",
+    },
+  },
+  {
+    slug: "bandwidth",
+    category: "networking",
+    related: ["latency", "protocol", "server", "performance", "throughput"],
+    en: {
+      word: "bandwidth",
+      definition:
+        "The maximum amount of data that can be transmitted over a network connection per unit of time, measured in bits per second (bps). High bandwidth allows more data to flow simultaneously.",
+      example: "Video streaming requires much more bandwidth than serving API responses.",
+    },
+    es: {
+      word: "bandwidth",
+      definition:
+        "La cantidad maxima de datos que puede transmitirse a traves de una conexion de red por unidad de tiempo, medida en bits por segundo (bps). Un ancho de banda alto permite que fluyan mas datos simultaneamente.",
+      example: "Video streaming requires much more bandwidth than serving API responses.",
+    },
+  },
+  {
+    slug: "proxy",
+    category: "networking",
+    related: ["server", "load-balancer", "cors", "https", "middleware"],
+    en: {
+      word: "proxy",
+      definition:
+        "A server that acts as an intermediary between a client and another server. Proxies can cache responses, add security headers, route traffic, or hide the identity of the client or server.",
+      example: "Route API requests through a proxy to avoid CORS issues in the browser.",
+    },
+    es: {
+      word: "proxy",
+      definition:
+        "Un servidor que actua como intermediario entre un cliente y otro servidor. Los proxies pueden cachear respuestas, agregar encabezados de seguridad, enrutar trafico u ocultar la identidad del cliente o del servidor.",
+      example: "Route API requests through a proxy to avoid CORS issues in the browser.",
+    },
+  },
   {
     slug: "protocol",
     category: "networking",
@@ -1765,6 +2693,176 @@ export const TERMS: GlosarioTerm[] = [
 
   // ── security ─────────────────────────────────────────────────────────────
   {
+    slug: "access-control",
+    category: "security",
+    related: ["authorization", "permission", "authentication", "token", "firewall"],
+    en: {
+      word: "access control",
+      definition:
+        "The practice of restricting who can view or use resources in a system. Access control systems check identity (authentication) and permission (authorization) before allowing any action.",
+      example: "The access control list defines which roles can read or write each API endpoint.",
+    },
+    es: {
+      word: "access control",
+      definition:
+        "La practica de restringir quien puede ver o usar recursos en un sistema. Los sistemas de control de acceso verifican la identidad (autenticacion) y el permiso (autorizacion) antes de permitir cualquier accion.",
+      example: "The access control list defines which roles can read or write each API endpoint.",
+    },
+  },
+  {
+    slug: "credential",
+    category: "security",
+    related: ["authentication", "secret", "token", "password", "encryption"],
+    en: {
+      word: "credential",
+      definition:
+        "A piece of information used to prove identity, such as a username and password, an API key, or a certificate. Credentials must be stored securely and never exposed in logs or client-side code.",
+      example: "Never hardcode credentials in source code; use environment variables instead.",
+    },
+    es: {
+      word: "credential",
+      definition:
+        "Un dato utilizado para probar la identidad, como un nombre de usuario y contrasena, una clave de API o un certificado. Las credenciales deben almacenarse de forma segura y nunca exponerse en logs o codigo del lado del cliente.",
+      example: "Never hardcode credentials in source code; use environment variables instead.",
+    },
+  },
+  {
+    slug: "firewall",
+    category: "security",
+    related: ["access-control", "ip-address", "permission", "server", "https"],
+    en: {
+      word: "firewall",
+      definition:
+        "A network security system that monitors and controls incoming and outgoing traffic based on predefined rules. Firewalls block unauthorized access while allowing legitimate traffic through.",
+      example: "Configure the firewall to allow traffic only on ports 80 and 443.",
+    },
+    es: {
+      word: "firewall",
+      definition:
+        "Un sistema de seguridad de red que monitorea y controla el trafico entrante y saliente basandose en reglas predefinidas. Los firewalls bloquean el acceso no autorizado mientras permiten el trafico legitimo.",
+      example: "Configure the firewall to allow traffic only on ports 80 and 443.",
+    },
+  },
+  {
+    slug: "permission",
+    category: "security",
+    related: ["authorization", "access-control", "role", "authentication", "token"],
+    en: {
+      word: "permission",
+      definition:
+        "An authorization that allows a user or system to perform a specific action or access a specific resource. Permissions are typically assigned to roles, and users inherit permissions through their role.",
+      example: "Only users with the admin permission can delete other accounts.",
+    },
+    es: {
+      word: "permission",
+      definition:
+        "Una autorizacion que permite a un usuario o sistema realizar una accion especifica o acceder a un recurso especifico. Los permisos tipicamente se asignan a roles, y los usuarios heredan los permisos a traves de su rol.",
+      example: "Only users with the admin permission can delete other accounts.",
+    },
+  },
+  {
+    slug: "secret",
+    category: "security",
+    related: ["credential", "encryption", "token", "environment", "access-control"],
+    en: {
+      word: "secret",
+      definition:
+        "Sensitive configuration values such as API keys, database passwords, and private keys that must be kept out of source code. Secrets are stored in environment variables, secret managers, or vaults.",
+      example: "Rotate the secret immediately if it is accidentally committed to the repository.",
+    },
+    es: {
+      word: "secret",
+      definition:
+        "Valores de configuracion sensibles como claves de API, contrasenas de bases de datos y claves privadas que deben mantenerse fuera del codigo fuente. Los secrets se almacenan en variables de entorno, gestores de secrets o vaults.",
+      example: "Rotate the secret immediately if it is accidentally committed to the repository.",
+    },
+  },
+  {
+    slug: "vulnerability",
+    category: "security",
+    related: ["exploit", "xss", "csrf", "sql-injection", "encryption"],
+    en: {
+      word: "vulnerability",
+      definition:
+        "A weakness in a system that can be exploited by an attacker to gain unauthorized access, steal data, or disrupt service. Vulnerabilities can exist in code, configuration, or third-party dependencies.",
+      example: "The security scan found a known vulnerability in one of our npm dependencies.",
+    },
+    es: {
+      word: "vulnerability",
+      definition:
+        "Una debilidad en un sistema que puede ser explotada por un atacante para obtener acceso no autorizado, robar datos o interrumpir el servicio. Las vulnerabilidades pueden existir en el codigo, la configuracion o las dependencias de terceros.",
+      example: "The security scan found a known vulnerability in one of our npm dependencies.",
+    },
+  },
+  {
+    slug: "exploit",
+    category: "security",
+    related: ["vulnerability", "xss", "csrf", "sql-injection", "access-control"],
+    en: {
+      word: "exploit",
+      definition:
+        "A piece of code or a technique that takes advantage of a vulnerability to attack a system. Exploits can allow attackers to run arbitrary code, escalate privileges, or steal data.",
+      example: "The patch closes the exploit that allowed unauthenticated users to access admin routes.",
+    },
+    es: {
+      word: "exploit",
+      definition:
+        "Un fragmento de codigo o una tecnica que aprovecha una vulnerabilidad para atacar un sistema. Los exploits pueden permitir a los atacantes ejecutar codigo arbitrario, escalar privilegios o robar datos.",
+      example: "The patch closes the exploit that allowed unauthenticated users to access admin routes.",
+    },
+  },
+  {
+    slug: "csrf",
+    category: "security",
+    related: ["xss", "cookie", "authentication", "token", "vulnerability"],
+    en: {
+      word: "CSRF",
+      definition:
+        "Cross-Site Request Forgery. An attack where a malicious website tricks a user's browser into making an unwanted request to another site where the user is authenticated. Prevented by including an unpredictable token with each state-changing request.",
+      example: "Include a CSRF token in all forms to prevent cross-site request forgery attacks.",
+    },
+    es: {
+      word: "CSRF",
+      definition:
+        "Cross-Site Request Forgery (Falsificacion de Solicitudes entre Sitios). Un ataque donde un sitio web malicioso engana al navegador del usuario para que haga una solicitud no deseada a otro sitio donde el usuario esta autenticado. Se previene incluyendo un token impredecible en cada solicitud que cambia el estado.",
+      example: "Include a CSRF token in all forms to prevent cross-site request forgery attacks.",
+    },
+  },
+  {
+    slug: "xss",
+    category: "security",
+    related: ["csrf", "vulnerability", "cookie", "html", "exploit"],
+    en: {
+      word: "XSS",
+      definition:
+        "Cross-Site Scripting. An attack where an attacker injects malicious JavaScript into a web page viewed by other users. XSS can steal cookies, capture keystrokes, or redirect users. Prevented by escaping all user-supplied output.",
+      example: "Sanitize user input to prevent XSS attacks from injecting scripts into the page.",
+    },
+    es: {
+      word: "XSS",
+      definition:
+        "Cross-Site Scripting (Scripting entre Sitios). Un ataque donde un atacante inyecta JavaScript malicioso en una pagina web vista por otros usuarios. XSS puede robar cookies, capturar teclas presionadas o redirigir usuarios. Se previene escapando toda la salida proporcionada por el usuario.",
+      example: "Sanitize user input to prevent XSS attacks from injecting scripts into the page.",
+    },
+  },
+  {
+    slug: "sql-injection",
+    category: "security",
+    related: ["vulnerability", "exploit", "database", "sql", "access-control"],
+    en: {
+      word: "SQL injection",
+      definition:
+        "An attack where an attacker inserts malicious SQL code into an input field, causing the database to execute unintended commands. Prevented by using parameterized queries or prepared statements instead of string concatenation.",
+      example: "Use parameterized queries to prevent SQL injection when building database queries from user input.",
+    },
+    es: {
+      word: "SQL injection",
+      definition:
+        "Un ataque donde un atacante inserta codigo SQL malicioso en un campo de entrada, causando que la base de datos ejecute comandos no deseados. Se previene usando consultas parametrizadas o sentencias preparadas en lugar de concatenacion de cadenas.",
+      example: "Use parameterized queries to prevent SQL injection when building database queries from user input.",
+    },
+  },
+  {
     slug: "authentication",
     category: "security",
     related: ["authorization", "token", "session", "encryption", "api"],
@@ -1934,6 +3032,193 @@ export const TERMS: GlosarioTerm[] = [
 
   // ── programming ──────────────────────────────────────────────────────────
   {
+    slug: "argument",
+    category: "programming",
+    related: ["parameter", "function", "method", "return-value", "variable"],
+    en: {
+      word: "argument",
+      definition:
+        "The actual value passed to a function when it is called. Arguments fill in the parameters defined in the function signature. For example, in print('hello'), 'hello' is the argument.",
+      example: "Pass the user ID as an argument to the getUser function.",
+    },
+    es: {
+      word: "argument",
+      definition:
+        "El valor real pasado a una funcion cuando se llama. Los argumentos llenan los parametros definidos en la firma de la funcion. Por ejemplo, en print('hello'), 'hello' es el argumento.",
+      example: "Pass the user ID as an argument to the getUser function.",
+    },
+  },
+  {
+    slug: "parameter",
+    category: "programming",
+    related: ["argument", "function", "method", "return-value", "variable"],
+    en: {
+      word: "parameter",
+      definition:
+        "A named variable in a function's definition that receives a value when the function is called. Parameters are placeholders; arguments are the actual values. For example, in function greet(name), name is the parameter.",
+      example: "The function has two parameters: userId and includeDeleted.",
+    },
+    es: {
+      word: "parameter",
+      definition:
+        "Una variable con nombre en la definicion de una funcion que recibe un valor cuando se llama a la funcion. Los parametros son marcadores de posicion; los argumentos son los valores reales. Por ejemplo, en function greet(name), name es el parametro.",
+      example: "The function has two parameters: userId and includeDeleted.",
+    },
+  },
+  {
+    slug: "callback",
+    category: "programming",
+    related: ["function", "closure", "async", "promise", "iteration"],
+    en: {
+      word: "callback",
+      definition:
+        "A function passed as an argument to another function, to be called when an operation completes. Callbacks are common in asynchronous code and event handling.",
+      example: "Pass a callback that runs after the file has finished loading.",
+    },
+    es: {
+      word: "callback",
+      definition:
+        "Una funcion pasada como argumento a otra funcion, para ser llamada cuando una operacion se completa. Los callbacks son comunes en el codigo asincrono y en el manejo de eventos.",
+      example: "Pass a callback that runs after the file has finished loading.",
+    },
+  },
+  {
+    slug: "closure",
+    category: "programming",
+    related: ["function", "scope", "callback", "variable", "module"],
+    en: {
+      word: "closure",
+      definition:
+        "A function that remembers the variables from its surrounding scope even after that scope has finished executing. Closures are used to create private state and factory functions.",
+      example: "The counter function returns a closure that increments its private count variable.",
+    },
+    es: {
+      word: "closure",
+      definition:
+        "Una funcion que recuerda las variables de su ambito circundante incluso despues de que ese ambito haya terminado de ejecutarse. Los closures se usan para crear estado privado y funciones de fabrica.",
+      example: "The counter function returns a closure that increments its private count variable.",
+    },
+  },
+  {
+    slug: "expression",
+    category: "programming",
+    related: ["statement", "variable", "function", "type", "constant"],
+    en: {
+      word: "expression",
+      definition:
+        "A piece of code that evaluates to a value. Examples: 2 + 2, user.name, and getUser(id) are all expressions. An expression produces a result that can be assigned to a variable or passed as an argument.",
+      example: "Use a ternary expression to assign the label in a single line.",
+    },
+    es: {
+      word: "expression",
+      definition:
+        "Un fragmento de codigo que se evalua como un valor. Ejemplos: 2 + 2, user.name y getUser(id) son todos expresiones. Una expresion produce un resultado que puede asignarse a una variable o pasarse como argumento.",
+      example: "Use a ternary expression to assign the label in a single line.",
+    },
+  },
+  {
+    slug: "loop",
+    category: "programming",
+    related: ["iteration", "array", "function", "recursion", "statement"],
+    en: {
+      word: "loop",
+      definition:
+        "A programming construct that repeats a block of code while a condition is true or for each item in a collection. Common loop types are for, while, and for...of.",
+      example: "Use a for loop to process each item in the list.",
+    },
+    es: {
+      word: "loop",
+      definition:
+        "Una construccion de programacion que repite un bloque de codigo mientras una condicion sea verdadera o para cada elemento de una coleccion. Los tipos de bucle comunes son for, while y for...of.",
+      example: "Use a for loop to process each item in the list.",
+    },
+  },
+  {
+    slug: "namespace",
+    category: "programming",
+    related: ["module", "scope", "class", "package", "variable"],
+    en: {
+      word: "namespace",
+      definition:
+        "A container that groups identifiers (names of variables, functions, classes) to avoid naming conflicts. Namespaces let different parts of a codebase use the same names without colliding.",
+      example: "Use a namespace to organize utility functions and avoid polluting the global scope.",
+    },
+    es: {
+      word: "namespace",
+      definition:
+        "Un contenedor que agrupa identificadores (nombres de variables, funciones, clases) para evitar conflictos de nombres. Los namespaces permiten que diferentes partes de un codigo usen los mismos nombres sin colisionar.",
+      example: "Use a namespace to organize utility functions and avoid polluting the global scope.",
+    },
+  },
+  {
+    slug: "return-value",
+    category: "programming",
+    related: ["function", "method", "argument", "parameter", "expression"],
+    en: {
+      word: "return value",
+      definition:
+        "The value a function sends back to the code that called it. Functions can return a value using a return statement. If a function has no return statement, it returns undefined or null depending on the language.",
+      example: "Check the return value of the function to know if the operation succeeded.",
+    },
+    es: {
+      word: "return value",
+      definition:
+        "El valor que una funcion devuelve al codigo que la llamo. Las funciones pueden devolver un valor usando una sentencia return. Si una funcion no tiene sentencia return, devuelve undefined o null segun el lenguaje.",
+      example: "Check the return value of the function to know if the operation succeeded.",
+    },
+  },
+  {
+    slug: "scope",
+    category: "programming",
+    related: ["variable", "closure", "namespace", "function", "module"],
+    en: {
+      word: "scope",
+      definition:
+        "The region of code where a variable or function is accessible. Variables declared inside a function are local to that function's scope. Variables declared at the top level have global scope.",
+      example: "The variable is out of scope outside the function where it was declared.",
+    },
+    es: {
+      word: "scope",
+      definition:
+        "La region del codigo donde una variable o funcion es accesible. Las variables declaradas dentro de una funcion son locales al ambito de esa funcion. Las variables declaradas en el nivel superior tienen ambito global.",
+      example: "The variable is out of scope outside the function where it was declared.",
+    },
+  },
+  {
+    slug: "statement",
+    category: "programming",
+    related: ["expression", "loop", "function", "variable", "return-value"],
+    en: {
+      word: "statement",
+      definition:
+        "A complete instruction that performs an action. Statements do not produce values by themselves. Examples include variable declarations, if/else blocks, and return statements.",
+      example: "Each statement in the function should do one clear thing.",
+    },
+    es: {
+      word: "statement",
+      definition:
+        "Una instruccion completa que realiza una accion. Las sentencias no producen valores por si mismas. Los ejemplos incluyen declaraciones de variables, bloques if/else y sentencias return.",
+      example: "Each statement in the function should do one clear thing.",
+    },
+  },
+  {
+    slug: "type",
+    category: "programming",
+    related: ["variable", "interface", "class", "function", "constant"],
+    en: {
+      word: "type",
+      definition:
+        "A classification that defines what kind of value a variable can hold and what operations can be performed on it. Common types include string, number, boolean, array, and object. TypeScript adds static typing to JavaScript.",
+      example: "Define the type of the function's return value to catch errors at compile time.",
+    },
+    es: {
+      word: "type",
+      definition:
+        "Una clasificacion que define que tipo de valor puede contener una variable y que operaciones se pueden realizar sobre ella. Los tipos comunes incluyen string, number, boolean, array y object. TypeScript agrega tipado estatico a JavaScript.",
+      example: "Define the type of the function's return value to catch errors at compile time.",
+    },
+  },
+  {
     slug: "variable",
     category: "programming",
     related: ["constant", "function", "object", "class", "array"],
@@ -2075,6 +3360,103 @@ export const TERMS: GlosarioTerm[] = [
 
   // ── oop ──────────────────────────────────────────────────────────────────
   {
+    slug: "constructor",
+    category: "oop",
+    related: ["class", "object", "method", "inheritance", "encapsulation"],
+    en: {
+      word: "constructor",
+      definition:
+        "A special method called automatically when a new object is created from a class. The constructor initializes the object's properties and sets up its initial state.",
+      example: "The constructor sets the user's name and email when a new User object is created.",
+    },
+    es: {
+      word: "constructor",
+      definition:
+        "Un metodo especial que se llama automaticamente cuando se crea un nuevo objeto a partir de una clase. El constructor inicializa las propiedades del objeto y establece su estado inicial.",
+      example: "The constructor sets the user's name and email when a new User object is created.",
+    },
+  },
+  {
+    slug: "override",
+    category: "oop",
+    related: ["inheritance", "polymorphism", "method", "class", "abstraction"],
+    wordForms: [
+      {
+        form: "override",
+        partOfSpeech: "verb (infinitive)",
+        en: "To replace a method inherited from a parent class with a new implementation",
+        es: "Reemplazar un metodo heredado de una clase padre con una nueva implementacion",
+        example: "Override the toString method to return a custom string representation.",
+      },
+      {
+        form: "overridden",
+        partOfSpeech: "past participle",
+        en: "Already replaced with a new implementation in the child class",
+        es: "Ya reemplazado con una nueva implementacion en la clase hija",
+        example: "The render method is overridden in each subclass.",
+      },
+      {
+        form: "overriding",
+        partOfSpeech: "gerund",
+        en: "Providing a new implementation for an inherited method",
+        es: "Proporcionando una nueva implementacion para un metodo heredado",
+        example: "Overriding the base method lets each subclass behave differently.",
+      },
+    ],
+    en: {
+      word: "override",
+      definition:
+        "To provide a new implementation of a method that already exists in a parent class. The child class version replaces the parent class version when called on an instance of the child class.",
+      example: "Override the save method to add validation before writing to the database.",
+    },
+    es: {
+      word: "override",
+      definition:
+        "Proporcionar una nueva implementacion de un metodo que ya existe en una clase padre. La version de la clase hija reemplaza la version de la clase padre cuando se llama en una instancia de la clase hija.",
+      example: "Override the save method to add validation before writing to the database.",
+    },
+  },
+  {
+    slug: "overload",
+    category: "oop",
+    related: ["method", "polymorphism", "class", "parameter", "interface"],
+    wordForms: [
+      {
+        form: "overload",
+        partOfSpeech: "verb (infinitive)",
+        en: "To define multiple versions of a method with different parameter lists",
+        es: "Definir multiples versiones de un metodo con diferentes listas de parametros",
+        example: "Overload the format function to accept either a string or a number.",
+      },
+      {
+        form: "overloaded",
+        partOfSpeech: "past participle",
+        en: "Having multiple implementations with different signatures",
+        es: "Teniendo multiples implementaciones con diferentes firmas",
+        example: "The constructor is overloaded to accept either an id or a full user object.",
+      },
+      {
+        form: "overloading",
+        partOfSpeech: "gerund",
+        en: "Defining multiple versions of a method with different signatures",
+        es: "Definiendo multiples versiones de un metodo con diferentes firmas",
+        example: "Overloading improves usability by letting callers pass different types.",
+      },
+    ],
+    en: {
+      word: "overload",
+      definition:
+        "To define multiple versions of a method or function with the same name but different parameter types or counts. The language picks the right version based on what arguments are passed. TypeScript supports function overloads.",
+      example: "Overload the parse function so it accepts both a string and a Buffer.",
+    },
+    es: {
+      word: "overload",
+      definition:
+        "Definir multiples versiones de un metodo o funcion con el mismo nombre pero diferentes tipos o cantidades de parametros. El lenguaje elige la version correcta segun los argumentos que se pasan. TypeScript admite sobrecargas de funciones.",
+      example: "Overload the parse function so it accepts both a string and a Buffer.",
+    },
+  },
+  {
     slug: "inheritance",
     category: "oop",
     related: ["class", "polymorphism", "encapsulation", "abstraction", "method"],
@@ -2147,6 +3529,108 @@ export const TERMS: GlosarioTerm[] = [
   },
 
   // ── cs ───────────────────────────────────────────────────────────────────
+  {
+    slug: "heap",
+    category: "cs",
+    related: ["stack", "memory", "pointer", "runtime", "algorithm"],
+    en: {
+      word: "heap",
+      definition:
+        "A region of memory used for dynamic allocation. Unlike the stack, objects on the heap persist until they are explicitly freed (or garbage collected). Large objects and those with unknown lifetimes are stored on the heap.",
+      example: "Large objects allocated at runtime live on the heap, not the stack.",
+    },
+    es: {
+      word: "heap",
+      definition:
+        "Una region de memoria usada para la asignacion dinamica. A diferencia del stack, los objetos en el heap persisten hasta que se liberan explicitamente (o el recolector de basura los elimina). Los objetos grandes y los de vida util desconocida se almacenan en el heap.",
+      example: "Large objects allocated at runtime live on the heap, not the stack.",
+    },
+  },
+  {
+    slug: "linked-list",
+    category: "cs",
+    related: ["node", "array", "list", "tree", "pointer"],
+    en: {
+      word: "linked list",
+      definition:
+        "A data structure where each element (node) contains a value and a pointer to the next node. Unlike arrays, linked lists do not need contiguous memory, making insertions and deletions fast but random access slow.",
+      example: "A linked list is efficient for inserting elements in the middle but slow for index-based access.",
+    },
+    es: {
+      word: "linked list",
+      definition:
+        "Una estructura de datos donde cada elemento (nodo) contiene un valor y un puntero al siguiente nodo. A diferencia de los arrays, las listas enlazadas no necesitan memoria contigua, lo que hace rapidas las inserciones y eliminaciones pero lento el acceso aleatorio.",
+      example: "A linked list is efficient for inserting elements in the middle but slow for index-based access.",
+    },
+  },
+  {
+    slug: "node",
+    category: "cs",
+    related: ["tree", "linked-list", "graph", "pointer", "array"],
+    en: {
+      word: "node",
+      definition:
+        "A single element in a data structure such as a tree, linked list, or graph. Each node holds a value and references to connected nodes. The term is also used for Node.js, the JavaScript runtime.",
+      example: "Each node in the binary search tree stores a value and pointers to its left and right children.",
+    },
+    es: {
+      word: "node",
+      definition:
+        "Un elemento unico en una estructura de datos como un arbol, una lista enlazada o un grafo. Cada nodo contiene un valor y referencias a nodos conectados. El termino tambien se usa para Node.js, el runtime de JavaScript.",
+      example: "Each node in the binary search tree stores a value and pointers to its left and right children.",
+    },
+  },
+  {
+    slug: "set",
+    category: "cs",
+    related: ["array", "list", "dictionary", "hash", "algorithm"],
+    en: {
+      word: "set",
+      definition:
+        "A collection of unique values with no duplicates. Sets are useful for membership tests (is this value in the set?) and removing duplicates from a list. Sets do not guarantee order.",
+      example: "Use a set to track which user IDs have already been processed.",
+    },
+    es: {
+      word: "set",
+      definition:
+        "Una coleccion de valores unicos sin duplicados. Los sets son utiles para pruebas de pertenencia (¿esta este valor en el set?) y para eliminar duplicados de una lista. Los sets no garantizan el orden.",
+      example: "Use a set to track which user IDs have already been processed.",
+    },
+  },
+  {
+    slug: "sorting",
+    category: "cs",
+    related: ["algorithm", "array", "list", "searching", "iteration"],
+    en: {
+      word: "sorting",
+      definition:
+        "The process of arranging elements in a specific order, typically ascending or descending. Common sorting algorithms include quicksort, mergesort, and heapsort. Most languages provide a built-in sort function.",
+      example: "Sort the results by date descending before returning them to the client.",
+    },
+    es: {
+      word: "sorting",
+      definition:
+        "El proceso de ordenar elementos en un orden especifico, tipicamente ascendente o descendente. Los algoritmos de ordenamiento comunes incluyen quicksort, mergesort y heapsort. La mayoria de los lenguajes proporcionan una funcion de ordenamiento integrada.",
+      example: "Sort the results by date descending before returning them to the client.",
+    },
+  },
+  {
+    slug: "searching",
+    category: "cs",
+    related: ["algorithm", "array", "tree", "sorting", "hash"],
+    en: {
+      word: "searching",
+      definition:
+        "The process of finding a specific element within a data structure. Linear search checks each element in order. Binary search works on sorted data and is much faster for large datasets.",
+      example: "Use binary searching on the sorted array to find the target value in O(log n) time.",
+    },
+    es: {
+      word: "searching",
+      definition:
+        "El proceso de encontrar un elemento especifico dentro de una estructura de datos. La busqueda lineal verifica cada elemento en orden. La busqueda binaria funciona con datos ordenados y es mucho mas rapida para grandes conjuntos de datos.",
+      example: "Use binary searching on the sorted array to find the target value in O(log n) time.",
+    },
+  },
   {
     slug: "algorithm",
     category: "cs",
@@ -2401,6 +3885,1627 @@ export const TERMS: GlosarioTerm[] = [
         "Una variable que almacena la direccion de memoria de otra variable. Los punteros son centrales en lenguajes como C y C++. En lenguajes de alto nivel, las referencias cumplen un proposito similar sin manipulacion directa de memoria.",
       example:
         "The null pointer exception means you are trying to access memory through a pointer that holds no address.",
+    },
+  },
+
+  // ── testing ──────────────────────────────────────────────────────────────
+  {
+    slug: "assertion",
+    category: "testing",
+    related: ["unit-test", "test-case", "coverage", "mock", "stub"],
+    en: {
+      word: "assertion",
+      definition:
+        "A statement in a test that checks whether a condition is true. If the assertion fails, the test fails. Assertions express the expected behavior of the code under test.",
+      example: "Add an assertion to verify that the function returns 404 when the user does not exist.",
+    },
+    es: {
+      word: "assertion",
+      definition:
+        "Una sentencia en un test que verifica si una condicion es verdadera. Si la assertion falla, el test falla. Las assertions expresan el comportamiento esperado del codigo bajo prueba.",
+      example: "Add an assertion to verify that the function returns 404 when the user does not exist.",
+    },
+  },
+  {
+    slug: "coverage",
+    category: "testing",
+    related: ["unit-test", "integration-test", "assertion", "test-suite", "end-to-end-test"],
+    en: {
+      word: "coverage",
+      definition:
+        "A metric that measures how much of the source code is executed by the test suite. High coverage does not guarantee bug-free code, but low coverage means large portions of the code are untested.",
+      example: "The team requires at least 80% test coverage before merging a pull request.",
+    },
+    es: {
+      word: "coverage",
+      definition:
+        "Una metrica que mide cuanto del codigo fuente es ejecutado por el suite de tests. Una cobertura alta no garantiza un codigo libre de bugs, pero una cobertura baja significa que grandes porciones del codigo no estan probadas.",
+      example: "The team requires at least 80% test coverage before merging a pull request.",
+    },
+  },
+  {
+    slug: "integration-test",
+    category: "testing",
+    related: ["unit-test", "end-to-end-test", "mock", "coverage", "assertion"],
+    en: {
+      word: "integration test",
+      definition:
+        "A test that verifies that multiple components or services work correctly together. Integration tests sit between unit tests (single component) and end-to-end tests (full system). They often involve a real database or API.",
+      example: "Write an integration test to verify that the user creation endpoint stores data in the database.",
+    },
+    es: {
+      word: "integration test",
+      definition:
+        "Un test que verifica que multiples componentes o servicios funcionan correctamente juntos. Los tests de integracion se situan entre los tests unitarios (componente unico) y los tests end-to-end (sistema completo). A menudo involucran una base de datos o API real.",
+      example: "Write an integration test to verify that the user creation endpoint stores data in the database.",
+    },
+  },
+  {
+    slug: "mock",
+    category: "testing",
+    related: ["stub", "unit-test", "assertion", "integration-test", "dependency"],
+    wordForms: [
+      {
+        form: "mock",
+        partOfSpeech: "noun",
+        en: "A fake object used in tests to replace a real dependency",
+        es: "Un objeto falso usado en tests para reemplazar una dependencia real",
+        example: "Use a mock for the email service so tests do not send real emails.",
+      },
+      {
+        form: "mock",
+        partOfSpeech: "verb (infinitive)",
+        en: "To replace a real dependency with a fake one in tests",
+        es: "Reemplazar una dependencia real con una falsa en los tests",
+        example: "Mock the payment API to avoid charging real cards during testing.",
+      },
+      {
+        form: "mocked",
+        partOfSpeech: "past tense",
+        en: "Already replaced with a fake object for testing",
+        es: "Ya reemplazado con un objeto falso para las pruebas",
+        example: "The database calls are mocked so the test runs without a real database.",
+      },
+      {
+        form: "mocking",
+        partOfSpeech: "gerund",
+        en: "The act of replacing real dependencies with fakes in tests",
+        es: "El acto de reemplazar dependencias reales con falsas en los tests",
+        example: "Mocking external services keeps unit tests fast and predictable.",
+      },
+    ],
+    en: {
+      word: "mock",
+      definition:
+        "A fake object used in tests to replace a real dependency. Mocks let you test a component in isolation, control what the dependency returns, and verify how the component interacts with it.",
+      example: "Mock the external API so the test passes without making a real network call.",
+    },
+    es: {
+      word: "mock",
+      definition:
+        "Un objeto falso usado en tests para reemplazar una dependencia real. Los mocks te permiten probar un componente en aislamiento, controlar lo que devuelve la dependencia y verificar como interactua el componente con ella.",
+      example: "Mock the external API so the test passes without making a real network call.",
+    },
+  },
+  {
+    slug: "stub",
+    category: "testing",
+    related: ["mock", "unit-test", "assertion", "integration-test", "dependency"],
+    en: {
+      word: "stub",
+      definition:
+        "A simplified fake implementation of a dependency used in tests. Unlike a full mock, a stub just returns preset data without verifying how it was called. Stubs replace complex or slow components with simple ones.",
+      example: "Use a stub that always returns the same user object instead of querying the database.",
+    },
+    es: {
+      word: "stub",
+      definition:
+        "Una implementacion falsa simplificada de una dependencia usada en tests. A diferencia de un mock completo, un stub simplemente devuelve datos predefinidos sin verificar como fue llamado. Los stubs reemplazan componentes complejos o lentos con otros simples.",
+      example: "Use a stub that always returns the same user object instead of querying the database.",
+    },
+  },
+  {
+    slug: "test-case",
+    category: "testing",
+    related: ["assertion", "unit-test", "test-suite", "coverage", "mock"],
+    en: {
+      word: "test case",
+      definition:
+        "A single, focused test that verifies one specific behavior or scenario. A good test case has a clear description, sets up the necessary state, calls the code under test, and asserts the expected outcome.",
+      example: "Write a test case for the edge case where the input is an empty string.",
+    },
+    es: {
+      word: "test case",
+      definition:
+        "Un test unico y enfocado que verifica un comportamiento o escenario especifico. Un buen test case tiene una descripcion clara, establece el estado necesario, llama al codigo bajo prueba y verifica el resultado esperado.",
+      example: "Write a test case for the edge case where the input is an empty string.",
+    },
+  },
+  {
+    slug: "test-suite",
+    category: "testing",
+    related: ["test-case", "coverage", "unit-test", "integration-test", "ci"],
+    en: {
+      word: "test suite",
+      definition:
+        "A collection of test cases grouped together, usually for a specific module, feature, or component. Running the full test suite confirms that nothing is broken across the codebase.",
+      example: "The test suite for the auth module has 42 test cases covering login, logout, and password reset.",
+    },
+    es: {
+      word: "test suite",
+      definition:
+        "Una coleccion de test cases agrupados, generalmente para un modulo, funcionalidad o componente especifico. Ejecutar el suite de tests completo confirma que nada esta roto en todo el codigo.",
+      example: "The test suite for the auth module has 42 test cases covering login, logout, and password reset.",
+    },
+  },
+  {
+    slug: "unit-test",
+    category: "testing",
+    related: ["integration-test", "end-to-end-test", "assertion", "mock", "coverage"],
+    en: {
+      word: "unit test",
+      definition:
+        "A test that verifies a single, isolated unit of code (a function, method, or class) in isolation from other components. Unit tests are fast, easy to write, and catch bugs early in development.",
+      example: "Write a unit test for the calculateDiscount function to cover the edge cases.",
+    },
+    es: {
+      word: "unit test",
+      definition:
+        "Un test que verifica una sola unidad de codigo aislada (una funcion, metodo o clase) sin depender de otros componentes. Los tests unitarios son rapidos, faciles de escribir y detectan bugs temprano en el desarrollo.",
+      example: "Write a unit test for the calculateDiscount function to cover the edge cases.",
+    },
+  },
+  {
+    slug: "end-to-end-test",
+    category: "testing",
+    related: ["integration-test", "unit-test", "coverage", "assertion", "ci"],
+    en: {
+      word: "end-to-end test",
+      definition:
+        "A test that simulates real user behavior from start to finish through the entire system: UI, API, and database. End-to-end tests catch bugs that unit and integration tests miss but are slower to run.",
+      example: "The end-to-end test opens the browser, logs in, and verifies the dashboard loads correctly.",
+    },
+    es: {
+      word: "end-to-end test",
+      definition:
+        "Un test que simula el comportamiento real del usuario de principio a fin a traves de todo el sistema: UI, API y base de datos. Los tests end-to-end detectan bugs que los tests unitarios y de integracion no capturan pero son mas lentos de ejecutar.",
+      example: "The end-to-end test opens the browser, logs in, and verifies the dashboard loads correctly.",
+    },
+  },
+
+  // ── frontend ─────────────────────────────────────────────────────────────
+  {
+    slug: "css",
+    category: "frontend",
+    related: ["html", "dom", "component", "rendering", "framework"],
+    en: {
+      word: "CSS",
+      definition:
+        "Cascading Style Sheets. The language used to describe the visual presentation of HTML documents. CSS controls layout, colors, fonts, spacing, and responsive behavior.",
+      example: "Use CSS Flexbox to center the card vertically and horizontally.",
+    },
+    es: {
+      word: "CSS",
+      definition:
+        "Cascading Style Sheets (Hojas de Estilo en Cascada). El lenguaje usado para describir la presentacion visual de documentos HTML. CSS controla el layout, los colores, las fuentes, el espaciado y el comportamiento responsivo.",
+      example: "Use CSS Flexbox to center the card vertically and horizontally.",
+    },
+  },
+  {
+    slug: "dom",
+    category: "frontend",
+    related: ["html", "css", "rendering", "hydration", "component"],
+    en: {
+      word: "DOM",
+      definition:
+        "Document Object Model. A tree representation of an HTML page that the browser creates when it parses HTML. JavaScript can read and modify the DOM to change what the user sees without reloading the page.",
+      example: "The framework updates the DOM automatically when the component's state changes.",
+    },
+    es: {
+      word: "DOM",
+      definition:
+        "Document Object Model (Modelo de Objeto de Documento). Una representacion en arbol de una pagina HTML que el navegador crea al analizar el HTML. JavaScript puede leer y modificar el DOM para cambiar lo que ve el usuario sin recargar la pagina.",
+      example: "The framework updates the DOM automatically when the component's state changes.",
+    },
+  },
+  {
+    slug: "html",
+    category: "frontend",
+    related: ["css", "dom", "jsx", "rendering", "component"],
+    en: {
+      word: "HTML",
+      definition:
+        "HyperText Markup Language. The standard markup language for structuring content on the web. HTML uses elements (tags) to define headings, paragraphs, links, images, forms, and other content.",
+      example: "Use semantic HTML elements like article and section instead of generic div tags.",
+    },
+    es: {
+      word: "HTML",
+      definition:
+        "HyperText Markup Language (Lenguaje de Marcado de Hipertexto). El lenguaje de marcado estandar para estructurar contenido en la web. HTML usa elementos (etiquetas) para definir encabezados, parrafos, enlaces, imagenes, formularios y otro contenido.",
+      example: "Use semantic HTML elements like article and section instead of generic div tags.",
+    },
+  },
+  {
+    slug: "jsx",
+    category: "frontend",
+    related: ["react", "component", "html", "rendering", "state"],
+    en: {
+      word: "JSX",
+      definition:
+        "JavaScript XML. A syntax extension for JavaScript that lets you write HTML-like code inside JavaScript. JSX is used in React to describe what the UI should look like and is compiled to plain JavaScript function calls.",
+      example: "JSX lets you write the button element directly in the component file instead of using createElement calls.",
+    },
+    es: {
+      word: "JSX",
+      definition:
+        "JavaScript XML. Una extension de sintaxis para JavaScript que permite escribir codigo similar a HTML dentro de JavaScript. JSX se usa en React para describir como debe verse la UI y se compila a llamadas a funciones JavaScript normales.",
+      example: "JSX lets you write the button element directly in the component file instead of using createElement calls.",
+    },
+  },
+  {
+    slug: "react",
+    category: "frontend",
+    related: ["jsx", "component", "state", "props", "rendering"],
+    en: {
+      word: "React",
+      definition:
+        "A JavaScript library for building user interfaces. React uses components, a virtual DOM, and a declarative model where you describe what the UI should look like and React updates the real DOM efficiently.",
+      example: "Build the form as a React component so it can be reused across the application.",
+    },
+    es: {
+      word: "React",
+      definition:
+        "Una libreria de JavaScript para construir interfaces de usuario. React usa componentes, un DOM virtual y un modelo declarativo donde describes como debe verse la UI y React actualiza el DOM real de forma eficiente.",
+      example: "Build the form as a React component so it can be reused across the application.",
+    },
+  },
+  {
+    slug: "component",
+    category: "frontend",
+    related: ["react", "props", "state", "rendering", "jsx"],
+    en: {
+      word: "component",
+      definition:
+        "A self-contained, reusable piece of UI that combines structure (HTML), style (CSS), and behavior (JavaScript). Components receive data through props and manage their own state. They are the building blocks of modern frontend frameworks.",
+      example: "Create a Button component that accepts a label and an onClick prop.",
+    },
+    es: {
+      word: "component",
+      definition:
+        "Una pieza de UI autocontenida y reutilizable que combina estructura (HTML), estilo (CSS) y comportamiento (JavaScript). Los componentes reciben datos a traves de props y gestionan su propio estado. Son los bloques de construccion de los frameworks frontend modernos.",
+      example: "Create a Button component that accepts a label and an onClick prop.",
+    },
+  },
+  {
+    slug: "props",
+    category: "frontend",
+    related: ["component", "state", "react", "jsx", "rendering"],
+    en: {
+      word: "props",
+      definition:
+        "Short for 'properties'. The inputs passed to a React component from its parent. Props are read-only inside the component and allow parent components to configure or pass data to children.",
+      example: "Pass the user's name as a prop to the ProfileCard component.",
+    },
+    es: {
+      word: "props",
+      definition:
+        "Abreviacion de 'properties' (propiedades). Las entradas que se pasan a un componente React desde su padre. Las props son de solo lectura dentro del componente y permiten que los componentes padre configuren o pasen datos a los hijos.",
+      example: "Pass the user's name as a prop to the ProfileCard component.",
+    },
+  },
+  {
+    slug: "state",
+    category: "frontend",
+    related: ["component", "props", "react", "rendering", "hook"],
+    en: {
+      word: "state",
+      definition:
+        "Data managed inside a component that can change over time. When state changes, React re-renders the component. State is private to the component unless it is lifted up or shared through context.",
+      example: "Use state to track whether the dropdown menu is open or closed.",
+    },
+    es: {
+      word: "state",
+      definition:
+        "Datos gestionados dentro de un componente que pueden cambiar con el tiempo. Cuando el estado cambia, React vuelve a renderizar el componente. El estado es privado del componente a menos que se eleve o se comparta a traves del contexto.",
+      example: "Use state to track whether the dropdown menu is open or closed.",
+    },
+  },
+  {
+    slug: "rendering",
+    category: "frontend",
+    related: ["component", "dom", "hydration", "react", "state"],
+    en: {
+      word: "rendering",
+      definition:
+        "The process of generating HTML or updating the DOM from a component. Client-side rendering runs in the browser. Server-side rendering generates HTML on the server. Both approaches have trade-offs in performance and SEO.",
+      example: "Server-side rendering improves initial load time by sending HTML directly to the browser.",
+    },
+    es: {
+      word: "rendering",
+      definition:
+        "El proceso de generar HTML o actualizar el DOM a partir de un componente. El renderizado del lado del cliente se ejecuta en el navegador. El renderizado del lado del servidor genera HTML en el servidor. Ambos enfoques tienen compromisos en rendimiento y SEO.",
+      example: "Server-side rendering improves initial load time by sending HTML directly to the browser.",
+    },
+  },
+  {
+    slug: "hydration",
+    category: "frontend",
+    related: ["rendering", "dom", "react", "component", "state"],
+    en: {
+      word: "hydration",
+      definition:
+        "The process where a JavaScript framework takes over a server-rendered HTML page and makes it interactive by attaching event listeners and initializing state. Hydration bridges server-side rendering and client-side interactivity.",
+      example: "Hydration errors occur when the server-rendered HTML does not match what React expects to render.",
+    },
+    es: {
+      word: "hydration",
+      definition:
+        "El proceso en el que un framework de JavaScript toma el control de una pagina HTML renderizada en el servidor y la hace interactiva adjuntando listeners de eventos e inicializando el estado. La hidratacion une el renderizado del lado del servidor con la interactividad del lado del cliente.",
+      example: "Hydration errors occur when the server-rendered HTML does not match what React expects to render.",
+    },
+  },
+
+  // ── backend ───────────────────────────────────────────────────────────────
+  {
+    slug: "controller",
+    category: "backend",
+    related: ["endpoint", "route", "middleware", "service", "api"],
+    en: {
+      word: "controller",
+      definition:
+        "A class or module responsible for handling incoming requests, calling the appropriate service or business logic, and returning a response. Controllers sit between the routing layer and the service layer.",
+      example: "The UserController handles all requests to /api/users and delegates to the UserService.",
+    },
+    es: {
+      word: "controller",
+      definition:
+        "Una clase o modulo responsable de manejar las solicitudes entrantes, llamar al servicio o logica de negocio apropiada y devolver una respuesta. Los controllers se situan entre la capa de enrutamiento y la capa de servicios.",
+      example: "The UserController handles all requests to /api/users and delegates to the UserService.",
+    },
+  },
+  {
+    slug: "endpoint",
+    category: "backend",
+    related: ["route", "api", "controller", "rest", "http"],
+    en: {
+      word: "endpoint",
+      definition:
+        "A specific URL in an API that accepts requests and returns responses. Each endpoint typically corresponds to one resource or action. For example, POST /api/users is an endpoint to create a user.",
+      example: "Add a new endpoint to expose the report-generation feature to the frontend.",
+    },
+    es: {
+      word: "endpoint",
+      definition:
+        "Una URL especifica en una API que acepta solicitudes y devuelve respuestas. Cada endpoint corresponde tipicamente a un recurso o accion. Por ejemplo, POST /api/users es un endpoint para crear un usuario.",
+      example: "Add a new endpoint to expose the report-generation feature to the frontend.",
+    },
+  },
+  {
+    slug: "serializer",
+    category: "backend",
+    related: ["schema", "api", "json", "validation", "controller"],
+    en: {
+      word: "serializer",
+      definition:
+        "A component that converts data between internal representations (like database objects) and formats suitable for transmission (like JSON). Serializers also control which fields are exposed in API responses.",
+      example: "The serializer strips the password hash before sending the user object to the client.",
+    },
+    es: {
+      word: "serializer",
+      definition:
+        "Un componente que convierte datos entre representaciones internas (como objetos de base de datos) y formatos aptos para la transmision (como JSON). Los serializers tambien controlan que campos se exponen en las respuestas de la API.",
+      example: "The serializer strips the password hash before sending the user object to the client.",
+    },
+  },
+  {
+    slug: "validation",
+    category: "backend",
+    related: ["serializer", "schema", "endpoint", "error", "middleware"],
+    en: {
+      word: "validation",
+      definition:
+        "The process of checking that input data meets the expected format, type, and constraints before processing it. Validation should happen at the system boundary (API layer) to reject bad data early.",
+      example: "Add validation to ensure the email field is a valid address before saving to the database.",
+    },
+    es: {
+      word: "validation",
+      definition:
+        "El proceso de verificar que los datos de entrada cumplen el formato, tipo y restricciones esperados antes de procesarlos. La validacion debe ocurrir en el limite del sistema (capa de API) para rechazar datos incorrectos temprano.",
+      example: "Add validation to ensure the email field is a valid address before saving to the database.",
+    },
+  },
+
+  // ── cloud ─────────────────────────────────────────────────────────────────
+  {
+    slug: "aws",
+    category: "cloud",
+    related: ["azure", "gcp", "serverless", "lambda", "bucket"],
+    en: {
+      word: "AWS",
+      definition:
+        "Amazon Web Services. The most widely used cloud platform, offering over 200 services including compute (EC2), storage (S3), databases (RDS), and serverless functions (Lambda).",
+      example: "The application is deployed on AWS using ECS for containers and RDS for the database.",
+    },
+    es: {
+      word: "AWS",
+      definition:
+        "Amazon Web Services. La plataforma cloud mas ampliamente utilizada, que ofrece mas de 200 servicios incluyendo computo (EC2), almacenamiento (S3), bases de datos (RDS) y funciones serverless (Lambda).",
+      example: "The application is deployed on AWS using ECS for containers and RDS for the database.",
+    },
+  },
+  {
+    slug: "azure",
+    category: "cloud",
+    related: ["aws", "gcp", "serverless", "instance", "region"],
+    en: {
+      word: "Azure",
+      definition:
+        "Microsoft Azure. Microsoft's cloud computing platform, offering services for compute, analytics, storage, and networking. Azure is popular in enterprise environments, especially those already using Microsoft products.",
+      example: "The team uses Azure DevOps for CI/CD and Azure Blob Storage for file uploads.",
+    },
+    es: {
+      word: "Azure",
+      definition:
+        "Microsoft Azure. La plataforma de computacion en la nube de Microsoft, que ofrece servicios de computo, analitica, almacenamiento y redes. Azure es popular en entornos empresariales, especialmente los que ya usan productos de Microsoft.",
+      example: "The team uses Azure DevOps for CI/CD and Azure Blob Storage for file uploads.",
+    },
+  },
+  {
+    slug: "gcp",
+    category: "cloud",
+    related: ["aws", "azure", "serverless", "instance", "region"],
+    en: {
+      word: "GCP",
+      definition:
+        "Google Cloud Platform. Google's cloud computing services, including compute (Compute Engine), storage (Cloud Storage), databases (Cloud SQL), and machine learning tools. Known for its data analytics and Kubernetes capabilities.",
+      example: "The data pipeline runs on GCP using BigQuery for analytics and Cloud Functions for event processing.",
+    },
+    es: {
+      word: "GCP",
+      definition:
+        "Google Cloud Platform. Los servicios de computacion en la nube de Google, incluyendo computo (Compute Engine), almacenamiento (Cloud Storage), bases de datos (Cloud SQL) y herramientas de machine learning. Conocido por sus capacidades de analitica de datos y Kubernetes.",
+      example: "The data pipeline runs on GCP using BigQuery for analytics and Cloud Functions for event processing.",
+    },
+  },
+  {
+    slug: "bucket",
+    category: "cloud",
+    related: ["aws", "gcp", "azure", "registry", "serverless"],
+    en: {
+      word: "bucket",
+      definition:
+        "A storage container in cloud platforms (like AWS S3 or Google Cloud Storage) for storing files, images, and other objects. Buckets are scalable, durable, and accessible via HTTP.",
+      example: "Upload user profile images to the S3 bucket and store the URL in the database.",
+    },
+    es: {
+      word: "bucket",
+      definition:
+        "Un contenedor de almacenamiento en plataformas cloud (como AWS S3 o Google Cloud Storage) para almacenar archivos, imagenes y otros objetos. Los buckets son escalables, duraderos y accesibles via HTTP.",
+      example: "Upload user profile images to the S3 bucket and store the URL in the database.",
+    },
+  },
+  {
+    slug: "instance",
+    category: "cloud",
+    related: ["virtual-machine", "server", "aws", "scaling", "pod"],
+    en: {
+      word: "instance",
+      definition:
+        "A running virtual machine or compute resource in a cloud environment. You can spin up or terminate instances on demand and pay only for what you use. Also used in OOP to mean a specific object created from a class.",
+      example: "Add a second instance to handle the increased traffic during peak hours.",
+    },
+    es: {
+      word: "instance",
+      definition:
+        "Una maquina virtual o recurso de computo en ejecucion en un entorno cloud. Puedes iniciar o terminar instancias a demanda y pagar solo por lo que usas. Tambien se usa en POO para referirse a un objeto especifico creado a partir de una clase.",
+      example: "Add a second instance to handle the increased traffic during peak hours.",
+    },
+  },
+  {
+    slug: "lambda",
+    category: "cloud",
+    related: ["serverless", "aws", "function", "ci-cd", "scaling"],
+    en: {
+      word: "Lambda",
+      definition:
+        "AWS Lambda is a serverless compute service that runs code in response to events without provisioning or managing servers. You pay only when the function runs. Also used generically for serverless functions across cloud providers.",
+      example: "Use a Lambda to resize images automatically when they are uploaded to S3.",
+    },
+    es: {
+      word: "Lambda",
+      definition:
+        "AWS Lambda es un servicio de computo serverless que ejecuta codigo en respuesta a eventos sin aprovisionar ni gestionar servidores. Solo pagas cuando la funcion se ejecuta. Tambien se usa de forma generica para funciones serverless en diferentes proveedores cloud.",
+      example: "Use a Lambda to resize images automatically when they are uploaded to S3.",
+    },
+  },
+  {
+    slug: "region",
+    category: "cloud",
+    related: ["aws", "azure", "gcp", "instance", "latency"],
+    en: {
+      word: "region",
+      definition:
+        "A geographic area where a cloud provider operates data centers. Choosing the right region reduces latency for your users and helps meet data residency requirements. Examples: us-east-1 (AWS), westeurope (Azure).",
+      example: "Deploy to the eu-west-1 region to keep European user data within the EU.",
+    },
+    es: {
+      word: "region",
+      definition:
+        "Un area geografica donde un proveedor cloud opera centros de datos. Elegir la region correcta reduce la latencia para tus usuarios y ayuda a cumplir los requisitos de residencia de datos. Ejemplos: us-east-1 (AWS), westeurope (Azure).",
+      example: "Deploy to the eu-west-1 region to keep European user data within the EU.",
+    },
+  },
+  {
+    slug: "serverless",
+    category: "cloud",
+    related: ["lambda", "aws", "gcp", "azure", "scaling"],
+    en: {
+      word: "serverless",
+      definition:
+        "A cloud execution model where the provider manages the infrastructure automatically. You write functions that run in response to events, without managing servers, scaling, or provisioning. You pay only for execution time.",
+      example: "The image processing job is serverless: it triggers on file upload and scales automatically.",
+    },
+    es: {
+      word: "serverless",
+      definition:
+        "Un modelo de ejecucion en la nube donde el proveedor gestiona la infraestructura automaticamente. Escribes funciones que se ejecutan en respuesta a eventos, sin gestionar servidores, escalado ni aprovisionamiento. Solo pagas por el tiempo de ejecucion.",
+      example: "The image processing job is serverless: it triggers on file upload and scales automatically.",
+    },
+  },
+
+  // ── agile ─────────────────────────────────────────────────────────────────
+  {
+    slug: "backlog",
+    category: "agile",
+    related: ["sprint", "ticket", "story", "task", "milestone"],
+    en: {
+      word: "backlog",
+      definition:
+        "An ordered list of work items (features, bugs, tasks) that a team plans to work on. The product backlog contains everything; the sprint backlog contains only the items chosen for the current sprint.",
+      example: "Prioritize the backlog before the sprint planning meeting.",
+    },
+    es: {
+      word: "backlog",
+      definition:
+        "Una lista ordenada de elementos de trabajo (funcionalidades, bugs, tareas) que un equipo planea abordar. El backlog del producto contiene todo; el backlog del sprint contiene solo los elementos elegidos para el sprint actual.",
+      example: "Prioritize the backlog before the sprint planning meeting.",
+    },
+  },
+  {
+    slug: "blocker",
+    category: "agile",
+    related: ["standup", "issue", "ticket", "sprint", "task"],
+    en: {
+      word: "blocker",
+      definition:
+        "An obstacle that prevents a developer or team from making progress on a task. Blockers are raised in standups and must be resolved before the dependent work can continue.",
+      example: "I have a blocker: I need access to the staging database before I can test this.",
+    },
+    es: {
+      word: "blocker",
+      definition:
+        "Un obstaculo que impide a un desarrollador o equipo avanzar en una tarea. Los blockers se mencionan en los standups y deben resolverse antes de que el trabajo dependiente pueda continuar.",
+      example: "I have a blocker: I need access to the staging database before I can test this.",
+    },
+  },
+  {
+    slug: "deadline",
+    category: "agile",
+    related: ["milestone", "sprint", "estimate", "requirement", "stakeholder"],
+    en: {
+      word: "deadline",
+      definition:
+        "The date by which a task, feature, or project must be completed. Missing a deadline often has business or contractual consequences. Clear deadlines help teams prioritize and plan.",
+      example: "The deadline for this feature is the end of the month because of the product launch.",
+    },
+    es: {
+      word: "deadline",
+      definition:
+        "La fecha limite en que una tarea, funcionalidad o proyecto debe completarse. Incumplir un deadline a menudo tiene consecuencias comerciales o contractuales. Los deadlines claros ayudan a los equipos a priorizar y planificar.",
+      example: "The deadline for this feature is the end of the month because of the product launch.",
+    },
+  },
+  {
+    slug: "estimate",
+    category: "agile",
+    related: ["story-points", "sprint", "task", "backlog", "deadline"],
+    wordForms: [
+      {
+        form: "estimate",
+        partOfSpeech: "noun",
+        en: "An approximate calculation of how long a task will take",
+        es: "Un calculo aproximado de cuanto tiempo tomara una tarea",
+        example: "My estimate for this ticket is three days.",
+      },
+      {
+        form: "estimate",
+        partOfSpeech: "verb (infinitive)",
+        en: "To calculate approximately how long something will take",
+        es: "Calcular aproximadamente cuanto tiempo tomara algo",
+        example: "Estimate the task before adding it to the sprint.",
+      },
+      {
+        form: "estimated",
+        partOfSpeech: "past tense",
+        en: "Already given an approximate time or size",
+        es: "Ya dado un tiempo o tamano aproximado",
+        example: "This task was estimated at two story points.",
+      },
+      {
+        form: "estimating",
+        partOfSpeech: "gerund",
+        en: "The act of calculating an approximate time or size for work",
+        es: "El acto de calcular un tiempo o tamano aproximado para el trabajo",
+        example: "Estimating accurately improves sprint planning.",
+      },
+    ],
+    en: {
+      word: "estimate",
+      definition:
+        "An approximate calculation of how much time or effort a task will require. Estimates are used in sprint planning to decide how much work can fit into a sprint. They are predictions, not commitments.",
+      example: "Give a rough estimate so the team can decide whether to include this in the current sprint.",
+    },
+    es: {
+      word: "estimate",
+      definition:
+        "Un calculo aproximado de cuanto tiempo o esfuerzo requerira una tarea. Los estimates se usan en la planificacion del sprint para decidir cuanto trabajo cabe en un sprint. Son predicciones, no compromisos.",
+      example: "Give a rough estimate so the team can decide whether to include this in the current sprint.",
+    },
+  },
+  {
+    slug: "feature",
+    category: "agile",
+    related: ["story", "ticket", "backlog", "requirement", "sprint"],
+    en: {
+      word: "feature",
+      definition:
+        "A distinct piece of functionality that provides value to users. Features are typically broken down into stories and tasks for implementation. A feature is larger than a task but smaller than an epic.",
+      example: "The search feature is scheduled for the next sprint.",
+    },
+    es: {
+      word: "feature",
+      definition:
+        "Una pieza distinta de funcionalidad que proporciona valor a los usuarios. Las features tipicamente se desglosan en historias y tareas para su implementacion. Una feature es mas grande que una tarea pero mas pequena que una epica.",
+      example: "The search feature is scheduled for the next sprint.",
+    },
+  },
+  {
+    slug: "issue",
+    category: "agile",
+    related: ["ticket", "bug", "task", "backlog", "sprint"],
+    en: {
+      word: "issue",
+      definition:
+        "A trackable unit of work in a project management tool (GitHub Issues, Jira, Linear). Issues can represent bugs, features, tasks, or questions. Each issue has a title, description, status, and assignee.",
+      example: "Open an issue to track the bug so it does not get lost.",
+    },
+    es: {
+      word: "issue",
+      definition:
+        "Una unidad de trabajo rastreable en una herramienta de gestion de proyectos (GitHub Issues, Jira, Linear). Los issues pueden representar bugs, features, tareas o preguntas. Cada issue tiene un titulo, descripcion, estado y asignado.",
+      example: "Open an issue to track the bug so it does not get lost.",
+    },
+  },
+  {
+    slug: "milestone",
+    category: "agile",
+    related: ["deadline", "sprint", "feature", "release", "backlog"],
+    en: {
+      word: "milestone",
+      definition:
+        "A significant point or goal in a project timeline. Milestones mark the completion of a phase, a release, or a major feature. They help teams measure progress toward larger goals.",
+      example: "The v1.0 release is the first milestone for this project.",
+    },
+    es: {
+      word: "milestone",
+      definition:
+        "Un punto u objetivo significativo en el cronograma de un proyecto. Los milestones marcan la finalizacion de una fase, un lanzamiento o una funcionalidad importante. Ayudan a los equipos a medir el progreso hacia objetivos mayores.",
+      example: "The v1.0 release is the first milestone for this project.",
+    },
+  },
+  {
+    slug: "requirement",
+    category: "agile",
+    related: ["feature", "story", "specification", "backlog", "stakeholder"],
+    en: {
+      word: "requirement",
+      definition:
+        "A description of what a system or feature must do. Requirements are gathered from stakeholders and written into specifications, user stories, or acceptance criteria.",
+      example: "The requirement is that users must be able to log in with Google OAuth.",
+    },
+    es: {
+      word: "requirement",
+      definition:
+        "Una descripcion de lo que un sistema o funcionalidad debe hacer. Los requisitos se recopilan de los stakeholders y se escriben en especificaciones, historias de usuario o criterios de aceptacion.",
+      example: "The requirement is that users must be able to log in with Google OAuth.",
+    },
+  },
+  {
+    slug: "sprint",
+    category: "agile",
+    related: ["backlog", "standup", "story-points", "ticket", "milestone"],
+    en: {
+      word: "sprint",
+      definition:
+        "A fixed time period (usually 1-4 weeks) during which a Scrum team works on a defined set of items from the backlog. At the end of each sprint, the team reviews what was completed and plans the next sprint.",
+      example: "We will add this feature to the next sprint since we cannot finish it this week.",
+    },
+    es: {
+      word: "sprint",
+      definition:
+        "Un periodo de tiempo fijo (generalmente 1-4 semanas) durante el cual un equipo Scrum trabaja en un conjunto definido de elementos del backlog. Al final de cada sprint, el equipo revisa lo que se completo y planifica el siguiente sprint.",
+      example: "We will add this feature to the next sprint since we cannot finish it this week.",
+    },
+  },
+  {
+    slug: "standup",
+    category: "agile",
+    related: ["sprint", "blocker", "task", "team", "agile"],
+    en: {
+      word: "standup",
+      definition:
+        "A short daily meeting (usually 15 minutes) where each team member shares what they did yesterday, what they plan to do today, and any blockers they have. Standups keep teams aligned without long meetings.",
+      example: "Mention the blocker in the standup so the team can help you unblock it.",
+    },
+    es: {
+      word: "standup",
+      definition:
+        "Una reunion diaria corta (generalmente 15 minutos) donde cada miembro del equipo comparte lo que hizo ayer, lo que planea hacer hoy y cualquier blocker que tenga. Los standups mantienen a los equipos alineados sin reuniones largas.",
+      example: "Mention the blocker in the standup so the team can help you unblock it.",
+    },
+  },
+  {
+    slug: "stakeholder",
+    category: "agile",
+    related: ["requirement", "feature", "milestone", "deadline", "feedback"],
+    en: {
+      word: "stakeholder",
+      definition:
+        "Anyone with an interest in or influence over a project: product managers, clients, executives, and end users. Stakeholders provide requirements, give feedback, and approve deliverables.",
+      example: "Get stakeholder sign-off on the design before starting development.",
+    },
+    es: {
+      word: "stakeholder",
+      definition:
+        "Cualquier persona con interes o influencia en un proyecto: product managers, clientes, directivos y usuarios finales. Los stakeholders proporcionan requisitos, dan retroalimentacion y aprueban entregables.",
+      example: "Get stakeholder sign-off on the design before starting development.",
+    },
+  },
+  {
+    slug: "story",
+    category: "agile",
+    related: ["backlog", "sprint", "story-points", "feature", "task"],
+    en: {
+      word: "story",
+      definition:
+        "Short for user story. A brief description of a feature from the perspective of the user. The typical format is: 'As a [user], I want [feature] so that [benefit]'. Stories define what to build without prescribing how.",
+      example: "Write a story for each user-facing feature so the team knows the acceptance criteria.",
+    },
+    es: {
+      word: "story",
+      definition:
+        "Abreviacion de 'user story' (historia de usuario). Una descripcion breve de una funcionalidad desde la perspectiva del usuario. El formato tipico es: 'Como [usuario], quiero [funcionalidad] para que [beneficio]'. Las historias definen que construir sin prescribir como.",
+      example: "Write a story for each user-facing feature so the team knows the acceptance criteria.",
+    },
+  },
+  {
+    slug: "story-points",
+    category: "agile",
+    related: ["estimate", "sprint", "story", "backlog", "task"],
+    en: {
+      word: "story points",
+      definition:
+        "A unit for estimating the relative effort or complexity of a story or task. Story points are relative: a task worth 3 points is roughly three times the effort of a 1-point task. They are not hours.",
+      example: "This story is worth 5 story points because it requires changes across three services.",
+    },
+    es: {
+      word: "story points",
+      definition:
+        "Una unidad para estimar el esfuerzo o complejidad relativos de una historia o tarea. Los story points son relativos: una tarea de 3 puntos requiere aproximadamente el triple del esfuerzo de una tarea de 1 punto. No son horas.",
+      example: "This story is worth 5 story points because it requires changes across three services.",
+    },
+  },
+  {
+    slug: "task",
+    category: "agile",
+    related: ["story", "ticket", "sprint", "backlog", "estimate"],
+    en: {
+      word: "task",
+      definition:
+        "A concrete unit of work, smaller than a story, that a developer can complete in hours or a day. Stories are broken into tasks during sprint planning. A task has a clear definition of done.",
+      example: "Create a task for writing the unit tests for the new endpoint.",
+    },
+    es: {
+      word: "task",
+      definition:
+        "Una unidad concreta de trabajo, mas pequena que una historia, que un desarrollador puede completar en horas o un dia. Las historias se desglosan en tareas durante la planificacion del sprint. Una tarea tiene una definicion clara de completado.",
+      example: "Create a task for writing the unit tests for the new endpoint.",
+    },
+  },
+  {
+    slug: "ticket",
+    category: "agile",
+    related: ["issue", "task", "story", "backlog", "sprint"],
+    en: {
+      word: "ticket",
+      definition:
+        "A generic term for a trackable work item in a project management tool. Tickets can be bugs, tasks, stories, or features. The term comes from physical support tickets and is used interchangeably with 'issue' in many teams.",
+      example: "Link the pull request to the ticket so the team can trace the change.",
+    },
+    es: {
+      word: "ticket",
+      definition:
+        "Un termino generico para un elemento de trabajo rastreable en una herramienta de gestion de proyectos. Los tickets pueden ser bugs, tareas, historias o features. El termino proviene de los tickets de soporte fisicos y se usa indistintamente con 'issue' en muchos equipos.",
+      example: "Link the pull request to the ticket so the team can trace the change.",
+    },
+  },
+
+  // ── code-review ───────────────────────────────────────────────────────────
+  {
+    slug: "approve",
+    category: "code-review",
+    related: ["review", "reviewer", "feedback", "comment", "merge"],
+    wordForms: [
+      {
+        form: "approve",
+        partOfSpeech: "verb (infinitive)",
+        en: "To mark a pull request as ready to merge after reviewing it",
+        es: "Marcar un pull request como listo para fusionar despues de revisarlo",
+        example: "Approve the pull request once you are satisfied with the changes.",
+      },
+      {
+        form: "approved",
+        partOfSpeech: "past tense",
+        en: "Already marked as ready to merge",
+        es: "Ya marcado como listo para fusionar",
+        example: "The pull request was approved by two reviewers.",
+      },
+      {
+        form: "approving",
+        partOfSpeech: "gerund",
+        en: "The act of marking a pull request as ready to merge",
+        es: "El acto de marcar un pull request como listo para fusionar",
+        example: "Approving without reading the diff carefully is not a good practice.",
+      },
+    ],
+    en: {
+      word: "approve",
+      definition:
+        "To mark a pull request as reviewed and ready to merge. An approval signals that the reviewer has read the code, understands the changes, and believes they are correct and safe to merge.",
+      example: "Approve the pull request when you are confident the code is correct.",
+    },
+    es: {
+      word: "approve",
+      definition:
+        "Marcar un pull request como revisado y listo para fusionar. Una aprobacion indica que el revisor ha leido el codigo, entiende los cambios y cree que son correctos y seguros para fusionar.",
+      example: "Approve the pull request when you are confident the code is correct.",
+    },
+  },
+  {
+    slug: "comment",
+    category: "code-review",
+    related: ["review", "feedback", "nit", "suggestion", "approve"],
+    en: {
+      word: "comment",
+      definition:
+        "A note left on a pull request or specific line of code during code review. Comments can ask questions, point out issues, or suggest improvements. They are how reviewers communicate with the author.",
+      example: "Leave a comment explaining why this approach could cause a race condition.",
+    },
+    es: {
+      word: "comment",
+      definition:
+        "Una nota dejada en un pull request o linea especifica de codigo durante la revision de codigo. Los comentarios pueden hacer preguntas, senalar problemas o sugerir mejoras. Son la forma en que los revisores se comunican con el autor.",
+      example: "Leave a comment explaining why this approach could cause a race condition.",
+    },
+  },
+  {
+    slug: "feedback",
+    category: "code-review",
+    related: ["comment", "review", "suggestion", "nit", "approve"],
+    en: {
+      word: "feedback",
+      definition:
+        "Information given to the author of a pull request about what is good, what needs to change, and why. Good feedback is specific, constructive, and focused on the code rather than the person.",
+      example: "The feedback was helpful: the reviewer explained why the current approach is fragile.",
+    },
+    es: {
+      word: "feedback",
+      definition:
+        "Informacion dada al autor de un pull request sobre lo que esta bien, lo que necesita cambiar y por que. El buen feedback es especifico, constructivo y centrado en el codigo, no en la persona.",
+      example: "The feedback was helpful: the reviewer explained why the current approach is fragile.",
+    },
+  },
+  {
+    slug: "nit",
+    category: "code-review",
+    related: ["comment", "suggestion", "feedback", "review", "reviewer"],
+    en: {
+      word: "nit",
+      definition:
+        "Short for 'nitpick'. A minor code review comment about style or small improvements that are not blocking. Prefixing a comment with 'nit:' signals that the author can take it or leave it.",
+      example: "Nit: rename this variable to something more descriptive.",
+    },
+    es: {
+      word: "nit",
+      definition:
+        "Abreviacion de 'nitpick' (ser muy minucioso). Un comentario menor de revision de codigo sobre estilo o pequenas mejoras que no son bloqueantes. Poner 'nit:' antes de un comentario indica que el autor puede tomarlo o dejarlo.",
+      example: "Nit: rename this variable to something more descriptive.",
+    },
+  },
+  {
+    slug: "request-changes",
+    category: "code-review",
+    related: ["review", "approve", "comment", "feedback", "reviewer"],
+    en: {
+      word: "request changes",
+      definition:
+        "A code review action that blocks a pull request from being merged until the author addresses the reviewer's comments. Requesting changes means the reviewer found issues that must be fixed before the code can be accepted.",
+      example: "I will request changes because the function is missing error handling.",
+    },
+    es: {
+      word: "request changes",
+      definition:
+        "Una accion de revision de codigo que bloquea la fusion de un pull request hasta que el autor responda a los comentarios del revisor. Solicitar cambios significa que el revisor encontro problemas que deben corregirse antes de que el codigo pueda aceptarse.",
+      example: "I will request changes because the function is missing error handling.",
+    },
+  },
+  {
+    slug: "reviewer",
+    category: "code-review",
+    related: ["review", "approve", "comment", "feedback", "request-changes"],
+    en: {
+      word: "reviewer",
+      definition:
+        "A developer who reads and evaluates a pull request. Reviewers check for bugs, performance issues, security vulnerabilities, and code quality. Being a good reviewer is as important as writing good code.",
+      example: "Assign a reviewer who is familiar with the authentication module.",
+    },
+    es: {
+      word: "reviewer",
+      definition:
+        "Un desarrollador que lee y evalua un pull request. Los revisores verifican bugs, problemas de rendimiento, vulnerabilidades de seguridad y calidad del codigo. Ser un buen revisor es tan importante como escribir buen codigo.",
+      example: "Assign a reviewer who is familiar with the authentication module.",
+    },
+  },
+  {
+    slug: "review",
+    category: "code-review",
+    related: ["approve", "comment", "feedback", "reviewer", "diff"],
+    wordForms: [
+      {
+        form: "review",
+        partOfSpeech: "noun",
+        en: "The process of reading and evaluating a pull request",
+        es: "El proceso de leer y evaluar un pull request",
+        example: "The code review caught a security issue before it went to production.",
+      },
+      {
+        form: "review",
+        partOfSpeech: "verb (infinitive)",
+        en: "To read and evaluate a pull request",
+        es: "Leer y evaluar un pull request",
+        example: "Can you review my pull request before I merge it?",
+      },
+      {
+        form: "reviewed",
+        partOfSpeech: "past tense",
+        en: "Already read and evaluated",
+        es: "Ya leido y evaluado",
+        example: "This pull request has been reviewed and approved.",
+      },
+      {
+        form: "reviewing",
+        partOfSpeech: "gerund",
+        en: "In the process of reading and evaluating a pull request",
+        es: "En proceso de leer y evaluar un pull request",
+        example: "I am reviewing the changes now and will leave comments shortly.",
+      },
+    ],
+    en: {
+      word: "review",
+      definition:
+        "The process of reading, analyzing, and giving feedback on a pull request. Code review improves code quality, spreads knowledge across the team, and catches bugs before they reach production.",
+      example: "Always request a review before merging to the main branch.",
+    },
+    es: {
+      word: "review",
+      definition:
+        "El proceso de leer, analizar y dar retroalimentacion sobre un pull request. La revision de codigo mejora la calidad del codigo, distribuye el conocimiento en el equipo y detecta bugs antes de que lleguen a produccion.",
+      example: "Always request a review before merging to the main branch.",
+    },
+  },
+  {
+    slug: "suggestion",
+    category: "code-review",
+    related: ["comment", "feedback", "nit", "review", "reviewer"],
+    en: {
+      word: "suggestion",
+      definition:
+        "A code review comment that proposes a specific change the author can apply. On GitHub, suggestions can be applied directly with a single click. Suggestions are collaborative, not prescriptive.",
+      example: "I left a suggestion to use map() instead of the manual for loop.",
+    },
+    es: {
+      word: "suggestion",
+      definition:
+        "Un comentario de revision de codigo que propone un cambio especifico que el autor puede aplicar. En GitHub, las sugerencias se pueden aplicar directamente con un solo clic. Las sugerencias son colaborativas, no prescriptivas.",
+      example: "I left a suggestion to use map() instead of the manual for loop.",
+    },
+  },
+
+  // ── docs ──────────────────────────────────────────────────────────────────
+  {
+    slug: "changelog",
+    category: "docs",
+    related: ["release", "commit-message", "tag", "readme", "specification"],
+    en: {
+      word: "changelog",
+      definition:
+        "A file that records notable changes for each version of a project. A good changelog lists new features, bug fixes, breaking changes, and deprecations so users know what changed between versions.",
+      example: "Update the changelog before cutting the release so users know what changed.",
+    },
+    es: {
+      word: "changelog",
+      definition:
+        "Un archivo que registra los cambios notables de cada version de un proyecto. Un buen changelog lista nuevas funcionalidades, correcciones de bugs, cambios que rompen compatibilidad y deprecaciones para que los usuarios sepan que cambio entre versiones.",
+      example: "Update the changelog before cutting the release so users know what changed.",
+    },
+  },
+  {
+    slug: "example",
+    category: "docs",
+    related: ["guide", "tutorial", "reference", "specification", "readme"],
+    en: {
+      word: "example",
+      definition:
+        "A concrete illustration of how to use code, an API, or a concept. Good examples are runnable, minimal, and focused on one thing. Examples are often the first thing developers look at in documentation.",
+      example: "Add an example showing how to call the API with authentication headers.",
+    },
+    es: {
+      word: "example",
+      definition:
+        "Una ilustracion concreta de como usar codigo, una API o un concepto. Los buenos ejemplos son ejecutables, minimos y enfocados en una sola cosa. Los ejemplos son a menudo lo primero que los desarrolladores buscan en la documentacion.",
+      example: "Add an example showing how to call the API with authentication headers.",
+    },
+  },
+  {
+    slug: "guide",
+    category: "docs",
+    related: ["tutorial", "reference", "example", "readme", "specification"],
+    en: {
+      word: "guide",
+      definition:
+        "A document that explains how to accomplish a specific goal, targeted at a reader who needs step-by-step instructions. Guides are task-oriented, unlike references which are information-oriented.",
+      example: "Write a guide for setting up the local development environment.",
+    },
+    es: {
+      word: "guide",
+      definition:
+        "Un documento que explica como lograr un objetivo especifico, dirigido a un lector que necesita instrucciones paso a paso. Los guides son orientados a tareas, a diferencia de las referencias que son orientadas a la informacion.",
+      example: "Write a guide for setting up the local development environment.",
+    },
+  },
+  {
+    slug: "readme",
+    category: "docs",
+    related: ["guide", "changelog", "reference", "specification", "example"],
+    en: {
+      word: "README",
+      definition:
+        "A file placed at the root of a repository that introduces the project. A good README explains what the project does, how to install and run it, and how to contribute. It is the first file developers read.",
+      example: "Update the README with the new environment variables required for local setup.",
+    },
+    es: {
+      word: "README",
+      definition:
+        "Un archivo ubicado en la raiz de un repositorio que presenta el proyecto. Un buen README explica que hace el proyecto, como instalarlo y ejecutarlo y como contribuir. Es el primer archivo que leen los desarrolladores.",
+      example: "Update the README with the new environment variables required for local setup.",
+    },
+  },
+  {
+    slug: "reference",
+    category: "docs",
+    related: ["guide", "tutorial", "api", "specification", "readme"],
+    en: {
+      word: "reference",
+      definition:
+        "Documentation that lists all available functions, methods, parameters, and return values of a library or API. Reference docs are meant for lookup, not for learning. Developers consult them when they know what they need.",
+      example: "Check the API reference to find the exact parameter names for the search endpoint.",
+    },
+    es: {
+      word: "reference",
+      definition:
+        "Documentacion que lista todas las funciones, metodos, parametros y valores de retorno disponibles de una libreria o API. Los docs de referencia son para consulta, no para aprendizaje. Los desarrolladores los consultan cuando saben lo que necesitan.",
+      example: "Check the API reference to find the exact parameter names for the search endpoint.",
+    },
+  },
+  {
+    slug: "specification",
+    category: "docs",
+    related: ["requirement", "guide", "reference", "changelog", "schema"],
+    en: {
+      word: "specification",
+      definition:
+        "A detailed, formal description of how a system, feature, or protocol should behave. Specifications define inputs, outputs, constraints, and edge cases. API specifications (like OpenAPI) can generate documentation and client code automatically.",
+      example: "Write a specification for the new feature before starting implementation.",
+    },
+    es: {
+      word: "specification",
+      definition:
+        "Una descripcion detallada y formal de como debe comportarse un sistema, funcionalidad o protocolo. Las especificaciones definen entradas, salidas, restricciones y casos limite. Las especificaciones de API (como OpenAPI) pueden generar documentacion y codigo cliente automaticamente.",
+      example: "Write a specification for the new feature before starting implementation.",
+    },
+  },
+  {
+    slug: "tutorial",
+    category: "docs",
+    related: ["guide", "example", "reference", "readme", "specification"],
+    en: {
+      word: "tutorial",
+      definition:
+        "A learning-oriented document that walks a beginner through building something concrete from scratch. Tutorials prioritize getting things working quickly over explaining every detail.",
+      example: "Follow the tutorial to build a simple CRUD API with FastAPI from scratch.",
+    },
+    es: {
+      word: "tutorial",
+      definition:
+        "Un documento orientado al aprendizaje que guia a un principiante en la construccion de algo concreto desde cero. Los tutoriales priorizan hacer que las cosas funcionen rapidamente sobre explicar cada detalle.",
+      example: "Follow the tutorial to build a simple CRUD API with FastAPI from scratch.",
+    },
+  },
+
+  // ── performance ───────────────────────────────────────────────────────────
+  {
+    slug: "bottleneck",
+    category: "performance",
+    related: ["optimization", "profiler", "throughput", "latency", "scaling"],
+    en: {
+      word: "bottleneck",
+      definition:
+        "The part of a system that limits overall performance. A bottleneck is the slowest component in a pipeline: making other parts faster will not help until the bottleneck is addressed.",
+      example: "The profiler showed that the database query is the bottleneck; everything else is fast.",
+    },
+    es: {
+      word: "bottleneck",
+      definition:
+        "La parte de un sistema que limita el rendimiento general. Un cuello de botella es el componente mas lento en un pipeline: hacer otras partes mas rapidas no ayudara hasta que se aborde el cuello de botella.",
+      example: "The profiler showed that the database query is the bottleneck; everything else is fast.",
+    },
+  },
+  {
+    slug: "cpu",
+    category: "performance",
+    related: ["memory", "profiler", "bottleneck", "benchmark", "process"],
+    en: {
+      word: "CPU",
+      definition:
+        "Central Processing Unit. The main processor of a computer that executes program instructions. CPU-intensive tasks (like data processing or encryption) can slow down applications if not handled efficiently.",
+      example: "The CPU usage spikes to 100% during the report generation, blocking other requests.",
+    },
+    es: {
+      word: "CPU",
+      definition:
+        "Central Processing Unit (Unidad Central de Procesamiento). El procesador principal de una computadora que ejecuta instrucciones del programa. Las tareas intensivas en CPU (como el procesamiento de datos o el cifrado) pueden ralentizar las aplicaciones si no se gestionan eficientemente.",
+      example: "The CPU usage spikes to 100% during the report generation, blocking other requests.",
+    },
+  },
+  {
+    slug: "memory",
+    category: "performance",
+    related: ["heap", "cpu", "profiler", "bottleneck", "process"],
+    en: {
+      word: "memory",
+      definition:
+        "RAM (Random Access Memory) used by a running program to store data. Memory leaks occur when a program allocates memory but never frees it, causing memory usage to grow until the process crashes.",
+      example: "The memory usage grows steadily; there is probably a memory leak in the event listener setup.",
+    },
+    es: {
+      word: "memory",
+      definition:
+        "RAM (Random Access Memory) usada por un programa en ejecucion para almacenar datos. Las fugas de memoria ocurren cuando un programa asigna memoria pero nunca la libera, haciendo que el uso de memoria crezca hasta que el proceso falla.",
+      example: "The memory usage grows steadily; there is probably a memory leak in the event listener setup.",
+    },
+  },
+  {
+    slug: "optimization",
+    category: "performance",
+    related: ["bottleneck", "profiler", "benchmark", "throughput", "cache"],
+    en: {
+      word: "optimization",
+      definition:
+        "The process of making code, queries, or systems faster or more efficient. Always measure before optimizing: fix the actual bottleneck, not what you assume is slow.",
+      example: "The optimization reduced the query time from 2 seconds to 50 milliseconds.",
+    },
+    es: {
+      word: "optimization",
+      definition:
+        "El proceso de hacer que el codigo, las consultas o los sistemas sean mas rapidos o eficientes. Siempre mide antes de optimizar: corrige el cuello de botella real, no lo que asumes que es lento.",
+      example: "The optimization reduced the query time from 2 seconds to 50 milliseconds.",
+    },
+  },
+  {
+    slug: "throughput",
+    category: "performance",
+    related: ["latency", "bandwidth", "scaling", "bottleneck", "benchmark"],
+    en: {
+      word: "throughput",
+      definition:
+        "The amount of work a system can process in a given time period. For a web server, throughput is measured in requests per second. High throughput means the system can handle many operations quickly.",
+      example: "After the optimization, throughput increased from 100 to 800 requests per second.",
+    },
+    es: {
+      word: "throughput",
+      definition:
+        "La cantidad de trabajo que un sistema puede procesar en un periodo de tiempo determinado. Para un servidor web, el throughput se mide en solicitudes por segundo. Un throughput alto significa que el sistema puede manejar muchas operaciones rapidamente.",
+      example: "After the optimization, throughput increased from 100 to 800 requests per second.",
+    },
+  },
+  {
+    slug: "benchmark",
+    category: "performance",
+    related: ["optimization", "profiler", "throughput", "latency", "bottleneck"],
+    en: {
+      word: "benchmark",
+      definition:
+        "A test that measures the performance of code, a system, or a hardware configuration under specific conditions. Benchmarks provide a baseline so you can compare performance before and after an optimization.",
+      example: "Run the benchmark before and after the change to confirm the improvement is real.",
+    },
+    es: {
+      word: "benchmark",
+      definition:
+        "Un test que mide el rendimiento de codigo, un sistema o una configuracion de hardware bajo condiciones especificas. Los benchmarks proporcionan una linea base para comparar el rendimiento antes y despues de una optimizacion.",
+      example: "Run the benchmark before and after the change to confirm the improvement is real.",
+    },
+  },
+
+  // ── soft-skills ───────────────────────────────────────────────────────────
+  {
+    slug: "clarify",
+    category: "soft-skills",
+    related: ["explain", "verify", "suggest", "workaround", "feedback"],
+    wordForms: [
+      {
+        form: "clarify",
+        partOfSpeech: "verb (infinitive)",
+        en: "To make something easier to understand by explaining it more clearly",
+        es: "Hacer algo mas facil de entender explicandolo con mas claridad",
+        example: "Can you clarify what you mean by 'the feature should be faster'?",
+      },
+      {
+        form: "clarified",
+        partOfSpeech: "past tense",
+        en: "Already made clearer or easier to understand",
+        es: "Ya aclarado o hecho mas facil de entender",
+        example: "She clarified the requirements in the follow-up email.",
+      },
+      {
+        form: "clarifying",
+        partOfSpeech: "gerund",
+        en: "In the process of making something clearer",
+        es: "En proceso de aclarar algo",
+        example: "Clarifying ambiguous requirements early saves time later.",
+      },
+    ],
+    en: {
+      word: "clarify",
+      definition:
+        "To make something clearer or easier to understand by explaining it more precisely. In a technical context, clarifying requirements before coding prevents misunderstandings and rework.",
+      example: "Clarify the acceptance criteria before starting the implementation.",
+    },
+    es: {
+      word: "clarify",
+      definition:
+        "Hacer algo mas claro o facil de entender explicandolo con mas precision. En un contexto tecnico, aclarar los requisitos antes de codificar previene malentendidos y retrabajos.",
+      example: "Clarify the acceptance criteria before starting the implementation.",
+    },
+  },
+  {
+    slug: "explain",
+    category: "soft-skills",
+    related: ["clarify", "suggest", "report", "feedback", "guide"],
+    wordForms: [
+      {
+        form: "explain",
+        partOfSpeech: "verb (infinitive)",
+        en: "To describe something clearly so that another person can understand it",
+        es: "Describir algo con claridad para que otra persona pueda entenderlo",
+        example: "Explain the architecture to the new team member.",
+      },
+      {
+        form: "explained",
+        partOfSpeech: "past tense",
+        en: "Already described clearly",
+        es: "Ya descrito con claridad",
+        example: "I explained the issue in the pull request description.",
+      },
+      {
+        form: "explaining",
+        partOfSpeech: "gerund",
+        en: "In the process of describing something clearly",
+        es: "En proceso de describir algo con claridad",
+        example: "Explaining your reasoning in code reviews helps junior developers learn.",
+      },
+    ],
+    en: {
+      word: "explain",
+      definition:
+        "To describe something clearly so that another person can understand it. Developers explain their decisions in code comments, pull request descriptions, and design documents.",
+      example: "Explain why you chose this approach in the pull request description.",
+    },
+    es: {
+      word: "explain",
+      definition:
+        "Describir algo con claridad para que otra persona pueda entenderlo. Los desarrolladores explican sus decisiones en comentarios de codigo, descripciones de pull request y documentos de diseno.",
+      example: "Explain why you chose this approach in the pull request description.",
+    },
+  },
+  {
+    slug: "investigate",
+    category: "soft-skills",
+    related: ["debug", "reproduce", "root-cause", "report", "verify"],
+    wordForms: [
+      {
+        form: "investigate",
+        partOfSpeech: "verb (infinitive)",
+        en: "To examine a problem carefully to find its cause",
+        es: "Examinar un problema cuidadosamente para encontrar su causa",
+        example: "I will investigate why the tests are failing on the CI server.",
+      },
+      {
+        form: "investigated",
+        partOfSpeech: "past tense",
+        en: "Already examined carefully to find the cause",
+        es: "Ya examinado cuidadosamente para encontrar la causa",
+        example: "I investigated the outage and found it was caused by a memory leak.",
+      },
+      {
+        form: "investigating",
+        partOfSpeech: "gerund",
+        en: "In the process of examining a problem to find its cause",
+        es: "En proceso de examinar un problema para encontrar su causa",
+        example: "I am still investigating the intermittent failures.",
+      },
+    ],
+    en: {
+      word: "investigate",
+      definition:
+        "To examine a problem carefully and systematically to find its cause. Investigation involves reproducing the issue, gathering evidence from logs, and forming and testing hypotheses.",
+      example: "Investigate the production error before pushing a fix so you understand what actually went wrong.",
+    },
+    es: {
+      word: "investigate",
+      definition:
+        "Examinar un problema cuidadosa y sistematicamente para encontrar su causa. La investigacion implica reproducir el problema, recopilar evidencia de los logs y formar y probar hipotesis.",
+      example: "Investigate the production error before pushing a fix so you understand what actually went wrong.",
+    },
+  },
+  {
+    slug: "prioritize",
+    category: "soft-skills",
+    related: ["backlog", "deadline", "estimate", "stakeholder", "task"],
+    wordForms: [
+      {
+        form: "prioritize",
+        partOfSpeech: "verb (infinitive)",
+        en: "To rank tasks or issues by importance so the most critical are done first",
+        es: "Ordenar tareas o problemas por importancia para que los mas criticos se hagan primero",
+        example: "Prioritize the security bug over the new feature.",
+      },
+      {
+        form: "prioritized",
+        partOfSpeech: "past tense",
+        en: "Already ranked by importance",
+        es: "Ya ordenado por importancia",
+        example: "The backlog was prioritized in the planning meeting.",
+      },
+      {
+        form: "prioritizing",
+        partOfSpeech: "gerund",
+        en: "The act of ranking tasks by importance",
+        es: "El acto de ordenar tareas por importancia",
+        example: "Prioritizing is one of the most important skills in software development.",
+      },
+    ],
+    en: {
+      word: "prioritize",
+      definition:
+        "To rank tasks, bugs, or features by importance and urgency so the team works on the right things first. Good prioritization ensures that critical work is completed before the deadline.",
+      example: "Prioritize fixing the data loss bug over adding new features this sprint.",
+    },
+    es: {
+      word: "prioritize",
+      definition:
+        "Ordenar tareas, bugs o funcionalidades por importancia y urgencia para que el equipo trabaje primero en las cosas correctas. Una buena priorizacion asegura que el trabajo critico se complete antes del deadline.",
+      example: "Prioritize fixing the data loss bug over adding new features this sprint.",
+    },
+  },
+  {
+    slug: "report",
+    category: "soft-skills",
+    related: ["bug", "issue", "investigate", "standup", "feedback"],
+    wordForms: [
+      {
+        form: "report",
+        partOfSpeech: "noun",
+        en: "A document or message that describes a situation, problem, or findings",
+        es: "Un documento o mensaje que describe una situacion, problema o hallazgos",
+        example: "Write a report summarizing the root cause and the fix.",
+      },
+      {
+        form: "report",
+        partOfSpeech: "verb (infinitive)",
+        en: "To communicate a finding, problem, or status to someone",
+        es: "Comunicar un hallazgo, problema o estado a alguien",
+        example: "Report the bug immediately if you find it in production.",
+      },
+      {
+        form: "reported",
+        partOfSpeech: "past tense",
+        en: "Already communicated to the relevant person or system",
+        es: "Ya comunicado a la persona o sistema relevante",
+        example: "The bug was reported by a user and assigned to me.",
+      },
+      {
+        form: "reporting",
+        partOfSpeech: "gerund",
+        en: "The act of communicating findings or status",
+        es: "El acto de comunicar hallazgos o estado",
+        example: "Reporting progress regularly keeps the team aligned.",
+      },
+    ],
+    en: {
+      word: "report",
+      definition:
+        "To communicate a finding, bug, status update, or problem to the relevant person or system. Reporting a bug clearly (with steps to reproduce, expected behavior, and actual behavior) makes it much easier to fix.",
+      example: "Report the issue with a clear description and steps to reproduce.",
+    },
+    es: {
+      word: "report",
+      definition:
+        "Comunicar un hallazgo, bug, actualizacion de estado o problema a la persona o sistema relevante. Reportar un bug claramente (con pasos para reproducirlo, comportamiento esperado y comportamiento real) lo hace mucho mas facil de corregir.",
+      example: "Report the issue with a clear description and steps to reproduce.",
+    },
+  },
+  {
+    slug: "suggest",
+    category: "soft-skills",
+    related: ["feedback", "comment", "explain", "clarify", "workaround"],
+    wordForms: [
+      {
+        form: "suggest",
+        partOfSpeech: "verb (infinitive)",
+        en: "To propose an idea or solution without insisting on it",
+        es: "Proponer una idea o solucion sin insistir en ella",
+        example: "I would suggest using a cache here to avoid hitting the database on every request.",
+      },
+      {
+        form: "suggested",
+        partOfSpeech: "past tense",
+        en: "Already proposed an idea or solution",
+        es: "Ya propuesto una idea o solucion",
+        example: "She suggested a simpler approach that saved us two days of work.",
+      },
+      {
+        form: "suggesting",
+        partOfSpeech: "gerund",
+        en: "In the process of proposing an idea or solution",
+        es: "En proceso de proponer una idea o solucion",
+        example: "I am suggesting this approach, but there may be a better way.",
+      },
+    ],
+    en: {
+      word: "suggest",
+      definition:
+        "To propose an idea, approach, or solution in a collaborative way. Suggesting is softer than prescribing: it invites discussion rather than demanding a specific action.",
+      example: "I would suggest adding a retry mechanism to handle transient network errors.",
+    },
+    es: {
+      word: "suggest",
+      definition:
+        "Proponer una idea, enfoque o solucion de forma colaborativa. Sugerir es mas suave que prescribir: invita a la discusion en lugar de exigir una accion especifica.",
+      example: "I would suggest adding a retry mechanism to handle transient network errors.",
+    },
+  },
+  {
+    slug: "update",
+    category: "soft-skills",
+    related: ["report", "standup", "blocker", "feedback", "ticket"],
+    wordForms: [
+      {
+        form: "update",
+        partOfSpeech: "noun",
+        en: "A communication about current progress or status",
+        es: "Una comunicacion sobre el progreso o estado actual",
+        example: "Give the team an update on where the investigation stands.",
+      },
+      {
+        form: "update",
+        partOfSpeech: "verb (infinitive)",
+        en: "To inform someone about the current status or progress",
+        es: "Informar a alguien sobre el estado o progreso actual",
+        example: "Update the ticket when you find out the root cause.",
+      },
+      {
+        form: "updated",
+        partOfSpeech: "past tense",
+        en: "Already informed about the latest status",
+        es: "Ya informado sobre el estado mas reciente",
+        example: "I updated the issue with my findings.",
+      },
+      {
+        form: "updating",
+        partOfSpeech: "gerund",
+        en: "In the process of informing someone about the current status",
+        es: "En proceso de informar a alguien sobre el estado actual",
+        example: "Updating the ticket regularly keeps stakeholders informed.",
+      },
+    ],
+    en: {
+      word: "update",
+      definition:
+        "To inform someone or something about the current status, new findings, or progress. In software, updates can refer to communicating progress on a task or to applying new code or data to a system.",
+      example: "Update the ticket with your progress so the team knows where you are.",
+    },
+    es: {
+      word: "update",
+      definition:
+        "Informar a alguien o algo sobre el estado actual, nuevos hallazgos o progreso. En software, las actualizaciones pueden referirse a comunicar el progreso en una tarea o a aplicar nuevo codigo o datos a un sistema.",
+      example: "Update the ticket with your progress so the team knows where you are.",
+    },
+  },
+  {
+    slug: "verify",
+    category: "soft-skills",
+    related: ["validate", "test-case", "assertion", "reproduce", "fix"],
+    wordForms: [
+      {
+        form: "verify",
+        partOfSpeech: "verb (infinitive)",
+        en: "To confirm that something is correct or works as expected",
+        es: "Confirmar que algo es correcto o funciona como se espera",
+        example: "Verify that the fix works in the staging environment before deploying to production.",
+      },
+      {
+        form: "verified",
+        partOfSpeech: "past tense",
+        en: "Already confirmed to be correct or working",
+        es: "Ya confirmado como correcto o funcionando",
+        example: "The fix was verified by QA before the release.",
+      },
+      {
+        form: "verifying",
+        partOfSpeech: "gerund",
+        en: "In the process of confirming correctness",
+        es: "En proceso de confirmar la correccion",
+        example: "Verifying a fix in staging before production prevents regressions.",
+      },
+    ],
+    en: {
+      word: "verify",
+      definition:
+        "To confirm that something is correct, complete, or works as expected. In software development, verifying means testing a fix or feature to make sure it behaves as intended before shipping.",
+      example: "Verify the fix in staging before merging to make sure it resolves the issue.",
+    },
+    es: {
+      word: "verify",
+      definition:
+        "Confirmar que algo es correcto, completo o funciona como se espera. En el desarrollo de software, verificar significa probar una correccion o funcionalidad para asegurarse de que se comporta como se pretende antes de lanzarla.",
+      example: "Verify the fix in staging before merging to make sure it resolves the issue.",
+    },
+  },
+  {
+    slug: "workaround",
+    category: "soft-skills",
+    related: ["bug", "fix", "root-cause", "hotfix", "issue"],
+    en: {
+      word: "workaround",
+      definition:
+        "A temporary solution that bypasses a bug or limitation without fixing the underlying problem. Workarounds let users or teams keep working while the real fix is being developed.",
+      example: "As a workaround, users can clear their browser cache to avoid the login issue.",
+    },
+    es: {
+      word: "workaround",
+      definition:
+        "Una solucion temporal que evita un bug o limitacion sin corregir el problema subyacente. Los workarounds permiten a los usuarios o equipos seguir trabajando mientras se desarrolla la solucion real.",
+      example: "As a workaround, users can clear their browser cache to avoid the login issue.",
     },
   },
 

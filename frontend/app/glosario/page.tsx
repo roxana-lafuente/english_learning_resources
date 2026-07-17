@@ -28,6 +28,15 @@ const CATEGORY_ORDER: Category[] = [
   "oop",
   "cs",
   "general",
+  "testing",
+  "frontend",
+  "backend",
+  "cloud",
+  "agile",
+  "code-review",
+  "docs",
+  "performance",
+  "soft-skills",
 ];
 
 const CATEGORY_LABELS: Record<Category, string> = {
@@ -42,6 +51,15 @@ const CATEGORY_LABELS: Record<Category, string> = {
   oop: "Programación orientada a objetos",
   cs: "Ciencias de la computación",
   general: "General",
+  testing: "Testing",
+  frontend: "Frontend",
+  backend: "Backend",
+  cloud: "Cloud",
+  agile: "Agile y trabajo en equipo",
+  "code-review": "Code Reviews",
+  docs: "Documentacion",
+  performance: "Performance",
+  "soft-skills": "Comunicacion y soft skills",
 };
 
 export default function GlosarioPage() {
