@@ -40,12 +40,26 @@ export default function NotFound() {
               <p className="text-[17px] text-neutral-500 leading-relaxed mb-8">
                 The page may have moved or the link might be broken.
               </p>
-              <Link
-                href="/"
-                className="inline-block bg-[rgb(255,55,1)] text-white font-semibold text-[15px] px-6 py-3 rounded-xl hover:opacity-90 transition-opacity"
-              >
-                Go to home
-              </Link>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                <Link
+                  href="/"
+                  className="inline-block bg-[rgb(255,55,1)] text-white font-semibold text-[15px] px-6 py-3 rounded-xl hover:opacity-90 transition-opacity"
+                >
+                  Go to home
+                </Link>
+                <Link
+                  href="/english-for-developers-level-test"
+                  className="inline-block bg-white border border-[rgb(255,55,1)] text-[rgb(255,55,1)] font-semibold text-[15px] px-6 py-3 rounded-xl hover:bg-[rgb(255,239,234)] transition-colors"
+                >
+                  Take the level test
+                </Link>
+                <Link
+                  href="/practice"
+                  className="inline-block bg-white border border-neutral-300 text-neutral-700 font-semibold text-[15px] px-6 py-3 rounded-xl hover:bg-neutral-50 transition-colors"
+                >
+                  Practice for free
+                </Link>
+              </div>
             </div>
 
           </div>
