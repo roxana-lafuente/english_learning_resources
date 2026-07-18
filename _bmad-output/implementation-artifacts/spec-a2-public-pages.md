@@ -2,7 +2,7 @@
 title: 'A2 public pages with anonymous exercise cap'
 type: 'feature'
 created: '2026-07-17'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '408e44c07e9beb50a4ba08fcafe035b066db4362'
 context: []
 ---

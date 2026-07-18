@@ -422,6 +422,31 @@ class TestA1FreeAccess:
 
         assert resp.status_code == 403
 
+    def test_free_user_can_access_non_premium_a2_lessons(self, db: Session) -> None:
+        """After the A2 migration, A2 topics have is_premium=False; a FREE
+        user must get 200 on GET /api/v1/topics/{a2-slug}/lessons."""
+        from app.main import app
+
+        topic = Topic(
+            title="Daily Standup Free A2",
+            slug="daily-standup-free-a2",
+            order_index=99,
+            level=CEFRLevel.A2,
+            is_premium=False,
+        )
+        db.add(topic)
+        db.flush()
+        user = self._free_user(db, "free_a2_open@linguae.app")
+        self._override(db, user)
+
+        try:
+            with TestClient(app) as c:
+                resp = c.get(f"/api/v1/topics/{topic.slug}/lessons")
+        finally:
+            app.dependency_overrides.clear()
+
+        assert resp.status_code == 200
+
     def test_anonymous_user_can_access_a1_lessons_after_migration(
         self, client: TestClient, db: Session
     ) -> None:
