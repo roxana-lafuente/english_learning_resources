@@ -772,6 +772,27 @@ const en = {
     indexStart: "Start exercises",
     indexEmpty: "No topics available yet.",
   },
+  a2: {
+    signupBannerTitle:
+      "Sign up free to track your progress and unlock more levels",
+    signupBannerCta: "Create free account",
+    goToLessons: "Go to your lessons",
+    finishedTitle: "Session complete!",
+    finishedSubtitle: "Sign up to save your progress and keep going.",
+    finishedCta: "Create free account",
+    finishedChooseTopic: "Choose another topic",
+    loadingError: "Could not load exercises. Please try again.",
+    indexBadge: "Free A2 exercises",
+    indexHeadline: {
+      before: "A2 English for developers, ",
+      highlight: "no account needed",
+    },
+    indexBody:
+      "Try A2-level exercises organised by topic. Pick what matters to you and start practising right now.",
+    indexCta: "Sign up free to unlock more exercises",
+    indexStart: "Start exercises",
+    indexEmpty: "No topics available yet.",
+  },
   cookies: {
     dialogLabel: "Cookie preferences",
     title: "We use cookies",
@@ -1558,6 +1579,24 @@ const es: Translations = {
     indexHeadline: { before: "Inglés para developers, ", highlight: "sin cuenta" },
     indexBody:
       "Practica ejercicios de nivel A1 organizados por tema. Elige lo que más te interesa y empieza a practicar ahora.",
+    indexCta: "Regístrate gratis para desbloquear más ejercicios",
+    indexStart: "Empezar ejercicios",
+    indexEmpty: "No hay temas disponibles todavía.",
+  },
+  a2: {
+    signupBannerTitle:
+      "Regístrate gratis para seguir tu progreso y desbloquear más niveles",
+    signupBannerCta: "Crear cuenta gratis",
+    goToLessons: "Ir a tus lecciones",
+    finishedTitle: "Sesión completada",
+    finishedSubtitle: "Regístrate para guardar tu progreso y seguir adelante.",
+    finishedCta: "Crear cuenta gratis",
+    finishedChooseTopic: "Elegir otro tema",
+    loadingError: "No se pudieron cargar los ejercicios. Por favor, inténtalo de nuevo.",
+    indexBadge: "Ejercicios A2 gratuitos",
+    indexHeadline: { before: "Inglés A2 para developers, ", highlight: "sin cuenta" },
+    indexBody:
+      "Practica ejercicios de nivel A2 organizados por tema. Elige lo que más te interesa y empieza a practicar ahora.",
     indexCta: "Regístrate gratis para desbloquear más ejercicios",
     indexStart: "Empezar ejercicios",
     indexEmpty: "No hay temas disponibles todavía.",
