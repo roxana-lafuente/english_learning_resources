@@ -154,6 +154,60 @@ class TestListA1Topics:
 
 
 # ---------------------------------------------------------------------------
+# GET /api/v1/a1/topics/{topic_slug}/lessons/{lesson_slug}/exercises
+# ---------------------------------------------------------------------------
+
+
+class TestListA1LessonExercises:
+    def test_anonymous_capped_at_10(self, client: TestClient, db: Session) -> None:
+        topic = _make_topic(db, slug="a1-lesson-ex-cap", order_index=30)
+        lesson = _make_lesson(db, topic, slug="cap-lesson")
+        for i in range(15):
+            _make_exercise(db, lesson, question=f"Cap Q {i}?", order_index=float(i))
+        resp = client.get(
+            f"/api/v1/a1/topics/{topic.slug}/lessons/{lesson.slug}/exercises"
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert len(data["exercises"]) == 10
+        assert data["total"] == 10
+
+    def test_logged_in_sees_all_exercises(
+        self, authed_client: TestClient, db: Session
+    ) -> None:
+        topic = _make_topic(db, slug="a1-lesson-ex-authed", order_index=31)
+        lesson = _make_lesson(db, topic, slug="authed-lesson")
+        for i in range(15):
+            _make_exercise(db, lesson, question=f"Authed Q {i}?", order_index=float(i))
+        resp = authed_client.get(
+            f"/api/v1/a1/topics/{topic.slug}/lessons/{lesson.slug}/exercises"
+        )
+        assert resp.status_code == 200
+        assert len(resp.json()["exercises"]) == 15
+
+    def test_fewer_than_10_returns_all_for_anonymous(
+        self, client: TestClient, db: Session, a1_topic: Topic, a1_lesson: Lesson
+    ) -> None:
+        for i in range(5):
+            _make_exercise(
+                db, a1_lesson, question=f"Short Q {i}?", order_index=float(i)
+            )
+        resp = client.get(
+            f"/api/v1/a1/topics/{a1_topic.slug}/lessons/{a1_lesson.slug}/exercises"
+        )
+        assert resp.status_code == 200
+        assert len(resp.json()["exercises"]) == 5
+
+    def test_unknown_lesson_returns_404(
+        self, client: TestClient, a1_topic: Topic
+    ) -> None:
+        resp = client.get(
+            f"/api/v1/a1/topics/{a1_topic.slug}/lessons/no-such-lesson/exercises"
+        )
+        assert resp.status_code == 404
+
+
+# ---------------------------------------------------------------------------
 # GET /api/v1/a1/topics/{topic_slug}/exercises
 # ---------------------------------------------------------------------------
 
