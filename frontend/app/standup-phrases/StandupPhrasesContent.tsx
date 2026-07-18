@@ -840,8 +840,8 @@ export default function StandupPhrasesContent() {
 
           <PracticeLinksSection
             links={[
-              { level: "A1", topicTitle: "Daily Standup", href: "/a1/daily-standup" },
-              { level: "A2", topicTitle: "Daily Standup", href: "/a2/daily-standup" },
+              { level: "A1", topicTitle: "Daily Standup", href: "/a1/daily-standup/blockers" },
+              { level: "A2", topicTitle: "Daily Standup", href: "/a2/daily-standup/current-tasks" },
             ]}
           />
           <BlogCTA />

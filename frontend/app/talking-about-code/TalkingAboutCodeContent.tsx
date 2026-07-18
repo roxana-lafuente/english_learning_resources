@@ -421,8 +421,8 @@ export default function TalkingAboutCodeContent() {
           </div>
           <PracticeLinksSection
             links={[
-              { level: "A1", topicTitle: "Talking about Code", href: "/a1/talking-about-code" },
-              { level: "A2", topicTitle: "Talking about Code", href: "/a2/talking-about-code" },
+              { level: "A1", topicTitle: "Talking about Code", href: "/a1/talking-about-code/code-structure" },
+              { level: "A2", topicTitle: "Talking about Code", href: "/a2/talking-about-code/modifying-code" },
             ]}
           />
           <BlogCTA />

@@ -750,8 +750,8 @@ export default function OneOnOneEnInglesContent() {
 
           <PracticeLinksSection
             links={[
-              { level: "A1", topicTitle: "Talking about Your Work", href: "/a1/talking-about-your-work" },
-              { level: "A2", topicTitle: "Talking about Your Work", href: "/a2/talking-about-your-work" },
+              { level: "A1", topicTitle: "Talking about Your Work", href: "/a1/talking-about-your-work/developer-work" },
+              { level: "A2", topicTitle: "Talking about Your Work", href: "/a2/talking-about-your-work/current-project" },
             ]}
           />
           <BlogCTA />

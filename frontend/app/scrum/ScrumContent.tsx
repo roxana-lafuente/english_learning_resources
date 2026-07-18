@@ -476,12 +476,12 @@ export default function ScrumContent() {
           </div>
           <PracticeLinksSection
             links={[
-              { level: "A1", topicTitle: "Daily Standup", href: "/a1/daily-standup" },
-              { level: "A2", topicTitle: "Daily Standup", href: "/a2/daily-standup" },
-              { level: "A1", topicTitle: "Sprint Review", href: "/a1/sprint-review" },
-              { level: "A2", topicTitle: "Sprint Review", href: "/a2/sprint-review" },
-              { level: "A2", topicTitle: "Sprint Planning", href: "/a2/sprint-planning" },
-              { level: "A2", topicTitle: "Sprint Retrospective", href: "/a2/sprint-retrospective" },
+              { level: "A1", topicTitle: "Daily Standup", href: "/a1/daily-standup/blockers" },
+              { level: "A2", topicTitle: "Daily Standup", href: "/a2/daily-standup/current-tasks" },
+              { level: "A1", topicTitle: "Sprint Review", href: "/a1/sprint-review/the-demo" },
+              { level: "A2", topicTitle: "Sprint Review", href: "/a2/sprint-review/explaining-what-changed-and-why" },
+              { level: "A2", topicTitle: "Sprint Planning", href: "/a2/sprint-planning/estimating-stories" },
+              { level: "A2", topicTitle: "Sprint Retrospective", href: "/a2/sprint-retrospective/what-went-well" },
             ]}
           />
           <BlogCTA />
