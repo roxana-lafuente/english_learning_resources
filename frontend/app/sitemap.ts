@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { TERMS } from "@/app/glosario/terms";
+import { ERRORS } from "@/app/errores/errors";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -169,6 +170,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/ingles-tecnico-para-programadores", "monthly", 0.8],
     ["/glosario", "monthly", 0.8],
     ...TERMS.map((t): [string, "monthly", number] => [`/glosario/${t.slug}`, "monthly", 0.7]),
+    ["/errores", "monthly", 0.8],
+    ["/errors", "monthly", 0.8],
+    ...ERRORS.map((e): [string, "monthly", number] => [`/errores/${e.slug}`, "monthly", 0.7]),
+    ...ERRORS.map((e): [string, "monthly", number] => [`/errors/${e.slug}`, "monthly", 0.7]),
 
     // Practice hubs (TENSE_ORDER lives in app/practice/verb-tenses/data.ts;
     // keep this list in sync with it).
