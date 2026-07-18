@@ -142,8 +142,8 @@ def list_a2_topics(db: Session = Depends(get_db)) -> A2TopicListOut:
 def list_a2_topic_lessons(
     topic_slug: str, db: Session = Depends(get_db)
 ) -> A2LessonListOut:
-    topic = find_topic_by_slug(topic_slug, db)
-    if topic is None or topic.level != CEFRLevel.A2:
+    topic = find_topic_by_slug(topic_slug, db, level=CEFRLevel.A2)
+    if topic is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
         )
@@ -190,8 +190,8 @@ def list_a2_lesson_exercises(
     db: Session = Depends(get_db),
     current_user: Optional[User] = Depends(get_optional_user),
 ) -> ExerciseListOut:
-    topic = find_topic_by_slug(topic_slug, db)
-    if topic is None or topic.level != CEFRLevel.A2:
+    topic = find_topic_by_slug(topic_slug, db, level=CEFRLevel.A2)
+    if topic is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
         )
@@ -229,8 +229,8 @@ def list_a2_lesson_exercises(
 def list_a2_topic_exercises(
     topic_slug: str, db: Session = Depends(get_db)
 ) -> ExerciseListOut:
-    topic = find_topic_by_slug(topic_slug, db)
-    if topic is None or topic.level != CEFRLevel.A2:
+    topic = find_topic_by_slug(topic_slug, db, level=CEFRLevel.A2)
+    if topic is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Topic not found"
         )
