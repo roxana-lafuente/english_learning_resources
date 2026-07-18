@@ -2,6 +2,7 @@
 
 import BlogAuthor from "@/components/blog/BlogAuthor";
 import BlogCTA from "@/components/blog/BlogCTA";
+import PracticeLinksSection from "@/components/blog/PracticeLinksSection";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { useLang } from "@/lib/i18n";
@@ -747,6 +748,12 @@ export default function OneOnOneEnInglesContent() {
             </ul>
           </section>
 
+          <PracticeLinksSection
+            links={[
+              { level: "A1", topicTitle: "Talking about Your Work", href: "/a1/talking-about-your-work" },
+              { level: "A2", topicTitle: "Talking about Your Work", href: "/a2/talking-about-your-work" },
+            ]}
+          />
           <BlogCTA />
           <div className="mt-16">
             <BlogAuthor />

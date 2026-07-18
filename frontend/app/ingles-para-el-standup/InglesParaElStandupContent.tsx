@@ -2,6 +2,7 @@
 
 import BlogAuthor from "@/components/blog/BlogAuthor";
 import BlogCTA from "@/components/blog/BlogCTA";
+import PracticeLinksSection from "@/components/blog/PracticeLinksSection";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { useLang } from "@/lib/i18n";
@@ -912,6 +913,12 @@ export default function InglesParaElStandupContent() {
             </div>
           </div>
 
+          <PracticeLinksSection
+            links={[
+              { level: "A1", topicTitle: "Daily Standup", href: "/a1/daily-standup" },
+              { level: "A2", topicTitle: "Daily Standup", href: "/a2/daily-standup" },
+            ]}
+          />
           <BlogCTA />
           <BlogAuthor />
         </div>

@@ -307,6 +307,8 @@ const en = {
     ctaBody:
       "Lingua-e has interactive exercises built around real developer conversations: standups, code reviews, retrospectives, and more. Practice until it comes naturally.",
     ctaButton: "Try Lingua-e for free",
+    practiceTitle: "Practice this in exercises",
+    practiceSubtitle: "Try these free exercises to practise what you just read:",
     authorWrittenBy: "Written by",
     authorTitle: "Lingua-e's founder",
     authorBio:
@@ -1123,6 +1125,8 @@ const es: Translations = {
     ctaBody:
       "Lingua-e tiene ejercicios interactivos basados en conversaciones reales de developers: standups, code reviews, retrospectivas y más. Practica hasta que salga solo.",
     ctaButton: "Prueba Lingua-e gratis",
+    practiceTitle: "Practica esto en ejercicios",
+    practiceSubtitle: "Prueba estos ejercicios gratuitos para practicar lo que acabas de leer:",
     authorWrittenBy: "Escrito por",
     authorTitle: "Fundadora de Lingua-e",
     authorBio:

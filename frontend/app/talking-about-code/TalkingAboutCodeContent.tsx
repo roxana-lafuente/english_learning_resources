@@ -2,6 +2,7 @@
 
 import BlogAuthor from "@/components/blog/BlogAuthor";
 import BlogCTA from "@/components/blog/BlogCTA";
+import PracticeLinksSection from "@/components/blog/PracticeLinksSection";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { useLang } from "@/lib/i18n";
@@ -418,6 +419,12 @@ export default function TalkingAboutCodeContent() {
               </Link>
             </div>
           </div>
+          <PracticeLinksSection
+            links={[
+              { level: "A1", topicTitle: "Talking about Code", href: "/a1/talking-about-code" },
+              { level: "A2", topicTitle: "Talking about Code", href: "/a2/talking-about-code" },
+            ]}
+          />
           <BlogCTA />
           <BlogAuthor />
         </div>

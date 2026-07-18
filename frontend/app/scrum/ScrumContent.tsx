@@ -2,6 +2,7 @@
 
 import BlogAuthor from "@/components/blog/BlogAuthor";
 import BlogCTA from "@/components/blog/BlogCTA";
+import PracticeLinksSection from "@/components/blog/PracticeLinksSection";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { useLang } from "@/lib/i18n";
@@ -473,6 +474,16 @@ export default function ScrumContent() {
               </Link>
             </div>
           </div>
+          <PracticeLinksSection
+            links={[
+              { level: "A1", topicTitle: "Daily Standup", href: "/a1/daily-standup" },
+              { level: "A2", topicTitle: "Daily Standup", href: "/a2/daily-standup" },
+              { level: "A1", topicTitle: "Sprint Review", href: "/a1/sprint-review" },
+              { level: "A2", topicTitle: "Sprint Review", href: "/a2/sprint-review" },
+              { level: "A2", topicTitle: "Sprint Planning", href: "/a2/sprint-planning" },
+              { level: "A2", topicTitle: "Sprint Retrospective", href: "/a2/sprint-retrospective" },
+            ]}
+          />
           <BlogCTA />
           <BlogAuthor />
         </div>
