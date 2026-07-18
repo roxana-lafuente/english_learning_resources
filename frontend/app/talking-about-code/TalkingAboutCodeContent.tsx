@@ -2,6 +2,7 @@
 
 import BlogAuthor from "@/components/blog/BlogAuthor";
 import BlogCTA from "@/components/blog/BlogCTA";
+import GlosarioTermsSection from "@/components/blog/GlosarioTermsSection";
 import PracticeLinksSection from "@/components/blog/PracticeLinksSection";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -359,6 +360,8 @@ export default function TalkingAboutCodeContent() {
               ))}
             </div>
           </section>
+
+          <GlosarioTermsSection slugs={["refactor", "bug", "function"]} />
 
           {/* Section 3: Walkthrough phrases */}
           <section id={C.sections[2].id}>

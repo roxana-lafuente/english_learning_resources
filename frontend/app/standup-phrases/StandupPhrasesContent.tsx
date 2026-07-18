@@ -2,6 +2,7 @@
 
 import BlogAuthor from "@/components/blog/BlogAuthor";
 import BlogCTA from "@/components/blog/BlogCTA";
+import GlosarioTermsSection from "@/components/blog/GlosarioTermsSection";
 import PracticeLinksSection from "@/components/blog/PracticeLinksSection";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -823,6 +824,8 @@ export default function StandupPhrasesContent() {
               </div>
             </section>
           ))}
+
+          <GlosarioTermsSection slugs={["standup", "blocker", "ticket"]} />
 
           {/* See also */}
           <section className="mb-16">

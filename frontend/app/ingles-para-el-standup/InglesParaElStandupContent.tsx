@@ -2,6 +2,7 @@
 
 import BlogAuthor from "@/components/blog/BlogAuthor";
 import BlogCTA from "@/components/blog/BlogCTA";
+import GlosarioTermsSection from "@/components/blog/GlosarioTermsSection";
 import PracticeLinksSection from "@/components/blog/PracticeLinksSection";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -772,6 +773,8 @@ export default function InglesParaElStandupContent() {
             </div>
             <p className="mt-4 text-[15px] text-neutral-500 italic">{C.realStandupNote}</p>
           </section>
+
+          <GlosarioTermsSection slugs={["standup", "blocker", "backlog"]} />
 
           {/* Mistakes */}
           <section id="mistakes">
