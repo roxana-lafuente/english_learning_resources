@@ -20,8 +20,12 @@ export async function generateMetadata({
 
   const name = error.es.name;
   const title = `¿Qué significa ${name}? | Lingua-e`;
-  const descriptionEs = error.es.definition.split(". ")[0] + ".";
-  const descriptionEn = error.en.definition.split(". ")[0] + ".";
+  const descriptionEs = error.es.definition.includes(". ")
+    ? error.es.definition.split(". ")[0] + "."
+    : error.es.definition;
+  const descriptionEn = error.en.definition.includes(". ")
+    ? error.en.definition.split(". ")[0] + "."
+    : error.en.definition;
   const description = locale === "en" ? descriptionEn : descriptionEs;
 
   return {

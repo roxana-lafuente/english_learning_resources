@@ -65,11 +65,11 @@ print(user.get("email", "not provided"))`,
         "Un KeyError se lanza en Python cuando intentas acceder a una clave de un diccionario que no existe. Python no puede encontrar la clave que pediste, por lo que lanza este error en lugar de devolver un valor.",
       causes: [
         "Acceder a una clave que nunca fue agregada al diccionario.",
-        "Error tipografico en el nombre de la clave (por ejemplo: 'Email' en vez de 'email').",
+        "Error tipográfico en el nombre de la clave (por ejemplo: 'Email' en vez de 'email').",
         "La clave fue eliminada antes con del o .pop().",
         "Asumir que una clave existe sin verificarlo, por ejemplo al leer respuestas de APIs o datos del usuario.",
       ],
-      fix: "Usa el metodo .get() con un valor por defecto, o verifica con el operador in antes de acceder. Si esperas que la clave siempre este presente, valida o registra los datos que construyen el diccionario.",
+      fix: "Usa el método .get() con un valor por defecto, o verifica con el operador in antes de acceder. Si esperas que la clave siempre esté presente, valida o registra los datos que construyen el diccionario.",
     },
   },
   {
@@ -119,14 +119,14 @@ console.log(value?.toUpperCase());`,
     es: {
       name: "TypeError",
       definition:
-        "Un TypeError se lanza cuando se aplica una operacion a un valor del tipo incorrecto. En Python aparece comunmente al mezclar tipos incompatibles en una expresion. En JavaScript aparece cuando intentas llamar un metodo sobre null, undefined, o algo que no es una funcion.",
+        "Un TypeError se lanza cuando se aplica una operación a un valor del tipo incorrecto. En Python aparece comúnmente al mezclar tipos incompatibles en una expresión. En JavaScript aparece cuando intentas llamar un método sobre null, undefined, o algo que no es una función.",
       causes: [
-        "Mezclar strings y numeros en una expresion aritmetica sin conversion explicita (Python).",
-        "Llamar un metodo sobre null o undefined (JavaScript).",
-        "Pasar la cantidad incorrecta de argumentos a una funcion.",
+        "Mezclar strings y números en una expresión aritmética sin conversión explícita (Python).",
+        "Llamar un método sobre null o undefined (JavaScript).",
+        "Pasar la cantidad incorrecta de argumentos a una función.",
         "Tratar un valor no iterable como si fuera iterable.",
       ],
-      fix: "Convierte los valores al tipo correcto antes de usarlos (por ejemplo int(), str() en Python). En JavaScript, protegete contra null y undefined con optional chaining (?.) o verificaciones explicitas antes de llamar metodos.",
+      fix: "Convierte los valores al tipo correcto antes de usarlos (por ejemplo int(), str() en Python). En JavaScript, protégete contra null y undefined con optional chaining (?.) o verificaciones explícitas antes de llamar métodos.",
     },
   },
   {
@@ -169,14 +169,14 @@ last = items[-1]  # last element is always safe if list is non-empty`,
     es: {
       name: "IndexError",
       definition:
-        "Un IndexError se lanza en Python cuando intentas acceder a una lista (u otra secuencia) usando un indice que esta fuera del rango permitido. El indice que usaste es demasiado grande o demasiado pequeno para la longitud de la secuencia.",
+        "Un IndexError se lanza en Python cuando intentas acceder a una lista (u otra secuencia) usando un índice que está fuera del rango permitido. El índice que usaste es demasiado grande o demasiado pequeño para la longitud de la secuencia.",
       causes: [
-        "Acceder a un indice mayor o igual a la longitud de la lista.",
-        "Usar un indice negativo que va mas alla del inicio de la lista.",
-        "Errores de off-by-one al construir indices manualmente.",
-        "Asumir que una lista tiene elementos cuando podria estar vacia.",
+        "Acceder a un índice mayor o igual a la longitud de la lista.",
+        "Usar un índice negativo que va más allá del inicio de la lista.",
+        "Errores de off-by-one al construir índices manualmente.",
+        "Asumir que una lista tiene elementos cuando podría estar vacía.",
       ],
-      fix: "Verifica la longitud de la lista con len() antes de acceder a un indice. Usa indexado negativo (-1 para el ultimo elemento) solo cuando la lista tenga garantizadamente elementos. Al iterar, prefiere for item in lista en lugar de aritmetica manual de indices.",
+      fix: "Verifica la longitud de la lista con len() antes de acceder a un índice. Usa indexado negativo (-1 para el último elemento) solo cuando la lista tenga garantizadamente elementos. Al iterar, prefiere for item in lista en lugar de aritmética manual de índices.",
     },
   },
   {
@@ -223,14 +223,14 @@ print(getattr(user, "email", "not set"))`,
     es: {
       name: "AttributeError",
       definition:
-        "Un AttributeError se lanza en Python cuando intentas acceder o llamar a un atributo (una propiedad o metodo) que no existe en un objeto. Generalmente significa que el objeto no es del tipo esperado, o que el atributo nunca fue definido.",
+        "Un AttributeError se lanza en Python cuando intentas acceder o llamar a un atributo (una propiedad o método) que no existe en un objeto. Generalmente significa que el objeto no es del tipo esperado, o que el atributo nunca fue definido.",
       causes: [
         "Acceder a un atributo que nunca fue definido en __init__ o en el cuerpo de la clase.",
-        "Llamar a un metodo que no existe en ese tipo particular (por ejemplo .sort() sobre una tupla).",
+        "Llamar a un método que no existe en ese tipo particular (por ejemplo .sort() sobre una tupla).",
         "Una variable contiene None en lugar del objeto esperado.",
-        "Error tipografico en el nombre del atributo.",
+        "Error tipográfico en el nombre del atributo.",
       ],
-      fix: "Usa hasattr(obj, 'attr') o getattr(obj, 'attr', default) para verificar de forma segura. Asegurate de que todos los atributos esten inicializados en __init__. Si la variable podria ser None, agrega una verificacion de None antes de acceder a cualquier atributo.",
+      fix: "Usa hasattr(obj, 'attr') o getattr(obj, 'attr', default) para verificar de forma segura. Asegúrate de que todos los atributos estén inicializados en __init__. Si la variable podría ser None, agrega una verificación de None antes de acceder a cualquier atributo.",
     },
   },
   {
@@ -273,14 +273,14 @@ greet()  # Hello, world!`,
     es: {
       name: "NameError",
       definition:
-        "Un NameError se lanza en Python cuando intentas usar el nombre de una variable o funcion que no ha sido definida en el scope actual. Python busca el nombre en los scopes local, de cierre, global y de builtins y no lo encuentra.",
+        "Un NameError se lanza en Python cuando intentas usar el nombre de una variable o función que no ha sido definida en el scope actual. Python busca el nombre en los scopes local, de cierre, global y de builtins y no lo encuentra.",
       causes: [
         "Usar una variable antes de asignarle un valor.",
-        "Error tipografico en el nombre de la variable o funcion.",
-        "Intentar usar un nombre que solo esta definido dentro de una funcion desde fuera de ella.",
-        "Olvidar importar un modulo antes de usar su contenido.",
+        "Error tipográfico en el nombre de la variable o función.",
+        "Intentar usar un nombre que solo está definido dentro de una función desde fuera de ella.",
+        "Olvidar importar un módulo antes de usar su contenido.",
       ],
-      fix: "Define la variable antes de usarla. Verifica la ortografia de cada nombre. Si una variable esta definida dentro de una funcion, pasala como argumento o returneala en vez de acceder a ella desde el scope externo. Usa un IDE o linter para detectar nombres no definidos rapidamente.",
+      fix: "Define la variable antes de usarla. Verifica la ortografía de cada nombre. Si una variable está definida dentro de una función, pásala como argumento o retórnala en vez de acceder a ella desde el scope externo. Usa un IDE o linter para detectar nombres no definidos rápidamente.",
     },
   },
   {
@@ -322,14 +322,14 @@ print(number)  # 0`,
     es: {
       name: "ValueError",
       definition:
-        "Un ValueError se lanza en Python cuando una funcion recibe un argumento del tipo correcto pero con un valor inapropiado. El tipo es correcto, pero el contenido o numero real no tiene sentido para esa operacion.",
+        "Un ValueError se lanza en Python cuando una función recibe un argumento del tipo correcto pero con un valor inapropiado. El tipo es correcto, pero el contenido o número real no tiene sentido para esa operación.",
       causes: [
-        "Pasar un string no numerico a int() o float().",
-        "Proporcionar un valor fuera del rango valido para una operacion (por ejemplo math.sqrt(-1)).",
+        "Pasar un string no numérico a int() o float().",
+        "Proporcionar un valor fuera del rango válido para una operación (por ejemplo math.sqrt(-1)).",
         "Desempaquetar una secuencia en una cantidad incorrecta de variables.",
-        "Pasar un string vacio donde se requiere uno no vacio.",
+        "Pasar un string vacío donde se requiere uno no vacío.",
       ],
-      fix: "Valida los valores de entrada antes de pasarlos a funciones con requisitos estrictos. Usa try/except ValueError para manejar la entrada del usuario con gracia. Consulta la documentacion para conocer los rangos de valores validos al llamar funciones matematicas o de conversion.",
+      fix: "Valida los valores de entrada antes de pasarlos a funciones con requisitos estrictos. Usa try/except ValueError para manejar la entrada del usuario con gracia. Consulta la documentación para conocer los rangos de valores válidos al llamar funciones matemáticas o de conversión.",
     },
   },
   {
@@ -378,14 +378,14 @@ greet("Alice");  // Hello Alice`,
     es: {
       name: "SyntaxError",
       definition:
-        "Un SyntaxError significa que el interprete o compilador no puede analizar tu codigo porque viola las reglas gramaticales del lenguaje. El codigo no esta escrito de una forma que el lenguaje entienda, por lo que no puede ni comenzar a ejecutarse.",
+        "Un SyntaxError significa que el intérprete o compilador no puede analizar tu código porque viola las reglas gramaticales del lenguaje. El código no está escrito de una forma que el lenguaje entienda, por lo que no puede ni comenzar a ejecutarse.",
       causes: [
         "Faltan dos puntos al final de una sentencia def, if, for o while (Python).",
-        "Parentesis, corchetes o llaves sin cerrar o mal emparejados.",
+        "Paréntesis, corchetes o llaves sin cerrar o mal emparejados.",
         "Usar una palabra reservada como nombre de variable.",
         "Olvidar una coma entre argumentos o elementos de una lista.",
       ],
-      fix: "Lee el mensaje de error: apunta a la linea y caracter donde el parser se confundio. El error real suele estar una linea mas arriba. Usa un editor con resaltado de sintaxis y linting para detectar estos problemas antes de ejecutar.",
+      fix: "Lee el mensaje de error: apunta a la línea y carácter donde el parser se confundió. El error real suele estar una línea más arriba. Usa un editor con resaltado de sintaxis y linting para detectar estos problemas antes de ejecutar.",
     },
   },
   {
@@ -423,14 +423,14 @@ print(calculate(5))  # 10`,
     es: {
       name: "IndentationError",
       definition:
-        "Un IndentationError es una forma especifica de SyntaxError que Python lanza cuando la indentacion de un bloque de codigo no sigue el patron esperado. Python usa la indentacion para definir bloques de codigo, por lo que espacios o tabulaciones inconsistentes causan este error.",
+        "Un IndentationError es una forma específica de SyntaxError que Python lanza cuando la indentación de un bloque de código no sigue el patrón esperado. Python usa la indentación para definir bloques de código, por lo que espacios o tabulaciones inconsistentes causan este error.",
       causes: [
         "Mezclar tabulaciones y espacios para indentar en el mismo archivo.",
-        "Usar una cantidad diferente de espacios para una linea que deberia estar al mismo nivel.",
-        "Agregar o eliminar un espacio accidentalmente al editar codigo.",
-        "Copiar codigo de otra fuente que usa un estilo de indentacion diferente.",
+        "Usar una cantidad diferente de espacios para una línea que debería estar al mismo nivel.",
+        "Agregar o eliminar un espacio accidentalmente al editar código.",
+        "Copiar código de otra fuente que usa un estilo de indentación diferente.",
       ],
-      fix: "Configura tu editor para usar solo espacios (4 espacios por nivel de indentacion es la convencion de Python). Activa 'mostrar espacios en blanco' en tu editor para detectar tabulaciones y espacios mezclados. Ejecuta tu linter o formateador (como ruff o black) para corregir la indentacion automaticamente.",
+      fix: "Configura tu editor para usar solo espacios (4 espacios por nivel de indentación es la convención de Python). Activa 'mostrar espacios en blanco' en tu editor para detectar tabulaciones y espacios mezclados. Ejecuta tu linter o formateador (como ruff o black) para corregir la indentación automáticamente.",
     },
   },
   {
@@ -471,14 +471,14 @@ from myutils import process_data  # use the actual function name`,
     es: {
       name: "ImportError",
       definition:
-        "Un ImportError se lanza en Python cuando una sentencia import falla. Puede significar que el modulo en si no existe, o que el nombre especifico que intentas importar no se encuentra dentro del modulo.",
+        "Un ImportError se lanza en Python cuando una sentencia import falla. Puede significar que el módulo en sí no existe, o que el nombre específico que intentas importar no se encuentra dentro del módulo.",
       causes: [
-        "El modulo no esta instalado en el entorno Python actual.",
-        "Error tipografico en el nombre del modulo o del nombre importado.",
-        "Importar un nombre que no existe o fue renombrado en una version mas nueva.",
-        "Importaciones circulares donde el modulo A importa B y B importa A.",
+        "El módulo no está instalado en el entorno Python actual.",
+        "Error tipográfico en el nombre del módulo o del nombre importado.",
+        "Importar un nombre que no existe o fue renombrado en una versión más nueva.",
+        "Importaciones circulares donde el módulo A importa B y B importa A.",
       ],
-      fix: "Instala el paquete faltante con pip install <paquete>. Verifica la documentacion o el codigo fuente del modulo para confirmar los nombres exactos que exporta. Usa un entorno virtual para evitar conflictos de versiones. Para importaciones circulares, reestructura el codigo extrayendo el codigo compartido a un tercer modulo.",
+      fix: "Instala el paquete faltante con pip install <paquete>. Verifica la documentación o el código fuente del módulo para confirmar los nombres exactos que exporta. Usa un entorno virtual para evitar conflictos de versiones. Para importaciones circulares, reestructura el código extrayendo el código compartido a un tercer módulo.",
     },
   },
   {
@@ -522,14 +522,14 @@ print(average)  # 0`,
     es: {
       name: "ZeroDivisionError",
       definition:
-        "Un ZeroDivisionError se lanza en Python cuando intentas dividir un numero por cero. La division por cero esta matematicamente indefinida, por lo que Python lanza este error en lugar de devolver un resultado.",
+        "Un ZeroDivisionError se lanza en Python cuando intentas dividir un número por cero. La división por cero está matemáticamente indefinida, por lo que Python lanza este error en lugar de devolver un resultado.",
       causes: [
-        "La variable del denominador es cero, frecuentemente por datos vacios (por ejemplo dividir por un conteo cuando no hay elementos).",
-        "Una entrada del usuario que resulta en cero se pasa directamente a una operacion de division.",
-        "Un calculo intermedio produce cero de forma inesperada.",
-        "Usar el operador modulo (%) con un divisor cero.",
+        "La variable del denominador es cero, frecuentemente por datos vacíos (por ejemplo dividir por un conteo cuando no hay elementos).",
+        "Una entrada del usuario que resulta en cero se pasa directamente a una operación de división.",
+        "Un cálculo intermedio produce cero de forma inesperada.",
+        "Usar el operador módulo (%) con un divisor cero.",
       ],
-      fix: "Siempre verifica que el divisor no sea cero antes de dividir. Usa una guardia (if divisor != 0) o envuelve la division en un bloque try/except ZeroDivisionError. En procesamiento de datos, decide cual debe ser el valor alternativo correcto (0, None, o un centinela personalizado).",
+      fix: "Siempre verifica que el divisor no sea cero antes de dividir. Usa una guardia (if divisor != 0) o envuelve la división en un bloque try/except ZeroDivisionError. En procesamiento de datos, decide cuál debe ser el valor alternativo correcto (0, None, o un centinela personalizado).",
     },
   },
   {
@@ -567,8 +567,8 @@ console.log(counter);  // 0
       definition:
         "Un ReferenceError se lanza en JavaScript cuando intentas usar una variable que no ha sido declarada, o cuando accedes a una variable let o const antes de que haya sido inicializada. Esto frecuentemente es causado por la zona muerta temporal (temporal dead zone) de las declaraciones let/const.",
       causes: [
-        "Acceder a una variable let o const antes de su linea de declaracion (zona muerta temporal).",
-        "Error tipografico en el nombre de la variable que no coincide con ninguna variable declarada.",
+        "Acceder a una variable let o const antes de su línea de declaración (zona muerta temporal).",
+        "Error tipográfico en el nombre de la variable que no coincide con ninguna variable declarada.",
         "Usar una variable en un scope donde no fue declarada.",
         "Olvidar declarar una variable con let, const o var.",
       ],
@@ -608,14 +608,14 @@ console.log(filled);  // [0, 1, 2, 3, 4]`,
     es: {
       name: "RangeError",
       definition:
-        "Un RangeError se lanza en JavaScript cuando un valor no esta dentro del conjunto o rango de valores permitidos para una operacion determinada. Se ve mas comunmente al crear arrays con longitudes invalidas o al llamar funciones recursivas demasiado profundamente.",
+        "Un RangeError se lanza en JavaScript cuando un valor no está dentro del conjunto o rango de valores permitidos para una operación determinada. Se ve más comúnmente al crear arrays con longitudes inválidas o al llamar funciones recursivas demasiado profundamente.",
       causes: [
-        "Pasar un numero negativo o no entero al constructor Array.",
-        "Superar el tamano maximo del call stack con funciones recursivas profundas.",
-        "Llamar a toFixed(), toPrecision() o toExponential() con cantidad de digitos fuera de rango.",
+        "Pasar un número negativo o no entero al constructor Array.",
+        "Superar el tamaño máximo del call stack con funciones recursivas profundas.",
+        "Llamar a toFixed(), toPrecision() o toExponential() con cantidad de dígitos fuera de rango.",
         "Usar String.prototype.repeat() con un conteo negativo o no finito.",
       ],
-      fix: "Valida los valores que pasas a las funciones integradas antes de llamarlas. Para la recursion, agrega un caso base y verifica que la entrada se reduzca hacia ese caso base. Usa soluciones iterativas en lugar de recursivas para entradas muy grandes.",
+      fix: "Valida los valores que pasas a las funciones integradas antes de llamarlas. Para la recursión, agrega un caso base y verifica que la entrada se reduzca hacia ese caso base. Usa soluciones iterativas en lugar de recursivas para entradas muy grandes.",
     },
   },
   {
@@ -660,14 +660,14 @@ button?.addEventListener("click", () => {
     es: {
       name: "null is not an object",
       definition:
-        "Este error aparece en JavaScript (especialmente en Safari y React Native) cuando intentas acceder a una propiedad o llamar a un metodo sobre un valor que es null. Es una forma especifica de TypeError. El escenario mas comun es consultar un elemento del DOM que no existe todavia.",
+        "Este error aparece en JavaScript (especialmente en Safari y React Native) cuando intentas acceder a una propiedad o llamar a un método sobre un valor que es null. Es una forma específica de TypeError. El escenario más común es consultar un elemento del DOM que no existe todavía.",
       causes: [
-        "Llamar a document.getElementById() o querySelector() para un elemento que no esta en el DOM en ese momento.",
-        "Una variable que deberia contener una referencia a un objeto nunca fue asignada o fue establecida explicitamente a null.",
+        "Llamar a document.getElementById() o querySelector() para un elemento que no está en el DOM en ese momento.",
+        "Una variable que debería contener una referencia a un objeto nunca fue asignada o fue establecida explícitamente a null.",
         "Acceder a una propiedad en el resultado de una llamada a una API antes de que los datos hayan cargado.",
-        "Ejecutar consultas del DOM en un script que se ejecuta antes de que la pagina haya renderizado completamente.",
+        "Ejecutar consultas del DOM en un script que se ejecuta antes de que la página haya renderizado completamente.",
       ],
-      fix: "Siempre verifica que el resultado de una consulta al DOM no sea null antes de llamar metodos sobre el. Usa optional chaining (?.) como guardia concisa. Para datos de APIs, usa renderizado condicional o estados de carga. Mueve las etiquetas script al final del body o usa DOMContentLoaded para asegurarte de que el DOM este listo.",
+      fix: "Siempre verifica que el resultado de una consulta al DOM no sea null antes de llamar métodos sobre él. Usa optional chaining (?.) como guardia concisa. Para datos de APIs, usa renderizado condicional o estados de carga. Mueve las etiquetas script al final del body o usa DOMContentLoaded para asegurarte de que el DOM esté listo.",
     },
   },
 ];

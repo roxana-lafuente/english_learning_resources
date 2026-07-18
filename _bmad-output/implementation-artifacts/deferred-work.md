@@ -12,6 +12,16 @@ The `user_context` gate fires before the STOPPED/WINNER_PICKED status checks in 
 ### [REFACTOR] ExperimentOut.user_context typed as str
 `ExperimentOut.user_context` is `str` instead of `ExperimentUserContext`. Low risk on an output-only model, but a future reuse in a validation context would silently accept invalid strings. Change to `ExperimentUserContext` for type safety.
 
+---
+
+## From: errores-section (2026-07-18)
+
+### [UX] Empty examples array edge case in ErrorContent
+If a `CodingError` entry ever has an empty `examples` array, the Examples section renders with an empty `<div>` container. No current error has this state, but worth handling gracefully if errors are added later without examples. Add a guard: `{error.examples.length > 0 && (...)}`
+
+### [SCHEMA] Hardcoded publication dates in JSON-LD schemas
+`/errores/[slug]/page.tsx` and `/errors/[slug]/page.tsx` hardcode `datePublished: "2026-07-18"`. This matches the pre-existing glosario pattern (also hardcoded). Consider moving dates into the `CodingError` data structure if freshness matters for SEO later.
+
 ### [TEST] Context gate + STOPPED/WINNER_PICKED interaction
 No test validates that a stopped or winner_picked experiment with `user_context != ALL` returns control for mismatched users via the status path (not the gate). Add a test for STOPPED + LOGGED_OUT + auth user to confirm the gate ordering doesn't mask the stopped check.
 
