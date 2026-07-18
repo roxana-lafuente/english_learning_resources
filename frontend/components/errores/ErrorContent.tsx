@@ -4,6 +4,7 @@ import BlogCTA from "@/components/blog/BlogCTA";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { useLang } from "@/lib/i18n";
+import type { HighlightedExample } from "@/lib/highlight";
 import type { CodingError } from "@/app/errores/errors";
 import { ERRORS } from "@/app/errores/errors";
 import Link from "next/link";
@@ -19,7 +20,12 @@ const PL_LABEL: Record<"python" | "javascript", string> = {
   javascript: "JavaScript",
 };
 
-export default function ErrorContent({ error }: { error: CodingError }) {
+interface Props {
+  error: CodingError;
+  highlightedExamples?: HighlightedExample[];
+}
+
+export default function ErrorContent({ error, highlightedExamples }: Props) {
   const { lang } = useLang();
 
   const backHref = lang === "es" ? "/errores" : "/errors";
@@ -83,39 +89,56 @@ export default function ErrorContent({ error }: { error: CodingError }) {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-8">{examplesHeading}</h2>
             <div className="space-y-12">
-              {error.examples.map((example, i) => (
-                <div key={i} className="space-y-4">
-                  <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 border border-neutral-200">
-                    {PL_LABEL[example.programmingLanguage]}
-                  </span>
+              {error.examples.map((example, i) => {
+                const highlighted = highlightedExamples?.[i];
+                return (
+                  <div key={i} className="space-y-4">
+                    <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 border border-neutral-200">
+                      {PL_LABEL[example.programmingLanguage]}
+                    </span>
 
-                  <div>
-                    <p className="text-sm font-medium text-gray-500 mb-2">{triggerLabel}</p>
-                    <pre className="bg-[#1a1a1a] text-green-300 rounded-xl p-4 text-sm font-mono overflow-x-auto">
-                      <code>{example.triggerCode}</code>
-                    </pre>
-                  </div>
+                    <div>
+                      <p className="text-sm font-medium text-gray-500 mb-2">{triggerLabel}</p>
+                      {highlighted ? (
+                        <div
+                          className="rounded-xl overflow-hidden text-sm [&_pre]:p-4 [&_pre]:m-0 [&_pre]:overflow-x-auto [&_code]:font-mono"
+                          dangerouslySetInnerHTML={{ __html: highlighted.triggerHtml }}
+                        />
+                      ) : (
+                        <pre className="bg-[#24292e] text-green-300 rounded-xl p-4 text-sm font-mono overflow-x-auto">
+                          <code>{example.triggerCode}</code>
+                        </pre>
+                      )}
+                    </div>
 
-                  <div>
-                    <p className="text-sm font-medium text-gray-500 mb-2">{outputLabel}</p>
-                    <pre className="bg-red-950 text-red-300 rounded-xl p-4 text-sm font-mono overflow-x-auto">
-                      {example.output}
-                    </pre>
-                  </div>
+                    <div>
+                      <p className="text-sm font-medium text-gray-500 mb-2">{outputLabel}</p>
+                      <pre className="bg-red-950 text-red-300 rounded-xl p-4 text-sm font-mono overflow-x-auto">
+                        {example.output}
+                      </pre>
+                    </div>
 
-                  <div>
-                    <p className="text-sm font-medium text-gray-500 mb-2">{fixLabel}</p>
-                    <p className="text-gray-600 leading-relaxed">{error[lang].fix}</p>
-                  </div>
+                    <div>
+                      <p className="text-sm font-medium text-gray-500 mb-2">{fixLabel}</p>
+                      <p className="text-gray-600 leading-relaxed">{error[lang].fix}</p>
+                    </div>
 
-                  <div>
-                    <p className="text-sm font-medium text-gray-500 mb-2">{fixCodeLabel}</p>
-                    <pre className="bg-[#f0fdf4] text-green-900 border border-green-200 rounded-xl p-4 text-sm font-mono overflow-x-auto">
-                      <code>{example.fixCode}</code>
-                    </pre>
+                    <div>
+                      <p className="text-sm font-medium text-gray-500 mb-2">{fixCodeLabel}</p>
+                      {highlighted ? (
+                        <div
+                          className="rounded-xl overflow-hidden border border-neutral-200 text-sm [&_pre]:p-4 [&_pre]:m-0 [&_pre]:overflow-x-auto [&_code]:font-mono"
+                          dangerouslySetInnerHTML={{ __html: highlighted.fixHtml }}
+                        />
+                      ) : (
+                        <pre className="bg-[#f6f8fa] text-gray-800 border border-neutral-200 rounded-xl p-4 text-sm font-mono overflow-x-auto">
+                          <code>{example.fixCode}</code>
+                        </pre>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 

@@ -1,5 +1,6 @@
 import ErrorContent from "@/components/errores/ErrorContent";
 import { ERRORS } from "@/app/errores/errors";
+import { highlightExample } from "@/lib/highlight";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -59,6 +60,12 @@ export default async function ErrorsTermPage({
   const { slug } = await params;
   const error = ERRORS.find((e) => e.slug === slug);
   if (!error) notFound();
+
+  const highlightedExamples = await Promise.all(
+    error.examples.map((ex) =>
+      highlightExample(ex.triggerCode, ex.fixCode, ex.programmingLanguage)
+    )
+  );
 
   const name = error.en.name;
   const title = `What is a ${name}? | Lingua-e`;
@@ -120,7 +127,7 @@ export default async function ErrorsTermPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ErrorContent error={error} />
+      <ErrorContent error={error} highlightedExamples={highlightedExamples} />
     </>
   );
 }
