@@ -14,11 +14,12 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.dependencies.auth import get_optional_user
 from app.models.anonymous_attempt import AnonymousAttempt
 from app.models.exercise import Exercise
 from app.models.lesson import Lesson
 from app.models.topic import Topic
-from app.models.user import CEFRLevel
+from app.models.user import CEFRLevel, User
 from app.schemas.exercise import (
     ExerciseListOut,
     SubmitAnswerOut,
@@ -41,6 +42,8 @@ from app.models.translation import TranslationLanguage
 A1_LANGUAGE = TranslationLanguage.ES
 
 router = APIRouter(prefix="/api/v1/a1", tags=["a1"])
+
+ANON_EXERCISE_LIMIT = 10
 
 
 class A1SubmitIn(BaseModel):
@@ -182,7 +185,10 @@ def list_a1_topic_lessons(
     response_model=ExerciseListOut,
 )
 def list_a1_lesson_exercises(
-    topic_slug: str, lesson_slug: str, db: Session = Depends(get_db)
+    topic_slug: str,
+    lesson_slug: str,
+    db: Session = Depends(get_db),
+    current_user: Optional[User] = Depends(get_optional_user),
 ) -> ExerciseListOut:
     topic = find_topic_by_slug(topic_slug, db)
     if topic is None or topic.level != CEFRLevel.A1:
@@ -205,6 +211,8 @@ def list_a1_lesson_exercises(
         .scalars()
         .all()
     )
+    if current_user is None:
+        exercises = exercises[:ANON_EXERCISE_LIMIT]
     trans_maps = _bulk_translation_maps([e.id for e in exercises], A1_LANGUAGE, db)
 
     return ExerciseListOut(

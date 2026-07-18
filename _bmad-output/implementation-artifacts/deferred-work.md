@@ -166,3 +166,10 @@ No `twitter` key in `generateMetadata()` in any blog article `page.tsx`. Pre-exi
 
 ### [SEO] Inconsistent URL domain in JSON-LD structured data (lingua-e.com vs www.lingua-e.com)
 `generateMetadata()` uses `https://www.lingua-e.com/...` for canonical/alternates but JSON-LD schemas use `https://lingua-e.com/...` (no www). Pre-existing across all articles. Fix: standardize all structured data URLs to `https://www.lingua-e.com/` in a single audit pass.
+
+---
+
+## From: a2-public-pages split (2026-07-17)
+
+### [FEATURE] FREE user 20-exercise paywall on /learn/ A2 lessons
+Modify `GET /api/v1/topics/{slug}/lessons/{slug}/exercises` to return only the first 20 exercises for users with `subscription_status = FREE`. When the frontend detects the user has exhausted all returned exercises (lesson complete for FREE user), show a paywall/upgrade screen prompting them to start a trial or upgrade instead of the normal completion screen. TRIAL and PAID users retain current behavior (full lesson, batch-of-10-unattempted).

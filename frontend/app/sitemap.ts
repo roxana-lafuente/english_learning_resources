@@ -32,6 +32,13 @@ interface A1Lesson {
   slug: string;
 }
 
+interface A2Topic {
+  slug: string;
+}
+interface A2Lesson {
+  slug: string;
+}
+
 /**
  * Fetch the live A1 catalogue so the sitemap always matches what the
  * backend serves (covers slugs with punctuation like "help!", and any
@@ -75,8 +82,50 @@ async function fetchA1Catalogue(): Promise<{ topic: string; lesson?: string }[]>
   }
 }
 
+/**
+ * Fetch the live A2 catalogue so the sitemap always matches what the
+ * backend serves. Falls back to an empty list if the backend is unreachable.
+ */
+async function fetchA2Catalogue(): Promise<{ topic: string; lesson?: string }[]> {
+  try {
+    const topicsRes = await fetch(`${apiUrl}/api/v1/a2/topics`, {
+      next: { revalidate: 86400 },
+    });
+    if (!topicsRes.ok) return [];
+    const topicsData = (await topicsRes.json()) as { topics?: A2Topic[] };
+    const topics = topicsData.topics ?? [];
+
+    const out: { topic: string; lesson?: string }[] = [];
+    const lessonResults = await Promise.all(
+      topics.map(async (t) => {
+        out.push({ topic: t.slug });
+        try {
+          const r = await fetch(
+            `${apiUrl}/api/v1/a2/topics/${t.slug}/lessons`,
+            { next: { revalidate: 86400 } },
+          );
+          if (!r.ok) return [] as A2Lesson[];
+          const data = (await r.json()) as { lessons?: A2Lesson[] };
+          return data.lessons ?? [];
+        } catch {
+          return [] as A2Lesson[];
+        }
+      }),
+    );
+    topics.forEach((t, i) => {
+      for (const lesson of lessonResults[i]) {
+        out.push({ topic: t.slug, lesson: lesson.slug });
+      }
+    });
+    return out;
+  } catch {
+    return [];
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const a1 = await fetchA1Catalogue();
+  const a2 = await fetchA2Catalogue();
 
   const paths: Array<[string, ChangeFreq, number]> = [
     ["/", "weekly", 1.0],
@@ -154,6 +203,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lesson
         ? ([`/a1/${topic}/${lesson}`, "monthly", 0.6] as [string, ChangeFreq, number])
         : ([`/a1/${topic}`, "monthly", 0.7] as [string, ChangeFreq, number]),
+    ),
+
+    // A2 catalogue: same pattern as A1.
+    ["/a2", "monthly", 0.8],
+    ...a2.map(({ topic, lesson }) =>
+      lesson
+        ? ([`/a2/${topic}/${lesson}`, "monthly", 0.6] as [string, ChangeFreq, number])
+        : ([`/a2/${topic}`, "monthly", 0.7] as [string, ChangeFreq, number]),
     ),
 
     ["/privacy", "yearly", 0.3],

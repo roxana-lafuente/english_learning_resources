@@ -133,7 +133,9 @@ def seed_exercises() -> None:
                 desc_es = TOPIC_DESCRIPTIONS_ES.get(topic_title) or None
                 topic_slug = f"{_make_slug(topic_title)}-{band}"
                 topic = db.query(Topic).filter(Topic.slug == topic_slug).first()
-                is_premium = False if band == "a1" else topic_title not in FREE_TOPICS
+                is_premium = (
+                    False if band in ("a1", "a2") else topic_title not in FREE_TOPICS
+                )
                 if topic is None:
                     topic = Topic(
                         title=topic_title,
