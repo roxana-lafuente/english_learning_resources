@@ -39,7 +39,7 @@ export default function A1IndexContent({ topics }: Props) {
       </section>
 
       {/* Topic grid */}
-      <section className="px-6 pb-20 max-w-3xl mx-auto">
+      <section className="px-6 pb-12 max-w-3xl mx-auto">
         {topics.length === 0 ? (
           <p className="text-center text-neutral-500">{T.a1.indexEmpty}</p>
         ) : (
@@ -68,6 +68,19 @@ export default function A1IndexContent({ topics }: Props) {
             ))}
           </div>
         )}
+      </section>
+
+      {/* Level-up nudge */}
+      <section className="px-6 pb-20 max-w-3xl mx-auto text-center">
+        <p className="text-[15px] text-neutral-500">
+          {T.a1.levelUpPrompt}{" "}
+          <Link
+            href={`/${lang}/a2`}
+            className="font-semibold text-[rgb(255,55,1)] hover:underline"
+          >
+            {T.a1.levelUpCta} <span aria-hidden="true">→</span>
+          </Link>
+        </p>
       </section>
     </main>
   );

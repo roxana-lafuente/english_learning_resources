@@ -771,6 +771,8 @@ const en = {
     indexCta: "Sign up free to unlock more exercises",
     indexStart: "Start exercises",
     indexEmpty: "No topics available yet.",
+    levelUpPrompt: "Too easy?",
+    levelUpCta: "Try free A2 exercises",
   },
   a2: {
     signupBannerTitle:
@@ -1582,6 +1584,8 @@ const es: Translations = {
     indexCta: "Regístrate gratis para desbloquear más ejercicios",
     indexStart: "Empezar ejercicios",
     indexEmpty: "No hay temas disponibles todavía.",
+    levelUpPrompt: "Muy fácil?",
+    levelUpCta: "Prueba ejercicios A2 gratis",
   },
   a2: {
     signupBannerTitle:
