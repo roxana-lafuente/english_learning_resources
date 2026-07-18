@@ -58,7 +58,6 @@ interface Feedback {
 // ---------------------------------------------------------------------------
 
 const ANON_SESSION_KEY = "lingua-e-anon-id";
-const ANON_COUNT_KEY = "lingua-e-anon-exercise-count";
 
 function getOrCreateSessionId(): string {
   const existing = localStorage.getItem(ANON_SESSION_KEY);
@@ -66,15 +65,6 @@ function getOrCreateSessionId(): string {
   const id = crypto.randomUUID();
   localStorage.setItem(ANON_SESSION_KEY, id);
   return id;
-}
-
-// Anonymous-user exercise tally, kept across lessons so the signup nudge
-// fires every 10 exercises regardless of whether the user switched lessons.
-function bumpAnonExerciseCount(): number {
-  const prev = parseInt(localStorage.getItem(ANON_COUNT_KEY) ?? "0", 10);
-  const next = Number.isFinite(prev) ? prev + 1 : 1;
-  localStorage.setItem(ANON_COUNT_KEY, String(next));
-  return next;
 }
 
 const LISTENING_SPEAKING_TYPES = new Set([
@@ -118,7 +108,6 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
   const [submitting, setSubmitting] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
-  const [showSignupNudge, setShowSignupNudge] = useState(false);
   const [ttsVoices, setTtsVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [heardText, setHeardText] = useState("");
   const [isRecording, setIsRecording] = useState(false);
@@ -181,6 +170,7 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
 
   useEffect(() => {
     sessionIdRef.current = getOrCreateSessionId();
+    localStorage.removeItem("lingua-e-anon-exercise-count");
     fetchExercises();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -461,13 +451,6 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
   };
 
   const advanceOrNudge = (nextIndex: number) => {
-    if (!session) {
-      const total = bumpAnonExerciseCount();
-      if (total > 0 && total % 10 === 0 && nextIndex < exercises.length) {
-        setShowSignupNudge(true);
-        return;
-      }
-    }
     if (nextIndex >= exercises.length) {
       setIsFinished(true);
     } else {
@@ -763,53 +746,6 @@ export default function LessonClient({ topicSlug, lessonSlug }: LessonClientProp
                 className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200 text-center"
               >
                 {T.a1.finishedChooseTopic}
-              </Link>
-            </div>
-          </div>
-        </main>
-      </>
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Signup nudge (shown every 10 exercises for unauthenticated users)
-  // ---------------------------------------------------------------------------
-
-  if (showSignupNudge) {
-    return (
-      <>
-        <SignupBanner />
-        <Header />
-        <LessonCelebration sound={true} />
-        <main className="min-h-screen bg-[#f8f5f0] flex items-center justify-center px-6 py-10">
-          <div className="max-w-md w-full mx-auto bg-white rounded-3xl p-8 md:p-10 border-2 border-[#f8d7cc] shadow-sm text-center">
-            <div className="w-16 h-16 rounded-full bg-[rgb(255,239,234)] flex items-center justify-center mx-auto mb-6">
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-[rgb(255,55,1)]">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z" />
-              </svg>
-            </div>
-            <h2 className="text-2xl font-extrabold text-neutral-900 mb-3">
-              {lang === "es"
-                ? "¡Vas muy bien!"
-                : "You're on a roll!"}
-            </h2>
-            <p className="text-[16px] text-neutral-600 leading-relaxed mb-8">
-              {lang === "es"
-                ? "Regístrate para guardar tu progreso, competir en el ranking y acceder a más ejercicios."
-                : "Sign up to save your progress, compete in the leaderboard and access more exercises."}
-            </p>
-            <div className="flex flex-col gap-3">
-              <Link
-                href="/signup"
-                className="block w-full rounded-xl bg-[rgb(255,55,1)] px-6 py-4 text-[17px] font-bold text-white shadow-sm hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 text-center"
-              >
-                {lang === "es" ? "Crear cuenta gratis" : "Create free account"}
-              </Link>
-              <Link
-                href={`/a1/${topicSlug}`}
-                className="block w-full rounded-xl border-2 border-neutral-200 px-6 py-4 text-[17px] font-semibold text-neutral-600 hover:border-neutral-300 transition-all duration-200 text-center"
-              >
-                {lang === "es" ? "Elegir otra lección" : "Choose another lesson"}
               </Link>
             </div>
           </div>
