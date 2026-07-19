@@ -180,11 +180,11 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.FILL_GAP,
-                "question": "I am _____ a bug in the payment flow.",
+                "question": "I am _____ the bug. Fix + ing = fixing.",
                 "correct_answer": "fixing",
                 "explanation": 'Add "-ing" to the base verb: fix + ing = fixing.',
                 "translations": {
-                    "es": {"question": "Estoy _____ un bug en el flujo de pago."},
+                    "es": {"question": "Estoy _____ el bug. Fix + ing = fixing."},
                 },
             },
             {
@@ -825,11 +825,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.FILL_GAP,
-                "question": "We _____ the new feature yesterday.",
+                "question": "We _____ the new feature to production yesterday.",
                 "correct_answer": "deployed",
                 "explanation": '"Deploy" in the past: deploy + ed = deployed.',
                 "translations": {
-                    "es": {"question": "Nosotros _____ la nueva funcionalidad ayer."},
+                    "es": {
+                        "question": "Nosotros _____ la nueva funcionalidad a producción ayer."
+                    },
                 },
             },
             {
@@ -874,11 +876,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 11.0,
                 "type": ExerciseType.FILL_GAP,
-                "question": "I _____ a bug in the checkout flow.",
+                "question": "I _____ a bug in the checkout flow. Found is the past of find.",
                 "correct_answer": "found",
                 "explanation": '"Found" is the past form of "find".',
                 "translations": {
-                    "es": {"question": "Yo _____ un bug en el flujo de checkout."},
+                    "es": {
+                        "question": "Yo _____ un bug en el flujo de checkout. Found es el pasado de find."
+                    },
                 },
             },
             {
@@ -2197,11 +2201,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 4.0,
                 "type": ExerciseType.FILL_GAP,
-                "question": "We _____ the payment service.",
+                "question": "We _____ the payment service. We are responsible for it.",
                 "correct_answer": "own",
                 "explanation": '"Own" means your team is responsible for that service.',
                 "translations": {
-                    "es": {"question": "Nosotros _____ el servicio de pagos."},
+                    "es": {
+                        "question": "Nosotros _____ el servicio de pagos. Somos responsables de él."
+                    },
                 },
             },
             {
@@ -2243,12 +2249,12 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 7.0,
                 "type": ExerciseType.FILL_GAP,
-                "question": "We _____ all the API integrations.",
+                "question": "We _____ all the API integrations. We manage and take care of them.",
                 "correct_answer": "handle",
                 "explanation": '"Handle" means to manage or take care of something.',
                 "translations": {
                     "es": {
-                        "question": "Nosotros _____ todas las integraciones de API."
+                        "question": "Nosotros _____ todas las integraciones de API. Las gestionamos y cuidamos."
                     },
                 },
             },
@@ -2420,12 +2426,28 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
             {
                 "order_index": 18.0,
-                "type": ExerciseType.FILL_GAP,
-                "question": "What does your team _____?",
-                "correct_answer": "do",
-                "explanation": '"What does your team do?" is the most common way to ask about a team\'s work.',
+                "type": ExerciseType.MULTIPLE_CHOICE,
+                "question": "Complete the general question: What does your team _____?",
+                "options": {
+                    "options": [
+                        {"key": "a", "text": "does"},
+                        {"key": "b", "text": "do"},
+                        {"key": "c", "text": "did"},
+                    ]
+                },
+                "correct_answer": "b",
+                "explanation": '"What does your team do?" is the standard general question about a team\'s work. Use the base form "do" after "does".',
                 "translations": {
-                    "es": {"question": "¿Qué _____ tu equipo?"},
+                    "es": {
+                        "question": "Completa la pregunta general: What does your team _____?",
+                        "options": {
+                            "options": [
+                                {"key": "a", "text": "does"},
+                                {"key": "b", "text": "do"},
+                                {"key": "c", "text": "did"},
+                            ]
+                        },
+                    }
                 },
             },
             {
@@ -3358,11 +3380,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 9.0,
                 "type": ExerciseType.FILL_GAP,
-                "question": "I am currently _____ on a new feature.",
+                "question": "I am currently _____ on a new feature. Use the -ing form of work.",
                 "correct_answer": "working",
                 "explanation": '"Currently" signals present continuous. Use "am working".',
                 "translations": {
-                    "es": {"question": "Actualmente _____ en una nueva funcionalidad."},
+                    "es": {
+                        "question": "Actualmente _____ en una nueva funcionalidad. Usa la forma -ing de work."
+                    },
                 },
             },
             {
@@ -3505,11 +3529,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 16.0,
                 "type": ExerciseType.FILL_GAP,
-                "question": "This week I am _____ on a spike.",
+                "question": "This week I am _____ on a spike. Use the -ing form of work.",
                 "correct_answer": "working",
                 "explanation": '"This week" signals present continuous: "I am working".',
                 "translations": {
-                    "es": {"question": "Esta semana _____ en un spike."},
+                    "es": {
+                        "question": "Esta semana _____ en un spike. Usa la forma -ing de work."
+                    },
                 },
             },
             {
@@ -5030,9 +5056,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 8.0,
                 "type": ExerciseType.FILL_GAP,
-                "question": "I am trying to _____ the bug.",
+                "question": "I am trying to _____ the bug so I can confirm it happens every time.",
                 "correct_answer": "reproduce",
-                "translations": {"es": {"question": "I am trying to _____ the bug."}},
+                "translations": {
+                    "es": {
+                        "question": "I am trying to _____ the bug so I can confirm it happens every time."
+                    }
+                },
             },
             {
                 "order_index": 17.0,
@@ -5091,11 +5121,11 @@ DATA: dict[str, dict[str, list[dict]]] = {
             {
                 "order_index": 13.0,
                 "type": ExerciseType.FILL_GAP,
-                "question": "I am _____ the response to see what the API returns.",
+                "question": "I am _____ the response to the console to see what the API returns.",
                 "correct_answer": "logging",
                 "translations": {
                     "es": {
-                        "question": "I am _____ the response to see what the API returns."
+                        "question": "I am _____ the response to the console to see what the API returns."
                     }
                 },
             },
@@ -8145,12 +8175,12 @@ DATA["Sprint Review"] = {
         {
             "order_index": 2.0,
             "type": ExerciseType.FILL_GAP,
-            "question": "We _____ this button because the old design was confusing.",
+            "question": "We _____ the color of this button because the old design was confusing.",
             "correct_answer": "changed",
             "explanation": 'Use the past simple of "change": changed.',
             "translations": {
                 "es": {
-                    "question": "We _____ this button because "
+                    "question": "We _____ the color of this button because "
                     "the old design was "
                     "confusing."
                 }
@@ -8812,14 +8842,14 @@ DATA["Sprint Review"] = {
         {
             "order_index": 2.0,
             "type": ExerciseType.FILL_GAP,
-            "question": "We _____ this feature because users were dropping off at "
+            "question": "We _____ this feature from scratch because users were dropping off at "
             "checkout.",
             "correct_answer": "built",
             "explanation": '"Built" is the past simple of "build".',
             "translations": {
                 "es": {
                     "question": "We _____ this feature "
-                    "because users were "
+                    "from scratch because users were "
                     "dropping off at "
                     "checkout."
                 }
@@ -9454,16 +9484,13 @@ DATA["Sprint Review"] = {
         {
             "order_index": 2.0,
             "type": ExerciseType.FILL_GAP,
-            "question": "We did not _____ this story because there was a "
-            "dependency on the backend team.",
+            "question": "We did not _____ this story. Finish in the past negative: did not finish.",
             "correct_answer": "finish",
             "explanation": '"Did not finish" uses the past simple negative.',
             "translations": {
                 "es": {
                     "question": "We did not _____ this "
-                    "story because there was a "
-                    "dependency on the backend "
-                    "team."
+                    "story. Finish en negativo pasado: did not finish."
                 }
             },
         },
@@ -10083,13 +10110,15 @@ DATA["Sprint Review"] = {
         },
         {
             "type": ExerciseType.FILL_GAP,
-            "question": "That's a ___ point. We should look into it.",
-            "content": "That's a valid point. We should look into it.",
+            "question": "That's a ___ point. It means the concern is correct.",
+            "content": "That's a valid point. It means the concern is correct.",
             "correct_answer": "valid",
             "order_index": 14.0,
             "options": {},
             "translations": {
-                "es": {"question": "That's a ___ point. We should look into it."}
+                "es": {
+                    "question": "That's a ___ point. Significa que la preocupacion es correcta."
+                }
             },
         },
         {
@@ -10105,22 +10134,26 @@ DATA["Sprint Review"] = {
         },
         {
             "type": ExerciseType.FILL_GAP,
-            "question": "I'll ___ that for the next sprint.",
-            "content": "I'll note that for the next sprint.",
+            "question": "I'll ___ that down for the next sprint.",
+            "content": "I'll note that down for the next sprint.",
             "correct_answer": "note",
             "order_index": 22.0,
             "options": {},
-            "translations": {"es": {"question": "I'll ___ that for the next sprint."}},
+            "translations": {
+                "es": {"question": "I'll ___ that down for the next sprint."}
+            },
         },
         {
             "type": ExerciseType.FILL_GAP,
-            "question": "We need to ___ the performance concern.",
-            "content": "We need to address the performance concern.",
+            "question": "We need to ___ the performance concern. Address means deal with it formally.",
+            "content": "We need to address the performance concern. Address means deal with it formally.",
             "correct_answer": "address",
             "order_index": 25.0,
             "options": {},
             "translations": {
-                "es": {"question": "We need to ___ the performance concern."}
+                "es": {
+                    "question": "We need to ___ the performance concern. Address significa tratarlo formalmente."
+                }
             },
         },
         {
@@ -10671,12 +10704,16 @@ DATA["Sprint Review"] = {
         },
         {
             "type": ExerciseType.FILL_GAP,
-            "question": "We ___ a bug during the demo.",
-            "content": "We found a bug during the demo.",
+            "question": "We ___ a bug during the demo. Found is the past of find.",
+            "content": "We found a bug during the demo. Found is the past of find.",
             "correct_answer": "found",
             "order_index": 14.0,
             "options": {},
-            "translations": {"es": {"question": "We ___ a bug during the demo."}},
+            "translations": {
+                "es": {
+                    "question": "We ___ a bug during the demo. Found es el pasado de find."
+                }
+            },
         },
         {
             "type": ExerciseType.FILL_GAP,
@@ -13145,13 +13182,15 @@ DATA["Sprint Planning"] = {
         },
         {
             "type": ExerciseType.FILL_GAP,
-            "question": "Can we _____ this to the next sprint?",
-            "content": "Can we move this to the next sprint?",
+            "question": "Can we _____ this story to the next sprint? Move it out of the current one.",
+            "content": "Can we move this story to the next sprint? Move it out of the current one.",
             "correct_answer": "move",
             "order_index": 11.0,
             "options": {},
             "translations": {
-                "es": {"question": "Can we _____ this to the next sprint?"}
+                "es": {
+                    "question": "Can we _____ this story to the next sprint? Sacarlo del sprint actual."
+                }
             },
         },
         {
@@ -14317,13 +14356,15 @@ DATA["Sprint Retrospective"] = {
         },
         {
             "type": ExerciseType.FILL_GAP,
-            "question": "The deployment _____ well this sprint.",
-            "content": "The deployment went well this sprint.",
+            "question": "The deployment _____ well this sprint. Use the past of 'go'.",
+            "content": "The deployment went well this sprint. Use the past of 'go'.",
             "correct_answer": "went",
             "order_index": 2.0,
             "options": {},
             "translations": {
-                "es": {"question": "The deployment _____ well this sprint."}
+                "es": {
+                    "question": "The deployment _____ well this sprint. Usa el pasado de 'go'."
+                }
             },
         },
         {
@@ -15551,13 +15592,15 @@ DATA["Sprint Retrospective"] = {
         },
         {
             "type": ExerciseType.FILL_GAP,
-            "question": "We are going to _____ our estimation process.",
-            "content": "We are going to improve our estimation process.",
+            "question": "We are going to _____ our estimation process and make it better.",
+            "content": "We are going to improve our estimation process and make it better.",
             "correct_answer": "improve",
             "order_index": 2.0,
             "options": {},
             "translations": {
-                "es": {"question": "We are going to _____ our estimation process."}
+                "es": {
+                    "question": "We are going to _____ our estimation process and make it better."
+                }
             },
         },
         {
@@ -15775,14 +15818,14 @@ DATA["Sprint Retrospective"] = {
         },
         {
             "type": ExerciseType.FILL_GAP,
-            "question": "I _____ we communicate earlier with the design team.",
-            "content": "I suggest we communicate earlier with the design team.",
+            "question": "I _____ we communicate earlier with the design team. I am making a proposal.",
+            "content": "I suggest we communicate earlier with the design team. I am making a proposal.",
             "correct_answer": "suggest",
             "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {
-                    "question": "I _____ we communicate earlier with the design team."
+                    "question": "I _____ we communicate earlier with the design team. Estoy haciendo una propuesta."
                 }
             },
         },
@@ -17552,13 +17595,15 @@ DATA["Backlog Refinement"] = {
         },
         {
             "type": ExerciseType.FILL_GAP,
-            "question": "This story is too _____. We need to split it.",
-            "content": "This story is too broad. We need to split it.",
+            "question": "This story is too _____. It covers too many things. We need to split it.",
+            "content": "This story is too broad. It covers too many things. We need to split it.",
             "correct_answer": "broad",
             "order_index": 2.0,
             "options": {},
             "translations": {
-                "es": {"question": "This story is too _____. We need to split it."}
+                "es": {
+                    "question": "This story is too _____. Cubre demasiadas cosas. We need to split it."
+                }
             },
         },
         {
@@ -20687,17 +20732,17 @@ DATA["Feedback"] = {
         },
         {
             "type": ExerciseType.FILL_GAP,
-            "question": "I want to _____ something about our branching strategy.",
-            "content": "I want to raise something about our branching strategy.",
+            "question": "I want to _____ a concern about our branching strategy. Raise a concern means bring it up.",
+            "content": "I want to raise a concern about our branching strategy. Raise a concern means bring it up.",
             "correct_answer": "raise",
             "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {
                     "question": "I want to _____ "
-                    "something about our "
-                    "branching "
-                    "strategy."
+                    "a concern about our "
+                    "branching strategy. "
+                    "Raise a concern significa mencionarlo."
                 }
             },
         },
