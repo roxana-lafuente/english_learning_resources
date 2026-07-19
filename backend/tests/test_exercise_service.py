@@ -77,6 +77,18 @@ class TestFillGap:
         ex = _exercise(self.TYPE, "morning", content="Good morning.")
         assert validate_answer("nice morning today", ex) is False
 
+    def test_digit_accepted_when_gap_answer_is_word(self):
+        ex = _exercise(self.TYPE, "three")
+        assert validate_answer("3", ex) is True
+
+    def test_word_accepted_when_gap_answer_is_digit(self):
+        ex = _exercise(self.TYPE, "3")
+        assert validate_answer("three", ex) is True
+
+    def test_digit_in_full_sentence_accepted(self):
+        ex = _exercise(self.TYPE, "three", content="I have three items.")
+        assert validate_answer("I have 3 items.", ex) is True
+
 
 # ---------------------------------------------------------------------------
 # multiple_choice
@@ -189,6 +201,23 @@ class TestListenAndType:
     def test_contraction_doesnt_accepted_for_does_not(self):
         ex = _exercise(self.TYPE, "She does not work on weekends.")
         assert validate_answer("She doesn't work on weekends.", ex) is True
+
+    def test_digit_accepted_when_answer_uses_word(self):
+        ex = _exercise(self.TYPE, "I have three items in my backlog.")
+        assert validate_answer("I have 3 items in my backlog", ex) is True
+
+    def test_word_accepted_when_answer_uses_digit(self):
+        ex = _exercise(self.TYPE, "I have 3 items in my backlog.")
+        assert validate_answer("I have three items in my backlog", ex) is True
+
+    def test_zero_normalised(self):
+        ex = _exercise(self.TYPE, "There are zero bugs.")
+        assert validate_answer("There are 0 bugs.", ex) is True
+
+    def test_digit_beyond_20_not_normalised(self):
+        # 21 is outside the normalisation range — "21" and "twenty one" stay distinct.
+        ex = _exercise(self.TYPE, "I have 21 tickets.")
+        assert validate_answer("I have twenty one tickets.", ex) is False
 
 
 # ---------------------------------------------------------------------------
@@ -476,6 +505,14 @@ class TestListenAndFillGap:
     def test_random_sentence_with_correct_word_rejected(self):
         ex = _exercise(self.TYPE, "morning", content="Good morning.")
         assert validate_answer("nice morning today", ex) is False
+
+    def test_digit_accepted_when_gap_answer_is_word(self):
+        ex = _exercise(self.TYPE, "three", content="I have three items.")
+        assert validate_answer("3", ex) is True
+
+    def test_word_accepted_when_gap_answer_is_digit(self):
+        ex = _exercise(self.TYPE, "3", content="I have 3 items.")
+        assert validate_answer("three", ex) is True
 
 
 # ---------------------------------------------------------------------------

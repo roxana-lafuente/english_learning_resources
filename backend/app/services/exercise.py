@@ -145,13 +145,57 @@ def _expand_contractions(text: str) -> str:
     return _CONTRACTION_RE.sub(lambda m: _CONTRACTIONS[m.group(0)], text)
 
 
+# ---------------------------------------------------------------------------
+# Number normalisation — digits 0-20 ↔ word forms
+# ---------------------------------------------------------------------------
+
+_DIGIT_TO_WORD: dict[str, str] = {
+    "0": "zero",
+    "1": "one",
+    "2": "two",
+    "3": "three",
+    "4": "four",
+    "5": "five",
+    "6": "six",
+    "7": "seven",
+    "8": "eight",
+    "9": "nine",
+    "10": "ten",
+    "11": "eleven",
+    "12": "twelve",
+    "13": "thirteen",
+    "14": "fourteen",
+    "15": "fifteen",
+    "16": "sixteen",
+    "17": "seventeen",
+    "18": "eighteen",
+    "19": "nineteen",
+    "20": "twenty",
+}
+
+# Sorted longest-first so "10" matches before "1".
+_NUMBER_RE = re.compile(
+    r"\b(" + "|".join(sorted(_DIGIT_TO_WORD, key=len, reverse=True)) + r")\b"
+)
+
+
+def _normalise_numbers(text: str) -> str:
+    """Replace digit strings (0-20) with their word equivalents.
+    Applied symmetrically to both answer and correct_answer so that a learner
+    typing "3" when the audio says "three" is accepted, and vice versa.
+    Limited to 0-20 to avoid false positives on version numbers, port numbers,
+    and other technical identifiers where digits are conventional.
+    """
+    return _NUMBER_RE.sub(lambda m: _DIGIT_TO_WORD[m.group(1)], text)
+
+
 def _normalise(text: str) -> str:
-    return _expand_contractions(text.strip().lower())
+    return _normalise_numbers(_expand_contractions(text.strip().lower()))
 
 
 def _word_list(s: str) -> list[str]:
-    """Lowercase, expand contractions, strip punctuation, split into words."""
-    s = _expand_contractions(re.sub(r"-", " ", s.lower()))
+    """Lowercase, expand contractions, normalize numbers, strip punctuation, split into words."""
+    s = _normalise_numbers(_expand_contractions(re.sub(r"-", " ", s.lower())))
     return re.sub(r"[^\w\s]", "", s).strip().split()
 
 
