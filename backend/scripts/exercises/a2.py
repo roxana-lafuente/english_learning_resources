@@ -3853,7 +3853,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.0,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "update",
                 "options": {
@@ -3871,7 +3871,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.0,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "modify",
                 "options": {
@@ -3889,7 +3889,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.0,
+                "order_index": 14.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "replace",
                 "options": {
@@ -3907,7 +3907,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.0,
+                "order_index": 18.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "clean up",
                 "options": {
@@ -3926,7 +3926,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
             # ---------- first practice ----------
             {
-                "order_index": 6.0,
+                "order_index": 2.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "I am refactoring the authentication module.",
                 "translations": {},
@@ -3941,7 +3941,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8.0,
+                "order_index": 11.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "I usually _____ the code before opening a PR.",
                 "correct_answer": "clean up",
@@ -3951,7 +3951,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
             # ---------- more vocab ----------
             {
-                "order_index": 9.0,
+                "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "extend",
                 "options": {
@@ -3969,7 +3969,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10.0,
+                "order_index": 26.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "remove",
                 "options": {
@@ -3987,7 +3987,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 30.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "deprecated",
                 "options": {
@@ -4006,7 +4006,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
             # ---------- practice round 2 ----------
             {
-                "order_index": 12.0,
+                "order_index": 15.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "This sprint I am _____ the old API with a new one.",
                 "correct_answer": "replacing",
@@ -4017,7 +4017,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13.0,
+                "order_index": 19.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "I usually _____ dependencies every sprint.",
                 "options": {
@@ -4044,7 +4044,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
             # ---------- theory ----------
             {
-                "order_index": 14.0,
+                "order_index": 34.0,
                 "type": ExerciseType.THEORY,
                 "question": "Present simple vs present continuous for code work",
                 "content": "Use present simple for what you normally do. Use present continuous for what you are doing right now or this sprint. Use 'but' to show contrast between your routine and what you are doing now.",
@@ -4085,7 +4085,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
             # ---------- post-theory practice ----------
             {
-                "order_index": 15.0,
+                "order_index": 23.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "I normally work on the frontend, _____ this sprint I am modifying the backend.",
                 "correct_answer": "but",
@@ -4096,7 +4096,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16.0,
+                "order_index": 27.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "This method is _____. I am removing it.",
                 "correct_answer": "deprecated",
@@ -4105,7 +4105,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17.0,
+                "order_index": 31.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "I am _____ the user model to support new roles.",
                 "correct_answer": "extending",
@@ -4116,7 +4116,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 18.0,
+                "order_index": 3.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "This sprint I _____ the payment flow.",
                 "options": {
@@ -4142,7 +4142,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 19.0,
+                "order_index": 8.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "I normally _____ REST, but right now I am working with GraphQL.",
                 "options": {
@@ -4168,7 +4168,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 20.0,
+                "order_index": 12.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "I am _____ the deprecated endpoints.",
                 "correct_answer": "removing",
@@ -4177,7 +4177,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 21.0,
+                "order_index": 16.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "I usually _____ the code before a PR.",
                 "correct_answer": "clean up",
@@ -4186,25 +4186,25 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 22.0,
+                "order_index": 20.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "I usually clean up the code before opening a PR.",
                 "translations": {},
             },
             {
-                "order_index": 23.0,
+                "order_index": 24.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "This sprint I am replacing the old API.",
                 "translations": {},
             },
             {
-                "order_index": 24.0,
+                "order_index": 28.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "I normally use REST, but right now I am working with GraphQL.",
                 "translations": {},
             },
             {
-                "order_index": 25.0,
+                "order_index": 32.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: refactoring",
                 "options": {
@@ -4225,7 +4225,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 26.0,
+                "order_index": 4.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: clean up",
                 "options": {
@@ -4249,7 +4249,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 27.0,
+                "order_index": 9.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: this sprint replacing",
                 "options": {
@@ -4272,7 +4272,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 28.0,
+                "order_index": 13.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "I am usually refactor after a feature.",
                 "correct_answer": "I usually refactor after a feature is complete.",
@@ -4280,7 +4280,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 29.0,
+                "order_index": 17.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "This sprint I modify the backend API.",
                 "correct_answer": "This sprint I am modifying the backend API.",
@@ -4288,7 +4288,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 30.0,
+                "order_index": 21.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "I normally use REST but right now I working with GraphQL.",
                 "correct_answer": "I normally use REST, but right now I am working with GraphQL.",
@@ -4296,7 +4296,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 31.0,
+                "order_index": 25.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read the sentence out loud: user model",
                 "content": "I am extending the user model. I usually do this when there is a new feature.",
@@ -4304,7 +4304,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Lee la oración en voz alta."}},
             },
             {
-                "order_index": 32.0,
+                "order_index": 29.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read the sentence out loud: backend API",
                 "content": "I normally work on the frontend, but this sprint I am modifying the backend API.",
@@ -4321,7 +4321,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Transforma usando: this sprint"}},
             },
             {
-                "order_index": 34.0,
+                "order_index": 5.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Add contrast: but this sprint",
                 "content": "I work on the frontend.",
@@ -4433,7 +4433,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.0,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "suggest",
                 "options": {
@@ -4448,7 +4448,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.0,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "instead",
                 "options": {
@@ -4466,7 +4466,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.0,
+                "order_index": 14.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "avoid",
                 "options": {
@@ -4484,7 +4484,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.0,
+                "order_index": 18.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "move",
                 "options": {
@@ -4502,7 +4502,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.0,
+                "order_index": 2.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "Can we consider using a constant here?",
                 "translations": {},
@@ -4517,14 +4517,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8.0,
+                "order_index": 11.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "I suggest _____ this variable.",
                 "correct_answer": "renaming",
                 "translations": {"es": {"question": "I suggest _____ this variable."}},
             },
             {
-                "order_index": 9.0,
+                "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "extract",
                 "options": {
@@ -4542,7 +4542,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10.0,
+                "order_index": 26.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "rename",
                 "options": {
@@ -4560,7 +4560,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 30.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "simplify",
                 "options": {
@@ -4578,7 +4578,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.0,
+                "order_index": 15.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "We should _____ repeating this logic.",
                 "correct_answer": "avoid",
@@ -4587,7 +4587,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13.0,
+                "order_index": 19.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Can we _____ this into a separate module?",
                 "correct_answer": "extract",
@@ -4596,7 +4596,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14.0,
+                "order_index": 23.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "I suggest _____ this function.",
                 "options": {
@@ -4622,7 +4622,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15.0,
+                "order_index": 34.0,
                 "type": ExerciseType.THEORY,
                 "question": "Making suggestions in a PR",
                 "content": "There are different ways to make suggestions during a code review.",
@@ -4670,7 +4670,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16.0,
+                "order_index": 27.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Can we use a helper function _____?",
                 "correct_answer": "instead",
@@ -4679,7 +4679,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17.0,
+                "order_index": 31.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "I think we should _____ this to a utility function.",
                 "correct_answer": "move",
@@ -4690,7 +4690,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 18.0,
+                "order_index": 3.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Can we _____ a constant instead?",
                 "options": {
@@ -4716,7 +4716,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 19.0,
+                "order_index": 8.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "What do you _____ about this approach?",
                 "options": {
@@ -4742,14 +4742,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 20.0,
+                "order_index": 12.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "I suggest _____ this variable.",
                 "correct_answer": "renaming",
                 "translations": {"es": {"question": "I suggest _____ this variable."}},
             },
             {
-                "order_index": 21.0,
+                "order_index": 16.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "Can we _____ this logic into a helper?",
                 "correct_answer": "extract",
@@ -4758,25 +4758,25 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 22.0,
+                "order_index": 20.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "I suggest renaming this variable.",
                 "translations": {},
             },
             {
-                "order_index": 23.0,
+                "order_index": 24.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "We should avoid repeating this logic.",
                 "translations": {},
             },
             {
-                "order_index": 24.0,
+                "order_index": 28.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "What do you think about this approach?",
                 "translations": {},
             },
             {
-                "order_index": 25.0,
+                "order_index": 32.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: consider",
                 "options": {
@@ -4790,7 +4790,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 26.0,
+                "order_index": 4.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: suggest renaming",
                 "options": {"words": ["suggest", "I", "this", "renaming", "variable"]},
@@ -4802,7 +4802,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 27.0,
+                "order_index": 9.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: avoid repeating",
                 "options": {
@@ -4816,7 +4816,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 28.0,
+                "order_index": 13.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "I suggest to rename this variable.",
                 "correct_answer": "I suggest renaming this variable.",
@@ -4824,7 +4824,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 29.0,
+                "order_index": 17.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "Can we consider to use a constant?",
                 "correct_answer": "Can we consider using a constant?",
@@ -4832,7 +4832,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 30.0,
+                "order_index": 21.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "We should to avoid repeating this logic.",
                 "correct_answer": "We should avoid repeating this logic.",
@@ -4840,7 +4840,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 31.0,
+                "order_index": 25.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read the sentence out loud: helper function",
                 "content": "I think we should move this to a helper function. Can we extract this logic?",
@@ -4848,7 +4848,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Lee la oración en voz alta."}},
             },
             {
-                "order_index": 32.0,
+                "order_index": 29.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read the sentence out loud: simplify",
                 "content": "I suggest simplifying this function. It is too long. What do you think?",
@@ -4865,7 +4865,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Transforma en una sugerencia."}},
             },
             {
-                "order_index": 34.0,
+                "order_index": 5.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Transform into a suggestion with avoid.",
                 "content": "We repeat this logic in two places.",
@@ -4986,7 +4986,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.0,
+                "order_index": 7.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "reproduce",
                 "options": {
@@ -5004,7 +5004,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.0,
+                "order_index": 12.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "log",
                 "options": {
@@ -5022,20 +5022,20 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.0,
+                "order_index": 2.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "I am trying to reproduce the bug.",
                 "translations": {},
             },
             {
-                "order_index": 7.0,
+                "order_index": 8.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "I am trying to _____ the bug.",
                 "correct_answer": "reproduce",
                 "translations": {"es": {"question": "I am trying to _____ the bug."}},
             },
             {
-                "order_index": 9.0,
+                "order_index": 17.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "narrow down",
                 "options": {
@@ -5053,7 +5053,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10.0,
+                "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "isolate",
                 "options": {
@@ -5071,7 +5071,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 27.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "seem",
                 "options": {
@@ -5089,7 +5089,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.0,
+                "order_index": 13.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "I am _____ the response to see what the API returns.",
                 "correct_answer": "logging",
@@ -5100,7 +5100,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13.0,
+                "order_index": 18.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "I am not sure _____ the problem is.",
                 "correct_answer": "where",
@@ -5109,7 +5109,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14.0,
+                "order_index": 23.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "The error _____ to be in the middleware.",
                 "options": {
@@ -5135,7 +5135,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15.0,
+                "order_index": 32.0,
                 "type": ExerciseType.THEORY,
                 "question": "Language for debugging",
                 "content": "Use different phrases depending on what stage of debugging you are in.",
@@ -5179,7 +5179,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16.0,
+                "order_index": 28.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "I am trying to _____ down the cause.",
                 "correct_answer": "narrow",
@@ -5188,14 +5188,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17.0,
+                "order_index": 3.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Can you take a _____ at this?",
                 "correct_answer": "look",
                 "translations": {"es": {"question": "Can you take a _____ at this?"}},
             },
             {
-                "order_index": 18.0,
+                "order_index": 9.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "I _____ the problem. The token is null.",
                 "correct_answer": "found",
@@ -5204,7 +5204,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 19.0,
+                "order_index": 14.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "This function is returning _____ instead of an array.",
                 "correct_answer": "undefined",
@@ -5215,7 +5215,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 20.0,
+                "order_index": 19.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "I cannot _____ it consistently.",
                 "options": {
@@ -5241,14 +5241,14 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 22.0,
+                "order_index": 24.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "I am trying to _____ the bug.",
                 "correct_answer": "reproduce",
                 "translations": {"es": {"question": "I am trying to _____ the bug."}},
             },
             {
-                "order_index": 23.0,
+                "order_index": 29.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "The problem _____ to be in the middleware.",
                 "correct_answer": "seems",
@@ -5257,7 +5257,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 24.0,
+                "order_index": 4.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "I _____ the problem. The token is null.",
                 "correct_answer": "found",
@@ -5266,25 +5266,25 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 26.0,
+                "order_index": 10.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "I am not sure where the problem is.",
                 "translations": {},
             },
             {
-                "order_index": 27.0,
+                "order_index": 15.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "Can you take a look at this?",
                 "translations": {},
             },
             {
-                "order_index": 28.0,
+                "order_index": 20.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "I found the problem. The token is null.",
                 "translations": {},
             },
             {
-                "order_index": 29.0,
+                "order_index": 25.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: reproduce",
                 "options": {
@@ -5299,7 +5299,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
             # original had 2-sentence answer; replaced with a single clean sentence
             {
-                "order_index": 31.0,
+                "order_index": 30.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: found",
                 "options": {
@@ -5313,7 +5313,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 32.0,
+                "order_index": 5.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "I am try to reproduce the bug.",
                 "correct_answer": "I am trying to reproduce the bug.",
@@ -5321,7 +5321,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 34.0,
+                "order_index": 11.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "I founded the problem.",
                 "correct_answer": "I found the problem.",
@@ -5329,7 +5329,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 35.0,
+                "order_index": 16.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read the sentence out loud: logging",
                 "content": "I am logging the response to see what the API returns.",
@@ -5337,7 +5337,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Lee la oración en voz alta."}},
             },
             {
-                "order_index": 36.0,
+                "order_index": 21.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read the sentence out loud: narrow down",
                 "content": "The error does not appear every time. I am trying to narrow down the cause.",
@@ -5345,7 +5345,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Lee la oración en voz alta."}},
             },
             {
-                "order_index": 37.0,
+                "order_index": 26.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read the sentence out loud: found the issue",
                 "content": "I found the issue. This function is returning undefined instead of an array.",
@@ -5353,7 +5353,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Lee la oración en voz alta."}},
             },
             {
-                "order_index": 38.0,
+                "order_index": 31.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Ask for help.",
                 "content": "I do not know where the problem is.",
@@ -5362,7 +5362,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Pide ayuda."}},
             },
             {
-                "order_index": 39.0,
+                "order_index": 6.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Report the bug found.",
                 "content": "The function does not return an array.",
@@ -5371,7 +5371,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Describe el bug encontrado."}},
             },
             {
-                "order_index": 40.0,
+                "order_index": 33.0,
                 "type": ExerciseType.ODD_ONE_OUT,
                 "question": "Which word does NOT belong?",
                 "options": {
@@ -5399,7 +5399,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 41.0,
+                "order_index": 34.0,
                 "type": ExerciseType.MATCHING,
                 "question": "Match each word with its definition.",
                 "options": {
@@ -5415,7 +5415,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
             },
             # correct A and B — restructured: A captures the collaboration aspect
             {
-                "order_index": 42.0,
+                "order_index": 35.0,
                 "type": ExerciseType.READING,
                 "question": "What is true about the debugging process?",
                 "content": "Carlos has a bug in the payment flow. The error message says the response is null. He is trying to reproduce the bug but it does not appear every time. He is logging the API response to see what it returns. He is not sure where exactly the problem is. He cannot narrow it down. 'Can you take a look at this?' he asks Ana. Ana looks at the error message. 'I think I see it,' she says. 'This function is returning undefined instead of an object. The middleware is not handling it correctly.' Carlos finds the line. The function is missing a return statement.",
@@ -5485,7 +5485,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 3.0,
+                "order_index": 7.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Sorry, can you _____ that?",
                 "correct_answer": "repeat",
@@ -5493,7 +5493,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Sorry, can you _____ that?"}},
             },
             {
-                "order_index": 4.0,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "catch",
                 "options": {
@@ -5511,7 +5511,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.0,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "mean",
                 "options": {
@@ -5529,7 +5529,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.0,
+                "order_index": 14.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "example",
                 "options": {
@@ -5547,7 +5547,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.0,
+                "order_index": 18.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "saying",
                 "options": {
@@ -5565,7 +5565,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8.0,
+                "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "same as",
                 "options": {
@@ -5583,7 +5583,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 9.0,
+                "order_index": 26.0,
                 "type": ExerciseType.THEORY,
                 "question": "Keeping the conversation going",
                 "content": "Use these phrases when you need to understand more clearly.",
@@ -5639,7 +5639,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 10.0,
+                "order_index": 11.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "What do you _____ by refactoring?",
                 "options": {
@@ -5665,7 +5665,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 15.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: example",
                 "options": {"words": ["give", "Can", "me", "you", "an", "example?"]},
@@ -5677,7 +5677,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.0,
+                "order_index": 19.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Sorry, I did not _____ that. Can you say it again?",
                 "correct_answer": "catch",
@@ -5689,7 +5689,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13.0,
+                "order_index": 23.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "So you are _____ the bug only happens in production?",
                 "content": "So you are saying the bug only happens in production?",
@@ -5702,7 +5702,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14.0,
+                "order_index": 3.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read aloud: same as a function",
                 "content": "Is that the same as a function?",
@@ -5712,7 +5712,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15.0,
+                "order_index": 8.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "And what _____ next?",
                 "options": {
@@ -5738,7 +5738,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16.0,
+                "order_index": 12.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: mean by",
                 "options": {
@@ -5752,7 +5752,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17.0,
+                "order_index": 16.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Is that the _____ as a function?",
                 "correct_answer": "same",
@@ -5762,13 +5762,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 18.0,
+                "order_index": 20.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "Sorry, I did not catch that. Can you say it again?",
                 "translations": {},
             },
             {
-                "order_index": 19.0,
+                "order_index": 24.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "What do you mean refactoring?",
                 "correct_answer": "What do you mean by refactoring?",
@@ -5776,7 +5776,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 20.0,
+                "order_index": 4.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read aloud: what happens next",
                 "content": "And what happens next?",
@@ -5786,7 +5786,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 21.0,
+                "order_index": 9.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "So you are _____ the bug only happens in production?",
                 "correct_answer": "saying",
@@ -5798,7 +5798,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 22.0,
+                "order_index": 13.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "Sorry, can you _____ that differently?",
                 "content": "Sorry, can you say that differently?",
@@ -5809,7 +5809,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 23.0,
+                "order_index": 17.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Rewrite as a follow-up question.",
                 "content": "I do not understand refactoring.",
@@ -5820,7 +5820,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 24.0,
+                "order_index": 21.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: did not catch",
                 "options": {"words": ["catch", "I", "did", "not", "that.", "Sorry,"]},
@@ -5840,7 +5840,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 26.0,
+                "order_index": 5.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "Can you give me an example?",
                 "translations": {},
@@ -5955,7 +5955,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.0,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "approval",
                 "options": {
@@ -5973,7 +5973,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.0,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "merge",
                 "options": {
@@ -5991,7 +5991,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.0,
+                "order_index": 14.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "access",
                 "options": {
@@ -6009,7 +6009,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.0,
+                "order_index": 18.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "in review",
                 "options": {
@@ -6027,7 +6027,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.0,
+                "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "talk to",
                 "options": {
@@ -6045,7 +6045,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.0,
+                "order_index": 26.0,
                 "type": ExerciseType.THEORY,
                 "question": "Asking about processes",
                 "content": "Use these question patterns to find out how things work on your team.",
@@ -6114,7 +6114,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8.0,
+                "order_index": 2.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "What is the _____ for opening a ticket?",
                 "correct_answer": "process",
@@ -6124,13 +6124,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 9.0,
+                "order_index": 7.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "What is the process for opening a ticket?",
                 "translations": {},
             },
             {
-                "order_index": 10.0,
+                "order_index": 11.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Who do I _____ to about access to the repository?",
                 "options": {
@@ -6156,7 +6156,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 15.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: code review process",
                 "options": {
@@ -6179,7 +6179,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.0,
+                "order_index": 19.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Do I need _____ before I merge?",
                 "correct_answer": "approval",
@@ -6187,7 +6187,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Do I need _____ before I merge?"}},
             },
             {
-                "order_index": 13.0,
+                "order_index": 23.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "Who is the right _____ to ask about the deployment process?",
                 "content": "Who is the right person to ask about the deployment process?",
@@ -6200,7 +6200,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14.0,
+                "order_index": 3.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read aloud: how long does a PR review take",
                 "content": "How long does a PR review usually take?",
@@ -6212,7 +6212,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15.0,
+                "order_index": 8.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "What _____ after I finish a ticket?",
                 "options": {
@@ -6238,7 +6238,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16.0,
+                "order_index": 12.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: in review",
                 "options": {"words": ["I", "do", "to", "move", "it", "in", "review?"]},
@@ -6250,7 +6250,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17.0,
+                "order_index": 16.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Who do I talk to about _____ to the repository?",
                 "correct_answer": "access",
@@ -6262,13 +6262,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 18.0,
+                "order_index": 20.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "Do I need approval before I merge?",
                 "translations": {},
             },
             {
-                "order_index": 19.0,
+                "order_index": 24.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "How the code review process works here?",
                 "correct_answer": "How does the code review process work here?",
@@ -6276,7 +6276,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 20.0,
+                "order_index": 4.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read aloud: who do I talk to about deployments",
                 "content": "Who do I talk to about the deployment process?",
@@ -6288,7 +6288,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 21.0,
+                "order_index": 9.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "How long does a PR review usually _____?",
                 "correct_answer": "take",
@@ -6298,7 +6298,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 22.0,
+                "order_index": 13.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "What _____ after I finish a ticket?",
                 "content": "What happens after I finish a ticket?",
@@ -6309,7 +6309,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 23.0,
+                "order_index": 17.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Rewrite as a process question.",
                 "content": "I do not know the process for opening a ticket.",
@@ -6320,7 +6320,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 24.0,
+                "order_index": 21.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: right person to ask",
                 "options": {
@@ -6352,7 +6352,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 26.0,
+                "order_index": 5.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "What happens after I finish a ticket? Do I move it to in review?",
                 "translations": {},
@@ -6464,7 +6464,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.0,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "staging environment",
                 "options": {
@@ -6482,7 +6482,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.0,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "environment variables",
                 "options": {
@@ -6500,7 +6500,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.0,
+                "order_index": 14.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "monitoring",
                 "options": {
@@ -6518,7 +6518,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.0,
+                "order_index": 18.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "style guide",
                 "options": {
@@ -6536,7 +6536,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.0,
+                "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "design system",
                 "options": {
@@ -6554,7 +6554,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.0,
+                "order_index": 26.0,
                 "type": ExerciseType.THEORY,
                 "question": "Asking about tools",
                 "content": "Use these question patterns to find out about the tools and systems your team uses.",
@@ -6615,7 +6615,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8.0,
+                "order_index": 2.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Where do I find the API _____?",
                 "correct_answer": "documentation",
@@ -6623,13 +6623,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Where do I find the API _____?"}},
             },
             {
-                "order_index": 9.0,
+                "order_index": 7.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "Do we use Jira or Linear for tickets?",
                 "translations": {},
             },
             {
-                "order_index": 10.0,
+                "order_index": 11.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "What is the _____ strategy here?",
                 "options": {
@@ -6655,7 +6655,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 15.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: staging environment",
                 "options": {
@@ -6669,7 +6669,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.0,
+                "order_index": 19.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Where do I find the environment _____?",
                 "correct_answer": "variables",
@@ -6679,7 +6679,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13.0,
+                "order_index": 23.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "What _____ do we use for monitoring?",
                 "content": "What tool do we use for monitoring?",
@@ -6690,7 +6690,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14.0,
+                "order_index": 3.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read aloud: is there a style guide",
                 "content": "Is there a style guide for the code?",
@@ -6700,7 +6700,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15.0,
+                "order_index": 8.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "_____ there a design system?",
                 "options": {
@@ -6726,7 +6726,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16.0,
+                "order_index": 12.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: branching strategy",
                 "options": {
@@ -6740,7 +6740,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17.0,
+                "order_index": 16.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Do we use Jira or Linear for _____?",
                 "correct_answer": "tickets",
@@ -6750,13 +6750,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 18.0,
+                "order_index": 20.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "Where do I find the environment variables?",
                 "translations": {},
             },
             {
-                "order_index": 19.0,
+                "order_index": 24.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "Where I find the API documentation?",
                 "correct_answer": "Where do I find the API documentation?",
@@ -6764,7 +6764,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 20.0,
+                "order_index": 4.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read aloud: what tool do we use for monitoring",
                 "content": "What tool do we use for monitoring?",
@@ -6776,7 +6776,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 21.0,
+                "order_index": 9.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Is there a _____ guide for the code?",
                 "correct_answer": "style",
@@ -6786,7 +6786,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 22.0,
+                "order_index": 13.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "Do we have a _____ environment?",
                 "content": "Do we have a staging environment?",
@@ -6795,7 +6795,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Do we have a _____ environment?"}},
             },
             {
-                "order_index": 23.0,
+                "order_index": 17.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Rewrite as a question about tools.",
                 "content": "I do not know the branching strategy.",
@@ -6808,7 +6808,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 24.0,
+                "order_index": 21.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: environment variables",
                 "options": {
@@ -6838,7 +6838,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 26.0,
+                "order_index": 5.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "Is there a style guide for the code?",
                 "translations": {},
@@ -6959,7 +6959,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.0,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "differently",
                 "options": {
@@ -6977,7 +6977,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.0,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "acronym",
                 "options": {
@@ -6995,7 +6995,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.0,
+                "order_index": 14.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "stand for",
                 "options": {
@@ -7013,7 +7013,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.0,
+                "order_index": 18.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "context",
                 "options": {
@@ -7031,7 +7031,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.0,
+                "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "correctly",
                 "options": {
@@ -7049,7 +7049,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.0,
+                "order_index": 26.0,
                 "type": ExerciseType.THEORY,
                 "question": "Language for navigating confusion",
                 "content": "Use these phrases when you do not understand something in a technical conversation.",
@@ -7114,7 +7114,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8.0,
+                "order_index": 2.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Sorry, I do not _____.",
                 "correct_answer": "follow",
@@ -7122,13 +7122,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Sorry, I do not _____."}},
             },
             {
-                "order_index": 9.0,
+                "order_index": 7.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "Sorry, I do not follow. Can you explain that again?",
                 "translations": {},
             },
             {
-                "order_index": 10.0,
+                "order_index": 11.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Can you say that _____?",
                 "options": {
@@ -7154,7 +7154,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 15.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: idempotent in this context",
                 "options": {
@@ -7176,7 +7176,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.0,
+                "order_index": 19.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "What does that _____ stand for?",
                 "correct_answer": "acronym",
@@ -7184,7 +7184,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "What does that _____ stand for?"}},
             },
             {
-                "order_index": 13.0,
+                "order_index": 23.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "So if I understand _____, the service sends the request?",
                 "content": "So if I understand correctly, the service sends the request?",
@@ -7197,7 +7197,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14.0,
+                "order_index": 3.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read aloud: can you show me an example",
                 "content": "Can you show me an example?",
@@ -7207,7 +7207,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15.0,
+                "order_index": 8.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Are you _____ the function runs twice?",
                 "options": {
@@ -7233,7 +7233,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16.0,
+                "order_index": 12.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: not sure I understand",
                 "options": {"words": ["sure", "not", "I", "understand.", "am", "I"]},
@@ -7245,7 +7245,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17.0,
+                "order_index": 16.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Can you _____ that differently?",
                 "correct_answer": "say",
@@ -7253,13 +7253,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Can you _____ that differently?"}},
             },
             {
-                "order_index": 18.0,
+                "order_index": 20.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "What does that acronym stand for?",
                 "translations": {},
             },
             {
-                "order_index": 19.0,
+                "order_index": 24.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "Sorry, I do not following.",
                 "correct_answer": "Sorry, I do not follow.",
@@ -7267,7 +7267,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 20.0,
+                "order_index": 4.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read aloud: if I understand correctly",
                 "content": "So if I understand correctly, the service sends the request and waits for the response?",
@@ -7277,7 +7277,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 21.0,
+                "order_index": 9.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "So if I understand _____, the service sends the request?",
                 "correct_answer": "correctly",
@@ -7289,7 +7289,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 22.0,
+                "order_index": 13.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "What does _____ mean in this context?",
                 "content": "What does idempotent mean in this context?",
@@ -7300,7 +7300,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 23.0,
+                "order_index": 17.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Rewrite as a clarification question.",
                 "content": "I do not understand what idempotent means.",
@@ -7311,7 +7311,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 24.0,
+                "order_index": 21.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: are you saying",
                 "options": {
@@ -7341,7 +7341,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 26.0,
+                "order_index": 5.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "I am not sure I understand. Are you saying the function runs twice?",
                 "translations": {},
@@ -7453,7 +7453,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 2.0,
+                "order_index": 6.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "definition of done",
                 "options": {
@@ -7471,7 +7471,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 3.0,
+                "order_index": 10.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "acceptance criteria",
                 "options": {
@@ -7489,7 +7489,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 4.0,
+                "order_index": 14.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "endpoint",
                 "options": {
@@ -7507,7 +7507,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 5.0,
+                "order_index": 18.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "priority",
                 "options": {
@@ -7525,7 +7525,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 6.0,
+                "order_index": 22.0,
                 "type": ExerciseType.VOCABULARY,
                 "question": "blocked by",
                 "options": {
@@ -7543,7 +7543,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 7.0,
+                "order_index": 26.0,
                 "type": ExerciseType.THEORY,
                 "question": "Clarifying a ticket before you start",
                 "content": "Ask these questions before you start working on a ticket to avoid surprises.",
@@ -7611,7 +7611,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 8.0,
+                "order_index": 2.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "What is the expected _____ when the user clicks this button?",
                 "correct_answer": "behavior",
@@ -7623,13 +7623,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 9.0,
+                "order_index": 7.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "What is the expected behavior when the user clicks this button?",
                 "translations": {},
             },
             {
-                "order_index": 10.0,
+                "order_index": 11.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Is this ticket _____ by anything?",
                 "options": {
@@ -7655,7 +7655,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 11.0,
+                "order_index": 15.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: who is this feature for",
                 "options": {
@@ -7681,7 +7681,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 12.0,
+                "order_index": 19.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "What is the _____ of done for this story?",
                 "correct_answer": "definition",
@@ -7691,7 +7691,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 13.0,
+                "order_index": 23.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "What is the _____ of this ticket?",
                 "content": "What is the priority of this ticket?",
@@ -7702,7 +7702,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 14.0,
+                "order_index": 3.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read aloud: is there a design for this",
                 "content": "Is there a design for this?",
@@ -7712,7 +7712,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 15.0,
+                "order_index": 8.0,
                 "type": ExerciseType.MULTIPLE_CHOICE,
                 "question": "Is there an existing _____ for this or do I need to create a new one?",
                 "options": {
@@ -7738,7 +7738,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 16.0,
+                "order_index": 12.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: does this need a unit test",
                 "options": {"words": ["need", "this", "Does", "a", "unit", "test?"]},
@@ -7750,7 +7750,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 17.0,
+                "order_index": 16.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Is this ticket blocked by _____?",
                 "correct_answer": "anything",
@@ -7760,13 +7760,13 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 18.0,
+                "order_index": 20.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "Is there an existing endpoint for this or do I need to create a new one?",
                 "translations": {},
             },
             {
-                "order_index": 19.0,
+                "order_index": 24.0,
                 "type": ExerciseType.ERROR_CORRECTION,
                 "question": "What is the expected behavior when the user click this button?",
                 "correct_answer": "What is the expected behavior when the user clicks this button?",
@@ -7774,7 +7774,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 20.0,
+                "order_index": 4.0,
                 "type": ExerciseType.READ_ALOUD,
                 "question": "Read aloud: what is the definition of done",
                 "content": "What is the definition of done for this story?",
@@ -7786,7 +7786,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 21.0,
+                "order_index": 9.0,
                 "type": ExerciseType.FILL_GAP,
                 "question": "Who is this feature _____, the admin or the end user?",
                 "correct_answer": "for",
@@ -7798,7 +7798,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 22.0,
+                "order_index": 13.0,
                 "type": ExerciseType.LISTEN_AND_FILL_GAP,
                 "question": "Does this _____ a unit test?",
                 "content": "Does this need a unit test?",
@@ -7807,7 +7807,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {"es": {"question": "Does this _____ a unit test?"}},
             },
             {
-                "order_index": 23.0,
+                "order_index": 17.0,
                 "type": ExerciseType.SENTENCE_TRANSFORMATION,
                 "question": "Rewrite as a ticket clarification question.",
                 "content": "I do not know who this feature is for.",
@@ -7820,7 +7820,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 },
             },
             {
-                "order_index": 24.0,
+                "order_index": 21.0,
                 "type": ExerciseType.REORDER_WORDS,
                 "question": "Reorder to make a correct sentence: what is the priority",
                 "options": {
@@ -7842,7 +7842,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "translations": {},
             },
             {
-                "order_index": 26.0,
+                "order_index": 5.0,
                 "type": ExerciseType.LISTEN_AND_REPEAT,
                 "correct_answer": "What is the definition of done for this story?",
                 "translations": {},
@@ -7970,7 +7970,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 2.0,
+            "order_index": 5.0,
             "type": ExerciseType.VOCABULARY,
             "question": "moved",
             "options": {
@@ -7988,7 +7988,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 3.0,
+            "order_index": 9.0,
             "type": ExerciseType.VOCABULARY,
             "question": "replaced",
             "options": {
@@ -8006,7 +8006,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 4.0,
+            "order_index": 13.0,
             "type": ExerciseType.VOCABULARY,
             "question": "removed",
             "options": {
@@ -8024,7 +8024,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 5.0,
+            "order_index": 17.0,
             "type": ExerciseType.VOCABULARY,
             "question": "because",
             "options": {
@@ -8042,7 +8042,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 6.0,
+            "order_index": 21.0,
             "type": ExerciseType.VOCABULARY,
             "question": "confusing",
             "options": {
@@ -8057,7 +8057,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 7.0,
+            "order_index": 24.0,
             "type": ExerciseType.VOCABULARY,
             "question": "decision",
             "options": {
@@ -8075,7 +8075,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 8.0,
+            "order_index": 27.0,
             "type": ExerciseType.THEORY,
             "question": "Explaining what changed and why",
             "content": "Use the past simple and 'because' to explain changes and "
@@ -8143,7 +8143,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 9.0,
+            "order_index": 2.0,
             "type": ExerciseType.FILL_GAP,
             "question": "We _____ this button because the old design was confusing.",
             "correct_answer": "changed",
@@ -8157,14 +8157,14 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 10.0,
+            "order_index": 6.0,
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We changed this button because the old design was "
             "confusing.",
             "translations": {},
         },
         {
-            "order_index": 11.0,
+            "order_index": 10.0,
             "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "We _____ the sidebar because users did not use it.",
             "options": {
@@ -8191,7 +8191,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 12.0,
+            "order_index": 14.0,
             "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: moved navigation because",
             "options": {
@@ -8222,7 +8222,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 13.0,
+            "order_index": 18.0,
             "type": ExerciseType.FILL_GAP,
             "question": "We replaced the old form _____ a new one.",
             "correct_answer": "with",
@@ -8232,7 +8232,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 14.0,
+            "order_index": 22.0,
             "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We _____ the sidebar because the data showed nobody was "
             "clicking it.",
@@ -8250,7 +8250,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 15.0,
+            "order_index": 25.0,
             "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: changed because confusing",
             "content": "We changed this button because the old design was confusing.",
@@ -8261,7 +8261,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 16.0,
+            "order_index": 3.0,
             "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "We moved the button to the top _____ users could not find it.",
             "options": {
@@ -8289,7 +8289,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 17.0,
+            "order_index": 7.0,
             "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: replaced old form",
             "options": {
@@ -8315,7 +8315,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 18.0,
+            "order_index": 11.0,
             "type": ExerciseType.FILL_GAP,
             "question": "The old design was _____ for new users.",
             "correct_answer": "confusing",
@@ -8325,13 +8325,13 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 19.0,
+            "order_index": 15.0,
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We removed the sidebar because users did not use it.",
             "translations": {},
         },
         {
-            "order_index": 20.0,
+            "order_index": 19.0,
             "type": ExerciseType.ERROR_CORRECTION,
             "question": "We change this button because the old design was confusing.",
             "correct_answer": "We changed this button because the old design was "
@@ -8340,7 +8340,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "order_index": 21.0,
+            "order_index": 23.0,
             "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: moved navigation to the top",
             "content": "We moved the navigation to the top because users could not "
@@ -8352,7 +8352,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 22.0,
+            "order_index": 26.0,
             "type": ExerciseType.FILL_GAP,
             "question": "This was a design _____.",
             "correct_answer": "decision",
@@ -8360,7 +8360,7 @@ DATA["Sprint Review"] = {
             "translations": {"es": {"question": "This was a design _____."}},
         },
         {
-            "order_index": 23.0,
+            "order_index": 4.0,
             "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We _____ the old form with a new one.",
             "content": "We replaced the old form with a new one.",
@@ -8371,7 +8371,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 24.0,
+            "order_index": 8.0,
             "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'because'.",
             "content": "The old design was confusing. We changed the button.",
@@ -8383,7 +8383,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 25.0,
+            "order_index": 12.0,
             "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: removed because too slow",
             "options": {
@@ -8409,7 +8409,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 26.0,
+            "order_index": 16.0,
             "type": ExerciseType.ERROR_CORRECTION,
             "question": "We moved the button because the old design is confusing.",
             "correct_answer": "We moved the button because the old design was "
@@ -8419,7 +8419,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "order_index": 27.0,
+            "order_index": 20.0,
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We replaced the old form with a new one because it "
             "was too slow.",
@@ -8573,7 +8573,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 2.0,
+            "order_index": 5.0,
             "type": ExerciseType.VOCABULARY,
             "question": "dropping off",
             "options": {
@@ -8591,7 +8591,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 3.0,
+            "order_index": 9.0,
             "type": ExerciseType.VOCABULARY,
             "question": "so that",
             "options": {
@@ -8610,7 +8610,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 4.0,
+            "order_index": 13.0,
             "type": ExerciseType.VOCABULARY,
             "question": "feedback",
             "options": {
@@ -8632,7 +8632,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 5.0,
+            "order_index": 17.0,
             "type": ExerciseType.VOCABULARY,
             "question": "data",
             "options": {
@@ -8656,7 +8656,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 6.0,
+            "order_index": 21.0,
             "type": ExerciseType.VOCABULARY,
             "question": "step",
             "options": {
@@ -8674,7 +8674,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 7.0,
+            "order_index": 24.0,
             "type": ExerciseType.VOCABULARY,
             "question": "progress bar",
             "options": {
@@ -8701,7 +8701,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 8.0,
+            "order_index": 27.0,
             "type": ExerciseType.THEORY,
             "question": "Presenting a feature with context",
             "content": "Explain why you built the feature and what it does for "
@@ -8810,7 +8810,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 9.0,
+            "order_index": 2.0,
             "type": ExerciseType.FILL_GAP,
             "question": "We _____ this feature because users were dropping off at "
             "checkout.",
@@ -8826,14 +8826,14 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 10.0,
+            "order_index": 6.0,
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We built this feature because users were dropping "
             "off at checkout.",
             "translations": {},
         },
         {
-            "order_index": 11.0,
+            "order_index": 10.0,
             "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "We added a progress bar _____ the user knows how many "
             "steps are left.",
@@ -8862,7 +8862,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 12.0,
+            "order_index": 14.0,
             "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: built dropping off "
             "at checkout",
@@ -8892,7 +8892,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 13.0,
+            "order_index": 18.0,
             "type": ExerciseType.FILL_GAP,
             "question": "The data _____ that users were confused at this step.",
             "correct_answer": "showed",
@@ -8904,7 +8904,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 14.0,
+            "order_index": 22.0,
             "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We added a progress bar so that the user _____ how many "
             "steps are left.",
@@ -8922,7 +8922,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 15.0,
+            "order_index": 25.0,
             "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: built based on user feedback",
             "content": "We built this based on user feedback.",
@@ -8932,7 +8932,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 16.0,
+            "order_index": 3.0,
             "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "The old flow _____ five steps. The new flow has three.",
             "options": {
@@ -8961,7 +8961,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 17.0,
+            "order_index": 7.0,
             "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: dropping off so "
             "progress bar",
@@ -8989,7 +8989,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 18.0,
+            "order_index": 11.0,
             "type": ExerciseType.FILL_GAP,
             "question": "We built this _____ on user feedback.",
             "correct_answer": "based",
@@ -9000,13 +9000,13 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 19.0,
+            "order_index": 15.0,
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "The data showed that users were confused at this step.",
             "translations": {},
         },
         {
-            "order_index": 20.0,
+            "order_index": 19.0,
             "type": ExerciseType.ERROR_CORRECTION,
             "question": "We build this feature because users were dropping off.",
             "correct_answer": "We built this feature because users were dropping off.",
@@ -9015,7 +9015,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "order_index": 21.0,
+            "order_index": 23.0,
             "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: old flow had five steps",
             "content": "The old flow had five steps. The new flow has three.",
@@ -9025,7 +9025,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 22.0,
+            "order_index": 26.0,
             "type": ExerciseType.FILL_GAP,
             "question": "This feature shows the user where they _____ in the flow.",
             "correct_answer": "are",
@@ -9040,7 +9040,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 23.0,
+            "order_index": 4.0,
             "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "Users were dropping off at checkout, _____ we added a "
             "progress bar.",
@@ -9058,7 +9058,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 24.0,
+            "order_index": 8.0,
             "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'so'.",
             "content": "Users were dropping off. We added a progress bar.",
@@ -9069,7 +9069,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 25.0,
+            "order_index": 12.0,
             "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: data showed confused "
             "at this step",
@@ -9098,7 +9098,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 26.0,
+            "order_index": 16.0,
             "type": ExerciseType.ERROR_CORRECTION,
             "question": "We added a progress bar so that the user know how many "
             "steps are left.",
@@ -9109,7 +9109,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "order_index": 27.0,
+            "order_index": 20.0,
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We built this based on user feedback. The data "
             "showed users were confused.",
@@ -9253,7 +9253,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 2.0,
+            "order_index": 5.0,
             "type": ExerciseType.VOCABULARY,
             "question": "dependency",
             "options": {
@@ -9276,7 +9276,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 3.0,
+            "order_index": 9.0,
             "type": ExerciseType.VOCABULARY,
             "question": "pushed",
             "options": {
@@ -9294,7 +9294,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 4.0,
+            "order_index": 13.0,
             "type": ExerciseType.VOCABULARY,
             "question": "scope",
             "options": {
@@ -9312,7 +9312,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 5.0,
+            "order_index": 17.0,
             "type": ExerciseType.VOCABULARY,
             "question": "include",
             "options": {
@@ -9330,7 +9330,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 6.0,
+            "order_index": 21.0,
             "type": ExerciseType.VOCABULARY,
             "question": "ran out of",
             "options": {
@@ -9348,7 +9348,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 7.0,
+            "order_index": 24.0,
             "type": ExerciseType.VOCABULARY,
             "question": "out of scope",
             "options": {
@@ -9366,7 +9366,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 8.0,
+            "order_index": 27.0,
             "type": ExerciseType.THEORY,
             "question": "Talking about what did not make it",
             "content": "Use the past simple to explain what happened and 'going "
@@ -9452,7 +9452,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 9.0,
+            "order_index": 2.0,
             "type": ExerciseType.FILL_GAP,
             "question": "We did not _____ this story because there was a "
             "dependency on the backend team.",
@@ -9468,14 +9468,14 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 10.0,
+            "order_index": 6.0,
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We did not finish this story because there was a "
             "dependency on the backend team.",
             "translations": {},
         },
         {
-            "order_index": 11.0,
+            "order_index": 10.0,
             "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "We _____ out of time for this feature.",
             "options": {
@@ -9502,7 +9502,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 12.0,
+            "order_index": 14.0,
             "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: going to include "
             "next sprint",
@@ -9530,7 +9530,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 13.0,
+            "order_index": 18.0,
             "type": ExerciseType.FILL_GAP,
             "question": "This feature is out of _____ for this sprint.",
             "correct_answer": "scope",
@@ -9540,7 +9540,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 14.0,
+            "order_index": 22.0,
             "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We _____ this story to the next sprint.",
             "content": "We pushed this story to the next sprint.",
@@ -9551,7 +9551,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 15.0,
+            "order_index": 25.0,
             "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: ran out of time pick it up",
             "content": "We ran out of time. We are going to pick it up in the "
@@ -9563,7 +9563,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 16.0,
+            "order_index": 3.0,
             "type": ExerciseType.MULTIPLE_CHOICE,
             "question": "We are going to _____ it in the next sprint.",
             "options": {
@@ -9589,7 +9589,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 17.0,
+            "order_index": 7.0,
             "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: story did not make "
             "it into",
@@ -9616,7 +9616,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 18.0,
+            "order_index": 11.0,
             "type": ExerciseType.FILL_GAP,
             "question": "There was a _____ on the backend team.",
             "correct_answer": "dependency",
@@ -9627,13 +9627,13 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 19.0,
+            "order_index": 15.0,
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "This feature is out of scope for this sprint.",
             "translations": {},
         },
         {
-            "order_index": 20.0,
+            "order_index": 19.0,
             "type": ExerciseType.ERROR_CORRECTION,
             "question": "We did not finished this story because there was a "
             "dependency.",
@@ -9644,7 +9644,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "order_index": 21.0,
+            "order_index": 23.0,
             "type": ExerciseType.READ_ALOUD,
             "question": "Read aloud: dependency on the backend team",
             "content": "We did not finish this story because there was a "
@@ -9656,7 +9656,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 22.0,
+            "order_index": 26.0,
             "type": ExerciseType.FILL_GAP,
             "question": "We _____ it to sprint 13.",
             "correct_answer": "pushed",
@@ -9664,7 +9664,7 @@ DATA["Sprint Review"] = {
             "translations": {"es": {"question": "We _____ it to sprint 13."}},
         },
         {
-            "order_index": 23.0,
+            "order_index": 4.0,
             "type": ExerciseType.LISTEN_AND_FILL_GAP,
             "question": "We are going to _____ it after the release.",
             "content": "We are going to pick it up after the release.",
@@ -9675,7 +9675,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 24.0,
+            "order_index": 8.0,
             "type": ExerciseType.SENTENCE_TRANSFORMATION,
             "question": "Combine the two sentences using 'because'.",
             "content": "We did not finish this story. There was a dependency.",
@@ -9687,7 +9687,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 25.0,
+            "order_index": 12.0,
             "type": ExerciseType.REORDER_WORDS,
             "question": "Reorder to make a correct sentence: out of scope for "
             "this sprint",
@@ -9714,7 +9714,7 @@ DATA["Sprint Review"] = {
             },
         },
         {
-            "order_index": 26.0,
+            "order_index": 16.0,
             "type": ExerciseType.ERROR_CORRECTION,
             "question": "We are going to included it in the next sprint.",
             "correct_answer": "We are going to include it in the next sprint.",
@@ -9723,7 +9723,7 @@ DATA["Sprint Review"] = {
             "translations": {},
         },
         {
-            "order_index": 27.0,
+            "order_index": 20.0,
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "correct_answer": "We did not finish this story. We are going to "
             "include it in the next sprint.",
@@ -9882,7 +9882,7 @@ DATA["Sprint Review"] = {
             "question": "look into",
             "content": "look into",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "look into",
                 "definition": "to investigate or check something",
@@ -9905,7 +9905,7 @@ DATA["Sprint Review"] = {
             "question": "concern",
             "content": "concern",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "concern",
                 "definition": "a worry or problem someone mentions",
@@ -9934,7 +9934,7 @@ DATA["Sprint Review"] = {
             "question": "note",
             "content": "note (something)",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "note",
                 "definition": "to acknowledge or record something said",
@@ -9957,7 +9957,7 @@ DATA["Sprint Review"] = {
             "question": "expected",
             "content": "expected",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "expected",
                 "definition": "what was planned or assumed to happen",
@@ -9980,7 +9980,7 @@ DATA["Sprint Review"] = {
             "question": "address",
             "content": "address (an issue)",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "address",
                 "definition": "to deal with or respond to a problem",
@@ -10003,7 +10003,7 @@ DATA["Sprint Review"] = {
             "question": "valid",
             "content": "valid",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "valid",
                 "definition": "reasonable or acceptable",
@@ -10027,7 +10027,7 @@ DATA["Sprint Review"] = {
             "content": "When a stakeholder raises a concern, use these phrases "
             "to respond professionally.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -10061,7 +10061,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "That's a valid point.",
             "correct_answer": "That's a valid point.",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {},
         },
@@ -10069,7 +10069,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "We will look into it.",
             "correct_answer": "We will look into it.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -10077,7 +10077,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Thanks for raising that concern.",
             "correct_answer": "Thanks for raising that concern.",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {},
             "translations": {},
         },
@@ -10086,7 +10086,7 @@ DATA["Sprint Review"] = {
             "question": "That's a ___ point. We should look into it.",
             "content": "That's a valid point. We should look into it.",
             "correct_answer": "valid",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {},
             "translations": {
                 "es": {"question": "That's a ___ point. We should look into it."}
@@ -10097,7 +10097,7 @@ DATA["Sprint Review"] = {
             "question": "We will ___ into that issue after the review.",
             "content": "We will look into that issue after the review.",
             "correct_answer": "look",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {"question": "We will ___ into that issue after the review."}
@@ -10108,7 +10108,7 @@ DATA["Sprint Review"] = {
             "question": "I'll ___ that for the next sprint.",
             "content": "I'll note that for the next sprint.",
             "correct_answer": "note",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {"es": {"question": "I'll ___ that for the next sprint."}},
         },
@@ -10117,7 +10117,7 @@ DATA["Sprint Review"] = {
             "question": "We need to ___ the performance concern.",
             "content": "We need to address the performance concern.",
             "correct_answer": "address",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {
                 "es": {"question": "We need to ___ the performance concern."}
@@ -10129,7 +10129,7 @@ DATA["Sprint Review"] = {
             "is the best response?",
             "content": None,
             "correct_answer": "b",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "That is not our problem."},
@@ -10164,7 +10164,7 @@ DATA["Sprint Review"] = {
             "question": "Which phrase means you will investigate the issue?",
             "content": None,
             "correct_answer": "a",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "We will look into it."},
@@ -10190,7 +10190,7 @@ DATA["Sprint Review"] = {
             "question": "Thanks for raising that ___.",
             "content": "Thanks for raising that concern.",
             "correct_answer": "concern",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {"es": {"question": "Thanks for raising that ___."}},
         },
@@ -10199,7 +10199,7 @@ DATA["Sprint Review"] = {
             "question": "The behavior was not what we ___.",
             "content": "The behavior was not what we expected.",
             "correct_answer": "expected",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {"es": {"question": "The behavior was not what we ___."}},
         },
@@ -10208,7 +10208,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: valid concern",
             "content": None,
             "correct_answer": "That's a valid concern.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {"words": ["concern.", "a", "That's", "valid"]},
             "translations": {
                 "es": {"question": "Reorder to make a correct sentence: valid concern"}
@@ -10219,7 +10219,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: look into it",
             "content": None,
             "correct_answer": "We will look into it.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {"words": ["into", "will", "it.", "We", "look"]},
             "translations": {
                 "es": {"question": "Reorder to make a correct sentence: look into it"}
@@ -10230,7 +10230,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: note that",
             "content": None,
             "correct_answer": "I'll note that for the next sprint.",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {
                 "words": ["sprint.", "for", "next", "I'll", "that", "the", "note"]
             },
@@ -10243,7 +10243,7 @@ DATA["Sprint Review"] = {
             "question": "Read aloud: 'We plan to address it.'",
             "content": "We plan to address it.",
             "correct_answer": "We plan to address it.",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {},
         },
@@ -10252,7 +10252,7 @@ DATA["Sprint Review"] = {
             "question": "Read aloud: 'I'll note that for the next sprint.'",
             "content": "I'll note that for the next sprint.",
             "correct_answer": "I'll note that for the next sprint.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {},
         },
@@ -10261,7 +10261,7 @@ DATA["Sprint Review"] = {
             "question": "That's a vallid concern.",
             "content": "That's a valid concern.",
             "correct_answer": "That's a valid concern.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {},
             "translations": {},
         },
@@ -10270,7 +10270,7 @@ DATA["Sprint Review"] = {
             "question": "We will look in it.",
             "content": "We will look into it.",
             "correct_answer": "We will look into it.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -10280,7 +10280,7 @@ DATA["Sprint Review"] = {
             "point. We will look into it.'",
             "content": None,
             "correct_answer": "That's a valid point and we will look into it.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {
                 "es": {
@@ -10449,7 +10449,7 @@ DATA["Sprint Review"] = {
             "question": "only happens",
             "content": "only happens",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "only happens",
                 "definition": "occurs exclusively in specific conditions",
@@ -10476,7 +10476,7 @@ DATA["Sprint Review"] = {
             "question": "reproduce",
             "content": "reproduce (a bug)",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "reproduce",
                 "definition": "to make a bug happen again intentionally",
@@ -10505,7 +10505,7 @@ DATA["Sprint Review"] = {
             "question": "impact",
             "content": "impact",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "impact",
                 "definition": "the effect or consequence of a bug",
@@ -10535,7 +10535,7 @@ DATA["Sprint Review"] = {
             "question": "fix",
             "content": "fix (a bug)",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "fix",
                 "definition": "to repair or resolve a problem in the code",
@@ -10558,7 +10558,7 @@ DATA["Sprint Review"] = {
             "question": "affects",
             "content": "affects",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "affects",
                 "definition": "has a negative impact on something or someone",
@@ -10581,7 +10581,7 @@ DATA["Sprint Review"] = {
             "question": "workaround",
             "content": "workaround",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "workaround",
                 "definition": "a temporary solution while the real fix is pending",
@@ -10612,7 +10612,7 @@ DATA["Sprint Review"] = {
             "question": "How to explain a bug in a sprint review",
             "content": "Use these phrases to describe a bug clearly during a review.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -10649,7 +10649,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "We found a bug during the demo.",
             "correct_answer": "We found a bug during the demo.",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {},
         },
@@ -10657,7 +10657,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "The impact is low.",
             "correct_answer": "The impact is low.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -10665,7 +10665,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "There is a workaround for now.",
             "correct_answer": "There is a workaround for now.",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {},
             "translations": {},
         },
@@ -10674,7 +10674,7 @@ DATA["Sprint Review"] = {
             "question": "We ___ a bug during the demo.",
             "content": "We found a bug during the demo.",
             "correct_answer": "found",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {},
             "translations": {"es": {"question": "We ___ a bug during the demo."}},
         },
@@ -10683,7 +10683,7 @@ DATA["Sprint Review"] = {
             "question": "It only ___ when the user is not logged in.",
             "content": "It only happens when the user is not logged in.",
             "correct_answer": "happens",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {"question": "It only ___ when the user is not logged in."}
@@ -10694,7 +10694,7 @@ DATA["Sprint Review"] = {
             "question": "The ___ is low because very few users are affected.",
             "content": "The impact is low because very few users are affected.",
             "correct_answer": "impact",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {
@@ -10707,7 +10707,7 @@ DATA["Sprint Review"] = {
             "question": "There is a ___ for now: use the old export button.",
             "content": "There is a workaround for now: use the old export button.",
             "correct_answer": "workaround",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {
                 "es": {"question": "There is a ___ for now: use the old export button."}
@@ -10718,7 +10718,7 @@ DATA["Sprint Review"] = {
             "question": "What does 'workaround' mean?",
             "content": None,
             "correct_answer": "b",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "A permanent fix for the bug."},
@@ -10761,7 +10761,7 @@ DATA["Sprint Review"] = {
             "question": "Which phrase describes who is affected by a bug?",
             "content": None,
             "correct_answer": "c",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "We can reproduce it."},
@@ -10790,7 +10790,7 @@ DATA["Sprint Review"] = {
             "question": "We can ___ it every time on Safari.",
             "content": "We can reproduce it every time on Safari.",
             "correct_answer": "reproduce",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {"es": {"question": "We can ___ it every time on Safari."}},
         },
@@ -10799,7 +10799,7 @@ DATA["Sprint Review"] = {
             "question": "It ___ users who export large files.",
             "content": "It affects users who export large files.",
             "correct_answer": "affects",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {
                 "es": {"question": "It ___ users who export large files."}
@@ -10810,7 +10810,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: found a bug",
             "content": None,
             "correct_answer": "We found a bug during the demo.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {"words": ["bug", "demo.", "We", "during", "a", "found", "the"]},
             "translations": {
                 "es": {"question": "Reorder to make a correct sentence: found a bug"}
@@ -10821,7 +10821,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: only happens",
             "content": None,
             "correct_answer": "It only happens when the user is not logged in.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {
                 "words": [
                     "not",
@@ -10845,7 +10845,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: workaround for now",
             "content": None,
             "correct_answer": "There is a workaround for now.",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {"words": ["now.", "is", "There", "workaround", "for", "a"]},
             "translations": {
                 "es": {
@@ -10858,7 +10858,7 @@ DATA["Sprint Review"] = {
             "question": "Read aloud: 'We will fix it in the next sprint.'",
             "content": "We will fix it in the next sprint.",
             "correct_answer": "We will fix it in the next sprint.",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {},
         },
@@ -10867,7 +10867,7 @@ DATA["Sprint Review"] = {
             "question": "Read aloud: 'The impact is low, but we will fix it.'",
             "content": "The impact is low, but we will fix it.",
             "correct_answer": "The impact is low, but we will fix it.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {},
         },
@@ -10876,7 +10876,7 @@ DATA["Sprint Review"] = {
             "question": "We finded a bug during the demo.",
             "content": "We found a bug during the demo.",
             "correct_answer": "We found a bug during the demo.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {},
             "translations": {},
         },
@@ -10885,7 +10885,7 @@ DATA["Sprint Review"] = {
             "question": "There is a workarond for now.",
             "content": "There is a workaround for now.",
             "correct_answer": "There is a workaround for now.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -10895,7 +10895,7 @@ DATA["Sprint Review"] = {
             "low. We will fix it next sprint.'",
             "content": None,
             "correct_answer": "The impact is low, but we will fix it next sprint.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {
                 "es": {
@@ -11004,7 +11004,7 @@ DATA["Sprint Review"] = {
             "question": "carry over",
             "content": "carry over",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "carry over",
                 "definition": "to move an unfinished task to the next sprint",
@@ -11031,7 +11031,7 @@ DATA["Sprint Review"] = {
             "question": "focus on",
             "content": "focus on",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "focus on",
                 "definition": "to concentrate effort on a specific area",
@@ -11054,7 +11054,7 @@ DATA["Sprint Review"] = {
             "question": "goal",
             "content": "goal",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "goal",
                 "definition": "the main objective for the sprint",
@@ -11082,7 +11082,7 @@ DATA["Sprint Review"] = {
             "question": "capacity",
             "content": "capacity",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "capacity",
                 "definition": "the amount of work the team can handle in a sprint",
@@ -11112,7 +11112,7 @@ DATA["Sprint Review"] = {
             "question": "tentative",
             "content": "tentative",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "tentative",
                 "definition": "not confirmed, subject to change",
@@ -11135,7 +11135,7 @@ DATA["Sprint Review"] = {
             "question": "aim",
             "content": "aim to",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "aim",
                 "definition": "to intend or plan to do something",
@@ -11159,7 +11159,7 @@ DATA["Sprint Review"] = {
             "content": "Use these expressions to explain the team's plans for the "
             "upcoming sprint.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -11199,7 +11199,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "We will carry over two stories.",
             "correct_answer": "We will carry over two stories.",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {},
         },
@@ -11207,7 +11207,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Next sprint, we will focus on performance.",
             "correct_answer": "Next sprint, we will focus on performance.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -11215,7 +11215,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "We aim to ship the feature by end of sprint.",
             "correct_answer": "We aim to ship the feature by end of sprint.",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {},
             "translations": {},
         },
@@ -11224,7 +11224,7 @@ DATA["Sprint Review"] = {
             "question": "We will ___ over two stories to the next sprint.",
             "content": "We will carry over two stories to the next sprint.",
             "correct_answer": "carry",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {},
             "translations": {
                 "es": {"question": "We will ___ over two stories to the next sprint."}
@@ -11235,7 +11235,7 @@ DATA["Sprint Review"] = {
             "question": "Next sprint, we will ___ on the payment flow.",
             "content": "Next sprint, we will focus on the payment flow.",
             "correct_answer": "focus",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {"question": "Next sprint, we will ___ on the payment flow."}
@@ -11246,7 +11246,7 @@ DATA["Sprint Review"] = {
             "question": "The ___ of the next sprint is to improve checkout.",
             "content": "The goal of the next sprint is to improve checkout.",
             "correct_answer": "goal",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {"question": "The ___ of the next sprint is to improve checkout."}
@@ -11257,7 +11257,7 @@ DATA["Sprint Review"] = {
             "question": "Our ___ is lower next sprint because of holidays.",
             "content": "Our capacity is lower next sprint because of holidays.",
             "correct_answer": "capacity",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {
                 "es": {"question": "Our ___ is lower next sprint because of holidays."}
@@ -11269,7 +11269,7 @@ DATA["Sprint Review"] = {
             "sprint?",
             "content": None,
             "correct_answer": "b",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "pick up"},
@@ -11298,7 +11298,7 @@ DATA["Sprint Review"] = {
             "tentative'?",
             "content": None,
             "correct_answer": "a",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "Not confirmed, may change."},
@@ -11326,7 +11326,7 @@ DATA["Sprint Review"] = {
             "question": "We will ___ up the payment flow next sprint.",
             "content": "We will pick up the payment flow next sprint.",
             "correct_answer": "pick",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {"question": "We will ___ up the payment flow next sprint."}
@@ -11337,7 +11337,7 @@ DATA["Sprint Review"] = {
             "question": "We ___ to ship the feature by end of sprint.",
             "content": "We aim to ship the feature by end of sprint.",
             "correct_answer": "aim",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {
                 "es": {"question": "We ___ to ship the feature by end of sprint."}
@@ -11348,7 +11348,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: carry over stories",
             "content": None,
             "correct_answer": "We will carry over two stories to the next sprint.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {
                 "words": [
                     "sprint.",
@@ -11374,7 +11374,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: focus on payment flow",
             "content": None,
             "correct_answer": "Next sprint, we will focus on the payment flow.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {
                 "words": [
                     "flow.",
@@ -11401,7 +11401,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: goal of next sprint",
             "content": None,
             "correct_answer": "The goal of the next sprint is to improve checkout.",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {
                 "words": [
                     "checkout.",
@@ -11430,7 +11430,7 @@ DATA["Sprint Review"] = {
             "holidays.'",
             "content": "Our capacity is lower next sprint because of holidays.",
             "correct_answer": "Our capacity is lower next sprint because of holidays.",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {},
         },
@@ -11439,7 +11439,7 @@ DATA["Sprint Review"] = {
             "question": "Read aloud: 'The release date is tentative.'",
             "content": "The release date is tentative.",
             "correct_answer": "The release date is tentative.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {},
         },
@@ -11448,7 +11448,7 @@ DATA["Sprint Review"] = {
             "question": "We will carry on two stories to the next sprint.",
             "content": "We will carry over two stories to the next sprint.",
             "correct_answer": "We will carry over two stories to the next sprint.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {},
             "translations": {},
         },
@@ -11457,7 +11457,7 @@ DATA["Sprint Review"] = {
             "question": "We aim to ship the feature by end of sprint.",
             "content": "We aim to ship the feature by end of sprint.",
             "correct_answer": "We aim to ship the feature by end of sprint.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -11467,7 +11467,7 @@ DATA["Sprint Review"] = {
             "lower. We have holidays.'",
             "content": None,
             "correct_answer": "Our capacity is lower because we have holidays.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {
                 "es": {
@@ -11605,7 +11605,7 @@ DATA["Sprint Review"] = {
             "question": "opening",
             "content": "opening",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "opening",
                 "definition": "navigating to or launching a page or modal",
@@ -11628,7 +11628,7 @@ DATA["Sprint Review"] = {
             "question": "loading",
             "content": "loading",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "loading",
                 "definition": "fetching data and rendering it on the screen",
@@ -11651,7 +11651,7 @@ DATA["Sprint Review"] = {
             "question": "redirecting",
             "content": "redirecting",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "redirecting",
                 "definition": "automatically sending the user to a different page",
@@ -11679,7 +11679,7 @@ DATA["Sprint Review"] = {
             "question": "entering",
             "content": "entering",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "entering",
                 "definition": "typing text into a field",
@@ -11702,7 +11702,7 @@ DATA["Sprint Review"] = {
             "question": "notice",
             "content": "notice",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "notice",
                 "definition": "to draw attention to something visible on screen",
@@ -11727,7 +11727,7 @@ DATA["Sprint Review"] = {
             "question": "walk through",
             "content": "walk through",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "walk through",
                 "definition": "to demonstrate or explain step by step",
@@ -11751,7 +11751,7 @@ DATA["Sprint Review"] = {
             "content": "When demoing a feature, narrate each action using the present "
             "continuous so stakeholders can follow along.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -11788,7 +11788,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I'm clicking the checkout button now.",
             "correct_answer": "I'm clicking the checkout button now.",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {},
         },
@@ -11796,7 +11796,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Notice how the page is loading.",
             "correct_answer": "Notice how the page is loading.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -11804,7 +11804,7 @@ DATA["Sprint Review"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I'm going to walk through the new flow.",
             "correct_answer": "I'm going to walk through the new flow.",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {},
             "translations": {},
         },
@@ -11813,7 +11813,7 @@ DATA["Sprint Review"] = {
             "question": "I'm going to ___ through the new checkout flow.",
             "content": "I'm going to walk through the new checkout flow.",
             "correct_answer": "walk",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {},
             "translations": {
                 "es": {"question": "I'm going to ___ through the new checkout flow."}
@@ -11824,7 +11824,7 @@ DATA["Sprint Review"] = {
             "question": "___ how the table updates automatically.",
             "content": "Notice how the table updates automatically.",
             "correct_answer": "Notice",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {"question": "___ how the table updates automatically."}
@@ -11835,7 +11835,7 @@ DATA["Sprint Review"] = {
             "question": "The app is ___ to the dashboard after login.",
             "content": "The app is redirecting to the dashboard after login.",
             "correct_answer": "redirecting",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {"question": "The app is ___ to the dashboard after login."}
@@ -11846,7 +11846,7 @@ DATA["Sprint Review"] = {
             "question": "I'm ___ my username in the field.",
             "content": "I'm entering my username in the field.",
             "correct_answer": "entering",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {"es": {"question": "I'm ___ my username in the field."}},
         },
@@ -11855,7 +11855,7 @@ DATA["Sprint Review"] = {
             "question": "Which phrase introduces the start of a demo?",
             "content": None,
             "correct_answer": "c",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "We found a bug."},
@@ -11885,7 +11885,7 @@ DATA["Sprint Review"] = {
             "happening?",
             "content": None,
             "correct_answer": "a",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "options": [
                     {
@@ -11927,7 +11927,7 @@ DATA["Sprint Review"] = {
             "question": "I'm ___ the settings page now.",
             "content": "I'm opening the settings page now.",
             "correct_answer": "opening",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {"es": {"question": "I'm ___ the settings page now."}},
         },
@@ -11936,7 +11936,7 @@ DATA["Sprint Review"] = {
             "question": "The data is ___ from the server.",
             "content": "The data is loading from the server.",
             "correct_answer": "loading",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {"es": {"question": "The data is ___ from the server."}},
         },
@@ -11945,7 +11945,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: walk through the flow",
             "content": None,
             "correct_answer": "I'm going to walk through the new flow.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {
                 "words": [
                     "going",
@@ -11970,7 +11970,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: clicking the button",
             "content": None,
             "correct_answer": "I'm clicking the checkout button now.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {
                 "words": ["now.", "button", "checkout", "clicking", "the", "I'm"]
             },
@@ -11986,7 +11986,7 @@ DATA["Sprint Review"] = {
             "question": "Reorder to make a correct sentence: notice how it updates",
             "content": None,
             "correct_answer": "Notice how the table updates automatically.",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {
                 "words": ["automatically.", "table", "Notice", "the", "how", "updates"]
             },
@@ -12002,7 +12002,7 @@ DATA["Sprint Review"] = {
             "question": "Read aloud: 'After login, the app is redirecting to the dashboard.'",
             "content": "After login, the app is redirecting to the dashboard.",
             "correct_answer": "After login, the app is redirecting to the dashboard.",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {},
         },
@@ -12011,7 +12011,7 @@ DATA["Sprint Review"] = {
             "question": "Read aloud: 'I'm entering the search term now.'",
             "content": "I'm entering the search term now.",
             "correct_answer": "I'm entering the search term now.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {},
         },
@@ -12020,7 +12020,7 @@ DATA["Sprint Review"] = {
             "question": "I'm walk through the new checkout flow.",
             "content": "I'm walking through the new checkout flow.",
             "correct_answer": "I'm walking through the new checkout flow.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {},
             "translations": {},
         },
@@ -12029,7 +12029,7 @@ DATA["Sprint Review"] = {
             "question": "Notice how the page is load the data.",
             "content": "Notice how the page is loading the data.",
             "correct_answer": "Notice how the page is loading the data.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -12039,7 +12039,7 @@ DATA["Sprint Review"] = {
             "The page is loading.'",
             "content": None,
             "correct_answer": "I'm clicking the button and the page is loading.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {
                 "es": {
@@ -12196,7 +12196,7 @@ DATA["Sprint Planning"] = {
             "question": "complexity",
             "content": "complexity",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "complexity",
                 "definition": "How difficult or involved a story is.",
@@ -12219,7 +12219,7 @@ DATA["Sprint Planning"] = {
             "question": "story points",
             "content": "story points",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "story points",
                 "definition": "Units used to measure the complexity of a story.",
@@ -12244,7 +12244,7 @@ DATA["Sprint Planning"] = {
             "question": "split",
             "content": "split",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "split",
                 "definition": "To divide a large story into smaller ones.",
@@ -12269,7 +12269,7 @@ DATA["Sprint Planning"] = {
             "question": "bigger than",
             "content": "bigger than",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 16.0,
             "options": {
                 "word": "bigger than",
                 "definition": "More complex than expected.",
@@ -12292,7 +12292,7 @@ DATA["Sprint Planning"] = {
             "question": "similar",
             "content": "similar",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 19.0,
             "options": {
                 "word": "similar",
                 "definition": "Like something the team did before.",
@@ -12315,7 +12315,7 @@ DATA["Sprint Planning"] = {
             "question": "agree",
             "content": "agree",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 22.0,
             "options": {
                 "word": "agree",
                 "definition": "To have the same opinion as someone else.",
@@ -12338,7 +12338,7 @@ DATA["Sprint Planning"] = {
             "question": "not sure",
             "content": "not sure",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 25.0,
             "options": {
                 "word": "not sure",
                 "definition": "Not certain about something.",
@@ -12362,7 +12362,7 @@ DATA["Sprint Planning"] = {
             "content": "Use these phrases during sprint planning to give your estimate and "
             "explain your reasoning.",
             "correct_answer": "understood",
-            "order_index": 9,
+            "order_index": 28.0,
             "options": {
                 "examples": [
                     {
@@ -12411,7 +12411,7 @@ DATA["Sprint Planning"] = {
             "question": "I think this is _____ than a three.",
             "content": "I think this is bigger than a three.",
             "correct_answer": "bigger",
-            "order_index": 10,
+            "order_index": 2.0,
             "options": {},
             "translations": {"es": {"question": "I think this is _____ than a three."}},
         },
@@ -12419,7 +12419,7 @@ DATA["Sprint Planning"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I think this is a three.",
             "correct_answer": "I think this is a three.",
-            "order_index": 11,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -12428,7 +12428,7 @@ DATA["Sprint Planning"] = {
             "question": "Can we _____ this story? It is too big for one sprint.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 12,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "break"},
@@ -12455,7 +12455,7 @@ DATA["Sprint Planning"] = {
             "question": "Reorder to make a correct sentence: five story points",
             "content": None,
             "correct_answer": "I think this is five story points.",
-            "order_index": 13,
+            "order_index": 14.0,
             "options": {
                 "words": ["think", "I", "this", "five", "is", "story", "points."]
             },
@@ -12470,7 +12470,7 @@ DATA["Sprint Planning"] = {
             "question": "I am not _____. I need more information.",
             "content": "I am not sure. I need more information.",
             "correct_answer": "sure",
-            "order_index": 14,
+            "order_index": 17.0,
             "options": {},
             "translations": {
                 "es": {"question": "I am not _____. I need more information."}
@@ -12481,7 +12481,7 @@ DATA["Sprint Planning"] = {
             "question": "I _____ with Carlos. I think this is a five.",
             "content": "I agree with Carlos. I think this is a five.",
             "correct_answer": "agree",
-            "order_index": 15,
+            "order_index": 20.0,
             "options": {},
             "translations": {
                 "es": {"question": "I _____ with Carlos. I think this is a five."}
@@ -12492,7 +12492,7 @@ DATA["Sprint Planning"] = {
             "question": "Read aloud: 'Did we do something similar before?'",
             "content": "Did we do something similar before?",
             "correct_answer": "Did we do something similar before?",
-            "order_index": 16,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -12501,7 +12501,7 @@ DATA["Sprint Planning"] = {
             "question": "I think this is bigger because there is a _____ on the backend.",
             "content": None,
             "correct_answer": "a",
-            "order_index": 17,
+            "order_index": 26.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "dependency"},
@@ -12528,7 +12528,7 @@ DATA["Sprint Planning"] = {
             "question": "Reorder to make a correct sentence: not sure, need more information",
             "content": None,
             "correct_answer": "I am not sure. I need more information.",
-            "order_index": 18,
+            "order_index": 3.0,
             "options": {
                 "words": [
                     "sure.",
@@ -12553,7 +12553,7 @@ DATA["Sprint Planning"] = {
             "question": "This is _____ to something we did in sprint 10.",
             "content": "This is similar to something we did in sprint 10.",
             "correct_answer": "similar",
-            "order_index": 19,
+            "order_index": 7.0,
             "options": {},
             "translations": {
                 "es": {"question": "This is _____ to something we did in sprint 10."}
@@ -12564,7 +12564,7 @@ DATA["Sprint Planning"] = {
             "content": "I think this is bigger than that. There is a dependency on the backend.",
             "correct_answer": "I think this is bigger than that. There is a dependency on the "
             "backend.",
-            "order_index": 20,
+            "order_index": 11.0,
             "options": {},
             "translations": {},
         },
@@ -12573,7 +12573,7 @@ DATA["Sprint Planning"] = {
             "question": "I think this is more big than a three.",
             "content": "I think this is bigger than a three.",
             "correct_answer": "I think this is bigger than a three.",
-            "order_index": 21,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -12582,7 +12582,7 @@ DATA["Sprint Planning"] = {
             "question": "Read aloud: 'I agree with Carlos. I think this is a five.'",
             "content": "I agree with Carlos. I think this is a five.",
             "correct_answer": "I agree with Carlos. I think this is a five.",
-            "order_index": 22,
+            "order_index": 18.0,
             "options": {},
             "translations": {},
         },
@@ -12591,7 +12591,7 @@ DATA["Sprint Planning"] = {
             "question": "The _____ of this story is high.",
             "content": "The complexity of this story is high.",
             "correct_answer": "complexity",
-            "order_index": 23,
+            "order_index": 21.0,
             "options": {},
             "translations": {"es": {"question": "The _____ of this story is high."}},
         },
@@ -12613,7 +12613,7 @@ DATA["Sprint Planning"] = {
             "content": None,
             "correct_answer": "I think this is a five because there is a dependency on the "
             "backend.",
-            "order_index": 25,
+            "order_index": 27.0,
             "options": {},
             "translations": {
                 "es": {
@@ -12628,7 +12628,7 @@ DATA["Sprint Planning"] = {
             "question": "Reorder to make a correct sentence: too big for one sprint",
             "content": None,
             "correct_answer": "This is too big for one sprint.",
-            "order_index": 26,
+            "order_index": 4.0,
             "options": {"words": ["big", "This", "too", "is", "one", "for", "sprint."]},
             "translations": {
                 "es": {
@@ -12642,7 +12642,7 @@ DATA["Sprint Planning"] = {
             "question": "I am agree with Carlos.",
             "content": "I agree with Carlos.",
             "correct_answer": "I agree with Carlos.",
-            "order_index": 27,
+            "order_index": 8.0,
             "options": {},
             "translations": {},
         },
@@ -12650,7 +12650,7 @@ DATA["Sprint Planning"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Can we split this story? It is too big for one sprint.",
             "correct_answer": "Can we split this story? It is too big for one sprint.",
-            "order_index": 28,
+            "order_index": 12.0,
             "options": {},
             "translations": {},
         },
@@ -12783,7 +12783,7 @@ DATA["Sprint Planning"] = {
             "question": "commit",
             "content": "commit (to a scope)",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "commit",
                 "definition": "To formally agree to complete something in the sprint.",
@@ -12810,7 +12810,7 @@ DATA["Sprint Planning"] = {
             "question": "prioritize",
             "content": "prioritize",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "prioritize",
                 "definition": "To decide what is most important.",
@@ -12833,7 +12833,7 @@ DATA["Sprint Planning"] = {
             "question": "comfortable",
             "content": "comfortable",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "comfortable",
                 "definition": "Confident and willing to agree to something.",
@@ -12856,7 +12856,7 @@ DATA["Sprint Planning"] = {
             "question": "realistic",
             "content": "realistic",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "realistic",
                 "definition": "Possible to achieve given the time and resources.",
@@ -12881,7 +12881,7 @@ DATA["Sprint Planning"] = {
             "question": "push back",
             "content": "push back",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "push back",
                 "definition": "To politely disagree or resist taking on more work.",
@@ -12908,7 +12908,7 @@ DATA["Sprint Planning"] = {
             "question": "if",
             "content": "if",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "if",
                 "definition": "Used to describe a condition and its consequence.",
@@ -12937,7 +12937,7 @@ DATA["Sprint Planning"] = {
             "content": "Use these phrases during sprint planning to discuss what the team can "
             "commit to.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -12985,7 +12985,7 @@ DATA["Sprint Planning"] = {
             "question": "I think we have _____ for six story points.",
             "content": "I think we have capacity for six story points.",
             "correct_answer": "capacity",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "I think we have _____ for six story points."}
@@ -12995,7 +12995,7 @@ DATA["Sprint Planning"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I am comfortable committing to these three stories.",
             "correct_answer": "I am comfortable committing to these three stories.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -13004,7 +13004,7 @@ DATA["Sprint Planning"] = {
             "question": "I do not think this is _____ for one sprint.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "possible"},
@@ -13031,7 +13031,7 @@ DATA["Sprint Planning"] = {
             "content": None,
             "correct_answer": "If we include this story, we are not going to finish the payment "
             "flow.",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "If",
@@ -13062,7 +13062,7 @@ DATA["Sprint Planning"] = {
             "question": "I think we should _____ the login feature.",
             "content": "I think we should prioritize the login feature.",
             "correct_answer": "prioritize",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {"question": "I think we should _____ the login feature."}
@@ -13073,7 +13073,7 @@ DATA["Sprint Planning"] = {
             "question": "I need to push _____ on this. We do not have capacity.",
             "content": "I need to push back on this. We do not have capacity.",
             "correct_answer": "back",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {
@@ -13086,7 +13086,7 @@ DATA["Sprint Planning"] = {
             "question": "Read aloud: 'I do not think we can finish this in one sprint.'",
             "content": "I do not think we can finish this in one sprint.",
             "correct_answer": "I do not think we can finish this in one sprint.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -13095,7 +13095,7 @@ DATA["Sprint Planning"] = {
             "question": "If we take this on, we are going to _____ more time.",
             "content": None,
             "correct_answer": "c",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "want"},
@@ -13122,7 +13122,7 @@ DATA["Sprint Planning"] = {
             "stories",
             "content": None,
             "correct_answer": "I am comfortable committing to these three stories.",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": [
                     "comfortable",
@@ -13148,7 +13148,7 @@ DATA["Sprint Planning"] = {
             "question": "Can we _____ this to the next sprint?",
             "content": "Can we move this to the next sprint?",
             "correct_answer": "move",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {"question": "Can we _____ this to the next sprint?"}
@@ -13159,7 +13159,7 @@ DATA["Sprint Planning"] = {
             "content": "If we include this story, we are not going to finish the payment flow.",
             "correct_answer": "If we include this story, we are not going to finish the payment "
             "flow.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -13168,7 +13168,7 @@ DATA["Sprint Planning"] = {
             "question": "I am comfortable to commit to these three stories.",
             "content": "I am comfortable committing to these three stories.",
             "correct_answer": "I am comfortable committing to these three stories.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -13180,7 +13180,7 @@ DATA["Sprint Planning"] = {
             "next sprint?",
             "correct_answer": "I think we should prioritize the login feature. Can we move this "
             "to the next sprint?",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -13189,7 +13189,7 @@ DATA["Sprint Planning"] = {
             "question": "I do not think this is _____ for one sprint.",
             "content": "I do not think this is realistic for one sprint.",
             "correct_answer": "realistic",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {"question": "I do not think this is _____ for one sprint."}
@@ -13200,7 +13200,7 @@ DATA["Sprint Planning"] = {
             "question": "I think we have _____ for six story points.",
             "content": "I think we have capacity for six story points.",
             "correct_answer": "capacity",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {"question": "I think we have _____ for six story points."}
@@ -13213,7 +13213,7 @@ DATA["Sprint Planning"] = {
             "content": None,
             "correct_answer": "If we include this story, we are not going to finish the payment "
             "flow.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -13228,7 +13228,7 @@ DATA["Sprint Planning"] = {
             "question": "Reorder to make a correct sentence: push back on this",
             "content": None,
             "correct_answer": "I need to push back on this.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {"words": ["back", "push", "I", "to", "need", "on", "this."]},
             "translations": {
                 "es": {
@@ -13241,7 +13241,7 @@ DATA["Sprint Planning"] = {
             "question": "I do not think we can to finish this in one sprint.",
             "content": "I do not think we can finish this in one sprint.",
             "correct_answer": "I do not think we can finish this in one sprint.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -13250,7 +13250,7 @@ DATA["Sprint Planning"] = {
             "content": "I need to push back on this. We do not have capacity for this story.",
             "correct_answer": "I need to push back on this. We do not have capacity for this "
             "story.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -13404,7 +13404,7 @@ DATA["Sprint Planning"] = {
             "question": "edge case",
             "content": "edge case",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "edge case",
                 "definition": "An unusual situation the feature must also handle.",
@@ -13435,7 +13435,7 @@ DATA["Sprint Planning"] = {
             "question": "permission",
             "content": "permission",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "permission",
                 "definition": "The access rights a user has.",
@@ -13458,7 +13458,7 @@ DATA["Sprint Planning"] = {
             "question": "cover",
             "content": "cover",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "cover",
                 "definition": "To include something in the scope of a story.",
@@ -13490,7 +13490,7 @@ DATA["Sprint Planning"] = {
             "question": "before we start",
             "content": "before we start",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "before we start",
                 "definition": "Prior to beginning work on the story.",
@@ -13513,7 +13513,7 @@ DATA["Sprint Planning"] = {
             "question": "unclear",
             "content": "unclear",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "unclear",
                 "definition": "Not easy to understand or interpret.",
@@ -13536,7 +13536,7 @@ DATA["Sprint Planning"] = {
             "question": "assumption",
             "content": "assumption",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "assumption",
                 "definition": "Something you believe to be true without confirmation.",
@@ -13569,7 +13569,7 @@ DATA["Sprint Planning"] = {
             "content": "Use these questions to clarify a story "
             "before the team commits to it.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -13669,7 +13669,7 @@ DATA["Sprint Planning"] = {
             "question": "What is the acceptance _____ for this story?",
             "content": "What is the acceptance criteria for this story?",
             "correct_answer": "criteria",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "What is the acceptance _____ for this story?"}
@@ -13679,7 +13679,7 @@ DATA["Sprint Planning"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "What is the acceptance criteria for this story?",
             "correct_answer": "What is the acceptance criteria for this story?",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -13688,7 +13688,7 @@ DATA["Sprint Planning"] = {
             "question": "Does this story _____ the backend or just the frontend?",
             "content": None,
             "correct_answer": "b",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "include"},
@@ -13722,7 +13722,7 @@ DATA["Sprint Planning"] = {
             "content": None,
             "correct_answer": "Can we add acceptance criteria "
             "before the sprint starts?",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "we",
@@ -13756,7 +13756,7 @@ DATA["Sprint Planning"] = {
             "question": "The requirements are _____. I need more information.",
             "content": "The requirements are unclear. I need more information.",
             "correct_answer": "unclear",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {
@@ -13769,7 +13769,7 @@ DATA["Sprint Planning"] = {
             "question": "What happens if the user does not have _____?",
             "content": "What happens if the user does not have permission?",
             "correct_answer": "permission",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {"question": "What happens if the user does not have _____?"}
@@ -13782,7 +13782,7 @@ DATA["Sprint Planning"] = {
             "content": "I cannot estimate this until I understand the requirements.",
             "correct_answer": "I cannot estimate this until I "
             "understand the requirements.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -13791,7 +13791,7 @@ DATA["Sprint Planning"] = {
             "question": "I am making an _____ here. Can we confirm this?",
             "content": None,
             "correct_answer": "a",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "assumption"},
@@ -13818,7 +13818,7 @@ DATA["Sprint Planning"] = {
             "user does not have permission",
             "content": None,
             "correct_answer": "What happens if the user does not have permission?",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": [
                     "happens",
@@ -13849,7 +13849,7 @@ DATA["Sprint Planning"] = {
             "question": "I need more information _____ we start.",
             "content": "I need more information before we start.",
             "correct_answer": "before",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {"question": "I need more information _____ we start."}
@@ -13862,7 +13862,7 @@ DATA["Sprint Planning"] = {
             "correct_answer": "The requirements are unclear. I "
             "need more information before we "
             "start.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -13871,7 +13871,7 @@ DATA["Sprint Planning"] = {
             "question": "What is the acceptance criteria's for this story?",
             "content": "What is the acceptance criteria for this story?",
             "correct_answer": "What is the acceptance criteria for this story?",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -13881,7 +13881,7 @@ DATA["Sprint Planning"] = {
             "backend or just the frontend?'",
             "content": "Does this story cover the backend or just the frontend?",
             "correct_answer": "Does this story cover the backend or just the frontend?",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -13890,7 +13890,7 @@ DATA["Sprint Planning"] = {
             "question": "I am making an _____ here. Can we confirm this?",
             "content": "I am making an assumption here. Can we confirm this?",
             "correct_answer": "assumption",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {"question": "I am making an _____ here. Can we confirm this?"}
@@ -13901,7 +13901,7 @@ DATA["Sprint Planning"] = {
             "question": "I cannot _____ this until I understand the requirements.",
             "content": "I cannot estimate this until I understand the requirements.",
             "correct_answer": "estimate",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {
@@ -13924,7 +13924,7 @@ DATA["Sprint Planning"] = {
             "correct_answer": "The requirements are unclear. Can "
             "we add acceptance criteria before "
             "the sprint starts?",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -13948,7 +13948,7 @@ DATA["Sprint Planning"] = {
             "question": "Reorder to make a correct sentence: is the design ready?",
             "content": None,
             "correct_answer": "Is the design ready for this?",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {"words": ["design", "Is", "ready", "the", "for", "this?"]},
             "translations": {
                 "es": {
@@ -13967,7 +13967,7 @@ DATA["Sprint Planning"] = {
             "question": "What happens if the user don't have permission?",
             "content": "What happens if the user does not have permission?",
             "correct_answer": "What happens if the user does not have permission?",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -13978,7 +13978,7 @@ DATA["Sprint Planning"] = {
             "correct_answer": "I am making an assumption here. "
             "Can we confirm this before we "
             "start?",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -14133,7 +14133,7 @@ DATA["Sprint Retrospective"] = {
             "question": "collaboration",
             "content": "collaboration",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "collaboration",
                 "definition": "Working together effectively with others.",
@@ -14156,7 +14156,7 @@ DATA["Sprint Retrospective"] = {
             "question": "smooth",
             "content": "smooth",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "smooth",
                 "definition": "Without problems or difficulties.",
@@ -14179,7 +14179,7 @@ DATA["Sprint Retrospective"] = {
             "question": "improved",
             "content": "improved",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "improved",
                 "definition": "Got better compared to before.",
@@ -14202,7 +14202,7 @@ DATA["Sprint Retrospective"] = {
             "question": "highlight",
             "content": "highlight",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "highlight",
                 "definition": "The best or most positive moment.",
@@ -14227,7 +14227,7 @@ DATA["Sprint Retrospective"] = {
             "question": "proud of",
             "content": "proud of",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "proud of",
                 "definition": "Feeling good about something you or the team achieved.",
@@ -14251,7 +14251,7 @@ DATA["Sprint Retrospective"] = {
             "question": "appreciated",
             "content": "appreciated",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "appreciated",
                 "definition": "Recognized and valued something someone did.",
@@ -14275,7 +14275,7 @@ DATA["Sprint Retrospective"] = {
             "content": "Use these phrases in a retrospective to describe successes and give credit "
             "to the team.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -14320,7 +14320,7 @@ DATA["Sprint Retrospective"] = {
             "question": "The deployment _____ well this sprint.",
             "content": "The deployment went well this sprint.",
             "correct_answer": "went",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "The deployment _____ well this sprint."}
@@ -14330,7 +14330,7 @@ DATA["Sprint Retrospective"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "The deployment went well this sprint.",
             "correct_answer": "The deployment went well this sprint.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -14339,7 +14339,7 @@ DATA["Sprint Retrospective"] = {
             "question": "The collaboration with the backend team was _____.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "difficult"},
@@ -14365,7 +14365,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Reorder to make a correct sentence: collaboration went well",
             "content": None,
             "correct_answer": "The collaboration went well this sprint.",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": ["well", "The", "went", "this", "collaboration", "sprint."]
             },
@@ -14381,7 +14381,7 @@ DATA["Sprint Retrospective"] = {
             "question": "I am _____ of what we delivered this sprint.",
             "content": "I am proud of what we delivered this sprint.",
             "correct_answer": "proud",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {"question": "I am _____ of what we delivered this sprint."}
@@ -14392,7 +14392,7 @@ DATA["Sprint Retrospective"] = {
             "question": "I _____ the support from the backend team.",
             "content": "I appreciated the support from the backend team.",
             "correct_answer": "appreciated",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {"question": "I _____ the support from the backend team."}
@@ -14403,7 +14403,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Read aloud: 'I think the team did a great job with the release.'",
             "content": "I think the team did a great job with the release.",
             "correct_answer": "I think the team did a great job with the release.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -14412,7 +14412,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Our communication _____ compared to last sprint.",
             "content": None,
             "correct_answer": "a",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "improved"},
@@ -14438,7 +14438,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Reorder to make a correct sentence: better than the last one",
             "content": None,
             "correct_answer": "This sprint was better than the last one.",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": [
                     "sprint",
@@ -14463,7 +14463,7 @@ DATA["Sprint Retrospective"] = {
             "question": "The release was _____. There were no problems.",
             "content": "The release was smooth. There were no problems.",
             "correct_answer": "smooth",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {"question": "The release was _____. There were no problems."}
@@ -14473,7 +14473,7 @@ DATA["Sprint Retrospective"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I appreciated the support from the backend team.",
             "correct_answer": "I appreciated the support from the backend team.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -14482,7 +14482,7 @@ DATA["Sprint Retrospective"] = {
             "question": "The deployment went good this sprint.",
             "content": "The deployment went well this sprint.",
             "correct_answer": "The deployment went well this sprint.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -14491,7 +14491,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Read aloud: 'Our communication improved compared to last sprint.'",
             "content": "Our communication improved compared to last sprint.",
             "correct_answer": "Our communication improved compared to last sprint.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -14500,7 +14500,7 @@ DATA["Sprint Retrospective"] = {
             "question": "The _____ of this sprint was the successful deployment.",
             "content": "The highlight of this sprint was the successful deployment.",
             "correct_answer": "highlight",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {
@@ -14514,7 +14514,7 @@ DATA["Sprint Retrospective"] = {
             "question": "This sprint was _____ than the last one.",
             "content": "This sprint was better than the last one.",
             "correct_answer": "better",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {"question": "This sprint was _____ than the last one."}
@@ -14525,7 +14525,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Give credit to the team. Rewrite: 'The deployment was successful.'",
             "content": None,
             "correct_answer": "I think the team did a great job with the deployment.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -14539,7 +14539,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Reorder to make a correct sentence: proud of what we delivered",
             "content": None,
             "correct_answer": "I am proud of what we delivered this sprint.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {
                 "words": [
                     "proud",
@@ -14565,7 +14565,7 @@ DATA["Sprint Retrospective"] = {
             "question": "I am pride of what we delivered.",
             "content": "I am proud of what we delivered.",
             "correct_answer": "I am proud of what we delivered.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -14574,7 +14574,7 @@ DATA["Sprint Retrospective"] = {
             "content": "I am proud of what we delivered this sprint. The collaboration was smooth.",
             "correct_answer": "I am proud of what we delivered this sprint. The collaboration was "
             "smooth.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -14703,7 +14703,7 @@ DATA["Sprint Retrospective"] = {
             "question": "underestimated",
             "content": "underestimated",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "underestimated",
                 "definition": "Gave a lower estimate than the actual complexity.",
@@ -14728,7 +14728,7 @@ DATA["Sprint Retrospective"] = {
             "question": "overloaded",
             "content": "overloaded",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "overloaded",
                 "definition": "Had too much work to handle.",
@@ -14751,7 +14751,7 @@ DATA["Sprint Retrospective"] = {
             "question": "unclear",
             "content": "unclear",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "unclear",
                 "definition": "Not easy to understand.",
@@ -14777,7 +14777,7 @@ DATA["Sprint Retrospective"] = {
             "question": "communication breakdown",
             "content": "communication breakdown",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "communication breakdown",
                 "definition": "A failure in communication between people or teams.",
@@ -14804,7 +14804,7 @@ DATA["Sprint Retrospective"] = {
             "question": "missed",
             "content": "missed (a deadline)",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "missed",
                 "definition": "Failed to achieve or complete something.",
@@ -14827,7 +14827,7 @@ DATA["Sprint Retrospective"] = {
             "question": "could have",
             "content": "could have",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "could have",
                 "definition": "Something that was possible but did not happen.",
@@ -14851,7 +14851,7 @@ DATA["Sprint Retrospective"] = {
             "content": "Use these phrases in a retrospective to describe problems without "
             "blaming individuals.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -14897,7 +14897,7 @@ DATA["Sprint Retrospective"] = {
             "question": "We _____ the deadline for the payment feature.",
             "content": "We missed the deadline for the payment feature.",
             "correct_answer": "missed",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "We _____ the deadline for the payment feature."}
@@ -14907,7 +14907,7 @@ DATA["Sprint Retrospective"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "There was an issue with the deployment process.",
             "correct_answer": "There was an issue with the deployment process.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -14916,7 +14916,7 @@ DATA["Sprint Retrospective"] = {
             "question": "I think we _____ this story. It was more complex than we thought.",
             "content": None,
             "correct_answer": "a",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "underestimated"},
@@ -14943,7 +14943,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Reorder to make a correct sentence: issue with the deployment process",
             "content": None,
             "correct_answer": "There was an issue with the deployment process.",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "issue",
@@ -14968,7 +14968,7 @@ DATA["Sprint Retrospective"] = {
             "question": "The requirements were _____ at the beginning of the sprint.",
             "content": "The requirements were unclear at the beginning of the sprint.",
             "correct_answer": "unclear",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {
@@ -14982,7 +14982,7 @@ DATA["Sprint Retrospective"] = {
             "question": "We _____ have communicated better.",
             "content": "We could have communicated better.",
             "correct_answer": "could",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {"es": {"question": "We _____ have communicated better."}},
         },
@@ -14991,7 +14991,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Read aloud: 'In my opinion we took on too much this sprint.'",
             "content": "In my opinion we took on too much this sprint.",
             "correct_answer": "In my opinion we took on too much this sprint.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -15000,7 +15000,7 @@ DATA["Sprint Retrospective"] = {
             "question": "I feel like the communication _____ as clear as it could have been.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "is not"},
@@ -15028,7 +15028,7 @@ DATA["Sprint Retrospective"] = {
             "story",
             "content": None,
             "correct_answer": "I think we underestimated this story.",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": ["underestimated", "we", "this", "think", "I", "story."]
             },
@@ -15044,7 +15044,7 @@ DATA["Sprint Retrospective"] = {
             "question": "There was a communication _____ with the design team.",
             "content": "There was a communication breakdown with the design team.",
             "correct_answer": "breakdown",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {
@@ -15056,7 +15056,7 @@ DATA["Sprint Retrospective"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I think we had some issues with the process.",
             "correct_answer": "I think we had some issues with the process.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -15065,7 +15065,7 @@ DATA["Sprint Retrospective"] = {
             "question": "We missed the deadline because we underestimate the story.",
             "content": "We missed the deadline because we underestimated the story.",
             "correct_answer": "We missed the deadline because we underestimated the story.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -15075,7 +15075,7 @@ DATA["Sprint Retrospective"] = {
             "sprint.'",
             "content": "The requirements were unclear at the beginning of the sprint.",
             "correct_answer": "The requirements were unclear at the beginning of the sprint.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -15084,7 +15084,7 @@ DATA["Sprint Retrospective"] = {
             "question": "The team was _____ this sprint. We had too many stories.",
             "content": "The team was overloaded this sprint. We had too many stories.",
             "correct_answer": "overloaded",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {
@@ -15099,7 +15099,7 @@ DATA["Sprint Retrospective"] = {
             "been.",
             "content": "I feel like the communication was not as clear as it could have been.",
             "correct_answer": "was",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {
@@ -15114,7 +15114,7 @@ DATA["Sprint Retrospective"] = {
             "content": None,
             "correct_answer": "I feel like the communication was not as clear as it could have "
             "been.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -15128,7 +15128,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Reorder to make a correct sentence: could have communicated better",
             "content": None,
             "correct_answer": "We could have communicated better.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {"words": ["could", "We", "have", "better.", "communicated"]},
             "translations": {
                 "es": {
@@ -15142,7 +15142,7 @@ DATA["Sprint Retrospective"] = {
             "question": "The requirements were unclear at the begin of the sprint.",
             "content": "The requirements were unclear at the beginning of the sprint.",
             "correct_answer": "The requirements were unclear at the beginning of the sprint.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -15151,7 +15151,7 @@ DATA["Sprint Retrospective"] = {
             "content": "We underestimated this story. It was more complex than we thought.",
             "correct_answer": "We underestimated this story. It was more complex than we "
             "thought.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -15318,7 +15318,7 @@ DATA["Sprint Retrospective"] = {
             "question": "improve",
             "content": "improve",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "improve",
                 "definition": "To make something better than before.",
@@ -15341,7 +15341,7 @@ DATA["Sprint Retrospective"] = {
             "question": "introduce",
             "content": "introduce",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "introduce",
                 "definition": "To bring in something new to the process.",
@@ -15364,7 +15364,7 @@ DATA["Sprint Retrospective"] = {
             "question": "avoid",
             "content": "avoid",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "avoid",
                 "definition": "To prevent something from happening again.",
@@ -15397,7 +15397,7 @@ DATA["Sprint Retrospective"] = {
             "question": "make sure",
             "content": "make sure",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "make sure",
                 "definition": "To ensure something happens.",
@@ -15434,7 +15434,7 @@ DATA["Sprint Retrospective"] = {
             "question": "going forward",
             "content": "going forward",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "going forward",
                 "definition": "From now on, in future sprints.",
@@ -15457,7 +15457,7 @@ DATA["Sprint Retrospective"] = {
             "question": "propose",
             "content": "propose",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "propose",
                 "definition": "To suggest something formally.",
@@ -15481,7 +15481,7 @@ DATA["Sprint Retrospective"] = {
             "content": "Use these phrases in a retrospective to "
             "propose concrete changes for the next sprint.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -15554,7 +15554,7 @@ DATA["Sprint Retrospective"] = {
             "question": "We are going to _____ our estimation process.",
             "content": "We are going to improve our estimation process.",
             "correct_answer": "improve",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "We are going to _____ our estimation process."}
@@ -15566,7 +15566,7 @@ DATA["Sprint Retrospective"] = {
             "more than our capacity.",
             "correct_answer": "Going forward we are going to avoid "
             "taking on more than our capacity.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -15575,7 +15575,7 @@ DATA["Sprint Retrospective"] = {
             "question": "I _____ we add a mid-sprint check-in.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "suggest"},
@@ -15603,7 +15603,7 @@ DATA["Sprint Retrospective"] = {
             "content": None,
             "correct_answer": "We are going to make sure the "
             "requirements are clear before we start.",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "going",
@@ -15639,7 +15639,7 @@ DATA["Sprint Retrospective"] = {
             "content": "The action item is to add acceptance criteria "
             "before the sprint starts.",
             "correct_answer": "item",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {
@@ -15657,7 +15657,7 @@ DATA["Sprint Retrospective"] = {
             "question": "_____ forward we are going to communicate earlier.",
             "content": "Going forward we are going to communicate earlier.",
             "correct_answer": "Going",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {"question": "_____ forward we are going to communicate earlier."}
@@ -15669,7 +15669,7 @@ DATA["Sprint Retrospective"] = {
             "estimation process.'",
             "content": "I think we should improve our estimation process.",
             "correct_answer": "I think we should improve our estimation process.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -15678,7 +15678,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Does everyone _____ with this action item?",
             "content": None,
             "correct_answer": "a",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "agree"},
@@ -15705,7 +15705,7 @@ DATA["Sprint Retrospective"] = {
             "a daily check-in",
             "content": None,
             "correct_answer": "We are going to introduce a daily check-in.",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": [
                     "introduce",
@@ -15734,7 +15734,7 @@ DATA["Sprint Retrospective"] = {
             "question": "We are going to _____ taking on more than our capacity.",
             "content": "We are going to avoid taking on more than our capacity.",
             "correct_answer": "avoid",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {
@@ -15751,7 +15751,7 @@ DATA["Sprint Retrospective"] = {
             "before the sprint starts.",
             "correct_answer": "The action item is to add acceptance "
             "criteria before the sprint starts.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -15760,7 +15760,7 @@ DATA["Sprint Retrospective"] = {
             "question": "I propose to add a mid-sprint check-in.",
             "content": "I propose we add a mid-sprint check-in.",
             "correct_answer": "I propose we add a mid-sprint check-in.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -15769,7 +15769,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Read aloud: 'Is this realistic for next sprint?'",
             "content": "Is this realistic for next sprint?",
             "correct_answer": "Is this realistic for next sprint?",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -15778,7 +15778,7 @@ DATA["Sprint Retrospective"] = {
             "question": "I _____ we communicate earlier with the design team.",
             "content": "I suggest we communicate earlier with the design team.",
             "correct_answer": "suggest",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {
@@ -15791,7 +15791,7 @@ DATA["Sprint Retrospective"] = {
             "question": "We are going to _____ a daily check-in.",
             "content": "We are going to introduce a daily check-in.",
             "correct_answer": "introduce",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {"question": "We are going to _____ a daily check-in."}
@@ -15805,7 +15805,7 @@ DATA["Sprint Retrospective"] = {
             "correct_answer": "Going forward we are going to "
             "communicate earlier with the design "
             "team.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -15826,7 +15826,7 @@ DATA["Sprint Retrospective"] = {
             "content": None,
             "correct_answer": "Our action item for next sprint is to "
             "communicate earlier.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {
                 "words": [
                     "action",
@@ -15856,7 +15856,7 @@ DATA["Sprint Retrospective"] = {
             "question": "Going forward we are going to avoided taking on too much.",
             "content": "Going forward we are going to avoid taking on too much.",
             "correct_answer": "Going forward we are going to avoid taking on too much.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -15866,7 +15866,7 @@ DATA["Sprint Retrospective"] = {
             "do you think about this?",
             "correct_answer": "I propose we add a mid-sprint check-in. "
             "What do you think about this?",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -16040,7 +16040,7 @@ DATA["Backlog Refinement"] = {
             "question": "description",
             "content": "description",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "description",
                 "definition": "The text that explains what a ticket is about.",
@@ -16063,7 +16063,7 @@ DATA["Backlog Refinement"] = {
             "question": "clarify",
             "content": "clarify",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "clarify",
                 "definition": "To make something clearer or easier to understand.",
@@ -16090,7 +16090,7 @@ DATA["Backlog Refinement"] = {
             "question": "vague",
             "content": "vague",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "vague",
                 "definition": "Not clear or specific enough.",
@@ -16117,7 +16117,7 @@ DATA["Backlog Refinement"] = {
             "question": "missing",
             "content": "missing",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "missing",
                 "definition": "Not present when it should be.",
@@ -16140,7 +16140,7 @@ DATA["Backlog Refinement"] = {
             "question": "ready",
             "content": "ready",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "ready",
                 "definition": "Clear and detailed enough to start working on.",
@@ -16167,7 +16167,7 @@ DATA["Backlog Refinement"] = {
             "question": "context",
             "content": "context",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "context",
                 "definition": "Background information that helps understand a ticket.",
@@ -16196,7 +16196,7 @@ DATA["Backlog Refinement"] = {
             "content": "Use these phrases in backlog refinement to flag unclear "
             "tickets and ask for the information you need.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -16242,7 +16242,7 @@ DATA["Backlog Refinement"] = {
             "question": "This ticket is not _____ enough to start.",
             "content": "This ticket is not clear enough to start.",
             "correct_answer": "clear",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "This ticket is not _____ enough to start."}
@@ -16252,7 +16252,7 @@ DATA["Backlog Refinement"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "This ticket is not clear enough to start.",
             "correct_answer": "This ticket is not clear enough to start.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -16261,7 +16261,7 @@ DATA["Backlog Refinement"] = {
             "question": "The description is _____. I do not know where to start.",
             "content": None,
             "correct_answer": "c",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "short"},
@@ -16289,7 +16289,7 @@ DATA["Backlog Refinement"] = {
             "enters the sprint",
             "content": None,
             "correct_answer": "Can we clarify this before it enters the sprint?",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "clarify",
@@ -16316,7 +16316,7 @@ DATA["Backlog Refinement"] = {
             "question": "The acceptance criteria are _____.",
             "content": "The acceptance criteria are missing.",
             "correct_answer": "missing",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {"es": {"question": "The acceptance criteria are _____."}},
         },
@@ -16325,7 +16325,7 @@ DATA["Backlog Refinement"] = {
             "question": "I need more _____ before I can work on this.",
             "content": "I need more context before I can work on this.",
             "correct_answer": "context",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {"question": "I need more _____ before I can work on this."}
@@ -16336,7 +16336,7 @@ DATA["Backlog Refinement"] = {
             "question": "Read aloud: 'This ticket is not ready for the sprint.'",
             "content": "This ticket is not ready for the sprint.",
             "correct_answer": "This ticket is not ready for the sprint.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -16345,7 +16345,7 @@ DATA["Backlog Refinement"] = {
             "question": "I think this ticket _____ acceptance criteria.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "wants"},
@@ -16372,7 +16372,7 @@ DATA["Backlog Refinement"] = {
             "do not know where to start",
             "content": None,
             "correct_answer": "The description is vague. I do not know where to start.",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": [
                     "description",
@@ -16402,7 +16402,7 @@ DATA["Backlog Refinement"] = {
             "question": "Can we add more _____ to this ticket?",
             "content": "Can we add more context to this ticket?",
             "correct_answer": "context",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {"question": "Can we add more _____ to this ticket?"}
@@ -16414,7 +16414,7 @@ DATA["Backlog Refinement"] = {
             "the sprint?",
             "correct_answer": "The acceptance criteria are missing. Can we add them "
             "before the sprint?",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -16423,7 +16423,7 @@ DATA["Backlog Refinement"] = {
             "question": "This ticket is not ready to the sprint.",
             "content": "This ticket is not ready for the sprint.",
             "correct_answer": "This ticket is not ready for the sprint.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -16434,7 +16434,7 @@ DATA["Backlog Refinement"] = {
             "content": "Can we add a description to this ticket? It is too vague.",
             "correct_answer": "Can we add a description to this ticket? It is too "
             "vague.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -16443,7 +16443,7 @@ DATA["Backlog Refinement"] = {
             "question": "What is the expected _____ of this ticket?",
             "content": "What is the expected outcome of this ticket?",
             "correct_answer": "outcome",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {"question": "What is the expected _____ of this ticket?"}
@@ -16454,7 +16454,7 @@ DATA["Backlog Refinement"] = {
             "question": "The _____ of this ticket is too short.",
             "content": "The description of this ticket is too short.",
             "correct_answer": "description",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {"question": "The _____ of this ticket is too short."}
@@ -16467,7 +16467,7 @@ DATA["Backlog Refinement"] = {
             "content": None,
             "correct_answer": "The acceptance criteria are missing. Can we add them "
             "before the sprint starts?",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -16483,7 +16483,7 @@ DATA["Backlog Refinement"] = {
             "criteria",
             "content": None,
             "correct_answer": "I think this ticket needs acceptance criteria.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {
                 "words": [
                     "needs",
@@ -16508,7 +16508,7 @@ DATA["Backlog Refinement"] = {
             "question": "Can we clarify this ticket before it enter the sprint?",
             "content": "Can we clarify this ticket before it enters the sprint?",
             "correct_answer": "Can we clarify this ticket before it enters the sprint?",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -16518,7 +16518,7 @@ DATA["Backlog Refinement"] = {
             "work on this.",
             "correct_answer": "The description is vague. I need more context before "
             "I can work on this.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -16663,7 +16663,7 @@ DATA["Backlog Refinement"] = {
             "question": "condition",
             "content": "condition",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "condition",
                 "definition": "A specific requirement that must be true.",
@@ -16691,7 +16691,7 @@ DATA["Backlog Refinement"] = {
             "question": "scenario",
             "content": "scenario",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "scenario",
                 "definition": "A specific situation the feature must handle.",
@@ -16724,7 +16724,7 @@ DATA["Backlog Refinement"] = {
             "question": "pass",
             "content": "pass (a story)",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "pass",
                 "definition": "To meet all the acceptance criteria.",
@@ -16753,7 +16753,7 @@ DATA["Backlog Refinement"] = {
             "question": "fail",
             "content": "fail (a story)",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "fail",
                 "definition": "To not meet one or more acceptance criteria.",
@@ -16780,7 +16780,7 @@ DATA["Backlog Refinement"] = {
             "question": "cover",
             "content": "cover",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "cover",
                 "definition": "To include a specific case in the acceptance criteria.",
@@ -16814,7 +16814,7 @@ DATA["Backlog Refinement"] = {
             "question": "edge case",
             "content": "edge case",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "edge case",
                 "definition": "An unusual or extreme situation the "
@@ -16854,7 +16854,7 @@ DATA["Backlog Refinement"] = {
             "content": "Use these phrases to ask about acceptance criteria and "
             "check that all scenarios are covered.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -16911,7 +16911,7 @@ DATA["Backlog Refinement"] = {
             "question": "What are the acceptance _____ for this story?",
             "content": "What are the acceptance criteria for this story?",
             "correct_answer": "criteria",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "What are the acceptance _____ for this story?"}
@@ -16921,7 +16921,7 @@ DATA["Backlog Refinement"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "What are the acceptance criteria for this story?",
             "correct_answer": "What are the acceptance criteria for this story?",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -16930,7 +16930,7 @@ DATA["Backlog Refinement"] = {
             "question": "How do we know when this story is _____?",
             "content": None,
             "correct_answer": "b",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "done"},
@@ -16957,7 +16957,7 @@ DATA["Backlog Refinement"] = {
             "criteria cover the mobile view",
             "content": None,
             "correct_answer": "Does the acceptance criteria cover the mobile view?",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "does",
@@ -16984,7 +16984,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story _____ when the user sees the confirmation screen.",
             "content": "This story passes when the user sees the confirmation screen.",
             "correct_answer": "passes",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {
@@ -16999,7 +16999,7 @@ DATA["Backlog Refinement"] = {
             "question": "What is the _____ when the user is not logged in?",
             "content": "What is the scenario when the user is not logged in?",
             "correct_answer": "scenario",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {"question": "What is the _____ when the user is not logged in?"}
@@ -17010,7 +17010,7 @@ DATA["Backlog Refinement"] = {
             "question": "Read aloud: 'What does done look like for this ticket?'",
             "content": "What does done look like for this ticket?",
             "correct_answer": "What does done look like for this ticket?",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -17019,7 +17019,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story _____ if the form submits without validation.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "passes"},
@@ -17048,7 +17048,7 @@ DATA["Backlog Refinement"] = {
             "form is empty",
             "content": None,
             "correct_answer": "What happens if the form is empty?",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": ["happens", "What", "if", "form", "the", "empty?", "is"]
             },
@@ -17065,7 +17065,7 @@ DATA["Backlog Refinement"] = {
             "question": "Is the error state _____ in the acceptance criteria?",
             "content": "Is the error state included in the acceptance criteria?",
             "correct_answer": "included",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {
@@ -17078,7 +17078,7 @@ DATA["Backlog Refinement"] = {
             "content": "This story fails if the form submits without validation.",
             "correct_answer": "This story fails if the form submits without "
             "validation.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -17087,7 +17087,7 @@ DATA["Backlog Refinement"] = {
             "question": "What are the acceptance criteria's for this story?",
             "content": "What are the acceptance criteria for this story?",
             "correct_answer": "What are the acceptance criteria for this story?",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -17097,7 +17097,7 @@ DATA["Backlog Refinement"] = {
             "mobile view?'",
             "content": "Does the acceptance criteria cover the mobile view?",
             "correct_answer": "Does the acceptance criteria cover the mobile view?",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -17108,7 +17108,7 @@ DATA["Backlog Refinement"] = {
             "content": "What is the edge case when the user has no internet "
             "connection?",
             "correct_answer": "edge",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {
@@ -17123,7 +17123,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story _____ when the user sees the confirmation screen.",
             "content": "This story passes when the user sees the confirmation screen.",
             "correct_answer": "passes",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {
@@ -17139,7 +17139,7 @@ DATA["Backlog Refinement"] = {
             "criteria do not cover the mobile view.'",
             "content": None,
             "correct_answer": "Does the acceptance criteria cover the mobile view?",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -17156,7 +17156,7 @@ DATA["Backlog Refinement"] = {
             "included in the acceptance criteria",
             "content": None,
             "correct_answer": "Is the error state included in the acceptance criteria?",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {
                 "words": [
                     "the",
@@ -17184,7 +17184,7 @@ DATA["Backlog Refinement"] = {
             "question": "How we know when this story is complete?",
             "content": "How do we know when this story is complete?",
             "correct_answer": "How do we know when this story is complete?",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -17194,7 +17194,7 @@ DATA["Backlog Refinement"] = {
             "connection?",
             "correct_answer": "What is the edge case when the user has no internet "
             "connection?",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -17361,7 +17361,7 @@ DATA["Backlog Refinement"] = {
             "question": "chunk",
             "content": "chunk",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "chunk",
                 "definition": "A smaller piece of a larger story.",
@@ -17385,7 +17385,7 @@ DATA["Backlog Refinement"] = {
             "question": "independent",
             "content": "independent",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "independent",
                 "definition": "Can be completed without depending on another story.",
@@ -17410,7 +17410,7 @@ DATA["Backlog Refinement"] = {
             "question": "deliverable",
             "content": "deliverable",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "deliverable",
                 "definition": "Something the team can complete and ship.",
@@ -17433,7 +17433,7 @@ DATA["Backlog Refinement"] = {
             "question": "vertical slice",
             "content": "vertical slice",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "vertical slice",
                 "definition": "A piece of work that covers the full stack from "
@@ -17459,7 +17459,7 @@ DATA["Backlog Refinement"] = {
             "question": "too broad",
             "content": "too broad",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "too broad",
                 "definition": "Covers too many things to complete in one sprint.",
@@ -17484,7 +17484,7 @@ DATA["Backlog Refinement"] = {
             "question": "scope",
             "content": "scope",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "scope",
                 "definition": "The work included in a story or sprint.",
@@ -17508,7 +17508,7 @@ DATA["Backlog Refinement"] = {
             "content": "Use these phrases in backlog refinement to identify stories that need "
             "splitting and describe how to split them.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -17555,7 +17555,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story is too _____. We need to split it.",
             "content": "This story is too broad. We need to split it.",
             "correct_answer": "broad",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "This story is too _____. We need to split it."}
@@ -17565,7 +17565,7 @@ DATA["Backlog Refinement"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "This story is too broad. We need to split it.",
             "correct_answer": "This story is too broad. We need to split it.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -17574,7 +17574,7 @@ DATA["Backlog Refinement"] = {
             "question": "I think this is _____ one story.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "less than"},
@@ -17601,7 +17601,7 @@ DATA["Backlog Refinement"] = {
             "backend",
             "content": None,
             "correct_answer": "We can split this into the frontend and the backend.",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "split",
@@ -17628,7 +17628,7 @@ DATA["Backlog Refinement"] = {
             "question": "The _____ of this story is too large for one sprint.",
             "content": "The scope of this story is too large for one sprint.",
             "correct_answer": "scope",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {
@@ -17641,7 +17641,7 @@ DATA["Backlog Refinement"] = {
             "question": "Each story should be _____.",
             "content": "Each story should be independent.",
             "correct_answer": "independent",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {"es": {"question": "Each story should be _____."}},
         },
@@ -17650,7 +17650,7 @@ DATA["Backlog Refinement"] = {
             "question": "Read aloud: 'Can we deliver the first story without the second?'",
             "content": "Can we deliver the first story without the second?",
             "correct_answer": "Can we deliver the first story without the second?",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -17659,7 +17659,7 @@ DATA["Backlog Refinement"] = {
             "question": "The first chunk is a _____ on its own.",
             "content": None,
             "correct_answer": "c",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "story"},
@@ -17685,7 +17685,7 @@ DATA["Backlog Refinement"] = {
             "question": "Reorder to make a correct sentence: does this split make sense",
             "content": None,
             "correct_answer": "Does this split make sense?",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {"words": ["split", "Does", "this", "make", "sense?"]},
             "translations": {
                 "es": {
@@ -17699,7 +17699,7 @@ DATA["Backlog Refinement"] = {
             "question": "We can deliver this in two _____.",
             "content": "We can deliver this in two chunks.",
             "correct_answer": "chunks",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {"es": {"question": "We can deliver this in two _____."}},
         },
@@ -17707,7 +17707,7 @@ DATA["Backlog Refinement"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "The first story covers the UI. The second story covers the API.",
             "correct_answer": "The first story covers the UI. The second story covers the API.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -17716,7 +17716,7 @@ DATA["Backlog Refinement"] = {
             "question": "I think we should to split this story into two.",
             "content": "I think we should split this story into two.",
             "correct_answer": "I think we should split this story into two.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -17725,7 +17725,7 @@ DATA["Backlog Refinement"] = {
             "question": "Read aloud: 'The scope of this story is too large for one sprint.'",
             "content": "The scope of this story is too large for one sprint.",
             "correct_answer": "The scope of this story is too large for one sprint.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -17734,7 +17734,7 @@ DATA["Backlog Refinement"] = {
             "question": "I think we should split this into two vertical _____.",
             "content": "I think we should split this into two vertical slices.",
             "correct_answer": "slices",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {
@@ -17747,7 +17747,7 @@ DATA["Backlog Refinement"] = {
             "question": "The first _____ is a deliverable on its own.",
             "content": "The first chunk is a deliverable on its own.",
             "correct_answer": "chunk",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {"question": "The first _____ is a deliverable on its own."}
@@ -17760,7 +17760,7 @@ DATA["Backlog Refinement"] = {
             "content": None,
             "correct_answer": "This story is too broad. I think we should split it into the "
             "frontend and the backend.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -17775,7 +17775,7 @@ DATA["Backlog Refinement"] = {
             "question": "Reorder to make a correct sentence: each story should be independent",
             "content": None,
             "correct_answer": "Each story should be independent.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {"words": ["story", "Each", "independent.", "should", "be"]},
             "translations": {
                 "es": {
@@ -17789,7 +17789,7 @@ DATA["Backlog Refinement"] = {
             "question": "The scope of this stories is too large for one sprint.",
             "content": "The scope of this story is too large for one sprint.",
             "correct_answer": "The scope of this story is too large for one sprint.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -17799,7 +17799,7 @@ DATA["Backlog Refinement"] = {
             "make sense?",
             "correct_answer": "I think we should split this into two vertical slices. Does this "
             "split make sense?",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -17931,7 +17931,7 @@ DATA["Backlog Refinement"] = {
             "question": "complex",
             "content": "complex",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "complex",
                 "definition": "Difficult and involving many parts.",
@@ -17954,7 +17954,7 @@ DATA["Backlog Refinement"] = {
             "question": "effort",
             "content": "effort",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "effort",
                 "definition": "The amount of work required to complete something.",
@@ -17979,7 +17979,7 @@ DATA["Backlog Refinement"] = {
             "question": "risky",
             "content": "risky",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "risky",
                 "definition": "Likely to cause problems or uncertainty.",
@@ -18004,7 +18004,7 @@ DATA["Backlog Refinement"] = {
             "question": "comparable",
             "content": "comparable",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "comparable",
                 "definition": "Similar in size or complexity to something else.",
@@ -18029,7 +18029,7 @@ DATA["Backlog Refinement"] = {
             "question": "trivial",
             "content": "trivial",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "trivial",
                 "definition": "Very simple and requiring very little effort.",
@@ -18052,7 +18052,7 @@ DATA["Backlog Refinement"] = {
             "question": "uncertain",
             "content": "uncertain",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "uncertain",
                 "definition": "Not clear or predictable.",
@@ -18076,7 +18076,7 @@ DATA["Backlog Refinement"] = {
             "content": "Use comparatives to compare two stories and superlatives to compare "
             "one story to all others.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "table": [
                     ["Adjective", "Comparative", "Superlative"],
@@ -18138,7 +18138,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story is more _____ than the last one.",
             "content": "This story is more complex than the last one.",
             "correct_answer": "complex",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "This story is more _____ than the last one."}
@@ -18148,7 +18148,7 @@ DATA["Backlog Refinement"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "This is the most complex story in the backlog.",
             "correct_answer": "This is the most complex story in the backlog.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -18157,7 +18157,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story is _____ than it looks.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "more risk"},
@@ -18184,7 +18184,7 @@ DATA["Backlog Refinement"] = {
             "have",
             "content": None,
             "correct_answer": "This is the most straightforward ticket we have.",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "most",
@@ -18209,7 +18209,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story requires more _____ than we thought.",
             "content": "This story requires more effort than we thought.",
             "correct_answer": "effort",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {"question": "This story requires more _____ than we thought."}
@@ -18220,7 +18220,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story is _____ to the one we did in sprint 9.",
             "content": "This story is comparable to the one we did in sprint 9.",
             "correct_answer": "comparable",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {"question": "This story is _____ to the one we did in sprint 9."}
@@ -18231,7 +18231,7 @@ DATA["Backlog Refinement"] = {
             "question": "Read aloud: 'This is the least risky story this sprint.'",
             "content": "This is the least risky story this sprint.",
             "correct_answer": "This is the least risky story this sprint.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -18240,7 +18240,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story is _____ than the payment feature.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "less effort"},
@@ -18266,7 +18266,7 @@ DATA["Backlog Refinement"] = {
             "question": "Reorder to make a correct sentence: more complex than the last one",
             "content": None,
             "correct_answer": "This story is more complex than the last one.",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": [
                     "complex",
@@ -18292,7 +18292,7 @@ DATA["Backlog Refinement"] = {
             "question": "This is the most _____ story in the sprint.",
             "content": "This is the most uncertain story in the sprint.",
             "correct_answer": "uncertain",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {"question": "This is the most _____ story in the sprint."}
@@ -18302,7 +18302,7 @@ DATA["Backlog Refinement"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "This story is more straightforward than the login feature.",
             "correct_answer": "This story is more straightforward than the login feature.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -18311,7 +18311,7 @@ DATA["Backlog Refinement"] = {
             "question": "This is the most riskiest story in the backlog.",
             "content": "This is the riskiest story in the backlog.",
             "correct_answer": "This is the riskiest story in the backlog.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -18320,7 +18320,7 @@ DATA["Backlog Refinement"] = {
             "question": "Read aloud: 'This story requires more effort than we thought.'",
             "content": "This story requires more effort than we thought.",
             "correct_answer": "This story requires more effort than we thought.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -18329,7 +18329,7 @@ DATA["Backlog Refinement"] = {
             "question": "This is the _____ story in the sprint. It is a one.",
             "content": "This is the simplest story in the sprint. It is a one.",
             "correct_answer": "simplest",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {
@@ -18342,7 +18342,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story is _____ than it looks.",
             "content": "This story is riskier than it looks.",
             "correct_answer": "riskier",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {"es": {"question": "This story is _____ than it looks."}},
         },
@@ -18352,7 +18352,7 @@ DATA["Backlog Refinement"] = {
             "complex.'",
             "content": None,
             "correct_answer": "The payment story is the most complex story in the sprint.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -18368,7 +18368,7 @@ DATA["Backlog Refinement"] = {
             "in sprint 9",
             "content": None,
             "correct_answer": "This is comparable to the story we did in sprint 9.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {
                 "words": [
                     "comparable",
@@ -18397,7 +18397,7 @@ DATA["Backlog Refinement"] = {
             "question": "This story is more straightforwarder than the last one.",
             "content": "This story is more straightforward than the last one.",
             "correct_answer": "This story is more straightforward than the last one.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -18407,7 +18407,7 @@ DATA["Backlog Refinement"] = {
             "looks.",
             "correct_answer": "This is the most complex story in the backlog. It is riskier "
             "than it looks.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -18558,7 +18558,7 @@ DATA["Feedback"] = {
             "question": "rename",
             "content": "rename",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "rename",
                 "definition": "To give something a clearer name.",
@@ -18581,7 +18581,7 @@ DATA["Feedback"] = {
             "question": "cleaner",
             "content": "cleaner",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "cleaner",
                 "definition": "Easier to read and better structured.",
@@ -18604,7 +18604,7 @@ DATA["Feedback"] = {
             "question": "though",
             "content": "though",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "though",
                 "definition": "Used to add a contrasting point politely.",
@@ -18632,7 +18632,7 @@ DATA["Feedback"] = {
             "question": "unit test",
             "content": "unit test",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "unit test",
                 "definition": "A test that checks one specific part of the code.",
@@ -18658,7 +18658,7 @@ DATA["Feedback"] = {
             "question": "redundant",
             "content": "redundant",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "redundant",
                 "definition": "Not necessary because it already exists somewhere else.",
@@ -18681,7 +18681,7 @@ DATA["Feedback"] = {
             "question": "consistent",
             "content": "consistent",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "consistent",
                 "definition": "Following the same pattern or style throughout.",
@@ -18710,7 +18710,7 @@ DATA["Feedback"] = {
             "question": "Giving feedback on a PR: should, could, have to, can",
             "content": "Use different modal verbs to signal how important your feedback is.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -18752,7 +18752,7 @@ DATA["Feedback"] = {
             "question": "You _____ extract this into a helper function.",
             "content": "You should extract this into a helper function.",
             "correct_answer": "should",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "You _____ extract this into a helper function."}
@@ -18762,7 +18762,7 @@ DATA["Feedback"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "You should extract this into a helper function.",
             "correct_answer": "You should extract this into a helper function.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -18771,7 +18771,7 @@ DATA["Feedback"] = {
             "question": "This _____ be cleaner. Can you refactor it?",
             "content": None,
             "correct_answer": "b",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "should"},
@@ -18798,7 +18798,7 @@ DATA["Feedback"] = {
             "it is not clear",
             "content": None,
             "correct_answer": "Can you rename this variable? It is not clear.",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "rename",
@@ -18825,7 +18825,7 @@ DATA["Feedback"] = {
             "question": "You have to add a _____ test for this.",
             "content": "You have to add a unit test for this.",
             "correct_answer": "unit",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {"question": "You have to add a _____ test for this."}
@@ -18836,7 +18836,7 @@ DATA["Feedback"] = {
             "question": "This looks good. You _____ simplify this part though.",
             "content": "This looks good. You could simplify this part though.",
             "correct_answer": "could",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {
@@ -18849,7 +18849,7 @@ DATA["Feedback"] = {
             "question": "Read aloud: 'You have to fix this before we merge.'",
             "content": "You have to fix this before we merge.",
             "correct_answer": "You have to fix this before we merge.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -18858,7 +18858,7 @@ DATA["Feedback"] = {
             "question": "You _____ remove this function. It is redundant.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "could"},
@@ -18885,7 +18885,7 @@ DATA["Feedback"] = {
             "simplify this part though",
             "content": None,
             "correct_answer": "This looks good. You could simplify this part though.",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": [
                     "good.",
@@ -18912,7 +18912,7 @@ DATA["Feedback"] = {
             "question": "This naming is not _____ with the rest of the codebase.",
             "content": "This naming is not consistent with the rest of the codebase.",
             "correct_answer": "consistent",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {
@@ -18925,7 +18925,7 @@ DATA["Feedback"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "You have to add a unit test for this.",
             "correct_answer": "You have to add a unit test for this.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -18934,7 +18934,7 @@ DATA["Feedback"] = {
             "question": "You should to extract this into a helper function.",
             "content": "You should extract this into a helper function.",
             "correct_answer": "You should extract this into a helper function.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -18944,7 +18944,7 @@ DATA["Feedback"] = {
             "variable.'",
             "content": "This could be cleaner. You should rename this variable.",
             "correct_answer": "This could be cleaner. You should rename this variable.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -18953,7 +18953,7 @@ DATA["Feedback"] = {
             "question": "Great work overall. You _____ add a unit test though.",
             "content": "Great work overall. You should add a unit test though.",
             "correct_answer": "should",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {
@@ -18966,7 +18966,7 @@ DATA["Feedback"] = {
             "question": "You have to _____ this before we merge.",
             "content": "You have to fix this before we merge.",
             "correct_answer": "fix",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {"question": "You have to _____ this before we merge."}
@@ -18977,7 +18977,7 @@ DATA["Feedback"] = {
             "question": "Write this as PR feedback: 'This function is redundant.'",
             "content": None,
             "correct_answer": "You should remove this function. It is redundant.",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -18992,7 +18992,7 @@ DATA["Feedback"] = {
             "merge",
             "content": None,
             "correct_answer": "You have to fix this before we merge.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {
                 "words": ["have", "You", "to", "this", "fix", "we", "before", "merge."]
             },
@@ -19009,7 +19009,7 @@ DATA["Feedback"] = {
             "question": "This could to be cleaner.",
             "content": "This could be cleaner.",
             "correct_answer": "This could be cleaner.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -19017,7 +19017,7 @@ DATA["Feedback"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Great work overall. You should add a unit test though.",
             "correct_answer": "Great work overall. You should add a unit test though.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -19191,7 +19191,7 @@ DATA["Feedback"] = {
             "question": "clarify",
             "content": "clarify",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "clarify",
                 "definition": "To ask for more information about the feedback.",
@@ -19214,7 +19214,7 @@ DATA["Feedback"] = {
             "question": "rewrite",
             "content": "rewrite",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "rewrite",
                 "definition": "To write something again from the beginning.",
@@ -19237,7 +19237,7 @@ DATA["Feedback"] = {
             "question": "defensive",
             "content": "defensive",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "defensive",
                 "definition": "Reacting to criticism by "
@@ -19270,7 +19270,7 @@ DATA["Feedback"] = {
             "question": "priority",
             "content": "priority",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "priority",
                 "definition": "How urgent the feedback is.",
@@ -19293,7 +19293,7 @@ DATA["Feedback"] = {
             "question": "follow up",
             "content": "follow up",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "follow up",
                 "definition": "To do something after the initial conversation.",
@@ -19316,7 +19316,7 @@ DATA["Feedback"] = {
             "question": "address",
             "content": "address (feedback)",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "address",
                 "definition": "To deal with the feedback and act on it.",
@@ -19340,7 +19340,7 @@ DATA["Feedback"] = {
             "content": "Use these phrases to respond to feedback "
             "professionally without getting defensive.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -19386,7 +19386,7 @@ DATA["Feedback"] = {
             "question": "I _____. Thank you for the feedback.",
             "content": "I understand. Thank you for the feedback.",
             "correct_answer": "understand",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {"question": "I _____. Thank you for the feedback."}
@@ -19396,7 +19396,7 @@ DATA["Feedback"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I understand. Thank you for the feedback.",
             "correct_answer": "I understand. Thank you for the feedback.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -19405,7 +19405,7 @@ DATA["Feedback"] = {
             "question": "Could you _____ what you mean by cleaner?",
             "content": None,
             "correct_answer": "a",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "clarify"},
@@ -19432,7 +19432,7 @@ DATA["Feedback"] = {
             "give me an example of what you mean",
             "content": None,
             "correct_answer": "Could you give me an example of what you mean?",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "give",
@@ -19462,7 +19462,7 @@ DATA["Feedback"] = {
             "question": "Should I fix this _____ or after the PR is approved?",
             "content": "Should I fix this now or after the PR is approved?",
             "correct_answer": "now",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {
@@ -19475,7 +19475,7 @@ DATA["Feedback"] = {
             "question": "Do I have to _____ the whole function or just this part?",
             "content": "Do I have to rewrite the whole function or just this part?",
             "correct_answer": "rewrite",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {
@@ -19491,7 +19491,7 @@ DATA["Feedback"] = {
             "question": "Read aloud: 'I see what you mean. I am going to fix that.'",
             "content": "I see what you mean. I am going to fix that.",
             "correct_answer": "I see what you mean. I am going to fix that.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -19500,7 +19500,7 @@ DATA["Feedback"] = {
             "question": "Should I _____ a new ticket for this?",
             "content": None,
             "correct_answer": "c",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "make"},
@@ -19527,7 +19527,7 @@ DATA["Feedback"] = {
             "address this in the next commit",
             "content": None,
             "correct_answer": "I am going to address this in the next commit.",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": [
                     "going",
@@ -19557,7 +19557,7 @@ DATA["Feedback"] = {
             "question": "I am not sure I _____. Could you explain that?",
             "content": "I am not sure I understand. Could you explain that?",
             "correct_answer": "understand",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {"question": "I am not sure I _____. Could you explain that?"}
@@ -19567,7 +19567,7 @@ DATA["Feedback"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "Could you give me an example of what you mean?",
             "correct_answer": "Could you give me an example of what you mean?",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -19576,7 +19576,7 @@ DATA["Feedback"] = {
             "question": "Could you to clarify what you mean?",
             "content": "Could you clarify what you mean?",
             "correct_answer": "Could you clarify what you mean?",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -19585,7 +19585,7 @@ DATA["Feedback"] = {
             "question": "Read aloud: 'Should I fix this now or is it low priority?'",
             "content": "Should I fix this now or is it low priority?",
             "correct_answer": "Should I fix this now or is it low priority?",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -19594,7 +19594,7 @@ DATA["Feedback"] = {
             "question": "That makes _____. I am going to fix that.",
             "content": "That makes sense. I am going to fix that.",
             "correct_answer": "sense",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {"question": "That makes _____. I am going to fix that."}
@@ -19605,7 +19605,7 @@ DATA["Feedback"] = {
             "question": "Should I _____ a ticket to follow up on this?",
             "content": "Should I open a ticket to follow up on this?",
             "correct_answer": "open",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {"question": "Should I _____ a ticket to follow up on this?"}
@@ -19618,7 +19618,7 @@ DATA["Feedback"] = {
             "content": None,
             "correct_answer": "I am not sure I understand. Could you give "
             "me an example of what you mean?",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -19635,7 +19635,7 @@ DATA["Feedback"] = {
             "rewrite the whole function",
             "content": None,
             "correct_answer": "Do I have to rewrite the whole function?",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {
                 "words": [
                     "have",
@@ -19663,7 +19663,7 @@ DATA["Feedback"] = {
             "question": "I am going to address this on the next commit.",
             "content": "I am going to address this in the next commit.",
             "correct_answer": "I am going to address this in the next commit.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -19672,7 +19672,7 @@ DATA["Feedback"] = {
             "content": "Do I have to rewrite the whole function or just this part?",
             "correct_answer": "Do I have to rewrite the whole function or "
             "just this part?",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -19867,7 +19867,7 @@ DATA["Feedback"] = {
             "question": "work on",
             "content": "work on",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "work on",
                 "definition": "To improve a specific skill or area.",
@@ -19890,7 +19890,7 @@ DATA["Feedback"] = {
             "question": "could have",
             "content": "could have",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "could have",
                 "definition": "Something that was possible but did not happen.",
@@ -19916,7 +19916,7 @@ DATA["Feedback"] = {
             "question": "get better at",
             "content": "get better at",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "get better at",
                 "definition": "To improve in a specific area.",
@@ -19939,7 +19939,7 @@ DATA["Feedback"] = {
             "question": "request",
             "content": "request",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "request",
                 "definition": "To formally ask for something.",
@@ -19962,7 +19962,7 @@ DATA["Feedback"] = {
             "question": "honest",
             "content": "honest",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "honest",
                 "definition": "Truthful, even when it is difficult.",
@@ -19985,7 +19985,7 @@ DATA["Feedback"] = {
             "question": "goal",
             "content": "goal",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "goal",
                 "definition": "Something you want to achieve.",
@@ -20009,7 +20009,7 @@ DATA["Feedback"] = {
             "content": "Use these phrases in a 1-1 to reflect on your own performance and "
             "ask for support.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -20050,7 +20050,7 @@ DATA["Feedback"] = {
             "question": "I think I _____ with estimation.",
             "content": "I think I struggle with estimation.",
             "correct_answer": "struggle",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {"es": {"question": "I think I _____ with estimation."}},
         },
@@ -20058,7 +20058,7 @@ DATA["Feedback"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I think I should work on my estimation skills.",
             "correct_answer": "I think I should work on my estimation skills.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -20067,7 +20067,7 @@ DATA["Feedback"] = {
             "question": "I _____ have communicated better with the design team.",
             "content": None,
             "correct_answer": "b",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "should"},
@@ -20095,7 +20095,7 @@ DATA["Feedback"] = {
             "review skills",
             "content": None,
             "correct_answer": "My goal is to improve my code review skills.",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "goal",
@@ -20122,7 +20122,7 @@ DATA["Feedback"] = {
             "question": "I think I have to get _____ at writing tests.",
             "content": "I think I have to get better at writing tests.",
             "correct_answer": "better",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {"question": "I think I have to get _____ at writing tests."}
@@ -20133,7 +20133,7 @@ DATA["Feedback"] = {
             "question": "_____ you give me more feedback on my PRs?",
             "content": "Could you give me more feedback on my PRs?",
             "correct_answer": "Could",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {"question": "_____ you give me more feedback on my PRs?"}
@@ -20145,7 +20145,7 @@ DATA["Feedback"] = {
             "team.'",
             "content": "I could have communicated better with the design team.",
             "correct_answer": "I could have communicated better with the design team.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -20154,7 +20154,7 @@ DATA["Feedback"] = {
             "question": "Should I take on more _____ stories to improve?",
             "content": None,
             "correct_answer": "c",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "easy"},
@@ -20181,7 +20181,7 @@ DATA["Feedback"] = {
             "estimation skills",
             "content": None,
             "correct_answer": "I think I should work on my estimation skills.",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": [
                     "think",
@@ -20208,7 +20208,7 @@ DATA["Feedback"] = {
             "question": "I want to be _____ about what I find difficult.",
             "content": "I want to be honest about what I find difficult.",
             "correct_answer": "honest",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {"question": "I want to be _____ about what I find difficult."}
@@ -20218,7 +20218,7 @@ DATA["Feedback"] = {
             "type": ExerciseType.LISTEN_AND_REPEAT,
             "content": "I could have communicated better with the design team.",
             "correct_answer": "I could have communicated better with the design team.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -20227,7 +20227,7 @@ DATA["Feedback"] = {
             "question": "I think I have to got better at writing tests.",
             "content": "I think I have to get better at writing tests.",
             "correct_answer": "I think I have to get better at writing tests.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -20236,7 +20236,7 @@ DATA["Feedback"] = {
             "question": "Read aloud: 'Could you give me more feedback on my PRs?'",
             "content": "Could you give me more feedback on my PRs?",
             "correct_answer": "Could you give me more feedback on my PRs?",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -20245,7 +20245,7 @@ DATA["Feedback"] = {
             "question": "I am _____ of how I handled the deployment.",
             "content": "I am proud of how I handled the deployment.",
             "correct_answer": "proud",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {"question": "I am _____ of how I handled the deployment."}
@@ -20256,7 +20256,7 @@ DATA["Feedback"] = {
             "question": "I think I _____ well in the sprint review.",
             "content": "I think I did well in the sprint review.",
             "correct_answer": "did",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {"question": "I think I _____ well in the sprint review."}
@@ -20269,7 +20269,7 @@ DATA["Feedback"] = {
             "content": None,
             "correct_answer": "I think I have to get better at writing tests. Could you "
             "help me with that?",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -20285,7 +20285,7 @@ DATA["Feedback"] = {
             "estimation skills",
             "content": None,
             "correct_answer": "Could you help me with my estimation skills?",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {
                 "words": [
                     "Could",
@@ -20311,7 +20311,7 @@ DATA["Feedback"] = {
             "question": "I could have communicate better with the design team.",
             "content": "I could have communicated better with the design team.",
             "correct_answer": "I could have communicated better with the design team.",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -20321,7 +20321,7 @@ DATA["Feedback"] = {
             "more feedback on my PRs?",
             "correct_answer": "My goal is to improve my code review skills. Could you give "
             "me more feedback on my PRs?",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
@@ -20456,7 +20456,7 @@ DATA["Feedback"] = {
             "question": "agree on",
             "content": "agree on",
             "correct_answer": "understood",
-            "order_index": 2,
+            "order_index": 5.0,
             "options": {
                 "word": "agree on",
                 "definition": "To reach a shared decision about something.",
@@ -20479,7 +20479,7 @@ DATA["Feedback"] = {
             "question": "causing",
             "content": "causing",
             "correct_answer": "understood",
-            "order_index": 3,
+            "order_index": 9.0,
             "options": {
                 "word": "causing",
                 "definition": "Producing a problem or effect.",
@@ -20502,7 +20502,7 @@ DATA["Feedback"] = {
             "question": "earlier",
             "content": "earlier",
             "correct_answer": "understood",
-            "order_index": 4,
+            "order_index": 13.0,
             "options": {
                 "word": "earlier",
                 "definition": "Before something happens or gets worse.",
@@ -20536,7 +20536,7 @@ DATA["Feedback"] = {
             "question": "available",
             "content": "available",
             "correct_answer": "understood",
-            "order_index": 5,
+            "order_index": 17.0,
             "options": {
                 "word": "available",
                 "definition": "Free and willing to help.",
@@ -20567,7 +20567,7 @@ DATA["Feedback"] = {
             "question": "impact",
             "content": "impact",
             "correct_answer": "understood",
-            "order_index": 6,
+            "order_index": 21.0,
             "options": {
                 "word": "impact",
                 "definition": "The effect something has on the team or the work.",
@@ -20600,7 +20600,7 @@ DATA["Feedback"] = {
             "question": "going forward",
             "content": "going forward",
             "correct_answer": "understood",
-            "order_index": 7,
+            "order_index": 24.0,
             "options": {
                 "word": "going forward",
                 "definition": "From now on, in future situations.",
@@ -20632,7 +20632,7 @@ DATA["Feedback"] = {
             "content": "Use these phrases to raise concerns with a "
             "colleague in a constructive way.",
             "correct_answer": "understood",
-            "order_index": 8,
+            "order_index": 27.0,
             "options": {
                 "examples": [
                     {
@@ -20690,7 +20690,7 @@ DATA["Feedback"] = {
             "question": "I want to _____ something about our branching strategy.",
             "content": "I want to raise something about our branching strategy.",
             "correct_answer": "raise",
-            "order_index": 9,
+            "order_index": 2.0,
             "options": {},
             "translations": {
                 "es": {
@@ -20707,7 +20707,7 @@ DATA["Feedback"] = {
             "before starting this.",
             "correct_answer": "I think you should talk to the product "
             "manager before starting this.",
-            "order_index": 10,
+            "order_index": 6.0,
             "options": {},
             "translations": {},
         },
@@ -20717,7 +20717,7 @@ DATA["Feedback"] = {
             "causing conflicts.",
             "content": None,
             "correct_answer": "a",
-            "order_index": 11,
+            "order_index": 10.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "agree"},
@@ -20747,7 +20747,7 @@ DATA["Feedback"] = {
             "I think we should communicate earlier",
             "content": None,
             "correct_answer": "Going forward I think we should communicate earlier.",
-            "order_index": 12,
+            "order_index": 14.0,
             "options": {
                 "words": [
                     "forward",
@@ -20776,7 +20776,7 @@ DATA["Feedback"] = {
             "question": "This is _____ conflicts in the main branch.",
             "content": "This is causing conflicts in the main branch.",
             "correct_answer": "causing",
-            "order_index": 13,
+            "order_index": 18.0,
             "options": {},
             "translations": {
                 "es": {"question": "This is _____ conflicts in the main branch."}
@@ -20787,7 +20787,7 @@ DATA["Feedback"] = {
             "question": "You could ask for help _____. I am always available.",
             "content": "You could ask for help earlier. I am always available.",
             "correct_answer": "earlier",
-            "order_index": 14,
+            "order_index": 22.0,
             "options": {},
             "translations": {
                 "es": {
@@ -20801,7 +20801,7 @@ DATA["Feedback"] = {
             "of the team.'",
             "content": "This is having an impact on the rest of the team.",
             "correct_answer": "This is having an impact on the rest of the team.",
-            "order_index": 15,
+            "order_index": 25.0,
             "options": {},
             "translations": {},
         },
@@ -20811,7 +20811,7 @@ DATA["Feedback"] = {
             "is a blocker.",
             "content": None,
             "correct_answer": "c",
-            "order_index": 16,
+            "order_index": 3.0,
             "options": {
                 "options": [
                     {"key": "a", "text": "should"},
@@ -20841,7 +20841,7 @@ DATA["Feedback"] = {
             "raise something about our branching strategy",
             "content": None,
             "correct_answer": "I want to raise something about our branching strategy.",
-            "order_index": 17,
+            "order_index": 7.0,
             "options": {
                 "words": [
                     "raise",
@@ -20871,7 +20871,7 @@ DATA["Feedback"] = {
             "question": "Going _____ I think we should agree on this as a team.",
             "content": "Going forward I think we should agree on this as a team.",
             "correct_answer": "forward",
-            "order_index": 18,
+            "order_index": 11.0,
             "options": {},
             "translations": {
                 "es": {
@@ -20885,7 +20885,7 @@ DATA["Feedback"] = {
             "causing conflicts.",
             "correct_answer": "Could we agree on a branching strategy? It "
             "is causing conflicts.",
-            "order_index": 19,
+            "order_index": 15.0,
             "options": {},
             "translations": {},
         },
@@ -20897,7 +20897,7 @@ DATA["Feedback"] = {
             "before starting this.",
             "correct_answer": "I think you should talk to the product "
             "manager before starting this.",
-            "order_index": 20,
+            "order_index": 19.0,
             "options": {},
             "translations": {},
         },
@@ -20907,7 +20907,7 @@ DATA["Feedback"] = {
             "always available.'",
             "content": "You could ask for help earlier. I am always available.",
             "correct_answer": "You could ask for help earlier. I am always available.",
-            "order_index": 21,
+            "order_index": 23.0,
             "options": {},
             "translations": {},
         },
@@ -20916,7 +20916,7 @@ DATA["Feedback"] = {
             "question": "When this happens it _____ everyone down.",
             "content": "When this happens it slows everyone down.",
             "correct_answer": "slows",
-            "order_index": 22,
+            "order_index": 26.0,
             "options": {},
             "translations": {
                 "es": {"question": "When this happens it _____ everyone down."}
@@ -20927,7 +20927,7 @@ DATA["Feedback"] = {
             "question": "This is having an _____ on the rest of the team.",
             "content": "This is having an impact on the rest of the team.",
             "correct_answer": "impact",
-            "order_index": 23,
+            "order_index": 4.0,
             "options": {},
             "translations": {
                 "es": {"question": "This is having an _____ on the rest of the team."}
@@ -20941,7 +20941,7 @@ DATA["Feedback"] = {
             "correct_answer": "I think we have to communicate earlier when "
             "there is a blocker. Going forward could we "
             "agree on this as a team?",
-            "order_index": 24,
+            "order_index": 8.0,
             "options": {},
             "translations": {
                 "es": {
@@ -20959,7 +20959,7 @@ DATA["Feedback"] = {
             "an impact on the rest of the team",
             "content": None,
             "correct_answer": "This is having an impact on the rest of the team.",
-            "order_index": 25,
+            "order_index": 12.0,
             "options": {
                 "words": [
                     "having",
@@ -20990,7 +20990,7 @@ DATA["Feedback"] = {
             "question": "Could we to agree on a branching strategy?",
             "content": "Could we agree on a branching strategy?",
             "correct_answer": "Could we agree on a branching strategy?",
-            "order_index": 26,
+            "order_index": 16.0,
             "options": {},
             "translations": {},
         },
@@ -21001,7 +21001,7 @@ DATA["Feedback"] = {
             "correct_answer": "I want to raise something. I think we have "
             "to communicate earlier when there is a "
             "blocker.",
-            "order_index": 27,
+            "order_index": 20.0,
             "options": {},
             "translations": {},
         },
