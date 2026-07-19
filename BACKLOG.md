@@ -64,21 +64,23 @@ Priority guide:
 
 ### [BUG-012] Ambiguous fill-in-the-gap exercises in A2 exercise seed
 - Priority: P1
-- Status: in-progress
+- Status: done
 - Owner: full-stack-developer
 - Created: 2026-07-19 by user
+- Completed: 2026-07-19
+- Commit: 0d4f6ca
 - Type: bug
 
 **Context / why this matters**
 Several `fill_gap` and `listen_and_fill_gap` exercises in `backend/scripts/exercises/a2.py` have sentences where multiple words could reasonably complete the blank, but only one answer is accepted. Learners who type a valid alternative answer get marked wrong, which is bad UX and misleading for language learners.
 
 **Acceptance criteria**
-- [ ] All ambiguous fill_gap and listen_and_fill_gap sentences are tightened so only the target vocabulary word fits naturally
-- [ ] Sentences remain A2-level and natural
-- [ ] Spanish translations updated where sentences changed
-- [ ] ruff check + ruff format --check pass
-- [ ] pytest passes
-- [ ] Seed script runs without error
+- [x] All ambiguous fill_gap and listen_and_fill_gap sentences are tightened so only the target vocabulary word fits naturally
+- [x] Sentences remain A2-level and natural
+- [x] Spanish translations updated where sentences changed
+- [x] ruff check + ruff format --check pass
+- [x] pytest passes (2745 passed)
+- [x] Seed script runs without error
 
 ## Content
 
