@@ -16,6 +16,8 @@ const BACKEND = "http://localhost:9999";
 const TEST_PAGE = "/e2e-test";
 
 test.describe("A/B experiment", () => {
+  test.describe.configure({ mode: "serial" });
+
   test.beforeEach(async ({ page, context }) => {
     // Clear the variant cookie so each test starts with no cached assignment.
     await context.clearCookies();
