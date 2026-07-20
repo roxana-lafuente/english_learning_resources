@@ -7529,7 +7529,7 @@ DATA: dict[str, dict[str, list[dict]]] = {
                 "options": {
                     "options": [
                         {"key": "a", "text": "problem"},
-                        {"key": "b", "text": "solution"},
+                        {"key": "b", "text": "idea"},
                         {"key": "c", "text": "work"},
                     ]
                 },
@@ -9743,7 +9743,10 @@ DATA["Daily standup"]["No blockers"].append(
                     "speaker": "Alex",
                     "text": "Good morning! Everything is fine. There are no blockers.",
                 },
-                {"speaker": "Jordan", "text": "There are no blockers on my side too."},
+                {
+                    "speaker": "Jordan",
+                    "text": "There are no blockers on my end either.",
+                },
                 {"speaker": "Alex", "text": "Great. Everything is good today."},
             ],
             "options": [
