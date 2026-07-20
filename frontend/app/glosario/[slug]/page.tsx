@@ -38,11 +38,11 @@ export async function generateMetadata({
       description,
     },
     alternates: {
-      canonical: `https://lingua-e.com/glosario/${term.slug}`,
+      canonical: `https://www.lingua-e.com/glosario/${term.slug}`,
       languages: {
-        en: `https://lingua-e.com/en/glosario/${term.slug}`,
-        es: `https://lingua-e.com/es/glosario/${term.slug}`,
-        "x-default": `https://lingua-e.com/es/glosario/${term.slug}`,
+        en: `https://www.lingua-e.com/en/glosario/${term.slug}`,
+        es: `https://www.lingua-e.com/es/glosario/${term.slug}`,
+        "x-default": `https://www.lingua-e.com/es/glosario/${term.slug}`,
       },
     },
   };
@@ -66,7 +66,7 @@ export default async function GlosarioTermPage({
     "@type": "Article",
     headline: title,
     description: descriptionEs,
-    url: `https://lingua-e.com/glosario/${term.slug}`,
+    url: `https://www.lingua-e.com/glosario/${term.slug}`,
     datePublished: "2026-07-16",
     dateModified: "2026-07-16",
     author: {
@@ -74,7 +74,7 @@ export default async function GlosarioTermPage({
       name: "Roxana Lafuente",
       url: "https://www.roxanalafuente.com",
     },
-    publisher: { "@type": "Organization", name: "Lingua-e", url: "https://lingua-e.com" },
+    publisher: { "@type": "Organization", name: "Lingua-e", url: "https://www.lingua-e.com" },
     inLanguage: ["en", "es"],
   };
 
@@ -82,18 +82,18 @@ export default async function GlosarioTermPage({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://lingua-e.com" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.lingua-e.com" },
       {
         "@type": "ListItem",
         position: 2,
         name: "Glosario",
-        item: "https://lingua-e.com/glosario",
+        item: "https://www.lingua-e.com/glosario",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: term.en.word,
-        item: `https://lingua-e.com/glosario/${term.slug}`,
+        item: `https://www.lingua-e.com/glosario/${term.slug}`,
       },
     ],
   };

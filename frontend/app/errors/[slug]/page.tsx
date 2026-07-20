@@ -43,10 +43,10 @@ export async function generateMetadata({
       description,
     },
     alternates: {
-      canonical: `https://lingua-e.com/errors/${error.slug}`,
+      canonical: `https://www.lingua-e.com/errors/${error.slug}`,
       languages: {
-        en: `https://lingua-e.com/errors/${error.slug}`,
-        es: `https://lingua-e.com/errores/${error.slug}`,
+        en: `https://www.lingua-e.com/errors/${error.slug}`,
+        es: `https://www.lingua-e.com/errores/${error.slug}`,
       },
     },
   };
@@ -76,7 +76,7 @@ export default async function ErrorsTermPage({
     "@type": "Article",
     headline: title,
     description,
-    url: `https://lingua-e.com/errors/${error.slug}`,
+    url: `https://www.lingua-e.com/errors/${error.slug}`,
     datePublished: "2026-07-18",
     dateModified: "2026-07-18",
     author: {
@@ -87,7 +87,7 @@ export default async function ErrorsTermPage({
     publisher: {
       "@type": "Organization",
       name: "Lingua-e",
-      url: "https://lingua-e.com",
+      url: "https://www.lingua-e.com",
     },
     inLanguage: ["en", "es"],
   };
@@ -100,19 +100,19 @@ export default async function ErrorsTermPage({
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://lingua-e.com",
+        item: "https://www.lingua-e.com",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Errors",
-        item: "https://lingua-e.com/errors",
+        item: "https://www.lingua-e.com/errors",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: error.en.name,
-        item: `https://lingua-e.com/errors/${error.slug}`,
+        item: `https://www.lingua-e.com/errors/${error.slug}`,
       },
     ],
   };

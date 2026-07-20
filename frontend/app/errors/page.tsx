@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Learn what common Python and JavaScript errors mean: KeyError, TypeError, IndexError, and more. Simple explanations with code examples.",
   alternates: {
-    canonical: "https://lingua-e.com/errors",
+    canonical: "https://www.lingua-e.com/errors",
   },
 };
 

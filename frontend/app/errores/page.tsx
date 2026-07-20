@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Aprende qué significan los errores de Python y JavaScript más comunes: KeyError, TypeError, IndexError y más. Explicados en español e inglés.",
   alternates: {
-    canonical: "https://lingua-e.com/errores",
+    canonical: "https://www.lingua-e.com/errores",
   },
 };
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Glosario completo de términos de programación en español. Aprende qué significa cada palabra técnica con definiciones claras y ejemplos reales.",
   alternates: {
-    canonical: "https://lingua-e.com/glosario",
+    canonical: "https://www.lingua-e.com/glosario",
   },
 };
 
