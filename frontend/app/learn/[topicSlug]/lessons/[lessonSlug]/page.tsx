@@ -133,20 +133,16 @@ export default function LessonPage() {
   // not on the initial page-load focus event.
   const wasBlurredRef = useRef(false);
 
-  // Redirect old full slugs to clean display slugs.
+  // Redirect old full lesson slugs to clean display slugs.
+  // e.g. "daily-standup-a2-current-tasks" → "current-tasks" when topicSlug is "daily-standup-a2"
   useEffect(() => {
-    const cleanTopic = topicSlug.replace(/-[abc][12]$/i, "");
-    const levelSuffixes = ["a1", "a2", "b1", "b2", "c1", "c2"];
     let cleanLesson = lessonSlug;
-    for (const lvl of levelSuffixes) {
-      const prefix = `${cleanTopic}-${lvl}-`;
-      if (lessonSlug.startsWith(prefix)) {
-        cleanLesson = lessonSlug.slice(prefix.length);
-        break;
-      }
+    const fullPrefix = `${topicSlug}-`;
+    if (lessonSlug.startsWith(fullPrefix)) {
+      cleanLesson = lessonSlug.slice(fullPrefix.length);
     }
-    if (cleanTopic !== topicSlug || cleanLesson !== lessonSlug) {
-      router.replace(`/learn/${cleanTopic}/lessons/${cleanLesson}`);
+    if (cleanLesson !== lessonSlug) {
+      router.replace(`/learn/${topicSlug}/lessons/${cleanLesson}`);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

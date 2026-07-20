@@ -306,7 +306,7 @@ function TopicCard({
   }
 
   return (
-    <Link href={`/learn/${topic.slug.replace(/-[abc][12]$/, "")}`}>
+    <Link href={`/learn/${topic.slug}`}>
       <div className={`relative flex flex-col rounded-2xl border-2 p-8 transition-all duration-200 hover:shadow-md hover:scale-[1.02] active:scale-[0.98] group cursor-pointer ${
         topic.completed
           ? "border-emerald-300 bg-emerald-50 hover:border-emerald-400"
